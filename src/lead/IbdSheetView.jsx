@@ -66,6 +66,7 @@ export default function IbdSheetView({
   const [timeframe, setTimeframe] = useState("1d"); // "1d" (default per preference) | "1wk"
   const [page, setPage] = useState(0);
   const [themeFilter, setThemeFilter] = useState("");
+  const [sort, setSort] = useState({ k: "aPlusScore", d: -1 });
   const [paperMode, setPaperMode] = useState(() => {
     try {
       const v = localStorage.getItem(PAPER_STORAGE_KEY);
@@ -168,23 +169,43 @@ export default function IbdSheetView({
     [allRanked, themeFilter]
   );
 
-  // Reset page when filters shrink list
-  const maxPage = Math.max(0, Math.min(2, Math.ceil(filteredRanked.length / PAGE_SIZE) - 1));
-  const safePage = Math.min(page, maxPage);
-  const pageStart = safePage * PAGE_SIZE;
-
-  const pageCards = useMemo(() => {
+  const sortedCards = useMemo(() => {
     const now = new Date();
-    return filteredRanked.slice(pageStart, pageStart + PAGE_SIZE).map((row, idx) =>
+    const cards = filteredRanked.map((row, idx) =>
       buildIbdCardMeta({
-        rank: pageStart + idx + 1,
+        rank: idx + 1,
         row,
         s: stockMap?.[row.ticker] || {},
         layer: tickerLayer?.[row.ticker] || null,
         now,
       })
     );
-  }, [filteredRanked, pageStart, stockMap, tickerLayer]);
+    const { k, d } = sort;
+    if (k && (k !== "aPlusScore" || d !== -1)) {
+      cards.sort((a, b) => {
+        const va = a[k];
+        const vb = b[k];
+        if (va == null && vb == null) return a.rank - b.rank;
+        if (va == null) return 1;
+        if (vb == null) return -1;
+        if (typeof va === "string" || typeof vb === "string") {
+          return String(va).localeCompare(String(vb)) * d || a.ticker.localeCompare(b.ticker);
+        }
+        return (va - vb) * d || (b.aPlusScore - a.aPlusScore) || a.ticker.localeCompare(b.ticker);
+      });
+    }
+    return cards.map((c, idx) => ({ ...c, rank: idx + 1 }));
+  }, [filteredRanked, stockMap, tickerLayer, sort]);
+
+  // Reset page when filters shrink list
+  const maxPage = Math.max(0, Math.min(2, Math.ceil(sortedCards.length / PAGE_SIZE) - 1));
+  const safePage = Math.min(page, maxPage);
+  const pageStart = safePage * PAGE_SIZE;
+
+  const pageCards = useMemo(
+    () => sortedCards.slice(pageStart, pageStart + PAGE_SIZE),
+    [sortedCards, pageStart]
+  );
 
   const visibleTickersKey = useMemo(
     () => pageCards.map((c) => c.ticker).join(","),
@@ -283,6 +304,35 @@ export default function IbdSheetView({
 
   const gradeColor = (g) => (g === "A+" ? P.green : g === "A" ? P.cyan : g === "B" ? P.amber : P.inkMuted);
   const pctColor = (v) => (typeof v !== "number" ? P.inkMuted : v >= 0 ? P.green : P.red);
+
+  const toggleSort = (k, textDefault = false) => {
+    setPage(0);
+    setSort((prev) => ({
+      k,
+      d: prev.k === k ? -prev.d : (textDefault ? 1 : -1),
+    }));
+  };
+  const sortTh = (k, label, align = "right", tip = "", textDefault = false) => {
+    const active = sort.k === k;
+    return (
+      <th
+        key={k}
+        title={tip ? `${tip} · click to sort` : `Sort by ${label}`}
+        onClick={() => toggleSort(k, textDefault)}
+        style={{
+          textAlign: align,
+          padding: align === "left" ? "3px 3px" : "3px 2px",
+          cursor: "pointer",
+          userSelect: "none",
+          whiteSpace: "nowrap",
+          color: active ? P.ink : P.inkMuted,
+          fontWeight: active ? 900 : 700,
+        }}
+      >
+        {label}{active ? (sort.d < 0 ? "▾" : "▴") : ""}
+      </th>
+    );
+  };
 
   const selectTicker = (tk) => {
     if (!tk) return;
@@ -587,17 +637,23 @@ export default function IbdSheetView({
                   <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 10 }}>
                     <thead>
                       <tr style={{ borderBottom: `1px solid ${P.ruleStrong}`, color: P.inkMuted, fontSize: 8.2, textTransform: "uppercase" }}>
-                        <th style={{ textAlign: "left", padding: "3px 2px" }}>Rk</th>
-                        <th style={{ textAlign: "left", padding: "3px 3px" }}>Company</th>
-                        <th style={{ textAlign: "right", padding: "3px 2px" }} title="Daily % change">Day%</th>
-                        <th style={{ textAlign: "right", padding: "3px 2px" }} title="Intraday gain/loss from today's open">Opn%</th>
-                        <th style={{ textAlign: "right", padding: "3px 2px" }} title="ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR">Thr</th>
-                        <th style={{ textAlign: "right", padding: "3px 2px" }} title="Zanger Volume Ratio vs 10d intraday volume profile">ZVR</th>
-                        <th style={{ textAlign: "right", padding: "3px 2px" }}>A+</th>
-                        <th style={{ textAlign: "right", padding: "3px 2px" }}>EPS</th>
-                        <th style={{ textAlign: "right", padding: "3px 2px" }}>RS</th>
-                        <th style={{ textAlign: "right", padding: "3px 2px" }}>Qtr</th>
-                        <th style={{ textAlign: "right", padding: "3px 2px" }}>Sls</th>
+                        <th
+                          title="Reset sort to default A+ Setup Score"
+                          onClick={() => { setPage(0); setSort({ k: "aPlusScore", d: -1 }); }}
+                          style={{ textAlign: "left", padding: "3px 2px", cursor: "pointer", userSelect: "none" }}
+                        >
+                          Rk
+                        </th>
+                        {sortTh("company", "Company", "left", "Sort alphabetically by company", true)}
+                        {sortTh("chg", "Day%", "right", "Daily % change")}
+                        {sortTh("fromOpen", "Opn%", "right", "Intraday gain/loss from today's open")}
+                        {sortTh("thrust", "Thr", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
+                        {sortTh("zvr", "ZVR", "right", "Zanger Volume Ratio vs 10d intraday volume profile")}
+                        {sortTh("aPlusScore", "A+", "right", "A+ Setup Score (0–100)")}
+                        {sortTh("epsRating", "EPS", "right", "EPS Rating")}
+                        {sortTh("rsRank", "RS", "right", "Relative Strength Rank")}
+                        {sortTh("lastQtrEps", "Qtr", "right", "Last Quarter EPS YoY %")}
+                        {sortTh("lastQtrSales", "Sls", "right", "Last Quarter Sales YoY %")}
                       </tr>
                     </thead>
                     <tbody>
