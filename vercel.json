@@ -48,6 +48,9 @@
     },
     "api/options.js": {
       "maxDuration": 25
+    },
+    "api/brief-why.js": {
+      "maxDuration": 60
     }
   },
   "rewrites": [

@@ -8,7 +8,7 @@ const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 const DEFAULT_MODEL = "gemini-flash-latest";
 const CACHE_TTL_MS = 30 * 60 * 1000;
 const CACHE_MAX_ENTRIES = 32;
-const FETCH_TIMEOUT_MS = 25_000;
+const FETCH_TIMEOUT_MS = 52_000;
 
 const _cache = new Map();
 let _discoveredModel = null;
@@ -390,12 +390,20 @@ export default async function handler(req, res) {
   let fallbackSources = [];
   const prompt = buildWhyPrompt({ date, session, macro: body.macro || null, clusters, topLeaders });
 
-  const callGenerate = (modelId, textPrompt, useSearch, signal) => {
+  const thinkingConfigFor = (modelId) => {
+    if (/gemini-2\.5/i.test(modelId)) return { thinkingBudget: 0 };
+    if (/gemini-[3-9]/i.test(modelId)) return { thinkingLevel: "LOW" };
+    return { thinkingLevel: "LOW" };
+  };
+
+  const callGenerate = (modelId, textPrompt, useSearch, signal, thinkingOverride) => {
+    const tc = thinkingOverride === undefined ? thinkingConfigFor(modelId) : thinkingOverride;
     const reqPayload = {
       contents: [{ role: "user", parts: [{ text: textPrompt }] }],
       generationConfig: {
         temperature: 0.2,
-        maxOutputTokens: 4096,
+        maxOutputTokens: 2048,
+        ...(tc ? { thinkingConfig: tc } : {}),
         ...(useSearch ? {} : { responseMimeType: "application/json" }),
       },
     };
@@ -411,6 +419,19 @@ export default async function handler(req, res) {
     );
   };
 
+  const callWithThinkingSafe = async (modelId, textPrompt, useSearch, signal) => {
+    let r = await callGenerate(modelId, textPrompt, useSearch, signal);
+    // If an alias (like gemini-flash-latest) maps to a 2.5 model that rejects thinkingLevel,
+    // immediately retry with thinkingBudget: 0 (or no thinkingConfig if that also rejects).
+    if (r.status === 400) {
+      r = await callGenerate(modelId, textPrompt, useSearch, signal, { thinkingBudget: 0 });
+      if (r.status === 400) {
+        r = await callGenerate(modelId, textPrompt, useSearch, signal, null);
+      }
+    }
+    return r;
+  };
+
   const ac = new AbortController();
   const timer = setTimeout(() => ac.abort(), FETCH_TIMEOUT_MS);
   try {
@@ -420,7 +441,7 @@ export default async function handler(req, res) {
       return discoveredList;
     };
 
-    let resp = await callGenerate(model, prompt, true, ac.signal);
+    let resp = await callWithThinkingSafe(model, prompt, true, ac.signal);
 
     // 1. If the default/configured model returns 404, query /v1beta/models and retry with live Flash model.
     if (resp.status === 404) {
@@ -429,7 +450,7 @@ export default async function handler(req, res) {
       if (discovered && discovered !== model) {
         _discoveredModel = discovered;
         model = discovered;
-        resp = await callGenerate(model, prompt, true, ac.signal);
+        resp = await callWithThinkingSafe(model, prompt, true, ac.signal);
       }
     }
 
@@ -455,14 +476,14 @@ export default async function handler(req, res) {
         topLeaders,
       });
 
-      resp = await callGenerate(model, fallbackPrompt, false, ac.signal);
+      resp = await callWithThinkingSafe(model, fallbackPrompt, false, ac.signal);
       if (resp.status === 429) {
         const list = await ensureDiscovered();
         const liteFallback = list.find((id) => id !== model && /lite/i.test(id))
           || list.find((id) => id !== model);
         if (liteFallback) {
           model = liteFallback;
-          resp = await callGenerate(model, fallbackPrompt, false, ac.signal);
+          resp = await callWithThinkingSafe(model, fallbackPrompt, false, ac.signal);
         }
       }
     }
