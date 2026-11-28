@@ -23,8 +23,8 @@ function parseVersionScore(id) {
   return Number(m[1]) * 100 + Number(m[2] || 0);
 }
 
-export function pickBestFlashModel(models = []) {
-  if (!Array.isArray(models)) return null;
+export function rankFlashModels(models = []) {
+  if (!Array.isArray(models)) return [];
   const excludeRe = /(tts|image|audio|live|video|robotics|computer-use|embedding|aqa|veo|imagen|lyria|gemma)/i;
   const candidates = [];
   for (const item of models) {
@@ -39,28 +39,77 @@ export function pickBestFlashModel(models = []) {
     const isAlias = /latest$/i.test(id);
     const ver = parseVersionScore(id);
 
-    // Prefer: stable Flash (highest version) > preview Flash > Flash-Lite > latest alias > Pro
+    // Prefer: stable Flash (highest version) > latest alias > preview Flash > Flash-Lite > Pro
     let tier = 0;
     if (isFlash && !isLite && !isAlias) tier = isPreview ? 3000 : 4000;
     else if (isFlash && isAlias && !isLite) tier = 3500;
     else if (isFlash && isLite) tier = isPreview ? 2000 : 2500;
     else tier = isPreview ? 500 : 1000;
 
-    candidates.push({ id, score: tier + ver });
+    candidates.push({ id, isLite, score: tier + ver });
   }
   candidates.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
-  return candidates[0]?.id || null;
+  return candidates.map((c) => c.id);
 }
 
-async function discoverFlashModel(apiKey, signal) {
+export function pickBestFlashModel(models = []) {
+  return rankFlashModels(models)[0] || null;
+}
+
+async function discoverFlashModels(apiKey, signal) {
   try {
     const r = await fetch(`${GEMINI_BASE}?key=${encodeURIComponent(apiKey)}&pageSize=100`, { signal });
-    if (!r.ok) return null;
+    if (!r.ok) return [];
     const data = await r.json().catch(() => null);
-    return pickBestFlashModel(data?.models || []);
+    return rankFlashModels(data?.models || []);
   } catch {
-    return null;
+    return [];
   }
+}
+
+async function fetchYahooHeadlinesForTickers(tickers = []) {
+  const uniq = [...new Set(tickers.filter(Boolean))].slice(0, 6);
+  if (!uniq.length) return { byTicker: {}, sources: [] };
+  const byTicker = {};
+  const sources = [];
+  const seenUrl = new Set();
+
+  await Promise.all(
+    uniq.map(async (tk) => {
+      const ac = new AbortController();
+      const t = setTimeout(() => ac.abort(), 3500);
+      try {
+        const r = await fetch(
+          `https://query1.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(tk)}&quotesCount=0&newsCount=3`,
+          { headers: { "User-Agent": "Mozilla/5.0" }, signal: ac.signal }
+        );
+        if (!r.ok) return;
+        const d = await r.json().catch(() => null);
+        const items = Array.isArray(d?.news) ? d.news : [];
+        const cutoff = Date.now() - 14 * 24 * 60 * 60 * 1000;
+        const fresh = [];
+        for (const n of items) {
+          const title = typeof n?.title === "string" ? n.title.trim() : "";
+          const pubMs = typeof n?.providerPublishTime === "number" ? n.providerPublishTime * 1000 : null;
+          if (!title || (pubMs && pubMs < cutoff)) continue;
+          const url = safeUrl(n?.link);
+          fresh.push({ ticker: tk, title: title.slice(0, 180) });
+          if (url && !seenUrl.has(url) && sources.length < 8) {
+            seenUrl.add(url);
+            let host = "";
+            try { host = new URL(url).hostname.replace(/^www\./, ""); } catch { /* ignore */ }
+            sources.push({ title: (n?.publisher || title).slice(0, 90), url, host: host || "finance.yahoo.com" });
+          }
+          if (fresh.length >= 2) break;
+        }
+        if (fresh.length) byTicker[tk] = fresh;
+      } catch { /* ignore best-effort */ } finally {
+        clearTimeout(t);
+      }
+    })
+  );
+
+  return { byTicker, sources };
 }
 
 export function _resetBriefWhyState() {
@@ -337,39 +386,84 @@ export default async function handler(req, res) {
   }
 
   let model = normalizeModelId(process.env.GEMINI_WHY_MODEL) || _discoveredModel || DEFAULT_MODEL;
+  let grounded = true;
+  let fallbackSources = [];
   const prompt = buildWhyPrompt({ date, session, macro: body.macro || null, clusters, topLeaders });
 
-  const callGenerate = (modelId, signal) =>
-    fetch(
+  const callGenerate = (modelId, textPrompt, useSearch, signal) => {
+    const reqPayload = {
+      contents: [{ role: "user", parts: [{ text: textPrompt }] }],
+      generationConfig: {
+        temperature: 0.2,
+        maxOutputTokens: 4096,
+        ...(useSearch ? {} : { responseMimeType: "application/json" }),
+      },
+    };
+    if (useSearch) reqPayload.tools = [{ google_search: {} }];
+    return fetch(
       `${GEMINI_BASE}/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         signal,
-        body: JSON.stringify({
-          contents: [{ role: "user", parts: [{ text: prompt }] }],
-          tools: [{ google_search: {} }],
-          generationConfig: {
-            temperature: 0.2,
-            maxOutputTokens: 4096,
-          },
-        }),
+        body: JSON.stringify(reqPayload),
       }
     );
+  };
 
   const ac = new AbortController();
   const timer = setTimeout(() => ac.abort(), FETCH_TIMEOUT_MS);
   try {
-    let resp = await callGenerate(model, ac.signal);
+    let discoveredList = null;
+    const ensureDiscovered = async () => {
+      if (discoveredList === null) discoveredList = await discoverFlashModels(apiKey, ac.signal);
+      return discoveredList;
+    };
 
-    // If the default/configured model returns 404 (e.g. restricted for new keys or deprecated),
-    // query /v1beta/models for this key's live Flash model list and retry automatically.
+    let resp = await callGenerate(model, prompt, true, ac.signal);
+
+    // 1. If the default/configured model returns 404, query /v1beta/models and retry with live Flash model.
     if (resp.status === 404) {
-      const discovered = await discoverFlashModel(apiKey, ac.signal);
+      const list = await ensureDiscovered();
+      const discovered = list[0] || null;
       if (discovered && discovered !== model) {
         _discoveredModel = discovered;
         model = discovered;
-        resp = await callGenerate(model, ac.signal);
+        resp = await callGenerate(model, prompt, true, ac.signal);
+      }
+    }
+
+    // 2. If Google Search grounding hits 429 (common on unbilled Free Tier keys where search grounding
+    //    or flagship Flash quota is 0), enrich with live Yahoo Finance headlines and retry ungrounded
+    //    (and fall back to Flash-Lite if the primary Flash model is also 429).
+    if (resp.status === 429) {
+      grounded = false;
+      const topTks = clusters.map((c) => c.topTickers?.[0]?.ticker).filter(Boolean);
+      const news = await fetchYahooHeadlinesForTickers(topTks);
+      fallbackSources = news.sources;
+      const enrichedClusters = clusters.map((c) => {
+        if (c.catalysts?.length) return c;
+        const leadTk = c.topTickers?.[0]?.ticker;
+        const fresh = leadTk && news.byTicker[leadTk] ? news.byTicker[leadTk] : [];
+        return fresh.length ? { ...c, catalysts: fresh } : c;
+      });
+      const fallbackPrompt = buildWhyPrompt({
+        date,
+        session,
+        macro: body.macro || null,
+        clusters: enrichedClusters,
+        topLeaders,
+      });
+
+      resp = await callGenerate(model, fallbackPrompt, false, ac.signal);
+      if (resp.status === 429) {
+        const list = await ensureDiscovered();
+        const liteFallback = list.find((id) => id !== model && /lite/i.test(id))
+          || list.find((id) => id !== model);
+        if (liteFallback) {
+          model = liteFallback;
+          resp = await callGenerate(model, fallbackPrompt, false, ac.signal);
+        }
       }
     }
 
@@ -380,13 +474,16 @@ export default async function handler(req, res) {
         const parsedErr = JSON.parse(errBody);
         upstreamMsg = parsedErr?.error?.message || "";
       } catch { /* ignore */ }
+      const isZeroQuota = /limit:\s*0\b/i.test(upstreamMsg) || /free_tier/i.test(upstreamMsg);
       return res.status(resp.status === 429 ? 429 : 502).json({
         ok: false,
         error: resp.status === 429 ? "rate_limited" : "gemini_upstream_error",
         status: resp.status,
         model,
         message: resp.status === 429
-          ? "Gemini API rate limit reached — wait a moment and try again."
+          ? (isZeroQuota
+            ? `Gemini API quota is 0 for this project (${model}). In Google AI Studio → API Keys, make sure this key's project has billing / Google AI Ultra credits linked, then retry.`
+            : `Gemini API rate limit reached (${model})${upstreamMsg ? `: ${upstreamMsg.slice(0, 160)}` : " — wait a moment and try again."}`)
           : `Gemini API returned ${resp.status} (${model})${upstreamMsg ? `: ${upstreamMsg.slice(0, 180)}` : "."}`,
         detail: errBody.slice(0, 240),
       });
@@ -402,16 +499,18 @@ export default async function handler(req, res) {
       });
     }
 
+    const sources = parsed.sources?.length ? parsed.sources : fallbackSources;
     const payload = {
       ok: true,
       model,
+      grounded,
       generatedAt: new Date().toISOString(),
       cacheKey,
       cached: false,
       macroTakeaway: parsed.macroTakeaway,
       themes: parsed.themes,
       standouts: parsed.standouts,
-      sources: parsed.sources,
+      sources,
     };
 
     if (_cache.size >= CACHE_MAX_ENTRIES) _cache.delete(_cache.keys().next().value);

@@ -235,6 +235,108 @@ test("/api/brief-why auto-discovers available Flash model on 404 and retries cle
   }
 });
 
+test("/api/brief-why falls back to ungrounded Flash-Lite + Yahoo headlines when Search grounding hits 429", async () => {
+  const prevPin = process.env.TP_PIN;
+  const prevSecret = process.env.TP_SESSION_SECRET;
+  const prevKey = process.env.GEMINI_API_KEY;
+  const origFetch = globalThis.fetch;
+  _resetBriefWhyState();
+
+  try {
+    process.env.TP_PIN = "2468";
+    process.env.TP_SESSION_SECRET = "test-secret";
+    process.env.GEMINI_API_KEY = "fake-test-key";
+    const tok = createToken("2468");
+    const authHeaders = { authorization: `Bearer ${tok}` };
+
+    globalThis.fetch = async (url, opts) => {
+      const s = String(url);
+      if (s.includes("query1.finance.yahoo.com")) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            news: [
+              {
+                title: "APP surges on strong digital ad checks",
+                publisher: "Yahoo Finance",
+                link: "https://finance.yahoo.com/news/app-ad-checks",
+                providerPublishTime: Math.floor(Date.now() / 1000) - 3600,
+              },
+            ],
+          }),
+        };
+      }
+      if (s.includes("/v1beta/models?")) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            models: [
+              { name: "models/gemini-flash-latest", supportedGenerationMethods: ["generateContent"] },
+              { name: "models/gemini-3.1-flash-lite", supportedGenerationMethods: ["generateContent"] },
+            ],
+          }),
+        };
+      }
+      if (s.includes("gemini-flash-latest:generateContent")) {
+        return {
+          ok: false,
+          status: 429,
+          text: async () => JSON.stringify({ error: { message: "Quota exceeded for metric free_tier, limit: 0" } }),
+        };
+      }
+      if (s.includes("gemini-3.1-flash-lite:generateContent")) {
+        const sent = JSON.parse(opts.body);
+        assert.equal(sent.tools, undefined);
+        assert.equal(sent.generationConfig.responseMimeType, "application/json");
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            candidates: [
+              {
+                content: {
+                  parts: [
+                    {
+                      text: JSON.stringify({
+                        macroTakeaway: "Software and ad-tech led intraday rotation.",
+                        themes: [
+                          { theme: "Cybersecurity", why: "CRWD ARR guidance raise drove peer buying." },
+                          { theme: "Internet", why: "Strong ad checks lifted APP." },
+                        ],
+                        standouts: [{ ticker: "APP", kind: "leader", note: "Leading Internet breakout." }],
+                      }),
+                    },
+                  ],
+                },
+              },
+            ],
+          }),
+        };
+      }
+      throw new Error(`Unexpected URL: ${s}`);
+    };
+
+    const res = mockRes();
+    await briefWhyHandler(
+      { method: "POST", headers: authHeaders, body: { date: "2026-04-22", session: "intraday", clusters: SAMPLE_CLUSTERS } },
+      res
+    );
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.ok, true);
+    assert.equal(res.body.grounded, false);
+    assert.equal(res.body.model, "gemini-3.1-flash-lite");
+    assert.equal(res.body.sources[0].host, "finance.yahoo.com");
+  } finally {
+    _resetBriefWhyState();
+    globalThis.fetch = origFetch;
+    if (prevPin === undefined) delete process.env.TP_PIN; else process.env.TP_PIN = prevPin;
+    if (prevSecret === undefined) delete process.env.TP_SESSION_SECRET; else process.env.TP_SESSION_SECRET = prevSecret;
+    if (prevKey === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = prevKey;
+  }
+});
+
 test("/api/brief-why handles method check, missing API key, empty clusters, live call, and warm cache", async () => {
   const prevPin = process.env.TP_PIN;
   const prevSecret = process.env.TP_SESSION_SECRET;

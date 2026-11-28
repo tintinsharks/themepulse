@@ -57,7 +57,7 @@ export default function AiDeskNotePanel({
           </span>
           {data?.model && (
             <span style={{ fontFamily: MONO, fontSize: 9.5, color: A.textMuted }}>
-              {data.model} · Google Search grounded
+              {data.model} · {data.grounded === false ? "Live headline synthesis" : "Google Search grounded"}
             </span>
           )}
           {updatedAt && !loading && (
