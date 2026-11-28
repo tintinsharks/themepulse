@@ -1,10 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import briefWhyHandler, {
+  _resetBriefWhyState,
   buildCacheKey,
   buildWhyPrompt,
   extractGroundingSources,
   parseGeminiWhyResponse,
+  pickBestFlashModel,
 } from "../api/brief-why.js";
 import { createToken } from "../api/auth.js";
 
@@ -140,11 +142,105 @@ test("parseGeminiWhyResponse fails cleanly on non-JSON output", () => {
   assert.equal(out.error, "parse_failed");
 });
 
+test("pickBestFlashModel selects newest stable Flash generateContent model and skips media variants", () => {
+  const best = pickBestFlashModel([
+    { name: "models/gemini-2.5-flash-image", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-2.5-flash-tts", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-3-flash-preview", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-3.8-flash", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/text-embedding-004", supportedGenerationMethods: ["embedContent"] },
+  ]);
+  assert.equal(best, "gemini-3.8-flash");
+});
+
+test("/api/brief-why auto-discovers available Flash model on 404 and retries cleanly", async () => {
+  const prevPin = process.env.TP_PIN;
+  const prevSecret = process.env.TP_SESSION_SECRET;
+  const prevKey = process.env.GEMINI_API_KEY;
+  const origFetch = globalThis.fetch;
+  _resetBriefWhyState();
+
+  try {
+    process.env.TP_PIN = "2468";
+    process.env.TP_SESSION_SECRET = "test-secret";
+    process.env.GEMINI_API_KEY = "fake-test-key";
+    const tok = createToken("2468");
+    const authHeaders = { authorization: `Bearer ${tok}` };
+
+    const seenUrls = [];
+    globalThis.fetch = async (url) => {
+      const s = String(url);
+      seenUrls.push(s);
+      if (s.includes("gemini-flash-latest:generateContent")) {
+        return {
+          ok: false,
+          status: 404,
+          text: async () => JSON.stringify({ error: { message: "models/gemini-flash-latest is not found" } }),
+        };
+      }
+      if (s.includes("/v1beta/models?")) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            models: [
+              { name: "models/gemini-3-flash-preview", supportedGenerationMethods: ["generateContent"] },
+              { name: "models/gemini-3.8-flash", supportedGenerationMethods: ["generateContent"] },
+            ],
+          }),
+        };
+      }
+      if (s.includes("gemini-3.8-flash:generateContent")) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            candidates: [
+              {
+                content: {
+                  parts: [
+                    {
+                      text: JSON.stringify({
+                        macroTakeaway: "Tech led as yields cooled.",
+                        themes: [{ theme: "Cybersecurity", why: "CRWD beat estimates." }],
+                        standouts: [{ ticker: "CRWD", kind: "leader", note: "Breakout leader." }],
+                      }),
+                    },
+                  ],
+                },
+              },
+            ],
+          }),
+        };
+      }
+      throw new Error(`Unexpected URL: ${s}`);
+    };
+
+    const res = mockRes();
+    await briefWhyHandler(
+      { method: "POST", headers: authHeaders, body: { date: "2026-04-21", session: "intraday", clusters: SAMPLE_CLUSTERS } },
+      res
+    );
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.ok, true);
+    assert.equal(res.body.model, "gemini-3.8-flash");
+    assert.equal(seenUrls.length, 3);
+  } finally {
+    _resetBriefWhyState();
+    globalThis.fetch = origFetch;
+    if (prevPin === undefined) delete process.env.TP_PIN; else process.env.TP_PIN = prevPin;
+    if (prevSecret === undefined) delete process.env.TP_SESSION_SECRET; else process.env.TP_SESSION_SECRET = prevSecret;
+    if (prevKey === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = prevKey;
+  }
+});
+
 test("/api/brief-why handles method check, missing API key, empty clusters, live call, and warm cache", async () => {
   const prevPin = process.env.TP_PIN;
   const prevSecret = process.env.TP_SESSION_SECRET;
   const prevKey = process.env.GEMINI_API_KEY;
   const origFetch = globalThis.fetch;
+  _resetBriefWhyState();
 
   try {
     process.env.TP_PIN = "2468";

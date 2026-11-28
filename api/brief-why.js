@@ -5,12 +5,68 @@
 import { requireAuth } from "./auth.js";
 
 const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
-const DEFAULT_MODEL = "gemini-2.5-flash";
+const DEFAULT_MODEL = "gemini-flash-latest";
 const CACHE_TTL_MS = 30 * 60 * 1000;
 const CACHE_MAX_ENTRIES = 32;
-const FETCH_TIMEOUT_MS = 22_000;
+const FETCH_TIMEOUT_MS = 25_000;
 
 const _cache = new Map();
+let _discoveredModel = null;
+
+function normalizeModelId(m) {
+  return String(m || "").trim().replace(/^models\//i, "");
+}
+
+function parseVersionScore(id) {
+  const m = id.match(/gemini-(\d+)(?:\.(\d+))?/i);
+  if (!m) return 0;
+  return Number(m[1]) * 100 + Number(m[2] || 0);
+}
+
+export function pickBestFlashModel(models = []) {
+  if (!Array.isArray(models)) return null;
+  const excludeRe = /(tts|image|audio|live|video|robotics|computer-use|embedding|aqa|veo|imagen|lyria|gemma)/i;
+  const candidates = [];
+  for (const item of models) {
+    const id = normalizeModelId(item?.name);
+    const methods = Array.isArray(item?.supportedGenerationMethods) ? item.supportedGenerationMethods : [];
+    if (!id || !methods.includes("generateContent")) continue;
+    if (!/^gemini-/i.test(id) || excludeRe.test(id)) continue;
+
+    const isFlash = /flash/i.test(id);
+    const isLite = /lite/i.test(id);
+    const isPreview = /(preview|exp)/i.test(id);
+    const isAlias = /latest$/i.test(id);
+    const ver = parseVersionScore(id);
+
+    // Prefer: stable Flash (highest version) > preview Flash > Flash-Lite > latest alias > Pro
+    let tier = 0;
+    if (isFlash && !isLite && !isAlias) tier = isPreview ? 3000 : 4000;
+    else if (isFlash && isAlias && !isLite) tier = 3500;
+    else if (isFlash && isLite) tier = isPreview ? 2000 : 2500;
+    else tier = isPreview ? 500 : 1000;
+
+    candidates.push({ id, score: tier + ver });
+  }
+  candidates.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
+  return candidates[0]?.id || null;
+}
+
+async function discoverFlashModel(apiKey, signal) {
+  try {
+    const r = await fetch(`${GEMINI_BASE}?key=${encodeURIComponent(apiKey)}&pageSize=100`, { signal });
+    if (!r.ok) return null;
+    const data = await r.json().catch(() => null);
+    return pickBestFlashModel(data?.models || []);
+  } catch {
+    return null;
+  }
+}
+
+export function _resetBriefWhyState() {
+  _cache.clear();
+  _discoveredModel = null;
+}
 
 function safeUrl(u) {
   return typeof u === "string" && /^https?:\/\//i.test(u.trim()) ? u.trim() : null;
@@ -245,7 +301,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ ok: false, error: "method_not_allowed" });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = (process.env.GEMINI_API_KEY || "").trim();
   if (!apiKey) {
     return res.status(503).json({
       ok: false,
@@ -280,38 +336,58 @@ export default async function handler(req, res) {
     }
   }
 
-  const model = (process.env.GEMINI_WHY_MODEL || DEFAULT_MODEL).trim();
+  let model = normalizeModelId(process.env.GEMINI_WHY_MODEL) || _discoveredModel || DEFAULT_MODEL;
   const prompt = buildWhyPrompt({ date, session, macro: body.macro || null, clusters, topLeaders });
 
-  const ac = new AbortController();
-  const timer = setTimeout(() => ac.abort(), FETCH_TIMEOUT_MS);
-  try {
-    const resp = await fetch(
-      `${GEMINI_BASE}/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+  const callGenerate = (modelId, signal) =>
+    fetch(
+      `${GEMINI_BASE}/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        signal: ac.signal,
+        signal,
         body: JSON.stringify({
           contents: [{ role: "user", parts: [{ text: prompt }] }],
           tools: [{ google_search: {} }],
           generationConfig: {
             temperature: 0.2,
-            maxOutputTokens: 1200,
+            maxOutputTokens: 4096,
           },
         }),
       }
     );
 
+  const ac = new AbortController();
+  const timer = setTimeout(() => ac.abort(), FETCH_TIMEOUT_MS);
+  try {
+    let resp = await callGenerate(model, ac.signal);
+
+    // If the default/configured model returns 404 (e.g. restricted for new keys or deprecated),
+    // query /v1beta/models for this key's live Flash model list and retry automatically.
+    if (resp.status === 404) {
+      const discovered = await discoverFlashModel(apiKey, ac.signal);
+      if (discovered && discovered !== model) {
+        _discoveredModel = discovered;
+        model = discovered;
+        resp = await callGenerate(model, ac.signal);
+      }
+    }
+
     if (!resp.ok) {
       const errBody = await resp.text().catch(() => "");
+      let upstreamMsg = "";
+      try {
+        const parsedErr = JSON.parse(errBody);
+        upstreamMsg = parsedErr?.error?.message || "";
+      } catch { /* ignore */ }
       return res.status(resp.status === 429 ? 429 : 502).json({
         ok: false,
         error: resp.status === 429 ? "rate_limited" : "gemini_upstream_error",
         status: resp.status,
+        model,
         message: resp.status === 429
           ? "Gemini API rate limit reached — wait a moment and try again."
-          : `Gemini API returned ${resp.status}.`,
+          : `Gemini API returned ${resp.status} (${model})${upstreamMsg ? `: ${upstreamMsg.slice(0, 180)}` : "."}`,
         detail: errBody.slice(0, 240),
       });
     }
