@@ -1,0 +1,911 @@
+import { useEffect, useMemo, useState } from "react";
+import {
+  CopyTickersBtn,
+  FlagButton,
+  MONO,
+  pinReason,
+  scoreAPlusSetup,
+  scoreZangerCandidate,
+  useRvolProfiles,
+  useScanQuotes,
+} from "./core.jsx";
+import { authFetch } from "../utils.js";
+import { DEFAULT_GOTO_PRESET, GOTO_STORAGE_KEY, filterGoToCandidates } from "./gotoAnalysis.js";
+import { evalScanHits } from "./scannerMath.js";
+import { buildIbdCardMeta, fmtSignedPct } from "./ibdSheetMath.js";
+import IbdMiniChartSVG from "./IbdMiniChartSVG.jsx";
+
+const PAGE_SIZE = 15;
+const PAPER_STORAGE_KEY = "tp-ibd-paper-mode";
+const OHLC_CACHE_TTL_MS = 5 * 60 * 1000;
+const _ibdOhlcCache = new Map();
+
+const SCREEN_MODES = [
+  { id: "goto", label: "★ Go-To Leaders", tip: "Your saved ★ Go-To screen ranked descending by A+ Setup Score" },
+  { id: "bo", label: "🔥 Breakouts", tip: "Active Zanger, Stockbee 4%, Stockbee $, or Qullamaggie breakouts" },
+  { id: "movers", label: "⚡ Volume Movers", tip: "Breakouts + ZVR ≥ 1.5x strong-close volume surges" },
+  { id: "all", label: "📋 All Liquid (A+)", tip: "All liquid stocks ($20M+, ADR ≥ 3.5%) ranked by A+ Setup Score" },
+];
+
+function readSavedGoToPreset() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(GOTO_STORAGE_KEY) || "null");
+    if (raw && typeof raw === "object") return { ...DEFAULT_GOTO_PRESET, ...raw };
+  } catch { /* ignore */ }
+  return DEFAULT_GOTO_PRESET;
+}
+
+function fmtPrice(v) {
+  return typeof v === "number" && Number.isFinite(v) ? `$${v.toFixed(2)}` : "—";
+}
+
+function fmtChg(v) {
+  return typeof v === "number" && Number.isFinite(v) ? `${v > 0 ? "+" : ""}${v.toFixed(1)}%` : "";
+}
+
+function formatWeekBanner() {
+  try {
+    const d = new Date();
+    return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }).toUpperCase();
+  } catch {
+    return "";
+  }
+}
+
+export default function IbdSheetView({
+  A,
+  stockMap = {},
+  tickerLayer = {},
+  tiers,
+  onTicker,
+  chartTicker,
+  chartOpen = false,
+  onToggleChart,
+}) {
+  const [screenMode, setScreenMode] = useState("goto");
+  const [timeframe, setTimeframe] = useState("1d"); // "1d" (default per preference) | "1wk"
+  const [page, setPage] = useState(0);
+  const [themeFilter, setThemeFilter] = useState("");
+  const [paperMode, setPaperMode] = useState(() => {
+    try {
+      const v = localStorage.getItem(PAPER_STORAGE_KEY);
+      return v === "1" || v === "true";
+    } catch {
+      return false;
+    }
+  });
+  const [barsMap, setBarsMap] = useState({});
+  const [loadingBars, setLoadingBars] = useState(false);
+
+  const togglePaper = () => {
+    setPaperMode((prev) => {
+      const next = !prev;
+      try { localStorage.setItem(PAPER_STORAGE_KEY, next ? "1" : "0"); } catch { /* ignore */ }
+      return next;
+    });
+  };
+
+  const profiles = useRvolProfiles();
+  const goToPreset = useMemo(() => readSavedGoToPreset(), []);
+
+  // Pre-filter candidate universe (liquid, non-pinned) before live quote overlay
+  const poolTickers = useMemo(() => {
+    const out = [];
+    for (const [t, s] of Object.entries(stockMap || {})) {
+      if (!s?.ticker || !(s.close > 0) || pinReason(s)) continue;
+      if ((s.avg_dollar_vol_raw ?? 0) < 15e6) continue;
+      if ((s.adr20 ?? s.adr_pct ?? 0) < 2.5) continue;
+      out.push(t);
+    }
+    return out;
+  }, [stockMap]);
+
+  const { quotes, at } = useScanQuotes(poolTickers, poolTickers.length > 0);
+
+  // Score universe and apply selected screen mode
+  const allRanked = useMemo(() => {
+    const now = new Date();
+    const hasLive = Boolean(quotes && quotes.size > 0);
+    const scored = [];
+    for (const t of poolTickers) {
+      const s = stockMap?.[t];
+      if (!s) continue;
+      const q = hasLive ? (quotes.get(t) || null) : null;
+      const layer = tickerLayer?.[t] || null;
+      const tier = tiers?.leaders?.has(t) ? "lead" : tiers?.emerging?.has(t) ? "emerg" : null;
+      const res = scoreZangerCandidate({ s, q, layer, tier, profiles, now, unfiltered: true });
+      if (res) {
+        res.inAdr5Liq = Boolean(evalScanHits(s, q, res.zvr)?.adr5liq);
+        scored.push(res);
+      }
+    }
+
+    let matched;
+    if (screenMode === "goto") {
+      matched = filterGoToCandidates(scored, { preset: goToPreset, stockMap, tickerLayer });
+    } else if (screenMode === "bo") {
+      matched = scored.filter((r) => r.isBreakout && (r.avgDollarVol ?? 0) >= 20e6);
+    } else if (screenMode === "movers") {
+      matched = scored.filter((r) => (r.isBreakout || r.qualifiesZanger) && (r.avgDollarVol ?? 0) >= 20e6);
+    } else {
+      matched = scored.filter((r) => (r.avgDollarVol ?? 0) >= 20e6 && (r.adr ?? 0) >= 3.5);
+    }
+
+    const themeClusterCounts = new Map();
+    for (const r of matched) {
+      if ((r.chg ?? 0) > 0 && r.theme && r.theme !== "—") {
+        themeClusterCounts.set(r.theme, (themeClusterCounts.get(r.theme) || 0) + 1);
+      }
+    }
+
+    const enriched = matched.map((r) => {
+      const clusterN = r.theme ? (themeClusterCounts.get(r.theme) || 0) : 0;
+      const ap = scoreAPlusSetup(r, { themeClusterCount: clusterN });
+      return { ...r, aPlusScore: ap.score, grade: ap.grade, aPlusTip: ap.tip };
+    });
+
+    enriched.sort((a, b) =>
+      (b.aPlusScore - a.aPlusScore)
+      || ((b.rs ?? 0) - (a.rs ?? 0))
+      || ((b.chg ?? -999) - (a.chg ?? -999))
+      || a.ticker.localeCompare(b.ticker)
+    );
+
+    return enriched;
+  }, [poolTickers, stockMap, tickerLayer, tiers, profiles, quotes, screenMode, goToPreset]);
+
+  // Theme dropdown options from current ranked list
+  const themeCounts = useMemo(() => {
+    const map = new Map();
+    for (const r of allRanked) {
+      if (r.theme && r.theme !== "—") map.set(r.theme, (map.get(r.theme) || 0) + 1);
+    }
+    return [...map.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  }, [allRanked]);
+
+  const filteredRanked = useMemo(
+    () => (themeFilter ? allRanked.filter((r) => r.theme === themeFilter) : allRanked),
+    [allRanked, themeFilter]
+  );
+
+  // Reset page when filters shrink list
+  const maxPage = Math.max(0, Math.min(2, Math.ceil(filteredRanked.length / PAGE_SIZE) - 1));
+  const safePage = Math.min(page, maxPage);
+  const pageStart = safePage * PAGE_SIZE;
+
+  const pageCards = useMemo(() => {
+    const now = new Date();
+    return filteredRanked.slice(pageStart, pageStart + PAGE_SIZE).map((row, idx) =>
+      buildIbdCardMeta({
+        rank: pageStart + idx + 1,
+        row,
+        s: stockMap?.[row.ticker] || {},
+        layer: tickerLayer?.[row.ticker] || null,
+        now,
+      })
+    );
+  }, [filteredRanked, pageStart, stockMap, tickerLayer]);
+
+  const visibleTickersKey = useMemo(
+    () => pageCards.map((c) => c.ticker).join(","),
+    [pageCards]
+  );
+
+  // Fetch OHLC bars for ONLY the 15 visible cards in a single batch /api/ohlc call
+  useEffect(() => {
+    if (!visibleTickersKey) return undefined;
+    let alive = true;
+    const tks = visibleTickersKey.split(",").filter(Boolean);
+    const nowMs = Date.now();
+    const initial = {};
+    const missing = [];
+    for (const tk of tks) {
+      const ck = `${timeframe}:${tk}`;
+      const hit = _ibdOhlcCache.get(ck);
+      if (hit && nowMs - hit.ts < OHLC_CACHE_TTL_MS) {
+        initial[ck] = hit.bars;
+      } else {
+        missing.push(tk);
+      }
+    }
+    if (Object.keys(initial).length) {
+      setBarsMap((prev) => ({ ...prev, ...initial }));
+    }
+    if (!missing.length) {
+      setLoadingBars(false);
+      return () => { alive = false; };
+    }
+    setLoadingBars(true);
+    authFetch(`/api/ohlc?tickers=${encodeURIComponent(missing.join(","))}&interval=${encodeURIComponent(timeframe)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!alive) return;
+        const items = d?.items || {};
+        const patch = {};
+        const ts = Date.now();
+        for (const tk of missing) {
+          const bars = Array.isArray(items[tk]) ? items[tk] : [];
+          const ck = `${timeframe}:${tk}`;
+          _ibdOhlcCache.set(ck, { ts, bars });
+          patch[ck] = bars;
+        }
+        setBarsMap((prev) => ({ ...prev, ...patch }));
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (alive) setLoadingBars(false);
+      });
+    return () => { alive = false; };
+  }, [visibleTickersKey, timeframe]);
+
+  // Classic IBD Newspaper Print vs Active ThemePulse palette
+  const P = paperMode
+    ? {
+        sheetBg: "#f9f8f4",
+        cardBg: "#ffffff",
+        mastheadBg: "#0a3970",
+        mastheadText: "#ffffff",
+        mastheadSub: "#cbd5e1",
+        ink: "#0f172a",
+        inkDim: "#334155",
+        inkMuted: "#64748b",
+        rule: "#cbd5e1",
+        ruleStrong: "#0f172a",
+        accent: "#0a3970",
+        green: "#15803d",
+        red: "#b91c1c",
+        cyan: "#0369a1",
+        amber: "#b45309",
+        selectedBg: "#eff6ff",
+        selectedBorder: "#1d4ed8",
+        serif: "'Georgia', 'Times New Roman', serif",
+      }
+    : {
+        sheetBg: A.bgCard,
+        cardBg: A.bg,
+        mastheadBg: "linear-gradient(135deg, #0b3366 0%, #102a4c 100%)",
+        mastheadText: "#f8fafc",
+        mastheadSub: "#94a3b8",
+        ink: A.text,
+        inkDim: A.textDim,
+        inkMuted: A.textMuted,
+        rule: A.border,
+        ruleStrong: A.borderLight || A.border,
+        accent: A.cyan,
+        green: A.green,
+        red: A.red,
+        cyan: A.cyan,
+        amber: "#f59e0b",
+        selectedBg: A.bgHover,
+        selectedBorder: A.green,
+        serif: "'Georgia', 'Times New Roman', serif",
+      };
+
+  const gradeColor = (g) => (g === "A+" ? P.green : g === "A" ? P.cyan : g === "B" ? P.amber : P.inkMuted);
+  const pctColor = (v) => (typeof v !== "number" ? P.inkMuted : v >= 0 ? P.green : P.red);
+
+  const selectTicker = (tk) => {
+    if (!tk) return;
+    onTicker && onTicker(tk);
+    if (!chartOpen && onToggleChart) onToggleChart(true);
+  };
+
+  const pageRanges = [
+    { idx: 0, label: "1–15" },
+    { idx: 1, label: "16–30" },
+    { idx: 2, label: "31–45" },
+  ].filter((p) => p.idx === 0 || filteredRanked.length > p.idx * PAGE_SIZE);
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+      {/* Top Toolbar */}
+      <div
+        className="tp-ibd-toolbar"
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "center",
+          gap: 6,
+          padding: "8px 12px",
+          background: A.bgCard,
+          border: `1px solid ${A.border}`,
+          borderRadius: 10,
+        }}
+      >
+        {/* Screen source */}
+        <div style={{ display: "inline-flex", flexWrap: "wrap", gap: 4 }}>
+          {SCREEN_MODES.map((m) => {
+            const on = screenMode === m.id;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                title={m.tip}
+                onClick={() => { setScreenMode(m.id); setPage(0); }}
+                style={{
+                  background: on ? (m.id === "goto" ? "rgba(251,191,36,0.16)" : A.glowGreen) : "transparent",
+                  border: `1px solid ${on ? (m.id === "goto" ? "#fbbf24" : A.green) : A.border}`,
+                  color: on ? (m.id === "goto" ? "#fbbf24" : A.green) : A.textDim,
+                  borderRadius: 6,
+                  padding: "3px 9px",
+                  fontSize: 11,
+                  fontWeight: on ? 700 : 600,
+                  cursor: "pointer",
+                }}
+              >
+                {m.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Theme filter */}
+        <select
+          value={themeFilter}
+          onChange={(e) => { setThemeFilter(e.target.value); setPage(0); }}
+          style={{
+            background: A.bg,
+            color: A.text,
+            border: `1px solid ${themeFilter ? A.cyan : A.border}`,
+            borderRadius: 6,
+            padding: "3px 7px",
+            fontSize: 11,
+            fontFamily: MONO,
+          }}
+        >
+          <option value="">All Themes ({allRanked.length})</option>
+          {themeCounts.map(([th, cnt]) => (
+            <option key={th} value={th}>{th} ({cnt})</option>
+          ))}
+        </select>
+
+        {/* Daily | Weekly toggle */}
+        <div
+          style={{
+            display: "inline-flex",
+            borderRadius: 6,
+            overflow: "hidden",
+            border: `1px solid ${A.border}`,
+          }}
+        >
+          {[
+            ["1d", "Daily (21e/50d)"],
+            ["1wk", "Weekly (10w)"],
+          ].map(([id, lbl]) => {
+            const on = timeframe === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setTimeframe(id)}
+                style={{
+                  background: on ? "rgba(56,189,248,0.18)" : "transparent",
+                  border: "none",
+                  color: on ? A.cyan : A.textDim,
+                  padding: "3px 9px",
+                  fontSize: 11,
+                  fontWeight: on ? 700 : 600,
+                  cursor: "pointer",
+                }}
+              >
+                {lbl}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Pagination 1–15 / 16–30 / 31–45 */}
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+          {pageRanges.map((pr) => {
+            const on = safePage === pr.idx;
+            return (
+              <button
+                key={pr.idx}
+                type="button"
+                onClick={() => setPage(pr.idx)}
+                style={{
+                  background: on ? A.glowGreen : "transparent",
+                  border: `1px solid ${on ? A.green : A.border}`,
+                  color: on ? A.green : A.textDim,
+                  borderRadius: 6,
+                  padding: "3px 8px",
+                  fontSize: 10.5,
+                  fontFamily: MONO,
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                {pr.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Right controls: Paper Mode, Chart Drawer toggle, Copy 15, Print */}
+        <div style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+          <button
+            type="button"
+            onClick={togglePaper}
+            title="Switch between ThemePulse theme and classic IBD print newspaper styling"
+            style={{
+              background: paperMode ? "#0a3970" : "transparent",
+              border: `1px solid ${paperMode ? "#0a3970" : A.border}`,
+              color: paperMode ? "#ffffff" : A.textDim,
+              borderRadius: 6,
+              padding: "3px 9px",
+              fontSize: 11,
+              fontWeight: 700,
+              cursor: "pointer",
+            }}
+          >
+            📰 {paperMode ? "Paper Mode ON" : "Paper Mode"}
+          </button>
+          {onToggleChart && (
+            <button
+              type="button"
+              onClick={() => onToggleChart(!chartOpen)}
+              title={chartOpen ? "Hide side chart for full-width IBD spread" : "Open side chart drawer"}
+              style={{
+                background: chartOpen ? "rgba(34,197,94,0.14)" : "transparent",
+                border: `1px solid ${chartOpen ? A.green : A.border}`,
+                color: chartOpen ? A.green : A.textDim,
+                borderRadius: 6,
+                padding: "3px 9px",
+                fontSize: 11,
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              {chartOpen ? `Chart: ${chartTicker} ✕` : "Show Chart"}
+            </button>
+          )}
+          <CopyTickersBtn A={A} tickers={pageCards.map((c) => c.ticker)} label={`Copy ${pageCards.length}`} />
+          <button
+            type="button"
+            onClick={() => { try { window.print(); } catch { /* ignore */ } }}
+            title="Print this IBD Sheet page"
+            style={{
+              background: "transparent",
+              border: `1px solid ${A.border}`,
+              color: A.textDim,
+              borderRadius: 6,
+              padding: "3px 8px",
+              fontSize: 11,
+              fontWeight: 600,
+              cursor: "pointer",
+            }}
+          >
+            🖨 Print
+          </button>
+        </div>
+      </div>
+
+      {/* Main IBD 50 Newspaper Spread */}
+      {pageCards.length === 0 ? (
+        <div
+          style={{
+            padding: 24,
+            background: A.bgCard,
+            border: `1px solid ${A.border}`,
+            borderRadius: 10,
+            color: A.textMuted,
+            fontSize: 12,
+          }}
+        >
+          No stocks match this screen/theme filter. Try switching to <strong>All Liquid (A+)</strong> or clearing the theme filter.
+        </div>
+      ) : (
+        <div
+          style={{
+            background: P.sheetBg,
+            color: P.ink,
+            border: `1px solid ${P.rule}`,
+            borderRadius: paperMode ? 4 : 10,
+            padding: 14,
+            boxShadow: paperMode ? "0 4px 24px rgba(0,0,0,0.22)" : "none",
+          }}
+        >
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: chartOpen ? "1fr" : "minmax(310px, 375px) 1fr",
+              gap: 16,
+              alignItems: "start",
+            }}
+          >
+            {/* ── LEFT COLUMN: IBD 50 MASTHEAD + RANKED LEADERBOARD ── */}
+            <div style={{ display: "flex", flexDirection: "column", gap: 10, minWidth: 0 }}>
+              {/* Deep Navy Masthead Block */}
+              <div
+                style={{
+                  background: P.mastheadBg,
+                  color: P.mastheadText,
+                  padding: "16px 14px",
+                  borderRadius: paperMode ? 2 : 8,
+                  textAlign: "center",
+                }}
+              >
+                <div
+                  style={{
+                    fontFamily: P.serif,
+                    fontSize: 34,
+                    fontWeight: 900,
+                    letterSpacing: 1.5,
+                    lineHeight: 1.0,
+                  }}
+                >
+                  THEMEPULSE
+                </div>
+                <div
+                  style={{
+                    fontFamily: P.serif,
+                    fontSize: 44,
+                    fontWeight: 900,
+                    lineHeight: 0.98,
+                    marginTop: 2,
+                  }}
+                >
+                  50
+                </div>
+                <div
+                  style={{
+                    marginTop: 6,
+                    fontSize: 10,
+                    letterSpacing: 1.1,
+                    textTransform: "uppercase",
+                    color: P.mastheadSub,
+                    fontFamily: MONO,
+                  }}
+                >
+                  {SCREEN_MODES.find((m) => m.id === screenMode)?.label.replace(/^[^\w★]+/, "")}
+                  {themeFilter ? ` · ${themeFilter}` : ""}
+                  {at ? " · LIVE" : ""}
+                </div>
+              </div>
+
+              {/* Ranked Companies Table (1–15 / 16–30) */}
+              <div>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "baseline",
+                    borderBottom: `2px solid ${P.ruleStrong}`,
+                    paddingBottom: 3,
+                    marginBottom: 2,
+                  }}
+                >
+                  <span style={{ fontSize: 10, fontWeight: 900, letterSpacing: 0.8, textTransform: "uppercase", color: P.ink }}>
+                    COMPANIES {pageStart + 1}–{pageStart + pageCards.length}
+                  </span>
+                  <span style={{ fontSize: 9.5, fontFamily: MONO, color: P.inkMuted }}>
+                    {filteredRanked.length} matched
+                  </span>
+                </div>
+
+                <div style={{ overflowX: "auto" }}>
+                  <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 10.5 }}>
+                    <thead>
+                      <tr style={{ borderBottom: `1px solid ${P.ruleStrong}`, color: P.inkMuted, fontSize: 8.5, textTransform: "uppercase" }}>
+                        <th style={{ textAlign: "left", padding: "3px 2px" }}>Rk</th>
+                        <th style={{ textAlign: "left", padding: "3px 3px" }}>Company</th>
+                        <th style={{ textAlign: "right", padding: "3px 3px" }}>Price</th>
+                        <th style={{ textAlign: "right", padding: "3px 3px" }}>A+</th>
+                        <th style={{ textAlign: "right", padding: "3px 3px" }}>EPS</th>
+                        <th style={{ textAlign: "right", padding: "3px 3px" }}>RS</th>
+                        <th style={{ textAlign: "right", padding: "3px 3px" }}>Qtr EPS</th>
+                        <th style={{ textAlign: "right", padding: "3px 2px" }}>Sales</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {pageCards.map((c) => {
+                        const selected = chartTicker === c.ticker;
+                        return (
+                          <tr
+                            key={c.ticker}
+                            data-nav={c.ticker}
+                            onClick={() => selectTicker(c.ticker)}
+                            style={{
+                              cursor: "pointer",
+                              borderBottom: `1px solid ${P.rule}`,
+                              background: selected ? P.selectedBg : "transparent",
+                            }}
+                          >
+                            <td
+                              style={{
+                                padding: "4px 2px",
+                                fontFamily: P.serif,
+                                fontSize: 15,
+                                fontWeight: 700,
+                                color: P.inkDim,
+                                verticalAlign: "top",
+                                width: 22,
+                              }}
+                            >
+                              {c.rank}
+                            </td>
+                            <td style={{ padding: "4px 3px", verticalAlign: "top", minWidth: 118 }}>
+                              <div style={{ display: "flex", alignItems: "center", gap: 3, lineHeight: 1.2 }}>
+                                {c.isIpo5y && (
+                                  <span title="IPO within past 5 years" style={{ fontSize: 9, color: P.accent }}>▸</span>
+                                )}
+                                <strong style={{ color: P.ink, fontSize: 10.5 }}>
+                                  {c.company.length > 20 ? `${c.company.slice(0, 19)}…` : c.company}
+                                </strong>
+                                <span style={{ fontFamily: MONO, fontSize: 9.5, color: P.inkMuted, fontWeight: 700 }}>
+                                  {c.ticker}
+                                </span>
+                              </div>
+                              <div style={{ fontSize: 9.2, color: P.inkMuted, lineHeight: 1.25, marginTop: 1 }}>
+                                {c.blurb}
+                              </div>
+                            </td>
+                            <td style={{ padding: "4px 3px", textAlign: "right", fontFamily: MONO, verticalAlign: "top", whiteSpace: "nowrap" }}>
+                              <div style={{ fontWeight: 700, color: P.ink }}>{c.price != null ? c.price.toFixed(2) : "—"}</div>
+                              <div style={{ fontSize: 8.8, color: pctColor(c.chg), fontWeight: 700 }}>{fmtChg(c.chg)}</div>
+                            </td>
+                            <td style={{ padding: "4px 3px", textAlign: "right", fontFamily: MONO, fontWeight: 800, color: gradeColor(c.grade), verticalAlign: "top" }}>
+                              {c.aPlusScore}
+                            </td>
+                            <td style={{ padding: "4px 3px", textAlign: "right", fontFamily: MONO, color: P.ink, verticalAlign: "top" }}>
+                              {c.epsRating ?? "—"}
+                            </td>
+                            <td style={{ padding: "4px 3px", textAlign: "right", fontFamily: MONO, fontWeight: 700, color: (c.rsRank ?? 0) >= 90 ? P.green : P.ink, verticalAlign: "top" }}>
+                              {c.rsRank ?? "—"}
+                            </td>
+                            <td style={{ padding: "4px 3px", textAlign: "right", fontFamily: MONO, color: pctColor(c.lastQtrEps), verticalAlign: "top" }}>
+                              {fmtSignedPct(c.lastQtrEps)}
+                            </td>
+                            <td style={{ padding: "4px 2px", textAlign: "right", fontFamily: MONO, color: pctColor(c.lastQtrSales), verticalAlign: "top" }}>
+                              {fmtSignedPct(c.lastQtrSales)}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Compact IBD Legend Box */}
+              <div
+                style={{
+                  borderTop: `2px solid ${P.ruleStrong}`,
+                  paddingTop: 7,
+                  fontSize: 10,
+                  color: P.inkDim,
+                  lineHeight: 1.45,
+                }}
+              >
+                <div style={{ fontFamily: P.serif, fontWeight: 800, fontSize: 12, color: P.ink, marginBottom: 3 }}>
+                  How To Scan ThemePulse 50
+                </div>
+                Ranked descending by <strong>A+ Setup Score</strong> (live ADR-Thrust, CR%, RS, EMA Stack, Freshness, Pocket Pivots &amp; Theme Cluster).{" "}
+                <strong>▸</strong> marks IPOs within 5 years.{" "}
+                {timeframe === "1wk"
+                  ? "Weekly bars show 10-week (red) & 40-week (dashed) MAs."
+                  : "Daily bars show 21-day EMA (blue) & 50-day SMA (red)."}{" "}
+                Click any card or row to open interactive ATR stop lines &amp; Risk/Shares sizing.
+              </div>
+            </div>
+
+            {/* ── RIGHT COLUMN: 3×5 MINI-CHART GRID ── */}
+            <div style={{ minWidth: 0 }}>
+              {/* Classic Newspaper Banner */}
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "baseline",
+                  flexWrap: "wrap",
+                  gap: 8,
+                  borderBottom: `2.5px solid ${P.ruleStrong}`,
+                  paddingBottom: 5,
+                  marginBottom: 10,
+                }}
+              >
+                <div
+                  style={{
+                    fontFamily: P.serif,
+                    fontSize: 24,
+                    fontWeight: 900,
+                    letterSpacing: 1.2,
+                    color: P.ink,
+                    lineHeight: 1.0,
+                  }}
+                >
+                  THEMEPULSE {timeframe === "1wk" ? "WEEKLY" : "DAILY"}
+                </div>
+                <div style={{ fontFamily: MONO, fontSize: 10, color: P.inkMuted, letterSpacing: 0.4 }}>
+                  {formatWeekBanner()} · {timeframe === "1wk" ? "10w Red · 40w Dashed" : "21e Blue · 50d Red"}
+                </div>
+              </div>
+
+              {/* 3-Column Mini-Chart Grid */}
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: chartOpen
+                    ? "repeat(auto-fill, minmax(245px, 1fr))"
+                    : "repeat(auto-fill, minmax(265px, 1fr))",
+                  gap: 10,
+                }}
+              >
+                {pageCards.map((c) => {
+                  const ck = `${timeframe}:${c.ticker}`;
+                  const bars = barsMap[ck] || null;
+                  const selected = chartTicker === c.ticker;
+                  const erSoon = c.earningsDays != null && c.earningsDays >= 0 && c.earningsDays <= 7;
+                  return (
+                    <div
+                      key={c.ticker}
+                      onClick={() => selectTicker(c.ticker)}
+                      style={{
+                        background: selected ? P.selectedBg : P.cardBg,
+                        border: `1px solid ${selected ? P.selectedBorder : P.rule}`,
+                        borderTop: `2px solid ${selected ? P.selectedBorder : P.ruleStrong}`,
+                        borderRadius: paperMode ? 2 : 6,
+                        padding: "7px 8px 6px",
+                        cursor: "pointer",
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: 4,
+                        transition: "border-color 120ms ease",
+                      }}
+                    >
+                      {/* Row 1: Rank # + Company + Ticker + Grp Rank + Price */}
+                      <div style={{ display: "flex", alignItems: "flex-start", gap: 6 }}>
+                        <span
+                          style={{
+                            fontFamily: P.serif,
+                            fontSize: 22,
+                            fontWeight: 900,
+                            lineHeight: 0.92,
+                            color: P.ink,
+                            minWidth: 16,
+                          }}
+                        >
+                          {c.rank}
+                        </span>
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 4 }}>
+                            <div style={{ display: "flex", alignItems: "baseline", gap: 4, minWidth: 0, overflow: "hidden" }}>
+                              <FlagButton t={c.ticker} A={A} />
+                              <span
+                                style={{
+                                  fontWeight: 800,
+                                  fontSize: 11.5,
+                                  color: P.ink,
+                                  overflow: "hidden",
+                                  textOverflow: "ellipsis",
+                                  whiteSpace: "nowrap",
+                                }}
+                                title={c.company}
+                              >
+                                {c.company}
+                              </span>
+                              <span style={{ fontFamily: MONO, fontSize: 10, fontWeight: 700, color: P.inkMuted, flexShrink: 0 }}>
+                                {c.ticker}
+                              </span>
+                            </div>
+                            <div style={{ fontFamily: MONO, fontSize: 11, fontWeight: 800, color: P.ink, whiteSpace: "nowrap", flexShrink: 0 }}>
+                              {fmtPrice(c.price)}
+                            </div>
+                          </div>
+
+                          {/* Row 2: Shares · A+ Grade · EPS · RS · Grp · Chg% */}
+                          <div
+                            style={{
+                              display: "flex",
+                              justifyContent: "space-between",
+                              alignItems: "baseline",
+                              gap: 4,
+                              fontFamily: MONO,
+                              fontSize: 9,
+                              color: P.inkDim,
+                              marginTop: 1,
+                              flexWrap: "wrap",
+                            }}
+                          >
+                            <span>
+                              {c.sharesFloat ? `${c.sharesFloat} Shs · ` : ""}
+                              <strong style={{ color: gradeColor(c.grade) }}>{c.grade} {c.aPlusScore}</strong>
+                              {" · "}EPS <strong>{c.epsRating ?? "—"}</strong>
+                              {" · "}RS <strong>{c.rsRank ?? "—"}</strong>
+                              {c.roePct != null ? ` · ROE ${c.roePct}` : ""}
+                            </span>
+                            <span style={{ display: "inline-flex", gap: 4, fontWeight: 700 }}>
+                              {c.grpRank != null && <span style={{ color: P.inkMuted }}>Grp{c.grpRank}</span>}
+                              <span style={{ color: pctColor(c.chg) }}>{fmtChg(c.chg)}</span>
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* 1-line Theme · Layer blurb */}
+                      <div
+                        style={{
+                          fontSize: 9.5,
+                          color: P.inkMuted,
+                          whiteSpace: "nowrap",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          borderBottom: `1px solid ${P.rule}`,
+                          paddingBottom: 3,
+                        }}
+                        title={c.blurb}
+                      >
+                        {c.blurb}
+                      </div>
+
+                      {/* Compact 3-Row IBD Fundamentals Band */}
+                      <div
+                        style={{
+                          display: "grid",
+                          gridTemplateColumns: "1fr 1fr 1fr",
+                          gap: "1px 4px",
+                          fontSize: 8.8,
+                          fontFamily: MONO,
+                          color: P.inkDim,
+                          lineHeight: 1.3,
+                        }}
+                      >
+                        <span>Ann EPS <strong style={{ color: pctColor(c.annEps) }}>{fmtSignedPct(c.annEps)}</strong></span>
+                        <span>Avg Vol <strong style={{ color: P.ink }}>{c.avgVol || "—"}</strong></span>
+                        <span style={{ textAlign: "right" }}>$Vol <strong style={{ color: P.ink }}>{c.avgDollarVol || "—"}</strong></span>
+
+                        <span>Last Q <strong style={{ color: pctColor(c.lastQtrEps) }}>{fmtSignedPct(c.lastQtrEps)}</strong></span>
+                        <span>Prior Q <strong style={{ color: pctColor(c.priorQtrEps) }}>{fmtSignedPct(c.priorQtrEps)}</strong></span>
+                        <span style={{ textAlign: "right" }}>Sales <strong style={{ color: pctColor(c.lastQtrSales) }}>{fmtSignedPct(c.lastQtrSales)}</strong></span>
+
+                        <span style={{ gridColumn: "1 / 3" }}>
+                          {c.qtrsAbove15 != null ? `${c.qtrsAbove15} Qtrs EPS ≥15%` : `ADR ${c.adr != null ? `${c.adr.toFixed(1)}%` : "—"}`}
+                          {c.adr != null && c.qtrsAbove15 != null ? ` · ADR ${c.adr.toFixed(1)}%` : ""}
+                        </span>
+                        <span
+                          style={{
+                            textAlign: "right",
+                            fontWeight: erSoon ? 800 : 600,
+                            color: erSoon ? P.amber : P.inkMuted,
+                          }}
+                        >
+                          {c.dueLabel || ""}
+                        </span>
+                      </div>
+
+                      {/* Mini OHLC + MA + Volume SVG */}
+                      <IbdMiniChartSVG
+                        bars={bars}
+                        loading={loadingBars && !bars}
+                        isWeekly={timeframe === "1wk"}
+                        paper={paperMode}
+                        A={A}
+                        accDis={c.accDis}
+                        ppCount={c.ppCount}
+                        zvr={c.zvr}
+                      />
+
+                      {/* Actionable 1-line IBD Technical Caption */}
+                      <div
+                        style={{
+                          fontSize: 10,
+                          fontWeight: 700,
+                          color: P.ink,
+                          lineHeight: 1.3,
+                          borderTop: `1px solid ${P.rule}`,
+                          paddingTop: 3,
+                        }}
+                      >
+                        {c.caption}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

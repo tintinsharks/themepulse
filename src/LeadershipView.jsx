@@ -50,6 +50,7 @@ function lazyWithReload(load) {
   );
 }
 const BriefPanel = lazyWithReload(() => import("./lead/Brief.jsx"));
+const IbdSheetPanel = lazyWithReload(() => import("./lead/IbdSheetView.jsx"));
 const QqqPanel = lazyWithReload(() => import("./lead/QqqPanel.jsx"));
 const ScannerPanel = lazyWithReload(() => import("./lead/Scanner.jsx"));
 const OptionsPanel = lazyWithReload(() => import("./lead/OptionsPanel.jsx"));
@@ -97,6 +98,7 @@ export default function LeadershipView({
   const epsMap = useMemo(() => withEpsRating(stockMapIn), [stockMapIn]);
   const liveRs = useLiveRS(epsMap);
   const stockMap = liveRs.map;
+  const [ibdChartOpen, setIbdChartOpen] = useState(false);
 
   // ↑/↓ steps through visible table rows and loads each ticker in the chart.
   // Tracks the last-interacted table so pressing ↑/↓ in Breakouts & Intraday Volume Movers
@@ -556,7 +558,7 @@ export default function LeadershipView({
             .tp-hide-sm { display: none; }
           }
         `}</style>
-        {chartSlot && (
+        {Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen) && (
           <div
             className="tp-split-presets"
             style={{
@@ -636,14 +638,14 @@ export default function LeadershipView({
           ref={splitRowRef}
           style={{
             display: "flex",
-            gap: chartSlot ? 0 : 10,
+            gap: Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen) ? 0 : 10,
             alignItems: "flex-start",
           }}
           className="tp-lead-row"
         >
           <div
             style={{
-              flex: chartSlot ? `0 0 calc(${splitPct}% - 6px)` : "1 1 auto",
+              flex: Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen) ? `0 0 calc(${splitPct}% - 6px)` : "1 1 auto",
               minWidth: 0,
               pointerEvents: draggingSplit ? "none" : undefined,
             }}
@@ -674,7 +676,18 @@ export default function LeadershipView({
                 />
               </Card>
             )}
-            {view === "scanner" ? (
+            {view === "ibd" ? (
+              <IbdSheetPanel
+                A={A}
+                stockMap={stockMapX}
+                tickerLayer={tickerLayer}
+                tiers={tiers}
+                onTicker={onTickerClick}
+                chartTicker={chartTicker}
+                chartOpen={ibdChartOpen}
+                onToggleChart={setIbdChartOpen}
+              />
+            ) : view === "scanner" ? (
               <ScannerPanel
                 A={A}
                 stockMap={stockMapX}
@@ -739,7 +752,7 @@ export default function LeadershipView({
               />
             )}
           </div>
-          {chartSlot && (
+          {Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen) && (
             <div
               role="separator"
               aria-orientation="vertical"
@@ -758,7 +771,7 @@ export default function LeadershipView({
               <span className="tp-split-rail" />
             </div>
           )}
-          {chartSlot && (
+          {Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen) && (
             <div
               style={{
                 flex: `0 0 calc(${100 - splitPct}% - 6px)`,
