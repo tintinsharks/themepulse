@@ -74,6 +74,19 @@ test("buildWhyPrompt embeds macro tape, clusters, and JSON schema rules", () => 
   assert.match(prompt, /CRWD \(A\+ 88/);
   assert.match(prompt, /ER in 4d/);
   assert.match(prompt, /"macroTakeaway"/);
+
+  const ibdPrompt = buildWhyPrompt({
+    date: "2026-04-20",
+    session: "intraday",
+    clusters: SAMPLE_CLUSTERS,
+    pageMovers: [
+      { ticker: "STGW", company: "Stagwell Inc.", theme: "Internet", layer: "Adtech", chg: 3.6, zvr: 1.5, rs: 97 },
+      { ticker: "OKTA", company: "Okta", theme: "Cyber", layer: "Identity", chg: 2.8, zvr: 1.1, rs: 97, earningsDays: 2 },
+    ],
+  });
+  assert.match(ibdPrompt, /ThemePulse 50 Page Movers/);
+  assert.match(ibdPrompt, /STGW \(Stagwell Inc\./);
+  assert.match(ibdPrompt, /"movers"/);
 });
 
 test("extractGroundingSources dedupes URLs, strips non-http links, and extracts hostnames", () => {
@@ -109,6 +122,10 @@ test("parseGeminiWhyResponse strips markdown fences, aligns theme names, and nor
                   { ticker: "crwd", kind: "leader", note: "A+ institutional breakout on 2.3x vol." },
                   { ticker: "APP", kind: "risk", note: "Approaching earnings next week — manage size." },
                 ],
+                movers: {
+                  crwd: "Cloud endpoint leader rallying on raised enterprise ARR outlook.",
+                  APP: "AI adtech platform breaking out on strong digital ad checks.",
+                },
               }) + "\n```",
             },
           ],
@@ -131,6 +148,8 @@ test("parseGeminiWhyResponse strips markdown fences, aligns theme names, and nor
   assert.equal(out.standouts[0].ticker, "CRWD");
   assert.equal(out.standouts[0].kind, "leader");
   assert.equal(out.standouts[1].kind, "risk");
+  assert.equal(out.movers.CRWD, "Cloud endpoint leader rallying on raised enterprise ARR outlook.");
+  assert.equal(out.movers.APP, "AI adtech platform breaking out on strong digital ad checks.");
   assert.equal(out.sources[0].host, "barrons.com");
 });
 

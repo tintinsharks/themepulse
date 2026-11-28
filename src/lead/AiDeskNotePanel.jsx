@@ -23,6 +23,7 @@ export default function AiDeskNotePanel({
   error,
   updatedAt,
   compact = false,
+  paper = false,
   clustersMeta = null,
   onTicker,
   onThemeClick,
@@ -31,6 +32,40 @@ export default function AiDeskNotePanel({
   onClose,
 }) {
   if (!loading && !error && !data) return null;
+
+  const T = paper
+    ? {
+        bg: "#ffffff",
+        cardBg: "#f9f8f4",
+        hoverBg: "#eff6ff",
+        border: "#cbd5e1",
+        panelBorder: "#0a3970",
+        panelBg: "#f8fafc",
+        text: "#0f172a",
+        textDim: "#334155",
+        textMuted: "#64748b",
+        accent: "#0a3970",
+        cyan: "#0369a1",
+        green: "#15803d",
+        red: "#b91c1c",
+        amber: "#b45309",
+      }
+    : {
+        bg: A.bg,
+        cardBg: A.bgCard,
+        hoverBg: A.bgHover,
+        border: A.border,
+        panelBorder: "rgba(168,85,247,0.34)",
+        panelBg: "linear-gradient(135deg, rgba(168,85,247,0.08) 0%, rgba(56,189,248,0.05) 100%)",
+        text: A.text,
+        textDim: A.textDim,
+        textMuted: A.textMuted,
+        accent: "#c084fc",
+        cyan: A.cyan,
+        green: A.green,
+        red: A.red,
+        amber: "#f59e0b",
+      };
 
   const metaByTheme = new Map();
   if (Array.isArray(clustersMeta)) {
@@ -44,29 +79,29 @@ export default function AiDeskNotePanel({
       style={{
         marginBottom: 10,
         padding: "10px 12px",
-        borderRadius: 8,
-        background: "linear-gradient(135deg, rgba(168,85,247,0.08) 0%, rgba(56,189,248,0.05) 100%)",
-        border: "1px solid rgba(168,85,247,0.34)",
+        borderRadius: paper ? 4 : 8,
+        background: T.panelBg,
+        border: `1px solid ${T.panelBorder}`,
       }}
     >
       {/* Header strip */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap", marginBottom: data || error ? 7 : 0 }}>
         <div style={{ display: "inline-flex", alignItems: "center", gap: 7, flexWrap: "wrap" }}>
-          <span style={{ fontSize: 11, fontWeight: 800, color: "#c084fc", letterSpacing: 0.2 }}>
+          <span style={{ fontSize: 11, fontWeight: 800, color: T.accent, letterSpacing: 0.2 }}>
             ✨ AI Desk Note
           </span>
           {data?.model && (
-            <span style={{ fontFamily: MONO, fontSize: 9.5, color: A.textMuted }}>
+            <span style={{ fontFamily: MONO, fontSize: 9.5, color: T.textMuted }}>
               {data.model} · {data.grounded === false ? "Live headline synthesis" : "Google Search grounded"}
             </span>
           )}
           {updatedAt && !loading && (
-            <span style={{ fontFamily: MONO, fontSize: 9.5, color: A.textMuted }}>
+            <span style={{ fontFamily: MONO, fontSize: 9.5, color: T.textMuted }}>
               · {formatAge(updatedAt)}{data?.cached ? " (cached)" : ""}
             </span>
           )}
           {loading && (
-            <span style={{ fontFamily: MONO, fontSize: 10.5, color: A.cyan }}>
+            <span style={{ fontFamily: MONO, fontSize: 10.5, color: T.cyan }}>
               Searching live news &amp; catalysts…
             </span>
           )}
@@ -80,8 +115,8 @@ export default function AiDeskNotePanel({
               title="Force fresh Gemini web-grounded search (bypasses 30m cache)"
               style={{
                 background: "transparent",
-                border: `1px solid ${A.border}`,
-                color: loading ? A.textMuted : A.textDim,
+                border: `1px solid ${T.border}`,
+                color: loading ? T.textMuted : T.textDim,
                 borderRadius: 5,
                 padding: "2px 7px",
                 fontSize: 10,
@@ -100,7 +135,7 @@ export default function AiDeskNotePanel({
               style={{
                 background: "none",
                 border: "none",
-                color: A.textMuted,
+                color: T.textMuted,
                 cursor: "pointer",
                 fontSize: 12,
                 padding: "0 4px",
@@ -116,7 +151,7 @@ export default function AiDeskNotePanel({
         <div
           style={{
             fontSize: 11,
-            color: "#fbbf24",
+            color: T.amber,
             background: "rgba(251,191,36,0.08)",
             border: "1px solid rgba(251,191,36,0.3)",
             borderRadius: 6,
@@ -132,8 +167,8 @@ export default function AiDeskNotePanel({
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           {/* 1. Macro Rotation Takeaway */}
           {data.macroTakeaway && (
-            <div style={{ fontSize: 12, color: A.text, lineHeight: 1.45 }}>
-              <strong style={{ color: A.cyan, fontSize: 10.5, fontFamily: MONO, letterSpacing: 0.3, marginRight: 6 }}>
+            <div style={{ fontSize: 12, color: T.text, lineHeight: 1.45 }}>
+              <strong style={{ color: T.cyan, fontSize: 10.5, fontFamily: MONO, letterSpacing: 0.3, marginRight: 6 }}>
                 MACRO:
               </strong>
               {data.macroTakeaway}
@@ -151,23 +186,23 @@ export default function AiDeskNotePanel({
                     key={t.theme}
                     style={{
                       padding: "7px 9px",
-                      borderRadius: 7,
-                      background: focused ? A.bgHover : A.bg,
-                      border: `1px solid ${focused ? A.cyan : A.border}`,
-                      borderLeft: `3px solid ${meta?.aPlusCount > 0 ? A.green : "#c084fc"}`,
+                      borderRadius: paper ? 4 : 7,
+                      background: focused ? T.hoverBg : T.bg,
+                      border: `1px solid ${focused ? T.cyan : T.border}`,
+                      borderLeft: `3px solid ${meta?.aPlusCount > 0 ? T.green : T.accent}`,
                     }}
                   >
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 6 }}>
                       <button
                         type="button"
                         onClick={() => onThemeClick && onThemeClick(t.theme)}
-                        title={onThemeClick ? `Click to filter table to ${t.theme}` : undefined}
+                        title={onThemeClick ? `Click to filter sheet to ${t.theme}` : undefined}
                         style={{
                           background: "none",
                           border: "none",
                           padding: 0,
                           cursor: onThemeClick ? "pointer" : "default",
-                          color: A.text,
+                          color: T.text,
                           fontWeight: 800,
                           fontSize: 11.5,
                           display: "inline-flex",
@@ -177,18 +212,18 @@ export default function AiDeskNotePanel({
                       >
                         <span>{t.theme}</span>
                         {meta?.count != null && (
-                          <span style={{ fontFamily: MONO, fontSize: 10, color: A.textMuted, fontWeight: 700 }}>
+                          <span style={{ fontFamily: MONO, fontSize: 10, color: T.textMuted, fontWeight: 700 }}>
                             {meta.count} {meta.count === 1 ? "name" : "names"}
                           </span>
                         )}
                       </button>
                       {meta?.avgChg != null && (
-                        <span style={{ fontFamily: MONO, fontSize: 10, fontWeight: 700, color: meta.avgChg >= 0 ? A.green : A.red }}>
+                        <span style={{ fontFamily: MONO, fontSize: 10, fontWeight: 700, color: meta.avgChg >= 0 ? T.green : T.red }}>
                           avg {meta.avgChg > 0 ? "+" : ""}{meta.avgChg.toFixed(1)}%
                         </span>
                       )}
                     </div>
-                    <div style={{ fontSize: 11, color: A.textDim, lineHeight: 1.45, marginTop: 3 }}>
+                    <div style={{ fontSize: 11, color: T.textDim, lineHeight: 1.45, marginTop: 3 }}>
                       {t.why}
                     </div>
                     {meta?.topTickers?.length > 0 && (
@@ -199,18 +234,18 @@ export default function AiDeskNotePanel({
                             type="button"
                             onClick={() => onTicker && onTicker(tk.ticker)}
                             style={{
-                              background: A.bgCard,
-                              border: `1px solid ${A.border}`,
+                              background: T.cardBg,
+                              border: `1px solid ${T.border}`,
                               borderRadius: 4,
                               padding: "1px 5px",
                               fontFamily: MONO,
                               fontSize: 9.5,
-                              color: A.text,
+                              color: T.text,
                               cursor: onTicker ? "pointer" : "default",
                             }}
                           >
                             <strong>{tk.ticker}</strong>{" "}
-                            <span style={{ color: tk.grade === "A+" ? A.green : tk.grade === "A" ? A.cyan : "#f59e0b", fontWeight: 700 }}>
+                            <span style={{ color: tk.grade === "A+" ? T.green : tk.grade === "A" ? T.cyan : T.amber, fontWeight: 700 }}>
                               {tk.grade}
                             </span>
                           </button>
@@ -228,7 +263,7 @@ export default function AiDeskNotePanel({
             <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
               {data.standouts.map((s, idx) => {
                 const isRisk = s.kind === "risk";
-                const accent = isRisk ? "#f59e0b" : A.green;
+                const accent = isRisk ? T.amber : T.green;
                 return (
                   <div
                     key={`${s.ticker}-${idx}`}
@@ -265,14 +300,14 @@ export default function AiDeskNotePanel({
                         fontFamily: MONO,
                         fontWeight: 800,
                         fontSize: 11.5,
-                        color: A.text,
+                        color: T.text,
                         cursor: onTicker ? "pointer" : "default",
                         flexShrink: 0,
                       }}
                     >
                       {s.ticker}
                     </button>
-                    <span style={{ color: A.textDim }}>{s.note}</span>
+                    <span style={{ color: T.textDim }}>{s.note}</span>
                   </div>
                 );
               })}
@@ -281,8 +316,8 @@ export default function AiDeskNotePanel({
 
           {/* 4. Grounded Web Sources */}
           {Array.isArray(data.sources) && data.sources.length > 0 && (
-            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 5, paddingTop: 4, borderTop: `1px solid ${A.border}` }}>
-              <span style={{ fontSize: 9.5, fontFamily: MONO, fontWeight: 700, color: A.textMuted }}>
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 5, paddingTop: 4, borderTop: `1px solid ${T.border}` }}>
+              <span style={{ fontSize: 9.5, fontFamily: MONO, fontWeight: 700, color: T.textMuted }}>
                 SOURCES:
               </span>
               {data.sources.slice(0, 6).map((src, i) => {
@@ -297,9 +332,9 @@ export default function AiDeskNotePanel({
                     title={src.title || href}
                     style={{
                       fontSize: 10,
-                      color: A.cyan,
-                      background: A.bg,
-                      border: `1px solid ${A.border}`,
+                      color: T.cyan,
+                      background: T.bg,
+                      border: `1px solid ${T.border}`,
                       borderRadius: 4,
                       padding: "1px 6px",
                       textDecoration: "none",

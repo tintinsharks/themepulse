@@ -21,7 +21,13 @@ export function readBriefWhyCache(nowMs = Date.now()) {
 }
 
 export function writeBriefWhyCache(data, nowMs = Date.now()) {
-  const entry = { ts: nowMs, data };
+  const prev = readBriefWhyCache(nowMs)?.data || null;
+  const mergedMovers = {
+    ...(prev?.movers && typeof prev.movers === "object" ? prev.movers : {}),
+    ...(data?.movers && typeof data.movers === "object" ? data.movers : {}),
+  };
+  const mergedData = { ...data, movers: mergedMovers };
+  const entry = { ts: nowMs, data: mergedData };
   try {
     localStorage.setItem(BRIEF_WHY_CACHE_KEY, JSON.stringify(entry));
   } catch { /* ignore quota / private mode */ }
@@ -53,6 +59,7 @@ export function buildBriefWhyPayload({
   session = "intraday",
   macro = null,
   analysis = null,
+  pageMovers = null,
   force = false,
 } = {}) {
   const clusters = (analysis?.themeClusters || []).slice(0, 6).map((c) => ({
@@ -85,7 +92,29 @@ export function buildBriefWhyPayload({
     topHeadline: m.topHeadline || null,
   }));
 
-  return { date, session, macro, clusters, topLeaders, force: Boolean(force) };
+  const cleanPageMovers = Array.isArray(pageMovers)
+    ? pageMovers.slice(0, 15).map((m) => ({
+        ticker: m.ticker,
+        company: m.company || "",
+        theme: m.theme || "",
+        layer: m.layerName || m.layer || "",
+        chg: m.chg ?? null,
+        zvr: m.zvr ?? null,
+        rs: m.rsRank ?? m.rs ?? null,
+        earningsDays: m.earningsDays ?? null,
+        topHeadline: m.topHeadline || null,
+      })).filter((m) => m.ticker)
+    : [];
+
+  return {
+    date,
+    session,
+    macro,
+    clusters,
+    topLeaders,
+    pageMovers: cleanPageMovers,
+    force: Boolean(force),
+  };
 }
 
 export function useBriefWhy() {

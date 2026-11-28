@@ -181,14 +181,36 @@ function sanitizeLeaders(raw) {
     }));
 }
 
-export function buildCacheKey({ date = "", session = "", clusters = [] } = {}) {
+function sanitizePageMovers(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter((m) => m && typeof m.ticker === "string" && m.ticker.trim())
+    .slice(0, 15)
+    .map((m) => ({
+      ticker: String(m.ticker).toUpperCase().replace(/[^A-Z0-9.-]/g, "").slice(0, 10),
+      company: String(m.company || "").trim().slice(0, 48),
+      theme: String(m.theme || "").slice(0, 36),
+      layer: String(m.layer || "").slice(0, 44),
+      chg: Number.isFinite(Number(m.chg)) ? +Number(m.chg).toFixed(1) : null,
+      zvr: Number.isFinite(Number(m.zvr)) ? +Number(m.zvr).toFixed(1) : null,
+      rs: Number.isFinite(Number(m.rs)) ? Math.round(Number(m.rs)) : null,
+      earningsDays: Number.isFinite(Number(m.earningsDays)) ? Math.round(Number(m.earningsDays)) : null,
+      topHeadline: typeof m.topHeadline === "string" ? m.topHeadline.slice(0, 140) : null,
+    }))
+    .filter((m) => m.ticker);
+}
+
+export function buildCacheKey({ date = "", session = "", clusters = [], pageMovers = [] } = {}) {
   const sig = clusters
     .map((c) => `${c.theme}:${c.count}:${(c.topTickers || []).slice(0, 3).map((t) => t.ticker).join(",")}`)
     .join("|");
-  return `${date || "live"}::${session || "intraday"}::${sig}`;
+  const mSig = pageMovers.length
+    ? `::m:${pageMovers.map((m) => m.ticker).join(",")}`
+    : "";
+  return `${date || "live"}::${session || "intraday"}::${sig}${mSig}`;
 }
 
-export function buildWhyPrompt({ date = "", session = "intraday", macro = null, clusters = [], topLeaders = [] } = {}) {
+export function buildWhyPrompt({ date = "", session = "intraday", macro = null, clusters = [], topLeaders = [], pageMovers = [] } = {}) {
   const macroParts = [];
   if (macro && typeof macro === "object") {
     if (macro.spy != null) macroParts.push(`SPY ${macro.spy > 0 ? "+" : ""}${macro.spy}%`);
@@ -212,8 +234,16 @@ export function buildWhyPrompt({ date = "", session = "intraday", macro = null, 
     `- ${m.ticker} (${m.grade} ${m.aPlusScore ?? ""}, ${m.theme} · ${m.layer}): ${m.chg != null ? `${m.chg >= 0 ? "+" : ""}${m.chg}%` : "—"}, ${m.zvr != null ? `${m.zvr}x vol` : "—"}, CR ${m.cr ?? "—"}%, RS ${m.rs ?? "—"}${m.ppCount >= 2 ? `, PP${m.ppCount}` : ""}${m.earningsDays != null && m.earningsDays >= 0 && m.earningsDays <= 7 ? `, ER in ${m.earningsDays}d` : ""}${m.topHeadline ? ` · "${m.topHeadline}"` : ""}`
   ).join("\n");
 
+  const moverLines = pageMovers.map((m) =>
+    `- ${m.ticker} (${m.company || m.ticker} · ${m.theme}${m.layer ? ` / ${m.layer}` : ""}): ${m.chg != null ? `${m.chg >= 0 ? "+" : ""}${m.chg}%` : "—"}, ${m.zvr != null ? `${m.zvr}x vol` : "—"}, RS ${m.rs ?? "—"}${m.earningsDays != null && m.earningsDays >= 0 && m.earningsDays <= 7 ? `, ER in ${m.earningsDays}d` : ""}${m.topHeadline ? ` · "${m.topHeadline}"` : ""}`
+  ).join("\n");
+
+  const moversSchema = pageMovers.length
+    ? `,\n  "movers": {\n    "TICKER": "1 crisp IBD-50-style sentence (max 95 chars): what the company does + key growth/catalyst driver (e.g. 'Cloud identity platform gaining enterprise share; earnings in 2d.')."\n  }`
+    : "";
+
   return [
-    `You are an institutional US equity momentum trading desk analyst writing a crisp, factual briefing for ${date || "today"} (${session === "pm" ? "Post-Market Close" : "Intraday"} session).`,
+    `You are an institutional US equity momentum trading desk analyst writing a crisp, factual Investor's Business Daily style briefing for ${date || "today"} (${session === "pm" ? "Post-Market Close" : "Intraday"} session).`,
     `Use Google Search to check TODAY's and THIS WEEK's real market news, earnings reports, sector catalysts, analyst actions, and macro drivers explaining WHY these specific themes and stocks are clustering on the trader's Go-To breakout screen.`,
     macroParts.length ? `Macro tape: ${macroParts.join(" · ")}` : "",
     "",
@@ -221,6 +251,8 @@ export function buildWhyPrompt({ date = "", session = "intraday", macro = null, 
     clusterLines,
     "",
     topLeaders.length ? `Top Graded Go-To Leaders:\n${leaderLines}` : "",
+    "",
+    pageMovers.length ? `ThemePulse 50 Page Movers (provide a crisp IBD-style 1-liner for EVERY ticker below):\n${moverLines}` : "",
     "",
     "Return ONLY valid JSON (no markdown commentary outside JSON) with this exact schema:",
     `{
@@ -237,11 +269,12 @@ export function buildWhyPrompt({ date = "", session = "intraday", macro = null, 
       "kind": "leader | risk",
       "note": "1 crisp sentence: why this A+/A setup stands out OR a concrete risk/trap (e.g. imminent earnings, sympathy laggard, extended)."
     }
-  ]
+  ]${moversSchema}
 }`,
     "Rules:",
     "- Cover every theme listed in Go-To Theme Clusters using the exact same theme name string.",
     "- Include 3 standouts total (2 highest-conviction leaders + 1 key risk/trap if applicable, or 3 leaders).",
+    pageMovers.length ? `- In "movers", include an entry keyed by exact uppercase ticker for ALL ${pageMovers.length} ThemePulse 50 Page Movers listed above — written in punchy IBD 50 newspaper style (what the company does + growth/catalyst angle, <= 95 chars each).` : "",
     "- Be concrete and factual — cite specific earnings, guidance, upgrades, or macro catalysts found via search. Never invent facts; if a cluster is mostly technical breadth/rotation without a single headline, say so plainly.",
     "- Keep every field tight and scannable for an active trader.",
   ].filter(Boolean).join("\n");
@@ -333,11 +366,29 @@ export function parseGeminiWhyResponse(rawJson, expectedThemes = []) {
         .filter((s) => s.ticker)
     : [];
 
+  const movers = {};
+  if (parsed.movers && typeof parsed.movers === "object" && !Array.isArray(parsed.movers)) {
+    for (const [rawTk, rawVal] of Object.entries(parsed.movers)) {
+      const tk = String(rawTk || "").toUpperCase().replace(/[^A-Z0-9.-]/g, "").slice(0, 10);
+      const line = typeof rawVal === "string"
+        ? rawVal.trim().slice(0, 160)
+        : (typeof rawVal?.line === "string" ? rawVal.line.trim().slice(0, 160) : typeof rawVal?.note === "string" ? rawVal.note.trim().slice(0, 160) : "");
+      if (tk && line) movers[tk] = line;
+    }
+  } else if (Array.isArray(parsed.movers)) {
+    for (const item of parsed.movers) {
+      const tk = String(item?.ticker || "").toUpperCase().replace(/[^A-Z0-9.-]/g, "").slice(0, 10);
+      const line = String(item?.line || item?.note || item?.blurb || item?.summary || "").trim().slice(0, 160);
+      if (tk && line) movers[tk] = line;
+    }
+  }
+
   return {
     ok: true,
     macroTakeaway,
     themes,
     standouts,
+    movers,
     sources,
   };
 }
@@ -372,11 +423,12 @@ export default async function handler(req, res) {
   const force = Boolean(body.force);
   const clusters = sanitizeClusters(body.clusters);
   const topLeaders = sanitizeLeaders(body.topLeaders);
+  const pageMovers = sanitizePageMovers(body.pageMovers);
   if (!clusters.length) {
     return res.status(400).json({ ok: false, error: "no_clusters", message: "No Go-To theme clusters to analyze." });
   }
 
-  const cacheKey = buildCacheKey({ date, session, clusters });
+  const cacheKey = buildCacheKey({ date, session, clusters, pageMovers });
   const nowMs = Date.now();
   if (!force) {
     const hit = _cache.get(cacheKey);
@@ -388,7 +440,7 @@ export default async function handler(req, res) {
   let model = normalizeModelId(process.env.GEMINI_WHY_MODEL) || _discoveredModel || DEFAULT_MODEL;
   let grounded = true;
   let fallbackSources = [];
-  const prompt = buildWhyPrompt({ date, session, macro: body.macro || null, clusters, topLeaders });
+  const prompt = buildWhyPrompt({ date, session, macro: body.macro || null, clusters, topLeaders, pageMovers });
 
   const thinkingConfigFor = (modelId) => {
     if (/gemini-2\.5/i.test(modelId)) return { thinkingBudget: 0 };
@@ -402,7 +454,7 @@ export default async function handler(req, res) {
       contents: [{ role: "user", parts: [{ text: textPrompt }] }],
       generationConfig: {
         temperature: 0.2,
-        maxOutputTokens: 2048,
+        maxOutputTokens: 3072,
         ...(tc ? { thinkingConfig: tc } : {}),
         ...(useSearch ? {} : { responseMimeType: "application/json" }),
       },
@@ -474,6 +526,7 @@ export default async function handler(req, res) {
         macro: body.macro || null,
         clusters: enrichedClusters,
         topLeaders,
+        pageMovers,
       });
 
       resp = await callWithThinkingSafe(model, fallbackPrompt, false, ac.signal);
@@ -531,6 +584,7 @@ export default async function handler(req, res) {
       macroTakeaway: parsed.macroTakeaway,
       themes: parsed.themes,
       standouts: parsed.standouts,
+      movers: parsed.movers || {},
       sources,
     };
 

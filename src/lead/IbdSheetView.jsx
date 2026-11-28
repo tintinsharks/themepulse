@@ -10,7 +10,9 @@ import {
   useScanQuotes,
 } from "./core.jsx";
 import { authFetch } from "../utils.js";
-import { DEFAULT_GOTO_PRESET, GOTO_STORAGE_KEY, filterGoToCandidates } from "./gotoAnalysis.js";
+import { DEFAULT_GOTO_PRESET, GOTO_STORAGE_KEY, buildGoToBriefingAnalysis, filterGoToCandidates } from "./gotoAnalysis.js";
+import { buildBriefWhyPayload, useBriefWhy } from "./briefWhyClient.js";
+import AiDeskNotePanel from "./AiDeskNotePanel.jsx";
 import { evalScanHits } from "./scannerMath.js";
 import { buildIbdCardMeta, fmtSignedPct } from "./ibdSheetMath.js";
 import IbdMiniChartSVG from "./IbdMiniChartSVG.jsx";
@@ -19,6 +21,27 @@ const PAGE_SIZE = 15;
 const PAPER_STORAGE_KEY = "tp-ibd-paper-mode";
 const OHLC_CACHE_TTL_MS = 5 * 60 * 1000;
 const _ibdOhlcCache = new Map();
+const PASSTHROUGH_WHY_PRESET = {
+  catTab: "all",
+  baseFilter: "all",
+  boFilter: null,
+  only9M: false,
+  onlyOrh: false,
+  only30m: false,
+  onlyNear52w: false,
+  onlyFresh: false,
+  onlyEmaStack: false,
+  onlyPp: false,
+  minDollarVol: 0,
+  noHealth: false,
+  themeFilter: null,
+  excludedThemes: [],
+  minAdr: null,
+  minZvr: 1.0,
+  minRs: 0,
+  epsOnly: false,
+  cleanOnly: false,
+};
 
 const SCREEN_MODES = [
   { id: "goto", label: "★ Go-To Leaders", tip: "Your saved ★ Go-To screen ranked descending by A+ Setup Score" },
@@ -56,7 +79,10 @@ export default function IbdSheetView({
   A,
   stockMap = {},
   tickerLayer = {},
+  layers = [],
+  themes = [],
   tiers,
+  indexQuotes = {},
   onTicker,
   chartTicker,
   chartOpen = false,
@@ -67,6 +93,9 @@ export default function IbdSheetView({
   const [page, setPage] = useState(0);
   const [themeFilter, setThemeFilter] = useState("");
   const [sort, setSort] = useState({ k: "aPlusScore", d: -1 });
+  const { data: whyData, loading: whyLoading, error: whyError, updatedAt: whyUpdatedAt, run: runBriefWhy } = useBriefWhy();
+  const [whyOpen, setWhyOpen] = useState(true);
+  const [mq, setMq] = useState(null);
   const [paperMode, setPaperMode] = useState(() => {
     try {
       const v = localStorage.getItem(PAPER_STORAGE_KEY);
@@ -206,6 +235,67 @@ export default function IbdSheetView({
     () => sortedCards.slice(pageStart, pageStart + PAGE_SIZE),
     [sortedCards, pageStart]
   );
+
+  // Pull market quality once so Analyze Why has live VIX / 10Y / Market Gate context
+  useEffect(() => {
+    let alive = true;
+    authFetch("/api/market-quality", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (alive && d?.ok) setMq(d); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
+
+  const ibdWhyAnalysis = useMemo(() => {
+    if (!filteredRanked.length) return null;
+    return buildGoToBriefingAnalysis({
+      allScored: filteredRanked,
+      preset: PASSTHROUGH_WHY_PRESET,
+      stockMap,
+      tickerLayer,
+      layers,
+      themes,
+      maxLeaders: 12,
+      maxClusters: 6,
+    });
+  }, [filteredRanked, stockMap, tickerLayer, layers, themes]);
+
+  const missingPageMoverLines = useMemo(() => {
+    const map = whyData?.movers || {};
+    return pageCards.filter((c) => !map[c.ticker]).length;
+  }, [whyData, pageCards]);
+
+  const triggerIbdWhy = (force = false) => {
+    setWhyOpen(true);
+    const idxChg = (sym) => {
+      const q = indexQuotes?.[sym];
+      const v = q?.change ?? q?.changePercent ?? null;
+      return typeof v === "number" && Number.isFinite(v) ? +v.toFixed(2) : null;
+    };
+    const vixPx = mq?.macro?.vix?.price ?? mq?.quotes?.VIX?.price ?? null;
+    const tnxPx = mq?.macro?.tnx?.price ?? mq?.quotes?.TNX?.price ?? null;
+    const macro = {
+      spy: idxChg("SPY"),
+      qqq: idxChg("QQQ"),
+      iwm: idxChg("IWM"),
+      vix: typeof vixPx === "number" ? +vixPx.toFixed(2) : null,
+      us10y: typeof tnxPx === "number" ? +tnxPx.toFixed(2) : null,
+      decision: mq?.decision || null,
+      score: typeof mq?.score === "number" ? Math.round(mq.score) : null,
+    };
+    const pageMovers = pageCards.map((c) => ({
+      ...c,
+      topHeadline: stockMap?.[c.ticker]?._newsPipe?.[0]?.title || stockMap?.[c.ticker]?._newsPipe?.[0]?.headline || null,
+    }));
+    runBriefWhy(buildBriefWhyPayload({
+      date: new Date().toISOString().slice(0, 10),
+      session: "intraday",
+      macro,
+      analysis: ibdWhyAnalysis,
+      pageMovers,
+      force,
+    }));
+  };
 
   const visibleTickersKey = useMemo(
     () => pageCards.map((c) => c.ticker).join(","),
@@ -471,8 +561,47 @@ export default function IbdSheetView({
           })}
         </div>
 
-        {/* Right controls: Paper Mode, Chart Drawer toggle, Copy 15, Print */}
+        {/* Right controls: Analyze Why, Paper Mode, Chart Drawer toggle, Copy 15, Print */}
         <div style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+          <button
+            type="button"
+            disabled={whyLoading || pageCards.length === 0}
+            onClick={() => {
+              if (!whyData || missingPageMoverLines > 0) {
+                triggerIbdWhy(false);
+              } else {
+                setWhyOpen((v) => !v);
+              }
+            }}
+            title={whyData
+              ? (missingPageMoverLines > 0
+                ? `Run Gemini Analyze Why to generate IBD 1-liners for Companies ${pageStart + 1}–${pageStart + pageCards.length}`
+                : (whyOpen ? "Hide AI Desk Note" : "Show cached AI Desk Note"))
+              : "Run on-demand Gemini + Google Search synthesis for themes, standouts, and IBD-style 1-liners for all 15 movers"}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 4,
+              background: whyData && whyOpen ? "rgba(168,85,247,0.22)" : "rgba(168,85,247,0.12)",
+              border: `1px solid ${whyData && whyOpen ? "#c084fc" : "rgba(168,85,247,0.5)"}`,
+              color: "#c084fc",
+              borderRadius: 6,
+              padding: "3px 9px",
+              fontSize: 11,
+              fontWeight: 700,
+              cursor: whyLoading ? "wait" : pageCards.length === 0 ? "not-allowed" : "pointer",
+              opacity: pageCards.length === 0 ? 0.5 : 1,
+              whiteSpace: "nowrap",
+            }}
+          >
+            {whyLoading
+              ? "✨ Analyzing…"
+              : !whyData
+                ? "✨ Analyze Why"
+                : missingPageMoverLines > 0
+                  ? `✨ Analyze ${pageStart + 1}–${pageStart + pageCards.length}`
+                  : (whyOpen ? "✨ AI Note ▴" : "✨ AI Note ▾")}
+          </button>
           <button
             type="button"
             onClick={togglePaper}
@@ -529,6 +658,25 @@ export default function IbdSheetView({
           </button>
         </div>
       </div>
+
+      {/* AI Desk Note (Macro Takeaway + Theme Clusters + Standouts + Sources) */}
+      {(whyOpen || whyLoading || whyError) && (
+        <AiDeskNotePanel
+          A={A}
+          data={whyData}
+          loading={whyLoading}
+          error={whyError}
+          updatedAt={whyUpdatedAt}
+          compact={false}
+          paper={paperMode}
+          clustersMeta={ibdWhyAnalysis?.themeClusters || null}
+          onTicker={selectTicker}
+          onThemeClick={(t) => { setThemeFilter((prev) => (prev === t ? "" : t)); setPage(0); }}
+          activeTheme={themeFilter}
+          onRefresh={() => triggerIbdWhy(true)}
+          onClose={() => setWhyOpen(false)}
+        />
+      )}
 
       {/* Main IBD 50 Newspaper Spread */}
       {pageCards.length === 0 ? (
@@ -695,8 +843,16 @@ export default function IbdSheetView({
                                   {c.ticker}
                                 </span>
                               </div>
-                              <div style={{ fontSize: 8.8, color: P.inkMuted, lineHeight: 1.2, marginTop: 1 }}>
-                                {c.blurb}
+                              <div
+                                style={{
+                                  fontSize: 8.8,
+                                  color: whyData?.movers?.[c.ticker] ? P.inkDim : P.inkMuted,
+                                  lineHeight: 1.25,
+                                  marginTop: 1,
+                                }}
+                                title={whyData?.movers?.[c.ticker] || c.blurb}
+                              >
+                                {whyData?.movers?.[c.ticker] || c.blurb}
                               </div>
                             </td>
                             <td style={{ padding: "4px 2px", textAlign: "right", fontFamily: MONO, fontWeight: 700, color: pctColor(c.chg), verticalAlign: "top", whiteSpace: "nowrap" }}>
@@ -889,20 +1045,29 @@ export default function IbdSheetView({
                         </div>
                       </div>
 
-                      {/* 1-line Theme · Layer blurb */}
+                      {/* 1-line IBD-style company/catalyst blurb (AI 1-liner when analyzed, Theme · Layer fallback) */}
                       <div
                         style={{
                           fontSize: 9.5,
-                          color: P.inkMuted,
-                          whiteSpace: "nowrap",
+                          color: whyData?.movers?.[c.ticker] ? P.inkDim : P.inkMuted,
+                          lineHeight: 1.3,
+                          display: "-webkit-box",
+                          WebkitLineClamp: 2,
+                          WebkitBoxOrient: "vertical",
                           overflow: "hidden",
-                          textOverflow: "ellipsis",
                           borderBottom: `1px solid ${P.rule}`,
                           paddingBottom: 3,
                         }}
-                        title={c.blurb}
+                        title={whyData?.movers?.[c.ticker] || c.blurb}
                       >
-                        {c.blurb}
+                        {whyData?.movers?.[c.ticker] ? (
+                          <>
+                            <span style={{ color: paperMode ? "#0a3970" : "#c084fc", fontWeight: 700, marginRight: 3 }}>✨</span>
+                            {whyData.movers[c.ticker]}
+                          </>
+                        ) : (
+                          c.blurb
+                        )}
                       </div>
 
                       {/* Compact 3-Row IBD Fundamentals Band */}

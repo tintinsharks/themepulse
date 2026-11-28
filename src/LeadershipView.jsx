@@ -681,7 +681,10 @@ export default function LeadershipView({
                 A={A}
                 stockMap={stockMapX}
                 tickerLayer={tickerLayer}
+                layers={layers}
+                themes={themes}
                 tiers={tiers}
+                indexQuotes={indexQuotes}
                 onTicker={onTickerClick}
                 chartTicker={chartTicker}
                 chartOpen={ibdChartOpen}
