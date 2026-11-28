@@ -9,6 +9,7 @@ import {
   isRecentIpo,
   prepareIbdChartSeries,
 } from "../src/lead/ibdSheetMath.js";
+import { getEarningsBadge } from "../src/lead/math.js";
 
 test("computeAccDisGrade grades accumulation/distribution cleanly from udv20 and pocket pivots", () => {
   assert.equal(computeAccDisGrade({ udv20: 2.3, pp_count_30d: 3 }), "A+");
@@ -50,6 +51,34 @@ test("buildIbdTechnicalCaption produces crisp IBD callouts for breakouts, extend
     { base_weeks: 6, sma20_pct: 1.5, sma50_pct: 5.0 }
   );
   assert.match(base, /6-week base near 52w high/);
+});
+
+test("getEarningsBadge classifies upcoming (<=14d) as red and recent (last 14d) as blue", () => {
+  const now = new Date("2026-11-28T12:00:00Z");
+
+  // Upcoming within 2 weeks -> upcoming (red)
+  const up = getEarningsBadge({ earnings_days: 2, earnings_display: "11/30/2026", er_timing: "AMC", last_earnings_surprise_date: "2026-08-27" }, now);
+  assert.equal(up?.kind, "upcoming");
+  assert.equal(up?.label, "ER");
+  assert.equal(up?.days, 2);
+  assert.match(up?.tip, /in 2d/);
+
+  // Reported within last 2 weeks -> recent (blue), even if stale ~estimated earnings_days is <= 14
+  const recent = getEarningsBadge({
+    earnings_days: 4,
+    earnings_display: "~12/3/2026",
+    last_earnings_surprise_date: "2026-11-24",
+    last_eps_surprise_pct: 24.03,
+  }, now);
+  assert.equal(recent?.kind, "recent");
+  assert.equal(recent?.label, "ER");
+  assert.equal(recent?.days, 4);
+  assert.match(recent?.tip, /4d ago/);
+  assert.match(recent?.tip, /\+24%/);
+
+  // Outside +/- 14d -> null
+  const far = getEarningsBadge({ earnings_days: 30, last_earnings_surprise_date: "2026-10-20" }, now);
+  assert.equal(far, null);
 });
 
 test("buildIbdCardMeta and prepareIbdChartSeries assemble full card and Daily/Weekly MAs", () => {

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   CopyTickersBtn,
+  EarningsBadge,
   FlagButton,
   MONO,
   pinReason,
@@ -842,6 +843,7 @@ export default function IbdSheetView({
                                 <span style={{ fontFamily: MONO, fontSize: 9.2, color: P.inkMuted, fontWeight: 700 }}>
                                   {c.ticker}
                                 </span>
+                                <EarningsBadge badge={c.erBadge} paper={paperMode} />
                               </div>
                               <div
                                 style={{
@@ -905,6 +907,8 @@ export default function IbdSheetView({
                 </div>
                 Ranked descending by <strong>A+ Setup Score</strong> (live ADR-Thrust, CR%, RS, EMA Stack, Freshness, Pocket Pivots &amp; Theme Cluster).{" "}
                 <strong>▸</strong> marks IPOs within 5 years.{" "}
+                <strong style={{ color: P.red }}>Red ER</strong> = earnings in next 14d ·{" "}
+                <strong style={{ color: paperMode ? "#1d4ed8" : "#60a5fa" }}>Blue ER</strong> = reported in last 14d.{" "}
                 {timeframe === "1wk"
                   ? "Weekly bars show 10-week (red) & 40-week (dashed) MAs."
                   : "Daily bars show 21-day EMA (blue) & 50-day SMA (red)."}{" "}
@@ -1010,6 +1014,7 @@ export default function IbdSheetView({
                               <span style={{ fontFamily: MONO, fontSize: 10, fontWeight: 700, color: P.inkMuted, flexShrink: 0 }}>
                                 {c.ticker}
                               </span>
+                              <EarningsBadge badge={c.erBadge} paper={paperMode} />
                             </div>
                             <div style={{ fontFamily: MONO, fontSize: 11, fontWeight: 800, color: P.ink, whiteSpace: "nowrap", flexShrink: 0 }}>
                               {fmtPrice(c.price)}

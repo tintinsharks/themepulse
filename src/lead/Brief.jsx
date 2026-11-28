@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { CONF_LABEL, Card, Delta, EPS_TIP, ExtHoursMovers, FlagButton, LayerLink, LayerMembers, MONO, StockTable, TierMark, closingRange, pinReason, scoreZangerCandidate, statusColor, td, th, useRvolProfiles, useScanQuotes, zvrFor } from "./core.jsx";
+import { CONF_LABEL, Card, Delta, EarningsBadge, EPS_TIP, ExtHoursMovers, FlagButton, LayerLink, LayerMembers, MONO, StockTable, TierMark, closingRange, pinReason, scoreZangerCandidate, statusColor, td, th, useRvolProfiles, useScanQuotes, zvrFor } from "./core.jsx";
 import { authFetch } from "../utils.js";
 import { collectBriefTickers, evalPivotStatus, filterRecentHeadlines, matchMacroLive, normalizeWrittenBrief } from "./briefLive.js";
 import { DEFAULT_GOTO_PRESET, GOTO_STORAGE_KEY, buildGoToBriefingAnalysis } from "./gotoAnalysis.js";
@@ -211,7 +211,7 @@ function WrittenBrief({ A, stockMap, tickerLayer = {}, layers = [], themes = [],
     ...(align === "right" ? { fontFamily: MONO } : {}),
   });
   const Tk = ({ t }) => (typeof t === "string" && t
-    ? <><span onClick={() => onTicker(t)} style={{ cursor: "pointer", fontFamily: MONO, fontWeight: 700, color: chartTicker === t ? A.green : A.text }}>{t}</span><TierMark t={t} /></>
+    ? <><span onClick={() => onTicker(t)} style={{ cursor: "pointer", fontFamily: MONO, fontWeight: 700, color: chartTicker === t ? A.green : A.text }}>{t}</span><TierMark t={t} /><EarningsBadge s={stockMap?.[t]} /></>
     : null);
   const Src = ({ u }) => { const h = safeUrl(u); return h ? <a href={h} target="_blank" rel="noopener noreferrer" style={{ color: A.cyan, fontSize: 10, marginLeft: 4 }}>src</a> : null; };
   const label = (b) => `${b.label || b.date || b.id}${b.session ? ` · ${SESSION_LABEL[b.session] || b.session}` : ""}`;

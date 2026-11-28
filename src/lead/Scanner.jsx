@@ -4,6 +4,7 @@ import {
   AdrFilter,
   Card,
   CopyTickersBtn,
+  EarningsBadge,
   EPS_TIP,
   FlagButton,
   LayerLink,
@@ -949,6 +950,7 @@ function ScannerPanel({
                             <FlagButton t={r.t} A={A} />
                             <span style={{ color: on ? A.green : A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span>
                             <TierMark t={r.t} />
+                            <EarningsBadge s={stockMap?.[r.t]} />
                             {r.srcTag ? (
                               <span
                                 title={r.srcTag === "P" ? "In Portfolio" : "In Watchlist"}
@@ -1108,6 +1110,7 @@ function ScannerPanel({
                         <FlagButton t={r.t} A={A} />
                         <span style={{ color: on ? A.green : A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span>
                         <TierMark t={r.t} />
+                        <EarningsBadge s={stockMap?.[r.t]} />
                         {r.tag ? <span title={r.tag === "L" ? "$10B+ scan" : "under-$10B scan"} style={{ marginLeft: 3, fontSize: 10, color: A.textMuted, fontFamily: MONO }}>{r.tag}</span> : null}
                         <RslDot tip={r.rsl} A={A} />
                       </div>

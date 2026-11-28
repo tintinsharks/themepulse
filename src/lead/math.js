@@ -954,3 +954,72 @@ export function classifyWeinsteinStageFromBars(ohlcBars, livePrice = null) {
   const tt_mask = (last200 && prev200 && last200 > prev200) ? (1 << 2) : 0;
   return classifyWeinsteinStage({ sma50_pct, sma200_pct, tt_mask });
 }
+
+/**
+ * Classify a stock's 2-week earnings window for ThemePulse ER badges:
+ * - Blue ER ("recent"): reported earnings in the last 14 days (0..14 days ago)
+ * - Red ER ("upcoming"): scheduled to report earnings within the next 14 days (0..14 days ahead)
+ * Prioritizes a verified recent report date over stale "~" estimated upcoming dates.
+ */
+export function getEarningsBadge(s, now = new Date()) {
+  if (!s || typeof s !== "object") return null;
+  const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const parseIsoDay = (str) => {
+    if (typeof str !== "string") return null;
+    const m = str.trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return null;
+    const ms = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    return Number.isFinite(ms) ? ms : null;
+  };
+
+  // 1. Check if reported within the last 14 days -> Blue ER
+  const recentCandidates = [
+    s.last_earnings_surprise_date,
+    Array.isArray(s.quarters) ? s.quarters[0]?.report_date : null,
+  ];
+  let bestPastDays = null;
+  let bestPastDate = null;
+  for (const raw of recentCandidates) {
+    const ms = parseIsoDay(raw);
+    if (ms == null) continue;
+    const ago = Math.round((todayUtc - ms) / 86400000);
+    if (ago >= 0 && ago <= 14 && (bestPastDays == null || ago < bestPastDays)) {
+      bestPastDays = ago;
+      bestPastDate = raw.slice(0, 10);
+    }
+  }
+  if (bestPastDays != null) {
+    const surp = typeof s.last_eps_surprise_pct === "number" && Number.isFinite(s.last_eps_surprise_pct)
+      ? ` · EPS surprise ${s.last_eps_surprise_pct > 0 ? "+" : ""}${Math.round(s.last_eps_surprise_pct)}%`
+      : "";
+    const when = bestPastDays === 0 ? "today" : `${bestPastDays}d ago`;
+    return {
+      kind: "recent",
+      days: bestPastDays,
+      label: "ER",
+      tip: `Reported earnings ${when} (${bestPastDate})${surp}`,
+    };
+  }
+
+  // 2. Check if scheduled within the next 14 days -> Red ER
+  const rawDays = typeof s.earnings_days === "number" && Number.isFinite(s.earnings_days)
+    ? Math.round(s.earnings_days)
+    : null;
+  if (rawDays != null && rawDays >= 0 && rawDays <= 14) {
+    const disp = typeof s.earnings_display === "string" && s.earnings_display.trim()
+      ? ` (${s.earnings_display.trim()})`
+      : "";
+    const timing = typeof s.er_timing === "string" && s.er_timing.trim()
+      ? ` ${s.er_timing.trim()}`
+      : "";
+    const when = rawDays === 0 ? "today" : `in ${rawDays}d`;
+    return {
+      kind: "upcoming",
+      days: rawDays,
+      label: "ER",
+      tip: `Upcoming earnings ${when}${disp}${timing}`,
+    };
+  }
+
+  return null;
+}

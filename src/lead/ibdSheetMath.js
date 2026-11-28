@@ -1,7 +1,7 @@
 // Pure data, fundamental, moving-average, and IBD-style technical caption helpers
 // for the ThemePulse IBD Sheet view.
 
-import { ema, sma, stockThrust } from "./math.js";
+import { ema, getEarningsBadge, sma, stockThrust } from "./math.js";
 
 /**
  * Derive an IBD-style Accumulation / Distribution grade (A+ .. E) from
@@ -204,6 +204,7 @@ export function buildIbdCardMeta({ rank, row, s = {}, layer = null, now = new Da
     qtrsAbove15: countQtrsEpsAbove15(s),
     dueLabel: formatIbdDueDate(s),
     earningsDays: typeof s.earnings_days === "number" ? s.earnings_days : null,
+    erBadge: getEarningsBadge(s, now),
     accDis: computeAccDisGrade(s),
     ppCount: row.ppCount ?? s.pp_count_30d ?? 0,
     zvr,

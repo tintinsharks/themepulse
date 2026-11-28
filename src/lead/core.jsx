@@ -21,6 +21,7 @@ import {
   closingRange,
   rsLeads,
   fmtDollarVol,
+  getEarningsBadge,
   stockThrust,
   zvrFor,
 } from "./math.js";
@@ -1072,7 +1073,7 @@ export function IntradayScan({ A, stockMap, onTicker, chartTicker, tickerLayer, 
                     boxShadow: on ? `inset 2px 0 0 ${A.green}` : "none",
                   }}
                 >
-                  <td style={td(A)}><FlagButton t={r.t} A={A} /><span style={{ color: A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span><TierMark t={r.t} /></td>
+                  <td style={td(A)}><FlagButton t={r.t} A={A} /><span style={{ color: A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span><TierMark t={r.t} /><EarningsBadge s={stockMap?.[r.t]} /></td>
                   <td style={{ ...td(A, "right"), color: A.text }}>${r.px.toFixed(2)}</td>
                   <td style={{ ...td(A, "right"), color: r.zvr >= 1.5 ? A.green : r.zvr >= 1 ? A.text : A.textMuted, fontWeight: r.zvr >= 1.5 ? 700 : 400 }}>{r.zvr == null ? "—" : r.zvr.toFixed(2)}</td>
                   <td style={{ ...td(A, "right"), color: A.green }}>{pct(r.chg, 2)}</td>
@@ -1563,7 +1564,7 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
                     boxShadow: on ? `inset 2px 0 0 ${A.green}` : "none",
                   }}
                 >
-                  <td style={td(A)}><FlagButton t={r.t} A={A} /><span style={{ color: A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span><TierMark t={r.t} /></td>
+                  <td style={td(A)}><FlagButton t={r.t} A={A} /><span style={{ color: A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span><TierMark t={r.t} /><EarningsBadge s={stockMap?.[r.t]} /></td>
                   <td style={{ ...td(A, "right"), color: r.zvr >= 1.5 ? A.green : r.zvr >= 1 ? A.text : A.textMuted, fontWeight: r.zvr >= 1.5 ? 700 : 400 }}>{r.zvr == null ? "—" : r.zvr.toFixed(2)}</td>
                   <td style={{ ...td(A, "right"), color: (r.chg ?? 0) >= 0 ? A.green : A.red }}>{pct(r.chg, 2)}</td>
                   <td style={{ ...td(A, "right"), color: r.thrust == null ? A.textMuted : r.thrust > 0 ? A.green : r.thrust < 0 ? A.red : A.textMuted, fontWeight: r.thrust != null && Math.abs(r.thrust) >= 1.5 ? 700 : 500, fontFamily: MONO }}>{r.thrust != null ? `${r.thrust > 0 ? "+" : ""}${r.thrust.toFixed(1)}` : "—"}</td>
@@ -2032,6 +2033,45 @@ export function TierMark({ t, label }) {
   );
 }
 export const RslDot = ({ tip, A }) => (tip ? <span title={tip} style={{ color: A.blue || "#3b82f6", marginLeft: 4 }}>●</span> : null);
+
+export function EarningsBadge({ s, badge: badgeIn = null, paper = false, style }) {
+  const b = badgeIn || (s ? getEarningsBadge(s) : null);
+  if (!b) return null;
+  const isUpcoming = b.kind === "upcoming";
+  const palette = paper
+    ? (isUpcoming
+      ? { bg: "#fee2e2", color: "#b91c1c", border: "#ef4444" }
+      : { bg: "#dbeafe", color: "#1d4ed8", border: "#3b82f6" })
+    : (isUpcoming
+      ? { bg: "rgba(239,68,68,0.22)", color: "#f87171", border: "rgba(239,68,68,0.6)" }
+      : { bg: "rgba(59,130,246,0.22)", color: "#60a5fa", border: "rgba(59,130,246,0.6)" });
+  return (
+    <span
+      title={b.tip}
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        marginLeft: 3,
+        padding: "0px 3.5px",
+        borderRadius: 3,
+        fontSize: 8.5,
+        fontWeight: 800,
+        fontFamily: MONO,
+        lineHeight: 1.35,
+        letterSpacing: 0.2,
+        background: palette.bg,
+        color: palette.color,
+        border: `1px solid ${palette.border}`,
+        whiteSpace: "nowrap",
+        verticalAlign: "middle",
+        flexShrink: 0,
+        ...style,
+      }}
+    >
+      {b.label}
+    </span>
+  );
+}
 
 // ── Layer members ─────────────────────────────────────────────────────────
 // Every stock in one layer, shown in the Stocks box when a layer row is

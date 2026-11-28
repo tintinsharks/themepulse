@@ -3,6 +3,7 @@ import {
   AdrFilter,
   Card,
   CopyTickersBtn,
+  EarningsBadge,
   EPS_TIP,
   ExtHoursMovers,
   FlagButton,
@@ -2539,11 +2540,7 @@ export default function ZangerBriefSection({
                             🌙
                           </span>
                         )}
-                        {m.earningsDays != null && m.earningsDays >= 0 && m.earningsDays <= 5 && (
-                          <span title={m.earningsDisplay || ""} style={{ marginLeft: 2, fontSize: 10, fontWeight: 700, fontFamily: MONO, padding: "0 3px", borderRadius: 3, background: "rgba(245,158,11,0.18)", color: "#f59e0b" }}>
-                            ER{m.earningsDays}d
-                          </span>
-                        )}
+                        <EarningsBadge s={stockMap?.[m.ticker]} />
                       </div>
                       {company && (
                         <div title={company} style={{ fontSize: 10, color: A.textMuted, maxWidth: 92, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
