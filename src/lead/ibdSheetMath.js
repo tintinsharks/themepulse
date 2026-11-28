@@ -1,7 +1,7 @@
 // Pure data, fundamental, moving-average, and IBD-style technical caption helpers
 // for the ThemePulse IBD Sheet view.
 
-import { ema, sma } from "./math.js";
+import { ema, sma, stockThrust } from "./math.js";
 
 /**
  * Derive an IBD-style Accumulation / Distribution grade (A+ .. E) from
@@ -166,12 +166,22 @@ export function buildIbdCardMeta({ rank, row, s = {}, layer = null, now = new Da
     .slice(0, 2)
     .join(" · ");
 
+  const chg = row.chg ?? s.change_pct ?? null;
+  const zvr = row.zvr ?? null;
+  const adr = row.adr ?? s.adr20 ?? s.adr_pct ?? null;
+  const fromOpen = typeof row.fromOpen === "number" && Number.isFinite(row.fromOpen) ? row.fromOpen : null;
+  const thrust = typeof row.thrust === "number" && Number.isFinite(row.thrust)
+    ? row.thrust
+    : stockThrust(chg, zvr, adr);
+
   return {
     rank,
     ticker: row.ticker,
     company: row.company || s.company || row.ticker,
     price: row.price ?? s.close ?? null,
-    chg: row.chg ?? s.change_pct ?? null,
+    chg,
+    fromOpen,
+    thrust,
     aPlusScore: row.aPlusScore ?? 0,
     grade: row.grade || "C",
     epsRating: row.eps ?? s.eps_rating ?? null,
@@ -196,8 +206,8 @@ export function buildIbdCardMeta({ rank, row, s = {}, layer = null, now = new Da
     earningsDays: typeof s.earnings_days === "number" ? s.earnings_days : null,
     accDis: computeAccDisGrade(s),
     ppCount: row.ppCount ?? s.pp_count_30d ?? 0,
-    zvr: row.zvr ?? null,
-    adr: row.adr ?? s.adr20 ?? null,
+    zvr,
+    adr,
     off52: row.off52 ?? s.off_52w_high ?? null,
     cr: row.cr ?? null,
     isIpo5y: isRecentIpo(s.ipo_date, now),

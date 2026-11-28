@@ -508,7 +508,7 @@ export default function IbdSheetView({
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: chartOpen ? "1fr" : "minmax(310px, 375px) 1fr",
+              gridTemplateColumns: chartOpen ? "1fr" : "minmax(390px, 460px) 1fr",
               gap: 16,
               alignItems: "start",
             }}
@@ -584,17 +584,20 @@ export default function IbdSheetView({
                 </div>
 
                 <div style={{ overflowX: "auto" }}>
-                  <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 10.5 }}>
+                  <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 10 }}>
                     <thead>
-                      <tr style={{ borderBottom: `1px solid ${P.ruleStrong}`, color: P.inkMuted, fontSize: 8.5, textTransform: "uppercase" }}>
+                      <tr style={{ borderBottom: `1px solid ${P.ruleStrong}`, color: P.inkMuted, fontSize: 8.2, textTransform: "uppercase" }}>
                         <th style={{ textAlign: "left", padding: "3px 2px" }}>Rk</th>
                         <th style={{ textAlign: "left", padding: "3px 3px" }}>Company</th>
-                        <th style={{ textAlign: "right", padding: "3px 3px" }}>Price</th>
-                        <th style={{ textAlign: "right", padding: "3px 3px" }}>A+</th>
-                        <th style={{ textAlign: "right", padding: "3px 3px" }}>EPS</th>
-                        <th style={{ textAlign: "right", padding: "3px 3px" }}>RS</th>
-                        <th style={{ textAlign: "right", padding: "3px 3px" }}>Qtr EPS</th>
-                        <th style={{ textAlign: "right", padding: "3px 2px" }}>Sales</th>
+                        <th style={{ textAlign: "right", padding: "3px 2px" }} title="Daily % change">Day%</th>
+                        <th style={{ textAlign: "right", padding: "3px 2px" }} title="Intraday gain/loss from today's open">Opn%</th>
+                        <th style={{ textAlign: "right", padding: "3px 2px" }} title="ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR">Thr</th>
+                        <th style={{ textAlign: "right", padding: "3px 2px" }} title="Zanger Volume Ratio vs 10d intraday volume profile">ZVR</th>
+                        <th style={{ textAlign: "right", padding: "3px 2px" }}>A+</th>
+                        <th style={{ textAlign: "right", padding: "3px 2px" }}>EPS</th>
+                        <th style={{ textAlign: "right", padding: "3px 2px" }}>RS</th>
+                        <th style={{ textAlign: "right", padding: "3px 2px" }}>Qtr</th>
+                        <th style={{ textAlign: "right", padding: "3px 2px" }}>Sls</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -615,45 +618,53 @@ export default function IbdSheetView({
                               style={{
                                 padding: "4px 2px",
                                 fontFamily: P.serif,
-                                fontSize: 15,
+                                fontSize: 14,
                                 fontWeight: 700,
                                 color: P.inkDim,
                                 verticalAlign: "top",
-                                width: 22,
+                                width: 20,
                               }}
                             >
                               {c.rank}
                             </td>
-                            <td style={{ padding: "4px 3px", verticalAlign: "top", minWidth: 118 }}>
+                            <td style={{ padding: "4px 3px", verticalAlign: "top", minWidth: 108 }}>
                               <div style={{ display: "flex", alignItems: "center", gap: 3, lineHeight: 1.2 }}>
                                 {c.isIpo5y && (
                                   <span title="IPO within past 5 years" style={{ fontSize: 9, color: P.accent }}>▸</span>
                                 )}
-                                <strong style={{ color: P.ink, fontSize: 10.5 }}>
-                                  {c.company.length > 20 ? `${c.company.slice(0, 19)}…` : c.company}
+                                <strong style={{ color: P.ink, fontSize: 10.2 }}>
+                                  {c.company.length > 16 ? `${c.company.slice(0, 15)}…` : c.company}
                                 </strong>
-                                <span style={{ fontFamily: MONO, fontSize: 9.5, color: P.inkMuted, fontWeight: 700 }}>
+                                <span style={{ fontFamily: MONO, fontSize: 9.2, color: P.inkMuted, fontWeight: 700 }}>
                                   {c.ticker}
                                 </span>
                               </div>
-                              <div style={{ fontSize: 9.2, color: P.inkMuted, lineHeight: 1.25, marginTop: 1 }}>
+                              <div style={{ fontSize: 8.8, color: P.inkMuted, lineHeight: 1.2, marginTop: 1 }}>
                                 {c.blurb}
                               </div>
                             </td>
-                            <td style={{ padding: "4px 3px", textAlign: "right", fontFamily: MONO, verticalAlign: "top", whiteSpace: "nowrap" }}>
-                              <div style={{ fontWeight: 700, color: P.ink }}>{c.price != null ? c.price.toFixed(2) : "—"}</div>
-                              <div style={{ fontSize: 8.8, color: pctColor(c.chg), fontWeight: 700 }}>{fmtChg(c.chg)}</div>
+                            <td style={{ padding: "4px 2px", textAlign: "right", fontFamily: MONO, fontWeight: 700, color: pctColor(c.chg), verticalAlign: "top", whiteSpace: "nowrap" }}>
+                              {c.chg != null ? fmtChg(c.chg) : "—"}
                             </td>
-                            <td style={{ padding: "4px 3px", textAlign: "right", fontFamily: MONO, fontWeight: 800, color: gradeColor(c.grade), verticalAlign: "top" }}>
+                            <td style={{ padding: "4px 2px", textAlign: "right", fontFamily: MONO, color: pctColor(c.fromOpen), verticalAlign: "top", whiteSpace: "nowrap" }}>
+                              {c.fromOpen != null ? fmtChg(c.fromOpen) : "—"}
+                            </td>
+                            <td style={{ padding: "4px 2px", textAlign: "right", fontFamily: MONO, fontWeight: c.thrust != null && Math.abs(c.thrust) >= 1.5 ? 800 : 600, color: pctColor(c.thrust), verticalAlign: "top", whiteSpace: "nowrap" }}>
+                              {c.thrust != null ? `${c.thrust > 0 ? "+" : ""}${c.thrust.toFixed(1)}` : "—"}
+                            </td>
+                            <td style={{ padding: "4px 2px", textAlign: "right", fontFamily: MONO, fontWeight: (c.zvr ?? 0) >= 1.5 ? 800 : 500, color: (c.zvr ?? 0) >= 2.0 ? P.amber : (c.zvr ?? 0) >= 1.5 ? P.green : P.inkDim, verticalAlign: "top", whiteSpace: "nowrap" }}>
+                              {c.zvr != null ? `${c.zvr.toFixed(1)}x` : "—"}
+                            </td>
+                            <td style={{ padding: "4px 2px", textAlign: "right", fontFamily: MONO, fontWeight: 800, color: gradeColor(c.grade), verticalAlign: "top" }}>
                               {c.aPlusScore}
                             </td>
-                            <td style={{ padding: "4px 3px", textAlign: "right", fontFamily: MONO, color: P.ink, verticalAlign: "top" }}>
+                            <td style={{ padding: "4px 2px", textAlign: "right", fontFamily: MONO, color: P.ink, verticalAlign: "top" }}>
                               {c.epsRating ?? "—"}
                             </td>
-                            <td style={{ padding: "4px 3px", textAlign: "right", fontFamily: MONO, fontWeight: 700, color: (c.rsRank ?? 0) >= 90 ? P.green : P.ink, verticalAlign: "top" }}>
+                            <td style={{ padding: "4px 2px", textAlign: "right", fontFamily: MONO, fontWeight: 700, color: (c.rsRank ?? 0) >= 90 ? P.green : P.ink, verticalAlign: "top" }}>
                               {c.rsRank ?? "—"}
                             </td>
-                            <td style={{ padding: "4px 3px", textAlign: "right", fontFamily: MONO, color: pctColor(c.lastQtrEps), verticalAlign: "top" }}>
+                            <td style={{ padding: "4px 2px", textAlign: "right", fontFamily: MONO, color: pctColor(c.lastQtrEps), verticalAlign: "top" }}>
                               {fmtSignedPct(c.lastQtrEps)}
                             </td>
                             <td style={{ padding: "4px 2px", textAlign: "right", fontFamily: MONO, color: pctColor(c.lastQtrSales), verticalAlign: "top" }}>
@@ -726,8 +737,8 @@ export default function IbdSheetView({
                 style={{
                   display: "grid",
                   gridTemplateColumns: chartOpen
-                    ? "repeat(auto-fill, minmax(245px, 1fr))"
-                    : "repeat(auto-fill, minmax(265px, 1fr))",
+                    ? "repeat(auto-fill, minmax(235px, 1fr))"
+                    : "repeat(auto-fill, minmax(240px, 1fr))",
                   gap: 10,
                 }}
               >

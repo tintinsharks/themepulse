@@ -55,7 +55,7 @@ test("buildIbdTechnicalCaption produces crisp IBD callouts for breakouts, extend
 test("buildIbdCardMeta and prepareIbdChartSeries assemble full card and Daily/Weekly MAs", () => {
   const meta = buildIbdCardMeta({
     rank: 1,
-    row: { ticker: "TENB", company: "Tenable", price: 47.21, chg: 3.4, aPlusScore: 86, grade: "A+", rs: 99, eps: 96, zvr: 1.8, adr: 4.2, off52: -1.8, ppCount: 2, theme: "Cyber", layer: "Vulnerability" },
+    row: { ticker: "TENB", company: "Tenable", price: 47.21, chg: 3.4, fromOpen: 2.1, aPlusScore: 86, grade: "A+", rs: 99, eps: 96, zvr: 1.8, adr: 4.2, off52: -1.8, ppCount: 2, theme: "Cyber", layer: "Vulnerability" },
     s: {
       shares_float: "102.4M",
       avg_volume: "3.5M",
@@ -83,6 +83,8 @@ test("buildIbdCardMeta and prepareIbdChartSeries assemble full card and Daily/We
   assert.equal(meta.isIpo5y, true);
   assert.equal(meta.qtrsAbove15, 2);
   assert.equal(meta.dueLabel, "Due 2/5");
+  assert.equal(meta.fromOpen, 2.1);
+  assert.equal(meta.thrust, 1.5);
 
   // Generate 90 synthetic daily bars
   const bars = Array.from({ length: 90 }, (_, i) => ({
