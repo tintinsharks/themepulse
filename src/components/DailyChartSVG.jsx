@@ -77,7 +77,7 @@ export function DailyChartSVG({
   guiraoResistance = null,
 }) {
   const MAX_BARS = 504; // up to 2 years daily
-  const defaultBars = isIntraday ? Math.min(ohlc?.length || 65, 65) : 252;   // 1 year daily (252 sessions) or ~5d 30m
+  const defaultBars = isIntraday ? Math.min(ohlc?.length || 65, 65) : 315;   // 15 months daily (315 sessions) or ~5d 30m
   const minVisible = isIntraday ? 15 : 30;
 
   // Visible window: endIdx is always the right edge (exclusive), visibleCount is how many bars to show
