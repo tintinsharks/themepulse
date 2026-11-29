@@ -2,6 +2,7 @@
 // for the ThemePulse IBD Sheet view.
 
 import { ema, getEarningsBadge, sma, stockThrust } from "./math.js";
+import { scoreNextLeader } from "./nextLeadersMath.js";
 
 /**
  * Derive an IBD-style Accumulation / Distribution grade (A+ .. E) from
@@ -174,6 +175,10 @@ export function buildIbdCardMeta({ rank, row, s = {}, layer = null, now = new Da
     ? row.thrust
     : stockThrust(chg, zvr, adr);
 
+  const nl = row.nlScore != null
+    ? { score: row.nlScore, tags: row.nlTags || [], tip: row.nlTip || "" }
+    : scoreNextLeader(row, s, layer, now);
+
   return {
     rank,
     ticker: row.ticker,
@@ -184,6 +189,9 @@ export function buildIbdCardMeta({ rank, row, s = {}, layer = null, now = new Da
     thrust,
     aPlusScore: row.aPlusScore ?? 0,
     grade: row.grade || "C",
+    nlScore: nl.score ?? 0,
+    nlTags: nl.tags || [],
+    nlTip: nl.tip || "",
     epsRating: row.eps ?? s.eps_rating ?? null,
     epsAcc: Boolean(row.epsAcc ?? s.eps_accel),
     rsRank: row.rs ?? s.rs_rank ?? null,

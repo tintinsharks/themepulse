@@ -2,8 +2,10 @@
 // Kept React/DOM-free so every filter rule can be unit-tested directly under Node.
 
 import { isEliteRs, pinReason, rsLeads } from "./math.js";
+import { scoreNextLeader } from "./nextLeadersMath.js";
 
 export const ELITE_RS_SCANS = [
+  ["nextlead", "🌱 Next Leaders", "#34d399"],
   ["rs95", "RS 95+ Elite", "#fbbf24"],
   ["bluedot", "RS Blue Dot", "#38bdf8"],
   ["resil", "Correction Resilience", "#4ade80"],
@@ -27,6 +29,7 @@ export const CLASSIC_SCANS = [
 export const ALL_SCANS = [...ELITE_RS_SCANS, ...CLASSIC_SCANS];
 
 export const SCAN_NOTES = {
+  nextlead: "O'Neil + Minervini + David Ryan Next Leaders (score ≥ 46/100): Stage 2 8/8 Trend Template · RS ≥ 75 / Blue Dot · VCP Tightness & VDU · Code 33 / EPS Accel · Pocket Pivots / HVE · within 20% of 52wH & not extended",
   rs95: "Elite RS ≥ 95 (top 5% of market) · above 50d SMA · price ≥ $5 · avg $vol ≥ $20M · excludes buyout-pinned",
   bluedot: "RS Blue Dot (NH Before Price): RS ≥ 90 · RS line at new 52w high (≤5d ago) while price bases 2–15% off 52w high · above 50d SMA · avg $vol ≥ $20M",
   resil: "Correction Resilience: RS ≥ 90 · above rising 8-week MA & 20d EMA · within 10% of 52w high · avg $vol ≥ $20M",
@@ -77,6 +80,11 @@ export function evalScanHits(s, q = null, zvr = null) {
   const out = {};
 
   // ── Elite RS Scans ──────────────────────────────────────────────────────
+  // 0. Next Leaders (O'Neil + Minervini + David Ryan composite)
+  if (scoreNextLeader({ price: c, avgDollarVol: adv, adr, off52: off, rs }, s).qualifies) {
+    out.nextlead = true;
+  }
+
   // 1. Raw Elite RS >= 95
   if (isEliteRs(s, q)) {
     out.rs95 = true;

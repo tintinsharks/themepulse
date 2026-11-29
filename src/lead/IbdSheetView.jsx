@@ -16,6 +16,7 @@ import { buildBriefWhyPayload, useBriefWhy } from "./briefWhyClient.js";
 import AiDeskNotePanel from "./AiDeskNotePanel.jsx";
 import { evalScanHits } from "./scannerMath.js";
 import { buildIbdCardMeta, fmtSignedPct } from "./ibdSheetMath.js";
+import { detectOhlcLeaderSignals, scoreNextLeader } from "./nextLeadersMath.js";
 import IbdMiniChartSVG from "./IbdMiniChartSVG.jsx";
 
 const MAX_SHEET_SIZE = 50;
@@ -47,6 +48,7 @@ const PASSTHROUGH_WHY_PRESET = {
 
 const SCREEN_MODES = [
   { id: "goto", label: "★ Go-To Leaders", tip: "Your saved ★ Go-To screen ranked descending by A+ Setup Score" },
+  { id: "next", label: "🌱 Next Leaders", tip: "O'Neil + Minervini + David Ryan: 8/8 Trend Template, RS Blue Dot, VCP/VDU, Code 33 & Pocket Pivots" },
   { id: "bo", label: "🔥 Breakouts", tip: "Active Zanger, Stockbee 4%, Stockbee $, or Qullamaggie breakouts" },
   { id: "movers", label: "⚡ Volume Movers", tip: "Breakouts + ZVR ≥ 1.5x strong-close volume surges" },
   { id: "all", label: "📋 All Liquid (A+)", tip: "All liquid stocks ($20M+, ADR ≥ 3.5%) ranked by A+ Setup Score" },
@@ -154,6 +156,15 @@ export default function IbdSheetView({
     let matched;
     if (screenMode === "goto") {
       matched = filterGoToCandidates(scored, { preset: goToPreset, stockMap, tickerLayer });
+    } else if (screenMode === "next") {
+      matched = [];
+      for (const r of scored) {
+        const s = stockMap?.[r.ticker];
+        const nl = scoreNextLeader(r, s, tickerLayer?.[r.ticker] || null, now);
+        if (nl.qualifies) {
+          matched.push({ ...r, nlScore: nl.score, nlTags: nl.tags, nlTip: nl.tip });
+        }
+      }
     } else if (screenMode === "bo") {
       matched = scored.filter((r) => r.isBreakout && (r.avgDollarVol ?? 0) >= 20e6);
     } else if (screenMode === "movers") {
@@ -176,7 +187,8 @@ export default function IbdSheetView({
     });
 
     enriched.sort((a, b) =>
-      (b.aPlusScore - a.aPlusScore)
+      (screenMode === "next" ? ((b.nlScore ?? 0) - (a.nlScore ?? 0)) : 0)
+      || (b.aPlusScore - a.aPlusScore)
       || ((b.rs ?? 0) - (a.rs ?? 0))
       || ((b.chg ?? -999) - (a.chg ?? -999))
       || a.ticker.localeCompare(b.ticker)
@@ -211,7 +223,8 @@ export default function IbdSheetView({
       })
     );
     const { k, d } = sort;
-    if (k && (k !== "aPlusScore" || d !== -1)) {
+    const defaultKey = screenMode === "next" ? "nlScore" : "aPlusScore";
+    if (k && (k !== defaultKey || d !== -1)) {
       cards.sort((a, b) => {
         const va = a[k];
         const vb = b[k];
@@ -225,7 +238,7 @@ export default function IbdSheetView({
       });
     }
     return cards.map((c, idx) => ({ ...c, rank: idx + 1 }));
-  }, [filteredRanked, stockMap, tickerLayer, sort]);
+  }, [filteredRanked, stockMap, tickerLayer, sort, screenMode]);
 
   const pageCards = useMemo(
     () => sortedCards.slice(0, MAX_SHEET_SIZE),
@@ -459,7 +472,10 @@ export default function IbdSheetView({
                 key={m.id}
                 type="button"
                 title={m.tip}
-                onClick={() => setScreenMode(m.id)}
+                onClick={() => {
+                  setScreenMode(m.id);
+                  setSort({ k: m.id === "next" ? "nlScore" : "aPlusScore", d: -1 });
+                }}
                 style={{
                   background: on ? (m.id === "goto" ? "rgba(251,191,36,0.16)" : A.glowGreen) : "transparent",
                   border: `1px solid ${on ? (m.id === "goto" ? "#fbbf24" : A.green) : A.border}`,
@@ -777,8 +793,8 @@ export default function IbdSheetView({
                     <thead style={{ position: "sticky", top: 0, background: P.sheetBg, zIndex: 1 }}>
                       <tr style={{ borderBottom: `1px solid ${P.ruleStrong}`, color: P.inkMuted, fontSize: 8.2, textTransform: "uppercase" }}>
                         <th
-                          title="Reset sort to default A+ Setup Score"
-                          onClick={() => setSort({ k: "aPlusScore", d: -1 })}
+                          title="Reset sort to default ranking"
+                          onClick={() => setSort({ k: screenMode === "next" ? "nlScore" : "aPlusScore", d: -1 })}
                           style={{ textAlign: "left", padding: "3px 2px", cursor: "pointer", userSelect: "none" }}
                         >
                           Rk
@@ -788,7 +804,9 @@ export default function IbdSheetView({
                         {sortTh("fromOpen", "Opn%", "right", "Intraday gain/loss from today's open")}
                         {sortTh("thrust", "Thr", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
                         {sortTh("zvr", "ZVR", "right", "Zanger Volume Ratio vs 10d intraday volume profile")}
-                        {sortTh("aPlusScore", "A+", "right", "A+ Setup Score (0–100)")}
+                        {screenMode === "next"
+                          ? sortTh("nlScore", "NL", "right", "Next Leader Score (0–100): Trend Template + RS Blue Dot + VCP/VDU + Code 33 + Pocket Pivots")
+                          : sortTh("aPlusScore", "A+", "right", "A+ Setup Score (0–100)")}
                         {sortTh("epsRating", "EPS", "right", "EPS Rating")}
                         {sortTh("rsRank", "RS", "right", "Relative Strength Rank")}
                         {sortTh("lastQtrEps", "Qtr", "right", "Last Quarter EPS YoY %")}
@@ -859,8 +877,20 @@ export default function IbdSheetView({
                             <td style={{ padding: "4px 2px", textAlign: "right", fontFamily: MONO, fontWeight: (c.zvr ?? 0) >= 1.5 ? 800 : 500, color: (c.zvr ?? 0) >= 2.0 ? P.amber : (c.zvr ?? 0) >= 1.5 ? P.green : P.inkDim, verticalAlign: "top", whiteSpace: "nowrap" }}>
                               {c.zvr != null ? `${c.zvr.toFixed(1)}x` : "—"}
                             </td>
-                            <td style={{ padding: "4px 2px", textAlign: "right", fontFamily: MONO, fontWeight: 800, color: gradeColor(c.grade), verticalAlign: "top" }}>
-                              {c.aPlusScore}
+                            <td
+                              title={screenMode === "next" ? c.nlTip : undefined}
+                              style={{
+                                padding: "4px 2px",
+                                textAlign: "right",
+                                fontFamily: MONO,
+                                fontWeight: 800,
+                                color: screenMode === "next"
+                                  ? (c.nlScore >= 70 ? P.green : c.nlScore >= 58 ? P.cyan : P.amber)
+                                  : gradeColor(c.grade),
+                                verticalAlign: "top",
+                              }}
+                            >
+                              {screenMode === "next" ? c.nlScore : c.aPlusScore}
                             </td>
                             <td style={{ padding: "4px 2px", textAlign: "right", fontFamily: MONO, color: P.ink, verticalAlign: "top" }}>
                               {c.epsRating ?? "—"}
@@ -951,8 +981,12 @@ export default function IbdSheetView({
                 {pageCards.map((c) => {
                   const ck = `${timeframe}:${c.ticker}`;
                   const bars = barsMap[ck] || null;
+                  const ohlcSig = bars ? detectOhlcLeaderSignals(bars, timeframe === "1wk") : null;
                   const selected = chartTicker === c.ticker;
                   const erSoon = c.earningsDays != null && c.earningsDays >= 0 && c.earningsDays <= 7;
+                  const nlPills = screenMode === "next"
+                    ? (c.nlTags || []).slice(0, 6)
+                    : (c.nlTags || []).filter((t) => t === "C33" || t === "RS-NH" || t === "VCP").slice(0, 3);
                   return (
                     <div
                       key={c.ticker}
@@ -1111,6 +1145,67 @@ export default function IbdSheetView({
                         ppCount={c.ppCount}
                         zvr={c.zvr}
                       />
+
+                      {/* O'Neil / Minervini / Ryan Signal Tags (C33, RS-NH, VCP, VDU, ANTS, 3WT) */}
+                      {(nlPills.length > 0 || ohlcSig?.ants || ohlcSig?.threeWeeksTight) && (
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" }}>
+                          {nlPills.map((tag) => {
+                            const col = tag === "C33" ? P.amber : tag === "RS-NH" ? P.cyan : tag === "TT8" || tag === "VCP" ? P.green : P.inkDim;
+                            return (
+                              <span
+                                key={tag}
+                                title={c.nlTip}
+                                style={{
+                                  fontFamily: MONO,
+                                  fontSize: 8.2,
+                                  fontWeight: 800,
+                                  padding: "0px 4px",
+                                  borderRadius: 3,
+                                  color: col,
+                                  border: `1px solid ${col}66`,
+                                  background: paperMode ? "rgba(15,23,42,0.04)" : "rgba(255,255,255,0.03)",
+                                }}
+                              >
+                                {tag === "RS-NH" ? "🔵 RS-NH" : tag}
+                              </span>
+                            );
+                          })}
+                          {ohlcSig?.ants && (
+                            <span
+                              title={ohlcSig.antsTip}
+                              style={{
+                                fontFamily: MONO,
+                                fontSize: 8.2,
+                                fontWeight: 800,
+                                padding: "0px 4px",
+                                borderRadius: 3,
+                                color: ohlcSig.ants === "MVP" ? P.green : P.cyan,
+                                border: `1px solid ${ohlcSig.ants === "MVP" ? P.green : P.cyan}88`,
+                                background: ohlcSig.ants === "MVP" ? "rgba(34,197,94,0.14)" : "rgba(56,189,248,0.12)",
+                              }}
+                            >
+                              🐜 {ohlcSig.ants}
+                            </span>
+                          )}
+                          {ohlcSig?.threeWeeksTight && (
+                            <span
+                              title={ohlcSig.threeWeeksTightTip}
+                              style={{
+                                fontFamily: MONO,
+                                fontSize: 8.2,
+                                fontWeight: 800,
+                                padding: "0px 4px",
+                                borderRadius: 3,
+                                color: P.cyan,
+                                border: `1px solid ${P.cyan}88`,
+                                background: "rgba(56,189,248,0.12)",
+                              }}
+                            >
+                              3WT
+                            </span>
+                          )}
+                        </div>
+                      )}
 
                       {/* Actionable 1-line IBD Technical Caption */}
                       <div
