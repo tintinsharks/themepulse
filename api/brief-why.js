@@ -6,12 +6,116 @@ import { requireAuth } from "./auth.js";
 
 const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 const DEFAULT_MODEL = "gemini-flash-latest";
-const CACHE_TTL_MS = 30 * 60 * 1000;
-const CACHE_MAX_ENTRIES = 32;
+const DAILY_LIMIT = 3;
+const LATEST_REDIS_KEY = "tp_brief_why_latest";
+const USAGE_REDIS_PREFIX = "tp_brief_why_usage_";
+const USAGE_TTL_SEC = 48 * 3600;
 const FETCH_TIMEOUT_MS = 52_000;
 
-const _cache = new Map();
+let _latestSaved = null;
+const _dailyCounts = new Map();
 let _discoveredModel = null;
+
+export function getEtDateString(now = new Date()) {
+  try {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/New_York",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(now);
+  } catch {
+    return now.toISOString().slice(0, 10);
+  }
+}
+
+function hasRedis() {
+  return Boolean(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN);
+}
+
+async function redisCmd(...args) {
+  const resp = await fetch(process.env.UPSTASH_REDIS_REST_URL, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.UPSTASH_REDIS_REST_TOKEN}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(args),
+    signal: AbortSignal.timeout(5000),
+  });
+  const result = await resp.json();
+  if (result.error) throw new Error(result.error);
+  return result;
+}
+
+function makeUsage(dateStr, used) {
+  const safeUsed = Math.max(0, Number.isFinite(Number(used)) ? Math.floor(Number(used)) : 0);
+  return {
+    date: dateStr,
+    used: safeUsed,
+    limit: DAILY_LIMIT,
+    remaining: Math.max(0, DAILY_LIMIT - safeUsed),
+  };
+}
+
+async function loadLatestSaved() {
+  if (hasRedis()) {
+    try {
+      const r = await redisCmd("GET", LATEST_REDIS_KEY);
+      if (r?.result) {
+        const parsed = typeof r.result === "string" ? JSON.parse(r.result) : r.result;
+        if (parsed && typeof parsed === "object") {
+          _latestSaved = parsed;
+          return parsed;
+        }
+      }
+    } catch { /* fall through to in-memory */ }
+  }
+  return _latestSaved;
+}
+
+async function persistLatestSaved(payload) {
+  _latestSaved = payload;
+  if (hasRedis()) {
+    try {
+      await redisCmd("SET", LATEST_REDIS_KEY, JSON.stringify(payload));
+    } catch { /* best-effort persistence */ }
+  }
+}
+
+async function getDailyUsage(dateStr) {
+  let used = _dailyCounts.get(dateStr) || 0;
+  if (hasRedis()) {
+    try {
+      const r = await redisCmd("GET", `${USAGE_REDIS_PREFIX}${dateStr}`);
+      const n = Number(r?.result);
+      if (Number.isFinite(n) && n >= 0) {
+        used = Math.max(used, Math.floor(n));
+        _dailyCounts.set(dateStr, used);
+      }
+    } catch { /* fall back to in-memory */ }
+  }
+  return makeUsage(dateStr, used);
+}
+
+async function incrementDailyUsage(dateStr) {
+  const nextMem = (_dailyCounts.get(dateStr) || 0) + 1;
+  _dailyCounts.set(dateStr, nextMem);
+  let used = nextMem;
+  if (hasRedis()) {
+    try {
+      const key = `${USAGE_REDIS_PREFIX}${dateStr}`;
+      const r = await redisCmd("INCR", key);
+      const n = Number(r?.result);
+      if (Number.isFinite(n) && n >= 0) {
+        used = Math.floor(n);
+        _dailyCounts.set(dateStr, used);
+      }
+      await redisCmd("EXPIRE", key, USAGE_TTL_SEC);
+    } catch { /* keep in-memory count */ }
+  }
+  return makeUsage(dateStr, used);
+}
 
 function normalizeModelId(m) {
   return String(m || "").trim().replace(/^models\//i, "");
@@ -113,7 +217,8 @@ async function fetchYahooHeadlinesForTickers(tickers = []) {
 }
 
 export function _resetBriefWhyState() {
-  _cache.clear();
+  _latestSaved = null;
+  _dailyCounts.clear();
   _discoveredModel = null;
 }
 
@@ -185,7 +290,7 @@ function sanitizePageMovers(raw) {
   if (!Array.isArray(raw)) return [];
   return raw
     .filter((m) => m && typeof m.ticker === "string" && m.ticker.trim())
-    .slice(0, 15)
+    .slice(0, 50)
     .map((m) => ({
       ticker: String(m.ticker).toUpperCase().replace(/[^A-Z0-9.-]/g, "").slice(0, 10),
       company: String(m.company || "").trim().slice(0, 48),
@@ -396,8 +501,20 @@ export function parseGeminiWhyResponse(rawJson, expectedThemes = []) {
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "private, no-store");
   if (!requireAuth(req, res)) return;
+
+  const todayEt = getEtDateString();
+
+  if (req.method === "GET") {
+    const [saved, usage] = await Promise.all([loadLatestSaved(), getDailyUsage(todayEt)]);
+    return res.status(200).json({
+      ok: true,
+      data: saved || null,
+      usage,
+    });
+  }
+
   if (req.method !== "POST") {
-    res.setHeader("Allow", "POST");
+    res.setHeader("Allow", "GET, POST");
     return res.status(405).json({ ok: false, error: "method_not_allowed" });
   }
 
@@ -429,12 +546,20 @@ export default async function handler(req, res) {
   }
 
   const cacheKey = buildCacheKey({ date, session, clusters, pageMovers });
-  const nowMs = Date.now();
-  if (!force) {
-    const hit = _cache.get(cacheKey);
-    if (hit && nowMs - hit.ts < CACHE_TTL_MS) {
-      return res.status(200).json({ ...hit.data, cached: true });
-    }
+  const [saved, usage] = await Promise.all([loadLatestSaved(), getDailyUsage(todayEt)]);
+
+  if (!force && saved && saved.cacheKey === cacheKey) {
+    return res.status(200).json({ ...saved, cached: true, usage });
+  }
+
+  if (usage.used >= DAILY_LIMIT) {
+    return res.status(429).json({
+      ok: false,
+      error: "daily_limit_reached",
+      usage,
+      data: saved || null,
+      message: `Daily lockout active (${usage.used}/${usage.limit} Analyze Why runs used today). Saved analysis remains visible until midnight ET.`,
+    });
   }
 
   let model = normalizeModelId(process.env.GEMINI_WHY_MODEL) || _discoveredModel || DEFAULT_MODEL;
@@ -454,7 +579,7 @@ export default async function handler(req, res) {
       contents: [{ role: "user", parts: [{ text: textPrompt }] }],
       generationConfig: {
         temperature: 0.2,
-        maxOutputTokens: 3072,
+        maxOutputTokens: 6144,
         ...(tc ? { thinkingConfig: tc } : {}),
         ...(useSearch ? {} : { responseMimeType: "application/json" }),
       },
@@ -574,6 +699,7 @@ export default async function handler(req, res) {
     }
 
     const sources = parsed.sources?.length ? parsed.sources : fallbackSources;
+    const nextUsage = await incrementDailyUsage(todayEt);
     const payload = {
       ok: true,
       model,
@@ -586,10 +712,10 @@ export default async function handler(req, res) {
       standouts: parsed.standouts,
       movers: parsed.movers || {},
       sources,
+      usage: nextUsage,
     };
 
-    if (_cache.size >= CACHE_MAX_ENTRIES) _cache.delete(_cache.keys().next().value);
-    _cache.set(cacheKey, { ts: Date.now(), data: payload });
+    await persistLatestSaved(payload);
 
     return res.status(200).json(payload);
   } catch (err) {

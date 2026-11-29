@@ -119,6 +119,7 @@ test("All gated /api/* endpoints reject unauthenticated requests with 401", asyn
       [marketQualityHandler, { method: "GET", query: {}, headers: {} }],
       [optionsHandler, { method: "GET", query: { ticker: "QQQ" }, headers: {} }],
       [optionsHandler, { method: "GET", query: { mode: "scan", tickers: "QQQ,NVDA" }, headers: {} }],
+      [briefWhyHandler, { method: "GET", query: {}, headers: {} }],
       [briefWhyHandler, { method: "POST", query: {}, headers: {}, body: { clusters: [{ theme: "Cybersecurity", count: 7 }] } }],
     ];
     for (const [fn, req] of checks) {

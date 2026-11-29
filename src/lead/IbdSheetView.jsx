@@ -18,7 +18,8 @@ import { evalScanHits } from "./scannerMath.js";
 import { buildIbdCardMeta, fmtSignedPct } from "./ibdSheetMath.js";
 import IbdMiniChartSVG from "./IbdMiniChartSVG.jsx";
 
-const PAGE_SIZE = 15;
+const MAX_SHEET_SIZE = 50;
+const OHLC_BATCH_SIZE = 20;
 const PAPER_STORAGE_KEY = "tp-ibd-paper-mode";
 const OHLC_CACHE_TTL_MS = 5 * 60 * 1000;
 const _ibdOhlcCache = new Map();
@@ -91,10 +92,9 @@ export default function IbdSheetView({
 }) {
   const [screenMode, setScreenMode] = useState("goto");
   const [timeframe, setTimeframe] = useState("1d"); // "1d" (default per preference) | "1wk"
-  const [page, setPage] = useState(0);
   const [themeFilter, setThemeFilter] = useState("");
   const [sort, setSort] = useState({ k: "aPlusScore", d: -1 });
-  const { data: whyData, loading: whyLoading, error: whyError, updatedAt: whyUpdatedAt, run: runBriefWhy } = useBriefWhy();
+  const { data: whyData, usage: whyUsage, locked: whyLocked, loading: whyLoading, error: whyError, updatedAt: whyUpdatedAt, run: runBriefWhy } = useBriefWhy();
   const [whyOpen, setWhyOpen] = useState(true);
   const [mq, setMq] = useState(null);
   const [paperMode, setPaperMode] = useState(() => {
@@ -227,14 +227,9 @@ export default function IbdSheetView({
     return cards.map((c, idx) => ({ ...c, rank: idx + 1 }));
   }, [filteredRanked, stockMap, tickerLayer, sort]);
 
-  // Reset page when filters shrink list
-  const maxPage = Math.max(0, Math.min(2, Math.ceil(sortedCards.length / PAGE_SIZE) - 1));
-  const safePage = Math.min(page, maxPage);
-  const pageStart = safePage * PAGE_SIZE;
-
   const pageCards = useMemo(
-    () => sortedCards.slice(pageStart, pageStart + PAGE_SIZE),
-    [sortedCards, pageStart]
+    () => sortedCards.slice(0, MAX_SHEET_SIZE),
+    [sortedCards]
   );
 
   // Pull market quality once so Analyze Why has live VIX / 10Y / Market Gate context
@@ -261,12 +256,8 @@ export default function IbdSheetView({
     });
   }, [filteredRanked, stockMap, tickerLayer, layers, themes]);
 
-  const missingPageMoverLines = useMemo(() => {
-    const map = whyData?.movers || {};
-    return pageCards.filter((c) => !map[c.ticker]).length;
-  }, [whyData, pageCards]);
-
   const triggerIbdWhy = (force = false) => {
+    if (whyLocked && (force || !whyData)) return;
     setWhyOpen(true);
     const idxChg = (sym) => {
       const q = indexQuotes?.[sym];
@@ -303,7 +294,7 @@ export default function IbdSheetView({
     [pageCards]
   );
 
-  // Fetch OHLC bars for ONLY the 15 visible cards in a single batch /api/ohlc call
+  // Stream OHLC bars for all visible cards (up to 50) in chunks of 20 so the top 20 charts render immediately
   useEffect(() => {
     if (!visibleTickersKey) return undefined;
     let alive = true;
@@ -328,25 +319,32 @@ export default function IbdSheetView({
       return () => { alive = false; };
     }
     setLoadingBars(true);
-    authFetch(`/api/ohlc?tickers=${encodeURIComponent(missing.join(","))}&interval=${encodeURIComponent(timeframe)}`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (!alive) return;
-        const items = d?.items || {};
-        const patch = {};
-        const ts = Date.now();
-        for (const tk of missing) {
-          const bars = Array.isArray(items[tk]) ? items[tk] : [];
-          const ck = `${timeframe}:${tk}`;
-          _ibdOhlcCache.set(ck, { ts, bars });
-          patch[ck] = bars;
+    const chunks = [];
+    for (let i = 0; i < missing.length; i += OHLC_BATCH_SIZE) {
+      chunks.push(missing.slice(i, i + OHLC_BATCH_SIZE));
+    }
+    (async () => {
+      try {
+        for (const chunk of chunks) {
+          if (!alive) return;
+          const r = await authFetch(`/api/ohlc?tickers=${encodeURIComponent(chunk.join(","))}&interval=${encodeURIComponent(timeframe)}`);
+          if (!alive) return;
+          const d = r.ok ? await r.json().catch(() => null) : null;
+          const items = d?.items || {};
+          const patch = {};
+          const ts = Date.now();
+          for (const tk of chunk) {
+            const bars = Array.isArray(items[tk]) ? items[tk] : [];
+            const ck = `${timeframe}:${tk}`;
+            _ibdOhlcCache.set(ck, { ts, bars });
+            patch[ck] = bars;
+          }
+          setBarsMap((prev) => ({ ...prev, ...patch }));
         }
-        setBarsMap((prev) => ({ ...prev, ...patch }));
-      })
-      .catch(() => {})
-      .finally(() => {
+      } catch { /* ignore */ } finally {
         if (alive) setLoadingBars(false);
-      });
+      }
+    })();
     return () => { alive = false; };
   }, [visibleTickersKey, timeframe]);
 
@@ -397,7 +395,6 @@ export default function IbdSheetView({
   const pctColor = (v) => (typeof v !== "number" ? P.inkMuted : v >= 0 ? P.green : P.red);
 
   const toggleSort = (k, textDefault = false) => {
-    setPage(0);
     setSort((prev) => ({
       k,
       d: prev.k === k ? -prev.d : (textDefault ? 1 : -1),
@@ -431,12 +428,6 @@ export default function IbdSheetView({
     if (!chartOpen && onToggleChart) onToggleChart(true);
   };
 
-  const pageRanges = [
-    { idx: 0, label: "1–15" },
-    { idx: 1, label: "16–30" },
-    { idx: 2, label: "31–45" },
-  ].filter((p) => p.idx === 0 || filteredRanked.length > p.idx * PAGE_SIZE);
-
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       {/* Top Toolbar */}
@@ -462,7 +453,7 @@ export default function IbdSheetView({
                 key={m.id}
                 type="button"
                 title={m.tip}
-                onClick={() => { setScreenMode(m.id); setPage(0); }}
+                onClick={() => setScreenMode(m.id)}
                 style={{
                   background: on ? (m.id === "goto" ? "rgba(251,191,36,0.16)" : A.glowGreen) : "transparent",
                   border: `1px solid ${on ? (m.id === "goto" ? "#fbbf24" : A.green) : A.border}`,
@@ -483,7 +474,7 @@ export default function IbdSheetView({
         {/* Theme filter */}
         <select
           value={themeFilter}
-          onChange={(e) => { setThemeFilter(e.target.value); setPage(0); }}
+          onChange={(e) => setThemeFilter(e.target.value)}
           style={{
             background: A.bg,
             color: A.text,
@@ -535,62 +526,41 @@ export default function IbdSheetView({
           })}
         </div>
 
-        {/* Pagination 1–15 / 16–30 / 31–45 */}
-        <div style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-          {pageRanges.map((pr) => {
-            const on = safePage === pr.idx;
-            return (
-              <button
-                key={pr.idx}
-                type="button"
-                onClick={() => setPage(pr.idx)}
-                style={{
-                  background: on ? A.glowGreen : "transparent",
-                  border: `1px solid ${on ? A.green : A.border}`,
-                  color: on ? A.green : A.textDim,
-                  borderRadius: 6,
-                  padding: "3px 8px",
-                  fontSize: 10.5,
-                  fontFamily: MONO,
-                  fontWeight: 700,
-                  cursor: "pointer",
-                }}
-              >
-                {pr.label}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Right controls: Analyze Why, Paper Mode, Chart Drawer toggle, Copy 15, Print */}
+        {/* Right controls: Analyze Why, Paper Mode, Chart Drawer toggle, Copy, Print */}
         <div style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
           <button
             type="button"
-            disabled={whyLoading || pageCards.length === 0}
+            disabled={whyLoading || pageCards.length === 0 || (!whyData && whyLocked)}
             onClick={() => {
-              if (!whyData || missingPageMoverLines > 0) {
+              if (!whyData) {
                 triggerIbdWhy(false);
               } else {
                 setWhyOpen((v) => !v);
               }
             }}
             title={whyData
-              ? (missingPageMoverLines > 0
-                ? `Run Gemini Analyze Why to generate IBD 1-liners for Companies ${pageStart + 1}–${pageStart + pageCards.length}`
-                : (whyOpen ? "Hide AI Desk Note" : "Show cached AI Desk Note"))
-              : "Run on-demand Gemini + Google Search synthesis for themes, standouts, and IBD-style 1-liners for all 15 movers"}
+              ? (whyOpen
+                ? "Hide saved AI Desk Note (stays saved until next refresh)"
+                : "Show saved AI Desk Note (stays saved until next refresh)")
+              : (whyLocked
+                ? `Daily lockout active (${whyUsage?.used ?? 3}/${whyUsage?.limit ?? 3} runs used today) — resets at midnight ET`
+                : `Run on-demand Gemini + Google Search synthesis for all ${pageCards.length} movers (${whyUsage?.remaining ?? 3}/${whyUsage?.limit ?? 3} runs left today)`)}
             style={{
               display: "inline-flex",
               alignItems: "center",
               gap: 4,
-              background: whyData && whyOpen ? "rgba(168,85,247,0.22)" : "rgba(168,85,247,0.12)",
-              border: `1px solid ${whyData && whyOpen ? "#c084fc" : "rgba(168,85,247,0.5)"}`,
-              color: "#c084fc",
+              background: !whyData && whyLocked
+                ? "rgba(245,158,11,0.12)"
+                : whyData && whyOpen
+                  ? "rgba(168,85,247,0.22)"
+                  : "rgba(168,85,247,0.12)",
+              border: `1px solid ${!whyData && whyLocked ? "rgba(245,158,11,0.45)" : whyData && whyOpen ? "#c084fc" : "rgba(168,85,247,0.5)"}`,
+              color: !whyData && whyLocked ? "#f59e0b" : "#c084fc",
               borderRadius: 6,
               padding: "3px 9px",
               fontSize: 11,
               fontWeight: 700,
-              cursor: whyLoading ? "wait" : pageCards.length === 0 ? "not-allowed" : "pointer",
+              cursor: whyLoading ? "wait" : (pageCards.length === 0 || (!whyData && whyLocked)) ? "not-allowed" : "pointer",
               opacity: pageCards.length === 0 ? 0.5 : 1,
               whiteSpace: "nowrap",
             }}
@@ -598,10 +568,8 @@ export default function IbdSheetView({
             {whyLoading
               ? "✨ Analyzing…"
               : !whyData
-                ? "✨ Analyze Why"
-                : missingPageMoverLines > 0
-                  ? `✨ Analyze ${pageStart + 1}–${pageStart + pageCards.length}`
-                  : (whyOpen ? "✨ AI Note ▴" : "✨ AI Note ▾")}
+                ? (whyLocked ? `🔒 Limit ${whyUsage?.used ?? 3}/${whyUsage?.limit ?? 3}` : `✨ Analyze Why (${whyUsage?.remaining ?? 3}/${whyUsage?.limit ?? 3})`)
+                : (whyOpen ? "✨ AI Note ▴" : "✨ AI Note ▾")}
           </button>
           <button
             type="button"
@@ -665,6 +633,8 @@ export default function IbdSheetView({
         <AiDeskNotePanel
           A={A}
           data={whyData}
+          usage={whyUsage}
+          locked={whyLocked}
           loading={whyLoading}
           error={whyError}
           updatedAt={whyUpdatedAt}
@@ -672,7 +642,7 @@ export default function IbdSheetView({
           paper={paperMode}
           clustersMeta={ibdWhyAnalysis?.themeClusters || null}
           onTicker={selectTicker}
-          onThemeClick={(t) => { setThemeFilter((prev) => (prev === t ? "" : t)); setPage(0); }}
+          onThemeClick={(t) => setThemeFilter((prev) => (prev === t ? "" : t))}
           activeTheme={themeFilter}
           onRefresh={() => triggerIbdWhy(true)}
           onClose={() => setWhyOpen(false)}
@@ -712,8 +682,16 @@ export default function IbdSheetView({
               alignItems: "start",
             }}
           >
-            {/* ── LEFT COLUMN: IBD 50 MASTHEAD + RANKED LEADERBOARD ── */}
-            <div style={{ display: "flex", flexDirection: "column", gap: 10, minWidth: 0 }}>
+            {/* ── LEFT COLUMN: IBD 50 MASTHEAD + STICKY SCROLLABLE 1–50 LEADERBOARD ── */}
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 10,
+                minWidth: 0,
+                ...(chartOpen ? {} : { position: "sticky", top: 56, maxHeight: "calc(100vh - 72px)", overflowY: "auto", paddingRight: 4 }),
+              }}
+            >
               {/* Deep Navy Masthead Block */}
               <div
                 style={{
@@ -775,7 +753,7 @@ export default function IbdSheetView({
                   }}
                 >
                   <span style={{ fontSize: 10, fontWeight: 900, letterSpacing: 0.8, textTransform: "uppercase", color: P.ink }}>
-                    COMPANIES {pageStart + 1}–{pageStart + pageCards.length}
+                    COMPANIES 1–{pageCards.length}
                   </span>
                   <span style={{ fontSize: 9.5, fontFamily: MONO, color: P.inkMuted }}>
                     {filteredRanked.length} matched
@@ -784,11 +762,11 @@ export default function IbdSheetView({
 
                 <div style={{ overflowX: "auto" }}>
                   <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 10 }}>
-                    <thead>
+                    <thead style={{ position: "sticky", top: 0, background: P.sheetBg, zIndex: 1 }}>
                       <tr style={{ borderBottom: `1px solid ${P.ruleStrong}`, color: P.inkMuted, fontSize: 8.2, textTransform: "uppercase" }}>
                         <th
                           title="Reset sort to default A+ Setup Score"
-                          onClick={() => { setPage(0); setSort({ k: "aPlusScore", d: -1 }); }}
+                          onClick={() => setSort({ k: "aPlusScore", d: -1 })}
                           style={{ textAlign: "left", padding: "3px 2px", cursor: "pointer", userSelect: "none" }}
                         >
                           Rk

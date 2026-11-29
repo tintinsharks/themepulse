@@ -7,7 +7,14 @@ function formatAge(ts) {
   const mins = Math.max(0, Math.round((Date.now() - ts) / 60000));
   if (mins < 1) return "just now";
   if (mins === 1) return "1m ago";
-  return `${mins}m ago`;
+  if (mins < 60) return `${mins}m ago`;
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  try {
+    return new Date(ts).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  } catch {
+    return `${hrs}h ago`;
+  }
 }
 
 /**
@@ -19,6 +26,8 @@ function formatAge(ts) {
 export default function AiDeskNotePanel({
   A,
   data,
+  usage = null,
+  locked = false,
   loading,
   error,
   updatedAt,
@@ -97,7 +106,20 @@ export default function AiDeskNotePanel({
           )}
           {updatedAt && !loading && (
             <span style={{ fontFamily: MONO, fontSize: 9.5, color: T.textMuted }}>
-              · {formatAge(updatedAt)}{data?.cached ? " (cached)" : ""}
+              · saved {formatAge(updatedAt)}
+            </span>
+          )}
+          {usage && (
+            <span
+              title={`${usage.used} of ${usage.limit} daily Analyze Why runs used today (ET) · resets at midnight ET`}
+              style={{
+                fontFamily: MONO,
+                fontSize: 9.5,
+                fontWeight: 700,
+                color: locked ? T.amber : T.textMuted,
+              }}
+            >
+              · {locked ? `🔒 ${usage.used}/${usage.limit} today` : `${usage.remaining}/${usage.limit} left today`}
             </span>
           )}
           {loading && (
@@ -110,21 +132,28 @@ export default function AiDeskNotePanel({
           {onRefresh && (
             <button
               type="button"
-              disabled={loading}
+              disabled={loading || locked}
               onClick={onRefresh}
-              title="Force fresh Gemini web-grounded search (bypasses 30m cache)"
+              title={locked
+                ? `Daily lockout active (${usage?.used ?? 3}/${usage?.limit ?? 3} runs used today) — resets at midnight ET`
+                : `Run a fresh Gemini web-grounded analysis (${usage ? `${usage.remaining}/${usage.limit} runs left today` : "replaces saved note"})`}
               style={{
-                background: "transparent",
-                border: `1px solid ${T.border}`,
-                color: loading ? T.textMuted : T.textDim,
+                background: locked ? "rgba(245,158,11,0.1)" : "transparent",
+                border: `1px solid ${locked ? "rgba(245,158,11,0.4)" : T.border}`,
+                color: locked ? T.amber : loading ? T.textMuted : T.textDim,
                 borderRadius: 5,
                 padding: "2px 7px",
                 fontSize: 10,
                 fontWeight: 600,
-                cursor: loading ? "wait" : "pointer",
+                cursor: locked ? "not-allowed" : loading ? "wait" : "pointer",
+                opacity: locked ? 0.85 : 1,
               }}
             >
-              {loading ? "Refreshing…" : "↻ Refresh"}
+              {loading
+                ? "Refreshing…"
+                : locked
+                  ? `🔒 Locked (${usage?.used ?? 3}/${usage?.limit ?? 3})`
+                  : `↻ Refresh${usage ? ` (${usage.remaining} left)` : ""}`}
             </button>
           )}
           {onClose && (

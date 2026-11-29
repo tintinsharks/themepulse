@@ -369,10 +369,17 @@ test("/api/brief-why handles method check, missing API key, empty clusters, live
     const tok = createToken("2468");
     const authHeaders = { authorization: `Bearer ${tok}` };
 
-    // 1. GET -> 405
+    // 1. DELETE -> 405; GET -> 200 with empty saved data & 3/3 remaining
     const rMethod = mockRes();
-    await briefWhyHandler({ method: "GET", headers: authHeaders }, rMethod);
+    await briefWhyHandler({ method: "DELETE", headers: authHeaders }, rMethod);
     assert.equal(rMethod.statusCode, 405);
+
+    const rGetEmpty = mockRes();
+    await briefWhyHandler({ method: "GET", headers: authHeaders }, rGetEmpty);
+    assert.equal(rGetEmpty.statusCode, 200);
+    assert.equal(rGetEmpty.body.data, null);
+    assert.equal(rGetEmpty.body.usage.limit, 3);
+    assert.equal(rGetEmpty.body.usage.remaining, 3);
 
     // 2. Missing GEMINI_API_KEY -> 503 with helpful message
     delete process.env.GEMINI_API_KEY;
@@ -446,12 +453,40 @@ test("/api/brief-why handles method check, missing API key, empty clusters, live
     assert.equal(r2.body.cached, true);
     assert.equal(fetchCalls, 1);
 
-    // Force refresh bypasses cache
+    // Force refresh #2 bypasses saved cache and increments daily usage to 2/3
     const r3 = mockRes();
     await briefWhyHandler({ method: "POST", headers: authHeaders, body: { ...reqBody, force: true } }, r3);
     assert.equal(r3.statusCode, 200);
     assert.equal(r3.body.cached, false);
     assert.equal(fetchCalls, 2);
+    assert.equal(r3.body.usage.used, 2);
+    assert.equal(r3.body.usage.remaining, 1);
+
+    // GET returns persisted latest analysis without burning quota
+    const rGetSaved = mockRes();
+    await briefWhyHandler({ method: "GET", headers: authHeaders }, rGetSaved);
+    assert.equal(rGetSaved.statusCode, 200);
+    assert.equal(rGetSaved.body.data.ok, true);
+    assert.equal(rGetSaved.body.usage.used, 2);
+    assert.equal(rGetSaved.body.usage.remaining, 1);
+
+    // Force refresh #3 uses the final daily slot (3/3, remaining 0)
+    const r4 = mockRes();
+    await briefWhyHandler({ method: "POST", headers: authHeaders, body: { ...reqBody, force: true } }, r4);
+    assert.equal(r4.statusCode, 200);
+    assert.equal(fetchCalls, 3);
+    assert.equal(r4.body.usage.used, 3);
+    assert.equal(r4.body.usage.remaining, 0);
+
+    // 4th attempt is locked out with HTTP 429 daily_limit_reached, preserving saved data
+    const rLocked = mockRes();
+    await briefWhyHandler({ method: "POST", headers: authHeaders, body: { ...reqBody, force: true } }, rLocked);
+    assert.equal(rLocked.statusCode, 429);
+    assert.equal(rLocked.body.error, "daily_limit_reached");
+    assert.equal(rLocked.body.usage.used, 3);
+    assert.equal(rLocked.body.usage.remaining, 0);
+    assert.equal(rLocked.body.data.ok, true);
+    assert.equal(fetchCalls, 3);
   } finally {
     globalThis.fetch = origFetch;
     if (prevPin === undefined) delete process.env.TP_PIN; else process.env.TP_PIN = prevPin;
