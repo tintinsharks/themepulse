@@ -1,17 +1,26 @@
 // api/market-quality.js — Market Quality Terminal scoring engine
 // Computes Volatility, Trend, Breadth, Momentum, Macro scores → total 0-100
-// Data: FMP live quotes + market_monitor.json + dashboard_data.json
+// Data: FMP live quotes + market_monitor.json + breadth.json + universe_health.json + rs_rotation.json
 
 import { requireAuth } from "./auth.js";
 
-export const config = { maxDuration: 15 };
+export const config = { maxDuration: 30 };
 
-// ── FOMC 2026 dates (hardcoded) ──
-const FOMC_DATES = [
+export const USER_STATE_KEY = "tp_user_state";
+
+// ── FOMC 2026–2027 official schedule (+ Jan 2028 opening meeting) ──
+export const FOMC_DATES = [
+  // 2026
   "2026-01-28","2026-01-29","2026-03-18","2026-03-19",
   "2026-05-06","2026-05-07","2026-06-17","2026-06-18",
   "2026-07-29","2026-07-30","2026-09-16","2026-09-17",
   "2026-10-28","2026-10-29","2026-12-09","2026-12-10",
+  // 2027 (Federal Reserve revised schedule, incl. Jan 2028 first meeting)
+  "2027-01-26","2027-01-27","2027-03-16","2027-03-17",
+  "2027-04-27","2027-04-28","2027-06-08","2027-06-09",
+  "2027-07-27","2027-07-28","2027-09-14","2027-09-15",
+  "2027-10-26","2027-10-27","2027-11-16","2027-11-17",
+  "2028-01-25","2028-01-26",
 ];
 
 const SECTOR_ETFS = ["XLK","XLF","XLE","XLV","XLI","XLY","XLP","XLU","XLB","XLRE","XLC"];
@@ -118,13 +127,77 @@ async function fetchFmpAftermarket(symbols, apiKey) {
   }
 }
 
-// ── Fetch JSON from own origin ──
+// ── Fetch lightweight JSON from own origin (30s in-memory cache) ──
+const STATIC_JSON_CACHE_TTL_MS = 30_000;
+const _jsonCache = new Map();
+
+export function _resetMarketQualityCache() {
+  _jsonCache.clear();
+}
+
 async function fetchJson(origin, path) {
+  const key = `${origin}${path}`;
+  const now = Date.now();
+  const hit = _jsonCache.get(key);
+  if (hit && now - hit.ts < STATIC_JSON_CACHE_TTL_MS) {
+    return hit.data;
+  }
   try {
-    const r = await fetch(`${origin}${path}`, { headers: { "User-Agent": "ThemePulse-Internal" }, signal: AbortSignal.timeout(10000) });
+    const r = await fetch(key, { headers: { "User-Agent": "ThemePulse-Internal" }, signal: AbortSignal.timeout(10000) });
     if (!r.ok) return null;
-    return await r.json();
+    const data = await r.json();
+    _jsonCache.set(key, { ts: now, data });
+    return data;
   } catch { return null; }
+}
+
+function finiteNum(v) {
+  if (typeof v === "number" && Number.isFinite(v)) return v;
+  if (typeof v === "string" && v.trim() !== "") {
+    const n = Number(v);
+    if (Number.isFinite(n)) return n;
+  }
+  return null;
+}
+
+// ── Extract real numeric metrics from market_monitor.json ──
+// Reads monitor.current first, falling back to monitor.history[history.length - 1]
+// when ratio_5d / ratio_10d / t2108 is 0 or null. Never calls parseFloat() on
+// monitor.gauges.* schema descriptor objects.
+export function extractMonitorMetrics(monitor) {
+  const cur = monitor?.current && typeof monitor.current === "object" ? monitor.current : {};
+  const history = Array.isArray(monitor?.history) ? monitor.history : [];
+  const lastHist = history.length > 0 && history[history.length - 1] && typeof history[history.length - 1] === "object"
+    ? history[history.length - 1]
+    : {};
+
+  const pick = (key, fallback = null, treatZeroAsMissing = false) => {
+    const cVal = finiteNum(cur[key]);
+    if (cVal !== null && (!treatZeroAsMissing || cVal > 0)) return cVal;
+    const hVal = finiteNum(lastHist[key]);
+    if (hVal !== null && (!treatZeroAsMissing || hVal > 0)) return hVal;
+    // Only tolerate flat primitive monitor.gauges[key]; skip descriptor objects
+    const gRaw = monitor?.gauges?.[key];
+    if (typeof gRaw === "number" || typeof gRaw === "string") {
+      const gVal = finiteNum(gRaw);
+      if (gVal !== null && (!treatZeroAsMissing || gVal > 0)) return gVal;
+    }
+    return fallback;
+  };
+
+  return {
+    date: cur.date || lastHist.date || monitor?.date || null,
+    up_4pct: pick("up_4pct", 0, false),
+    down_4pct: pick("down_4pct", 0, false),
+    t2108: pick("t2108", null, true),
+    ratio_5d: pick("ratio_5d", null, true),
+    ratio_10d: pick("ratio_10d", null, true),
+    up_25q: pick("up_25q", 0, false),
+    down_25q: pick("down_25q", 0, false),
+    up_25m: pick("up_25m", 0, false),
+    down_25m: pick("down_25m", 0, false),
+    total_stocks: pick("total_stocks", finiteNum(monitor?.total_stocks) ?? 0, true),
+  };
 }
 
 // ── Scoring functions ──
@@ -227,15 +300,17 @@ function scoreTrend(quotes, monitor) {
   return { score: clamp(score), details };
 }
 
-function scoreBreadth(monitor, dashData) {
+export function scoreBreadth(monitor, breadthData, universeHealth = null) {
   const details = {};
   let score = 0;
+  const m = extractMonitorMetrics(monitor);
 
-  // Compute breadth from dashboard_data if available
+  // Compute breadth from lightweight breadth.json + universe_health.json + monitor
+  // (also supports legacy stocks array if passed directly)
   let pctAbove50 = 50, pctAbove200 = 50, pctAbove20 = 50;
   let above50Count = 0, above200Count = 0, advCount = 0, decCount = 0, nhCount = 0, nlCount = 0, total = 0;
-  if (dashData?.stocks?.length > 0) {
-    const stocks = dashData.stocks;
+  if (breadthData?.stocks?.length > 0) {
+    const stocks = breadthData.stocks;
     total = stocks.length;
     above50Count = stocks.filter(s => s.above_50ma === 1 || s.sma50_above === 1).length;
     above200Count = stocks.filter(s => s.above_200ma === 1 || s.sma200_above === 1).length;
@@ -246,6 +321,28 @@ function scoreBreadth(monitor, dashData) {
     decCount = total - advCount;
     nhCount = stocks.filter(s => (s.pct_from_high || -999) >= -1).length;
     nlCount = stocks.filter(s => (s.pct_from_high || 0) <= -50).length;
+  } else if (breadthData || universeHealth || monitor) {
+    const smaGrid = breadthData?.conditions?.sma_grid || {};
+    const curB = breadthData?.current || {};
+    const adHist = Array.isArray(breadthData?.ad_history) ? breadthData.ad_history : [];
+    const lastAd = adHist.length > 0 ? adHist[adHist.length - 1] : null;
+    const netHl = breadthData?.conditions?.qulla?.net_hl || null;
+
+    const raw50 = finiteNum(smaGrid.sma50) ?? finiteNum(curB.pct_above_50ema) ?? m.t2108;
+    const raw200 = finiteNum(smaGrid.sma200) ?? finiteNum(curB.pct_above_200ema);
+    const raw20 = finiteNum(smaGrid.sma20) ?? finiteNum(curB.pct_above_20ema);
+    if (raw50 !== null) pctAbove50 = Math.round(raw50);
+    if (raw200 !== null) pctAbove200 = Math.round(raw200);
+    if (raw20 !== null) pctAbove20 = Math.round(raw20);
+
+    advCount = finiteNum(lastAd?.adv) ?? 0;
+    decCount = finiteNum(lastAd?.dec) ?? 0;
+    const adTotal = advCount + decCount;
+    total = adTotal || finiteNum(universeHealth?.universe) || m.total_stocks || finiteNum(curB.n) || 0;
+    nhCount = finiteNum(netHl?.nh) ?? finiteNum(lastAd?.nh) ?? 0;
+    nlCount = finiteNum(netHl?.nl) ?? finiteNum(lastAd?.nl) ?? 0;
+    above50Count = total > 0 ? Math.round((pctAbove50 / 100) * total) : 0;
+    above200Count = total > 0 ? Math.round((pctAbove200 / 100) * total) : 0;
   }
 
   // % above 50d MA (strongest signal)
@@ -263,23 +360,23 @@ function scoreBreadth(monitor, dashData) {
   details.pct_above_20d = { value: `${pctAbove20}%`, label: b20Label };
   score += pct(pctAbove20, 20, 75) * 0.20;
 
-  // NYSE A/D approximation from monitor gauges
-  const gauges = monitor?.gauges || {};
-  const t2108 = parseFloat(gauges.t2108) || 50;
+  // NYSE A/D approximation from monitor T2108
+  const t2108 = m.t2108 ?? pctAbove50 ?? 50;
   const adLabel = t2108 > 55 ? "Positive" : t2108 > 45 ? "Neutral" : "Negative";
   details.nyse_ad = { value: `${t2108.toFixed(1)}%`, label: adLabel };
   score += pct(t2108, 25, 75) * 0.10;
 
-  // NAS Highs/Lows from gauges
-  const up4 = parseFloat(gauges.up_4pct) || 0;
-  const down4 = parseFloat(gauges.down_4pct) || 0;
+  // NAS Highs/Lows from monitor 4% up/down movers
+  const up4 = m.up_4pct ?? 0;
+  const down4 = m.down_4pct ?? 0;
   const hlRatio = down4 > 0 ? (up4 / down4).toFixed(1) : up4 > 0 ? "∞" : "0";
   const hlLabel = (up4 / Math.max(down4, 1)) > 2 ? "Bulls dominate" : (up4 / Math.max(down4, 1)) > 1 ? "Mixed" : "Lows dominate";
   details.nas_highs_lows = { value: `${hlRatio}:1`, label: hlLabel };
   score += pct(up4 / Math.max(down4, 1), 0.3, 3) * 0.05;
 
-  const advPct = total > 0 ? Math.round(advCount / total * 100) : 50;
-  const decPct = total > 0 ? 100 - advPct : 50;
+  const adTotal = advCount + decCount;
+  const advPct = adTotal > 0 ? Math.round(advCount / adTotal * 100) : 50;
+  const decPct = adTotal > 0 ? 100 - advPct : 50;
   const nhPct = total > 0 ? Math.round(nhCount / total * 100) : 0;
   const nlPct = total > 0 ? Math.round(nlCount / total * 100) : 0;
 
@@ -333,20 +430,20 @@ function scoreMomentum(sectorQuotes) {
   };
 }
 
-function scoreMacro(quotes) {
+export function scoreMacro(quotes, now = new Date()) {
   let score = 70; // start neutral-positive
   const details = {};
 
   // FOMC proximity
-  const today = new Date();
-  const todayStr = today.toISOString().slice(0, 10);
+  const today = now instanceof Date ? now : new Date(now);
   let fomcDays = 999;
   let fomcLabel = "";
   for (const d of FOMC_DATES) {
     const diff = (new Date(d) - today) / 86400000;
     if (diff >= -1 && diff < fomcDays) { fomcDays = diff; }
   }
-  if (fomcDays <= 0) { fomcLabel = "TODAY"; score -= 20; }
+  if (fomcDays === 999) { fomcLabel = "TBD"; }
+  else if (fomcDays <= 0) { fomcLabel = "TODAY"; score -= 20; }
   else if (fomcDays <= 1) { fomcLabel = "Tomorrow"; score -= 15; }
   else if (fomcDays <= 3) { fomcLabel = `${Math.ceil(fomcDays)}d away`; score -= 8; }
   else { fomcLabel = `${Math.ceil(fomcDays)}d away`; }
@@ -379,13 +476,13 @@ function scoreMacro(quotes) {
   return { score: clamp(score), details };
 }
 
-function scoreExecution(monitor, dashData) {
+export function scoreExecution(monitor) {
   let score = 50;
   const details = {};
-  const gauges = monitor?.gauges || {};
+  const m = extractMonitorMetrics(monitor);
 
   // Breakouts working? (up_4pct > 200 = healthy)
-  const up4 = parseFloat(gauges.up_4pct) || 0;
+  const up4 = m.up_4pct ?? 0;
   const breakouts = up4 > 300 ? "Yes" : up4 > 150 ? "Moderate" : "No";
   const breakoutsLabel = up4 > 300 ? "Healthy" : up4 > 150 ? "Selective" : "Failing";
   details.breakouts_working = { value: breakouts, label: breakoutsLabel };
@@ -394,7 +491,7 @@ function scoreExecution(monitor, dashData) {
   else score -= 10;
 
   // Leaders holding? (ratio_5d > 2 = leaders holding)
-  const ratio5d = parseFloat(gauges.ratio_5d) || 1;
+  const ratio5d = m.ratio_5d ?? 1;
   const leaders = ratio5d > 2.5 ? "Yes" : ratio5d > 1.5 ? "Moderate" : "No";
   const leadersLabel = ratio5d > 2.5 ? "Strong" : ratio5d > 1.5 ? "Mixed" : "Fading";
   details.leaders_holding = { value: leaders, label: leadersLabel };
@@ -403,7 +500,7 @@ function scoreExecution(monitor, dashData) {
   else score -= 10;
 
   // Pullbacks bought? (t2108 > 50 and positive trend)
-  const t2108 = parseFloat(gauges.t2108) || 50;
+  const t2108 = m.t2108 ?? 50;
   const pullbacks = t2108 > 55 ? "Yes" : t2108 > 40 ? "Selective" : "No";
   const pullbacksLabel = t2108 > 55 ? "Support" : t2108 > 40 ? "Weak" : "No support";
   details.pullbacks_bought = { value: pullbacks, label: pullbacksLabel };
@@ -411,7 +508,7 @@ function scoreExecution(monitor, dashData) {
   else if (t2108 < 40) score -= 10;
 
   // Follow-through (ratio_10d strength)
-  const ratio10d = parseFloat(gauges.ratio_10d) || 1;
+  const ratio10d = m.ratio_10d ?? 1;
   const followLabel = ratio10d > 2 ? "Strong" : ratio10d > 1.3 ? "Moderate" : "Weak";
   const followConviction = ratio10d > 2 ? "High conviction" : ratio10d > 1.3 ? "Moderate" : "Low conviction";
   details.follow_through = { value: followLabel, label: followConviction };
@@ -419,6 +516,189 @@ function scoreExecution(monitor, dashData) {
   else if (ratio10d < 1) score -= 10;
 
   return { score: clamp(score), details };
+}
+
+export function buildQuadrant(monitor, breadthData = null) {
+  const m = extractMonitorMetrics(monitor);
+  const date = m.date || new Date().toLocaleDateString();
+
+  const up4 = m.up_4pct ?? 0;
+  const dn4 = m.down_4pct ?? 0;
+  const fallbackT = finiteNum(breadthData?.conditions?.sma_grid?.sma50)
+    ?? finiteNum(breadthData?.current?.pct_above_50ema)
+    ?? 0;
+  const t = Math.round((m.t2108 ?? fallbackT) * 10) / 10;
+  const up25q = m.up_25q ?? 0;
+  const dn25q = m.down_25q ?? 0;
+  const up25m = m.up_25m ?? 0;
+  const dn25m = m.down_25m ?? 0;
+
+  // 5d ratio from monitor.current, falling back to monitor.history.at(-1) when 0 or null
+  const r5d = m.ratio_5d;
+
+  // Regime: use r5d + t2108 when r5d is available; else fall back to t2108 breadth only
+  let regime, regimeColor, regimeScore;
+  if (r5d !== null) {
+    if (r5d >= 2 && t >= 50) { regime = "AGGRESSIVE"; regimeColor = "#00d26a"; regimeScore = 4; }
+    else if (r5d >= 1 && t >= 40) { regime = "BULLISH"; regimeColor = "#00d26a"; regimeScore = 3; }
+    else if (r5d >= 0.5 && t >= 30) { regime = "CAUTIOUS"; regimeColor = "#ffa726"; regimeScore = 2; }
+    else { regime = "DEFENSIVE"; regimeColor = "#ff4757"; regimeScore = 1; }
+  } else {
+    if (t >= 60) { regime = "AGGRESSIVE"; regimeColor = "#00d26a"; regimeScore = 4; }
+    else if (t >= 45) { regime = "BULLISH"; regimeColor = "#00d26a"; regimeScore = 3; }
+    else if (t >= 30) { regime = "CAUTIOUS"; regimeColor = "#ffa726"; regimeScore = 2; }
+    else { regime = "DEFENSIVE"; regimeColor = "#ff4757"; regimeScore = 1; }
+  }
+
+  return {
+    date,
+    regime,
+    regimeColor,
+    regimeScore,
+    gauges: [
+      { label: "4% Up", value: up4, color: up4 >= 200 ? "#00d26a" : up4 >= 100 ? "#ffa726" : "#ff4757" },
+      { label: "4% Dn", value: dn4, color: dn4 <= 100 ? "#00d26a" : dn4 <= 200 ? "#ffa726" : "#ff4757" },
+      { label: "5d Ratio", value: r5d !== null ? r5d : "N/A", color: r5d !== null ? (r5d >= 1.5 ? "#00d26a" : r5d >= 0.5 ? "#ffa726" : "#ff4757") : "#888" },
+      { label: "T2108", value: t + "%", color: t >= 50 ? "#00d26a" : t >= 30 ? "#ffa726" : "#ff4757" },
+      { label: "25%Q↑", value: up25q, color: up25q >= 300 ? "#00d26a" : up25q >= 100 ? "#ffa726" : "#ff4757" },
+      { label: "25%Q↓", value: dn25q, color: dn25q <= 200 ? "#00d26a" : dn25q <= 400 ? "#ffa726" : "#ff4757" },
+      { label: "25%M↑", value: up25m, color: up25m >= 50 ? "#00d26a" : up25m >= 20 ? "#ffa726" : "#ff4757" },
+      { label: "25%M↓", value: dn25m, color: dn25m <= 30 ? "#00d26a" : dn25m <= 80 ? "#ffa726" : "#ff4757" },
+    ],
+  };
+}
+
+function buildThemeHealthFromLightweight(rsRotation, monitor) {
+  const themeHealth = [];
+  const rsTickerMap = {};
+
+  if (Array.isArray(rsRotation?.layers) && rsRotation.layers.length > 0) {
+    const byTheme = new Map();
+    for (const layer of rsRotation.layers) {
+      const themeName = layer.theme || "Other";
+      const count = finiteNum(layer.n) ?? (Array.isArray(layer.holds) ? layer.holds.length : 0);
+      if (count <= 0) continue;
+      const score = clamp(Math.round(finiteNum(layer.now) ?? 50), 0, 100);
+      const pctGreen = clamp(
+        Math.round(finiteNum(layer.b20) ?? (layer.regime === "green" ? 70 : layer.regime === "yellow" ? 50 : 25)),
+        0,
+        100
+      );
+      const rsDay = Math.round((finiteNum(layer.rsDay) ?? 0) * 100) / 100;
+      const rsWk = Math.round((finiteNum(layer.rsWk) ?? 0) * 100) / 100;
+      const rsMth = Math.round((finiteNum(layer.rsMth) ?? 0) * 100) / 100;
+      const off52 = Math.round((finiteNum(layer.off52) ?? 0) * 10) / 10;
+
+      const subTickers = (Array.isArray(layer.holds) ? layer.holds : [])
+        .filter((h) => h && h.t)
+        .map((h) => {
+          const rs = finiteNum(h.s) ?? 0;
+          if (!rsTickerMap[h.t] || rs > rsTickerMap[h.t].rs) {
+            rsTickerMap[h.t] = { rs, theme: themeName, subtheme: layer.name || themeName, ret1w: rsWk };
+          }
+          return {
+            ticker: h.t,
+            company: "",
+            rs,
+            chg: rsDay,
+            ret1w: rsWk,
+            ret1m: rsMth,
+            ret3m: 0,
+            fromHigh: off52,
+          };
+        })
+        .sort((a, b) => b.rs - a.rs)
+        .slice(0, 20);
+
+      const sub = {
+        name: layer.name || themeName,
+        stockCount: count,
+        pctGreen,
+        score,
+        tickers: subTickers,
+      };
+      if (!byTheme.has(themeName)) byTheme.set(themeName, []);
+      byTheme.get(themeName).push(sub);
+    }
+
+    for (const [themeName, subs] of byTheme.entries()) {
+      const totalCount = subs.reduce((acc, s) => acc + s.stockCount, 0);
+      if (totalCount <= 0) continue;
+      const weightedScore = Math.round(
+        subs.reduce((acc, s) => acc + s.score * s.stockCount, 0) / totalCount
+      );
+      const weightedGreen = Math.round(
+        subs.reduce((acc, s) => acc + s.pctGreen * s.stockCount, 0) / totalCount
+      );
+      subs.sort((a, b) => b.score - a.score);
+      themeHealth.push({
+        theme: themeName,
+        stockCount: totalCount,
+        pctGreen: clamp(weightedGreen, 0, 100),
+        score: clamp(weightedScore, 0, 100),
+        subthemes: subs,
+      });
+    }
+    themeHealth.sort((a, b) => b.score - a.score);
+    themeHealth.splice(20);
+  } else if (monitor?.theme_breadth_history && typeof monitor.theme_breadth_history === "object") {
+    for (const [themeName, series] of Object.entries(monitor.theme_breadth_history)) {
+      const last = Array.isArray(series) && series.length > 0 ? series[series.length - 1] : null;
+      const b = clamp(Math.round(finiteNum(last?.breadth) ?? 0), 0, 100);
+      themeHealth.push({
+        theme: themeName,
+        stockCount: 0,
+        pctGreen: b,
+        score: b,
+        subthemes: [],
+      });
+    }
+    themeHealth.sort((a, b) => b.score - a.score);
+    themeHealth.splice(20);
+  }
+
+  return { themeHealth, rsTickerMap };
+}
+
+function buildTrendSummary(monitor, breadthData) {
+  const history = Array.isArray(monitor?.history) ? monitor.history : [];
+  const last3 = history.slice(-3).reverse();
+  const adHist = Array.isArray(breadthData?.ad_history) ? breadthData.ad_history : [];
+  const lastAd = adHist.length > 0 ? adHist[adHist.length - 1] : null;
+  const netHl = breadthData?.conditions?.qulla?.net_hl || null;
+  const m = extractMonitorMetrics(monitor);
+
+  const nearHigh = finiteNum(netHl?.nh) ?? finiteNum(lastAd?.nh) ?? 0;
+  const nearLow = finiteNum(netHl?.nl) ?? finiteNum(lastAd?.nl) ?? 0;
+  const nnh = nearHigh - nearLow;
+  const pct50 = Math.round(
+    finiteNum(breadthData?.conditions?.sma_grid?.sma50)
+    ?? finiteNum(breadthData?.current?.pct_above_50ema)
+    ?? m.t2108
+    ?? 50
+  );
+  const pct200 = Math.round(
+    finiteNum(breadthData?.conditions?.sma_grid?.sma200)
+    ?? finiteNum(breadthData?.current?.pct_above_200ema)
+    ?? 50
+  );
+
+  const status = nnh < 0 ? "DOWN" : nnh > 20 ? "UP" : "FLAT";
+  const statusColor = status === "UP" ? "#00d26a" : status === "DOWN" ? "#ff4757" : "#ffa726";
+  return {
+    status,
+    statusColor,
+    current: { hi: nearHigh, lo: nearLow, nnh, pct50, pct200 },
+    history: last3.map(h => ({
+      date: h.date,
+      hi: h.up_4pct || 0,
+      lo: h.down_4pct || 0,
+      nnh: (h.up_4pct || 0) - (h.down_4pct || 0),
+      pct50: h.t2108 ? Math.round(h.t2108) : null,
+      pct200: null,
+    })),
+    summary: `NNH ${nnh >= 0 ? "positive" : "negative"}. ${pct50}% above 50MA.`,
+  };
 }
 
 function generateAnalysis(total, scores, decision) {
@@ -484,14 +764,16 @@ export default async function handler(req, res) {
 
     const origin = `https://${req.headers.host}`;
 
-    // Parallel fetches
-    const [quotes, yhLive, monitor, dashData, userData] = await Promise.all([
+    // Parallel fetches (lightweight static JSONs cached 30s — never 13 MB dashboard_data.json)
+    const [quotes, yhLive, monitor, breadthData, universeHealth, rsRotation, userData] = await Promise.all([
       fetchQuotes([...INDEX_TICKERS, ...SECTOR_ETFS, "VIXY", "UUP"], fmpKey),
       fetchYahooLiveQuotes(["ES=F", "NQ=F", "YM=F", "RTY=F", "DX-Y.NYB", "SI=F", "CL=F", "SPY", "QQQ", "DIA", "IWM"]),
       fetchJson(origin, "/market_monitor.json"),
-      fetchJson(origin, "/dashboard_data.json"),
+      fetchJson(origin, "/data/breadth.json"),
+      fetchJson(origin, "/data/universe_health.json"),
+      fetchJson(origin, "/data/rs_rotation.json"),
       (async () => {
-        // Fetch userdata directly from Upstash Redis (bypasses auth)
+        // Fetch userdata directly from Upstash Redis (matching api/userdata.js key)
         const upstashUrl = process.env.UPSTASH_REDIS_REST_URL;
         const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN;
         if (!upstashUrl || !upstashToken) return { portfolio: [], watchlist: [] };
@@ -499,7 +781,7 @@ export default async function handler(req, res) {
           const r = await fetch(upstashUrl, {
             method: "POST",
             headers: { Authorization: `Bearer ${upstashToken}`, "Content-Type": "application/json" },
-            body: JSON.stringify(["GET", "tp_userdata"]),
+            body: JSON.stringify(["GET", USER_STATE_KEY]),
             signal: AbortSignal.timeout(8000),
           });
           const result = await r.json();
@@ -523,10 +805,10 @@ export default async function handler(req, res) {
     // Score each dimension
     const volatility = scoreVolatility(vixQuote);
     const trend = scoreTrend(quotes, monitor);
-    const breadth = scoreBreadth(monitor, dashData);
+    const breadth = scoreBreadth(monitor, breadthData, universeHealth);
     const momentum = scoreMomentum(quotes);
     const macro = scoreMacro({ ...quotes, "^TNX": tnxQuote });
-    const execution = scoreExecution(monitor, dashData);
+    const execution = scoreExecution(monitor);
 
     // Weighted total
     const total = Math.round(
@@ -547,80 +829,8 @@ export default async function handler(req, res) {
     const scores = { volatility, trend, breadth, momentum, macro, execution };
     const analysis = generateAnalysis(total, scores, decision);
 
-    // Build themeHealth
-    const themeHealth = [];
-    if (dashData?.themes?.length > 0 && dashData?.stocks?.length > 0) {
-      const stockMap = {};
-      dashData.stocks.forEach(s => { stockMap[s.ticker] = s; });
-      dashData.themes.slice(0, 40).forEach(theme => {
-        // Collect all tickers for this theme across subthemes
-        const allTickers = [];
-        (theme.subthemes || []).forEach(sub => {
-          (sub.tickers || []).forEach(tk => { if (!allTickers.includes(tk)) allTickers.push(tk); });
-        });
-        const stocks = allTickers.map(tk => stockMap[tk]).filter(Boolean);
-        if (stocks.length === 0) return;
-        const greenCount = stocks.filter(s => (s.change_pct || 0) > 0).length;
-        const avgReturn1w = stocks.reduce((sum, s) => sum + (s.return_1w || 0), 0) / stocks.length;
-        const avgReturn1m = stocks.reduce((sum, s) => sum + (s.return_1m || 0), 0) / stocks.length;
-        const avgReturn3m = stocks.reduce((sum, s) => sum + (s.return_3m || 0), 0) / stocks.length;
-
-        // Composite Theme Strength Score (0-100)
-        // Momentum (30%): avg 1w + 1m returns normalized
-        const momScore = clamp(50 + avgReturn1w * 3 + avgReturn1m * 0.5, 0, 100);
-        // Money Flow (25%): % of stocks with positive relative volume (RVol > 1)
-        const rvolPositive = stocks.filter(s => (s.rel_volume || 0) > 1).length;
-        const moneyFlowScore = clamp(rvolPositive / stocks.length * 100, 0, 100);
-        // Strong Stocks (25%): % above 50 SMA + near highs
-        const above50 = stocks.filter(s => s.above_50ma === 1 || s.sma50_above === 1).length;
-        const nearHighs = stocks.filter(s => (s.pct_from_high || -100) >= -10).length;
-        const strongScore = clamp((above50 / stocks.length * 50) + (nearHighs / stocks.length * 50), 0, 100);
-        // Multi-Timeframe (20%): 3-month return normalized
-        const mtfScore = clamp(50 + avgReturn3m * 0.3, 0, 100);
-
-        const compositeScore = Math.round(momScore * 0.30 + moneyFlowScore * 0.25 + strongScore * 0.25 + mtfScore * 0.20);
-
-        // Compute composite for subthemes too
-        const subthemes = (theme.subthemes || []).map(sub => {
-          const subStocks = (sub.tickers || []).map(tk => stockMap[tk]).filter(Boolean);
-          if (subStocks.length === 0) return null;
-          const subGreen = subStocks.filter(s => (s.change_pct || 0) > 0).length;
-          const subAvg1w = subStocks.reduce((sum, s) => sum + (s.return_1w || 0), 0) / subStocks.length;
-          const subAvg1m = subStocks.reduce((sum, s) => sum + (s.return_1m || 0), 0) / subStocks.length;
-          const subAvg3m = subStocks.reduce((sum, s) => sum + (s.return_3m || 0), 0) / subStocks.length;
-          const subRvol = subStocks.filter(s => (s.rel_volume || 0) > 1).length;
-          const subAbove50 = subStocks.filter(s => s.above_50ma === 1 || s.sma50_above === 1).length;
-          const subNearHi = subStocks.filter(s => (s.pct_from_high || -100) >= -10).length;
-          const sMom = clamp(50 + subAvg1w * 3 + subAvg1m * 0.5, 0, 100);
-          const sMF = clamp(subRvol / subStocks.length * 100, 0, 100);
-          const sStr = clamp((subAbove50 / subStocks.length * 50) + (subNearHi / subStocks.length * 50), 0, 100);
-          const sMTF = clamp(50 + subAvg3m * 0.3, 0, 100);
-          const subScore = Math.round(sMom * 0.30 + sMF * 0.25 + sStr * 0.25 + sMTF * 0.20);
-          // Include top tickers sorted by RS rank
-          const subTickers = subStocks
-            .map(s => ({ ticker: s.ticker, company: s.company || '', rs: s.rs_rank || 0, chg: Math.round((s.change_pct || 0) * 100) / 100, ret1w: Math.round((s.return_1w || 0) * 100) / 100, ret1m: Math.round((s.return_1m || 0) * 100) / 100, ret3m: Math.round((s.return_3m || 0) * 100) / 100, fromHigh: Math.round((s.pct_from_high || s.off_52w_high || 0) * 10) / 10 }))
-            .sort((a, b) => b.rs - a.rs)
-            .slice(0, 20);
-          return {
-            name: sub.name,
-            stockCount: subStocks.length,
-            pctGreen: Math.round(subGreen / subStocks.length * 100),
-            score: subScore,
-            tickers: subTickers,
-          };
-        }).filter(Boolean);
-
-        themeHealth.push({
-          theme: theme.theme,
-          stockCount: stocks.length,
-          pctGreen: Math.round(greenCount / stocks.length * 100),
-          score: compositeScore,
-          subthemes,
-        });
-      });
-      themeHealth.sort((a, b) => b.score - a.score);
-      themeHealth.splice(20); // limit to top 20
-    }
+    // Build themeHealth + ticker metadata from lightweight rs_rotation.json (fallback: monitor)
+    const { themeHealth, rsTickerMap } = buildThemeHealthFromLightweight(rsRotation, monitor);
 
     // Build ticker tape
     const tape = [...INDEX_TICKERS, ...SECTOR_ETFS].map(tk => {
@@ -674,7 +884,7 @@ export default async function handler(req, res) {
 
     // Market status
     const vixLevel = vixQuote?.price?.toFixed(1) || "N/A";
-    const b50 = breadth.breadthStats?.sma50Above?.pct || "?";
+    const b50 = breadth.breadthStats?.sma50Above?.pct ?? "?";
     briefingLines.push(`VIX: ${vixLevel} | Breadth: ${b50}% above 50MA | Position: ${positionSize}`);
 
     // Top themes
@@ -683,34 +893,18 @@ export default async function handler(req, res) {
       briefingLines.push(`Hottest themes: ${top3}`);
     }
 
-    // Gold star candidates (top stocks in multiple timeframes)
-    if (dashData?.stocks?.length > 0) {
-      const valid = dashData.stocks.filter(s => s.return_1m && s.return_3m && s.return_6m && (s.avg_dollar_vol_raw || 0) > 1000000);
-      const n = valid.length;
-      if (n > 0) {
-        const top5_1m = new Set(valid.sort((a, b) => (b.return_1m || 0) - (a.return_1m || 0)).slice(0, Math.max(n / 20, 1)).map(s => s.ticker));
-        const top5_3m = new Set(valid.sort((a, b) => (b.return_3m || 0) - (a.return_3m || 0)).slice(0, Math.max(n / 20, 1)).map(s => s.ticker));
-        const top5_6m = new Set(valid.sort((a, b) => (b.return_6m || 0) - (a.return_6m || 0)).slice(0, Math.max(n / 20, 1)).map(s => s.ticker));
-        const gold = [...top5_1m].filter(t => top5_3m.has(t) && top5_6m.has(t));
-        if (gold.length > 0) {
-          briefingLines.push(`★ Gold star candidates (${gold.length}): ${gold.slice(0, 8).join(", ")}`);
-        }
-      }
-    }
-
-    // EP movers
-    const ahMovers = dashData?.ah_earnings_movers || [];
-    const pmMovers = dashData?.pm_earnings_movers || [];
-    const epCount = ahMovers.length + pmMovers.length;
-    if (epCount > 0) {
-      const topEP = [...ahMovers, ...pmMovers].sort((a, b) => Math.abs(b.change_pct || 0) - Math.abs(a.change_pct || 0)).slice(0, 3);
-      const epStr = topEP.map(m => `${m.ticker} ${(m.change_pct || 0) >= 0 ? "+" : ""}${(m.change_pct || 0).toFixed(1)}%`).join(", ");
-      briefingLines.push(`EP movers (${epCount}): ${epStr}`);
+    // Top RS leaders from lightweight rs_rotation.json
+    const topRsLeaders = Object.entries(rsTickerMap)
+      .filter(([, meta]) => meta.rs >= 95)
+      .sort((a, b) => b[1].rs - a[1].rs)
+      .map(([tk]) => tk);
+    if (topRsLeaders.length > 0) {
+      briefingLines.push(`★ Top RS leaders (${topRsLeaders.length}): ${topRsLeaders.slice(0, 8).join(", ")}`);
     }
 
     const briefing = briefingLines.join("\n");
 
-    // Enrich analysis with theme + gold star context
+    // Enrich analysis with theme + leader context
     let enrichedAnalysis = analysis;
     if (themeHealth.length > 0) {
       const top3 = themeHealth.slice(0, 3).map(t => `${t.theme} (${t.score})`).join(", ");
@@ -719,74 +913,12 @@ export default async function handler(req, res) {
     const goldLine = briefingLines.find(l => l.startsWith("★"));
     if (goldLine) enrichedAnalysis += ` ${goldLine}.`;
 
-    // Build EP/SIP candidates for the day
-    const ahSip = dashData?.ah_sip_movers || dashData?.ah_top_movers || [];
-    const pmSip = dashData?.pm_sip_movers || dashData?.pm_top_movers || [];
-    let allEpSip = [...ahMovers, ...pmMovers, ...ahSip, ...pmSip];
+    const epCandidates = [];
+    const upcomingEarnings = [];
 
-    // Add AH/PM movers from pipeline scanner (09l_ah_movers.py)
-    const ahPmMovers = dashData?.ah_pm_movers || [];
-    if (ahPmMovers.length > 0) {
-      ahPmMovers.forEach(m => {
-        if (!allEpSip.some(e => e.ticker === m.ticker)) {
-          allEpSip.push({
-            ticker: m.ticker,
-            company: m.company || '',
-            change_pct: m.change_pct || 0,
-            volume: m.volume || 0,
-            category: (m.volume || 0) >= 8900000 ? 'LAVA' : 'SIP',
-            session: m.session || 'AH',
-            recent_headlines: [],
-          });
-        }
-      });
-    }
-
-    // Fallback: if still no movers, scan dashboard_data for 4%+ movers with 50K+ vol
-    if (allEpSip.length === 0 && dashData?.stocks?.length > 0) {
-      allEpSip = dashData.stocks
-        .filter(s => Math.abs(s.change_pct || 0) >= 4 && (s.avg_volume_raw || 0) >= 50000)
-        .map(s => {
-          const themes = s.themes || [];
-          return {
-            ticker: s.ticker,
-            company: s.company || '',
-            change_pct: s.change_pct || 0,
-            volume: s.avg_volume_raw || 0,
-            category: (s.avg_volume_raw || 0) >= 8900000 ? 'LAVA' : 'SIP',
-            magna_score: null,
-            ep_quality: null,
-            ep_quality_label: null,
-            session: 'EOD',
-            recent_headlines: [],
-          };
-        });
-    }
-
-    const epCandidates = allEpSip
-      .filter(m => Math.abs(m.change_pct || m.ext_hours_change_pct || 0) >= 3)
-      .sort((a, b) => Math.abs(b.change_pct || b.ext_hours_change_pct || 0) - Math.abs(a.change_pct || a.ext_hours_change_pct || 0))
-      .slice(0, 15)
-      .map(m => ({
-        ticker: m.ticker,
-        company: m.company || '',
-        chg: Math.round((m.change_pct || m.ext_hours_change_pct || 0) * 100) / 100,
-        volume: m.volume || 0,
-        category: m.category || (m.er ? 'CAT' : 'SIP'),
-        magna: m.magna_score ?? null,
-        epQuality: m.ep_quality ?? null,
-        epLabel: m.ep_quality_label || null,
-        session: m.session || (ahMovers.includes(m) || ahSip.includes(m) ? 'AH' : 'PM'),
-        headlines: (m.recent_headlines || m.headlines || []).slice(0, 1).map(h => typeof h === 'string' ? h : h.title || h.text || ''),
-      }));
-
-    // Build portfolio & watchlist live view data
-    const stockMap = {};
-    if (dashData?.stocks?.length > 0) {
-      dashData.stocks.forEach(s => { stockMap[s.ticker] = s; });
-    }
-    const portfolioTickers = userData?.portfolio || [];
-    const watchlistTickers = userData?.watchlist || [];
+    // Build portfolio & watchlist live view data using live FMP quotes + rs_rotation metadata
+    const portfolioTickers = Array.isArray(userData?.portfolio) ? userData.portfolio : [];
+    const watchlistTickers = Array.isArray(userData?.watchlist) ? userData.watchlist : [];
 
     // Fetch live quotes for portfolio/watchlist tickers not already in quotes
     const liveTickers = [...new Set([...portfolioTickers, ...watchlistTickers])].filter(tk => !quotes[tk]);
@@ -795,26 +927,31 @@ export default async function handler(req, res) {
       Object.assign(quotes, liveQuotes);
     }
 
-    const buildLiveRow = (tk) => ({
-      ticker: tk,
-      company: stockMap[tk]?.company || '',
-      price: quotes[tk]?.price || stockMap[tk]?.close || 0,
-      chg: quotes[tk]?.changePercentage ?? stockMap[tk]?.change_pct ?? 0,
-      ret1w: stockMap[tk]?.return_1w || 0,
-      rs: stockMap[tk]?.rs_rank || 0,
-      theme: stockMap[tk]?.themes?.[0]?.theme || '',
-      subtheme: stockMap[tk]?.themes?.[0]?.subtheme || stockMap[tk]?.themes?.[0]?.theme || '',
-      rvol: stockMap[tk]?.rel_volume || quotes[tk]?.volume / (stockMap[tk]?.avg_volume_raw || 1) || 0,
-    });
+    const buildLiveRow = (tk) => {
+      const q = quotes[tk];
+      const meta = rsTickerMap[tk];
+      const rvol = q?.volume && q?.avgVolume ? Math.round((q.volume / q.avgVolume) * 10) / 10 : 0;
+      return {
+        ticker: tk,
+        company: q?.name || "",
+        price: q?.price || 0,
+        chg: q?.changePercentage ?? 0,
+        ret1w: meta?.ret1w || 0,
+        rs: meta?.rs || 0,
+        theme: meta?.theme || "",
+        subtheme: meta?.subtheme || meta?.theme || "",
+        rvol,
+      };
+    };
 
     const portfolio = portfolioTickers.map(buildLiveRow);
     const watchlist = watchlistTickers.map(buildLiveRow);
 
     // Group portfolio + watchlist by subtheme
-    const allLive = [...(portfolio || []), ...(watchlist || [])];
+    const allLive = [...portfolio, ...watchlist];
     const liveGroups = {};
     allLive.forEach(s => {
-      const theme = s.theme || 'Ungrouped';
+      const theme = s.theme || "Ungrouped";
       const subtheme = s.subtheme || theme;
       if (!liveGroups[subtheme]) liveGroups[subtheme] = { name: subtheme, theme, stocks: [] };
       liveGroups[subtheme].stocks.push(s);
@@ -841,108 +978,13 @@ export default async function handler(req, res) {
       weights: { volatility: 25, momentum: 25, trend: 20, breadth: 20, macro: 10 },
       breadthStats: breadth.breadthStats,
       themeHealth,
-      quadrant: (() => {
-        // Compute live from dashboard_data instead of nightly market_monitor
-        const stocks = dashData?.stocks || [];
-        const total = stocks.length || 1;
-        const date = new Date().toLocaleDateString();
-
-        // 4% movers (live from change_pct)
-        const up4 = stocks.filter(s => (s.change_pct || 0) >= 4).length;
-        const dn4 = stocks.filter(s => (s.change_pct || 0) <= -4).length;
-
-        // T2108: % above 40-day MA (approximate from above_50ma since we don't have 40d)
-        const above40 = stocks.filter(s => s.above_50ma === 1 || s.sma50_above === 1).length;
-        const t = Math.round(above40 / total * 100 * 10) / 10;
-
-        // 25% quarter movers (from return_3m)
-        const up25q = stocks.filter(s => (s.return_3m || 0) >= 25).length;
-        const dn25q = stocks.filter(s => (s.return_3m || 0) <= -25).length;
-
-        // 25% month movers (from return_1m)
-        const up25m = stocks.filter(s => (s.return_1m || 0) >= 25).length;
-        const dn25m = stocks.filter(s => (s.return_1m || 0) <= -25).length;
-
-        // 5d ratio: must come from market_monitor history (requires 5 days of data)
-        const r5d = monitor?.current?.ratio_5d ?? null;
-
-        // Regime (use r5d if available, else fall back to t2108 + breadth only)
-        const r5dVal = r5d ?? 0;
-        let regime, regimeColor;
-        if (r5dVal >= 2 && t >= 50) { regime = "AGGRESSIVE"; regimeColor = "#00d26a"; }
-        else if (r5dVal >= 1 && t >= 40) { regime = "BULLISH"; regimeColor = "#00d26a"; }
-        else if (r5dVal >= 0.5 && t >= 30) { regime = "CAUTIOUS"; regimeColor = "#ffa726"; }
-        else { regime = "DEFENSIVE"; regimeColor = "#ff4757"; }
-        const regimeScore = r5dVal >= 2 ? 4 : r5dVal >= 1 ? 3 : r5dVal >= 0.5 ? 2 : 1;
-
-        return {
-          date, regime, regimeColor, regimeScore,
-          gauges: [
-            { label: "4% Up", value: up4, color: up4 >= 200 ? "#00d26a" : up4 >= 100 ? "#ffa726" : "#ff4757" },
-            { label: "4% Dn", value: dn4, color: dn4 <= 100 ? "#00d26a" : dn4 <= 200 ? "#ffa726" : "#ff4757" },
-            { label: "5d Ratio", value: r5d !== null ? r5dVal : "N/A", color: r5dVal >= 1.5 ? "#00d26a" : r5dVal >= 0.5 ? "#ffa726" : "#ff4757" },
-            { label: "T2108", value: t + "%", color: t >= 50 ? "#00d26a" : t >= 30 ? "#ffa726" : "#ff4757" },
-            { label: "25%Q↑", value: up25q, color: up25q >= 300 ? "#00d26a" : up25q >= 100 ? "#ffa726" : "#ff4757" },
-            { label: "25%Q↓", value: dn25q, color: dn25q <= 200 ? "#00d26a" : dn25q <= 400 ? "#ffa726" : "#ff4757" },
-            { label: "25%M↑", value: up25m, color: up25m >= 50 ? "#00d26a" : up25m >= 20 ? "#ffa726" : "#ff4757" },
-            { label: "25%M↓", value: dn25m, color: dn25m <= 30 ? "#00d26a" : dn25m <= 80 ? "#ffa726" : "#ff4757" },
-          ],
-        };
-      })(),
-      trend: (() => {
-        // Build trend data from market_monitor history
-        const history = monitor?.history || [];
-        const last3 = history.slice(-3).reverse();
-        const indices = monitor?.indices || {};
-        // Compute net new highs from dashboard_data
-        const stocks = dashData?.stocks || [];
-        const totalStocks = stocks.length || 1;
-        const nearHigh = stocks.filter(s => (s.pct_from_high || -100) >= -1).length;
-        const nearLow = stocks.filter(s => (s.pct_from_high || -100) <= -50).length;
-        const nnh = nearHigh - nearLow;
-        const above50 = stocks.filter(s => s.above_50ma === 1 || s.sma50_above === 1).length;
-        const above200 = stocks.filter(s => s.above_200ma === 1).length;
-        const pct50 = Math.round(above50 / totalStocks * 100);
-        const pct200 = Math.round(above200 / totalStocks * 100);
-        // Trend status
-        const status = nnh < 0 ? "DOWN" : nnh > 20 ? "UP" : "FLAT";
-        const statusColor = status === "UP" ? "#00d26a" : status === "DOWN" ? "#ff4757" : "#ffa726";
-        return {
-          status, statusColor,
-          current: { hi: nearHigh, lo: nearLow, nnh, pct50, pct200 },
-          history: last3.map(h => ({
-            date: h.date,
-            hi: h.up_4pct || 0,
-            lo: h.down_4pct || 0,
-            nnh: (h.up_4pct || 0) - (h.down_4pct || 0),
-            pct50: h.t2108 ? Math.round(h.t2108) : null,
-            pct200: null,
-          })),
-          summary: `NNH ${nnh >= 0 ? 'positive' : 'negative'}. ${pct50}% above 50MA.`,
-        };
-      })(),
+      quadrant: buildQuadrant(monitor, breadthData),
+      trend: buildTrendSummary(monitor, breadthData),
       portfolio,
       watchlist,
       liveGrouped,
       epCandidates,
-      upcomingEarnings: (() => {
-        if (!dashData?.stocks) return [];
-        const byDate = {};
-        dashData.stocks.forEach(s => {
-          const disp = s.earnings_display;
-          const days = s.earnings_days;
-          if (!disp || !days || days < 0 || days > 10) return;
-          const time = disp.includes('/a') ? 'a' : disp.includes('/b') ? 'b' : '';
-          const dateStr = disp.replace(/\/[ab]$/, '').trim();
-          const key = dateStr + '/' + time;
-          if (!byDate[key]) byDate[key] = { date: dateStr, time, tickers: [] };
-          byDate[key].tickers.push(s.ticker);
-        });
-        return Object.values(byDate)
-          .sort((a, b) => a.date.localeCompare(b.date))
-          .slice(0, 10)
-          .map(d => ({ date: d.date, time: d.time, tickers: d.tickers.slice(0, 12) }));
-      })(),
+      upcomingEarnings,
       futures: await (async () => {
         // Live 24/5 CME equity index futures (ES/NQ/YM/RTY) + commodities/FX/crypto.
         // Never fall back silently to yesterday's RTH ETF close during premarket/afterhours.

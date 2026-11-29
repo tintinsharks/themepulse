@@ -28,6 +28,7 @@ import {
   useScanQuotes,
 } from "./core.jsx";
 import { authFetch } from "../utils.js";
+import { useMarketQuality } from "../marketQualityStore.js";
 import { computeLivePortfolioPulse, filterRecentHeadlines } from "./briefLive.js";
 import { evalScanHits } from "./scannerMath.js";
 import { analyze30mPivot } from "./pivot30mMath.js";
@@ -218,7 +219,7 @@ export default function ZangerBriefSection({
   const [snap, setSnap] = useState(null);
   const [err, setErr] = useState(null);
   const [liveOn, setLiveOn] = useState(true);
-  const [mq, setMq] = useState(null);
+  const { data: mq } = useMarketQuality(liveOn);
   const [gotoPreset, setGotoPreset] = useState(loadGotoPreset);
   const [gotoSavedToast, setGotoSavedToast] = useState(false);
   const [baseFilter, setBaseFilter] = useState(() => {
@@ -515,9 +516,51 @@ export default function ZangerBriefSection({
     return out;
   }, [stockMap]);
 
+  // Narrow 60s live quote polling to tradeable/relevant tickers (liquid >= $5 & $10M+ avg $vol,
+  // or personal lists / snapshot movers / RSL / DE-ready / PEG setups).
+  const livePoolTickers = useMemo(() => {
+    const out = [];
+    for (const t of poolTickers) {
+      const s = stockMap?.[t];
+      if (!s) continue;
+      const px = s.close ?? s.price ?? 0;
+      const adv = s.avg_dollar_vol_raw ?? 0;
+      if (
+        (px >= 5 && adv >= 10e6) ||
+        Boolean(s.rsl) ||
+        s.rsl_hi_ago === 0 ||
+        Boolean(s.de_ready) ||
+        s.peg_score != null
+      ) {
+        out.push(t);
+      }
+    }
+    return out;
+  }, [poolTickers, stockMap]);
+
+  const snapMoverTickers = useMemo(() => {
+    if (!snap) return [];
+    return [
+      ...(snap.zangerMovers || []).map((m) => m?.ticker),
+      ...(snap.onDeckRsl || []).map((m) => m?.ticker),
+      ...(snap.leaderDamage?.damagedLeaders || []).map((m) => m?.ticker),
+      ...(snap.epMovers || []).map((m) => m?.ticker),
+    ].filter(Boolean);
+  }, [snap]);
+
   const quoteTickers = useMemo(
-    () => (liveOn ? [...new Set([...INDEX_TKS, ...MACRO_PILL_TKS, ...poolTickers, ...(portfolio || []), ...(watchlist || []), ...flaggedTickers].filter(Boolean))] : []),
-    [liveOn, poolTickers, portfolio, watchlist, flaggedTickers]
+    () => (liveOn
+      ? [...new Set([
+          ...INDEX_TKS,
+          ...MACRO_PILL_TKS,
+          ...livePoolTickers,
+          ...snapMoverTickers,
+          ...(portfolio || []),
+          ...(watchlist || []),
+          ...flaggedTickers,
+        ].filter(Boolean))]
+      : []),
+    [liveOn, livePoolTickers, snapMoverTickers, portfolio, watchlist, flaggedTickers]
   );
   const { quotes, at } = useScanQuotes(quoteTickers, liveOn && quoteTickers.length > 0);
 
@@ -546,21 +589,6 @@ export default function ZangerBriefSection({
     const tickers = [...new Set([...pm.map((r) => r.t), ...ah.map((r) => r.t)])];
     return { count: tickers.length, pmCount: pm.length, ahCount: ah.length, tickers, tickerSet: new Set(tickers) };
   }, [pipeline, stockMap, tickerLayer]);
-
-  // Poll /api/market-quality every 60s when liveOn is active
-  useEffect(() => {
-    if (!liveOn) return;
-    let alive = true;
-    const pull = () => {
-      authFetch("/api/market-quality", { cache: "no-store" })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => { if (alive && d?.ok) setMq(d); })
-        .catch(() => {});
-    };
-    pull();
-    const id = setInterval(() => { if (!document.hidden) pull(); }, 60000);
-    return () => { alive = false; clearInterval(id); };
-  }, [liveOn]);
 
   // Live recomputation across the entire ThemePulse universe (Base filters applied via pills)
   const liveComputed = useMemo(() => {

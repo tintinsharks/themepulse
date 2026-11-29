@@ -793,15 +793,6 @@ async function fetchTickerNews(cookies, ticker) {
     }
 
     console.log(`News for ${ticker}: ${news.length} items, Peers: ${peers.length}, FactSet quarters: ${quarters.length}`);
-    // DEBUG: capture nearby HTML for Target Price / Recom
-    const tpIdx = html.indexOf('Target Price');
-    if (tpIdx !== -1) {
-      analyst._debug = html.substring(tpIdx - 50, tpIdx + 200).replace(/\n/g, ' ');
-    } else {
-      analyst._debug = 'Target Price NOT FOUND in HTML';
-    }
-    const recIdx = html.indexOf('Recom');
-    analyst._debugRecom = recIdx !== -1 ? html.substring(recIdx - 50, recIdx + 200).replace(/\n/g, ' ') : 'Recom NOT FOUND';
 
     // ── EARNINGS DATE ──
     // Finviz quote page stats table: <td>Earnings</td><td><b>May 26 AMC</b></td>
@@ -1051,21 +1042,61 @@ async function fetchFinancialsFmp(ticker, fmpKey, period = "quarter") {
   }
 }
 
-// ── Average Volume cache (24h TTL, persists across warm invocations) ──
+// ── Average Volume cache (24h TTL, bounded LRU/FIFO, persists across warm invocations) ──
 // batch-quote never returns avgVolume — we backfill from /stable/profile
 // and cache to avoid repeated calls on every 30s poll.
+const MAX_AVG_VOL_CACHE_SIZE = 3000;
+const MAX_AVG_VOL_BACKFILL = 10;
+const AVG_VOL_CONCURRENCY = 5;
 let avgVolCache = new Map(); // ticker -> { value: number, expiry: timestamp }
+
+export function setAvgVolCache(ticker, value, expiry, maxSize = MAX_AVG_VOL_CACHE_SIZE) {
+  if (avgVolCache.has(ticker)) {
+    avgVolCache.delete(ticker);
+  } else if (avgVolCache.size >= maxSize) {
+    const oldestKey = avgVolCache.keys().next().value;
+    if (oldestKey !== undefined) avgVolCache.delete(oldestKey);
+  }
+  avgVolCache.set(ticker, { value, expiry });
+}
+
+export function _getAvgVolCacheSize() {
+  return avgVolCache.size;
+}
+
+export function _resetLiveState() {
+  avgVolCache = new Map();
+  cachedCookies = null;
+  cookieExpiry = 0;
+}
+
+export { MAX_AVG_VOL_CACHE_SIZE, MAX_AVG_VOL_BACKFILL, AVG_VOL_CONCURRENCY };
 
 // ── Opening Range High cache (server-side, persists across warm invocations) ──
 // Captures dayHigh from FMP batch-quote during 9:30–9:40 ET as the 5-min ORH
 let orhCache = new Map();  // ticker -> { high, date }
 let orhDate = null;        // YYYY-MM-DD, reset on new trading day
 
-function isExtendedHours() {
-  const now = new Date();
-  const etStr = now.toLocaleString("en-US", { timeZone: "America/New_York" });
-  const et = new Date(etStr);
-  const mins = et.getHours() * 60 + et.getMinutes();
+const ET_PARTS_FMT = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/New_York",
+  weekday: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+
+export function isExtendedHours(now = new Date()) {
+  const parts = ET_PARTS_FMT.formatToParts(now);
+  let weekday = "";
+  let hour = 0;
+  let minute = 0;
+  for (const p of parts) {
+    if (p.type === "weekday") weekday = p.value;
+    else if (p.type === "hour") hour = parseInt(p.value, 10) % 24;
+    else if (p.type === "minute") minute = parseInt(p.value, 10);
+  }
+  if (weekday === "Sat" || weekday === "Sun") return null;
+  const mins = hour * 60 + minute;
   if (mins >= 240 && mins < 570) return "premarket";   // 4:00 AM - 9:29 AM ET
   if (mins >= 570 && mins < 960) return null;           // 9:30 AM - 3:59 PM ET (regular)
   return "aftermarket"; // 4:00 PM - 3:59 AM ET (post-market through overnight)
@@ -1498,7 +1529,15 @@ export default async function handler(req, res) {
       }
     }
 
-    const cookies = await loginFinviz();
+    // Lazy Finviz login — only invoked when news, homepage, or Finviz quote
+    // fallback actually requires session cookies.
+    let finvizCookies;
+    const getFinvizCookies = async () => {
+      if (finvizCookies === undefined) {
+        finvizCookies = await loginFinviz();
+      }
+      return finvizCookies;
+    };
 
     // Parse all ticker params — both go into a single FMP batch
     const tickerParam = req.query.tickers || "";
@@ -1563,39 +1602,56 @@ export default async function handler(req, res) {
 
       // ── Backfill avgVolume from /stable/profile ──
       // batch-quote never returns avgVolume. Fetch from profile for entries
-      // missing it (watchlist + universe). Cached 24h so 30s polls don't
-      // re-fetch. Capped at 100 profile calls per request — well under FMP's
-      // 700/min limit, lets the value-chain drawers (~80 tickers each) fully
-      // populate avgVolume on the first poll instead of trickling over
-      // multiple cycles.
+      // missing it (watchlist + universe). Cached 24h (bounded at 3,000) and
+      // capped at 10 profile calls per request (max 5 concurrent) so parallel
+      // universe chunk polls cannot trigger 600-req FMP bursts.
       const allEntries = [...watchlist, ...fmpResult.universe];
-      const needAvgVol = allEntries.filter(e => {
-        if (e.avgVolume != null) return false;
+      const nowMs = Date.now();
+      const missingByTicker = new Map();
+      for (const e of allEntries) {
+        if (e.avgVolume != null) continue;
         const cached = avgVolCache.get(e.ticker);
-        if (cached && cached.expiry > Date.now()) {
-          e.avgVolume = cached.value;
-          return false;
+        if (cached) {
+          if (cached.expiry > nowMs) {
+            e.avgVolume = cached.value;
+            continue;
+          }
+          avgVolCache.delete(e.ticker);
         }
-        return true;
-      }).slice(0, 100);
-      if (needAvgVol.length > 0) {
-        await Promise.allSettled(
-          needAvgVol.map(async (e) => {
-            try {
-              const r = await fetchT(
-                `${FMP_BASE}/profile?symbol=${e.ticker}&apikey=${fmpKey}`,
-                { signal: AbortSignal.timeout(5000) }
-              );
-              if (r.ok) {
-                const d = await r.json();
-                const av = (d && d[0] && d[0].averageVolume) || null;
-                e.avgVolume = av;
-                avgVolCache.set(e.ticker, { value: av, expiry: Date.now() + 86400000 });
-              }
-            } catch { /* ignore */ }
-          })
-        );
-        console.log(`avgVolume backfill: ${needAvgVol.filter(e => e.avgVolume != null).length}/${needAvgVol.length}`);
+        let bucket = missingByTicker.get(e.ticker);
+        if (!bucket) {
+          if (missingByTicker.size >= MAX_AVG_VOL_BACKFILL) continue;
+          bucket = [];
+          missingByTicker.set(e.ticker, bucket);
+        }
+        bucket.push(e);
+      }
+      const needAvgVolTickers = [...missingByTicker.keys()];
+      if (needAvgVolTickers.length > 0) {
+        let filled = 0;
+        for (let i = 0; i < needAvgVolTickers.length; i += AVG_VOL_CONCURRENCY) {
+          const chunk = needAvgVolTickers.slice(i, i + AVG_VOL_CONCURRENCY);
+          await Promise.allSettled(
+            chunk.map(async (ticker) => {
+              try {
+                const r = await fetchT(
+                  `${FMP_BASE}/profile?symbol=${encodeURIComponent(ticker)}&apikey=${fmpKey}`,
+                  { signal: AbortSignal.timeout(5000) }
+                );
+                if (r.ok) {
+                  const d = await r.json();
+                  const av = (d && d[0] && d[0].averageVolume) || null;
+                  if (av != null) filled++;
+                  for (const entry of missingByTicker.get(ticker) || []) {
+                    entry.avgVolume = av;
+                  }
+                  setAvgVolCache(ticker, av, Date.now() + 86400000);
+                }
+              } catch { /* ignore */ }
+            })
+          );
+        }
+        console.log(`avgVolume backfill: ${filled}/${needAvgVolTickers.length}`);
       }
 
       // Universe: filter to universe tickers only
@@ -1621,6 +1677,7 @@ export default async function handler(req, res) {
       }
     } else if (allTickers.length > 0) {
       // Fallback to Finviz if no FMP key
+      const cookies = await getFinvizCookies();
       if (watchlistTickers.length > 0) {
         watchlist = await fetchWatchlistFinviz(cookies, watchlistTickers);
       }
@@ -1635,7 +1692,7 @@ export default async function handler(req, res) {
 
     // Fetch news and peers for a single ticker if requested
     const newsTicker = (req.query.news || "").trim().toUpperCase();
-    const tickerData = newsTicker ? await fetchTickerNews(cookies, newsTicker) : null;
+    const tickerData = newsTicker ? await fetchTickerNews(await getFinvizCookies(), newsTicker) : null;
 
     // FMP bar data + earnings calendar — run in parallel
     let quartersFallback = [];
@@ -1670,7 +1727,7 @@ export default async function handler(req, res) {
 
     // Fetch homepage data (futures, earnings, major news) if requested
     const wantHomepage = req.query.homepage === "1";
-    const homepage = wantHomepage ? await fetchHomepage(cookies) : null;
+    const homepage = wantHomepage ? await fetchHomepage(await getFinvizCookies()) : null;
 
     // Pre-market briefing (index quotes + session bias)
     const wantBriefing = req.query.briefing === "1";

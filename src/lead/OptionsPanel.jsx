@@ -51,7 +51,11 @@ export default function OptionsPanel({
   onTicker,
 }) {
   const ticker = (chartTicker || "QQQ").toUpperCase();
-  const { flagged } = useFlags();
+  const flags = useFlags();
+  const flagged = useMemo(
+    () => Object.entries(flags || {}).filter(([, v]) => v?.c).map(([t]) => t),
+    [flags]
+  );
 
   // Primary user choices: Bullish vs Bearish & Horizon
   const [outlook, setOutlook] = useState(() => {
@@ -221,7 +225,7 @@ export default function OptionsPanel({
     [stockMap]
   );
   const focusTickers = useMemo(() => {
-    const merged = [...new Set([...(portfolio || []), ...[...(flagged || [])], ...(watchlist || [])])];
+    const merged = [...new Set([...(portfolio || []), ...flagged, ...(watchlist || [])])];
     return merged.filter(Boolean).slice(0, 20);
   }, [portfolio, watchlist, flagged]);
   const qqqTop = useMemo(() => {
@@ -347,7 +351,7 @@ export default function OptionsPanel({
   }, [flowStats]);
 
   const portChips = useMemo(() => (portfolio || []).slice(0, 6), [portfolio]);
-  const flagChips = useMemo(() => [...(flagged || [])].filter((t) => !portChips.includes(t)).slice(0, 5), [flagged, portChips]);
+  const flagChips = useMemo(() => flagged.filter((t) => !portChips.includes(t)).slice(0, 5), [flagged, portChips]);
   const eliteChips = useMemo(
     () => eliteTop.filter((t) => !INDEX_CHIPS.includes(t) && !portChips.includes(t) && !flagChips.includes(t)).slice(0, 5),
     [eliteTop, portChips, flagChips]

@@ -966,8 +966,9 @@ export function IntradayScan({ A, stockMap, onTicker, chartTicker, tickerLayer, 
     const out = [];
     base.forEach((b) => {
       const q = quotes.get(b.t);
-      if (!q?.price) return;
-      const px = q.price, vol = q.volume ?? 0;
+      const px = q?.rthPrice ?? q?.price;
+      if (!px) return;
+      const vol = q.volume ?? 0;
       const hi = Math.max(b.hi52 || 0, q.yearHigh || 0) || null;
       const lo = Math.min(...[b.lo52, q.yearLow].filter((v) => v > 0)) || null;
       const offHi = hi ? (px / hi - 1) * 100 : null;
@@ -1024,7 +1025,7 @@ export function IntradayScan({ A, stockMap, onTicker, chartTicker, tickerLayer, 
     const z = {};
     base.forEach((b) => {
       const q = quotes.get(b.t);
-      if (!q?.price || !b.avg10) return;
+      if (!(q?.rthPrice ?? q?.price) || !b.avg10) return;
       const exp = expectedVolAt(profiles?.p?.[b.t], rm);
       z[b.t] = +(((q.volume ?? 0) / (exp || b.avg10 * frac))).toFixed(2);
     });

@@ -11,6 +11,7 @@ import {
   useScanQuotes,
 } from "./core.jsx";
 import { authFetch } from "../utils.js";
+import { useMarketQuality } from "../marketQualityStore.js";
 import { DEFAULT_GOTO_PRESET, GOTO_STORAGE_KEY, buildGoToBriefingAnalysis, filterGoToCandidates } from "./gotoAnalysis.js";
 import { buildBriefWhyPayload, useBriefWhy } from "./briefWhyClient.js";
 import AiDeskNotePanel from "./AiDeskNotePanel.jsx";
@@ -98,7 +99,7 @@ export default function IbdSheetView({
   const [sort, setSort] = useState({ k: "aPlusScore", d: -1 });
   const { data: whyData, usage: whyUsage, locked: whyLocked, loading: whyLoading, error: whyError, updatedAt: whyUpdatedAt, run: runBriefWhy } = useBriefWhy();
   const [whyOpen, setWhyOpen] = useState(true);
-  const [mq, setMq] = useState(null);
+  const { data: mq } = useMarketQuality(true);
   const [paperMode, setPaperMode] = useState(() => {
     try {
       const v = localStorage.getItem(PAPER_STORAGE_KEY);
@@ -245,16 +246,6 @@ export default function IbdSheetView({
     [sortedCards]
   );
 
-  // Pull market quality once so Analyze Why has live VIX / 10Y / Market Gate context
-  useEffect(() => {
-    let alive = true;
-    authFetch("/api/market-quality", { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (alive && d?.ok) setMq(d); })
-      .catch(() => {});
-    return () => { alive = false; };
-  }, []);
-
   const ibdWhyAnalysis = useMemo(() => {
     if (!filteredRanked.length) return null;
     return buildGoToBriefingAnalysis({
@@ -283,16 +274,33 @@ export default function IbdSheetView({
       const v = q?.change ?? q?.changePercent ?? null;
       return typeof v === "number" && Number.isFinite(v) ? +v.toFixed(2) : null;
     };
-    const vixPx = mq?.macro?.vix?.price ?? mq?.quotes?.VIX?.price ?? null;
-    const tnxPx = mq?.macro?.tnx?.price ?? mq?.quotes?.TNX?.price ?? null;
+    const parseMqNum = (val) => {
+      if (typeof val === "number" && Number.isFinite(val)) return val;
+      if (typeof val === "string") {
+        const n = parseFloat(val);
+        if (Number.isFinite(n)) return n;
+      }
+      return null;
+    };
+    const tape = Array.isArray(mq?.tape) ? mq.tape : [];
+    const tapePx = (sym) => parseMqNum(tape.find((t) => t?.ticker === sym)?.price);
+    const vixPx = tapePx("VIX")
+      ?? parseMqNum(mq?.scores?.volatility?.details?.vix_level?.value)
+      ?? parseMqNum(mq?.macro?.vix?.price)
+      ?? parseMqNum(mq?.quotes?.VIX?.price);
+    const tnxPx = tapePx("TNX")
+      ?? parseMqNum(mq?.scores?.macro?.details?.yield_10y?.value)
+      ?? parseMqNum(mq?.macro?.tnx?.price)
+      ?? parseMqNum(mq?.quotes?.TNX?.price);
+    const mqScore = parseMqNum(mq?.total) ?? parseMqNum(mq?.score);
     const macro = {
       spy: idxChg("SPY"),
       qqq: idxChg("QQQ"),
       iwm: idxChg("IWM"),
-      vix: typeof vixPx === "number" ? +vixPx.toFixed(2) : null,
-      us10y: typeof tnxPx === "number" ? +tnxPx.toFixed(2) : null,
+      vix: vixPx !== null ? +vixPx.toFixed(2) : null,
+      us10y: tnxPx !== null ? +tnxPx.toFixed(2) : null,
       decision: mq?.decision || null,
-      score: typeof mq?.score === "number" ? Math.round(mq.score) : null,
+      score: mqScore !== null ? Math.round(mqScore) : null,
     };
     const pageMovers = pageCards.map((c) => ({
       ...c,

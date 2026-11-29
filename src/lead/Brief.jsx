@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { CONF_LABEL, Card, Delta, EarningsBadge, EPS_TIP, ExtHoursMovers, FlagButton, LayerLink, LayerMembers, MONO, StockTable, TierMark, closingRange, pinReason, scoreZangerCandidate, statusColor, td, th, useRvolProfiles, useScanQuotes, zvrFor } from "./core.jsx";
 import { authFetch } from "../utils.js";
+import { useMarketQuality } from "../marketQualityStore.js";
 import { collectBriefTickers, evalPivotStatus, filterRecentHeadlines, matchMacroLive, normalizeWrittenBrief } from "./briefLive.js";
 import { DEFAULT_GOTO_PRESET, GOTO_STORAGE_KEY, buildGoToBriefingAnalysis } from "./gotoAnalysis.js";
 import { evalScanHits } from "./scannerMath.js";
@@ -33,7 +34,7 @@ function WrittenBrief({ A, stockMap, tickerLayer = {}, layers = [], themes = [],
   const [brief, setBrief] = useState(null);
   const [err, setErr] = useState(null);
   const [liveOn, setLiveOn] = useState(true);
-  const [mq, setMq] = useState(null);
+  const { data: mq } = useMarketQuality(Boolean(liveOn && brief));
   const [focusSort, setFocusSort] = useState({ k: null, d: -1 });
   const [extSort, setExtSort] = useState({ k: null, d: -1 });
   const [brkSort, setBrkSort] = useState({ k: null, d: -1 });
@@ -178,21 +179,6 @@ function WrittenBrief({ A, stockMap, tickerLayer = {}, layers = [], themes = [],
     });
     return () => { alive = false; };
   }, [goToNewsKey]);
-
-  // Poll /api/market-quality every 60s when live overlay is active for live VIX / 10Y / Crude / DXY
-  useEffect(() => {
-    if (!liveOn || !brief) return;
-    let alive = true;
-    const pull = () => {
-      authFetch("/api/market-quality", { cache: "no-store" })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => { if (alive && d?.ok) setMq(d); })
-        .catch(() => {});
-    };
-    pull();
-    const id = setInterval(() => { if (!document.hidden) pull(); }, 60000);
-    return () => { alive = false; clearInterval(id); };
-  }, [liveOn, brief]);
 
   const num = (v, dg = 2) => (typeof v === "number" ? v.toFixed(dg) : "—");
   const pct = (v, dg = 1) => (typeof v === "number" ? `${v > 0 ? "+" : ""}${v.toFixed(dg)}%` : "—");

@@ -424,8 +424,126 @@ export function etClock(now = new Date()) {
   return { rth, today: ymd(et), session: ymd(last) };
 }
 
+// ── Equity universe purification & bar freshness ──────────────────────────
+// Exclude ETFs, ETNs, bond/muni/treasury/closed-end funds, commodity/royalty
+// trusts, exchange-traded baby bonds/notes/preferreds, SPAC shells, units, and
+// when-issued stubs from equity rankings while keeping ETFs intact in stockMap
+// for index/benchmark lookups.
+const NON_EQUITY_TICKERS = new Set([
+  // Broad index & international ETFs
+  "SPY", "QQQ", "IWM", "DIA", "MDY", "RSP", "VOO", "VTI", "IVV", "QQQM", "QQQE",
+  "VT", "VXUS", "EFA", "EEM", "FXI", "KWEB", "ASHR", "EWJ", "EWZ",
+  // Sector, thematic & dividend ETFs
+  "XLK", "XLF", "XLE", "XLV", "XLI", "XLP", "XLY", "XLU", "XLB", "XLRE", "XLC",
+  "SMH", "SOXX", "IGV", "HACK", "CIBR", "BOTZ", "AIQ", "XBI", "IBB", "KRE", "KBE",
+  "XHB", "ITB", "XRT", "XOP", "OIH", "GDX", "GDXJ", "SIL", "COPX", "URA", "URNM",
+  "TAN", "ICLN", "JETS", "ITA", "PAVE", "ARKK", "ARKW", "ARKG", "ARKF", "FFTY",
+  "SCHD", "VIG", "JEPI", "JEPQ", "DGRO", "NOBL",
+  // Leveraged, inverse & volatility ETPs
+  "TQQQ", "SQQQ", "UPRO", "SPXU", "SPXL", "SPXS", "SOXL", "SOXS", "TNA", "TZA",
+  "LABU", "LABD", "QLD", "QID", "SSO", "SDS", "UVXY", "VXX", "SVXY", "UVIX", "VIXY",
+  "TMF", "TMV", "NVDL", "NVDX", "TSLL", "CONL", "MSTU", "MSTX",
+  // Bond, municipal, treasury & credit ETFs
+  "TLT", "IEF", "SHY", "SGOV", "BIL", "SHV", "AGG", "BND", "HYG", "JNK", "LQD",
+  "MUB", "TIP", "EMB", "MBB", "VCIT", "VCSH", "VGIT", "VGSH", "JCPB", "JMUB",
+  // Commodity & crypto trusts / ETPs
+  "GLD", "IAU", "SLV", "USO", "UNG", "DBC", "PDBC", "IBIT", "FBTC", "GBTC",
+  "ETHA", "ETHE", "BITO", "PHYS", "PSLV",
+  // Index / macro benchmark symbols
+  "VIX", "TNX", "DXY", "SPX", "NDX", "RUT", "DJI",
+  "^GSPC", "^IXIC", "^RUT", "^DJI", "^VIX", "^TNX",
+]);
+
+const NON_EQUITY_QUOTE_TYPE_RE = /^(ETF|ETN|ETP|MUTUALFUND|MUTUAL_FUND|FUND|INDEX|MONEYMARKET|CRYPTOCURRENCY|CRYPTO|FUTURE|OPTION|CURRENCY|CLOSED_END_FUND|CEF|BOND|WARRANT|RIGHT|UNIT)$/;
+const NON_EQUITY_SECTOR_RE = /\b(etfs?|etns?|etps?|funds?|index|fixed\s+income|bonds?|money\s+market|closed[- ]end)\b/i;
+const NON_EQUITY_INDUSTRY_RE = /^(exchange[- ]traded|etfs?\b|etns?\b|etps?\b|closed[- ]end|mutual\s+funds?|index\s+funds?|bond\s+funds?|money\s+market|unit\s+investment\s+trust|asset\s+management\s*-\s*(bonds?|income|leveraged|commodit\w*|crypto\w*|fixed\s+income|municipal|treasury))/i;
+// Nasdaq 5th-letter symbology: U = Units, W = Warrants, R = Rights, V = When-Issued
+const NASDAQ_NON_COMMON_TICKER_RE = /^[A-Z]{4}[UWRV]$/;
+const NON_EQUITY_COMPANY_RE = new RegExp([
+  "\\b(etfs?|etns?|etps?|ucits|adrhedged|exchange[- ]traded|closed[- ]end)\\b",
+  "\\b(index|bond|bonds|municipal|muni|treasury|treasuries|income|dividend|growth|equity|credit|opportunity|opportunities|high[- ]yield|floating[- ]rate|multi[- ]sector|total\\s+return|balanced|target\\s+date|money\\s+market|direct\\s+lending|mutual|hedge)\\s+funds?\\b",
+  "\\bfund\\s*$",
+  "\\b(ishares|spdr|proshares|direxion|vaneck|first\\s+trust|pimco|nuveen|grayscale|sprott\\s+physical)\\b",
+  "\\b(eaton\\s+vance|abrdn|doubleline|western\\s+asset|cohen\\s*&\\s*steers|blackrock|invesco|vanguard|fidelity|schwab|jpmorgan|goldman\\s+sachs)\\b.*\\b(etfs?|funds?|trust|index)\\b",
+  "\\b(physical\\s+(gold|silver|platinum|palladium|uranium|copper|bitcoin|ether|crypto)|royalty|capital|unit\\s+investment|grantor|commodity|bitcoin|ethereum|crypto|currency|bond|income|municipal)\\s+trust\\b",
+  "\\b\\d+(?:\\.\\d+)?\\s*%",
+  "\\b(senior|subordinated|junior\\s+subordinated|fixed[- ]rate)\\s+notes?\\b",
+  "\\bnotes?\\s+due\\s+\\d{4}\\b",
+  "\\bdebentures?\\b",
+  "\\bpreferred\\s+stock\\b",
+  "\\bcap\\s+secs\\b",
+  "\\bacquisition\\s+(?:[ivx]+\\s+)?corp\\b",
+  "\\b(when[- ]issued|ex[- ]distribution)\\b",
+  "\\b(tangible\\s+equity\\s+units|units\\s*$)",
+].join("|"), "i");
+
+export function isOperatingEquity(s) {
+  if (!s || typeof s !== "object") return false;
+  const ticker = typeof s.ticker === "string" ? s.ticker.trim().toUpperCase() : "";
+  if (!ticker) return false;
+  if (s.is_etf === true || s.isEtf === true || s.is_fund === true || s.isFund === true) return false;
+  const qt = String(s.quoteType || s.quote_type || s.asset_type || s.type || "").trim().toUpperCase();
+  if (qt && NON_EQUITY_QUOTE_TYPE_RE.test(qt)) return false;
+  if (NON_EQUITY_TICKERS.has(ticker)) return false;
+  if (NASDAQ_NON_COMMON_TICKER_RE.test(ticker)) return false;
+  const sector = typeof s.sector === "string" ? s.sector.trim() : "";
+  const industry = typeof s.industry === "string" ? s.industry.trim() : "";
+  const company = typeof s.company === "string" ? s.company.trim() : "";
+  // Pipeline benchmark/ETF rows arrive with empty company "" and zeroed/empty sector
+  if (s.company === "" && !sector) return false;
+  if (sector && NON_EQUITY_SECTOR_RE.test(sector)) return false;
+  if (industry && NON_EQUITY_INDUSTRY_RE.test(industry)) return false;
+  if (company && NON_EQUITY_COMPANY_RE.test(company)) return false;
+  return true;
+}
+
+export const STALE_BAR_MAX_DAYS = 5;
+
+function parseIsoDayMs(value) {
+  if (value instanceof Date) {
+    const t = value.getTime();
+    if (!Number.isFinite(t)) return null;
+    return Date.UTC(value.getUTCFullYear(), value.getUTCMonth(), value.getUTCDate());
+  }
+  if (typeof value !== "string") return null;
+  const m = value.trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return null;
+  const ms = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return Number.isFinite(ms) ? ms : null;
+}
+
+function latestBarDateOf(stockMap) {
+  let maxMs = null;
+  let maxStr = null;
+  for (const s of Object.values(stockMap || {})) {
+    if (!s?.last_bar_date) continue;
+    const ms = parseIsoDayMs(s.last_bar_date);
+    if (ms != null && (maxMs == null || ms > maxMs)) {
+      maxMs = ms;
+      maxStr = String(s.last_bar_date).trim().slice(0, 10);
+    }
+  }
+  return maxStr;
+}
+
+export function isStaleBar(s, latestBarDate = null) {
+  if (!s || typeof s !== "object") return true;
+  const px = s.close ?? s.price;
+  if (!(typeof px === "number" && Number.isFinite(px) && px > 0)) return true;
+  const barMs = parseIsoDayMs(s.last_bar_date);
+  if (barMs == null) return true;
+  if (latestBarDate != null) {
+    const latestMs = parseIsoDayMs(latestBarDate);
+    if (latestMs != null) {
+      const diffDays = Math.round((latestMs - barMs) / 86400000);
+      if (diffDays > STALE_BAR_MAX_DAYS) return true;
+    }
+  }
+  return false;
+}
+
 export function scanBase(s, session) {
-  if (!s?.ticker) return null;
+  if (!isOperatingEquity(s)) return null;
   const c = s.close || s.price;
   if (!c) return null;
   const lvl = (pct) => (pct == null ? null : c / (1 + pct / 100));
@@ -512,7 +630,7 @@ export function rsLeads(s) {
 // Elite Relative Strength: top 5% of market (RS >= 95), above 50d SMA,
 // liquid ($20M+ avg $vol, price >= $5 when known), and not buyout-pinned.
 export function isEliteRs(s, q = null) {
-  if (!s) return false;
+  if (!isOperatingEquity(s)) return false;
   if (pinReason(s)) return false;
   const c = q?.rthPrice ?? q?.price ?? s.close ?? s.price;
   if (c != null && Number.isFinite(c) && c < 5) return false;
@@ -524,10 +642,13 @@ export function isEliteRs(s, q = null) {
   return sma50 != null ? sma50 > 0 : Boolean(s.above_50ma);
 }
 
-export function computeTiers(stockMap, tickerLayer) {
+export function computeTiers(stockMap, tickerLayer, latestBarDate = null) {
   const leaders = new Set(), eliteRs = new Set(), em = [];
+  const refBarDate = latestBarDate ?? latestBarDateOf(stockMap);
   Object.values(stockMap || {}).forEach((s) => {
-    if (!s?.ticker) return;
+    if (!isOperatingEquity(s)) return;
+    if (refBarDate && isStaleBar(s, refBarDate)) return;
+    if (!refBarDate && s.close != null && !(s.close > 0)) return;
     if (isEliteRs(s)) eliteRs.add(s.ticker);
     if ((s.avg_dollar_vol_raw ?? 0) < 20e6 || !s.above_50ma) return;
     const rs = s.rs_rank ?? 0, off = s.off_52w_high ?? -100;
@@ -565,10 +686,13 @@ export function epsRaw(s) {
   const accel = q3 != null && q1 >= 25 && q1 > q2 && q2 > q3;
   return { raw: 0.35 * q1 + 0.25 * q2 + 0.4 * a3, q1, q2, a3, down, accel };
 }
-export function withEpsRating(stockMap) {
+export function withEpsRating(stockMap, latestBarDate = null) {
   const rows = [];
+  const refBarDate = latestBarDate ?? latestBarDateOf(stockMap);
   for (const [t, s] of Object.entries(stockMap || {})) {
-    const r = s?.ticker ? epsRaw(s) : null;
+    if (!isOperatingEquity(s)) continue;
+    if (refBarDate && isStaleBar(s, refBarDate)) continue;
+    const r = epsRaw(s);
     if (r) rows.push([t, r]);
   }
   const sorted = rows.map(([, r]) => r.raw).sort((a, b) => a - b), n = sorted.length;
@@ -649,8 +773,9 @@ export function closingRange(q, s) {
  * 4% / $ breakout, Qullamaggie breakout, and theme leadership criteria.
  * Shared by the live ZANGER tab and scripts/zanger-scan.mjs.
  */
-export function scoreZangerCandidate({ s, q, layer, tier, profiles, now = new Date(), unfiltered = false }) {
-  if (!s?.ticker) return null;
+export function scoreZangerCandidate({ s, q, layer, tier, profiles, now = new Date(), unfiltered = false, latestBarDate = null }) {
+  if (!isOperatingEquity(s)) return null;
+  if (latestBarDate && isStaleBar(s, latestBarDate)) return null;
   if (pinReason(s)) return null;
   const adv = s.avg_dollar_vol_raw ?? 0;
   const inStrongLayer = Boolean(layer && (layer.st === "lead" || layer.st === "emerg"));
@@ -759,7 +884,7 @@ export function scoreZangerCandidate({ s, q, layer, tier, profiles, now = new Da
   const rsPts = (rs / 100) * 25;
   const layerPts = layer?.st === "lead" ? 15 : layer?.st === "emerg" ? 9 : 0;
   const crPts = cr != null ? (cr / 100) * 10 : 5;
-  const epsPts = eps != null ? (eps / 100) * 10 : 4;
+  const epsPts = eps != null ? (eps / 100) * 10 : 0;
   const proxPts = off52 != null ? Math.max(0, 5 + off52 * 0.25) : 2;
   const confluencePts = Math.min(6, Math.max(0, breakoutTypes.length - 1) * 3);
   const score = Math.round((zvrPts + rsPts + layerPts + crPts + epsPts + proxPts + confluencePts) * 10) / 10;

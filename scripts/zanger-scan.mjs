@@ -282,6 +282,16 @@ export async function runZangerScan({ offline = false, write = true, now = new D
   for (const s of dash.stocks) {
     if (s?.ticker) rawMap[s.ticker] = s;
   }
+  for (const sig of dash.ep_signals || []) {
+    const c = sig?.consol;
+    if (c?.de_ready && rawMap[sig.ticker]) {
+      rawMap[sig.ticker].de_ready = true;
+      rawMap[sig.ticker].de_trigger = c.de_trigger ?? null;
+      rawMap[sig.ticker].de_days = c.days_since ?? null;
+      rawMap[sig.ticker].de_hold = c.gap_hold_label || null;
+      rawMap[sig.ticker].de_hold_score = c.gap_hold_score ?? null;
+    }
+  }
   const hlMap = dash.headlines || {};
   for (const [t, v] of Object.entries(hlMap)) {
     if (rawMap[t] && Array.isArray(v?.headlines)) {

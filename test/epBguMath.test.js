@@ -222,6 +222,37 @@ test("indexEarningsMovers keeps freshest / highest-quality row and collectEpLive
   assert.deepEqual(cands.sort(), ["BRZE", "ER0"]);
 });
 
+test("recent last_earnings_surprise_date (within 14d) triggers hasFreshEr for EP classification and live candidate collection", () => {
+  const isoDaysAgo = (days) => {
+    const d = new Date(Date.now() - days * 86400000);
+    return d.toISOString().slice(0, 10);
+  };
+  const stockMap = {
+    FRESH: makeStock("FRESH", { adr20: 4.0, rs_rank: 92, last_earnings_surprise_date: isoDaysAgo(2) }),
+    STALE: makeStock("STALE", { adr20: 4.0, rs_rank: 92, last_earnings_surprise_date: isoDaysAgo(30) }),
+  };
+
+  // Gap >= 8% with ZVR 1.8x (< 2.5x) and no news/hem: only hasFreshEr promotes BGU -> EP
+  const quotes = new Map([
+    ["FRESH", { rthPrice: 55.0, open: 54.5, previousClose: 50, dayLow: 53.5, dayHigh: 55.5, change: 10.0, volume: 4e6 }],
+    ["STALE", { rthPrice: 55.0, open: 54.5, previousClose: 50, dayLow: 53.5, dayHigh: 55.5, change: 10.0, volume: 4e6 }],
+  ]);
+  const rows = evaluateDay0EpBgu({
+    stockMap,
+    quotes,
+    zvrOf: () => 1.8,
+  });
+  const byTicker = new Map(rows.map((r) => [r.t, r]));
+  assert.equal(byTicker.get("FRESH")?.kind, "EP");
+  assert.match(byTicker.get("FRESH")?.catalystTip || "", /Fresh ER catalyst/);
+  assert.equal(byTicker.get("STALE")?.kind, "BGU");
+  assert.doesNotMatch(byTicker.get("STALE")?.catalystTip || "", /Fresh ER catalyst/);
+
+  // collectEpLiveCandidates includes recent ER reporter (within 14d) without pegSetups/epSignals/news
+  const cands = collectEpLiveCandidates({ stockMap });
+  assert.deepEqual(cands, ["FRESH"]);
+});
+
 test("real dashboard_data.json produces liquid PEG/DE setups without throwing", () => {
   const p = path.resolve("public/dashboard_data.json");
   if (!fs.existsSync(p)) return;

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { authFetch } from "../utils.js";
+import { useMarketQuality } from "../marketQualityStore.js";
 import {
   AdrFilter,
   Card,
@@ -432,7 +433,7 @@ export default function QqqPanel({
   const [qqqBars30m, setQqqBars30m] = useState([]);
   const [breadthArchive, setBreadthArchive] = useState(() => _qqqBreadthCache.rows);
   const [breadthRange, setBreadthRange] = useState(780); // default 3Y lookback
-  const [mq, setMq] = useState(null);
+  const { data: mq } = useMarketQuality(true);
   const [qqqOptBundle, setQqqOptBundle] = useState(null);
   const [signalDetailsOpen, setSignalDetailsOpen] = useState(false);
   const [groupFilter, setGroupFilter] = useState("all"); // all | mag7 | semi | soft | cons | health | ind | bo | weak
@@ -493,20 +494,6 @@ export default function QqqPanel({
     };
     pull();
     const id = setInterval(() => { if (!document.hidden && etClock().rth) pull(); }, 120000);
-    return () => { alive = false; clearInterval(id); };
-  }, []);
-
-  // Poll /api/market-quality every 60s for live NQ=F futures, VIX & 10Y yield
-  useEffect(() => {
-    let alive = true;
-    const pull = () => {
-      authFetch("/api/market-quality", { cache: "no-store" })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => { if (alive && d?.ok) setMq(d); })
-        .catch(() => {});
-    };
-    pull();
-    const id = setInterval(() => { if (!document.hidden) pull(); }, 60000);
     return () => { alive = false; clearInterval(id); };
   }, []);
 

@@ -32,8 +32,9 @@ export function useTradeAlerts(stockMap) {
     let stop = false;
     const tick = async () => {
       const et = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
+      const day = et.getDay();
       const mins = et.getHours() * 60 + et.getMinutes();
-      if (mins < 570 || mins >= 960) return; // RTH only
+      if (day === 0 || day === 6 || mins < 570 || mins >= 960) return; // RTH Mon-Fri only
       const names = [...new Set([...portfolio, ...focus])].filter((t) => stockMap?.[t]);
       if (!names.length) return;
       try {
@@ -50,7 +51,7 @@ export function useTradeAlerts(stockMap) {
         qs.forEach((q) => {
           const t = q?.ticker; if (!t) return;
           const st = stockMap[t] || {};
-          const price = q.price, chg = q.change, vol = q.volume, avg = st.avg_volume_raw || q.avgVolume || 0;
+          const price = q.rthPrice ?? q.price, chg = q.change, vol = q.volume, avg = st.avg_volume_raw || q.avgVolume || 0;
           let zvr = null;
           if (vol && avg > 0) { zvr = Math.round((vol / (avg * frac)) * 100); if (chg != null && chg < 0) zvr = -zvr; }
           const cr = closingRange(q, st);

@@ -147,7 +147,7 @@ export function evaluateDay0EpBgu({
 
     const erBadge = getEarningsBadge(s);
     const hasFreshEr =
-      erBadge?.tone === "recent" ||
+      erBadge?.kind === "recent" ||
       (hem != null && (num(hem.days_ago) ?? 99) <= 2);
     const hasNews = Array.isArray(s._newsPipe) && s._newsPipe.length > 0;
     const hasCatalyst = hasFreshEr || hasNews || Boolean(hem?.genuine_ep);
@@ -461,7 +461,7 @@ export function collectEpLiveCandidates({
     const erDays = num(s.earnings_days);
     const badge = getEarningsBadge(s);
     const hasNews = Array.isArray(s._newsPipe) && s._newsPipe.length > 0;
-    if ((erDays != null && erDays >= 0 && erDays <= 2) || badge?.tone === "recent" || hasNews) {
+    if ((erDays != null && erDays >= 0 && erDays <= 2) || badge?.kind === "recent" || hasNews) {
       addIfLiquid(s.ticker);
     }
   }
