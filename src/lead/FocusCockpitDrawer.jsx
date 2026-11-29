@@ -1,0 +1,1287 @@
+// ──────────────────────────────────────────────────────────────────────────
+// FocusCockpitDrawer — Slide-over execution cockpit closing the loop:
+//   Focus ⚡ (live ⚡FC list + LOD Stop/Risk + Copy Plan + Alert)
+//   Lists   (Portfolio · Watchlist · Flagged unified view)
+//   Alerts  (Armed custom Pivot / Stop / ORH alerts + Web Audio chime toggle)
+//   Journal (Schwab Realized Gain/Loss CSV import + Minervini post-analysis)
+// ──────────────────────────────────────────────────────────────────────────
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useAriaTheme } from "../themeContext.js";
+import {
+  useLocalStorageList,
+  useCustomAlerts,
+  useJournalTrades,
+  formatOrderPlan,
+} from "../hooks/useUserData.js";
+import { parseSchwabAllRealized, summarizePostAnalysis } from "../wheelTrades.js";
+import {
+  isAlertAudioEnabled,
+  setAlertAudioEnabled,
+  playAlertChime,
+} from "../components/TradeAlerts.jsx";
+import {
+  CopyTickersBtn,
+  EarningsBadge,
+  FlagButton,
+  FlaggedTab,
+  MONO,
+  TierMark,
+  WatchlistPortfolioTab,
+  computeRiskPosition,
+  td,
+  th,
+  useFlags,
+  useRvolProfiles,
+  useScanQuotes,
+  zvrFor,
+} from "./core.jsx";
+
+function copyText(text, onDone) {
+  if (!text) return;
+  const fallback = () => {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      onDone?.();
+    } catch { /* ignore */ }
+  };
+  if (navigator?.clipboard?.writeText) {
+    navigator.clipboard.writeText(text).then(() => onDone?.()).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+
+const fmtPx = (v) => (v == null || !Number.isFinite(v) ? "—" : v >= 1000 ? `$${v.toFixed(0)}` : `$${v.toFixed(2)}`);
+const fmtPct = (v, dec = 1) => (v == null || !Number.isFinite(v) ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(dec)}%`);
+const fmtUsd = (v, signed = true) => {
+  if (v == null || !Number.isFinite(v)) return "—";
+  const sign = signed ? (v > 0 ? "+" : v < 0 ? "-" : "") : (v < 0 ? "-" : "");
+  return `${sign}$${Math.abs(v).toLocaleString("en-US", { maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 2 })}`;
+};
+
+// ── Tab 1: Focus ⚡ ──────────────────────────────────────────────────────────
+function FocusTab({ A, stockMap, onTicker, chartTicker, active }) {
+  const [focus, setFocus] = useLocalStorageList("themepulse-focus");
+  const { alerts: customAlerts, addAlert, removeAlert } = useCustomAlerts();
+  const profiles = useRvolProfiles();
+  const { quotes, at } = useScanQuotes(focus, active);
+  const [input, setInput] = useState("");
+  const [copiedTicker, setCopiedTicker] = useState(null);
+  const copyTimerRef = useRef(null);
+  const [riskUsd, setRiskUsd] = useState(() => {
+    try {
+      const v = Number(localStorage.getItem("tp-quick-risk-usd"));
+      return Number.isFinite(v) && v > 0 ? v : 500;
+    } catch {
+      return 500;
+    }
+  });
+
+  useEffect(() => () => {
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+  }, []);
+
+  const updateRiskUsd = (val) => {
+    const n = Number(val);
+    const clean = Number.isFinite(n) && n >= 0 ? n : 0;
+    setRiskUsd(clean);
+    if (clean > 0) {
+      try { localStorage.setItem("tp-quick-risk-usd", String(clean)); } catch { /* noop */ }
+    }
+  };
+
+  const addFocusTickers = (e) => {
+    e.preventDefault();
+    const list = [...new Set(
+      String(input || "")
+        .toUpperCase()
+        .split(/[\s,;]+/)
+        .map((s) => s.replace(/[^A-Z0-9.-]/g, ""))
+        .filter((s) => s.length >= 1 && s.length <= 8)
+    )];
+    if (!list.length) return;
+    setFocus((prev) => {
+      const seen = new Set(prev || []);
+      const next = [...(prev || [])];
+      for (const t of list) if (!seen.has(t)) { seen.add(t); next.push(t); }
+      return next;
+    });
+    setInput("");
+  };
+
+  const removeFocus = (t) => {
+    setFocus((prev) => (prev || []).filter((x) => x !== t));
+  };
+
+  const alertsByTicker = useMemo(() => {
+    const m = new Map();
+    for (const a of customAlerts || []) {
+      if (!m.has(a.ticker)) m.set(a.ticker, []);
+      m.get(a.ticker).push(a);
+    }
+    return m;
+  }, [customAlerts]);
+
+  const rows = useMemo(() => {
+    return (focus || []).map((t) => {
+      const s = stockMap?.[t] || {};
+      const q = quotes.get(t);
+      const px = q?.rthPrice ?? q?.price ?? s.px_live ?? s.close ?? s.price ?? null;
+      const chg = q?.change ?? (q?.previousClose && px ? (px / q.previousClose - 1) * 100 : s.chg_live ?? s.change_pct ?? null);
+      const zvr = zvrFor(s.ticker ? s : { ...s, ticker: t }, q, profiles) ?? (s.rel_volume > 0 ? s.rel_volume : null);
+      const rs = s.rs_rank ?? null;
+      const adr = s.adr20 ?? s.adr_pct ?? null;
+      const lod = q?.dayLow ?? q?.low ?? s.day_low ?? null;
+      const pos = px > 0 && lod > 0 && lod < px
+        ? computeRiskPosition({ entry: px, stop: lod, riskUsd: riskUsd || 500, adrPct: adr })
+        : null;
+      const plan = pos
+        ? formatOrderPlan({
+            ticker: t,
+            entry: pos.entry,
+            stop: pos.stop,
+            riskPct: pos.riskPct,
+            shares: pos.shares,
+            riskUsd: pos.riskUsd,
+            target2R: pos.target2R,
+          })
+        : "";
+      return { t, s, q, px, chg, zvr, rs, adr, lod, pos, plan, armed: alertsByTicker.get(t) || [] };
+    });
+  }, [focus, stockMap, quotes, profiles, riskUsd, alertsByTicker]);
+
+  const handleCopy = (row) => {
+    if (!row.plan) return;
+    copyText(row.plan, () => {
+      setCopiedTicker(row.t);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopiedTicker(null), 1500);
+    });
+  };
+
+  const handleToggleAlert = (row) => {
+    if (row.armed.length > 0) {
+      row.armed.forEach((a) => removeAlert(a.id));
+      return;
+    }
+    const target = row.s?.de_ready && row.s?.de_trigger > 0
+      ? row.s.de_trigger
+      : (row.px > 0 ? Math.round(row.px * 100) / 100 : null);
+    if (target != null) {
+      addAlert({
+        id: `${row.t}:above:${target}`,
+        ticker: row.t,
+        type: "above",
+        price: target,
+        note: row.s?.de_ready && row.s?.de_trigger > 0 ? "DE Trigger" : "Focus Pivot",
+      });
+    } else {
+      addAlert({ id: `${row.t}:orh:live`, ticker: row.t, type: "orh", price: null, note: "ORH Break" });
+    }
+  };
+
+  return (
+    <div>
+      <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
+        <form onSubmit={addFocusTickers} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+          <input
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Add to Focus (NVDA, CLS)…"
+            style={{
+              background: A.bg,
+              border: `1px solid ${A.border}`,
+              borderRadius: 5,
+              padding: "3px 8px",
+              fontSize: 11,
+              fontFamily: MONO,
+              color: A.text,
+              width: 175,
+              outline: "none",
+            }}
+          />
+          <button
+            type="submit"
+            style={{
+              background: `${A.cyan}1f`,
+              border: `1px solid ${A.cyan}`,
+              color: A.cyan,
+              borderRadius: 5,
+              padding: "3px 8px",
+              fontSize: 10.5,
+              fontWeight: 700,
+              fontFamily: MONO,
+              cursor: "pointer",
+            }}
+          >
+            ⚡ Add
+          </button>
+        </form>
+        <label style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 10.5, fontFamily: MONO, color: A.textMuted }}>
+          <span>RISK $</span>
+          <input
+            type="number"
+            min="10"
+            step="50"
+            value={riskUsd}
+            onChange={(e) => updateRiskUsd(e.target.value)}
+            style={{
+              width: 58,
+              background: A.bg,
+              border: `1px solid ${A.border}`,
+              borderRadius: 4,
+              padding: "2px 5px",
+              fontSize: 10.5,
+              fontFamily: MONO,
+              color: A.text,
+              fontWeight: 700,
+              outline: "none",
+            }}
+          />
+        </label>
+        <span style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 6 }}>
+          <CopyTickersBtn tickers={focus} A={A} label="Copy List" />
+          {at && focus.length > 0 && (
+            <span style={{ fontSize: 10, color: A.textMuted, fontFamily: MONO }}>
+              {at.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+            </span>
+          )}
+        </span>
+      </div>
+
+      {rows.length === 0 ? (
+        <div style={{ fontSize: 11.5, color: A.textMuted, padding: "18px 8px", textAlign: "center", border: `1px dashed ${A.border}`, borderRadius: 8 }}>
+          No Focus names yet. Click <strong style={{ color: A.cyan }}>⚡FC</strong> in any chart header or add tickers above to track your high-priority execution setups live.
+        </div>
+      ) : (
+        <div style={{ overflowX: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse" }}>
+            <thead>
+              <tr>
+                <th style={th(A, "left")}>Ticker</th>
+                <th style={th(A, "right")}>Price</th>
+                <th style={th(A, "right")}>Chg%</th>
+                <th style={th(A, "right")}>ZVR</th>
+                <th style={th(A, "right")}>RS</th>
+                <th style={th(A, "right")} title="Today's Low (LOD) stop and distance from current price">LOD Stop / Risk%</th>
+                <th style={th(A, "right")}>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => {
+                const isSelected = chartTicker === r.t;
+                const isCopied = copiedTicker === r.t;
+                return (
+                  <tr
+                    key={r.t}
+                    onClick={() => onTicker?.(r.t)}
+                    style={{
+                      cursor: "pointer",
+                      background: isSelected ? A.bgHover : "transparent",
+                      boxShadow: isSelected ? `inset 2px 0 0 ${A.cyan}` : "none",
+                    }}
+                  >
+                    <td style={td(A)}>
+                      <FlagButton t={r.t} A={A} />
+                      <span style={{ color: A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span>
+                      <TierMark t={r.t} />
+                      <EarningsBadge s={r.s} />
+                    </td>
+                    <td style={{ ...td(A, "right"), color: A.text, fontWeight: 600 }}>
+                      {fmtPx(r.px)}
+                    </td>
+                    <td style={{ ...td(A, "right"), color: r.chg == null ? A.textMuted : r.chg >= 0 ? A.green : A.red, fontWeight: 700 }}>
+                      {fmtPct(r.chg, 2)}
+                    </td>
+                    <td style={{ ...td(A, "right"), color: r.zvr == null ? A.textMuted : r.zvr >= 2 ? A.yellow : r.zvr >= 1.3 ? A.green : A.textDim, fontWeight: (r.zvr ?? 0) >= 1.3 ? 700 : 400 }}>
+                      {r.zvr == null ? "—" : `${r.zvr.toFixed(2)}×`}
+                    </td>
+                    <td style={{ ...td(A, "right"), color: r.rs == null ? A.textMuted : r.rs >= 90 ? A.green : r.rs >= 70 ? A.yellow : A.red, fontWeight: 700 }}>
+                      {r.rs ?? "—"}
+                    </td>
+                    <td style={{ ...td(A, "right") }}>
+                      {r.pos ? (
+                        <span title={`LOD $${r.pos.stop.toFixed(2)} · ${r.pos.shares} sh ($${r.pos.positionUsd.toLocaleString()}) · +2R $${r.pos.target2R.toFixed(2)}`}>
+                          <span style={{ color: A.textDim }}>{fmtPx(r.pos.stop)}</span>{" "}
+                          <span style={{ color: r.pos.exceedsAdr ? A.yellow : A.red, fontWeight: 700 }}>
+                            -{r.pos.riskPct.toFixed(1)}%
+                          </span>
+                        </span>
+                      ) : r.lod > 0 ? (
+                        <span style={{ color: A.textMuted }}>{fmtPx(r.lod)}</span>
+                      ) : "—"}
+                    </td>
+                    <td style={td(A, "right")} onClick={(e) => e.stopPropagation()}>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(r)}
+                          disabled={!r.plan}
+                          title={r.plan || "Need price > LOD to format plan"}
+                          style={{
+                            background: isCopied ? `${A.green}22` : "transparent",
+                            border: `1px solid ${isCopied ? A.green : A.borderLight || A.border}`,
+                            color: isCopied ? A.green : A.textDim,
+                            borderRadius: 4,
+                            padding: "1px 6px",
+                            fontSize: 10,
+                            fontFamily: MONO,
+                            fontWeight: 700,
+                            cursor: r.plan ? "pointer" : "default",
+                            opacity: r.plan ? 1 : 0.4,
+                          }}
+                        >
+                          {isCopied ? "✓" : "Copy Plan"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleToggleAlert(r)}
+                          title={r.armed.length ? `${r.armed.length} alert armed — click to disarm` : `Arm quick pivot alert for ${r.t}`}
+                          style={{
+                            background: r.armed.length ? `${A.yellow}22` : "transparent",
+                            border: `1px solid ${r.armed.length ? A.yellow : A.borderLight || A.border}`,
+                            color: r.armed.length ? A.yellow : A.textMuted,
+                            borderRadius: 4,
+                            padding: "1px 5px",
+                            fontSize: 10,
+                            fontFamily: MONO,
+                            fontWeight: 700,
+                            cursor: "pointer",
+                          }}
+                        >
+                          {r.armed.length ? `🔔 ${r.armed.length}` : "🔔"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => removeFocus(r.t)}
+                          title={`Remove ${r.t} from Focus`}
+                          style={{
+                            background: "transparent",
+                            border: "none",
+                            color: A.textMuted,
+                            cursor: "pointer",
+                            fontSize: 11,
+                            padding: "0 3px",
+                          }}
+                        >
+                          ✕
+                        </button>
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ── Tab 2: Lists (Portfolio · Watchlist · Flagged) ───────────────────────────
+function ListsTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer }) {
+  const [sub, setSub] = useState("pw");
+  const [portfolio, setPortfolio] = useLocalStorageList("themepulse-portfolio");
+  const [watchlist, setWatchlist] = useLocalStorageList("themepulse-watchlist");
+  const flags = useFlags();
+  const flaggedCount = useMemo(
+    () => Object.values(flags || {}).filter((v) => v?.c).length,
+    [flags]
+  );
+
+  return (
+    <div>
+      <div style={{ display: "flex", gap: 6, marginBottom: 10 }}>
+        {[
+          ["pw", `Portfolio & Watchlist`, portfolio.length + watchlist.length],
+          ["flagged", `Flagged`, flaggedCount],
+        ].map(([id, label, count]) => {
+          const on = sub === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setSub(id)}
+              style={{
+                background: on ? A.bgHover : "transparent",
+                border: `1px solid ${on ? A.borderLight || A.border : A.border}`,
+                color: on ? A.text : A.textMuted,
+                borderRadius: 6,
+                padding: "4px 10px",
+                fontSize: 11,
+                fontWeight: on ? 700 : 600,
+                cursor: "pointer",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
+              }}
+            >
+              {label}
+              <span style={{ fontFamily: MONO, fontSize: 10, color: A.textMuted }}>{count}</span>
+            </button>
+          );
+        })}
+      </div>
+      {sub === "pw" ? (
+        <WatchlistPortfolioTab
+          A={A}
+          stockMap={stockMap}
+          tickerLayer={tickerLayer}
+          onTicker={onTicker}
+          chartTicker={chartTicker}
+          onLayer={onLayer}
+          portfolio={portfolio}
+          setPortfolio={setPortfolio}
+          watchlist={watchlist}
+          setWatchlist={setWatchlist}
+        />
+      ) : (
+        <FlaggedTab
+          A={A}
+          stockMap={stockMap}
+          tickerLayer={tickerLayer}
+          onTicker={onTicker}
+          chartTicker={chartTicker}
+          onLayer={onLayer}
+        />
+      )}
+    </div>
+  );
+}
+
+// ── Tab 3: Alerts (Custom Pivot / Stop / ORH + Audio Toggle) ─────────────────
+function AlertsTab({ A, stockMap, onTicker, chartTicker, active }) {
+  const { alerts, addAlert, removeAlert, clearAlerts } = useCustomAlerts();
+  const [ticker, setTicker] = useState(chartTicker || "");
+  const [type, setType] = useState("above");
+  const [price, setPrice] = useState("");
+  const [note, setNote] = useState("");
+  const [audioOn, setAudioOn] = useState(isAlertAudioEnabled);
+
+  useEffect(() => {
+    if (chartTicker && !ticker) setTicker(chartTicker);
+  }, [chartTicker, ticker]);
+
+  useEffect(() => {
+    const onAudio = (e) => {
+      if (typeof e?.detail === "boolean") setAudioOn(e.detail);
+      else setAudioOn(isAlertAudioEnabled());
+    };
+    window.addEventListener("tp-alerts-audio-changed", onAudio);
+    return () => window.removeEventListener("tp-alerts-audio-changed", onAudio);
+  }, []);
+
+  const tickers = useMemo(() => [...new Set((alerts || []).map((a) => a.ticker))], [alerts]);
+  const { quotes } = useScanQuotes(tickers, active);
+
+  const toggleAudio = () => {
+    const next = !audioOn;
+    setAudioOn(next);
+    setAlertAudioEnabled(next);
+    if (next) playAlertChime();
+  };
+
+  const onSubmit = (e) => {
+    e.preventDefault();
+    const sym = String(ticker || "").trim().toUpperCase();
+    if (!sym) return;
+    const pNum = price !== "" ? Number(price) : null;
+    if (type !== "orh" && !(pNum > 0)) return;
+    const lvl = pNum > 0 ? Math.round(pNum * 100) / 100 : null;
+    addAlert({
+      id: `${sym}:${type}:${lvl ?? "live"}`,
+      ticker: sym,
+      type,
+      price: lvl,
+      note: note.trim(),
+    });
+    setPrice("");
+    setNote("");
+  };
+
+  const typeMeta = {
+    above: { label: "Above Pivot", badge: "PIVOT", color: A.cyan },
+    below: { label: "Below Stop", badge: "STOP", color: A.red },
+    orh: { label: "ORH Break", badge: "ORH", color: A.green },
+  };
+
+  const fieldStyle = {
+    background: A.bg,
+    border: `1px solid ${A.border}`,
+    borderRadius: 5,
+    padding: "4px 7px",
+    fontSize: 11,
+    fontFamily: MONO,
+    color: A.text,
+    outline: "none",
+  };
+
+  return (
+    <div>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 10, flexWrap: "wrap" }}>
+        <span style={{ fontSize: 11, color: A.textMuted }}>
+          Polled every 60s during RTH alongside Portfolio, Focus &amp; Watchlist.
+        </span>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+          <button
+            type="button"
+            onClick={toggleAudio}
+            style={{
+              background: audioOn ? `${A.cyan}1f` : "transparent",
+              border: `1px solid ${audioOn ? A.cyan : A.border}`,
+              color: audioOn ? A.cyan : A.textMuted,
+              borderRadius: 5,
+              padding: "3px 8px",
+              fontSize: 10.5,
+              fontFamily: MONO,
+              fontWeight: 700,
+              cursor: "pointer",
+            }}
+          >
+            {audioOn ? "🔊 Audio Ping ON" : "🔇 Audio Ping OFF"}
+          </button>
+          {alerts.length > 0 && (
+            <button
+              type="button"
+              onClick={() => clearAlerts()}
+              style={{
+                background: "transparent",
+                border: `1px solid ${A.border}`,
+                color: A.textMuted,
+                borderRadius: 5,
+                padding: "3px 8px",
+                fontSize: 10.5,
+                fontFamily: MONO,
+                cursor: "pointer",
+              }}
+            >
+              Clear All
+            </button>
+          )}
+        </div>
+      </div>
+
+      <form
+        onSubmit={onSubmit}
+        style={{
+          display: "flex",
+          gap: 6,
+          flexWrap: "wrap",
+          alignItems: "center",
+          padding: 8,
+          borderRadius: 8,
+          background: A.bgRow,
+          border: `1px solid ${A.border}`,
+          marginBottom: 12,
+        }}
+      >
+        <input
+          value={ticker}
+          onChange={(e) => setTicker(e.target.value.toUpperCase())}
+          placeholder="TICKER"
+          style={{ ...fieldStyle, width: 76, textTransform: "uppercase", fontWeight: 700 }}
+        />
+        <select
+          value={type}
+          onChange={(e) => setType(e.target.value)}
+          style={{ ...fieldStyle, cursor: "pointer" }}
+        >
+          <option value="above">Above Pivot</option>
+          <option value="below">Below Stop</option>
+          <option value="orh">ORH Break</option>
+        </select>
+        <input
+          type="number"
+          step="0.01"
+          min="0"
+          value={price}
+          onChange={(e) => setPrice(e.target.value)}
+          placeholder={type === "orh" ? "ORH $ (opt)" : "Price $"}
+          style={{ ...fieldStyle, width: 92 }}
+        />
+        <input
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          placeholder="Note (optional)"
+          style={{ ...fieldStyle, flex: "1 1 120px", minWidth: 100 }}
+        />
+        <button
+          type="submit"
+          style={{
+            background: `${A.green}22`,
+            border: `1px solid ${A.green}`,
+            color: A.green,
+            borderRadius: 5,
+            padding: "4px 10px",
+            fontSize: 11,
+            fontFamily: MONO,
+            fontWeight: 700,
+            cursor: "pointer",
+          }}
+        >
+          + Arm
+        </button>
+      </form>
+
+      {alerts.length === 0 ? (
+        <div style={{ fontSize: 11.5, color: A.textMuted, padding: "18px 8px", textAlign: "center", border: `1px dashed ${A.border}`, borderRadius: 8 }}>
+          No armed custom alerts. Use the form above or click <strong style={{ color: A.yellow }}>🔔 Alert</strong> in the chart risk bar.
+        </div>
+      ) : (
+        <div style={{ overflowX: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse" }}>
+            <thead>
+              <tr>
+                <th style={th(A, "left")}>Ticker</th>
+                <th style={th(A, "left")}>Trigger</th>
+                <th style={th(A, "right")}>Target</th>
+                <th style={th(A, "right")}>Live</th>
+                <th style={th(A, "right")}>Dist</th>
+                <th style={th(A, "left")}>Note</th>
+                <th style={th(A, "right")}></th>
+              </tr>
+            </thead>
+            <tbody>
+              {alerts.map((a) => {
+                const m = typeMeta[a.type] || typeMeta.above;
+                const q = quotes.get(a.ticker);
+                const st = stockMap?.[a.ticker];
+                const livePx = q?.rthPrice ?? q?.price ?? st?.px_live ?? st?.close ?? null;
+                const targetPx = a.type === "orh" ? (q?.orh ?? a.price) : a.price;
+                const distPct = livePx > 0 && targetPx > 0 ? ((targetPx / livePx) - 1) * 100 : null;
+                return (
+                  <tr
+                    key={a.id}
+                    onClick={() => onTicker?.(a.ticker)}
+                    style={{ cursor: "pointer" }}
+                  >
+                    <td style={{ ...td(A), fontFamily: MONO, fontWeight: 700, color: A.text }}>{a.ticker}</td>
+                    <td style={td(A)}>
+                      <span
+                        style={{
+                          fontSize: 9.5,
+                          fontWeight: 800,
+                          fontFamily: MONO,
+                          padding: "1px 5px",
+                          borderRadius: 3,
+                          color: m.color,
+                          background: `${m.color}1f`,
+                          border: `1px solid ${m.color}66`,
+                        }}
+                      >
+                        {m.badge}
+                      </span>
+                    </td>
+                    <td style={{ ...td(A, "right"), color: A.text, fontWeight: 700 }}>
+                      {targetPx != null ? fmtPx(targetPx) : "Live ORH"}
+                    </td>
+                    <td style={{ ...td(A, "right"), color: A.textDim }}>
+                      {fmtPx(livePx)}
+                    </td>
+                    <td style={{ ...td(A, "right"), color: distPct == null ? A.textMuted : Math.abs(distPct) <= 1 ? A.yellow : A.textDim }}>
+                      {fmtPct(distPct, 1)}
+                    </td>
+                    <td style={{ ...td(A), color: A.textMuted, maxWidth: 160, overflow: "hidden", textOverflow: "ellipsis" }}>
+                      {a.note || "—"}
+                    </td>
+                    <td style={td(A, "right")} onClick={(e) => e.stopPropagation()}>
+                      <button
+                        type="button"
+                        onClick={() => removeAlert(a.id)}
+                        title="Delete alert"
+                        style={{ background: "transparent", border: "none", color: A.textMuted, cursor: "pointer", fontSize: 11 }}
+                      >
+                        ✕
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ── Tab 4: Journal (Schwab CSV → Minervini Post-Analysis) ────────────────────
+function JournalTab({ A, onTicker }) {
+  const { allTrades, importTrades, clearJournal } = useJournalTrades();
+  const [filter, setFilter] = useState("all"); // "all" | "stock" | "option"
+  const [csvOpen, setCsvOpen] = useState(() => allTrades.length === 0);
+  const [csvText, setCsvText] = useState("");
+  const [status, setStatus] = useState(null);
+  const [dragging, setDragging] = useState(false);
+  const fileRef = useRef(null);
+
+  const runImport = useCallback((raw) => {
+    const parsed = parseSchwabAllRealized(raw);
+    if (!parsed.trades.length) {
+      setStatus({ ok: false, text: parsed.errors[0] || "No closed stock or option rows found." });
+      return;
+    }
+    const res = importTrades(parsed.trades);
+    setStatus({
+      ok: true,
+      text: `Imported ${res.added} new (${parsed.stockCount} stocks, ${parsed.optionCount} options)${res.enriched ? ` · ${res.enriched} enriched` : ""}${res.duplicates ? ` · ${res.duplicates} dupes skipped` : ""}`,
+    });
+    setCsvText("");
+    setCsvOpen(false);
+  }, [importTrades]);
+
+  const onDropFile = (file) => {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => runImport(String(reader.result || ""));
+    reader.readAsText(file);
+  };
+
+  const kpi = useMemo(
+    () => summarizePostAnalysis(allTrades, { assetType: filter }),
+    [allTrades, filter]
+  );
+  const counts = useMemo(() => {
+    let stocks = 0;
+    let options = 0;
+    for (const t of allTrades) {
+      if (t.assetType === "stock") stocks++;
+      else options++;
+    }
+    return { all: allTrades.length, stock: stocks, option: options };
+  }, [allTrades]);
+
+  const kpiTile = (label, value, color, tip) => (
+    <div
+      key={label}
+      title={tip}
+      style={{
+        flex: "1 1 82px",
+        minWidth: 78,
+        padding: "6px 7px",
+        borderRadius: 6,
+        background: A.bgRow,
+        border: `1px solid ${A.border}`,
+      }}
+    >
+      <div style={{ fontSize: 9, fontWeight: 700, color: A.textMuted, textTransform: "uppercase", letterSpacing: 0.4 }}>
+        {label}
+      </div>
+      <div style={{ fontSize: 12, fontWeight: 800, fontFamily: MONO, color: color || A.text, marginTop: 2, fontVariantNumeric: "tabular-nums" }}>
+        {value}
+      </div>
+    </div>
+  );
+
+  return (
+    <div>
+      {/* Compact 1-row Minervini Post-Analysis KPI strip */}
+      <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
+        {kpiTile(
+          "Win%",
+          kpi.winRatePct != null ? `${kpi.winRatePct.toFixed(1)}%` : "—",
+          kpi.winRatePct == null ? A.textMuted : kpi.winRatePct >= 45 ? A.green : kpi.winRatePct >= 35 ? A.yellow : A.red,
+          `Batting Avg: ${kpi.wins}W / ${kpi.losses}L${kpi.breakevens ? ` / ${kpi.breakevens}BE` : ""} (${kpi.count} closed trades)`
+        )}
+        {kpiTile(
+          "Avg W / L",
+          kpi.avgGainPct != null || kpi.avgLossPct != null
+            ? `${kpi.avgGainPct != null ? `+${kpi.avgGainPct.toFixed(1)}` : "—"} / ${kpi.avgLossPct != null ? kpi.avgLossPct.toFixed(1) : "—"}%`
+            : "—",
+          A.text,
+          `Avg Win ${fmtPct(kpi.avgGainPct)} (${fmtUsd(kpi.avgGainUsd)}) · Avg Loss ${fmtPct(kpi.avgLossPct)} (${fmtUsd(kpi.avgLossUsd)})`
+        )}
+        {kpiTile(
+          "G/L Ratio",
+          kpi.gainLossRatio != null ? `${kpi.gainLossRatio.toFixed(2)}×` : "—",
+          kpi.gainLossRatio == null ? A.textMuted : kpi.gainLossRatio >= 2 ? A.green : kpi.gainLossRatio >= 1.2 ? A.yellow : A.red,
+          `Avg Gain % ÷ |Avg Loss %| · Profit Factor: ${kpi.profitFactor != null ? kpi.profitFactor.toFixed(2) : "—"}`
+        )}
+        {kpiTile(
+          "Expectancy",
+          kpi.expectancyPct != null ? fmtPct(kpi.expectancyPct, 2) : fmtUsd(kpi.expectancyUsd),
+          kpi.expectancyPct == null ? A.textMuted : kpi.expectancyPct > 0 ? A.green : A.red,
+          `Expected return per trade: ${fmtPct(kpi.expectancyPct, 2)} (${fmtUsd(kpi.expectancyUsd)}/trade) · Net P&L ${fmtUsd(kpi.totalRealized)}`
+        )}
+        {kpiTile(
+          ">8% Drag",
+          kpi.stopViolationCount > 0 ? `-${fmtUsd(kpi.stopDragUsd, false)}` : "Clean ✓",
+          kpi.stopViolationCount > 0 ? A.red : A.green,
+          kpi.stopViolationCount > 0
+            ? `${kpi.stopViolationCount} loss${kpi.stopViolationCount > 1 ? "es" : ""} exceeded -8% stop cap, dragging P&L by ${fmtUsd(kpi.stopDragUsd, false)} (${kpi.stopDragPct > 0 ? `+${kpi.stopDragPct.toFixed(2)}%` : ""}/trade). Capped Net P&L: ${fmtUsd(kpi.hypotheticalRealizedUsd)}`
+            : "Zero losses exceeded Minervini's 8% hard stop cap."
+        )}
+        {kpiTile(
+          "Hold W/L",
+          kpi.medianHoldWinDays != null || kpi.medianHoldLossDays != null
+            ? `${kpi.medianHoldWinDays ?? "—"}d / ${kpi.medianHoldLossDays ?? "—"}d`
+            : "—",
+          kpi.medianHoldWinDays != null && kpi.medianHoldLossDays != null && kpi.medianHoldWinDays >= kpi.medianHoldLossDays ? A.green : A.textDim,
+          `Median hold days: Winners ${kpi.medianHoldWinDays ?? "—"}d (avg ${kpi.avgHoldWinDays ?? "—"}d) vs Losers ${kpi.medianHoldLossDays ?? "—"}d (avg ${kpi.avgHoldLossDays ?? "—"}d)`
+        )}
+      </div>
+
+      {/* Controls + filter pills */}
+      <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", marginBottom: 8 }}>
+        {[
+          ["all", "All", counts.all],
+          ["stock", "Stocks", counts.stock],
+          ["option", "Options", counts.option],
+        ].map(([k, label, n]) => {
+          const on = filter === k;
+          return (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setFilter(k)}
+              style={{
+                background: on ? A.bgHover : "transparent",
+                border: `1px solid ${on ? A.borderLight || A.border : A.border}`,
+                color: on ? A.text : A.textMuted,
+                borderRadius: 5,
+                padding: "2px 8px",
+                fontSize: 10.5,
+                fontWeight: on ? 700 : 600,
+                cursor: "pointer",
+              }}
+            >
+              {label} <span style={{ fontFamily: MONO, fontSize: 10, color: A.textMuted }}>{n}</span>
+            </button>
+          );
+        })}
+        <span style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 6 }}>
+          {kpi.count > 0 && (
+            <span style={{ fontSize: 11, fontFamily: MONO, fontWeight: 700, color: kpi.totalRealized >= 0 ? A.green : A.red }}>
+              Net {fmtUsd(kpi.totalRealized)}
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={() => setCsvOpen((v) => !v)}
+            style={{
+              background: csvOpen ? `${A.cyan}1f` : "transparent",
+              border: `1px solid ${csvOpen ? A.cyan : A.borderLight || A.border}`,
+              color: csvOpen ? A.cyan : A.textDim,
+              borderRadius: 5,
+              padding: "2px 8px",
+              fontSize: 10.5,
+              fontFamily: MONO,
+              fontWeight: 700,
+              cursor: "pointer",
+            }}
+          >
+            {csvOpen ? "Hide CSV" : "+ Import Schwab CSV"}
+          </button>
+          {counts.all > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                if (confirm("Clear synced journal trades across devices?")) {
+                  clearJournal(filter);
+                  setStatus(null);
+                }
+              }}
+              style={{
+                background: "transparent",
+                border: `1px solid ${A.border}`,
+                color: A.textMuted,
+                borderRadius: 5,
+                padding: "2px 7px",
+                fontSize: 10,
+                fontFamily: MONO,
+                cursor: "pointer",
+              }}
+            >
+              Clear
+            </button>
+          )}
+        </span>
+      </div>
+
+      {status && (
+        <div
+          style={{
+            fontSize: 10.5,
+            fontFamily: MONO,
+            padding: "5px 8px",
+            borderRadius: 6,
+            marginBottom: 8,
+            color: status.ok ? A.green : A.red,
+            background: status.ok ? `${A.green}14` : `${A.red}14`,
+            border: `1px solid ${status.ok ? A.green : A.red}44`,
+          }}
+        >
+          {status.text}
+        </div>
+      )}
+
+      {/* Paste / Drop Schwab Realized Gain/Loss CSV */}
+      {csvOpen && (
+        <div
+          onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setDragging(false);
+            const f = e.dataTransfer?.files?.[0];
+            if (f) onDropFile(f);
+          }}
+          style={{
+            padding: 10,
+            borderRadius: 8,
+            marginBottom: 10,
+            background: dragging ? A.bgHover : A.bgRow,
+            border: `1px dashed ${dragging ? A.cyan : A.borderLight || A.border}`,
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 6 }}>
+            <span style={{ fontSize: 10.5, color: A.textDim, fontWeight: 600 }}>
+              Paste or drop Schwab Realized Gain/Loss CSV (parses both Stocks &amp; Options)
+            </span>
+            <button
+              type="button"
+              onClick={() => fileRef.current?.click()}
+              style={{
+                background: "transparent",
+                border: `1px solid ${A.borderLight || A.border}`,
+                color: A.textDim,
+                borderRadius: 4,
+                padding: "2px 7px",
+                fontSize: 10,
+                fontFamily: MONO,
+                cursor: "pointer",
+              }}
+            >
+              Choose .csv
+            </button>
+            <input
+              ref={fileRef}
+              type="file"
+              accept=".csv,.txt,text/csv"
+              style={{ display: "none" }}
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) onDropFile(f);
+                e.target.value = "";
+              }}
+            />
+          </div>
+          <textarea
+            rows={4}
+            value={csvText}
+            onChange={(e) => setCsvText(e.target.value)}
+            placeholder={'Symbol,Name,Opened Date,Closed Date,Quantity,Proceeds,Cost Basis\n"NVDA","NVIDIA CORP",04/01/2026,04/12/2026,100,"$14,800.00","$13,000.00"'}
+            style={{
+              width: "100%",
+              boxSizing: "border-box",
+              background: A.bg,
+              border: `1px solid ${A.border}`,
+              borderRadius: 5,
+              padding: 7,
+              color: A.text,
+              fontFamily: MONO,
+              fontSize: 10.5,
+              outline: "none",
+              resize: "vertical",
+            }}
+          />
+          <div style={{ display: "flex", justifyContent: "flex-end", gap: 6, marginTop: 6 }}>
+            <button
+              type="button"
+              disabled={!csvText.trim()}
+              onClick={() => runImport(csvText)}
+              style={{
+                background: csvText.trim() ? `${A.green}22` : "transparent",
+                border: `1px solid ${csvText.trim() ? A.green : A.border}`,
+                color: csvText.trim() ? A.green : A.textMuted,
+                borderRadius: 5,
+                padding: "3px 10px",
+                fontSize: 10.5,
+                fontFamily: MONO,
+                fontWeight: 700,
+                cursor: csvText.trim() ? "pointer" : "default",
+              }}
+            >
+              Import CSV
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Filterable closed trades table */}
+      {kpi.trades.length === 0 ? (
+        <div style={{ fontSize: 11.5, color: A.textMuted, padding: "14px 8px", textAlign: "center" }}>
+          No closed trades in this view yet. Import a Schwab Realized Gain/Loss CSV above to compute Minervini post-analysis KPIs.
+        </div>
+      ) : (
+        <div style={{ overflowX: "auto", maxHeight: 420, overflowY: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse" }}>
+            <thead style={{ position: "sticky", top: 0, background: A.bgCard, zIndex: 1 }}>
+              <tr>
+                <th style={th(A, "left")}>Closed</th>
+                <th style={th(A, "left")}>Ticker</th>
+                <th style={th(A, "left")}>Type</th>
+                <th style={th(A, "right")}>Qty</th>
+                <th style={th(A, "right")}>Basis</th>
+                <th style={th(A, "right")}>P&amp;L $</th>
+                <th style={th(A, "right")}>P&amp;L %</th>
+                <th style={th(A, "right")}>Hold</th>
+              </tr>
+            </thead>
+            <tbody>
+              {kpi.trades.map((t, idx) => (
+                <tr
+                  key={`${t.symbol}-${t.closed || ""}-${t.realized}-${idx}`}
+                  onClick={() => onTicker?.(t.underlying)}
+                  style={{ cursor: "pointer" }}
+                >
+                  <td style={{ ...td(A), fontFamily: MONO, fontSize: 11, color: A.textMuted }}>
+                    {t.closed || "—"}
+                  </td>
+                  <td style={{ ...td(A), fontFamily: MONO, fontWeight: 700, color: A.text }}>
+                    {t.underlying}
+                  </td>
+                  <td style={td(A)}>
+                    <span
+                      style={{
+                        fontSize: 9.5,
+                        fontFamily: MONO,
+                        fontWeight: 700,
+                        padding: "1px 4px",
+                        borderRadius: 3,
+                        color: t.assetType === "stock" ? A.cyan : A.purple || A.blue,
+                        background: `${t.assetType === "stock" ? A.cyan : (A.purple || A.blue)}1a`,
+                        border: `1px solid ${(t.assetType === "stock" ? A.cyan : (A.purple || A.blue))}55`,
+                      }}
+                    >
+                      {t.assetType === "stock" ? (t.short ? "STK-S" : "STK") : `${t.short ? "S-" : ""}${t.type || "OPT"}`}
+                    </span>
+                  </td>
+                  <td style={{ ...td(A, "right"), color: A.textDim }}>
+                    {t.assetType === "stock" ? (t.shares ?? "—") : (t.contracts != null ? `${t.contracts}c` : "—")}
+                  </td>
+                  <td style={{ ...td(A, "right"), color: A.textDim }}>
+                    {t.basis != null ? fmtUsd(t.basis, false) : "—"}
+                  </td>
+                  <td style={{ ...td(A, "right"), fontWeight: 700, color: t.realized > 0 ? A.green : t.realized < 0 ? A.red : A.textMuted }}>
+                    {fmtUsd(t.realized)}
+                  </td>
+                  <td style={{ ...td(A, "right"), fontWeight: 700, color: t.gainPct == null ? A.textMuted : t.exceeds8PctStop ? A.red : t.gainPct > 0 ? A.green : A.red }}>
+                    {t.exceeds8PctStop ? (
+                      <span
+                        title="Exceeded Minervini's 8% max stop rule"
+                        style={{
+                          padding: "1px 4px",
+                          borderRadius: 3,
+                          background: `${A.red}22`,
+                          border: `1px solid ${A.red}66`,
+                          color: A.red,
+                        }}
+                      >
+                        {fmtPct(t.gainPct)}
+                      </span>
+                    ) : fmtPct(t.gainPct)}
+                  </td>
+                  <td style={{ ...td(A, "right"), color: A.textMuted }}>
+                    {t.daysHeld != null ? `${t.daysHeld}d` : "—"}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ── Main Slide-Over Drawer ───────────────────────────────────────────────────
+export function FocusCockpitDrawer({
+  open = false,
+  onClose,
+  initialTab = "focus",
+  ARIA: AriaProp,
+  stockMap = {},
+  tickerLayer = {},
+  onTicker,
+  chartTicker,
+  onLayer,
+}) {
+  const ctxAria = useAriaTheme();
+  const A = AriaProp || ctxAria;
+  const [tab, setTab] = useState(initialTab);
+  const [focus] = useLocalStorageList("themepulse-focus");
+  const [portfolio] = useLocalStorageList("themepulse-portfolio");
+  const [watchlist] = useLocalStorageList("themepulse-watchlist");
+  const { alerts: customAlerts } = useCustomAlerts();
+  const { allTrades } = useJournalTrades();
+  const flags = useFlags();
+
+  const flaggedCount = useMemo(
+    () => Object.values(flags || {}).filter((v) => v?.c).length,
+    [flags]
+  );
+
+  useEffect(() => {
+    if (open && initialTab) setTab(initialTab);
+  }, [open, initialTab]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose?.();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  const tabs = [
+    { id: "focus", label: "Focus ⚡", count: focus.length, accent: A.cyan },
+    { id: "lists", label: "Lists", count: portfolio.length + watchlist.length + flaggedCount, accent: A.green },
+    { id: "alerts", label: "Alerts", count: customAlerts.length, accent: A.yellow },
+    { id: "journal", label: "Journal", count: allTrades.length, accent: A.blue },
+  ];
+
+  return (
+    <div
+      role="dialog"
+      aria-label="Focus Execution Cockpit"
+      style={{
+        position: "fixed",
+        inset: 0,
+        zIndex: 200,
+        display: "flex",
+        justifyContent: "flex-end",
+        background: "rgba(0, 0, 0, 0.45)",
+        backdropFilter: "blur(2px)",
+      }}
+      onClick={() => onClose?.()}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        style={{
+          width: "min(760px, 96vw)",
+          height: "100vh",
+          background: A.bgCard,
+          color: A.text,
+          borderLeft: `1px solid ${A.borderLight || A.border}`,
+          boxShadow: A.shadow || "-8px 0 32px rgba(0, 0, 0, 0.45)",
+          display: "flex",
+          flexDirection: "column",
+          overflow: "hidden",
+        }}
+      >
+        {/* Header + 4 crisp tabs */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
+            padding: "10px 14px",
+            borderBottom: `1px solid ${A.border}`,
+            background: A.bgCardGlass || A.bgCard,
+            flexShrink: 0,
+            flexWrap: "wrap",
+          }}
+        >
+          <span style={{ fontSize: 13, fontWeight: 800, letterSpacing: "-0.01em", color: A.text, marginRight: 6 }}>
+            Cockpit
+          </span>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 5, flexWrap: "wrap" }}>
+            {tabs.map((t) => {
+              const on = tab === t.id;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setTab(t.id)}
+                  style={{
+                    background: on ? `${t.accent}1f` : "transparent",
+                    border: `1px solid ${on ? t.accent : A.border}`,
+                    color: on ? t.accent : A.textDim,
+                    borderRadius: 6,
+                    padding: "4px 10px",
+                    fontSize: 11.5,
+                    fontWeight: on ? 800 : 600,
+                    cursor: "pointer",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 5,
+                  }}
+                >
+                  <span>{t.label}</span>
+                  <span style={{ fontFamily: MONO, fontSize: 10, opacity: 0.85 }}>{t.count}</span>
+                </button>
+              );
+            })}
+          </div>
+          <button
+            type="button"
+            onClick={() => onClose?.()}
+            aria-label="Close cockpit drawer"
+            style={{
+              marginLeft: "auto",
+              background: "transparent",
+              border: `1px solid ${A.border}`,
+              color: A.textMuted,
+              borderRadius: 6,
+              padding: "3px 8px",
+              fontSize: 12,
+              cursor: "pointer",
+            }}
+          >
+            ✕
+          </button>
+        </div>
+
+        {/* Scrollable body */}
+        <div style={{ flex: 1, overflowY: "auto", padding: "12px 14px" }}>
+          {tab === "focus" && (
+            <FocusTab
+              A={A}
+              stockMap={stockMap}
+              onTicker={onTicker}
+              chartTicker={chartTicker}
+              active={open && tab === "focus"}
+            />
+          )}
+          {tab === "lists" && (
+            <ListsTab
+              A={A}
+              stockMap={stockMap}
+              tickerLayer={tickerLayer}
+              onTicker={onTicker}
+              chartTicker={chartTicker}
+              onLayer={onLayer}
+            />
+          )}
+          {tab === "alerts" && (
+            <AlertsTab
+              A={A}
+              stockMap={stockMap}
+              onTicker={onTicker}
+              chartTicker={chartTicker}
+              active={open && tab === "alerts"}
+            />
+          )}
+          {tab === "journal" && (
+            <JournalTab A={A} onTicker={onTicker} />
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default FocusCockpitDrawer;

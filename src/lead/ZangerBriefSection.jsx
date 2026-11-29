@@ -33,6 +33,7 @@ import { computeLivePortfolioPulse, filterRecentHeadlines } from "./briefLive.js
 import { evalScanHits } from "./scannerMath.js";
 import { analyze30mPivot } from "./pivot30mMath.js";
 import BreakoutFollowThroughCard from "./BreakoutFollowThroughCard.jsx";
+import SignalAttributionCard from "./SignalAttributionCard.jsx";
 import MarketBreadthCard from "../components/MarketBreadthCard.jsx";
 
 const BRIEF_DIR = "/data/briefs/";
@@ -1185,7 +1186,12 @@ export default function ZangerBriefSection({
     return typeof v === "number" && Number.isFinite(v) && v > 0 ? v : null;
   };
   const isRow9M = (r) => Boolean(r?.is9M || (getRowVol(r) ?? 0) >= 8_900_000);
-  const isRowOrh = (r) => pivot30ByTicker.get(r?.ticker)?.openingRange?.status === "ORH_BO";
+  const isRowOrh = (r) => {
+    if (pivot30ByTicker.get(r?.ticker)?.openingRange?.status === "ORH_BO") return true;
+    const q = quotes.get(r?.ticker);
+    const px = q?.rthPrice ?? q?.price ?? r?.price;
+    return Boolean(q?.orh > 0 && px > q.orh && (q?.change ?? r?.chg ?? 0) > 0);
+  };
   const isRow30m = (r) => pivot30ByTicker.get(r?.ticker)?.pivot?.state === "TRIGGERED";
   const isRowNear52w = (r) => typeof r?.off52 === "number" && Number.isFinite(r.off52) && r.off52 >= -15;
   const isRowFresh = (r) => {
@@ -2798,6 +2804,7 @@ export default function ZangerBriefSection({
           onTicker={onTicker}
           chartTicker={chartTicker}
         />
+        <SignalAttributionCard A={A} onTicker={onTicker} style={{ marginTop: 8, marginBottom: 10 }} />
       </div>
 
       {ph.id !== "premarket" && ph.id !== "open" && EpCard}

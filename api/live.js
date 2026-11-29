@@ -8,6 +8,7 @@
 //   FINVIZ_PASSWORD
 
 import { requireAuth } from "./auth.js";
+import { sessionElapsedFrac } from "../src/lead/math.js";
 
 export const config = { maxDuration: 30 };
 
@@ -1068,14 +1069,113 @@ export function _resetLiveState() {
   avgVolCache = new Map();
   cachedCookies = null;
   cookieExpiry = 0;
+  orhCache = new Map();
+  orhDate = null;
+  orhHydratedDate = null;
 }
 
 export { MAX_AVG_VOL_CACHE_SIZE, MAX_AVG_VOL_BACKFILL, AVG_VOL_CONCURRENCY };
 
-// ── Opening Range High cache (server-side, persists across warm invocations) ──
-// Captures dayHigh from FMP batch-quote during 9:30–9:40 ET as the 5-min ORH
-let orhCache = new Map();  // ticker -> { high, date }
+// ── Opening Range High cache (server-side + Upstash Redis persistence) ──
+// Captures dayHigh from FMP batch-quote during 9:30–9:40 ET as the opening-range high.
+// Persists daily to Upstash Redis (`tp_orh:${etDate}`, 24h TTL) and hydrates on cold start
+// so ORH levels survive serverless container recycles throughout the session.
+const ORH_TTL_SEC = 24 * 60 * 60;
+let orhCache = new Map();  // ticker -> number (high)
 let orhDate = null;        // YYYY-MM-DD, reset on new trading day
+let orhHydratedDate = null; // YYYY-MM-DD, hydrated once per trading day per container
+
+function hasUpstashRedis() {
+  return Boolean(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN);
+}
+
+async function orhRedisCmd(...args) {
+  const resp = await fetchT(
+    process.env.UPSTASH_REDIS_REST_URL,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.UPSTASH_REDIS_REST_TOKEN}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(args),
+    },
+    3000
+  );
+  if (!resp.ok) throw new Error(`Upstash ${resp.status}`);
+  const data = await resp.json();
+  if (data?.error) throw new Error(data.error);
+  return data?.result ?? null;
+}
+
+export async function syncOrhCache(universe, now = new Date()) {
+  const et = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
+  const etDate = `${et.getFullYear()}-${String(et.getMonth() + 1).padStart(2, "0")}-${String(et.getDate()).padStart(2, "0")}`;
+  const etMinutes = et.getHours() * 60 + et.getMinutes(); // minutes since midnight ET
+  const marketOpen = 9 * 60 + 30;  // 9:30 = 570
+  const orhWindow = 9 * 60 + 40;   // 9:40 = 580
+
+  // Reset cache on new trading day
+  if (orhDate !== etDate) {
+    orhCache = new Map();
+    orhDate = etDate;
+    orhHydratedDate = null;
+  }
+
+  const redisKey = `tp_orh:${etDate}`;
+  // Hydrate from Upstash Redis on cold start so ORH survives container recycles
+  if (hasUpstashRedis() && orhHydratedDate !== etDate) {
+    orhHydratedDate = etDate;
+    try {
+      const raw = await orhRedisCmd("GET", redisKey);
+      if (raw) {
+        const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+        if (parsed && typeof parsed === "object") {
+          for (const [tk, val] of Object.entries(parsed)) {
+            if (typeof val === "number" && Number.isFinite(val) && val > 0) {
+              const prev = orhCache.get(tk);
+              if (prev == null || val > prev) orhCache.set(tk, val);
+            }
+          }
+        }
+      }
+    } catch (err) {
+      console.error(`ORH Redis hydrate error (${redisKey}):`, err.message);
+    }
+  }
+
+  // During 9:30–9:40 ET, update ORH with max of current dayHigh and persist to Redis
+  let updated = false;
+  if (etMinutes >= marketOpen && etMinutes <= orhWindow) {
+    for (const u of universe) {
+      if (typeof u.high === "number" && Number.isFinite(u.high) && u.high > 0) {
+        const prev = orhCache.get(u.ticker);
+        if (prev == null || u.high > prev) {
+          orhCache.set(u.ticker, u.high);
+          updated = true;
+        }
+      }
+    }
+    if (updated) {
+      console.log(`ORH cache updated: ${orhCache.size} tickers (${etMinutes - marketOpen}min into session)`);
+      if (hasUpstashRedis()) {
+        try {
+          const payload = JSON.stringify(Object.fromEntries(orhCache));
+          await orhRedisCmd("SET", redisKey, payload, "EX", ORH_TTL_SEC);
+        } catch (err) {
+          console.error(`ORH Redis persist error (${redisKey}):`, err.message);
+        }
+      }
+    }
+  }
+
+  // Attach ORH to each universe entry (fall back to open price if no cached ORH)
+  for (const u of universe) {
+    u.orh = orhCache.get(u.ticker) ?? u.open ?? null;
+  }
+
+  return { etDate, size: orhCache.size, updated };
+}
 
 const ET_PARTS_FMT = new Intl.DateTimeFormat("en-US", {
   timeZone: "America/New_York",
@@ -1300,35 +1400,8 @@ async function fetchFmpUniverse(tickers, apiKey) {
 
   console.log(`FMP universe: ${universe.length}/${tickers.length} quotes fetched`);
 
-  // ── Update ORH cache: capture dayHigh during 9:30–9:40 ET window ──
-  const now = new Date();
-  const et = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
-  const etDate = et.toISOString().slice(0, 10);
-  const etMinutes = et.getHours() * 60 + et.getMinutes(); // minutes since midnight ET
-  const marketOpen = 9 * 60 + 30;  // 9:30 = 570
-  const orhWindow = 9 * 60 + 40;   // 9:40 = 580
-
-  // Reset cache on new trading day
-  if (orhDate !== etDate) {
-    orhCache = new Map();
-    orhDate = etDate;
-  }
-
-  // During 9:30–9:40 ET, update ORH with max of current dayHigh
-  if (etMinutes >= marketOpen && etMinutes <= orhWindow) {
-    universe.forEach(u => {
-      if (u.high != null) {
-        const prev = orhCache.get(u.ticker);
-        if (!prev || u.high > prev) orhCache.set(u.ticker, u.high);
-      }
-    });
-    console.log(`ORH cache updated: ${orhCache.size} tickers (${etMinutes - marketOpen}min into session)`);
-  }
-
-  // Attach ORH to each universe entry (fall back to open price if no cached ORH)
-  universe.forEach(u => {
-    u.orh = orhCache.get(u.ticker) ?? u.open ?? null;
-  });
+  // ── Update / hydrate ORH cache (captures dayHigh 9:30–9:40 ET, persisted to Upstash Redis) ──
+  await syncOrhCache(universe);
 
   return { universe, rawQuotes };
 }
@@ -1413,8 +1486,9 @@ async function fetchYahooExtHours(tickers, session) {
 // Uses FMP real-time quote data — no extra API calls needed.
 // $ BREAKOUT: C-O >= $0.90, V > 100K, change > 2%
 // 4% BREAKOUT: C/prevClose >= 1.04, V > 100K, C >= $3, closing in upper 70% of range
-function scanMomentumBursts(rawQuotes) {
+export function scanMomentumBursts(rawQuotes, now = new Date()) {
   const results = [];
+  const elapsedFrac = sessionElapsedFrac(now);
   for (const q of rawQuotes) {
     const C = q.price;
     const O = q.open;
@@ -1435,7 +1509,8 @@ function scanMomentumBursts(rawQuotes) {
     const dollarBody = C - O;
     const changePct = ((C / C1) - 1) * 100;
     const closeRange = (C - L) / (H - L);
-    const volRatio = avgV > 0 ? V / avgV : 0;
+    // Normalize volume by intraday elapsed session fraction during RTH (1.0 off-hours)
+    const volRatio = avgV > 0 ? V / (avgV * elapsedFrac) : 0;
 
     // $ BREAKOUT: big dollar body move with volume
     if (dollarBody >= 0.90 && changePct > 2) {

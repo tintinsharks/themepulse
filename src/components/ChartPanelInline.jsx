@@ -7,7 +7,7 @@
 import { useEffect, useState, useMemo, useCallback, useRef } from "react";
 import { authFetch } from "../utils.js";
 import { useAriaTheme } from "../themeContext.js";
-import { useLocalStorageList } from "../hooks/useUserData.js";
+import { useLocalStorageList, useCustomAlerts, formatOrderPlan } from "../hooks/useUserData.js";
 import { useLiveQuotes } from "../hooks/useLiveQuotes.js";
 import { zvrFor, useRvolProfiles, useJson, TierMark } from "../LeadershipView.jsx";
 import {
@@ -577,6 +577,139 @@ export function ChartPanelInline({
   const [portfolio, setPortfolio] = useLocalStorageList("themepulse-portfolio");
   const [watchlist, setWatchlist] = useLocalStorageList("themepulse-watchlist");
   const [focus, setFocus] = useLocalStorageList("themepulse-focus");
+  const { alerts: customAlerts, addAlert, removeAlert } = useCustomAlerts();
+  const [planCopied, setPlanCopied] = useState(false);
+  const planCopyTimerRef = useRef(null);
+  const [alertMenuOpen, setAlertMenuOpen] = useState(false);
+  const [alertMenuPos, setAlertMenuPos] = useState(null);
+  const alertMenuRef = useRef(null);
+  useEffect(() => () => {
+    if (planCopyTimerRef.current) clearTimeout(planCopyTimerRef.current);
+  }, []);
+  useEffect(() => {
+    setAlertMenuOpen(false);
+  }, [ticker]);
+  useEffect(() => {
+    if (!alertMenuOpen) return;
+    const onDown = (e) => {
+      if (alertMenuRef.current && !alertMenuRef.current.contains(e.target)) setAlertMenuOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
+  }, [alertMenuOpen]);
+
+  const tickerAlerts = useMemo(
+    () => (customAlerts || []).filter((a) => a.ticker === ticker),
+    [customAlerts, ticker]
+  );
+
+  const orderPlanText = useMemo(() => {
+    if (!quickCalc.pos) return "";
+    return formatOrderPlan({
+      ticker,
+      entry: quickCalc.pos.entry,
+      stop: quickCalc.pos.stop,
+      riskPct: quickCalc.pos.riskPct,
+      shares: quickCalc.pos.shares,
+      riskUsd: quickCalc.pos.riskUsd,
+      target2R: quickCalc.pos.target2R,
+    });
+  }, [ticker, quickCalc.pos]);
+
+  const handleCopyPlan = useCallback(() => {
+    if (!orderPlanText) return;
+    const flash = () => {
+      setPlanCopied(true);
+      if (planCopyTimerRef.current) clearTimeout(planCopyTimerRef.current);
+      planCopyTimerRef.current = setTimeout(() => setPlanCopied(false), 1600);
+    };
+    const fallback = () => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = orderPlanText;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        flash();
+      } catch { /* ignore */ }
+    };
+    if (navigator?.clipboard?.writeText) {
+      navigator.clipboard.writeText(orderPlanText).then(flash).catch(fallback);
+    } else {
+      fallback();
+    }
+  }, [orderPlanText]);
+
+  const armPresetAlert = useCallback((kind) => {
+    if (!ticker) return;
+    if (kind === "pivot") {
+      const px = (tf === "30m" && pivot30?.pivot?.entry > 0 ? pivot30.pivot.entry : null)
+        ?? (stockInfo?.de_ready && stockInfo?.de_trigger > 0 ? stockInfo.de_trigger : null)
+        ?? quickCalc.entryPx;
+      if (!(px > 0)) return;
+      const lvl = Math.round(px * 100) / 100;
+      addAlert({
+        id: `${ticker}:above:${lvl}`,
+        ticker,
+        type: "above",
+        price: lvl,
+        note: tf === "30m" && pivot30?.pivot?.entry > 0 ? "30m Pivot" : stockInfo?.de_ready && stockInfo?.de_trigger > 0 ? "DE Trigger" : "Entry Pivot",
+      });
+    } else if (kind === "stop") {
+      const spx = quickCalc.stopPx;
+      if (!(spx > 0)) return;
+      const lvl = Math.round(spx * 100) / 100;
+      addAlert({
+        id: `${ticker}:below:${lvl}`,
+        ticker,
+        type: "below",
+        price: lvl,
+        note: `${quickCalc.stopLabel} Stop`,
+      });
+    } else if (kind === "orh") {
+      const orhPx = pivot30?.openingRange?.orh ?? liveQuote?.orh ?? liveQuote?.dayHigh ?? null;
+      const lvl = orhPx > 0 ? Math.round(orhPx * 100) / 100 : null;
+      addAlert({
+        id: `${ticker}:orh:${lvl ?? "live"}`,
+        ticker,
+        type: "orh",
+        price: lvl,
+        note: "ORH Break",
+      });
+    }
+  }, [ticker, tf, pivot30, stockInfo, quickCalc, liveQuote, addAlert]);
+
+  const handleQuickAlertClick = useCallback(() => {
+    if (tickerAlerts.length > 0) {
+      setAlertMenuOpen((prev) => {
+        if (!prev && alertMenuRef.current) {
+          const r = alertMenuRef.current.getBoundingClientRect();
+          setAlertMenuPos({
+            top: Math.min(window.innerHeight - 180, r.bottom + 6),
+            right: Math.max(12, window.innerWidth - r.right),
+          });
+        }
+        return !prev;
+      });
+      return;
+    }
+    if (tf === "30m" && pivot30?.pivot?.entry > 0 && pivot30.pivot.state === "ARMED") {
+      armPresetAlert("pivot");
+    } else if (tf === "30m" && pivot30?.openingRange?.orh > 0) {
+      armPresetAlert("orh");
+    } else if (stockInfo?.de_ready && stockInfo?.de_trigger > 0) {
+      armPresetAlert("pivot");
+    } else if (quickCalc.entryPx > 0) {
+      armPresetAlert("pivot");
+    } else if (quickCalc.stopPx > 0) {
+      armPresetAlert("stop");
+    } else {
+      armPresetAlert("orh");
+    }
+  }, [tickerAlerts.length, tf, pivot30, stockInfo, quickCalc, armPresetAlert]);
   const inPF = portfolio.includes(ticker);
   const inWL = watchlist.includes(ticker);
   const inFC = focus.includes(ticker);
@@ -880,6 +1013,7 @@ export function ChartPanelInline({
         <ErrorBoundary>
           <DailyChartSVG
             ohlc={ohlcBars}
+            stock={stockInfo}
             quarters={erHist?.ticker === ticker && erHist.history.length
               ? erHist.history.map((q) => ({ report_date: q.date, label: q.fiscal_label || "", eps_yoy: q.eps_yoy_pct, sales_yoy: q.revenue_yoy_pct }))
               : quarters}
@@ -1123,6 +1257,139 @@ export function ChartPanelInline({
               : "Waiting for live price & stop…"}
           </span>
         )}
+        <div style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 5, flexShrink: 0, position: "relative" }}>
+          <button
+            type="button"
+            onClick={handleCopyPlan}
+            disabled={!orderPlanText}
+            title={orderPlanText ? `Copy order ticket: ${orderPlanText}` : "Waiting for valid entry & stop to format order ticket"}
+            style={{
+              background: planCopied ? `${ARIA.green}22` : "transparent",
+              border: `1px solid ${planCopied ? ARIA.green : ARIA.borderLight || ARIA.border}`,
+              color: planCopied ? ARIA.green : ARIA.textDim,
+              borderRadius: 4,
+              padding: "1px 6px",
+              fontSize: 10,
+              fontFamily: MONO,
+              fontWeight: 700,
+              cursor: orderPlanText ? "pointer" : "default",
+              opacity: orderPlanText ? 1 : 0.45,
+              whiteSpace: "nowrap",
+            }}
+          >
+            {planCopied ? "✓ Copied" : "Copy Plan"}
+          </button>
+          <span ref={alertMenuRef} style={{ position: "relative", display: "inline-flex" }}>
+            <button
+              type="button"
+              onClick={handleQuickAlertClick}
+              title={tickerAlerts.length
+                ? `${tickerAlerts.length} custom alert${tickerAlerts.length > 1 ? "s" : ""} armed for ${ticker} — click to manage or add Pivot / Stop / ORH`
+                : `1-click arm custom alert for ${ticker} (Pivot / Stop / ORH)`}
+              style={{
+                background: tickerAlerts.length ? `${ARIA.yellow || "#fbbf24"}22` : "transparent",
+                border: `1px solid ${tickerAlerts.length ? (ARIA.yellow || "#fbbf24") : (ARIA.borderLight || ARIA.border)}`,
+                color: tickerAlerts.length ? (ARIA.yellow || "#fbbf24") : ARIA.textDim,
+                borderRadius: 4,
+                padding: "1px 6px",
+                fontSize: 10,
+                fontFamily: MONO,
+                fontWeight: 700,
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {tickerAlerts.length ? `🔔 ${tickerAlerts.length}` : "🔔 Alert"}
+            </button>
+            {alertMenuOpen && (
+              <div
+                style={{
+                  position: "fixed",
+                  top: alertMenuPos?.top ?? 120,
+                  right: alertMenuPos?.right ?? 24,
+                  zIndex: 180,
+                  minWidth: 230,
+                  background: ARIA.bgCard,
+                  border: `1px solid ${ARIA.borderLight || ARIA.border}`,
+                  borderRadius: 8,
+                  padding: 8,
+                  boxShadow: ARIA.shadow,
+                  fontFamily: MONO,
+                  fontSize: 10,
+                  color: ARIA.text,
+                  whiteSpace: "normal",
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
+                  <span style={{ fontWeight: 800, color: ARIA.text }}>{ticker} Alerts</span>
+                  <button
+                    type="button"
+                    onClick={() => setAlertMenuOpen(false)}
+                    style={{ background: "transparent", border: "none", color: ARIA.textMuted, cursor: "pointer", fontSize: 11, padding: "0 2px" }}
+                  >
+                    ✕
+                  </button>
+                </div>
+                {tickerAlerts.map((a) => (
+                  <div
+                    key={a.id}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: 6,
+                      padding: "3px 4px",
+                      borderRadius: 4,
+                      background: ARIA.bgRow,
+                      marginBottom: 4,
+                    }}
+                  >
+                    <span style={{ color: a.type === "below" ? ARIA.red : a.type === "orh" ? ARIA.green : ARIA.cyan, fontWeight: 700 }}>
+                      {a.type === "above" ? "PIVOT" : a.type === "below" ? "STOP" : "ORH"}
+                    </span>
+                    <span style={{ color: ARIA.text }}>
+                      {a.price != null ? `$${a.price.toFixed(2)}` : "Live ORH"}
+                    </span>
+                    {a.note && <span style={{ color: ARIA.textMuted, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: 85 }}>{a.note}</span>}
+                    <button
+                      type="button"
+                      onClick={() => removeAlert(a.id)}
+                      title="Remove alert"
+                      style={{ background: "transparent", border: "none", color: ARIA.textMuted, cursor: "pointer", fontSize: 10, marginLeft: "auto" }}
+                    >
+                      ✕
+                    </button>
+                  </div>
+                ))}
+                <div style={{ display: "flex", gap: 4, marginTop: 6, paddingTop: 6, borderTop: `1px solid ${ARIA.border}` }}>
+                  <button
+                    type="button"
+                    onClick={() => armPresetAlert("pivot")}
+                    disabled={!(quickCalc.entryPx > 0)}
+                    style={{ flex: 1, background: "transparent", border: `1px solid ${ARIA.cyan}88`, color: ARIA.cyan, borderRadius: 4, padding: "2px 4px", fontSize: 9.5, fontFamily: MONO, fontWeight: 700, cursor: quickCalc.entryPx > 0 ? "pointer" : "default", opacity: quickCalc.entryPx > 0 ? 1 : 0.45 }}
+                  >
+                    +Pivot
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => armPresetAlert("stop")}
+                    disabled={!(quickCalc.stopPx > 0)}
+                    style={{ flex: 1, background: "transparent", border: `1px solid ${ARIA.red}88`, color: ARIA.red, borderRadius: 4, padding: "2px 4px", fontSize: 9.5, fontFamily: MONO, fontWeight: 700, cursor: quickCalc.stopPx > 0 ? "pointer" : "default", opacity: quickCalc.stopPx > 0 ? 1 : 0.45 }}
+                  >
+                    +Stop
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => armPresetAlert("orh")}
+                    style={{ flex: 1, background: "transparent", border: `1px solid ${ARIA.green}88`, color: ARIA.green, borderRadius: 4, padding: "2px 4px", fontSize: 9.5, fontFamily: MONO, fontWeight: 700, cursor: "pointer" }}
+                  >
+                    +ORH
+                  </button>
+                </div>
+              </div>
+            )}
+          </span>
+        </div>
       </div>
 
       {/* Second thin row — grade · perf · 52W · RS · ATR× · Base · TT (left), IPO (right) */}
@@ -1430,11 +1697,11 @@ export function ChartPanelInline({
       {/* Risk Management Dashboard */}
       {showTrade && (() => {
         const inputStyle = {
-          width: 80, fontSize: 10.5, padding: "2px 5px", background: "#0a0a14",
-          border: "1px solid #2a2a3a", borderRadius: 4, color: "#c0c0d8",
+          width: 80, fontSize: 10.5, padding: "2px 5px", background: ARIA.bg,
+          border: `1px solid ${ARIA.borderLight || ARIA.border}`, borderRadius: 4, color: ARIA.text,
           fontFamily: MONO, outline: "none",
         };
-        const labelStyle = { fontSize: 10, fontWeight: 600, color: "#6a6a7a", marginRight: 3 };
+        const labelStyle = { fontSize: 10, fontWeight: 600, color: ARIA.textMuted, marginRight: 3 };
         const cols = [
           { key: "tight", label: "0.5× ATR" },
           { key: "base",  label: "1× ATR" },
@@ -1444,14 +1711,14 @@ export function ChartPanelInline({
         ];
         const atrPct = dailyATR && riskEntry ? ((dailyATR / riskEntry) * 100).toFixed(2) : null;
         const fmtN = (v, dec = 2) => v != null ? v.toFixed(dec) : "—";
-        const cellBg = "#0d0d1a";
-        const headBg = "#14142a";
-        const colColors = ["#ef4444","#f97316","#f59e0b","#9ca3af","#fb923c"];
+        const cellBg = ARIA.bgCard;
+        const headBg = ARIA.bgRow;
+        const colColors = [ARIA.red, "#ea580c", ARIA.yellow, ARIA.textDim, "#f97316"];
         return (
-          <div style={{ borderBottom: "1px solid #1a1a2e", background: "#0b0b18", padding: "8px 14px" }}>
+          <div style={{ borderBottom: `1px solid ${ARIA.border}`, background: ARIA.bgRow, padding: "8px 14px" }}>
             {/* Input row */}
             <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 8, flexWrap: "wrap" }}>
-              <span style={{ fontSize: 10.5, fontFamily: MONO, color: "#0d9163", fontWeight: 700 }}>
+              <span style={{ fontSize: 10.5, fontFamily: MONO, color: ARIA.green, fontWeight: 700 }}>
                 ATR({tradeSettings.atrLen}): ${dailyATR ? dailyATR.toFixed(2) : "—"}{atrPct ? ` (${atrPct}%)` : ""}
               </span>
               <label style={{ display: "inline-flex", alignItems: "center", gap: 3 }}>
@@ -1480,9 +1747,9 @@ export function ChartPanelInline({
               <table style={{ width: "100%", borderCollapse: "collapse", fontVariantNumeric: "tabular-nums", fontSize: 10.5 }}>
                 <thead>
                   <tr>
-                    <th style={{ padding: "3px 8px", background: headBg, color: "#5a5a7a", textAlign: "left", fontWeight: 600, fontSize: 10, borderBottom: "1px solid #1a1a2e" }}></th>
+                    <th style={{ padding: "3px 8px", background: headBg, color: ARIA.textMuted, textAlign: "left", fontWeight: 600, fontSize: 10, borderBottom: `1px solid ${ARIA.border}` }}></th>
                     {cols.map((col, ci) => (
-                      <th key={col.key} style={{ padding: "3px 8px", background: headBg, color: colColors[ci], textAlign: "right", fontWeight: 600, fontSize: 10, borderBottom: "1px solid #1a1a2e", whiteSpace: "nowrap" }}>
+                      <th key={col.key} style={{ padding: "3px 8px", background: headBg, color: colColors[ci], textAlign: "right", fontWeight: 600, fontSize: 10, borderBottom: `1px solid ${ARIA.border}`, whiteSpace: "nowrap" }}>
                         {col.label}
                       </th>
                     ))}
@@ -1497,16 +1764,16 @@ export function ChartPanelInline({
                     { row: "Risk $",    fn: s => s ? `$${fmtN(s.risk)}` : "—" },
                   ].map(({ row, fn, cappedFn }) => (
                     <tr key={row}>
-                      <td style={{ padding: "3px 8px", background: headBg, color: "#6a6a7a", fontSize: 10, fontWeight: 600, borderBottom: "1px solid #111120" }}>{row}</td>
+                      <td style={{ padding: "3px 8px", background: headBg, color: ARIA.textMuted, fontSize: 10, fontWeight: 600, borderBottom: `1px solid ${ARIA.border}` }}>{row}</td>
                       {cols.map((col, ci) => {
                         const s = riskScenarios[col.key];
                         const isCapped = cappedFn ? cappedFn(s) : false;
                         return (
                           <td key={col.key} style={{
-                            padding: "3px 8px", textAlign: "right", borderBottom: "1px solid #111120",
+                            padding: "3px 8px", textAlign: "right", borderBottom: `1px solid ${ARIA.border}`,
                             fontFamily: MONO,
-                            background: isCapped ? "rgba(251,191,36,0.12)" : cellBg,
-                            color: isCapped ? "#fbbf24" : colColors[ci],
+                            background: isCapped ? `${ARIA.yellow}22` : cellBg,
+                            color: isCapped ? ARIA.yellow : colColors[ci],
                             fontWeight: row === "Stop $" || row === "Shares" ? 700 : 400,
                           }}>
                             {fn(s)}

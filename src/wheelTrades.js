@@ -277,7 +277,7 @@ export function parseSchwabRealized(text) {
 // ── Merging imports ─────────────────────────────────────────────────────────
 
 const fullKey = (t) =>
-  `${t.symbol}|${t.opened || ""}|${t.closed || ""}|${t.contracts ?? ""}|${t.collected}|${t.paid}`;
+  `${t.symbol}|${t.opened || ""}|${t.closed || ""}|${t.contracts ?? t.shares ?? ""}|${t.collected}|${t.paid}`;
 const looseKey = (t) => `${t.symbol}|${t.collected}|${t.paid}`;
 
 /**
@@ -314,12 +314,13 @@ export function mergeTrades(existing, incoming, now) {
       (s) =>
         looseKey(s) === looseKey(t) &&
         ((s.contracts == null && t.contracts != null) ||
+         (s.shares == null && t.shares != null) ||
          (!s.opened && t.opened) ||
          (!s.closed && t.closed))
     );
     if (thinner >= 0) {
       claimed.add(thinner);
-      for (const f of ["contracts", "opened", "closed", "realized"]) {
+      for (const f of ["contracts", "shares", "opened", "closed", "realized", "gainPct", "basis", "daysHeld"]) {
         const cur = store[thinner][f];
         if ((cur == null || cur === "") && t[f] != null && t[f] !== "") store[thinner][f] = t[f];
       }
@@ -506,4 +507,549 @@ export function economicBasis(strike, contracts, netPremium) {
   if (!(strike > 0) || !(contracts > 0)) return null;
   const offset = netPremium / (contracts * 100);
   return { offsetPerShare: r2(offset), basis: r2(strike - offset) };
+}
+
+// ── Unified Equity + Option Realized Journal & Minervini Post-Analysis ───────
+
+function parsePercentCell(v) {
+  if (v == null) return null;
+  let s = String(v).trim();
+  if (!s || s === "--" || s === "-" || /^n\/?a$/i.test(s)) return null;
+  const neg = /^\(.*\)$/.test(s) || s.startsWith("-");
+  s = s.replace(/[()%$,\s]/g, "").replace(/^[-+]/, "");
+  if (!s || !/^\d*\.?\d+$/.test(s)) return null;
+  const n = Number(s);
+  if (!Number.isFinite(n)) return null;
+  return neg ? -n : n;
+}
+
+function findGainPctColumn(headerCells) {
+  for (let i = 0; i < headerCells.length; i++) {
+    const raw = String(headerCells[i] || "").toLowerCase();
+    if ((raw.includes("gain") || raw.includes("return")) && (raw.includes("%") || raw.includes("percent"))) {
+      return i;
+    }
+  }
+  return undefined;
+}
+
+function calcDaysHeld(opened, closed) {
+  if (!opened || !closed) return null;
+  const ms = new Date(closed) - new Date(opened);
+  if (!Number.isFinite(ms)) return null;
+  return Math.max(0, Math.round(ms / 86400000));
+}
+
+function medianOf(nums) {
+  const valid = (nums || []).filter((x) => typeof x === "number" && Number.isFinite(x)).sort((a, b) => a - b);
+  if (!valid.length) return null;
+  const mid = valid.length >> 1;
+  return valid.length % 2 ? r2(valid[mid]) : r2((valid[mid - 1] + valid[mid]) / 2);
+}
+
+function meanOf(nums) {
+  const valid = (nums || []).filter((x) => typeof x === "number" && Number.isFinite(x));
+  if (!valid.length) return null;
+  return r2(valid.reduce((s, x) => s + x, 0) / valid.length);
+}
+
+/**
+ * Parse a Schwab "Realized Gain/Loss" CSV containing BOTH stocks and options.
+ * Keeps `parseSchwabRealized` 100% untouched for wheel-option backward compat.
+ */
+export function parseSchwabAllRealized(text) {
+  const errors = [];
+  const trades = [];
+  let stockCount = 0;
+  let optionCount = 0;
+
+  const lines = String(text || "")
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+  if (lines.length === 0) {
+    return { trades, stockCount, optionCount, errors: ["Nothing pasted."] };
+  }
+
+  let headerIdx = -1;
+  let cols = null;
+  let gainPctCol;
+  for (let i = 0; i < Math.min(lines.length, 25); i++) {
+    const cells = splitCsvLine(lines[i]);
+    const c = resolveColumns(cells);
+    if (c.symbol !== undefined && (c.proceeds !== undefined || c.cost !== undefined)) {
+      headerIdx = i;
+      cols = c;
+      gainPctCol = findGainPctColumn(cells);
+      break;
+    }
+  }
+
+  if (headerIdx === -1) {
+    return {
+      trades,
+      stockCount,
+      optionCount,
+      errors: ["Could not find a header row with Symbol and Proceeds/Cost columns. Paste the full CSV including its header line."],
+    };
+  }
+
+  for (let i = headerIdx + 1; i < lines.length; i++) {
+    const cells = splitCsvLine(lines[i]);
+    if (cells.length < 2 || isTotalRow(cells)) continue;
+
+    const rawSymbol = cells[cols.symbol];
+    if (!rawSymbol) continue;
+
+    const proceeds = parseMoney(cells[cols.proceeds]);
+    const cost = parseMoney(cells[cols.cost]);
+
+    let gain = cols.gain !== undefined ? parseMoney(cells[cols.gain]) : null;
+    if (gain == null && cols.shortGain !== undefined) gain = parseMoney(cells[cols.shortGain]);
+    if (gain == null && cols.longGain !== undefined) gain = parseMoney(cells[cols.longGain]);
+    if (gain == null && proceeds != null && cost != null) {
+      gain = Math.round((proceeds - cost) * 100) / 100;
+    }
+
+    if (proceeds == null && cost == null) {
+      errors.push(`${rawSymbol}: no proceeds or cost value`);
+      continue;
+    }
+
+    const qtyRaw = cols.quantity !== undefined ? parseMoney(cells[cols.quantity]) : null;
+    const pctFromCol = gainPctCol !== undefined ? parsePercentCell(cells[gainPctCol]) : null;
+    const name = cols.name !== undefined ? String(cells[cols.name] || "").trim() : "";
+
+    const opt = parseOptionSymbol(rawSymbol);
+    if (opt) {
+      const contracts = qtyRaw != null ? Math.abs(qtyRaw) : null;
+      const dates = lifecycleDates(cols, cells, opt.short);
+      const collected = opt.short ? proceeds : cost;
+      const paid = opt.short ? cost : proceeds;
+      const basis = opt.short
+        ? (proceeds != null && Math.abs(proceeds) > 0 ? Math.abs(proceeds) : Math.abs(cost || 0))
+        : (cost != null && Math.abs(cost) > 0 ? Math.abs(cost) : Math.abs(proceeds || 0));
+      const gainPct = gain != null && basis > 0 ? r2((gain / basis) * 100) : pctFromCol;
+      trades.push({
+        assetType: "option",
+        symbol: String(rawSymbol).trim(),
+        ticker: opt.underlying,
+        underlying: opt.underlying,
+        name,
+        type: opt.type,
+        strike: opt.strike,
+        expiry: opt.expiry,
+        short: opt.short,
+        contracts,
+        shares: null,
+        ...dates,
+        daysHeld: calcDaysHeld(dates.opened, dates.closed),
+        proceeds,
+        cost,
+        collected,
+        paid,
+        basis: basis > 0 ? r2(basis) : null,
+        realized: gain,
+        gainPct,
+      });
+      optionCount++;
+      continue;
+    }
+
+    const trimmed = String(rawSymbol).trim();
+    if (!/^-?[A-Za-z][A-Za-z0-9./-]{0,11}$/.test(trimmed)) {
+      continue;
+    }
+    const isShort = trimmed.startsWith("-") || (qtyRaw != null && qtyRaw < 0);
+    const cleanSym = trimmed.replace(/^-/, "").toUpperCase();
+    const shares = qtyRaw != null ? Math.abs(qtyRaw) : null;
+    const dates = lifecycleDates(cols, cells, isShort);
+    const basis = isShort
+      ? (proceeds != null && Math.abs(proceeds) > 0 ? Math.abs(proceeds) : Math.abs(cost || 0))
+      : (cost != null && Math.abs(cost) > 0 ? Math.abs(cost) : Math.abs(proceeds || 0));
+    const gainPct = gain != null && basis > 0 ? r2((gain / basis) * 100) : pctFromCol;
+
+    trades.push({
+      assetType: "stock",
+      symbol: cleanSym,
+      ticker: cleanSym,
+      underlying: cleanSym,
+      name,
+      type: "STOCK",
+      strike: null,
+      expiry: null,
+      short: isShort,
+      contracts: null,
+      shares,
+      ...dates,
+      daysHeld: calcDaysHeld(dates.opened, dates.closed),
+      proceeds,
+      cost,
+      collected: isShort ? proceeds : cost,
+      paid: isShort ? cost : proceeds,
+      basis: basis > 0 ? r2(basis) : null,
+      realized: gain,
+      gainPct,
+    });
+    stockCount++;
+  }
+
+  return { trades, stockCount, optionCount, errors };
+}
+
+/**
+ * Minervini SEPA post-analysis KPI summary across stocks and/or options:
+ *   - Batting Avg (Win%)
+ *   - Avg Gain % & Avg Loss % (plus USD equivalents)
+ *   - Gain/Loss Ratio
+ *   - Expectancy (% per trade & $ per trade)
+ *   - Profit Factor
+ *   - >8% Stop-Discipline Drag (violations count, dollar drag, hypothetical net P&L, expectancy drag)
+ *   - Median Hold Days (Winners vs Losers)
+ */
+export function summarizePostAnalysis(trades, opts = {}) {
+  const stopCapPct = typeof opts.stopCapPct === "number" && opts.stopCapPct > 0 ? opts.stopCapPct : 8;
+  const assetFilter = opts.assetType || "all";
+
+  const normalized = (trades || []).map((t) => {
+    const assetType = t.assetType || (t.type === "PUT" || t.type === "CALL" || t.strike != null ? "option" : "stock");
+    const realized = typeof t.realized === "number" && Number.isFinite(t.realized)
+      ? t.realized
+      : (t.proceeds != null && t.cost != null ? r2(t.proceeds - t.cost) : 0);
+    const basisRaw = t.basis != null && t.basis > 0
+      ? t.basis
+      : (assetType === "option" && t.short
+        ? Math.abs(t.collected || t.proceeds || 0)
+        : Math.abs(t.cost ?? (t.short ? t.collected : t.collected) ?? 0));
+    const basis = basisRaw > 0 ? r2(basisRaw) : null;
+    const gainPct = typeof t.gainPct === "number" && Number.isFinite(t.gainPct)
+      ? t.gainPct
+      : (basis > 0 ? r2((realized / basis) * 100) : null);
+    const daysHeld = typeof t.daysHeld === "number" && Number.isFinite(t.daysHeld)
+      ? t.daysHeld
+      : calcDaysHeld(t.opened, t.closed);
+    const exceeds8PctStop = realized < 0 && gainPct != null && gainPct < -stopCapPct;
+    return {
+      ...t,
+      assetType,
+      underlying: t.underlying || t.ticker || t.symbol,
+      realized: r2(realized),
+      basis,
+      gainPct,
+      daysHeld,
+      exceeds8PctStop,
+    };
+  });
+
+  const list = normalized.filter((t) => {
+    if (assetFilter === "stock") return t.assetType === "stock";
+    if (assetFilter === "option") return t.assetType === "option";
+    return true;
+  });
+
+  const stockCount = list.filter((t) => t.assetType === "stock").length;
+  const optionCount = list.filter((t) => t.assetType === "option").length;
+
+  const winTrades = list.filter((t) => t.realized > 0);
+  const lossTrades = list.filter((t) => t.realized < 0);
+  const breakevens = list.length - winTrades.length - lossTrades.length;
+
+  const count = list.length;
+  const wins = winTrades.length;
+  const losses = lossTrades.length;
+  const winRatePct = count ? r2((wins / count) * 100) : null;
+
+  const avgGainPct = meanOf(winTrades.map((t) => t.gainPct));
+  const avgLossPct = meanOf(lossTrades.map((t) => t.gainPct));
+  const avgGainUsd = meanOf(winTrades.map((t) => t.realized));
+  const avgLossUsd = meanOf(lossTrades.map((t) => t.realized));
+
+  const gainLossRatio = avgGainPct != null && avgLossPct != null && avgLossPct < 0
+    ? r2(avgGainPct / Math.abs(avgLossPct))
+    : (avgGainUsd != null && avgLossUsd != null && avgLossUsd < 0
+      ? r2(avgGainUsd / Math.abs(avgLossUsd))
+      : null);
+
+  const grossProfit = r2(winTrades.reduce((s, t) => s + t.realized, 0));
+  const grossLoss = r2(lossTrades.reduce((s, t) => s + t.realized, 0));
+  const totalRealized = r2(list.reduce((s, t) => s + t.realized, 0));
+
+  const profitFactor = grossLoss < 0 ? r2(grossProfit / Math.abs(grossLoss)) : null;
+
+  const winFrac = count ? wins / count : 0;
+  const lossFrac = count ? losses / count : 0;
+  const hasAnyPct = avgGainPct != null || avgLossPct != null;
+  const expectancyPct = count && hasAnyPct
+    ? r2(winFrac * (avgGainPct ?? 0) + lossFrac * (avgLossPct ?? 0))
+    : null;
+  const expectancyUsd = count ? r2(totalRealized / count) : null;
+
+  // >8% Stop-Discipline Drag (Minervini hard-stop post-analysis)
+  const stopViolations = lossTrades.filter((t) => t.exceeds8PctStop);
+  const stopViolationCount = stopViolations.length;
+  const stopViolationRatePct = losses > 0 ? r2((stopViolationCount / losses) * 100) : 0;
+
+  let stopDragUsdRaw = 0;
+  for (const t of stopViolations) {
+    const effBasis = t.basis > 0
+      ? t.basis
+      : (t.gainPct != null && t.gainPct !== 0 ? Math.abs(t.realized / (t.gainPct / 100)) : 0);
+    if (effBasis > 0) {
+      const cappedLoss = -(effBasis * (stopCapPct / 100));
+      stopDragUsdRaw += Math.max(0, cappedLoss - t.realized);
+    }
+  }
+  const stopDragUsd = r2(stopDragUsdRaw);
+  const hypotheticalRealizedUsd = r2(totalRealized + stopDragUsdRaw);
+
+  const cappedLossPcts = lossTrades
+    .map((t) => t.gainPct)
+    .filter((v) => typeof v === "number" && Number.isFinite(v))
+    .map((v) => Math.max(v, -stopCapPct));
+  const cappedAvgLossPct = meanOf(cappedLossPcts);
+  const hypotheticalExpectancyPct = count && hasAnyPct
+    ? r2(winFrac * (avgGainPct ?? 0) + lossFrac * (cappedAvgLossPct ?? 0))
+    : null;
+  const stopDragPct = hypotheticalExpectancyPct != null && expectancyPct != null
+    ? r2(hypotheticalExpectancyPct - expectancyPct)
+    : 0;
+
+  const medianHoldWinDays = medianOf(winTrades.map((t) => t.daysHeld));
+  const medianHoldLossDays = medianOf(lossTrades.map((t) => t.daysHeld));
+  const avgHoldWinDays = meanOf(winTrades.map((t) => t.daysHeld));
+  const avgHoldLossDays = meanOf(lossTrades.map((t) => t.daysHeld));
+
+  const sortedTrades = [...list].sort((a, b) => {
+    const da = a.closed || a.opened || "";
+    const db = b.closed || b.opened || "";
+    if (da !== db) return db.localeCompare(da);
+    return (b.realized || 0) - (a.realized || 0);
+  });
+
+  return {
+    count,
+    wins,
+    losses,
+    breakevens,
+    stockCount,
+    optionCount,
+    winRatePct,
+    avgGainPct,
+    avgLossPct,
+    avgGainUsd,
+    avgLossUsd,
+    gainLossRatio,
+    expectancyPct,
+    expectancyUsd,
+    grossProfit,
+    grossLoss,
+    totalRealized,
+    profitFactor,
+    stopCapPct,
+    stopViolationCount,
+    stopViolationRatePct,
+    stopDragUsd,
+    stopDragPct,
+    cappedAvgLossPct,
+    hypotheticalRealizedUsd,
+    hypotheticalExpectancyPct,
+    medianHoldWinDays,
+    medianHoldLossDays,
+    avgHoldWinDays,
+    avgHoldLossDays,
+    trades: sortedTrades,
+  };
+}
+
+// ── Custom Alerts & Order Ticket Helpers (pure, DOM/React-free) ──────────────
+
+export const CUSTOM_ALERTS_KEY = "tp-custom-alerts";
+export const CUSTOM_ALERTS_MAX = 200;
+const CUSTOM_ALERT_TYPES = new Set(["above", "below", "orh"]);
+
+export function sanitizeCustomAlert(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const ticker = String(raw.ticker || "").trim().toUpperCase().slice(0, 12);
+  if (!/^[A-Z][A-Z0-9.\-]{0,11}$/.test(ticker)) return null;
+  const type = CUSTOM_ALERT_TYPES.has(raw.type) ? raw.type : null;
+  if (!type) return null;
+  const rawPrice = raw.price != null && raw.price !== "" ? Number(raw.price) : null;
+  const price = rawPrice != null && Number.isFinite(rawPrice) && rawPrice > 0
+    ? Math.round(rawPrice * 100) / 100
+    : null;
+  if (type !== "orh" && price == null) return null;
+  const id = String(raw.id || `${ticker}:${type}:${price ?? "orh"}`).trim().slice(0, 64);
+  if (!id) return null;
+  return {
+    id,
+    ticker,
+    type,
+    price,
+    note: typeof raw.note === "string" ? raw.note.trim().slice(0, 140) : "",
+    createdAt: typeof raw.createdAt === "string" && raw.createdAt ? raw.createdAt : new Date().toISOString(),
+  };
+}
+
+export function sanitizeCustomAlerts(list, ops) {
+  if (!Array.isArray(list)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const raw of list) {
+    const a = sanitizeCustomAlert(raw);
+    if (!a || seen.has(a.id)) continue;
+    if (ops && ops[`alert:${a.id}`]?.op === "del") continue;
+    seen.add(a.id);
+    out.push(a);
+    if (out.length >= CUSTOM_ALERTS_MAX) break;
+  }
+  return out;
+}
+
+export function mergeCustomAlerts(a, b, ops) {
+  const byId = new Map();
+  for (const item of [...(a || []), ...(b || [])]) {
+    const clean = sanitizeCustomAlert(item);
+    if (!clean) continue;
+    if (ops && ops[`alert:${clean.id}`]?.op === "del") continue;
+    const prev = byId.get(clean.id);
+    if (!prev || String(clean.createdAt || "") > String(prev.createdAt || "")) {
+      byId.set(clean.id, clean);
+    }
+  }
+  return [...byId.values()].slice(0, CUSTOM_ALERTS_MAX);
+}
+
+/**
+ * Evaluate a single custom price/ORH alert against a live quote.
+ * Returns { id, ticker, alertType, type, level, price, msg, dedupKey } when triggered, else null.
+ */
+export function evaluateCustomAlert(alert, quote, stock) {
+  const a = sanitizeCustomAlert(alert);
+  if (!a) return null;
+  const px = quote?.rthPrice ?? quote?.price ?? stock?.px_live ?? null;
+  if (!(typeof px === "number" && Number.isFinite(px) && px > 0)) return null;
+  const fmt = (v) => (v >= 1000 ? v.toFixed(0) : v.toFixed(2));
+  const noteSuffix = a.note ? ` (${a.note})` : "";
+
+  if (a.type === "above") {
+    if (a.price != null && px >= a.price) {
+      return {
+        id: a.id,
+        ticker: a.ticker,
+        alertType: "above",
+        type: "PIVOT",
+        level: a.price,
+        price: px,
+        dedupKey: `${a.ticker}|CUSTOM:${a.id}`,
+        msg: `crossed above $${fmt(a.price)} (now $${fmt(px)})${noteSuffix}`,
+      };
+    }
+    return null;
+  }
+
+  if (a.type === "below") {
+    if (a.price != null && px <= a.price) {
+      return {
+        id: a.id,
+        ticker: a.ticker,
+        alertType: "below",
+        type: "STOP",
+        level: a.price,
+        price: px,
+        dedupKey: `${a.ticker}|CUSTOM:${a.id}`,
+        msg: `dropped below stop $${fmt(a.price)} (now $${fmt(px)})${noteSuffix}`,
+      };
+    }
+    return null;
+  }
+
+  if (a.type === "orh") {
+    const rawOrh = quote?.orh != null && Number.isFinite(Number(quote.orh)) && Number(quote.orh) > 0
+      ? Number(quote.orh)
+      : a.price;
+    if (rawOrh != null && rawOrh > 0 && px >= rawOrh) {
+      return {
+        id: a.id,
+        ticker: a.ticker,
+        alertType: "orh",
+        type: "ORH",
+        level: Math.round(rawOrh * 100) / 100,
+        price: px,
+        dedupKey: `${a.ticker}|CUSTOM:${a.id}`,
+        msg: `broke above ORH $${fmt(rawOrh)} (now $${fmt(px)})${noteSuffix}`,
+      };
+    }
+    return null;
+  }
+
+  return null;
+}
+
+/**
+ * Batch-evaluate armed custom alerts against a quote Map or plain object,
+ * deduplicating against `seenSet` (mutates `seenSet` if provided).
+ */
+export function evaluateCustomAlerts(alerts, quoteSource, { seenSet, stockMap } = {}) {
+  const getQuote = (t) => (quoteSource instanceof Map ? quoteSource.get(t) : quoteSource?.[t]);
+  const hits = [];
+  for (const a of alerts || []) {
+    const q = getQuote(a?.ticker);
+    const st = stockMap?.[a?.ticker];
+    const hit = evaluateCustomAlert(a, q, st);
+    if (!hit) continue;
+    if (seenSet) {
+      if (seenSet.has(hit.dedupKey)) continue;
+      seenSet.add(hit.dedupKey);
+    }
+    hits.push(hit);
+  }
+  return hits;
+}
+
+/**
+ * Format an actionable 1-line order ticket for clipboard copy:
+ *   TICKER · Entry $X · Stop $Y (-Z%) · N sh ($Risk) · +2R $T
+ */
+export function formatOrderPlan({
+  ticker,
+  entry,
+  stop,
+  riskPct,
+  shares,
+  riskUsd,
+  target2R,
+} = {}) {
+  const sym = String(ticker || "").trim().toUpperCase();
+  if (!sym) return "";
+  if (!(typeof entry === "number" && Number.isFinite(entry) && entry > 0)) return "";
+  if (!(typeof stop === "number" && Number.isFinite(stop) && stop > 0 && stop < entry)) return "";
+
+  const dist = entry - stop;
+  const effRiskPct = typeof riskPct === "number" && Number.isFinite(riskPct)
+    ? Math.abs(riskPct)
+    : (dist / entry) * 100;
+  const effRiskUsd = typeof riskUsd === "number" && Number.isFinite(riskUsd) && riskUsd > 0
+    ? Math.round(riskUsd)
+    : (typeof shares === "number" && Number.isFinite(shares) && shares > 0 ? Math.round(shares * dist) : null);
+  const effShares = typeof shares === "number" && Number.isFinite(shares) && shares >= 0
+    ? Math.floor(shares)
+    : (effRiskUsd != null ? Math.floor(effRiskUsd / dist) : null);
+  const effTarget2R = typeof target2R === "number" && Number.isFinite(target2R) && target2R > 0
+    ? target2R
+    : entry + 2 * dist;
+
+  const fmtPx = (v) => (v >= 1000 ? v.toFixed(0) : v.toFixed(2));
+  const parts = [
+    sym,
+    `Entry $${fmtPx(entry)}`,
+    `Stop $${fmtPx(stop)} (-${effRiskPct.toFixed(1)}%)`,
+  ];
+  if (effShares != null && effRiskUsd != null) {
+    parts.push(`${effShares.toLocaleString("en-US")} sh ($${effRiskUsd.toLocaleString("en-US")})`);
+  } else if (effShares != null) {
+    parts.push(`${effShares.toLocaleString("en-US")} sh`);
+  }
+  parts.push(`+2R $${fmtPx(effTarget2R)}`);
+  return parts.join(" · ");
 }

@@ -5,6 +5,7 @@ import {
   computeEmaSeries,
   computeFloorPivots,
   computeOpeningRange,
+  computeSessionVwap,
   analyze30mPivot,
   score30mSetup,
   computeRvolAtTime,
@@ -530,4 +531,213 @@ test("GET /api/ohlc batch mode enforces auth, dedupes/caps at 24, tolerates erro
     if (prevSecret === undefined) delete process.env.TP_SESSION_SECRET; else process.env.TP_SESSION_SECRET = prevSecret;
     if (prevFmp === undefined) delete process.env.FMP_API_KEY; else process.env.FMP_API_KEY = prevFmp;
   }
+});
+
+test("analyze30mPivot & score30mSetup reject counter-trend (trendUp === false) dead-cat bounces from ARMED/TRIGGERED", () => {
+  // Build 22 bars across 2 days in a steady downtrend so close < EMA20 and EMA10 < EMA20.
+  const day1Specs = [];
+  for (let i = 0; i < 13; i++) {
+    const o = 120 - i * 1.1;
+    day1Specs.push({ o, h: o + 0.3, l: o - 1.2, c: o - 1.0, v: 100000 });
+  }
+  const day2Specs = [];
+  for (let i = 0; i < 7; i++) {
+    const o = 105 - i * 1.0;
+    day2Specs.push({ o, h: o + 0.2, l: o - 1.1, c: o - 0.9, v: 100000 });
+  }
+  // 2 tight red bars around 98 -> 97 (riskPct ~1.0%), followed by a dead-cat bounce above red-bar high
+  // while still well below EMA10 and EMA20.
+  const armedDay2 = [
+    ...day2Specs,
+    { o: 98.0, h: 98.2, l: 97.3, c: 97.5, v: 80000 }, // red 1
+    { o: 97.5, h: 97.8, l: 96.9, c: 97.1, v: 70000 }, // red 2 (tight pivot: entry 97.8, stop 96.9)
+    { o: 97.2, h: 97.6, l: 97.0, c: 97.5, v: 90000 }, // green inside pause (would be ARMED if trendUp)
+  ];
+  const trigDay2 = [
+    ...day2Specs,
+    { o: 98.0, h: 98.2, l: 97.3, c: 97.5, v: 80000 },
+    { o: 97.5, h: 97.8, l: 96.9, c: 97.1, v: 70000 },
+    { o: 97.2, h: 98.6, l: 97.1, c: 98.4, v: 150000 }, // bounce above 97.8 (would be TRIGGERED if trendUp)
+  ];
+
+  const day1 = makeSessionBars("2026-11-24", day1Specs);
+  const resArmed = analyze30mPivot([...day1, ...makeSessionBars("2026-11-25", armedDay2)]);
+  assert.equal(resArmed.ok, true);
+  assert.equal(resArmed.trendUp, false);
+  assert.equal(resArmed.pivot.state, "WATCH");
+  assert.equal(resArmed.pivot.label, "COUNTER-TREND");
+  assert.equal(resArmed.pivot.entry, null);
+  const scoredArmed = score30mSetup(resArmed, { rs_rank: 96 });
+  assert.equal(scoredArmed.badge, "WATCH");
+  assert.equal(scoredArmed.actionable, false);
+
+  const resTrig = analyze30mPivot([...day1, ...makeSessionBars("2026-11-25", trigDay2)]);
+  assert.equal(resTrig.ok, true);
+  assert.equal(resTrig.trendUp, false);
+  assert.equal(resTrig.pivot.state, "WATCH");
+  assert.notEqual(resTrig.pivot.state, "TRIGGERED");
+  const scoredTrig = score30mSetup(resTrig, { rs_rank: 96 });
+  assert.equal(scoredTrig.badge, "WATCH");
+  assert.equal(scoredTrig.actionable, false);
+
+  // Direct score30mSetup guard even if a synthetic analysis marks trendUp: false
+  const directDowngrade = score30mSetup(
+    { ok: true, trendUp: false, pivot: { state: "TRIGGERED", rMultipleNow: 1.1 }, openingRange: { status: "ORH_BO" } },
+    { rs_rank: 99 },
+  );
+  assert.equal(directDowngrade.badge, "WATCH");
+  assert.equal(directDowngrade.actionable, false);
+});
+
+test("analyze30mPivot enforces bar riskPct bounds across historical indices (i < lastIdx) and scales with adr20", () => {
+  // Pivot bar at i = 2 (< lastIdx = 3) has entry = 104.0, stop = 100.8 -> riskPct = 3.08% (> 2.5% default, <= 3.5% cap).
+  const bars308 = makeSessionBars("2026-11-25", [
+    { o: 100, h: 105.5, l: 99.8, c: 105.0, v: 150000 },
+    { o: 105.0, h: 105.1, l: 103.5, c: 103.8, v: 90000 }, // red 1
+    { o: 103.8, h: 104.0, l: 100.8, c: 101.5, v: 85000 }, // red 2 = oversized stop (3.08% risk)
+    { o: 101.8, h: 106.2, l: 101.6, c: 105.8, v: 160000 }, // breakout bar
+  ]);
+
+  // Default maxRiskPct = 2.5% rejects the 3.08% historical stop pivot
+  const rejectedDefault = analyze30mPivot(bars308);
+  assert.equal(rejectedDefault.ok, true);
+  assert.equal(rejectedDefault.pivot.state, "NONE");
+
+  // With adr20 = 5.0 -> maxRiskPct = min(3.5, max(2.5, 3.75)) = 3.5%, so 3.08% is accepted
+  const acceptedAdr = analyze30mPivot(bars308, { adr20: 5.0 });
+  assert.equal(acceptedAdr.ok, true);
+  assert.equal(acceptedAdr.pivot.state, "TRIGGERED");
+  assert.equal(acceptedAdr.pivot.riskPct, 3.08);
+
+  // Even with high adr20 (8.0), a 3.85% stop (> 3.5% hard cap) at i < lastIdx is still rejected
+  const bars385 = makeSessionBars("2026-11-25", [
+    { o: 100, h: 105.5, l: 99.8, c: 105.0, v: 150000 },
+    { o: 105.0, h: 105.1, l: 103.5, c: 103.8, v: 90000 },
+    { o: 103.8, h: 104.0, l: 100.0, c: 101.2, v: 85000 }, // riskPct = 3.85%
+    { o: 101.5, h: 106.0, l: 101.2, c: 105.5, v: 160000 },
+  ]);
+  const rejectedCap = analyze30mPivot(bars385, { adr20: 8.0 });
+  assert.equal(rejectedCap.pivot.state, "NONE");
+
+  // Wide trailing red bar at i === lastIdx must stay PULLBACK even if livePrice pokes above entry
+  const trailingWide = makeSessionBars("2026-11-25", [
+    { o: 100, h: 105.5, l: 99.8, c: 105.0 },
+    { o: 105.0, h: 105.1, l: 103.5, c: 103.8 },
+    { o: 103.8, h: 104.0, l: 100.0, c: 101.2 }, // 3.85% risk at lastIdx
+  ]);
+  const wideLive = analyze30mPivot(trailingWide, { livePrice: 104.5 });
+  assert.equal(wideLive.pivot.state, "PULLBACK");
+});
+
+test("analyze30mPivot rejects 1-cent low-volume wick fakeout and confirms on close, high-vol/RVol@T, or livePrice", () => {
+  const base = [
+    { o: 100, h: 105, l: 99.8, c: 104.5, v: 200000 }, // strong up bar (priorUpVol = 200k)
+    { o: 104.5, h: 104.6, l: 103.2, c: 103.5, v: 100000 }, // red 1
+    { o: 103.5, h: 104.0, l: 102.2, c: 102.6, v: 100000 }, // red 2 (entry = 104.0, stop = 102.2, avgRedVol = 100k)
+  ];
+
+  // 1) 1-cent low-volume wick fakeout: pokes to 104.01, closes back at 103.4 on weak 60k vol -> stays ARMED
+  const fakeoutBars = makeSessionBars("2026-11-25", [
+    ...base,
+    { o: 102.7, h: 104.01, l: 102.6, c: 103.4, v: 60000 },
+  ]);
+  const fakeout = analyze30mPivot(fakeoutBars);
+  assert.equal(fakeout.pivot.state, "ARMED");
+  assert.equal(fakeout.pivot.pullbackVolDry, true);
+
+  // 2) Same 1-cent wick poke on strong volume (150k >= 1.2 * 100k) -> confirmed TRIGGERED
+  const highVolWickBars = makeSessionBars("2026-11-25", [
+    ...base,
+    { o: 102.7, h: 104.01, l: 102.6, c: 103.4, v: 150000 },
+  ]);
+  const highVolWick = analyze30mPivot(highVolWickBars);
+  assert.equal(highVolWick.pivot.state, "TRIGGERED");
+  assert.equal(highVolWick.pivot.triggerBarIdx, 3);
+
+  // 3) Closed-bar break above entry even on lighter volume -> confirmed TRIGGERED
+  const closedBreakBars = makeSessionBars("2026-11-25", [
+    ...base,
+    { o: 102.7, h: 104.4, l: 102.6, c: 104.2, v: 60000 },
+  ]);
+  const closedBreak = analyze30mPivot(closedBreakBars);
+  assert.equal(closedBreak.pivot.state, "TRIGGERED");
+  assert.equal(closedBreak.pivot.triggerBarIdx, 3);
+
+  // 4) Weak wick bar + livePrice currently holding above entry -> confirmed TRIGGERED
+  const liveHold = analyze30mPivot(fakeoutBars, { livePrice: 104.3 });
+  assert.equal(liveHold.pivot.state, "TRIGGERED");
+
+  // 5) Multi-day RVol@T confirmation on wick bar: slot 3 (11:00) historical avg = 1000
+  const day0 = makeSessionBars("2026-11-18", [
+    { o: 95, h: 96, l: 94.5, c: 95.5, v: 5000 },
+  ]);
+  const day1 = makeSessionBars("2026-11-19", [
+    { o: 96, h: 97, l: 95.8, c: 96.8, v: 1000 },
+    { o: 96.8, h: 97.5, l: 96.5, c: 97.2, v: 1000 },
+    { o: 97.2, h: 98.0, l: 97.0, c: 97.8, v: 1000 },
+    { o: 97.8, h: 98.5, l: 97.6, c: 98.2, v: 1000 },
+  ]);
+  const day2 = makeSessionBars("2026-11-20", [
+    { o: 98.2, h: 99.0, l: 98.0, c: 98.8, v: 1000 },
+    { o: 98.8, h: 99.5, l: 98.6, c: 99.2, v: 1000 },
+    { o: 99.2, h: 100.0, l: 99.0, c: 99.8, v: 1000 },
+    { o: 99.8, h: 100.5, l: 99.6, c: 100.2, v: 1000 },
+  ]);
+  const todayBase = [
+    { o: 100.5, h: 105.0, l: 100.2, c: 104.6, v: 1600 },
+    { o: 104.6, h: 104.7, l: 103.3, c: 103.6, v: 700 },
+    { o: 103.6, h: 104.0, l: 102.4, c: 102.8, v: 700 },
+  ];
+  // Low RVol@T wick (v = 800 -> rvolBar = 0.8 < 1.2) rejected even though 800 > 700
+  const lowRvolRes = analyze30mPivot([
+    ...day0, ...day1, ...day2,
+    ...makeSessionBars("2026-11-23", [...todayBase, { o: 102.9, h: 104.05, l: 102.8, c: 103.5, v: 800 }]),
+  ]);
+  assert.equal(lowRvolRes.pivot.state, "ARMED");
+
+  // High RVol@T wick (v = 1500 -> rvolBar = 1.5 >= 1.2) confirmed
+  const highRvolRes = analyze30mPivot([
+    ...day0, ...day1, ...day2,
+    ...makeSessionBars("2026-11-23", [...todayBase, { o: 102.9, h: 104.05, l: 102.8, c: 103.5, v: 1500 }]),
+  ]);
+  assert.equal(highRvolRes.pivot.state, "TRIGGERED");
+  assert.equal(highRvolRes.pivot.triggerRvol, 1.5);
+});
+
+test("computeSessionVwap, analyze30mPivot, and score30mSetup compute session VWAP / VolDry quality boost", () => {
+  // Prior day bars must be excluded from today's session VWAP
+  const priorDay = makeSessionBars("2026-11-24", [
+    { o: 50, h: 52, l: 49, c: 51, v: 999999 },
+  ]);
+  // Today:
+  //   bar 0: tp = (103 + 99 + 101) / 3 = 101, vol = 1000 -> pv = 101000
+  //   bar 1: tp = (107 + 101 + 104) / 3 = 104, vol = 3000 -> pv = 312000
+  //   VWAP = 413000 / 4000 = 103.25
+  const today = makeSessionBars("2026-11-25", [
+    { o: 100, h: 103, l: 99, c: 101, v: 1000 },
+    { o: 101, h: 107, l: 101, c: 104, v: 3000 },
+  ]);
+
+  const vwapAbove = computeSessionVwap([...priorDay, ...today]);
+  assert.equal(vwapAbove.sessionVwap, 103.25);
+  assert.equal(vwapAbove.aboveVwap, true);
+
+  const vwapBelow = computeSessionVwap([...priorDay, ...today], 102.5);
+  assert.equal(vwapBelow.sessionVwap, 103.25);
+  assert.equal(vwapBelow.aboveVwap, false);
+
+  const analysis = analyze30mPivot([...priorDay, ...today], { livePrice: 104.0 });
+  assert.equal(analysis.sessionVwap, 103.25);
+  assert.equal(analysis.aboveVwap, true);
+
+  // score30mSetup rewards pullbackVolDry and aboveVwap with subtle quality bonus
+  const baseScore = score30mSetup(
+    { ok: true, trendUp: true, aboveVwap: false, pivot: { state: "ARMED", distToEntryPct: 0.8, pullbackVolDry: false } },
+    { rs_rank: 95 },
+  );
+  const dryVwapScore = score30mSetup(
+    { ok: true, trendUp: true, aboveVwap: true, pivot: { state: "ARMED", distToEntryPct: 0.8, pullbackVolDry: true } },
+    { rs_rank: 95 },
+  );
+  assert.ok(dryVwapScore.score > baseScore.score, `${dryVwapScore.score} > ${baseScore.score}`);
 });

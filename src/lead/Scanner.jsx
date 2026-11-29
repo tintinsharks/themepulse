@@ -40,10 +40,12 @@ import {
 // ── Scanner: Elite RS + 30m Pivot + EP/BGU + preset momentum & Stockbee scans
 const PIVOT30_SCAN = "pivot30";
 const PIVOT30_ACCENT = "#fb923c";
-const PIVOT30_MAX = 24;
+const PIVOT30_MAX = 72;
+const PIVOT30_BATCH_SIZE = 24;
+const PIVOT30_CONCURRENCY = 2;
 const PIVOT30_REFRESH_MS = 120_000;
 const PIVOT30_NOTE =
-  "30m Pivot (DKS red-bar sequence + Opening Range + Floor Pivots) · top 24 liquid leaders · click any row to open its 30m chart";
+  "30m Pivot (DKS red-bar sequence + Opening Range + Floor Pivots) · top 72 liquid leaders · click any row to open its 30m chart";
 const PIVOT30_UNIVERSES = [
   ["both", "Both"],
   ["elite", "Elite RS"],
@@ -250,7 +252,7 @@ function ScannerPanel({
     return arr.slice(0, PIVOT30_MAX).map((x) => x.t);
   }, [stockMap, passesFilters]);
 
-  // Top 24 highest daily $ volume stocks (mega-cap & institutional liquid bounce/reclaim plays like NVDA, TSLA, META)
+  // Top 72 highest daily $ volume stocks (mega-cap & institutional liquid bounce/reclaim plays like NVDA, TSLA, META)
   const topDvPivotCandidates = useMemo(() => {
     const arr = [];
     Object.values(stockMap || {}).forEach((s) => {
@@ -263,7 +265,7 @@ function ScannerPanel({
     return arr.slice(0, PIVOT30_MAX).map((x) => x.t);
   }, [stockMap, passesFilters]);
 
-  // Capped 24-ticker candidate list for 30m Pivot batch scan
+  // Capped 72-ticker candidate list for chunked 30m Pivot batch scan
   const pivotCandidates = useMemo(() => {
     if (pivotUniverse === "user") return userTickers.slice(0, PIVOT30_MAX);
     if (pivotUniverse === "elite") return elitePivotCandidates.slice(0, PIVOT30_MAX);
@@ -290,7 +292,7 @@ function ScannerPanel({
 
   const pivotCandidatesKey = pivotCandidates.join(",");
 
-  // Fetch 30m OHLC bars in a single batch call while 30m Pivot tab is active
+  // Fetch 30m OHLC bars in chunked 24-ticker batches (concurrency 2) while 30m Pivot tab is active
   useEffect(() => {
     if (scan !== PIVOT30_SCAN) return undefined;
     if (!pivotCandidatesKey) {
@@ -300,30 +302,66 @@ function ScannerPanel({
       return undefined;
     }
     const ac = new AbortController();
+    const tickers = pivotCandidatesKey.split(",").filter(Boolean);
+    const chunks = [];
+    for (let i = 0; i < tickers.length; i += PIVOT30_BATCH_SIZE) {
+      chunks.push(tickers.slice(i, i + PIVOT30_BATCH_SIZE));
+    }
+
     setPivotLoading(true);
     setPivotErr(null);
-    authFetch(`/api/ohlc?tickers=${encodeURIComponent(pivotCandidatesKey)}&interval=30m`, {
-      cache: "no-store",
-      signal: ac.signal,
-    })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
-      .then((d) => {
-        if (ac.signal.aborted) return;
-        if (!d?.ok || !d?.items) {
-          setPivotErr(d?.error || "30m data unavailable");
-          return;
+
+    let alive = true;
+    const merged = {};
+    let okBatches = 0;
+    let lastErr = null;
+    let nextIdx = 0;
+
+    const runWorker = async () => {
+      while (alive && !ac.signal.aborted && nextIdx < chunks.length) {
+        const chunk = chunks[nextIdx++];
+        try {
+          const r = await authFetch(
+            `/api/ohlc?tickers=${encodeURIComponent(chunk.join(","))}&interval=30m`,
+            { cache: "no-store", signal: ac.signal },
+          );
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          const d = await r.json();
+          if (ac.signal.aborted || !alive) return;
+          if (!d?.ok || !d?.items) {
+            lastErr = d?.error || "30m data unavailable";
+            continue;
+          }
+          Object.assign(merged, d.items);
+          okBatches += 1;
+        } catch (err) {
+          if (ac.signal.aborted || !alive) return;
+          lastErr = err?.message || "Failed to load 30m bars";
         }
-        setPivotBars(d.items);
+      }
+    };
+
+    const workers = Array.from(
+      { length: Math.min(PIVOT30_CONCURRENCY, chunks.length) },
+      () => runWorker(),
+    );
+
+    Promise.all(workers).then(() => {
+      if (ac.signal.aborted || !alive) return;
+      if (okBatches > 0) {
+        setPivotBars(merged);
         setPivotUpdatedAt(new Date());
-      })
-      .catch((err) => {
-        if (ac.signal.aborted) return;
-        setPivotErr(err?.message || "Failed to load 30m bars");
-      })
-      .finally(() => {
-        if (!ac.signal.aborted) setPivotLoading(false);
-      });
-    return () => ac.abort();
+        if (lastErr) setPivotErr(`Partial 30m load: ${lastErr}`);
+      } else {
+        setPivotErr(lastErr || "30m data unavailable");
+      }
+      setPivotLoading(false);
+    });
+
+    return () => {
+      alive = false;
+      ac.abort();
+    };
   }, [scan, pivotCandidatesKey, pivotNonce]);
 
   // Auto-refresh every 2 minutes while 30m Pivot tab is active
@@ -495,7 +533,7 @@ function ScannerPanel({
       const dv = liveVol && px ? liveVol * px : avgDv;
 
       const analysis = Array.isArray(bars) && bars.length
-        ? analyze30mPivot(bars, { livePrice: px })
+        ? analyze30mPivot(bars, { livePrice: px, adr20: s?.adr20 ?? s?.adr_pct })
         : null;
       const scored = analysis?.ok
         ? score30mSetup(analysis, s || { ticker: t })
@@ -504,6 +542,24 @@ function ScannerPanel({
       const or = analysis?.openingRange || null;
       const orInfo = orMeta(or, A);
       const fp = analysis?.floorPivots || null;
+
+      const tipParts = [];
+      if (analysis?.summary) tipParts.push(analysis.summary);
+      if (analysis?.sessionVwap != null) {
+        const vwapTag =
+          analysis.aboveVwap === true
+            ? "Above"
+            : analysis.aboveVwap === false
+              ? "Below"
+              : "";
+        tipParts.push(
+          `VWAP ${fmtPx(analysis.sessionVwap)}${vwapTag ? ` (${vwapTag})` : ""}`,
+        );
+      }
+      if (pv?.pullbackVolDry === true) tipParts.push("VolDry: Yes");
+      else if (pv?.pullbackVolDry === false) tipParts.push("VolDry: No");
+      if (pv?.triggerRvol != null) tipParts.push(`Trig RVol ${pv.triggerRvol.toFixed(1)}×`);
+      const setupTip = tipParts.join(" · ");
 
       return {
         t,
@@ -526,6 +582,7 @@ function ScannerPanel({
         orl: or?.orl ?? null,
         fp,
         summary: analysis?.summary || "",
+        setupTip,
         px: px ?? analysis?.lastPrice ?? null,
         chg,
         zvr,
@@ -898,7 +955,7 @@ function ScannerPanel({
               const tip = k === "adr5liq"
                 ? SCAN_NOTES.adr5liq
                 : k === "topdv"
-                ? "Top 24 highest daily $ volume names (NVDA, TSLA, AMD, META, etc.) — catches liquid mega-cap bounces even below 200d SMA"
+                ? "Top 72 highest daily $ volume names (NVDA, TSLA, AMD, META, etc.) — catches liquid mega-cap bounces even below 200d SMA"
                 : undefined;
               return (
                 <button
@@ -1181,7 +1238,7 @@ function ScannerPanel({
                             <RslDot tip={r.rsl} A={A} />
                           </div>
                         </td>
-                        <td style={std("left", { whiteSpace: "nowrap" })} title={r.summary || undefined}>
+                        <td style={std("left", { whiteSpace: "nowrap" })} title={r.setupTip || r.summary || undefined}>
                           <div style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
                             <span
                               style={{

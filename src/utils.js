@@ -1,4 +1,5 @@
 // ── Shared utility functions extracted from App.jsx ──
+import { VOL_PROFILE, sessionElapsedFrac, volProfileFracAt } from "./lead/math.js";
 
 /** Return a Date object representing the current time in US Eastern timezone */
 export function getETNow() {
@@ -39,37 +40,18 @@ export const GRADE_COLORS = {
 };
 
 // ── Projected EOD RVol (Zanger-style volume signal) ──
-// Uses empirical U-shaped cumulative volume curve instead of linear extrapolation.
-// The first/last hours of trading carry ~22%/~28% of daily volume respectively,
-// while midday half-hours carry only ~5% each. Linear projection (390/elapsed)
-// massively over-projects early in the day; this curve corrects for that.
-// Formula: projectedRVol = actualRVol / expectedCumulativeFraction(timeOfDay)
-export const _volCurve = [ // [minutesSinceOpen, cumulativeFraction]
-  [0,0],[30,.117],[60,.205],[90,.275],[120,.335],[150,.388],
-  [180,.438],[210,.488],[240,.538],[270,.592],[300,.652],
-  [330,.722],[360,.817],[390,1]
-];
+// Delegates to the single canonical intraday U-profile in ./lead/math.js
+// (VOL_PROFILE / sessionElapsedFrac) so UI, scanner, and API stay in lockstep.
+export const _volCurve = VOL_PROFILE;
 
 export function _cumVolFrac(mins) {
-  if (mins <= 0) return 0;
-  if (mins >= 390) return 1;
-  for (let i = 1; i < _volCurve.length; i++) {
-    if (mins <= _volCurve[i][0]) {
-      const [m0, f0] = _volCurve[i - 1], [m1, f1] = _volCurve[i];
-      return f0 + (f1 - f0) * ((mins - m0) / (m1 - m0));
-    }
-  }
-  return 1;
+  return volProfileFracAt(mins);
 }
 
-export function projectedRVol(rv) {
+export function projectedRVol(rv, now = new Date()) {
   if (!rv || rv <= 0) return rv || 0;
-  const et = getETNow();
-  const open = new Date(et); open.setHours(9, 30, 0, 0);
-  const close = new Date(et); close.setHours(16, 0, 0, 0);
-  if (et <= open || et >= close) return rv; // pre-market or after close
-  const frac = _cumVolFrac((et - open) / 60000);
-  return frac > 0 ? rv / frac : rv;
+  const frac = sessionElapsedFrac(now);
+  return frac > 0 && frac < 1 ? rv / frac : rv;
 }
 
 /** Determine RS/TS quadrant from weekly/monthly scores */

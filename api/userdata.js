@@ -61,8 +61,46 @@ function emptyState() {
     listOps: {},
     wheelTrades: [],
     wheelClearedAt: null,
+    equityTrades: [],
+    equityClearedAt: null,
+    customAlerts: [],
     updated_at: null,
   };
+}
+
+const CUSTOM_ALERTS_MAX = 200;
+const CUSTOM_ALERT_TYPES = new Set(["above", "below", "orh"]);
+
+function sanitizeCustomAlerts(alerts, ops) {
+  if (!Array.isArray(alerts)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const a of alerts) {
+    if (!a || typeof a !== "object") continue;
+    const ticker = String(a.ticker || "").trim().toUpperCase().slice(0, 12);
+    if (!/^[A-Z][A-Z0-9.\-]{0,11}$/.test(ticker)) continue;
+    const type = CUSTOM_ALERT_TYPES.has(a.type) ? a.type : null;
+    if (!type) continue;
+    const rawPrice = a.price != null && a.price !== "" ? Number(a.price) : null;
+    const price = rawPrice != null && Number.isFinite(rawPrice) && rawPrice > 0
+      ? Math.round(rawPrice * 100) / 100
+      : null;
+    if (type !== "orh" && price == null) continue;
+    const id = String(a.id || `${ticker}:${type}:${price ?? "orh"}`).trim().slice(0, 64);
+    if (!id || seen.has(id)) continue;
+    if ((ops || {})[`alert:${id}`]?.op === "del") continue;
+    seen.add(id);
+    out.push({
+      id,
+      ticker,
+      type,
+      price,
+      note: typeof a.note === "string" ? a.note.trim().slice(0, 140) : "",
+      createdAt: typeof a.createdAt === "string" && a.createdAt ? a.createdAt : new Date().toISOString(),
+    });
+    if (out.length >= CUSTOM_ALERTS_MAX) break;
+  }
+  return out;
 }
 
 // ── Wheel closed trades ───────────────────────────────────────────────────
@@ -257,6 +295,8 @@ export default async function handler(req, res) {
         state[f] = applyListOps(f, state[f], state.listOps);
       }
       state.wheelTrades = applyWheelClear(state.wheelTrades, state.wheelClearedAt);
+      state.equityTrades = applyWheelClear(state.equityTrades, state.equityClearedAt);
+      state.customAlerts = sanitizeCustomAlerts(state.customAlerts, state.listOps);
       return res.status(200).json({ ok: true, ...state });
     }
 
@@ -278,12 +318,22 @@ export default async function handler(req, res) {
       // A clear only ever moves forward, so an older client can't undo it —
       // but never past now, so it can't swallow future imports.
       const wheelClearedAt = clampClear(newest(existing.wheelClearedAt, body.wheelClearedAt));
+      const equityClearedAt = clampClear(newest(existing.equityClearedAt, body.equityClearedAt));
       const merged = {
         wheelTrades: applyWheelClear(
           Array.isArray(body.wheelTrades) ? body.wheelTrades : existing.wheelTrades,
           wheelClearedAt
         ),
         wheelClearedAt,
+        equityTrades: applyWheelClear(
+          Array.isArray(body.equityTrades) ? body.equityTrades : existing.equityTrades,
+          equityClearedAt
+        ),
+        equityClearedAt,
+        customAlerts: sanitizeCustomAlerts(
+          Array.isArray(body.customAlerts) ? body.customAlerts : existing.customAlerts,
+          ops
+        ),
         analyzedPicks: applyAnalyzedTtl(
           Array.isArray(body.analyzedPicks)
             ? body.analyzedPicks

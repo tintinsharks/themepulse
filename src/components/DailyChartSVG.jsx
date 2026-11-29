@@ -76,6 +76,8 @@ export function DailyChartSVG({
   isIntraday = false,
   pivot30 = null,
   showCpr = false,
+  stock = null,
+  guiraoResistance = null,
 }) {
   const MAX_BARS = 375;
   const defaultBars = isIntraday ? Math.min(ohlc?.length || 65, 65) : 168;   // ~8 months daily or ~5d 30m
@@ -272,6 +274,25 @@ export function DailyChartSVG({
     const rawMin = Math.min(...bars.map(b => b.low));
     let pMax = rawMax;
     let pMin = rawMin;
+
+    // Daily/Weekly Guirao resistance pivot line: only active when valid and
+    // within ±15% of the latest close (zero clutter when far away or missing).
+    const rawGuiraoPivot = stock?.guirao_resistance ?? guiraoResistance ?? null;
+    const latestClose = bars[bars.length - 1]?.close ?? null;
+    const guiraoPivot = (
+      !isIntraday &&
+      typeof rawGuiraoPivot === "number" &&
+      Number.isFinite(rawGuiraoPivot) &&
+      rawGuiraoPivot > 0 &&
+      typeof latestClose === "number" &&
+      Number.isFinite(latestClose) &&
+      latestClose > 0 &&
+      Math.abs((rawGuiraoPivot - latestClose) / latestClose) <= 0.15
+    ) ? rawGuiraoPivot : null;
+    if (guiraoPivot != null) {
+      if (guiraoPivot > pMax && guiraoPivot <= rawMax * 1.15) pMax = guiraoPivot * 1.015;
+      if (guiraoPivot < pMin && guiraoPivot >= rawMin * 0.85) pMin = Math.max(0.01, guiraoPivot * 0.985);
+    }
 
     // In 30m intraday mode, include pivot / OR / CPR levels in y-axis scale
     // ONLY when reasonably close to visible candle highs/lows (within 12%) so
@@ -802,6 +823,30 @@ export function DailyChartSVG({
       }
     }
 
+    // Subtle dashed Guirao resistance pivot line (daily/weekly only, within ±15% of close)
+    let guiraoPivotEl = null;
+    if (guiraoPivot != null && guiraoPivot >= pMin && guiraoPivot <= pMax) {
+      const ly = py(guiraoPivot);
+      const pctFromClose = ((guiraoPivot - latestClose) / latestClose) * 100;
+      const pvColor = chLight ? "#b45309" : "#f59e0b";
+      const lbl = `Pivot $${guiraoPivot.toFixed(2)}`;
+      const lblW = lbl.length * 4.7 + 8;
+      const lblY = Math.max(pad.t + 10, Math.min(pad.t + priceH - 4, ly - 3));
+      guiraoPivotEl = (
+        <g key="guirao_pivot">
+          <title>{`Guirao resistance pivot $${guiraoPivot.toFixed(2)} (${pctFromClose >= 0 ? "+" : ""}${pctFromClose.toFixed(1)}% vs close)`}</title>
+          <line x1={pad.l} y1={ly} x2={chartRight} y2={ly}
+            stroke={pvColor} strokeWidth={0.9} strokeDasharray="4,3" opacity={0.62} />
+          <rect x={chartRight - lblW - 2} y={lblY - 8.5} width={lblW} height={11} rx={2}
+            fill={CH_ARIA.bg} fillOpacity={0.88} stroke={pvColor} strokeWidth={0.6} opacity={0.9} />
+          <text x={chartRight - lblW / 2 - 2} y={lblY - 0.8} textAnchor="middle"
+            fontSize={7} fontWeight={700} fontFamily="ui-monospace,monospace" fill={pvColor} opacity={0.95}>
+            {lbl}
+          </text>
+        </g>
+      );
+    }
+
     const sepY = pad.t + priceH + volGap / 2;
 
     // RSI path for the indicator pane
@@ -1006,7 +1051,7 @@ export function DailyChartSVG({
       barsVis: bars, bwPx: bw, gapPx: gap,
       lastDot: bars.length ? { x: pad.l + (bars.length - 1) * (bw + gap) + bw / 2, y: py(bars[bars.length - 1].close), color: bars[bars.length - 1].close >= bars[bars.length - 1].open ? "#2bb886" : "#f87171" } : null,
       candleElements, volElements, erMarkers, yAxisElements, xAxisElements,
-      cprElements, pivotBgElements, orElements, pivotElements,
+      cprElements, pivotBgElements, orElements, pivotElements, guiraoPivotEl,
       maEma21hi: isIntraday ? null : maPoints(ema21hi),
       maEma21lo: isIntraday ? null : maPoints(ema21lo),
       maEma21close: isIntraday ? null : maPoints(ema21close),
@@ -1021,7 +1066,7 @@ export function DailyChartSVG({
       volTop, volH, y60, y40, rsiPathD, lastRsiX, lastRsiY, lastRsi,
       rsiOverboughtPathD, rsiOversoldPathD, rvolPane, rvolSlice,
     };
-  }, [ohlc, precomputed, quarters, visibleCount, endIdx, containerW, containerH, benchMap, owned, CH_ARIA, isIntraday, pivot30, showCpr, rvolAtTime, volSubTab, showRS]);
+  }, [ohlc, precomputed, quarters, visibleCount, endIdx, containerW, containerH, benchMap, owned, CH_ARIA, isIntraday, pivot30, showCpr, rvolAtTime, volSubTab, showRS, stock, guiraoResistance]);
 
   // Wheel zoom — LightweightCharts style: right edge stays pinned,
   // ~3 bars per wheel tick (deltaY normalized to ±1 for trackpad smoothness)
@@ -1130,6 +1175,7 @@ export function DailyChartSVG({
         {chartData.candleElements}
         {chartData.orElements}
         {chartData.pivotElements}
+        {chartData.guiraoPivotEl}
         {chartData.lastDot && (
           <circle cx={chartData.lastDot.x} cy={chartData.lastDot.y} r={2.6} fill={chartData.lastDot.color} filter="url(#tpGlow)">
             <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite" />

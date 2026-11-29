@@ -164,12 +164,112 @@ export function stockThrust(chg, zvr, adr) {
   return +((chg / adrEff) * zvr).toFixed(1);
 }
 
+// Precomputed pipeline alpha confluence scoring (Rank #4):
+//   - Pivot Clearance (+5 on clearing guirao_resistance / consol_valid base high with zvr >= 1.5)
+//     vs Overhead Resistance (-4 when breaking directly into resistance 0.5%-3% overhead)
+//   - PEAD Double-Beat (+4 when EPS & Revenue surprise both > 0; +2 extra if streak >= 2)
+//   - Institutional / Insider accumulation (+3 for insider_cluster_buy or inst_net_change_pct >= 5)
+//   - Short Squeeze Fuel (+3 for short_float >= 10 on high-ZVR >= 2.0 breakouts)
+//   - Framework Score confluence (+3 for framework_score >= 75)
+export function computePipelineAlpha(src, { px = null, zvr = null, chg = null, isBreakout = undefined } = {}) {
+  const empty = {
+    alphaPts: 0,
+    pivotPts: 0,
+    peadPts: 0,
+    instPts: 0,
+    squeezePts: 0,
+    frameworkPts: 0,
+    pivotGapPct: null,
+    pivotCleared: false,
+    overheadResistance: false,
+    peadDoubleBeat: false,
+    notes: [],
+  };
+  if (!src || typeof src !== "object") return empty;
+
+  const num = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+  const res = num(src.guirao_resistance ?? src.guiraoResistance);
+  const price = num(px ?? src.price ?? src.close);
+  const rawGap = num(src.pivotGapPct ?? src.gap_to_res_pct ?? src.gapToResPct);
+  const pivotGapPct = res != null && res > 0 && price != null && price > 0
+    ? ((price - res) / res) * 100
+    : rawGap;
+  const consolValid = Boolean(src.consol_valid ?? src.consolValid);
+  const guiraoSetup = Boolean(src.guirao_setup ?? src.guiraoSetup);
+  const hasPivot = (res != null && res > 0) || consolValid || guiraoSetup || pivotGapPct != null;
+
+  const effZvr = num(zvr ?? src.zvr);
+  const effChg = num(chg ?? src.chg ?? src.change_pct);
+
+  let pivotPts = 0;
+  let pivotCleared = false;
+  let overheadResistance = false;
+  if (hasPivot && pivotGapPct != null) {
+    const clearsOverhead = pivotGapPct > -0.5 && pivotGapPct <= 4.0;
+    const clearsBase = consolValid && pivotGapPct >= -1.0 && pivotGapPct <= 4.0;
+    if (effZvr != null && effZvr >= 1.5 && (effChg == null || effChg > 0) && (clearsOverhead || clearsBase)) {
+      pivotPts = 5;
+      pivotCleared = true;
+    } else if (pivotGapPct >= -3.0 && pivotGapPct <= -0.5 && (effChg == null || effChg >= 0)) {
+      pivotPts = -4;
+      overheadResistance = true;
+    }
+  }
+
+  const epsSurp = num(src.last_eps_surprise_pct ?? src.lastEpsSurprisePct);
+  const revSurp = num(src.last_revenue_surprise_pct ?? src.lastRevenueSurprisePct);
+  const streak = num(src.positive_surprise_streak ?? src.positiveSurpriseStreak);
+  const peadDoubleBeat = epsSurp != null && epsSurp > 0 && revSurp != null && revSurp > 0;
+  const peadPts = peadDoubleBeat ? 4 + (streak != null && streak >= 2 ? 2 : 0) : 0;
+
+  const insiderCluster = (src.insider_cluster_buy ?? src.insiderClusterBuy) === true;
+  const instNet = num(src.inst_net_change_pct ?? src.instNetChangePct);
+  const instPts = insiderCluster || (instNet != null && instNet >= 5) ? 3 : 0;
+
+  const shortFloat = num(src.short_float ?? src.shortFloat);
+  const breakoutFlag = isBreakout !== undefined
+    ? Boolean(isBreakout)
+    : src.isBreakout != null
+      ? Boolean(src.isBreakout)
+      : Array.isArray(src.breakoutTypes)
+        ? src.breakoutTypes.length > 0
+        : (effChg != null && effChg >= 2.0);
+  const squeezePts = shortFloat != null && shortFloat >= 10 && effZvr != null && effZvr >= 2.0 && breakoutFlag ? 3 : 0;
+
+  const fwScore = num(src.framework_score ?? src.frameworkScore);
+  const frameworkPts = fwScore != null && fwScore >= 75 ? 3 : 0;
+
+  const alphaPts = pivotPts + peadPts + instPts + squeezePts + frameworkPts;
+  const notes = [];
+  if (pivotCleared) notes.push("Pivot +5");
+  else if (overheadResistance) notes.push("Overhead -4");
+  if (peadPts > 0) notes.push(`PEAD +${peadPts}`);
+  if (instPts > 0) notes.push(insiderCluster ? "Insider +3" : "Inst +3");
+  if (squeezePts > 0) notes.push("Squeeze +3");
+  if (frameworkPts > 0) notes.push("FW +3");
+
+  return {
+    alphaPts,
+    pivotPts,
+    peadPts,
+    instPts,
+    squeezePts,
+    frameworkPts,
+    pivotGapPct: pivotGapPct != null ? Math.round(pivotGapPct * 100) / 100 : null,
+    pivotCleared,
+    overheadResistance,
+    peadDoubleBeat,
+    notes,
+  };
+}
+
 // Actionable-now composite A+ Setup Score (0–100):
 //   50 pts Today's Live Tape: ADR-adjusted Thrust (28) + Closing Range (14) + Green Follow-Through (8)
 //   50 pts Multi-Week Leadership & Structure: RS Rank (16) + EMA Stack & Fresh Buy-Zone (14) + PP/Breakouts (12) + Hot Theme Cluster (8)
-// Penalizes red or squatting rows so only actionable green leaders float to #1–#5.
+//   + Bounded Precomputed Pipeline Alpha (Pivot clearance/overhead, PEAD double-beat, Insider/Inst, Squeeze, Framework)
+// Penalizes red, squatting, or gap-and-fade rows so only actionable green leaders float to #1–#5.
 export function scoreAPlusSetup(row, { themeClusterCount = 0 } = {}) {
-  if (!row) return { score: 0, grade: "C", tone: "muted", tapePts: 0, structPts: 0, tip: "" };
+  if (!row) return { score: 0, grade: "C", tone: "muted", tapePts: 0, structPts: 0, alphaPts: 0, tip: "" };
   const chg = typeof row.chg === "number" && Number.isFinite(row.chg) ? row.chg : null;
   const fromOpen = typeof row.fromOpen === "number" && Number.isFinite(row.fromOpen) ? row.fromOpen : null;
   const cr = typeof row.cr === "number" && Number.isFinite(row.cr) ? row.cr : null;
@@ -204,7 +304,19 @@ export function scoreAPlusSetup(row, { themeClusterCount = 0 } = {}) {
   const themePts = Math.min(8, clusterPts + layerPts);
   const structPts = Math.min(50, rsPts + emaPts + freshPts + ppPts + boPts + themePts);
 
-  let total = tapePts + structPts;
+  // 3. Precomputed Pipeline Alpha (bounded confluence bonus / overhead penalty)
+  const alpha = computePipelineAlpha(row, {
+    px: row.price ?? row.close ?? null,
+    zvr: row.zvr ?? null,
+    chg,
+    isBreakout: row.isBreakout != null
+      ? Boolean(row.isBreakout)
+      : Array.isArray(row.breakoutTypes)
+        ? row.breakoutTypes.length > 0
+        : undefined,
+  });
+
+  let total = Math.max(0, Math.min(100, tapePts + structPts + alpha.alphaPts));
   let penaltyNote = "";
   if (chg != null && chg < 0) {
     total = Math.min(49, Math.round(total * 0.45));
@@ -213,6 +325,10 @@ export function scoreAPlusSetup(row, { themeClusterCount = 0 } = {}) {
     total = Math.min(58, Math.round(total * 0.65));
     penaltyNote = " · Squat CR penalty";
   }
+  if (chg != null && chg > 0 && fromOpen != null && fromOpen < -1.0) {
+    total -= 8;
+    penaltyNote += " · Gap-fade -8";
+  }
   const score = Math.max(0, Math.min(100, Math.round(total)));
   const grade = score >= 80 ? "A+" : score >= 65 ? "A" : score >= 50 ? "B" : "C";
   const tone = score >= 80 ? "good" : score >= 65 ? "cyan" : score >= 50 ? "amber" : "muted";
@@ -220,9 +336,10 @@ export function scoreAPlusSetup(row, { themeClusterCount = 0 } = {}) {
   const themeTag = row.theme && row.theme !== "—" && themeClusterCount >= 2
     ? `${row.theme}×${themeClusterCount}`
     : "Theme";
-  const tip = `${grade} (${score}/100) · Tape ${tapePts}/50 (Thr +${thrPts}, CR +${crPts}, Grn +${greenPts}) · Struct ${structPts}/50 (RS +${rsPts}, EMA/Fresh +${emaPts + freshPts}, PP/BO +${ppPts + boPts}, ${themeTag} +${themePts})${penaltyNote}`;
+  const alphaNote = alpha.notes.length ? ` · Alpha ${alpha.alphaPts >= 0 ? "+" : ""}${alpha.alphaPts} (${alpha.notes.join(", ")})` : "";
+  const tip = `${grade} (${score}/100) · Tape ${tapePts}/50 (Thr +${thrPts}, CR +${crPts}, Grn +${greenPts}) · Struct ${structPts}/50 (RS +${rsPts}, EMA/Fresh +${emaPts + freshPts}, PP/BO +${ppPts + boPts}, ${themeTag} +${themePts})${alphaNote}${penaltyNote}`;
 
-  return { score, grade, tone, tapePts, structPts, tip };
+  return { score, grade, tone, tapePts, structPts, alphaPts: alpha.alphaPts, tip };
 }
 
 // Compact flat-dollar Risk / Shares position sizing helper for Daily & 30m charts.
@@ -400,15 +517,21 @@ export function indexStats(rawBars, q) {
 // Zanger Volume Ratio intraday U-profile
 export const VOL_PROFILE = [[0, 0], [5, 0.04], [15, 0.08], [30, 0.13], [60, 0.21], [90, 0.27], [120, 0.33], [150, 0.38], [180, 0.43], [210, 0.48], [240, 0.53], [270, 0.59], [300, 0.66], [330, 0.74], [360, 0.84], [375, 0.91], [390, 1]];
 
+export function volProfileFracAt(mins) {
+  if (typeof mins !== "number" || !Number.isFinite(mins) || mins <= 0) return 0;
+  if (mins >= 390) return 1;
+  for (let i = 1; i < VOL_PROFILE.length; i++) {
+    const [m1, f1] = VOL_PROFILE[i - 1], [m2, f2] = VOL_PROFILE[i];
+    if (mins <= m2) return f1 + (f2 - f1) * ((mins - m1) / (m2 - m1));
+  }
+  return 1;
+}
+
 export function sessionElapsedFrac(now = new Date()) {
   const et = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
   const m = et.getHours() * 60 + et.getMinutes() - 570;
   if (et.getDay() === 0 || et.getDay() === 6 || m < 0 || m >= 390) return 1;
-  for (let i = 1; i < VOL_PROFILE.length; i++) {
-    const [m1, f1] = VOL_PROFILE[i - 1], [m2, f2] = VOL_PROFILE[i];
-    if (m <= m2) return Math.max(0.02, f1 + (f2 - f1) * (m - m1) / (m2 - m1));
-  }
-  return 1;
+  return Math.max(0.02, volProfileFracAt(m));
 }
 
 export function etClock(now = new Date()) {
@@ -594,15 +717,46 @@ export function expectedVolAt(p, m) {
   return v > 0 ? v : null;
 }
 
+// Open-bell ZVR warmup & dollar-volume pace guard (first 5 minutes of RTH).
+// Prevents tiny opening-auction prints or infinitesimal elapsed fractions from
+// producing 10x-30x fake ZVR spikes at 9:30-9:35 ET while leaving >= 9:35 ET untouched.
+export function computeOpeningBellSafeZvr(rawZvr, { mins = null, intradayDollarVol = null, avgDollarVol = null } = {}) {
+  if (rawZvr == null || !Number.isFinite(rawZvr) || rawZvr <= 0) return rawZvr;
+  if (mins == null || !Number.isFinite(mins) || mins < 0 || mins >= 5) return rawZvr;
+  const progress = Math.max(0, Math.min(1, mins / 5));
+  const maxCap = 1.5 + progress * 2.5; // 1.5x at 9:30 -> 4.0x at 9:35
+  let z = Math.min(rawZvr, maxCap);
+  if (typeof intradayDollarVol === "number" && Number.isFinite(intradayDollarVol)) {
+    const minDv = typeof avgDollarVol === "number" && Number.isFinite(avgDollarVol) && avgDollarVol > 0
+      ? Math.max(500_000, Math.min(2_500_000, avgDollarVol * 0.015))
+      : 1_000_000;
+    if (intradayDollarVol < minDv) {
+      z = Math.min(z, 1.2 * Math.max(0, intradayDollarVol / minDv));
+    }
+  }
+  return z;
+}
+
 export function zvrFor(s, q, profiles, now = new Date()) {
   const vol = q?.volume;
   if (!s || !vol) return null;
   const clock = etClock(now);
   const avg10 = (s.last_bar_date && s.last_bar_date === clock.session && s.avg_vol_10d_prior) || s.avg_vol_10d || s.avg_volume_raw;
   if (clock.rth) {
-    const exp = expectedVolAt(profiles?.p?.[s.ticker], rthMinute(now));
-    if (exp) return vol / exp;
-    return avg10 ? vol / (avg10 * sessionElapsedFrac(now)) : null;
+    const m = rthMinute(now);
+    const exp = expectedVolAt(profiles?.p?.[s.ticker], m);
+    const rawZvr = exp ? vol / exp : (avg10 ? vol / (avg10 * sessionElapsedFrac(now)) : null);
+    if (rawZvr == null) return null;
+    const mins = m ?? 0;
+    if (mins < 5) {
+      const px = q?.rthPrice ?? q?.price ?? s.price ?? s.close ?? null;
+      const intradayDollarVol = typeof px === "number" && Number.isFinite(px) && px > 0 ? px * vol : null;
+      const avgDollarVol = typeof s.avg_dollar_vol_raw === "number" && Number.isFinite(s.avg_dollar_vol_raw) && s.avg_dollar_vol_raw > 0
+        ? s.avg_dollar_vol_raw
+        : (avg10 && px > 0 ? avg10 * px : null);
+      return computeOpeningBellSafeZvr(rawZvr, { mins, intradayDollarVol, avgDollarVol });
+    }
+    return rawZvr;
   }
   return avg10 ? vol / avg10 : null;
 }
@@ -811,6 +965,7 @@ export function scoreZangerCandidate({ s, q, layer, tier, profiles, now = new Da
 
   const rsl = Boolean(rsLeads(s));
   const fromOpen = q?.open > 0 && px > 0 ? ((px / q.open) - 1) * 100 : null;
+  const intradayBody = q?.open > 0 && px > 0 ? px - q.open : null;
   const dollarMove =
     q?.price != null && q?.previousClose > 0
       ? q.price - q.previousClose
@@ -836,8 +991,10 @@ export function scoreZangerCandidate({ s, q, layer, tier, profiles, now = new Da
     (unfiltered || rs >= 70);
 
   // 3. Stockbee $ Breakout: >= $0.90 dollar expansion (>= +1.5% to filter $500+ noise) on >= 1.2x vol
+  // When q.open is present, also require intraday green body >= $0.90 so gap-and-fade names don't pass as $BO.
   const isStockbeeDollar =
     dollarMove != null && dollarMove >= 0.9 &&
+    (intradayBody == null || intradayBody >= 0.9) &&
     chg != null && chg >= 1.5 &&
     zvr != null && zvr >= 1.2 &&
     (cr == null || cr >= 60) &&
@@ -880,6 +1037,8 @@ export function scoreZangerCandidate({ s, q, layer, tier, profiles, now = new Da
 
   const qualifiesZanger = isBreakout || qualifiesVolSurge;
 
+  const alpha = computePipelineAlpha(s, { px, zvr, chg, isBreakout });
+
   const zvrPts = Math.min(35, (Math.min(zvr ?? 0, 4.0) / 4.0) * 35);
   const rsPts = (rs / 100) * 25;
   const layerPts = layer?.st === "lead" ? 15 : layer?.st === "emerg" ? 9 : 0;
@@ -887,7 +1046,7 @@ export function scoreZangerCandidate({ s, q, layer, tier, profiles, now = new Da
   const epsPts = eps != null ? (eps / 100) * 10 : 0;
   const proxPts = off52 != null ? Math.max(0, 5 + off52 * 0.25) : 2;
   const confluencePts = Math.min(6, Math.max(0, breakoutTypes.length - 1) * 3);
-  const score = Math.round((zvrPts + rsPts + layerPts + crPts + epsPts + proxPts + confluencePts) * 10) / 10;
+  const score = Math.max(0, Math.round((zvrPts + rsPts + layerPts + crPts + epsPts + proxPts + confluencePts + alpha.alphaPts) * 10) / 10);
 
   const sma20Pct = s.sma20_lvl && px ? ((px / s.sma20_lvl) - 1) * 100 : (s.sma20_pct ?? null);
   const ext20Adr = sma20Pct != null ? sma20Pct / Math.max(adr ?? 4, 1.5) : null;
@@ -941,6 +1100,21 @@ export function scoreZangerCandidate({ s, q, layer, tier, profiles, now = new Da
     reclaim50,
     below50,
     score,
+    alphaPts: alpha.alphaPts,
+    guiraoResistance: typeof s.guirao_resistance === "number" && Number.isFinite(s.guirao_resistance) ? s.guirao_resistance : null,
+    pivotGapPct: alpha.pivotGapPct,
+    guiraoSetup: Boolean(s.guirao_setup),
+    consolValid: Boolean(s.consol_valid),
+    pivotCleared: alpha.pivotCleared,
+    overheadResistance: alpha.overheadResistance,
+    peadDoubleBeat: alpha.peadDoubleBeat,
+    lastEpsSurprisePct: typeof s.last_eps_surprise_pct === "number" && Number.isFinite(s.last_eps_surprise_pct) ? s.last_eps_surprise_pct : null,
+    lastRevenueSurprisePct: typeof s.last_revenue_surprise_pct === "number" && Number.isFinite(s.last_revenue_surprise_pct) ? s.last_revenue_surprise_pct : null,
+    positiveSurpriseStreak: typeof s.positive_surprise_streak === "number" && Number.isFinite(s.positive_surprise_streak) ? s.positive_surprise_streak : null,
+    instNetChangePct: typeof s.inst_net_change_pct === "number" && Number.isFinite(s.inst_net_change_pct) ? s.inst_net_change_pct : null,
+    insiderClusterBuy: s.insider_cluster_buy === true,
+    shortFloat: typeof s.short_float === "number" && Number.isFinite(s.short_float) ? s.short_float : null,
+    frameworkScore: typeof s.framework_score === "number" && Number.isFinite(s.framework_score) ? s.framework_score : null,
     pipelineNews: (s._newsPipe || []).slice(0, 2),
   };
 }

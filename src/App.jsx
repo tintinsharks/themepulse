@@ -2,7 +2,7 @@
 // ThemePulse — Aria Trading Dashboard (Vercel-hosted)
 // ════════════════════════════════════════════════════════════════════════════
 
-import { useEffect, useState, useMemo, useCallback } from "react";
+import { lazy, Suspense, useEffect, useState, useMemo, useCallback } from "react";
 import { ARIA_DARK, ARIA_LIGHT, FONT_SANS, FONT_MONO } from "./styles.js";
 import { isPipelineStale } from "./utils.js";
 import LeadershipView, { LEAD_INDEXES } from "./LeadershipView.jsx";
@@ -13,6 +13,8 @@ import { ErrorBoundary } from "./components/ErrorBoundary.jsx";
 import { AuthGate, LockButton } from "./components/AuthGate.jsx";
 import { ChartPanelInline } from "./components/ChartPanelInline.jsx";
 import { useTradeAlerts, AlertsBell } from "./components/TradeAlerts.jsx";
+
+const FocusCockpitDrawer = lazy(() => import("./lead/FocusCockpitDrawer.jsx"));
 
 // One-time cleanup: preferences saved by the retired Dash tab (Scan Watch,
 // rotation board, chain table, earnings calendar). Nothing reads them now.
@@ -122,6 +124,8 @@ function AppMain() {
   const { quotes: indexQuotes } = useLiveQuotes(LEAD_INDEX_TICKERS);
   const [portfolio, setPortfolio] = useLocalStorageList("themepulse-portfolio");
   const [watchlist, setWatchlist] = useLocalStorageList("themepulse-watchlist");
+  const [focusList] = useLocalStorageList("themepulse-focus");
+  const [cockpitOpen, setCockpitOpen] = useState(false);
   // Active ticker & top-level view: URL query (?view=...&ticker=...) takes precedence over localStorage.
   const [chartTicker, setChartTicker] = useState(() => {
     try {
@@ -323,6 +327,18 @@ function AppMain() {
       }}
     >
       <AlertsBell alerts={tradeAlerts} onTicker={handleTickerClick} ARIA={ARIA} />
+      {cockpitOpen && (
+        <Suspense fallback={null}>
+          <FocusCockpitDrawer
+            open={cockpitOpen}
+            onClose={() => setCockpitOpen(false)}
+            ARIA={ARIA}
+            stockMap={stockMap}
+            onTicker={handleTickerClick}
+            chartTicker={chartTicker}
+          />
+        </Suspense>
+      )}
       {/* Topbar */}
       <div
         className="tp-topbar"
@@ -373,6 +389,30 @@ function AppMain() {
                 fontFamily: FONT_SANS, fontSize: 11, fontWeight: 600, letterSpacing: 0.3,
               }}>{label}</button>
           ))}
+          <button
+            onClick={() => setCockpitOpen((v) => !v)}
+            title="Execution Cockpit — Focus ⚡, Lists, Custom Alerts & Schwab Journal"
+            style={{
+              background: cockpitOpen ? "rgba(56,189,248,0.16)" : "transparent",
+              border: `1px solid ${cockpitOpen ? ARIA.cyan : ARIA.border}`,
+              color: cockpitOpen ? ARIA.cyan : ARIA.textDim,
+              padding: "4px 10px",
+              borderRadius: 6,
+              cursor: "pointer",
+              fontFamily: FONT_SANS,
+              fontSize: 11,
+              fontWeight: 600,
+              letterSpacing: 0.3,
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 4,
+            }}
+          >
+            <span>⚡ COCKPIT</span>
+            {focusList.length > 0 && (
+              <span style={{ fontFamily: FONT_MONO, fontSize: 10, color: ARIA.cyan }}>{focusList.length}</span>
+            )}
+          </button>
         </div>
         <div
           style={{

@@ -11,9 +11,31 @@
 // server POST. Multiple updates within the debounce window collapse to a
 // single round trip.
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useMemo } from "react";
 import { authFetch } from "../utils.js";
-import { mergeTrades, applyClearTombstone, newestStamp } from "../wheelTrades.js";
+import {
+  mergeTrades,
+  applyClearTombstone,
+  newestStamp,
+  CUSTOM_ALERTS_KEY,
+  CUSTOM_ALERTS_MAX,
+  sanitizeCustomAlert,
+  sanitizeCustomAlerts,
+  mergeCustomAlerts,
+  evaluateCustomAlert,
+  evaluateCustomAlerts,
+  formatOrderPlan,
+} from "../wheelTrades.js";
+
+export {
+  CUSTOM_ALERTS_KEY,
+  sanitizeCustomAlert,
+  sanitizeCustomAlerts,
+  mergeCustomAlerts,
+  evaluateCustomAlert,
+  evaluateCustomAlerts,
+  formatOrderPlan,
+};
 
 const SERVER_STATE_KEY = "themepulse-server-state";
 const SERVER_DEBOUNCE_MS = 1500;
@@ -21,12 +43,30 @@ const ANALYZED_TTL_MS = 7 * 24 * 60 * 60 * 1000; // mirrors server-side filter
 const ANALYZED_MAX = 50;
 
 export function emptyServerState() {
-  return { analyzedPicks: [], watchlist: [], portfolio: [], focus: [], ondeck: [], listOps: {}, wheelTrades: [], wheelClearedAt: null, updated_at: null };
+  return {
+    analyzedPicks: [],
+    watchlist: [],
+    portfolio: [],
+    focus: [],
+    ondeck: [],
+    listOps: {},
+    wheelTrades: [],
+    wheelClearedAt: null,
+    equityTrades: [],
+    equityClearedAt: null,
+    customAlerts: [],
+    updated_at: null,
+  };
 }
 
 function loadCachedState() {
   try {
     const raw = JSON.parse(localStorage.getItem(SERVER_STATE_KEY) || "null");
+    let mirrorAlerts = [];
+    try {
+      const a = JSON.parse(localStorage.getItem(CUSTOM_ALERTS_KEY) || "null");
+      if (Array.isArray(a)) mirrorAlerts = a;
+    } catch { /* ignore */ }
     if (raw && typeof raw === "object") {
       // Mirror server TTL on the cached read so stale picks vanish even
       // before the next server GET fires.
@@ -36,7 +76,15 @@ function loadCachedState() {
         const t = Date.parse(p.analyzed_at);
         return Number.isFinite(t) && t >= cutoff;
       });
-      return { ...emptyServerState(), ...raw };
+      const base = { ...emptyServerState(), ...raw };
+      base.customAlerts = sanitizeCustomAlerts(
+        Array.isArray(raw.customAlerts) && raw.customAlerts.length ? raw.customAlerts : mirrorAlerts,
+        base.listOps
+      );
+      return base;
+    }
+    if (mirrorAlerts.length) {
+      return { ...emptyServerState(), customAlerts: sanitizeCustomAlerts(mirrorAlerts) };
     }
   } catch {}
   return emptyServerState();
@@ -45,7 +93,9 @@ function loadCachedState() {
 function saveCachedState(state) {
   try {
     localStorage.setItem(SERVER_STATE_KEY, JSON.stringify(state));
+    localStorage.setItem(CUSTOM_ALERTS_KEY, JSON.stringify(state.customAlerts || []));
     window.dispatchEvent(new CustomEvent("tp-server-state-changed"));
+    window.dispatchEvent(new CustomEvent("tp-custom-alerts", { detail: state.customAlerts || [] }));
   } catch {}
 }
 
@@ -158,6 +208,9 @@ export async function _pushToServer() {
         listOps: s.listOps,
         wheelTrades: s.wheelTrades,
         wheelClearedAt: s.wheelClearedAt,
+        equityTrades: s.equityTrades,
+        equityClearedAt: s.equityClearedAt,
+        customAlerts: s.customAlerts,
       }),
     });
     if (r.status === 401) {
@@ -180,6 +233,9 @@ export async function _pushToServer() {
       listOps: d.listOps || {},
       wheelTrades: d.wheelTrades || [],
       wheelClearedAt: d.wheelClearedAt || null,
+      equityTrades: d.equityTrades || [],
+      equityClearedAt: d.equityClearedAt || null,
+      customAlerts: sanitizeCustomAlerts(d.customAlerts || [], d.listOps || {}),
       updated_at: d.updated_at || null,
     };
     saveCachedState(_moduleState);
@@ -223,11 +279,25 @@ export function _pullFromServer() {
         mergeTrades(d.wheelTrades || [], local.wheelTrades || []).trades,
         wheelClearedAt
       );
+      const equityClearedAt = newestStamp(d.equityClearedAt, local.equityClearedAt);
+      const mergedEquity = applyClearTombstone(
+        mergeTrades(d.equityTrades || [], local.equityTrades || []).trades,
+        equityClearedAt
+      );
+      const mergedAlerts = mergeCustomAlerts(d.customAlerts || [], local.customAlerts || [], ops);
+      const alertIdsDiffer = (mine, theirs) => {
+        const a = mine.map((x) => x.id);
+        const b = (theirs || []).map((x) => x?.id).filter(Boolean);
+        return a.length !== b.length || a.some((id) => !b.includes(id));
+      };
       const serverStale =
         differs(mergedWl, d.watchlist) || differs(mergedPf, d.portfolio) ||
         differs(mergedFocus, d.focus) || differs(mergedOd, d.ondeck) ||
         mergedWheel.length !== (d.wheelTrades || []).length ||
-        wheelClearedAt !== (d.wheelClearedAt || null);
+        wheelClearedAt !== (d.wheelClearedAt || null) ||
+        mergedEquity.length !== (d.equityTrades || []).length ||
+        equityClearedAt !== (d.equityClearedAt || null) ||
+        alertIdsDiffer(mergedAlerts, d.customAlerts);
       _moduleState = {
         ...emptyServerState(),
         analyzedPicks: d.analyzedPicks || [],
@@ -238,6 +308,9 @@ export function _pullFromServer() {
         listOps: ops,
         wheelTrades: mergedWheel,
         wheelClearedAt,
+        equityTrades: mergedEquity,
+        equityClearedAt,
+        customAlerts: mergedAlerts,
         updated_at: d.updated_at || null,
       };
       saveCachedState(_moduleState);
@@ -302,4 +375,108 @@ export function useLocalStorageList(key) {
     [field]
   );
   return [list, update];
+}
+
+// ── Custom price/ORH alerts (synced across tabs & server via tp_user_state) ──
+export function useCustomAlerts() {
+  const state = useServerState();
+  const alerts = state.customAlerts || [];
+
+  const addAlert = useCallback((raw) => {
+    const clean = sanitizeCustomAlert(raw);
+    if (!clean) return null;
+    _setState((s) => {
+      const cur = s.customAlerts || [];
+      const filtered = cur.filter((a) => a.id !== clean.id);
+      const next = [clean, ...filtered].slice(0, CUSTOM_ALERTS_MAX);
+      const ops = mergeListOps(s.listOps, { [`alert:${clean.id}`]: { op: "add", at: new Date().toISOString() } });
+      return { ...s, customAlerts: next, listOps: ops };
+    });
+    return clean;
+  }, []);
+
+  const removeAlert = useCallback((id) => {
+    if (!id) return;
+    _setState((s) => {
+      const next = (s.customAlerts || []).filter((a) => a.id !== id);
+      const ops = mergeListOps(s.listOps, { [`alert:${id}`]: { op: "del", at: new Date().toISOString() } });
+      return { ...s, customAlerts: next, listOps: ops };
+    });
+  }, []);
+
+  const clearAlerts = useCallback((ticker = null) => {
+    _setState((s) => {
+      const cur = s.customAlerts || [];
+      const at = new Date().toISOString();
+      const delOps = {};
+      const kept = [];
+      for (const a of cur) {
+        if (!ticker || a.ticker === ticker) delOps[`alert:${a.id}`] = { op: "del", at };
+        else kept.push(a);
+      }
+      return { ...s, customAlerts: kept, listOps: mergeListOps(s.listOps, delOps) };
+    });
+  }, []);
+
+  return { alerts, addAlert, removeAlert, clearAlerts };
+}
+
+// ── Realized trade journal (stocks + options, synced via tp_user_state) ──────
+export function useJournalTrades() {
+  const state = useServerState();
+  const equityTrades = useMemo(() => state.equityTrades || [], [state.equityTrades]);
+  const wheelTrades = useMemo(() => state.wheelTrades || [], [state.wheelTrades]);
+
+  const allTrades = useMemo(() => {
+    const stocks = equityTrades.map((t) => ({ ...t, assetType: t.assetType || "stock" }));
+    const options = wheelTrades.map((t) => ({ ...t, assetType: t.assetType || "option" }));
+    return [...stocks, ...options];
+  }, [equityTrades, wheelTrades]);
+
+  const importTrades = useCallback((parsedTrades) => {
+    const incomingStocks = (parsedTrades || []).filter((t) => t?.assetType === "stock");
+    const incomingOptions = (parsedTrades || []).filter((t) => t?.assetType !== "stock");
+    const now = new Date().toISOString();
+    let summary = { added: 0, enriched: 0, duplicates: 0 };
+    _setState((s) => {
+      const eqRes = incomingStocks.length
+        ? mergeTrades(s.equityTrades || [], incomingStocks, now)
+        : { trades: s.equityTrades || [], added: 0, enriched: 0, duplicates: 0 };
+      const whRes = incomingOptions.length
+        ? mergeTrades(s.wheelTrades || [], incomingOptions, now)
+        : { trades: s.wheelTrades || [], added: 0, enriched: 0, duplicates: 0 };
+      summary = {
+        added: eqRes.added + whRes.added,
+        enriched: eqRes.enriched + whRes.enriched,
+        duplicates: eqRes.duplicates + whRes.duplicates,
+      };
+      return {
+        ...s,
+        equityTrades: eqRes.trades,
+        wheelTrades: whRes.trades,
+      };
+    });
+    return summary;
+  }, []);
+
+  const clearJournal = useCallback((scope = "all") => {
+    const now = new Date().toISOString();
+    _setState((s) => {
+      if (scope === "stock") {
+        return { ...s, equityTrades: [], equityClearedAt: now };
+      }
+      if (scope === "option") {
+        return { ...s, wheelTrades: [], wheelClearedAt: now };
+      }
+      return {
+        ...s,
+        equityTrades: [],
+        equityClearedAt: now,
+        wheelTrades: [],
+        wheelClearedAt: now,
+      };
+    });
+  }, []);
+
+  return { equityTrades, wheelTrades, allTrades, importTrades, clearJournal };
 }

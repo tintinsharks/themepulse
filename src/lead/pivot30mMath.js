@@ -221,6 +221,77 @@ export function computeOpeningRange(bars30m, livePrice) {
   };
 }
 
+/**
+ * Compute intraday session VWAP from today's (most recent session's) 30m bars.
+ * @param {Array<{ time: number, open: number, high: number, low: number, close: number, volume?: number }>} bars30m
+ * @param {number} [livePrice]
+ * @returns {{ sessionVwap: number | null, aboveVwap: boolean | null }}
+ */
+export function computeSessionVwap(bars30m, livePrice) {
+  if (!Array.isArray(bars30m) || bars30m.length === 0) {
+    return { sessionVwap: null, aboveVwap: null };
+  }
+
+  const annotated = [];
+  for (let idx = 0; idx < bars30m.length; idx++) {
+    const bar = bars30m[idx];
+    const et = formatEtTime(bar?.time);
+    if (!et) continue;
+    annotated.push({ bar, et, mins: et.hour * 60 + et.minute });
+  }
+  if (annotated.length === 0) {
+    return { sessionVwap: null, aboveVwap: null };
+  }
+
+  let sessionDate = annotated[annotated.length - 1].et.date;
+  for (const row of annotated) {
+    if (row.et.date > sessionDate) sessionDate = row.et.date;
+  }
+
+  const sessionAll = annotated.filter((r) => r.et.date === sessionDate);
+  const sessionRth = sessionAll.filter((r) => r.mins >= 9 * 60 + 30 && r.mins < 16 * 60);
+  const rows = sessionRth.length > 0 ? sessionRth : sessionAll;
+
+  let cumPv = 0;
+  let cumVol = 0;
+  for (const { bar } of rows) {
+    const vol = typeof bar?.volume === "number" && Number.isFinite(bar.volume) && bar.volume > 0
+      ? bar.volume
+      : 0;
+    if (vol <= 0) continue;
+    const h = bar.high;
+    const l = bar.low;
+    const c = bar.close;
+    if (
+      typeof h !== "number" || !Number.isFinite(h) ||
+      typeof l !== "number" || !Number.isFinite(l) ||
+      typeof c !== "number" || !Number.isFinite(c)
+    ) {
+      continue;
+    }
+    const tp = (h + l + c) / 3;
+    cumPv += tp * vol;
+    cumVol += vol;
+  }
+
+  if (cumVol <= 0) {
+    return { sessionVwap: null, aboveVwap: null };
+  }
+
+  const sessionVwap = round2(cumPv / cumVol);
+  const lastSessionClose = rows[rows.length - 1]?.bar?.close;
+  const refPrice =
+    typeof livePrice === "number" && Number.isFinite(livePrice)
+      ? livePrice
+      : lastSessionClose;
+  const aboveVwap =
+    typeof refPrice === "number" && Number.isFinite(refPrice) && sessionVwap != null
+      ? refPrice >= sessionVwap
+      : null;
+
+  return { sessionVwap, aboveVwap };
+}
+
 function emptyPivot() {
   return {
     state: "NONE",
@@ -229,6 +300,8 @@ function emptyPivot() {
     tone: "muted",
     redCount: 0,
     nearEma: false,
+    pullbackVolDry: null,
+    triggerRvol: null,
     pivotBarIdx: null,
     pivotTime: null,
     triggerBarIdx: null,
@@ -286,7 +359,7 @@ function extractPriorSessionHlc(bars30m) {
 /**
  * Analyze 30-minute bars for momentum pullback pivots, opening range, and floor pivots.
  * @param {Array<{ time: number, open: number, high: number, low: number, close: number, volume?: number }>} bars30m
- * @param {{ livePrice?: number, priorDailyBar?: { high: number, low: number, close: number }, emaFast?: number, emaSlow?: number, maxWindowBars?: number }} [opts]
+ * @param {{ livePrice?: number, priorDailyBar?: { high: number, low: number, close: number }, adr20?: number, maxRiskPct?: number, emaFast?: number, emaSlow?: number, maxWindowBars?: number, maxTriggeredLookback?: number }} [opts]
  */
 export function analyze30mPivot(bars30m, opts = {}) {
   if (!Array.isArray(bars30m) || bars30m.length === 0) {
@@ -296,6 +369,8 @@ export function analyze30mPivot(bars30m, opts = {}) {
       ema10: [],
       ema20: [],
       trendUp: false,
+      sessionVwap: null,
+      aboveVwap: null,
       pivot: emptyPivot(),
       openingRange: null,
       floorPivots: null,
@@ -306,11 +381,24 @@ export function analyze30mPivot(bars30m, opts = {}) {
   const {
     livePrice,
     priorDailyBar,
+    adr20,
+    maxRiskPct: maxRiskPctOpt,
     emaFast = 10,
     emaSlow = 20,
     maxWindowBars = 5,
     maxTriggeredLookback = 18,
   } = opts;
+
+  const adr20Val =
+    typeof adr20 === "number" && Number.isFinite(adr20) && adr20 > 0
+      ? adr20
+      : null;
+  const maxRiskPct =
+    typeof maxRiskPctOpt === "number" && Number.isFinite(maxRiskPctOpt) && maxRiskPctOpt > 0
+      ? maxRiskPctOpt
+      : adr20Val != null
+        ? round2(Math.min(3.5, Math.max(2.5, 0.75 * adr20Val)))
+        : 2.5;
 
   const lastIdx = bars30m.length - 1;
   const lastBar = bars30m[lastIdx];
@@ -324,14 +412,19 @@ export function analyze30mPivot(bars30m, opts = {}) {
 
   const latestEma10 = ema10[lastIdx];
   const latestEma20 = ema20[lastIdx];
-  let trendUp = false;
+  const refClose = lastPrice != null ? lastPrice : lastBar.close;
+  let trendUp = null;
   if (latestEma20 != null) {
     trendUp =
-      lastBar.close >= latestEma20 ||
+      refClose >= latestEma20 ||
       (latestEma10 != null && latestEma10 >= latestEma20);
   } else if (latestEma10 != null) {
-    trendUp = lastBar.close >= latestEma10;
+    trendUp = refClose >= latestEma10;
   }
+  const counterTrend = trendUp === false;
+
+  const { sessionVwap, aboveVwap } = computeSessionVwap(bars30m, livePrice);
+  const rvolData = computeRvolAtTime(bars30m);
 
   const priorHlc =
     priorDailyBar &&
@@ -395,6 +488,9 @@ export function analyze30mPivot(bars30m, opts = {}) {
 
     const risk = entry - stop;
     const riskPct = round2((risk / entry) * 100);
+    // Enforce bar risk bounds across historical indices (i < lastIdx) so oversized stops don't slip through
+    if (i < lastIdx && riskPct > maxRiskPct) continue;
+
     const target2R = round2(entry + 2 * risk);
     const target3R = round2(entry + 3 * risk);
     const barsSincePivot = lastIdx - i;
@@ -403,10 +499,55 @@ export function analyze30mPivot(bars30m, opts = {}) {
         ? round2(((entry - lastPrice) / lastPrice) * 100)
         : null;
 
+    // Pullback volume contraction: compare average red-bar volume vs preceding up-leg bars
+    let redVolSum = 0;
+    let redVolCnt = 0;
+    for (let k = pbStart; k <= i; k++) {
+      const v = bars30m[k]?.volume;
+      if (typeof v === "number" && Number.isFinite(v) && v > 0) {
+        redVolSum += v;
+        redVolCnt++;
+      }
+    }
+    const avgRedVol = redVolCnt > 0 ? redVolSum / redVolCnt : null;
+
+    let priorUpVolSum = 0;
+    let priorUpVolCnt = 0;
+    for (let k = pbStart - 1; k >= Math.max(0, pbStart - 3); k--) {
+      if (isRedBar(bars30m, k)) break;
+      const v = bars30m[k]?.volume;
+      if (typeof v === "number" && Number.isFinite(v) && v > 0) {
+        priorUpVolSum += v;
+        priorUpVolCnt++;
+      }
+    }
+    const priorUpVol = priorUpVolCnt > 0 ? priorUpVolSum / priorUpVolCnt : null;
+    const pullbackVolDry =
+      avgRedVol != null && priorUpVol != null ? avgRedVol < priorUpVol : null;
+
     const laterBars = bars30m.slice(i + 1);
     const brokeStop =
       laterBars.some((b) => b.low < stop) || (lastPrice != null && lastPrice < stop);
-    const firstTriggerRel = laterBars.findIndex((b) => b.high > entry);
+
+    // Require closed-bar break (close > entry) OR volume-confirmed intraday break (high > entry with RVol@T >= 1.2x
+    // or single-session bar volume >= 1.2x avgRedVol) so 1-cent low-volume wick fakeouts don't trigger prematurely.
+    const firstTriggerRel = laterBars.findIndex((b, rel) => {
+      if (b.close > entry) return true;
+      if (b.high <= entry) return false;
+      const gIdx = i + 1 + rel;
+      const rvolBar = rvolData.bars[gIdx]?.rvolBar ?? null;
+      if (rvolBar != null) return rvolBar >= 1.2;
+      if (
+        avgRedVol != null &&
+        avgRedVol > 0 &&
+        typeof b.volume === "number" &&
+        Number.isFinite(b.volume) &&
+        b.volume > 0
+      ) {
+        return b.volume >= avgRedVol * 1.2;
+      }
+      return false;
+    });
     const brokeEntry =
       (lastPrice != null && lastPrice > entry) || firstTriggerRel >= 0;
 
@@ -417,27 +558,31 @@ export function analyze30mPivot(bars30m, opts = {}) {
     let rMultipleNow = null;
     let triggerBarIdx = null;
     let triggerTime = null;
+    let triggerRvol = null;
 
     if (i === lastIdx) {
       // Active pullback ending on the current bar
-      if (lastPrice != null && lastPrice > entry) {
-        state = "TRIGGERED";
-        shortLabel = "TRIGGERED";
-        label = "TRIGGERED";
-        tone = "green";
-        rMultipleNow = round2((lastPrice - entry) / risk);
-        triggerBarIdx = lastIdx;
-        triggerTime = bars30m[lastIdx]?.time ?? null;
-      } else if (lastPrice != null && lastPrice < stop) {
-        state = "PULLBACK";
-        shortLabel = "PULLBACK";
-        label = `PULLBACK (${redCount} red)`;
-        tone = "cyan";
-      } else if (riskPct <= 2.5 || (distToEntryPct != null && distToEntryPct <= 1.2)) {
-        state = "ARMED";
-        shortLabel = "ARMED";
-        label = `BUY > $${entry.toFixed(2)}`;
-        tone = "amber";
+      if (riskPct <= maxRiskPct) {
+        if (lastPrice != null && lastPrice > entry) {
+          state = "TRIGGERED";
+          shortLabel = "TRIGGERED";
+          label = "TRIGGERED";
+          tone = "green";
+          rMultipleNow = round2((lastPrice - entry) / risk);
+          triggerBarIdx = lastIdx;
+          triggerTime = bars30m[lastIdx]?.time ?? null;
+          triggerRvol = rvolData.bars[lastIdx]?.rvolBar ?? null;
+        } else if (lastPrice != null && lastPrice < stop) {
+          state = "PULLBACK";
+          shortLabel = "PULLBACK";
+          label = `PULLBACK (${redCount} red)`;
+          tone = "cyan";
+        } else {
+          state = "ARMED";
+          shortLabel = "ARMED";
+          label = `BUY > $${entry.toFixed(2)}`;
+          tone = "amber";
+        }
       } else {
         state = "PULLBACK";
         shortLabel = "PULLBACK";
@@ -461,6 +606,7 @@ export function analyze30mPivot(bars30m, opts = {}) {
       rMultipleNow = lastPrice != null ? round2((lastPrice - entry) / risk) : null;
       triggerBarIdx = firstTriggerRel >= 0 ? i + 1 + firstTriggerRel : lastIdx;
       triggerTime = bars30m[triggerBarIdx]?.time ?? null;
+      triggerRvol = rvolData.bars[triggerBarIdx]?.rvolBar ?? null;
     } else if (barsSincePivot <= maxWindowBars) {
       state = "ARMED";
       shortLabel = "ARMED";
@@ -471,6 +617,24 @@ export function analyze30mPivot(bars30m, opts = {}) {
       continue;
     }
 
+    // Counter-trend dead-cat bounce gate: downgrade actionable setups when trendUp === false
+    if (
+      counterTrend &&
+      (state === "TRIGGERED" || state === "ARMED" || state === "PULLBACK")
+    ) {
+      pivot = {
+        ...emptyPivot(),
+        state: "WATCH",
+        shortLabel: "WATCH",
+        label: "COUNTER-TREND",
+        tone: "muted",
+        redCount,
+        nearEma,
+        pullbackVolDry,
+      };
+      break;
+    }
+
     pivot = {
       state,
       label,
@@ -478,6 +642,8 @@ export function analyze30mPivot(bars30m, opts = {}) {
       tone,
       redCount,
       nearEma,
+      pullbackVolDry,
+      triggerRvol,
       pivotBarIdx: i,
       pivotTime: bars30m[i].time ?? null,
       triggerBarIdx,
@@ -513,6 +679,8 @@ export function analyze30mPivot(bars30m, opts = {}) {
     summary = `Active ${pivot.redCount}-bar 30m pullback${emaNote}${trigNote}.`;
   } else if (pivot.state === "STOPPED") {
     summary = `Recent 30m pivot stopped below $${pivot.stop.toFixed(2)}.`;
+  } else if (pivot.state === "WATCH") {
+    summary = "Counter-trend (below 10/20 EMA) — 30m pullback setup skipped.";
   } else if (openingRange?.status === "ORH_BO") {
     summary = `Opening range breakout above $${openingRange.orh.toFixed(2)}; no active pullback pivot.`;
   }
@@ -523,6 +691,8 @@ export function analyze30mPivot(bars30m, opts = {}) {
     ema10,
     ema20,
     trendUp,
+    sessionVwap,
+    aboveVwap,
     pivot,
     openingRange,
     floorPivots,
@@ -546,7 +716,7 @@ export function score30mSetup(analysis, stock = {}) {
   const rs = Math.max(0, Math.min(100, rsRaw));
   const rsBonus = rs / 10;
 
-  if (!analysis || !analysis.ok) {
+  if (!analysis || !analysis.ok || analysis.trendUp === false) {
     return {
       score: round2(10 + rsBonus),
       badge: "WATCH",
@@ -557,12 +727,15 @@ export function score30mSetup(analysis, stock = {}) {
 
   const p = analysis.pivot;
   const orStatus = analysis.openingRange?.status;
+  const volDryBonus = p?.pullbackVolDry === true ? 2.5 : 0;
+  const vwapBonus = analysis.aboveVwap === true ? 1.5 : 0;
+  const qualBonus = volDryBonus + vwapBonus;
 
   if (p?.state === "TRIGGERED") {
     const r = p.rMultipleNow;
     if (r != null && r >= 0 && r <= 2.5) {
       return {
-        score: round2(90 + rsBonus),
+        score: round2(90 + rsBonus + qualBonus),
         badge: "TRIGGERED",
         tone: "green",
         actionable: true,
@@ -570,14 +743,14 @@ export function score30mSetup(analysis, stock = {}) {
     }
     if (r != null && r < 0) {
       return {
-        score: round2(76 + rsBonus * 0.4),
+        score: round2(76 + rsBonus * 0.4 + qualBonus),
         badge: "TRIGGERED",
         tone: "green",
         actionable: true,
       };
     }
     return {
-      score: round2(62 + rsBonus * 0.5),
+      score: round2(62 + rsBonus * 0.5 + qualBonus),
       badge: "TRIGGERED",
       tone: "green",
       actionable: true,
@@ -588,14 +761,14 @@ export function score30mSetup(analysis, stock = {}) {
     const withinRange = p.distToEntryPct != null && p.distToEntryPct <= 2.5;
     if (withinRange) {
       return {
-        score: round2(80 + rsBonus * 0.8),
+        score: round2(80 + rsBonus * 0.8 + qualBonus),
         badge: "ARMED",
         tone: "amber",
         actionable: true,
       };
     }
     return {
-      score: round2(64 + rsBonus * 0.5),
+      score: round2(64 + rsBonus * 0.5 + qualBonus),
       badge: "ARMED",
       tone: "amber",
       actionable: true,
@@ -604,7 +777,7 @@ export function score30mSetup(analysis, stock = {}) {
 
   if (orStatus === "ORH_BO") {
     return {
-      score: round2(70 + rsBonus * 0.7),
+      score: round2(70 + rsBonus * 0.7 + vwapBonus),
       badge: "ORH BO",
       tone: "green",
       actionable: true,
@@ -613,7 +786,7 @@ export function score30mSetup(analysis, stock = {}) {
 
   if (p?.state === "PULLBACK") {
     return {
-      score: round2(55 + rsBonus * 0.6),
+      score: round2(55 + rsBonus * 0.6 + qualBonus),
       badge: "PULLBACK",
       tone: "cyan",
       actionable: true,
