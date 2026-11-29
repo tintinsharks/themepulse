@@ -57,6 +57,7 @@ const IbdSheetPanel = lazyWithReload(() => import("./lead/IbdSheetView.jsx"));
 const QqqPanel = lazyWithReload(() => import("./lead/QqqPanel.jsx"));
 const ScannerPanel = lazyWithReload(() => import("./lead/Scanner.jsx"));
 const OptionsPanel = lazyWithReload(() => import("./lead/OptionsPanel.jsx"));
+const EarningsCalendarPanel = lazyWithReload(() => import("./lead/EarningsCalendarPanel.jsx"));
 
 const SPLIT_STORAGE_KEY = "tp-split-pct";
 const SPLIT_MIN = 38;
@@ -850,6 +851,17 @@ export default function LeadershipView({
                 watchlist={watchlist}
                 chartTicker={chartTicker}
                 onTicker={onTickerClick}
+              />
+            ) : view === "earnings" ? (
+              <EarningsCalendarPanel
+                A={A}
+                stockMap={stockMapX}
+                tickerLayer={tickerLayer}
+                onTicker={onTickerClick}
+                chartTicker={chartTicker}
+                onLayer={layerOfTicker}
+                portfolio={portfolio}
+                watchlist={watchlist}
               />
             ) : view === "qqq" ? (
               <QqqPanel

@@ -138,8 +138,8 @@ function AppMain() {
     return localStorage.getItem("themepulse-chart-ticker") || "QQQ";
   });
   const [mainView, setMainView] = useState(() => {
-    const valid = (x) => x === "brief" || x === "ibd" || x === "scanner" || x === "qqq" || x === "options";
-    const normalize = (x) => (x === "zanger" || x === "lead" ? "brief" : x);
+    const valid = (x) => x === "brief" || x === "ibd" || x === "scanner" || x === "qqq" || x === "options" || x === "earnings";
+    const normalize = (x) => (x === "zanger" || x === "lead" ? "brief" : x === "er" || x === "calendar" ? "earnings" : x);
     try {
       const qv = normalize((new URLSearchParams(window.location.search).get("view") || "").trim().toLowerCase());
       if (valid(qv)) return qv;
@@ -334,6 +334,15 @@ function AppMain() {
       run: () => switchView("options"),
     },
     {
+      id: "view:earnings",
+      kind: "view",
+      label: "EARNINGS",
+      subtitle: "Weekly BMO/AMC Earnings Calendar (Leaders & My Lists)",
+      keywords: ["earnings", "er", "calendar", "bmo", "amc", "reports", "week"],
+      active: mainView === "earnings",
+      run: () => switchView("earnings"),
+    },
+    {
       id: "view:cockpit",
       kind: "view",
       label: "⚡ COCKPIT",
@@ -497,7 +506,7 @@ function AppMain() {
         </div>
         {/* View switcher */}
         <div style={{ display: "flex", gap: 4, marginLeft: 18 }}>
-          {[["brief", "BRIEF"], ["ibd", "IBD SHEET"], ["qqq", "QQQ"], ["scanner", "SCANNER"], ["options", "OPTIONS"]].map(([v, label]) => (
+          {[["brief", "BRIEF"], ["ibd", "IBD SHEET"], ["qqq", "QQQ"], ["scanner", "SCANNER"], ["options", "OPTIONS"], ["earnings", "EARNINGS"]].map(([v, label]) => (
             <button key={v} onClick={() => switchView(v)}
               style={{
                 background: mainView === v ? (ARIA.glowGreen || "rgba(13,145,99,0.14)") : "transparent",
