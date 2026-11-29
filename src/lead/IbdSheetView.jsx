@@ -16,7 +16,7 @@ import { DEFAULT_GOTO_PRESET, GOTO_STORAGE_KEY, buildGoToBriefingAnalysis, filte
 import { buildBriefWhyPayload, useBriefWhy } from "./briefWhyClient.js";
 import AiDeskNotePanel from "./AiDeskNotePanel.jsx";
 import { evalScanHits } from "./scannerMath.js";
-import { buildIbdCardMeta, fmtSignedPct } from "./ibdSheetMath.js";
+import { buildIbdCardMeta, fmtSignedPct, reconcileIbdSessionDiff } from "./ibdSheetMath.js";
 import { detectOhlcLeaderSignals, scoreNextLeader } from "./nextLeadersMath.js";
 import IbdMiniChartSVG from "./IbdMiniChartSVG.jsx";
 
@@ -25,6 +25,23 @@ const OHLC_BATCH_SIZE = 20;
 const PAPER_STORAGE_KEY = "tp-ibd-paper-mode";
 const MODE_STORAGE_KEY = "tp-ibd-mode";
 const TF_STORAGE_KEY = "tp-ibd-tf";
+const SESSION_DIFF_STORAGE_KEY = "tp-ibd-session-diff-v1";
+
+function getEtIsoDate(now = new Date()) {
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/New_York",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(now);
+    const y = parts.find((p) => p.type === "year")?.value;
+    const m = parts.find((p) => p.type === "month")?.value;
+    const d = parts.find((p) => p.type === "day")?.value;
+    if (y && m && d) return `${y}-${m}-${d}`;
+  } catch { /* ignore */ }
+  return now.toISOString().slice(0, 10);
+}
 const PASSTHROUGH_WHY_PRESET = {
   catTab: "all",
   baseFilter: "all",
@@ -109,6 +126,7 @@ export default function IbdSheetView({
     return "1d";
   }); // "1d" (default per preference) | "1wk"
   const [themeFilter, setThemeFilter] = useState("");
+  const [onlyNewToday, setOnlyNewToday] = useState(false);
   const [sort, setSort] = useState(() => ({
     k: screenMode === "next" ? "nlScore" : "aPlusScore",
     d: -1,
@@ -246,10 +264,41 @@ export default function IbdSheetView({
     return [...map.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   }, [allRanked]);
 
-  const filteredRanked = useMemo(
-    () => (themeFilter ? allRanked.filter((r) => r.theme === themeFilter) : allRanked),
-    [allRanked, themeFilter]
+  // Track brand-new entrants vs prior session snapshot per screen mode
+  const top50TickersKey = useMemo(
+    () => allRanked.slice(0, MAX_SHEET_SIZE).map((r) => r.ticker).join(","),
+    [allRanked]
   );
+
+  const sessionDiff = useMemo(() => {
+    const tickers = top50TickersKey ? top50TickersKey.split(",") : [];
+    const sessionDate = getEtIsoDate();
+    let stored = {};
+    try {
+      stored = JSON.parse(localStorage.getItem(SESSION_DIFF_STORAGE_KEY) || "{}") || {};
+    } catch { stored = {}; }
+    return reconcileIbdSessionDiff(stored, { mode: screenMode, sessionDate, tickers });
+  }, [screenMode, top50TickersKey]);
+
+  useEffect(() => {
+    if (!top50TickersKey) return;
+    try {
+      localStorage.setItem(SESSION_DIFF_STORAGE_KEY, JSON.stringify(sessionDiff.nextStore));
+    } catch { /* ignore */ }
+  }, [sessionDiff, top50TickersKey]);
+
+  // Reset onlyNewToday if switching to a mode without a prior baseline
+  useEffect(() => {
+    if (!sessionDiff.hasBaseline && onlyNewToday) setOnlyNewToday(false);
+  }, [sessionDiff.hasBaseline, onlyNewToday]);
+
+  const filteredRanked = useMemo(() => {
+    let base = themeFilter ? allRanked.filter((r) => r.theme === themeFilter) : allRanked;
+    if (onlyNewToday && sessionDiff.hasBaseline) {
+      base = base.filter((r) => sessionDiff.newTickers.has(r.ticker));
+    }
+    return base;
+  }, [allRanked, themeFilter, onlyNewToday, sessionDiff]);
 
   const sortedCards = useMemo(() => {
     const now = new Date();
@@ -550,6 +599,31 @@ export default function IbdSheetView({
             <option key={th} value={th}>{th} ({cnt})</option>
           ))}
         </select>
+
+        {/* New Today session diff toggle */}
+        <button
+          type="button"
+          disabled={!sessionDiff.hasBaseline}
+          onClick={() => setOnlyNewToday((v) => !v)}
+          title={sessionDiff.hasBaseline
+            ? `Show only brand-new entrants vs ${sessionDiff.prevDate} (${sessionDiff.newTickers.size} new in top ${MAX_SHEET_SIZE})`
+            : "Today's top-50 baseline saved — highlights brand-new entrants automatically on next session"}
+          style={{
+            background: onlyNewToday ? "rgba(52,211,153,0.18)" : "transparent",
+            border: `1px solid ${onlyNewToday ? "#34d399" : A.border}`,
+            color: onlyNewToday ? "#34d399" : sessionDiff.hasBaseline ? A.textDim : A.textMuted,
+            borderRadius: 6,
+            padding: "3px 8px",
+            fontSize: 11,
+            fontWeight: onlyNewToday ? 700 : 600,
+            fontFamily: MONO,
+            cursor: sessionDiff.hasBaseline ? "pointer" : "default",
+            opacity: sessionDiff.hasBaseline ? 1 : 0.7,
+            whiteSpace: "nowrap",
+          }}
+        >
+          {sessionDiff.hasBaseline ? `New Today (${sessionDiff.newTickers.size})` : "New Today · saved"}
+        </button>
 
         {/* Daily | Weekly toggle */}
         <div

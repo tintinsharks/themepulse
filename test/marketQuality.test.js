@@ -10,6 +10,8 @@ import marketQualityHandler, {
   scoreBreadth,
   scoreExecution,
   scoreMacro,
+  scoreVolatility,
+  computeCboeOptionsSentiment,
   buildQuadrant,
   _resetMarketQualityCache,
 } from "../api/market-quality.js";
@@ -280,4 +282,45 @@ test("handler never fetches dashboard_data.json, uses tp_user_state, caches ligh
       else process.env[k] = v;
     }
   }
+});
+
+test("computeCboeOptionsSentiment & scoreVolatility compute real Cboe P/C and 25d IV skew with VIX fallback", () => {
+  const sentiment = computeCboeOptionsSentiment([
+    {
+      symbol: "SPY",
+      data: {
+        current_price: 600,
+        options: [
+          { option: "SPY261218P00570000", volume: 12000, iv: 0.24, delta: -0.25 },
+          { option: "SPY261218C00630000", volume: 10000, iv: 0.18, delta: 0.25 },
+        ],
+      },
+    },
+    {
+      symbol: "QQQ",
+      data: {
+        current_price: 500,
+        options: [
+          { option: "QQQ261218P00475000", volume: 6000, iv: 0.28, delta: -0.24 },
+          { option: "QQQ261218C00525000", volume: 5000, iv: 0.23, delta: 0.26 },
+        ],
+      },
+    },
+  ]);
+
+  assert.ok(sentiment);
+  assert.equal(sentiment.source, "cboe");
+  assert.equal(sentiment.pcVolRatio, 1.2); // 18000 / 15000
+  assert.equal(sentiment.ivSkew, 5.5); // avg(6.0, 5.0)
+  assert.deepEqual(sentiment.symbols, ["SPY", "QQQ"]);
+
+  const vWithCboe = scoreVolatility({ price: 15.2, changePercentage: -1.2 }, sentiment);
+  assert.equal(vWithCboe.details.put_call.value, "1.20");
+  assert.equal(vWithCboe.details.put_call.source, "cboe");
+  assert.equal(vWithCboe.details.iv_skew.value, "+5.5pt");
+
+  const vFallback = scoreVolatility({ price: 15.2, changePercentage: -1.2 }, null);
+  assert.equal(vFallback.details.put_call.value, "0.75");
+  assert.equal(vFallback.details.put_call.source, "vix_fallback");
+  assert.equal(vFallback.details.iv_skew, undefined);
 });

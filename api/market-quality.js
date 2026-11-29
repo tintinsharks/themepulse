@@ -98,10 +98,122 @@ async function fetchFmpAftermarket(symbols, apiKey) {
 // ── Fetch lightweight JSON from own origin (30s bounded LRU cache) ──
 const STATIC_JSON_CACHE_TTL_MS = 30_000;
 const _jsonCache = createLruCache(64);
+const CBOE_CACHE_TTL_MS = 5 * 60_000;
+const _cboeCache = createLruCache(8);
+const CBOE_SENTIMENT_SYMBOLS = ["SPY", "QQQ", "IWM"];
+const CBOE_OCC_RE = /^([A-Z]+)(\d{6})([CP])(\d{8})$/;
 
 export function _resetMarketQualityCache() {
   _jsonCache.clear();
+  _cboeCache.clear();
   _resetYahooCrumbCache();
+}
+
+function medianOf(arr) {
+  if (!arr.length) return null;
+  const s = [...arr].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+
+/**
+ * Pure aggregator for Cboe delayed option chain snapshots (SPY, QQQ, IWM).
+ * Computes real exchange Put/Call volume ratio and 25-delta (or ~5% OTM) IV skew in vol points.
+ */
+export function computeCboeOptionsSentiment(chainList = []) {
+  let totalPutVol = 0;
+  let totalCallVol = 0;
+  const skews = [];
+  const symbols = [];
+
+  for (const item of chainList || []) {
+    const d = item?.data ?? item;
+    if (!d || !Array.isArray(d.options) || d.options.length === 0) continue;
+    const spot = finiteNum(d.current_price) ?? finiteNum(d.close);
+    let symPutVol = 0;
+    let symCallVol = 0;
+    const putIvs = [];
+    const callIvs = [];
+
+    for (const o of d.options) {
+      const m = typeof o?.option === "string" ? o.option.match(CBOE_OCC_RE) : null;
+      if (!m) continue;
+      const isCall = m[3] === "C";
+      const strike = Number(m[4]) / 1000;
+      const vol = finiteNum(o.volume) ?? 0;
+      if (vol > 0) {
+        if (isCall) symCallVol += vol;
+        else symPutVol += vol;
+      }
+      const iv = finiteNum(o.iv);
+      if (iv != null && iv > 0.01 && iv < 5) {
+        const delta = finiteNum(o.delta);
+        const near25d = delta != null
+          ? (isCall ? delta >= 0.18 && delta <= 0.32 : delta <= -0.18 && delta >= -0.32)
+          : (spot > 0 && (isCall
+            ? strike >= spot * 1.03 && strike <= spot * 1.07
+            : strike <= spot * 0.97 && strike >= spot * 0.93));
+        if (near25d) {
+          if (isCall) callIvs.push(iv);
+          else putIvs.push(iv);
+        }
+      }
+    }
+
+    if (symPutVol > 0 || symCallVol > 0) {
+      totalPutVol += symPutVol;
+      totalCallVol += symCallVol;
+      if (item?.symbol) symbols.push(item.symbol);
+    }
+    const pMed = medianOf(putIvs);
+    const cMed = medianOf(callIvs);
+    if (pMed != null && cMed != null) {
+      skews.push((pMed - cMed) * 100);
+    }
+  }
+
+  if (totalCallVol <= 0 || totalPutVol <= 0) return null;
+  const pcVolRatio = Math.round((totalPutVol / totalCallVol) * 100) / 100;
+  const ivSkew = skews.length ? Math.round((skews.reduce((a, b) => a + b, 0) / skews.length) * 10) / 10 : null;
+  return {
+    pcVolRatio,
+    ivSkew,
+    totalPutVol,
+    totalCallVol,
+    symbols,
+    source: "cboe",
+  };
+}
+
+async function fetchCboeMarketSentiment() {
+  const hit = _cboeCache.get("index_sentiment");
+  if (hit !== undefined) return hit;
+  try {
+    const settled = await Promise.allSettled(
+      CBOE_SENTIMENT_SYMBOLS.map(async (sym) => {
+        const url = `https://cdn.cboe.com/api/global/delayed_quotes/options/${encodeURIComponent(sym)}.json`;
+        const r = await fetch(url, {
+          headers: {
+            "User-Agent": "Mozilla/5.0 (compatible; ThemePulse/1.0)",
+            Accept: "application/json",
+            Referer: "https://www.cboe.com/",
+          },
+          signal: AbortSignal.timeout(4000),
+        });
+        if (!r.ok) return null;
+        const json = await r.json();
+        return json?.data ? { symbol: sym, data: json.data } : null;
+      })
+    );
+    const chains = settled
+      .filter((s) => s.status === "fulfilled" && s.value)
+      .map((s) => s.value);
+    const sentiment = computeCboeOptionsSentiment(chains);
+    _cboeCache.set("index_sentiment", sentiment, sentiment ? CBOE_CACHE_TTL_MS : 60_000);
+    return sentiment;
+  } catch {
+    return null;
+  }
 }
 
 async function fetchJson(origin, path) {
@@ -170,7 +282,7 @@ export function extractMonitorMetrics(monitor) {
 
 // ── Scoring functions ──
 
-function scoreVolatility(vix) {
+export function scoreVolatility(vix, cboeSentiment = null) {
   if (!vix) return { score: 50, details: {} };
   const level = vix.price || 20;
   const change = vix.changePercentage || 0;
@@ -204,24 +316,41 @@ function scoreVolatility(vix) {
   else if (level < 35) percentile = 90;
   else percentile = 97;
 
-  // Put/Call estimate from VIX regime
-  let putCall, putCallLabel;
-  if (level < 16) { putCall = 0.75; putCallLabel = "Normal"; }
-  else if (level < 22) { putCall = 0.88; putCallLabel = "Moderate"; }
-  else if (level < 28) { putCall = 0.95; putCallLabel = "Fear elevated"; }
-  else { putCall = 1.15; putCallLabel = "Extreme fear"; }
+  // Real Cboe index ETF Put/Call volume ratio (falls back to VIX-regime estimate if Cboe unavailable)
+  const hasCboePc = cboeSentiment?.pcVolRatio != null && cboeSentiment.pcVolRatio > 0;
+  let putCall, putCallLabel, putCallSource;
+  if (hasCboePc) {
+    putCall = cboeSentiment.pcVolRatio;
+    putCallSource = "cboe";
+    if (putCall < 0.85) putCallLabel = "Bullish (Cboe)";
+    else if (putCall < 1.10) putCallLabel = "Normal (Cboe)";
+    else if (putCall < 1.35) putCallLabel = "Hedging (Cboe)";
+    else putCallLabel = "Heavy puts (Cboe)";
+  } else {
+    putCallSource = "vix_fallback";
+    if (level < 16) { putCall = 0.75; putCallLabel = "Normal"; }
+    else if (level < 22) { putCall = 0.88; putCallLabel = "Moderate"; }
+    else if (level < 28) { putCall = 0.95; putCallLabel = "Fear elevated"; }
+    else { putCall = 1.15; putCallLabel = "Extreme fear"; }
+  }
 
   const score = clamp(levelScore + trendAdj);
-
-  return {
-    score,
-    details: {
-      vix_level: { value: level.toFixed(2), label: level < 16 ? "Low" : level < 22 ? "Normal" : level < 28 ? "High" : "Extreme" },
-      vix_trend: { value: `${change >= 0 ? "+" : ""}${change.toFixed(1)}%`, label: trendLabel },
-      vix_1y_pct: { value: `${percentile}th`, label: percentile < 25 ? "Low" : percentile < 50 ? "Normal" : percentile < 75 ? "Elevated" : "High" },
-      put_call: { value: putCall.toFixed(2), label: putCallLabel },
-    }
+  const details = {
+    vix_level: { value: level.toFixed(2), label: level < 16 ? "Low" : level < 22 ? "Normal" : level < 28 ? "High" : "Extreme" },
+    vix_trend: { value: `${change >= 0 ? "+" : ""}${change.toFixed(1)}%`, label: trendLabel },
+    vix_1y_pct: { value: `${percentile}th`, label: percentile < 25 ? "Low" : percentile < 50 ? "Normal" : percentile < 75 ? "Elevated" : "High" },
+    put_call: { value: putCall.toFixed(2), label: putCallLabel, source: putCallSource },
   };
+  if (cboeSentiment?.ivSkew != null && Number.isFinite(cboeSentiment.ivSkew)) {
+    const sk = cboeSentiment.ivSkew;
+    details.iv_skew = {
+      value: `${sk >= 0 ? "+" : ""}${sk.toFixed(1)}pt`,
+      label: sk >= 6 ? "Steep put bid" : sk >= 3 ? "Normal skew" : "Flat / call bid",
+      source: "cboe",
+    };
+  }
+
+  return { score, details };
 }
 
 function scoreTrend(quotes, monitor) {
@@ -731,13 +860,14 @@ export default async function handler(req, res) {
     const origin = `https://${req.headers.host}`;
 
     // Parallel fetches (lightweight static JSONs cached 30s — never 13 MB dashboard_data.json)
-    const [quotes, yhLive, monitor, breadthData, universeHealth, rsRotation, userData] = await Promise.all([
+    const [quotes, yhLive, monitor, breadthData, universeHealth, rsRotation, cboeSentiment, userData] = await Promise.all([
       fetchQuotes([...INDEX_TICKERS, ...SECTOR_ETFS, "VIXY", "UUP"], fmpKey),
       fetchYahooLiveQuotes(["ES=F", "NQ=F", "YM=F", "RTY=F", "DX-Y.NYB", "SI=F", "CL=F", "SPY", "QQQ", "DIA", "IWM"]),
       fetchJson(origin, "/market_monitor.json"),
       fetchJson(origin, "/data/breadth.json"),
       fetchJson(origin, "/data/universe_health.json"),
       fetchJson(origin, "/data/rs_rotation.json"),
+      fetchCboeMarketSentiment(),
       (async () => {
         // Fetch userdata directly from Upstash Redis (matching api/userdata.js key)
         const upstashUrl = process.env.UPSTASH_REDIS_REST_URL;
@@ -769,7 +899,7 @@ export default async function handler(req, res) {
     if (Array.isArray(tnxData) && tnxData[0]) tnxQuote = tnxData[0];
 
     // Score each dimension
-    const volatility = scoreVolatility(vixQuote);
+    const volatility = scoreVolatility(vixQuote, cboeSentiment);
     const trend = scoreTrend(quotes, monitor);
     const breadth = scoreBreadth(monitor, breadthData, universeHealth);
     const momentum = scoreMomentum(quotes);
@@ -936,6 +1066,7 @@ export default async function handler(req, res) {
       total,
       position_size: positionSize,
       scores,
+      optionsSentiment: cboeSentiment || null,
       execution,
       analysis: enrichedAnalysis,
       briefing,

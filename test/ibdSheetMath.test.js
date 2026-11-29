@@ -8,6 +8,7 @@ import {
   formatIbdDueDate,
   isRecentIpo,
   prepareIbdChartSeries,
+  reconcileIbdSessionDiff,
 } from "../src/lead/ibdSheetMath.js";
 import { getEarningsBadge } from "../src/lead/math.js";
 
@@ -137,4 +138,29 @@ test("buildIbdCardMeta and prepareIbdChartSeries assemble full card and Daily/We
   assert.equal(weekly.fastLabel, "10w");
   assert.equal(weekly.slowLabel, "40w");
   assert.ok(weekly.fastMa.at(-1) > 45);
+});
+
+test("reconcileIbdSessionDiff saves baseline on day 1, preserves it same-day, and highlights new entrants next session", () => {
+  const d1 = reconcileIbdSessionDiff({}, { mode: "goto", sessionDate: "2026-11-28", tickers: ["NVDA", "PLTR", "AVGO"] });
+  assert.equal(d1.hasBaseline, false);
+  assert.equal(d1.newTickers.size, 0);
+
+  const d2 = reconcileIbdSessionDiff(d1.nextStore, { mode: "goto", sessionDate: "2026-11-29", tickers: ["NVDA", "CRDO", "ALAB"] });
+  assert.equal(d2.hasBaseline, true);
+  assert.equal(d2.prevDate, "2026-11-28");
+  assert.deepEqual([...d2.newTickers].sort(), ["ALAB", "CRDO"]);
+
+  const d2Refresh = reconcileIbdSessionDiff(d2.nextStore, { mode: "goto", sessionDate: "2026-11-29", tickers: ["NVDA", "CRDO", "MU"] });
+  assert.equal(d2Refresh.prevDate, "2026-11-28");
+  assert.deepEqual([...d2Refresh.newTickers].sort(), ["CRDO", "MU"]);
+});
+
+test("getEarningsBadge appends avg_er_move historical binary gap risk to upcoming red ER tooltip", () => {
+  const b = getEarningsBadge(
+    { earnings_days: 4, earnings_display: "Dec 3", er_timing: "AMC", avg_er_move: 9.24 },
+    new Date("2026-11-29T12:00:00Z")
+  );
+  assert.equal(b.kind, "upcoming");
+  assert.equal(b.avgMove, 9.2);
+  assert.match(b.tip, /Avg ER move ±9\.2%/);
 });

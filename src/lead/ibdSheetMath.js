@@ -255,3 +255,48 @@ export function prepareIbdChartSeries(bars = [], isWeekly = false) {
     slowLabel: isWeekly ? "40w" : "50d",
   };
 }
+
+/**
+ * Reconcile today's IBD Sheet / Next Leaders ticker set against the prior session's snapshot.
+ * Rolls `{ date, tickers }` -> `{ prevDate, prevTickers }` automatically when `sessionDate` advances.
+ * Pure helper (storage-agnostic) so it can be unit-tested cleanly under Node.
+ */
+export function reconcileIbdSessionDiff(storeObj = {}, { mode = "goto", sessionDate = "", tickers = [] } = {}) {
+  const nextStore = storeObj && typeof storeObj === "object" ? { ...storeObj } : {};
+  const cleanTickers = [...new Set((tickers || []).map((t) => String(t || "").trim().toUpperCase()).filter(Boolean))];
+  if (!sessionDate || cleanTickers.length === 0) {
+    return { nextStore, newTickers: new Set(), hasBaseline: false, prevDate: null };
+  }
+
+  const prevRec = nextStore[mode] && typeof nextStore[mode] === "object" ? nextStore[mode] : null;
+  let rec;
+  if (!prevRec || !prevRec.date) {
+    rec = { date: sessionDate, tickers: cleanTickers, prevDate: null, prevTickers: null };
+  } else if (prevRec.date === sessionDate) {
+    rec = {
+      date: sessionDate,
+      tickers: cleanTickers,
+      prevDate: prevRec.prevDate || null,
+      prevTickers: Array.isArray(prevRec.prevTickers) ? prevRec.prevTickers : null,
+    };
+  } else {
+    // New session date: roll previous snapshot into baseline
+    rec = {
+      date: sessionDate,
+      tickers: cleanTickers,
+      prevDate: prevRec.date,
+      prevTickers: Array.isArray(prevRec.tickers) ? prevRec.tickers : [],
+    };
+  }
+
+  nextStore[mode] = rec;
+  const hasBaseline = Array.isArray(rec.prevTickers) && rec.prevTickers.length > 0;
+  const prevSet = hasBaseline ? new Set(rec.prevTickers) : null;
+  const newTickers = new Set();
+  if (prevSet) {
+    for (const t of cleanTickers) {
+      if (!prevSet.has(t)) newTickers.add(t);
+    }
+  }
+  return { nextStore, newTickers, hasBaseline, prevDate: rec.prevDate };
+}

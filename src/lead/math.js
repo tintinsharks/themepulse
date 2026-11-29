@@ -1346,12 +1346,17 @@ export function getEarningsBadge(s, now = new Date()) {
     const timing = typeof s.er_timing === "string" && s.er_timing.trim()
       ? ` ${s.er_timing.trim()}`
       : "";
+    const avgMoveVal = typeof s.avg_er_move === "number" && Number.isFinite(s.avg_er_move) && s.avg_er_move > 0
+      ? Math.round(s.avg_er_move * 10) / 10
+      : null;
+    const avgMoveStr = avgMoveVal != null ? ` · Avg ER move ±${avgMoveVal.toFixed(1)}%` : "";
     const when = rawDays === 0 ? "today" : `in ${rawDays}d`;
     return {
       kind: "upcoming",
       days: rawDays,
       label: "ER",
-      tip: `Upcoming earnings ${when}${disp}${timing}`,
+      avgMove: avgMoveVal,
+      tip: `Upcoming earnings ${when}${disp}${timing}${avgMoveStr}`,
     };
   }
 
