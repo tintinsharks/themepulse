@@ -1503,7 +1503,7 @@ export function FlagButton({ t, A }) {
   );
 }
 
-export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer, keep, focus = [], setFocus = null }) {
+export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer, keep, focus = [], setFocus = null, fullHeight = false }) {
   const flags = useFlags();
   const profiles = useJson("/data/rvol_profiles.json");
   const [only, setOnly] = useState(null);
@@ -1560,8 +1560,10 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
     if (y == null) return -1;
     return ((x - y) * d) || a.t.localeCompare(b.t);
   });
+  const thCompact = (align = "left") => ({ ...th(A, align), padding: fullHeight ? "5px 6px" : "6px 7px" });
+  const tdCompact = (align = "left") => ({ ...td(A, align), padding: fullHeight ? "5px 6px" : "6px 7px", fontSize: fullHeight ? 11.5 : 12 });
   const col = (k, label, align = "right", title) => (
-    <th style={{ ...th(A, align), cursor: "pointer", userSelect: "none", color: sort.k === k ? A.text : A.textMuted }} title={title}
+    <th style={{ ...thCompact(align), cursor: "pointer", userSelect: "none", color: sort.k === k ? A.text : A.textMuted }} title={title}
       onClick={() => setSort((p) => ({ k, d: p.k === k ? -p.d : k === "flag" ? 1 : -1 }))}>{label}{sort.k === k ? (sort.d < 0 ? " ▼" : " ▲") : ""}</th>
   );
   const pct = (v, dgt = 1) => (v == null ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(dgt)}%`);
@@ -1577,9 +1579,15 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
   const groups = showGrouped ? groupByFlagColor(rows, (r) => r.c) : null;
 
   const renderTable = (tableRows, maxH = 520) => (
-    <div style={{ overflowX: "auto", maxHeight: maxH, overflowY: "auto" }}>
+    <div
+      style={
+        fullHeight
+          ? { overflowX: "auto" }
+          : { overflowX: "auto", maxHeight: maxH, overflowY: "auto" }
+      }
+    >
       <table style={{ width: "100%", borderCollapse: "collapse" }}>
-        <thead style={{ position: "sticky", top: 0, background: A.bgCard || A.bg, zIndex: 1 }}>
+        <thead style={fullHeight ? { background: A.bgCard || A.bg } : { position: "sticky", top: 0, background: A.bgCard || A.bg, zIndex: 1 }}>
           <tr>
             {col("flag", "Ticker", "left", "Click to group by flag colour")}
             {col("zvr", "ZVR", "right", "Relative volume at time: today's volume ÷ the stock's average volume by this time of day. 1.00 = normal pace. After hours: the last value from the session")}
@@ -1590,8 +1598,8 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
             {col("offHi", "Off high")}
             {col("rs", "RS")}
             {col("eps", "EPS", "right", EPS_TIP)}
-            <th style={th(A)}>Layer</th>
-            <th style={th(A, "right")}>Act</th>
+            <th style={thCompact()}>Layer</th>
+            <th style={thCompact("right")}>Act</th>
           </tr>
         </thead>
         <tbody>
@@ -1612,24 +1620,24 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
                   boxShadow: hl.boxShadow,
                 }}
               >
-                <td style={td(A)}>
+                <td style={tdCompact()}>
                   <FlagButton t={r.t} A={A} />
                   <span style={{ color: A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span>
                   <TierMark t={r.t} />
                   <EarningsBadge s={stockMap?.[r.t]} />
                 </td>
-                <td style={{ ...td(A, "right"), color: r.zvr >= 1.5 ? A.green : r.zvr >= 1 ? A.text : A.textMuted, fontWeight: r.zvr >= 1.5 ? 700 : 400 }}>{r.zvr == null ? "—" : r.zvr.toFixed(2)}</td>
-                <td style={{ ...td(A, "right"), color: (r.chg ?? 0) >= 0 ? A.green : A.red, fontWeight: 600 }}>{pct(r.chg, 2)}</td>
-                <td style={{ ...td(A, "right"), color: r.thrust == null ? A.textMuted : r.thrust > 0 ? A.green : r.thrust < 0 ? A.red : A.textMuted, fontWeight: r.thrust != null && Math.abs(r.thrust) >= 1.5 ? 700 : 500, fontFamily: MONO }}>{r.thrust != null ? `${r.thrust > 0 ? "+" : ""}${r.thrust.toFixed(1)}` : "—"}</td>
-                <td style={{ ...td(A, "right"), color: (r.fromOpen ?? 0) >= 0 ? A.green : A.red, fontWeight: 700 }}>{pct(r.fromOpen, 2)}</td>
-                <td style={td(A, "right")}>{r.adr == null ? "—" : `${r.adr.toFixed(1)}%`}</td>
-                <td style={td(A, "right")}>{pct(r.offHi)}</td>
-                <td style={{ ...td(A, "right"), color: r.rs >= 90 ? A.green : r.rs >= 70 ? A.yellow : r.rs != null ? A.red : A.textMuted }}>{r.rs ?? "—"}</td>
-                <td title={r.epsTip || ""} style={{ ...td(A, "right"), color: r.eps >= 80 ? A.green : r.eps >= 50 ? A.yellow : r.eps != null ? A.red : A.textMuted }}>{r.eps ?? "—"}{r.epsAcc ? <span style={{ color: A.green, fontSize: 9.5 }}>▲</span> : null}</td>
-                <td style={{ ...td(A), fontSize: 11, maxWidth: 160, overflow: "hidden", textOverflow: "ellipsis" }}>
+                <td style={{ ...tdCompact("right"), color: r.zvr >= 1.5 ? A.green : r.zvr >= 1 ? A.text : A.textMuted, fontWeight: r.zvr >= 1.5 ? 700 : 400 }}>{r.zvr == null ? "—" : r.zvr.toFixed(2)}</td>
+                <td style={{ ...tdCompact("right"), color: (r.chg ?? 0) >= 0 ? A.green : A.red, fontWeight: 600 }}>{pct(r.chg, 2)}</td>
+                <td style={{ ...tdCompact("right"), color: r.thrust == null ? A.textMuted : r.thrust > 0 ? A.green : r.thrust < 0 ? A.red : A.textMuted, fontWeight: r.thrust != null && Math.abs(r.thrust) >= 1.5 ? 700 : 500, fontFamily: MONO }}>{r.thrust != null ? `${r.thrust > 0 ? "+" : ""}${r.thrust.toFixed(1)}` : "—"}</td>
+                <td style={{ ...tdCompact("right"), color: (r.fromOpen ?? 0) >= 0 ? A.green : A.red, fontWeight: 700 }}>{pct(r.fromOpen, 2)}</td>
+                <td style={tdCompact("right")}>{r.adr == null ? "—" : `${r.adr.toFixed(1)}%`}</td>
+                <td style={tdCompact("right")}>{pct(r.offHi)}</td>
+                <td style={{ ...tdCompact("right"), color: r.rs >= 90 ? A.green : r.rs >= 70 ? A.yellow : r.rs != null ? A.red : A.textMuted }}>{r.rs ?? "—"}</td>
+                <td title={r.epsTip || ""} style={{ ...tdCompact("right"), color: r.eps >= 80 ? A.green : r.eps >= 50 ? A.yellow : r.eps != null ? A.red : A.textMuted }}>{r.eps ?? "—"}{r.epsAcc ? <span style={{ color: A.green, fontSize: 9.5 }}>▲</span> : null}</td>
+                <td style={{ ...tdCompact(), fontSize: 11, maxWidth: fullHeight ? 130 : 160, overflow: "hidden", textOverflow: "ellipsis" }}>
                   <LayerLink r={r} A={A} onLayer={onLayer} />
                 </td>
-                <td style={td(A, "right")} onClick={(e) => e.stopPropagation()}>
+                <td style={tdCompact("right")} onClick={(e) => e.stopPropagation()}>
                   <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
                     {setFocus && (
                       <button
@@ -1739,7 +1747,6 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
                   border: `1px solid ${hex}44`,
                   borderLeft: `3px solid ${hex}`,
                   borderRadius: 7,
-                  overflow: "hidden",
                   background: A.bgCard,
                 }}
               >
@@ -1751,6 +1758,7 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
                     padding: "5px 10px",
                     background: `${hex}18`,
                     borderBottom: `1px solid ${hex}33`,
+                    borderRadius: "6px 6px 0 0",
                   }}
                 >
                   <button
@@ -1812,6 +1820,7 @@ export function WatchlistPortfolioTab({
   setPortfolio,
   watchlist = [],
   setWatchlist,
+  fullHeight = false,
 }) {
   const profiles = useJson("/data/rvol_profiles.json");
   const flags = useFlags();
@@ -1945,10 +1954,12 @@ export function WatchlistPortfolioTab({
     return out;
   }, [visibleTickers, quotes, stockMap, tickerLayer, pfSet, wlSet, flags, clock.session, snapOk, snap, profiles, rm, frac, sort]);
 
+  const thC = (align = "left") => ({ ...th(A, align), padding: fullHeight ? "5px 6px" : "6px 7px" });
+  const tdC = (align = "left") => ({ ...td(A, align), padding: fullHeight ? "5px 6px" : "6px 7px", fontSize: fullHeight ? 11.5 : 12 });
   const col = (k, label, align = "right", title) => (
     <th
       key={k}
-      style={{ ...th(A, align), cursor: "pointer", userSelect: "none", color: sort.k === k ? A.text : A.textMuted }}
+      style={{ ...thC(align), cursor: "pointer", userSelect: "none", color: sort.k === k ? A.text : A.textMuted }}
       title={title}
       onClick={() => setSort((p) => ({ k, d: p.k === k ? -p.d : k === "group" ? 1 : -1 }))}
     >
@@ -2103,12 +2114,18 @@ export function WatchlistPortfolioTab({
             : "No holdings or watched stocks yet. Add tickers above or use +PF / +WL in the chart header."}
         </div>
       ) : (
-        <div style={{ overflowX: "auto", maxHeight: 520, overflowY: "auto" }}>
+        <div
+          style={
+            fullHeight
+              ? { overflowX: "auto" }
+              : { overflowX: "auto", maxHeight: 520, overflowY: "auto" }
+          }
+        >
           <table style={{ width: "100%", borderCollapse: "collapse" }}>
-            <thead style={{ position: "sticky", top: 0, background: A.bgCard || A.bg, zIndex: 1 }}>
+            <thead style={fullHeight ? { background: A.bgCard || A.bg } : { position: "sticky", top: 0, background: A.bgCard || A.bg, zIndex: 1 }}>
               <tr>
                 {col("group", "List", "left", "Grouped by Portfolio then Watchlist")}
-                <th style={th(A, "left")}>Ticker</th>
+                <th style={thC("left")}>Ticker</th>
                 {col("zvr", "ZVR", "right", "Relative volume at time vs 10-day intraday volume profile")}
                 {col("chg", "Chg")}
                 {col("fromOpen", "From open")}
@@ -2117,8 +2134,8 @@ export function WatchlistPortfolioTab({
                 {col("offHi", "Off high")}
                 {col("rs", "RS")}
                 {col("eps", "EPS", "right", EPS_TIP)}
-                <th style={th(A)}>Layer</th>
-                <th style={th(A, "right")}>Edit</th>
+                <th style={thC()}>Layer</th>
+                <th style={thC("right")}>Edit</th>
               </tr>
             </thead>
             <tbody>
@@ -2138,7 +2155,7 @@ export function WatchlistPortfolioTab({
                     boxShadow: hl.boxShadow,
                   }}
                 >
-                  <td style={td(A)}>
+                  <td style={tdC()}>
                     <span style={{ display: "inline-flex", gap: 3 }}>
                       {r.inPf && (
                         <span style={{ fontSize: 10, fontWeight: 800, fontFamily: MONO, padding: "1px 4px", borderRadius: 3, background: `${pfColor}22`, color: pfColor, border: `1px solid ${pfColor}66` }}>
@@ -2152,7 +2169,7 @@ export function WatchlistPortfolioTab({
                       )}
                     </span>
                   </td>
-                  <td style={td(A)}>
+                  <td style={tdC()}>
                     <FlagButton t={r.t} A={A} />
                     <span style={{ color: A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span>
                     <TierMark t={r.t} />
@@ -2166,30 +2183,30 @@ export function WatchlistPortfolioTab({
                       </span>
                     )}
                   </td>
-                  <td style={{ ...td(A, "right"), color: r.zvr >= 1.5 ? A.green : r.zvr >= 1 ? A.text : A.textMuted, fontWeight: r.zvr >= 1.5 ? 700 : 400 }}>
+                  <td style={{ ...tdC("right"), color: r.zvr >= 1.5 ? A.green : r.zvr >= 1 ? A.text : A.textMuted, fontWeight: r.zvr >= 1.5 ? 700 : 400 }}>
                     {r.zvr == null ? "—" : r.zvr.toFixed(2)}
                   </td>
-                  <td style={{ ...td(A, "right"), color: (r.chg ?? 0) >= 0 ? A.green : A.red, fontWeight: 600 }}>
+                  <td style={{ ...tdC("right"), color: (r.chg ?? 0) >= 0 ? A.green : A.red, fontWeight: 600 }}>
                     {pct(r.chg, 2)}
                   </td>
-                  <td style={{ ...td(A, "right"), color: (r.fromOpen ?? 0) >= 0 ? A.green : A.red, fontWeight: 700 }}>
+                  <td style={{ ...tdC("right"), color: (r.fromOpen ?? 0) >= 0 ? A.green : A.red, fontWeight: 700 }}>
                     {pct(r.fromOpen, 2)}
                   </td>
-                  <td style={{ ...td(A, "right"), color: r.cr == null ? A.textMuted : r.cr >= 75 ? A.green : r.cr >= 50 ? A.yellow : A.red, fontWeight: 600 }}>
+                  <td style={{ ...tdC("right"), color: r.cr == null ? A.textMuted : r.cr >= 75 ? A.green : r.cr >= 50 ? A.yellow : A.red, fontWeight: 600 }}>
                     {r.cr == null ? "—" : `${r.cr}%`}
                   </td>
-                  <td style={td(A, "right")}>{r.adr == null ? "—" : `${r.adr.toFixed(1)}%`}</td>
-                  <td style={td(A, "right")}>{pct(r.offHi)}</td>
-                  <td style={{ ...td(A, "right"), color: r.rs >= 90 ? A.green : r.rs >= 70 ? A.yellow : r.rs != null ? A.red : A.textMuted }}>
+                  <td style={tdC("right")}>{r.adr == null ? "—" : `${r.adr.toFixed(1)}%`}</td>
+                  <td style={tdC("right")}>{pct(r.offHi)}</td>
+                  <td style={{ ...tdC("right"), color: r.rs >= 90 ? A.green : r.rs >= 70 ? A.yellow : r.rs != null ? A.red : A.textMuted }}>
                     {r.rs ?? "—"}
                   </td>
-                  <td title={r.epsTip || ""} style={{ ...td(A, "right"), color: r.eps >= 80 ? A.green : r.eps >= 50 ? A.yellow : r.eps != null ? A.red : A.textMuted }}>
+                  <td title={r.epsTip || ""} style={{ ...tdC("right"), color: r.eps >= 80 ? A.green : r.eps >= 50 ? A.yellow : r.eps != null ? A.red : A.textMuted }}>
                     {r.eps ?? "—"}{r.epsAcc ? <span style={{ color: A.green, fontSize: 9.5 }}>▲</span> : null}
                   </td>
-                  <td style={{ ...td(A), fontSize: 11, maxWidth: 160, overflow: "hidden", textOverflow: "ellipsis" }}>
+                  <td style={{ ...tdC(), fontSize: 11, maxWidth: fullHeight ? 120 : 160, overflow: "hidden", textOverflow: "ellipsis" }}>
                     <LayerLink r={r} A={A} onLayer={onLayer} />
                   </td>
-                  <td style={td(A, "right")} onClick={(e) => e.stopPropagation()}>
+                  <td style={tdC("right")} onClick={(e) => e.stopPropagation()}>
                     <span style={{ display: "inline-flex", gap: 4, alignItems: "center" }}>
                       <button
                         title={r.inPf ? "Remove from Portfolio" : "Add to Portfolio"}

@@ -486,6 +486,7 @@ function ListsTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer }) 
       setPortfolio={setPortfolio}
       watchlist={watchlist}
       setWatchlist={setWatchlist}
+      fullHeight
     />
   );
 }
@@ -1088,9 +1089,9 @@ function JournalTab({ A, onTicker, chartTicker }) {
           No closed trades in this view yet. Import a Schwab Realized Gain/Loss CSV above to compute Minervini post-analysis KPIs.
         </div>
       ) : (
-        <div style={{ overflowX: "auto", maxHeight: 420, overflowY: "auto" }}>
+        <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse" }}>
-            <thead style={{ position: "sticky", top: 0, background: A.bgCard, zIndex: 1 }}>
+            <thead style={{ background: A.bgCard }}>
               <tr>
                 <th style={th(A, "left")}>Closed</th>
                 <th style={th(A, "left")}>Ticker</th>
@@ -1182,9 +1183,17 @@ function JournalTab({ A, onTicker, chartTicker }) {
   );
 }
 
-// ── Main Slide-Over Drawer ───────────────────────────────────────────────────
+// ── Main Slide-Down Left-Column Panel (or Slide-Over Drawer fallback) ────────
+if (typeof document !== "undefined" && !document.getElementById("tp-cockpit-anim-css")) {
+  const st = document.createElement("style");
+  st.id = "tp-cockpit-anim-css";
+  st.textContent = `@keyframes tpCockpitSlideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }`;
+  document.head.appendChild(st);
+}
+
 export function FocusCockpitDrawer({
   open = false,
+  inline = false,
   onClose,
   initialTab = "focus",
   ARIA: AriaProp,
@@ -1255,6 +1264,163 @@ export function FocusCockpitDrawer({
     { id: "journal", label: "Journal", count: allTrades.length, accent: A.blue },
   ];
 
+  const headerEl = (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: 8,
+        padding: "10px 14px",
+        borderBottom: `1px solid ${A.border}`,
+        background: A.bgCardGlass || A.bgCard,
+        borderRadius: inline ? "9px 9px 0 0" : 0,
+        flexShrink: 0,
+        flexWrap: "wrap",
+      }}
+    >
+      <span style={{ fontSize: 13, fontWeight: 800, letterSpacing: "-0.01em", color: A.text, marginRight: 6 }}>
+        ⚡ Cockpit
+      </span>
+      <div style={{ display: "inline-flex", alignItems: "center", gap: 5, flexWrap: "wrap" }}>
+        {tabs.map((t) => {
+          const on = tab === t.id;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setTab(t.id)}
+              title={t.flagDots && flagCounts.total > 0
+                ? `Flagged tickers — Red ${flagCounts.red} · Blue ${flagCounts.blue} · Gold ${flagCounts.gold}`
+                : undefined}
+              style={{
+                background: on ? `${t.accent}1f` : "transparent",
+                border: `1px solid ${on ? t.accent : A.border}`,
+                color: on ? t.accent : A.textDim,
+                borderRadius: 6,
+                padding: "4px 10px",
+                fontSize: 11.5,
+                fontWeight: on ? 800 : 600,
+                cursor: "pointer",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 5,
+              }}
+            >
+              <span>{t.label}</span>
+              {t.flagDots && flagCounts.total > 0 ? (
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontFamily: MONO, fontSize: 10 }}>
+                  {FLAG_ORDER.map((c) => flagCounts[c] > 0 ? (
+                    <span key={c} style={{ display: "inline-flex", alignItems: "center", gap: 2, color: flagHex(c, A), fontWeight: 700 }}>
+                      <span style={{ width: 6, height: 6, borderRadius: "50%", background: flagHex(c, A) }} />
+                      {flagCounts[c]}
+                    </span>
+                  ) : null)}
+                </span>
+              ) : (
+                <span style={{ fontFamily: MONO, fontSize: 10, opacity: 0.85 }}>{t.count}</span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+      <button
+        type="button"
+        onClick={() => onClose?.()}
+        aria-label="Close cockpit"
+        title="Collapse Cockpit (Esc)"
+        style={{
+          marginLeft: "auto",
+          background: "transparent",
+          border: `1px solid ${A.border}`,
+          color: A.textMuted,
+          borderRadius: 6,
+          padding: "3px 8px",
+          fontSize: 12,
+          cursor: "pointer",
+        }}
+      >
+        ✕
+      </button>
+    </div>
+  );
+
+  const bodyEl = (
+    <div style={inline ? { padding: "12px 14px 18px" } : { flex: 1, overflowY: "auto", padding: "12px 14px 44px" }}>
+      {tab === "focus" && (
+        <FocusTab
+          A={A}
+          stockMap={stockMap}
+          onTicker={onTicker}
+          chartTicker={chartTicker}
+          active={open && tab === "focus"}
+        />
+      )}
+      {tab === "flagged" && (
+        <div>
+          <div style={{ fontSize: 10.5, color: A.textMuted, marginBottom: 8, fontFamily: MONO }}>
+            Review by color or all · ↑/↓ or j/k steps through rows · 1 Red · 2 Gold · 3 Blue · 0 Clear
+          </div>
+          <FlaggedTab
+            A={A}
+            stockMap={stockMap}
+            tickerLayer={tickerLayer}
+            onTicker={onTicker}
+            chartTicker={chartTicker}
+            onLayer={onLayer}
+            focus={focus}
+            setFocus={setFocus}
+            fullHeight
+          />
+        </div>
+      )}
+      {tab === "lists" && (
+        <ListsTab
+          A={A}
+          stockMap={stockMap}
+          tickerLayer={tickerLayer}
+          onTicker={onTicker}
+          chartTicker={chartTicker}
+          onLayer={onLayer}
+        />
+      )}
+      {tab === "alerts" && (
+        <AlertsTab
+          A={A}
+          stockMap={stockMap}
+          onTicker={onTicker}
+          chartTicker={chartTicker}
+          active={open && tab === "alerts"}
+        />
+      )}
+      {tab === "journal" && (
+        <JournalTab A={A} onTicker={onTicker} chartTicker={chartTicker} />
+      )}
+    </div>
+  );
+
+  if (inline) {
+    return (
+      <section
+        ref={drawerRef}
+        aria-label="Focus Execution Cockpit"
+        style={{
+          width: "100%",
+          marginBottom: 14,
+          background: A.bgCard,
+          color: A.text,
+          border: `1px solid ${A.borderLight || A.border}`,
+          borderTop: `2px solid ${A.cyan}`,
+          borderRadius: 10,
+          boxShadow: A.shadow || "0 6px 24px rgba(0, 0, 0, 0.3)",
+          animation: "tpCockpitSlideDown 170ms ease-out",
+        }}
+      >
+        {headerEl}
+        {bodyEl}
+      </section>
+    );
+  }
+
   return (
     <div
       role="dialog"
@@ -1274,7 +1440,7 @@ export function FocusCockpitDrawer({
         ref={drawerRef}
         onClick={(e) => e.stopPropagation()}
         style={{
-          width: "min(760px, 96vw)",
+          width: "min(980px, 96vw)",
           height: "100vh",
           background: A.bgCard,
           color: A.text,
@@ -1285,134 +1451,8 @@ export function FocusCockpitDrawer({
           overflow: "hidden",
         }}
       >
-        {/* Header + 5 crisp tabs */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 8,
-            padding: "10px 14px",
-            borderBottom: `1px solid ${A.border}`,
-            background: A.bgCardGlass || A.bgCard,
-            flexShrink: 0,
-            flexWrap: "wrap",
-          }}
-        >
-          <span style={{ fontSize: 13, fontWeight: 800, letterSpacing: "-0.01em", color: A.text, marginRight: 6 }}>
-            Cockpit
-          </span>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 5, flexWrap: "wrap" }}>
-            {tabs.map((t) => {
-              const on = tab === t.id;
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => setTab(t.id)}
-                  title={t.flagDots && flagCounts.total > 0
-                    ? `Flagged tickers — Red ${flagCounts.red} · Blue ${flagCounts.blue} · Gold ${flagCounts.gold}`
-                    : undefined}
-                  style={{
-                    background: on ? `${t.accent}1f` : "transparent",
-                    border: `1px solid ${on ? t.accent : A.border}`,
-                    color: on ? t.accent : A.textDim,
-                    borderRadius: 6,
-                    padding: "4px 10px",
-                    fontSize: 11.5,
-                    fontWeight: on ? 800 : 600,
-                    cursor: "pointer",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 5,
-                  }}
-                >
-                  <span>{t.label}</span>
-                  {t.flagDots && flagCounts.total > 0 ? (
-                    <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontFamily: MONO, fontSize: 10 }}>
-                      {FLAG_ORDER.map((c) => flagCounts[c] > 0 ? (
-                        <span key={c} style={{ display: "inline-flex", alignItems: "center", gap: 2, color: flagHex(c, A), fontWeight: 700 }}>
-                          <span style={{ width: 6, height: 6, borderRadius: "50%", background: flagHex(c, A) }} />
-                          {flagCounts[c]}
-                        </span>
-                      ) : null)}
-                    </span>
-                  ) : (
-                    <span style={{ fontFamily: MONO, fontSize: 10, opacity: 0.85 }}>{t.count}</span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-          <button
-            type="button"
-            onClick={() => onClose?.()}
-            aria-label="Close cockpit drawer"
-            style={{
-              marginLeft: "auto",
-              background: "transparent",
-              border: `1px solid ${A.border}`,
-              color: A.textMuted,
-              borderRadius: 6,
-              padding: "3px 8px",
-              fontSize: 12,
-              cursor: "pointer",
-            }}
-          >
-            ✕
-          </button>
-        </div>
-
-        {/* Scrollable body */}
-        <div style={{ flex: 1, overflowY: "auto", padding: "12px 14px" }}>
-          {tab === "focus" && (
-            <FocusTab
-              A={A}
-              stockMap={stockMap}
-              onTicker={onTicker}
-              chartTicker={chartTicker}
-              active={open && tab === "focus"}
-            />
-          )}
-          {tab === "flagged" && (
-            <div>
-              <div style={{ fontSize: 10.5, color: A.textMuted, marginBottom: 8, fontFamily: MONO }}>
-                Review by color or all · ↑/↓ or j/k steps through rows · 1 Red · 2 Gold · 3 Blue · 0 Clear
-              </div>
-              <FlaggedTab
-                A={A}
-                stockMap={stockMap}
-                tickerLayer={tickerLayer}
-                onTicker={onTicker}
-                chartTicker={chartTicker}
-                onLayer={onLayer}
-                focus={focus}
-                setFocus={setFocus}
-              />
-            </div>
-          )}
-          {tab === "lists" && (
-            <ListsTab
-              A={A}
-              stockMap={stockMap}
-              tickerLayer={tickerLayer}
-              onTicker={onTicker}
-              chartTicker={chartTicker}
-              onLayer={onLayer}
-            />
-          )}
-          {tab === "alerts" && (
-            <AlertsTab
-              A={A}
-              stockMap={stockMap}
-              onTicker={onTicker}
-              chartTicker={chartTicker}
-              active={open && tab === "alerts"}
-            />
-          )}
-          {tab === "journal" && (
-            <JournalTab A={A} onTicker={onTicker} chartTicker={chartTicker} />
-          )}
-        </div>
+        {headerEl}
+        {bodyEl}
       </div>
     </div>
   );

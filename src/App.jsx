@@ -2,7 +2,7 @@
 // ThemePulse — Aria Trading Dashboard (Vercel-hosted)
 // ════════════════════════════════════════════════════════════════════════════
 
-import { lazy, Suspense, useEffect, useState, useMemo, useCallback } from "react";
+import { useEffect, useState, useMemo, useCallback } from "react";
 import { ARIA_DARK, ARIA_LIGHT, FONT_SANS, FONT_MONO } from "./styles.js";
 import { isPipelineStale } from "./utils.js";
 import LeadershipView, { LEAD_INDEXES } from "./LeadershipView.jsx";
@@ -16,8 +16,6 @@ import { AuthGate, LockButton } from "./components/AuthGate.jsx";
 import { ChartPanelInline } from "./components/ChartPanelInline.jsx";
 import { CommandPalette } from "./components/CommandPalette.jsx";
 import { useTradeAlerts, AlertsBell } from "./components/TradeAlerts.jsx";
-
-const FocusCockpitDrawer = lazy(() => import("./lead/FocusCockpitDrawer.jsx"));
 
 // One-time cleanup: preferences saved by the retired Dash tab (Scan Watch,
 // rotation board, chain table, earnings calendar). Nothing reads them now.
@@ -270,6 +268,7 @@ function AppMain() {
   const openCockpit = useCallback((tab = "focus") => {
     setCockpitTab(tab);
     setCockpitOpen(true);
+    try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch {}
   }, []);
 
   const handlePaletteTicker = useCallback((ticker) => {
@@ -467,19 +466,6 @@ function AppMain() {
         actions={paletteActions}
         onSelectTicker={handlePaletteTicker}
       />
-      {cockpitOpen && (
-        <Suspense fallback={null}>
-          <FocusCockpitDrawer
-            open={cockpitOpen}
-            initialTab={cockpitTab}
-            onClose={() => setCockpitOpen(false)}
-            ARIA={ARIA}
-            stockMap={stockMap}
-            onTicker={handleTickerClick}
-            chartTicker={chartTicker}
-          />
-        </Suspense>
-      )}
       {/* Topbar */}
       <div
         className="tp-topbar"
@@ -532,8 +518,9 @@ function AppMain() {
           ))}
           <button
             onClick={() => {
-              if (!cockpitOpen && focusList.length === 0 && flagCounts.total > 0) {
-                setCockpitTab("flagged");
+              if (!cockpitOpen) {
+                if (focusList.length === 0 && flagCounts.total > 0) setCockpitTab("flagged");
+                try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch {}
               }
               setCockpitOpen((v) => !v);
             }}
@@ -724,6 +711,9 @@ function AppMain() {
             setPortfolio={setPortfolio}
             watchlist={watchlist}
             setWatchlist={setWatchlist}
+            cockpitOpen={cockpitOpen}
+            cockpitTab={cockpitTab}
+            onCloseCockpit={() => setCockpitOpen(false)}
             chartSlot={
               <ChartPanelInline
                 ticker={chartTicker}

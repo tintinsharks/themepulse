@@ -58,6 +58,7 @@ const QqqPanel = lazyWithReload(() => import("./lead/QqqPanel.jsx"));
 const ScannerPanel = lazyWithReload(() => import("./lead/Scanner.jsx"));
 const OptionsPanel = lazyWithReload(() => import("./lead/OptionsPanel.jsx"));
 const EarningsCalendarPanel = lazyWithReload(() => import("./lead/EarningsCalendarPanel.jsx"));
+const FocusCockpitDrawer = lazyWithReload(() => import("./lead/FocusCockpitDrawer.jsx"));
 
 const SPLIT_STORAGE_KEY = "tp-split-pct";
 const SPLIT_MIN = 38;
@@ -92,6 +93,9 @@ export default function LeadershipView({
   setPortfolio,
   watchlist = [],
   setWatchlist,
+  cockpitOpen = false,
+  cockpitTab = "focus",
+  onCloseCockpit,
 }) {
   const rot = useJson("/data/rs_rotation.json");
   const hist = useJson("/data/rank_history.json");
@@ -698,7 +702,7 @@ export default function LeadershipView({
             .tp-hide-sm { display: none; }
           }
         `}</style>
-        {Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen) && (
+        {Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen || cockpitOpen) && (
           <div
             className="tp-split-presets"
             style={{
@@ -778,19 +782,35 @@ export default function LeadershipView({
           ref={splitRowRef}
           style={{
             display: "flex",
-            gap: Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen) ? 0 : 10,
+            gap: Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen || cockpitOpen) ? 0 : 10,
             alignItems: "flex-start",
           }}
           className="tp-lead-row"
         >
           <div
             style={{
-              flex: Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen) ? `0 0 calc(${splitPct}% - 6px)` : "1 1 auto",
+              flex: Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen || cockpitOpen) ? `0 0 calc(${splitPct}% - 6px)` : "1 1 auto",
               minWidth: 0,
               pointerEvents: draggingSplit ? "none" : undefined,
             }}
             ref={stocksRef}
           >
+            {cockpitOpen && (
+              <Suspense fallback={null}>
+                <FocusCockpitDrawer
+                  open={cockpitOpen}
+                  inline
+                  initialTab={cockpitTab}
+                  onClose={onCloseCockpit}
+                  ARIA={A}
+                  stockMap={stockMapX}
+                  tickerLayer={tickerLayer}
+                  onTicker={onTickerClick}
+                  chartTicker={chartTicker}
+                  onLayer={layerOfTicker}
+                />
+              </Suspense>
+            )}
             {shownLayer && (
               <Card
                 A={A}
@@ -907,7 +927,7 @@ export default function LeadershipView({
               />
             )}
           </div>
-          {Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen) && (
+          {Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen || cockpitOpen) && (
             <div
               role="separator"
               aria-orientation="vertical"
@@ -926,7 +946,7 @@ export default function LeadershipView({
               <span className="tp-split-rail" />
             </div>
           )}
-          {Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen) && mobileChartOpen && (
+          {Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen || cockpitOpen) && mobileChartOpen && (
             <div
               className="tp-mobile-drawer-backdrop"
               onClick={() => setMobileChartOpen(false)}
@@ -940,7 +960,7 @@ export default function LeadershipView({
               }}
             />
           )}
-          {Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen) && (
+          {Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen || cockpitOpen) && (
             <div
               style={{
                 flex: `0 0 calc(${100 - splitPct}% - 6px)`,
