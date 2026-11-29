@@ -1,4 +1,5 @@
 import crypto from "crypto";
+import { applyCors } from "./_lib/cors.js";
 
 function safeEqual(a, b) {
   if (typeof a !== "string" || typeof b !== "string") return false;
@@ -55,25 +56,25 @@ function requireAuth(req, res) {
   return true;
 }
 
-const ALLOWED_ORIGINS = new Set([
-  "https://themepulse.vercel.app",
-  "http://localhost:5173",
-  "http://localhost:4173",
-]);
-
 export default async function handler(req, res) {
-  const origin = req.headers?.origin;
-  if (origin && ALLOWED_ORIGINS.has(origin)) {
-    res.setHeader("Access-Control-Allow-Origin", origin);
-    res.setHeader("Vary", "Origin");
-  }
-  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  applyCors(req, res, { methods: "GET, POST, OPTIONS" });
   res.setHeader("Cache-Control", "private, no-store");
   if (req.method === "OPTIONS") return res.status(200).end();
 
   if (req.method === "GET") {
     const configured = Boolean(process.env.TP_PIN && getSecret());
+    if (req.query?.health === "1" || req.query?.health === "true") {
+      return res.status(200).json({
+        ok: true,
+        configured,
+        redisConfigured: Boolean(
+          process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
+        ),
+        fmpConfigured: Boolean(process.env.FMP_API_KEY),
+        geminiConfigured: Boolean((process.env.GEMINI_API_KEY || "").trim()),
+        nodeVersion: process.version,
+      });
+    }
     const authenticated = configured && verifyToken(extractBearer(req));
     return res.status(200).json({ ok: true, configured, authenticated });
   }

@@ -5,6 +5,8 @@
 //   GET /api/earnings?from=YYYY-MM-DD&to=YYYY-MM-DD  → earnings calendar for date range
 
 import { requireAuth } from "./auth.js";
+import { applyCors } from "./_lib/cors.js";
+import { createLruCache } from "./_lib/yahoo.js";
 //
 // Single-ticker response:
 //   { ticker, next: { date, timing, days_until, eps_estimate, revenue_estimate },
@@ -22,39 +24,53 @@ const FMP_BASE = "https://financialmodelingprep.com/stable";
 
 // ── shared helpers ────────────────────────────────────────────────────────────
 
-const fetchJson = async (url, timeoutMs = 8000) => {
+const fetchJsonDetailed = async (url, timeoutMs = 8000) => {
   try {
     const r = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
-    if (!r.ok) return null;
-    return await r.json();
-  } catch {
-    return null;
+    if (!r.ok) return { ok: false, data: null, error: `HTTP ${r.status}` };
+    const data = await r.json();
+    return { ok: true, data, error: null };
+  } catch (err) {
+    return { ok: false, data: null, error: err?.message || "fetch_failed" };
   }
 };
 
-// ── per-function caches (module-level, reused across warm invocations) ────────
+// ── per-function bounded LRU caches (reused across warm invocations) ─────────
 
-// Single-ticker: 4h TTL
-const _tickerCache = new Map();
+// Single-ticker: max 500 entries, 4h TTL (1m TTL when partial warnings present)
+const _tickerCache = createLruCache(500);
 const TICKER_CACHE_MS = 4 * 60 * 60 * 1000;
+const PARTIAL_CACHE_MS = 60 * 1000;
 
-// Date-range: 1h TTL
-const _weekCache = new Map();
+// Date-range: max 30 entries, 1h TTL
+const _weekCache = createLruCache(30);
 const WEEK_CACHE_MS = 60 * 60 * 1000;
+
+export function _resetEarningsCache() {
+  _tickerCache.clear();
+  _weekCache.clear();
+}
+
+export function _getEarningsCacheStats() {
+  return {
+    tickerSize: _tickerCache.size,
+    tickerMax: _tickerCache.maxEntries,
+    weekSize: _weekCache.size,
+    weekMax: _weekCache.maxEntries,
+  };
+}
 
 // ── main handler ──────────────────────────────────────────────────────────────
 
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  applyCors(req, res, { methods: "GET, OPTIONS" });
   if (req.method === "OPTIONS") return res.status(200).end();
   if (!requireAuth(req, res)) return;
 
   const fmpKey = process.env.FMP_API_KEY;
   if (!fmpKey) return res.status(500).json({ error: "FMP_API_KEY not configured" });
 
-  const { ticker: tickerRaw, from, to } = req.query;
+  const { ticker: tickerRaw, from, to } = req.query || {};
 
   // ── Route: date range calendar ──────────────────────────────────────────────
   if (from || to) {
@@ -65,15 +81,20 @@ export default async function handler(req, res) {
 
     const cacheKey = `${from}_${to}`;
     const cached = _weekCache.get(cacheKey);
-    if (cached && cached.expiry > Date.now()) return res.status(200).json(cached.data);
+    if (cached) return res.status(200).json(cached);
 
     const url = `${FMP_BASE}/earnings-calendar?from=${from}&to=${to}&apikey=${fmpKey}`;
-    const raw = await fetchJson(url);
-    if (!Array.isArray(raw)) {
-      return res.status(502).json({ error: "FMP earnings-calendar returned no data", from, to });
+    const calRes = await fetchJsonDetailed(url);
+    if (!calRes.ok || !Array.isArray(calRes.data)) {
+      return res.status(502).json({
+        error: "FMP earnings-calendar returned no data",
+        detail: calRes.error || "invalid_payload",
+        from,
+        to,
+      });
     }
 
-    const events = raw
+    const events = calRes.data
       .filter((e) => e?.symbol && e?.date)
       .map((e) => ({
         ticker: e.symbol.toUpperCase(),
@@ -94,7 +115,7 @@ export default async function handler(req, res) {
     });
 
     const data = { from, to, events: dedup, count: dedup.length };
-    _weekCache.set(cacheKey, { expiry: Date.now() + WEEK_CACHE_MS, data });
+    _weekCache.set(cacheKey, data, WEEK_CACHE_MS);
     return res.status(200).json(data);
   }
 
@@ -107,19 +128,32 @@ export default async function handler(req, res) {
   }
 
   const cached = _tickerCache.get(ticker);
-  if (cached && cached.expiry > Date.now()) return res.status(200).json(cached.data);
+  if (cached) return res.status(200).json(cached);
 
   // /stable/earnings has actual + estimated EPS AND revenue per announcement
   // date (the old earnings-surprises endpoint 404s on this key). EOD closes
   // around each date give the price reactions.
   const eodFrom = new Date(Date.now() - 3.2 * 365 * 86400000).toISOString().split("T")[0];
-  const [earnings, calendar, newsRaw, eodRaw, incomeRaw] = await Promise.all([
-    fetchJson(`${FMP_BASE}/earnings?symbol=${ticker}&limit=16&apikey=${fmpKey}`),
-    fetchJson(`${FMP_BASE}/earnings-calendar?symbol=${ticker}&apikey=${fmpKey}`),
-    fetchJson(`${FMP_BASE}/news/stock?symbols=${ticker}&page=0&limit=10&apikey=${fmpKey}`),
-    fetchJson(`${FMP_BASE}/historical-price-eod/full?symbol=${ticker}&from=${eodFrom}&apikey=${fmpKey}`),
-    fetchJson(`${FMP_BASE}/income-statement?symbol=${ticker}&period=quarter&limit=16&apikey=${fmpKey}`),
+  const [earningsRes, calendarRes, newsRes, eodRes, incomeRes] = await Promise.all([
+    fetchJsonDetailed(`${FMP_BASE}/earnings?symbol=${ticker}&limit=16&apikey=${fmpKey}`),
+    fetchJsonDetailed(`${FMP_BASE}/earnings-calendar?symbol=${ticker}&apikey=${fmpKey}`),
+    fetchJsonDetailed(`${FMP_BASE}/news/stock?symbols=${ticker}&page=0&limit=10&apikey=${fmpKey}`),
+    fetchJsonDetailed(`${FMP_BASE}/historical-price-eod/full?symbol=${ticker}&from=${eodFrom}&apikey=${fmpKey}`),
+    fetchJsonDetailed(`${FMP_BASE}/income-statement?symbol=${ticker}&period=quarter&limit=16&apikey=${fmpKey}`),
   ]);
+
+  const warnings = [];
+  if (!earningsRes.ok) warnings.push(`earnings: ${earningsRes.error}`);
+  if (!calendarRes.ok) warnings.push(`calendar: ${calendarRes.error}`);
+  if (!newsRes.ok) warnings.push(`news: ${newsRes.error}`);
+  if (!eodRes.ok) warnings.push(`eod: ${eodRes.error}`);
+  if (!incomeRes.ok) warnings.push(`income: ${incomeRes.error}`);
+
+  const earnings = earningsRes.data;
+  const calendar = calendarRes.data;
+  const newsRaw = newsRes.data;
+  const eodRaw = eodRes.data;
+  const incomeRaw = incomeRes.data;
 
   // Quarterly net profit margin, matched to each report by fiscal-period end
   // (income-statement dates are quarter ends, ~4-8 weeks before the report).
@@ -246,7 +280,7 @@ export default async function handler(req, res) {
       }))
     : [];
 
-  const data = { ticker, next, history, news };
-  _tickerCache.set(ticker, { expiry: Date.now() + TICKER_CACHE_MS, data });
+  const data = { ticker, next, history, news, warnings };
+  _tickerCache.set(ticker, data, warnings.length ? PARTIAL_CACHE_MS : TICKER_CACHE_MS);
   return res.status(200).json(data);
 }

@@ -90,11 +90,17 @@ function loadCachedState() {
   return emptyServerState();
 }
 
+const INTERNAL_SYNC_SOURCE = "useUserData";
+
 function saveCachedState(state) {
   try {
     localStorage.setItem(SERVER_STATE_KEY, JSON.stringify(state));
     localStorage.setItem(CUSTOM_ALERTS_KEY, JSON.stringify(state.customAlerts || []));
-    window.dispatchEvent(new CustomEvent("tp-server-state-changed"));
+    window.dispatchEvent(
+      new CustomEvent("tp-server-state-changed", {
+        detail: { source: INTERNAL_SYNC_SOURCE, state },
+      })
+    );
     window.dispatchEvent(new CustomEvent("tp-custom-alerts", { detail: state.customAlerts || [] }));
   } catch {}
 }
@@ -326,22 +332,47 @@ export function _pullFromServer() {
   return _pullPromise;
 }
 
+let _syncListenersBound = false;
+
+function _onWindowStorage(e) {
+  // Ignore unrelated localStorage writes from other tabs.
+  if (e?.key != null && e.key !== SERVER_STATE_KEY && e.key !== CUSTOM_ALERTS_KEY) return;
+  _moduleState = loadCachedState();
+  _notify();
+}
+
+function _onServerStateChanged(e) {
+  // Same-tab mutations from saveCachedState already updated _moduleState and
+  // call _notify() directly — skip redundant localStorage JSON re-parsing.
+  if (e?.detail?.source === INTERNAL_SYNC_SOURCE) return;
+  _moduleState = loadCachedState();
+  _notify();
+}
+
+function _bindSyncListeners() {
+  if (_syncListenersBound || typeof window === "undefined") return;
+  window.addEventListener("storage", _onWindowStorage);
+  window.addEventListener("tp-server-state-changed", _onServerStateChanged);
+  _syncListenersBound = true;
+}
+
+function _unbindSyncListeners() {
+  if (!_syncListenersBound || _moduleSubs.size > 0 || typeof window === "undefined") return;
+  window.removeEventListener("storage", _onWindowStorage);
+  window.removeEventListener("tp-server-state-changed", _onServerStateChanged);
+  _syncListenersBound = false;
+}
+
 export function useServerState() {
   const [state, setStateLocal] = useState(_getState);
   useEffect(() => {
     _moduleSubs.add(setStateLocal);
+    _bindSyncListeners();
     // Pull once per page-load (module-scoped promise dedupes).
     _pullFromServer();
-    const onStorage = () => {
-      _moduleState = loadCachedState();
-      setStateLocal(_moduleState);
-    };
-    window.addEventListener("storage", onStorage);
-    window.addEventListener("tp-server-state-changed", onStorage);
     return () => {
       _moduleSubs.delete(setStateLocal);
-      window.removeEventListener("storage", onStorage);
-      window.removeEventListener("tp-server-state-changed", onStorage);
+      _unbindSyncListeners();
     };
   }, []);
   return state;

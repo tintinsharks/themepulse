@@ -105,6 +105,334 @@ export function hvFromAdr(adr20) {
   return Math.round(((adr20 / 100) * Math.sqrt(252) / 1.35) * 1000) / 1000;
 }
 
+// ── Yang-Zhang Realized Volatility Estimator (Annualized %) ──────────────────
+// Combines overnight (close-to-open), open-to-close, and Rogers-Satchell intraday
+// range variance (Yang & Zhang 2000). Returns annualized volatility in `%` (e.g.
+// 34.5 for 34.5%), or `null` when insufficient valid OHLC bars are provided so
+// callers can fall back cleanly to `hvFromAdr(adr20)` (ADR20 / 1.35).
+export function computeYangZhangHv20(bars, { window = 20, annualize = 252 } = {}) {
+  if (!Array.isArray(bars)) return null;
+  const n = Math.floor(Number(window));
+  const ann = Number(annualize);
+  if (!(Number.isFinite(n) && n >= 2 && Number.isFinite(ann) && ann > 0)) return null;
+
+  const valid = [];
+  for (const b of bars) {
+    if (!b || typeof b !== "object") continue;
+    const o = Number(b.open ?? b.o);
+    const h = Number(b.high ?? b.h);
+    const l = Number(b.low ?? b.l);
+    const c = Number(b.close ?? b.c);
+    if (!(Number.isFinite(o) && Number.isFinite(h) && Number.isFinite(l) && Number.isFinite(c))) continue;
+    if (!(o > 0 && h > 0 && l > 0 && c > 0)) continue;
+    valid.push({
+      o,
+      h: Math.max(h, o, c),
+      l: Math.min(l, o, c),
+      c,
+    });
+  }
+
+  // Need n + 1 bars to compute n overnight returns ln(O_i / C_{i-1})
+  if (valid.length < n + 1) return null;
+  const slice = valid.slice(-(n + 1));
+
+  const roList = new Array(n);
+  const rcList = new Array(n);
+  let sumO = 0;
+  let sumC = 0;
+  let sumRs = 0;
+
+  for (let i = 1; i <= n; i++) {
+    const prevC = slice[i - 1].c;
+    const { o, h, l, c } = slice[i];
+    const ro = Math.log(o / prevC);
+    const rc = Math.log(c / o);
+    const u = Math.log(h / o);
+    const d = Math.log(l / o);
+    const rs = u * (u - rc) + d * (d - rc);
+
+    roList[i - 1] = ro;
+    rcList[i - 1] = rc;
+    sumO += ro;
+    sumC += rc;
+    sumRs += rs;
+  }
+
+  const meanO = sumO / n;
+  const meanC = sumC / n;
+  let sqO = 0;
+  let sqC = 0;
+  for (let i = 0; i < n; i++) {
+    const do_ = roList[i] - meanO;
+    const dc_ = rcList[i] - meanC;
+    sqO += do_ * do_;
+    sqC += dc_ * dc_;
+  }
+
+  const varO = sqO / (n - 1);
+  const varC = sqC / (n - 1);
+  const varRs = sumRs / n;
+  const k = 0.34 / (1.34 + (n + 1) / (n - 1));
+  const varYz = Math.max(0, varO + k * varC + (1 - k) * varRs);
+  const hvPct = Math.sqrt(varYz * ann) * 100;
+
+  return Math.round(hvPct * 100) / 100;
+}
+
+// ── Signed Option Flow Estimator (Lee-Ready Quote Rule) ──────────────────────
+// Classifies trade aggressor side ("BUY_ASK" | "SELL_BID" | "MID" | "UNKNOWN")
+// using `last` (falling back to `mark`) relative to the bid/ask spread, returning
+// signed volume and Vol/OI ratio instead of treating all volume as bullish buys.
+export function estimateSignedFlow(contract) {
+  if (!contract || typeof contract !== "object") {
+    return {
+      direction: "UNKNOWN",
+      signedVol: 0,
+      volOiRatio: null,
+      netSentiment: "NEUTRAL",
+      spreadPos: null,
+      mid: null,
+    };
+  }
+
+  const rawVol = Number(contract.vol ?? contract.volume ?? 0);
+  const rawOi = Number(contract.oi ?? contract.openInterest ?? 0);
+  const vol = Number.isFinite(rawVol) && rawVol > 0 ? rawVol : 0;
+  const oi = Number.isFinite(rawOi) && rawOi > 0 ? rawOi : 0;
+  const volOiRatio = oi > 0 ? Math.round((vol / oi) * 100) / 100 : null;
+
+  const bid = Number(contract.bid);
+  const ask = Number(contract.ask);
+  const last = Number(contract.last);
+  const mark = Number(contract.mark);
+  const price = Number.isFinite(last) && last > 0
+    ? last
+    : (Number.isFinite(mark) && mark > 0 ? mark : null);
+
+  let direction = "UNKNOWN";
+  let signedVol = 0;
+  let spreadPos = null;
+  let mid = null;
+
+  if (Number.isFinite(bid) && bid >= 0 && Number.isFinite(ask) && ask > 0 && ask >= bid && price != null) {
+    mid = Math.round(((bid + ask) / 2) * 100) / 100;
+    const spread = ask - bid;
+    if (spread > 0) {
+      const pos = (price - bid) / spread;
+      spreadPos = Math.round(pos * 1000) / 1000;
+      if (pos >= 0.65) {
+        direction = "BUY_ASK";
+        signedVol = vol;
+      } else if (pos <= 0.35) {
+        direction = "SELL_BID";
+        signedVol = vol > 0 ? -vol : 0;
+      } else {
+        direction = "MID";
+        signedVol = 0;
+      }
+    } else {
+      // Locked quote (bid === ask)
+      if (price > ask) {
+        direction = "BUY_ASK";
+        signedVol = vol;
+        spreadPos = 1;
+      } else if (price < bid) {
+        direction = "SELL_BID";
+        signedVol = vol > 0 ? -vol : 0;
+        spreadPos = 0;
+      } else {
+        direction = "MID";
+        signedVol = 0;
+        spreadPos = 0.5;
+      }
+    }
+  }
+
+  const rawType = String(contract.type ?? contract.optionType ?? "").toLowerCase();
+  const isCall = rawType === "call" || rawType === "c";
+  const isPut = rawType === "put" || rawType === "p";
+  let netSentiment = "NEUTRAL";
+  if (direction === "BUY_ASK") {
+    netSentiment = isCall ? "BULLISH" : isPut ? "BEARISH" : "NEUTRAL";
+  } else if (direction === "SELL_BID") {
+    netSentiment = isCall ? "BEARISH" : isPut ? "BULLISH" : "NEUTRAL";
+  }
+
+  return {
+    direction,
+    signedVol,
+    volOiRatio,
+    netSentiment,
+    spreadPos,
+    mid,
+  };
+}
+
+// ── Multi-Expiry Net Dealer GEX Aggregator ───────────────────────────────────
+// Aggregates dealer gamma exposure (+Call GEX, -Put GEX in $ per 1% spot move)
+// across near + next expirations. Accepts either a flat list of option contracts
+// (with `expDate`/`expiration` & `type`) or an array of chain objects
+// (`{ date, dte, calls, puts }`) or a single chain object.
+export function computeMultiExpiryGex(contracts, spot) {
+  if (!contracts || !(typeof spot === "number" && Number.isFinite(spot) && spot > 0)) {
+    return null;
+  }
+
+  const normalized = [];
+  const pushContract = (c, fallbackType = null, fallbackExp = "", fallbackDte = null) => {
+    if (!c || typeof c !== "object") return;
+    const strike = Number(c.strike);
+    if (!(Number.isFinite(strike) && strike > 0)) return;
+
+    const rawType = String(c.type ?? c.optionType ?? c.side ?? fallbackType ?? "").toLowerCase();
+    let isCall = null;
+    if (rawType === "call" || rawType === "c") isCall = true;
+    else if (rawType === "put" || rawType === "p") isCall = false;
+    if (isCall == null) return;
+
+    const oi = Number(c.oi ?? c.openInterest ?? 0);
+    if (!(Number.isFinite(oi) && oi >= 0)) return;
+
+    const expDate = String(c.expDate ?? c.expiration ?? c.date ?? fallbackExp ?? "") || "unknown";
+    const rawDte = c.dte ?? fallbackDte;
+    const dte = rawDte != null && Number.isFinite(Number(rawDte)) ? Number(rawDte) : null;
+
+    let gamma = Number(c.gamma);
+    if (!(Number.isFinite(gamma) && gamma >= 0)) {
+      const iv = validIv(c.iv);
+      if (iv != null) {
+        const T = Math.max(dte ?? 0, 0.25) / 365;
+        gamma = bsGreeks(spot, strike, T, RISK_FREE_RATE, iv, isCall ? "call" : "put").gamma;
+      } else {
+        gamma = 0;
+      }
+    }
+
+    normalized.push({ strike, isCall, oi, gamma, expDate, dte });
+  };
+
+  const ingest = (item) => {
+    if (!item || typeof item !== "object") return;
+    if (Array.isArray(item.calls) || Array.isArray(item.puts)) {
+      const expDate = item.date || item.expDate || item.expiration || "";
+      const dte = item.dte ?? null;
+      for (const c of item.calls || []) pushContract(c, "call", expDate, dte);
+      for (const p of item.puts || []) pushContract(p, "put", expDate, dte);
+    } else {
+      pushContract(item);
+    }
+  };
+
+  if (Array.isArray(contracts)) {
+    for (const item of contracts) ingest(item);
+  } else if (typeof contracts === "object" && (Array.isArray(contracts.calls) || Array.isArray(contracts.puts))) {
+    ingest(contracts);
+  } else {
+    return null;
+  }
+
+  const gexScale = 100 * spot * spot * 0.01;
+  const strikeMap = new Map();
+  const expiryMap = new Map();
+  let totalCallGex = 0;
+  let totalPutGex = 0;
+
+  for (const c of normalized) {
+    const rawGex = c.oi * c.gamma * gexScale;
+    const cGex = c.isCall ? rawGex : 0;
+    const pGex = c.isCall ? 0 : -rawGex;
+    totalCallGex += cGex;
+    totalPutGex += pGex;
+
+    let sRow = strikeMap.get(c.strike);
+    if (!sRow) {
+      sRow = { strike: c.strike, callOi: 0, putOi: 0, callGex: 0, putGex: 0 };
+      strikeMap.set(c.strike, sRow);
+    }
+    if (c.isCall) {
+      sRow.callOi += c.oi;
+      sRow.callGex += cGex;
+    } else {
+      sRow.putOi += c.oi;
+      sRow.putGex += pGex;
+    }
+
+    let eRow = expiryMap.get(c.expDate);
+    if (!eRow) {
+      eRow = { expDate: c.expDate, dte: c.dte, callGex: 0, putGex: 0, contractCount: 0 };
+      expiryMap.set(c.expDate, eRow);
+    }
+    if (eRow.dte == null && c.dte != null) eRow.dte = c.dte;
+    eRow.callGex += cGex;
+    eRow.putGex += pGex;
+    eRow.contractCount += 1;
+  }
+
+  const byStrike = [...strikeMap.values()]
+    .sort((a, b) => a.strike - b.strike)
+    .map((r) => ({
+      strike: r.strike,
+      callOi: r.callOi,
+      putOi: r.putOi,
+      callGex: Math.round(r.callGex),
+      putGex: Math.round(r.putGex),
+      netGex: Math.round(r.callGex + r.putGex),
+    }));
+
+  const expiries = [...expiryMap.values()]
+    .sort((a, b) => {
+      if (a.dte != null && b.dte != null && a.dte !== b.dte) return a.dte - b.dte;
+      return String(a.expDate).localeCompare(String(b.expDate));
+    })
+    .map((r) => ({
+      expDate: r.expDate,
+      dte: r.dte,
+      callGex: Math.round(r.callGex),
+      putGex: Math.round(r.putGex),
+      netGex: Math.round(r.callGex + r.putGex),
+      contractCount: r.contractCount,
+    }));
+
+  // Find gamma flip nearest spot from combined multi-expiry strike profile
+  const findFlip = (rows) => {
+    let flip = null;
+    let bestDist = Infinity;
+    for (let i = 1; i < rows.length; i++) {
+      const a = rows[i - 1];
+      const b = rows[i];
+      if ((a.netGex < 0 && b.netGex > 0) || (a.netGex > 0 && b.netGex < 0)) {
+        const t = Math.abs(a.netGex) / (Math.abs(a.netGex) + Math.abs(b.netGex));
+        const cross = a.strike + (b.strike - a.strike) * t;
+        const dist = Math.abs(cross - spot);
+        if (dist < bestDist) {
+          bestDist = dist;
+          flip = Math.round(cross * 100) / 100;
+        }
+      }
+    }
+    return flip;
+  };
+
+  const nearRows = byStrike.filter((r) => Math.abs(r.strike - spot) / spot <= 0.15);
+  const gammaFlip = findFlip(nearRows) ?? findFlip(byStrike);
+
+  const netGex = Math.round(totalCallGex + totalPutGex);
+  const regime = netGex > 0 ? "POSITIVE_GAMMA" : netGex < 0 ? "NEGATIVE_GAMMA" : "NEUTRAL";
+
+  return {
+    spot,
+    netGex,
+    callGex: Math.round(totalCallGex),
+    putGex: Math.round(totalPutGex),
+    gammaFlip,
+    expiries,
+    byStrike,
+    expiryCount: expiries.length,
+    regime,
+  };
+}
+
 export function enrichContract(c, { spot, dte, type, fallbackIv = null, ticker = "", expDate = "" }) {
   const isCall = type === "call" || type === "C";
   const mid = contractMid(c);
@@ -155,7 +483,7 @@ export function enrichContract(c, { spot, dte, type, fallbackIv = null, ticker =
 }
 
 // ── Full Chain Key Levels & Structure Analytics ──────────────────────────────
-export function analyzeOptionChain(chain, spot, { ticker = "", adr20 = null, earningsDays = null } = {}) {
+export function analyzeOptionChain(chain, spot, { ticker = "", adr20 = null, earningsDays = null, ohlcBars = null } = {}) {
   if (!chain || !(spot > 0)) return null;
   const rawCalls = Array.isArray(chain.calls) ? chain.calls : [];
   const rawPuts = Array.isArray(chain.puts) ? chain.puts : [];
@@ -217,8 +545,9 @@ export function analyzeOptionChain(chain, spot, { ticker = "", adr20 = null, ear
       }
     : null;
 
-  // HV20 from ADR20 & IV/HV ratio
-  const hv20 = hvFromAdr(adr20);
+  // HV20: prefer Yang-Zhang realized vol from daily OHLC bars, fallback cleanly to ADR20 / 1.35
+  const yzHvPct = ohlcBars ? computeYangZhangHv20(ohlcBars) : null;
+  const hv20 = yzHvPct != null ? Math.round((yzHvPct / 100) * 1000) / 1000 : hvFromAdr(adr20);
   const ivHvRatio = atmIv != null && hv20 > 0 ? Math.round((atmIv / hv20) * 100) / 100 : null;
 
   // Totals, P/C ratios, Call/Put Walls, GEX per strike
@@ -1032,6 +1361,7 @@ export function detectUnusualFlow(analysis, { minVol = 50, minVolOi = 1.5, minNo
     const otmPct = analysis.spot > 0
       ? Math.round((((c.type === "call" ? c.strike - analysis.spot : analysis.spot - c.strike) / analysis.spot)) * 1000) / 10
       : null;
+    const signed = estimateSignedFlow(c);
 
     hits.push({
       ticker: analysis.ticker,
@@ -1054,6 +1384,8 @@ export function detectUnusualFlow(analysis, { minVol = 50, minVolOi = 1.5, minNo
       itm: c.itm,
       otmPct,
       tag,
+      flowDirection: signed.direction,
+      signedVol: signed.signedVol,
       pcVolRatio: analysis.pcVolRatio,
     });
   }

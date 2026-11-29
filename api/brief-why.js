@@ -3,6 +3,7 @@
 // Explains "why are N Cyber names / M Internet names leading today?" with real cited web sources.
 
 import { requireAuth } from "./auth.js";
+import { applyCors } from "./_lib/cors.js";
 
 const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 const DEFAULT_MODEL = "gemini-flash-latest";
@@ -88,33 +89,92 @@ async function getDailyUsage(dateStr) {
   if (hasRedis()) {
     try {
       const r = await redisCmd("GET", `${USAGE_REDIS_PREFIX}${dateStr}`);
-      const n = Number(r?.result);
-      if (Number.isFinite(n) && n >= 0) {
-        used = Math.max(used, Math.floor(n));
-        _dailyCounts.set(dateStr, used);
+      if (r?.result !== null && r?.result !== undefined) {
+        const n = Number(r.result);
+        if (Number.isFinite(n) && n >= 0) {
+          used = Math.floor(n);
+          _dailyCounts.set(dateStr, used);
+        }
       }
     } catch { /* fall back to in-memory */ }
   }
   return makeUsage(dateStr, used);
 }
 
-async function incrementDailyUsage(dateStr) {
-  const nextMem = (_dailyCounts.get(dateStr) || 0) + 1;
-  _dailyCounts.set(dateStr, nextMem);
-  let used = nextMem;
+async function reserveDailySlot(dateStr) {
   if (hasRedis()) {
+    const key = `${USAGE_REDIS_PREFIX}${dateStr}`;
     try {
-      const key = `${USAGE_REDIS_PREFIX}${dateStr}`;
       const r = await redisCmd("INCR", key);
       const n = Number(r?.result);
-      if (Number.isFinite(n) && n >= 0) {
-        used = Math.floor(n);
-        _dailyCounts.set(dateStr, used);
+      if (Number.isFinite(n) && n >= 1) {
+        const count = Math.floor(n);
+        try {
+          await redisCmd("EXPIRE", key, USAGE_TTL_SEC);
+        } catch { /* best-effort TTL */ }
+        if (count > DAILY_LIMIT) {
+          try {
+            await redisCmd("DECR", key);
+          } catch { /* best-effort rollback */ }
+          _dailyCounts.set(dateStr, DAILY_LIMIT);
+          return {
+            allowed: false,
+            usage: makeUsage(dateStr, DAILY_LIMIT),
+            reservedInRedis: false,
+            released: true,
+          };
+        }
+        _dailyCounts.set(dateStr, count);
+        return {
+          allowed: true,
+          usage: makeUsage(dateStr, count),
+          reservedInRedis: true,
+          released: false,
+        };
       }
-      await redisCmd("EXPIRE", key, USAGE_TTL_SEC);
-    } catch { /* keep in-memory count */ }
+    } catch { /* fall back to in-memory reservation */ }
   }
-  return makeUsage(dateStr, used);
+
+  // Synchronous check-and-increment: atomic within a single Node event loop.
+  const cur = _dailyCounts.get(dateStr) || 0;
+  if (cur >= DAILY_LIMIT) {
+    return {
+      allowed: false,
+      usage: makeUsage(dateStr, cur),
+      reservedInRedis: false,
+      released: true,
+    };
+  }
+  const next = cur + 1;
+  _dailyCounts.set(dateStr, next);
+  return {
+    allowed: true,
+    usage: makeUsage(dateStr, next),
+    reservedInRedis: false,
+    released: false,
+  };
+}
+
+async function releaseDailySlot(dateStr, reservation) {
+  if (!reservation || reservation.released) return;
+  reservation.released = true;
+  const curMem = _dailyCounts.get(dateStr) || 0;
+  _dailyCounts.set(dateStr, Math.max(0, curMem - 1));
+  if (reservation.reservedInRedis && hasRedis()) {
+    try {
+      const key = `${USAGE_REDIS_PREFIX}${dateStr}`;
+      const r = await redisCmd("DECR", key);
+      const n = Number(r?.result);
+      if (Number.isFinite(n)) {
+        if (n < 0) {
+          await redisCmd("SET", key, "0", "EX", USAGE_TTL_SEC);
+          _dailyCounts.set(dateStr, 0);
+        } else {
+          _dailyCounts.set(dateStr, Math.floor(n));
+        }
+      }
+    } catch { /* best-effort rollback */ }
+  }
 }
 
 function normalizeModelId(m) {
@@ -514,7 +574,9 @@ export function parseGeminiWhyResponse(rawJson, expectedThemes = []) {
 }
 
 export default async function handler(req, res) {
+  applyCors(req, res, { methods: "GET, POST, OPTIONS" });
   res.setHeader("Cache-Control", "private, no-store");
+  if (req.method === "OPTIONS") return res.status(200).end();
   if (!requireAuth(req, res)) return;
 
   const todayEt = getEtDateString();
@@ -561,19 +623,23 @@ export default async function handler(req, res) {
   }
 
   const cacheKey = buildCacheKey({ date, session, clusters, pageMovers });
-  const [saved, usage] = await Promise.all([loadLatestSaved(), getDailyUsage(todayEt)]);
+  const saved = await loadLatestSaved();
 
   if (!force && saved && saved.cacheKey === cacheKey) {
+    const usage = await getDailyUsage(todayEt);
     return res.status(200).json({ ...saved, cached: true, usage });
   }
 
-  if (usage.used >= DAILY_LIMIT) {
+  // Atomically reserve a daily slot BEFORE invoking Gemini so concurrent clicks
+  // cannot race past DAILY_LIMIT. Rolled back on transient upstream failures.
+  const reservation = await reserveDailySlot(todayEt);
+  if (!reservation.allowed) {
     return res.status(429).json({
       ok: false,
       error: "daily_limit_reached",
-      usage,
+      usage: reservation.usage,
       data: saved || null,
-      message: `Daily lockout active (${usage.used}/${usage.limit} Analyze Why runs used today). Saved analysis remains visible until midnight ET.`,
+      message: `Daily lockout active (${reservation.usage.used}/${reservation.usage.limit} Analyze Why runs used today). Saved analysis remains visible until midnight ET.`,
     });
   }
 
@@ -701,6 +767,7 @@ export default async function handler(req, res) {
     }
 
     if (!resp.ok) {
+      await releaseDailySlot(todayEt, reservation);
       const errBody = await resp.text().catch(() => "");
       let upstreamMsg = "";
       try {
@@ -725,6 +792,7 @@ export default async function handler(req, res) {
     const [raw, extraMap] = await Promise.all([resp.json(), extraPromise]);
     const parsed = parseGeminiWhyResponse(raw, clusters.map((c) => c.theme));
     if (!parsed.ok) {
+      await releaseDailySlot(todayEt, reservation);
       return res.status(502).json({
         ok: false,
         error: "parse_failed",
@@ -741,7 +809,6 @@ export default async function handler(req, res) {
     }
 
     const sources = parsed.sources?.length ? parsed.sources : fallbackSources;
-    const nextUsage = await incrementDailyUsage(todayEt);
     const payload = {
       ok: true,
       model,
@@ -754,13 +821,14 @@ export default async function handler(req, res) {
       standouts: parsed.standouts,
       movers: mergedMovers,
       sources,
-      usage: nextUsage,
+      usage: reservation.usage,
     };
 
     await persistLatestSaved(payload);
 
     return res.status(200).json(payload);
   } catch (err) {
+    await releaseDailySlot(todayEt, reservation);
     const isAbort = err?.name === "AbortError";
     return res.status(isAbort ? 504 : 502).json({
       ok: false,

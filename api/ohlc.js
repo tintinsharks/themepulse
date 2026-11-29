@@ -5,6 +5,8 @@
 // Supported intervals: 1d (1-year EOD), 1wk, 1m/5m/15m (~1 day), 30m (~5 days).
 
 import { requireAuth } from "./auth.js";
+import { applyCors } from "./_lib/cors.js";
+import { createLruCache } from "./_lib/yahoo.js";
 
 const FMP_BASE = "https://financialmodelingprep.com/stable";
 const BATCH_MAX_TICKERS = 24;
@@ -12,8 +14,12 @@ const BATCH_CONCURRENCY = 6;
 const BATCH_CACHE_TTL_MS = 60_000;
 const BATCH_CACHE_MAX_ENTRIES = 500;
 
-// Small module-level warm cache keyed by `${interval}:${TICKER}`.
-const batchCache = new Map();
+// Bounded module-level LRU warm cache keyed by `${interval}:${TICKER}`.
+const batchCache = createLruCache(BATCH_CACHE_MAX_ENTRIES);
+
+export function _resetOhlcCache() {
+  batchCache.clear();
+}
 
 // lookback = calendar days requested from FMP. Without from/to FMP returns its
 // full default range (a month+ of bars — ~1MB per 1-min request) only for us
@@ -45,21 +51,11 @@ function round2(v) {
 }
 
 function getCached(key, nowMs) {
-  const entry = batchCache.get(key);
-  if (!entry) return null;
-  if (nowMs - entry.ts > BATCH_CACHE_TTL_MS) {
-    batchCache.delete(key);
-    return null;
-  }
-  return entry.bars;
+  return batchCache.get(key, nowMs) ?? null;
 }
 
 function setCached(key, bars, nowMs) {
-  if (batchCache.size >= BATCH_CACHE_MAX_ENTRIES) {
-    const oldestKey = batchCache.keys().next().value;
-    if (oldestKey !== undefined) batchCache.delete(oldestKey);
-  }
-  batchCache.set(key, { ts: nowMs, bars });
+  batchCache.set(key, bars, BATCH_CACHE_TTL_MS, nowMs);
 }
 
 async function fetchOhlcBars(symbol, ival, apiKey, { batch = false } = {}) {
@@ -147,9 +143,7 @@ async function fetchOhlcBars(symbol, ival, apiKey, { batch = false } = {}) {
 }
 
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  applyCors(req, res, { methods: "GET, OPTIONS" });
   if (req.method === "OPTIONS") return res.status(200).end();
   if (!requireAuth(req, res)) return;
 
@@ -186,6 +180,7 @@ export default async function handler(req, res) {
             : "30m";
 
     const items = {};
+    const failed = {};
     const missing = [];
     const nowMs = Date.now();
 
@@ -208,16 +203,17 @@ export default async function handler(req, res) {
             const bars = await fetchOhlcBars(sym, ival, apiKey, { batch: true });
             setCached(`${ival}:${sym}`, bars, Date.now());
             items[sym] = bars;
-          } catch {
-            // Never fail the whole batch if one ticker errors — omit failed ticker.
+          } catch (err) {
+            // Never fail the whole batch if one ticker errors — report failure reason.
+            failed[sym] = err?.message || "fetch_failed";
           }
         }
       });
       await Promise.all(workers);
     }
 
-    res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=120");
-    return res.json({ ok: true, interval: ival, items });
+    res.setHeader("Cache-Control", "private, max-age=30");
+    return res.json({ ok: true, interval: ival, items, failed });
   }
 
   if (!ticker) return res.status(400).json({ ok: false, error: "Missing ticker" });
@@ -234,8 +230,7 @@ export default async function handler(req, res) {
 
   try {
     const ohlc = await fetchOhlcBars(ticker, ival, apiKey);
-    const cacheMaxAge = isIntraday ? 30 : 300;
-    res.setHeader("Cache-Control", `private, max-age=${cacheMaxAge}`);
+    res.setHeader("Cache-Control", "private, max-age=30");
     return res.json({ ok: true, ticker: ticker.toUpperCase(), ohlc, interval: ival });
   } catch (e) {
     return res.status(500).json({ ok: false, error: e.message });

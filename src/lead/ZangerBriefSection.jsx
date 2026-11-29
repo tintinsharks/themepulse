@@ -27,7 +27,8 @@ import {
   useRvolProfiles,
   useScanQuotes,
 } from "./core.jsx";
-import { authFetch } from "../utils.js";
+import { ohlcStore } from "../ohlcStore.js";
+import { getCachedNews, fetchBatchNews } from "../newsStore.js";
 import { useMarketQuality } from "../marketQualityStore.js";
 import { computeLivePortfolioPulse, filterRecentHeadlines } from "./briefLive.js";
 import { evalScanHits } from "./scannerMath.js";
@@ -41,12 +42,21 @@ const BRIEF_DIR = "/data/briefs/";
 const MONO = "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace";
 const INDEX_TKS = LEAD_INDEXES.map((x) => x.t);
 const MACRO_PILL_TKS = ["VIXY", "UUP", "IBIT", "GLD", "SLV", "USO"];
-const NEWS_TTL_MS = 5 * 60 * 1000;
-const _newsCache = new Map();
 const BARS30_TTL_MS = 2 * 60 * 1000;
 const BARS30_ACTIVE_MAX = 120;
-const _bars30Cache = new Map();
 const safeUrl = (u) => (typeof u === "string" && /^https?:\/\//i.test(u) ? u : null);
+
+function extractRecentHeadlines(payload, now = new Date()) {
+  const raw = (payload?.news || [])
+    .map((n) => ({
+      title: n.title || n.headline || "",
+      source: n.source || "",
+      date: n.date || n.time || "",
+      url: n.url || "",
+    }))
+    .filter((n) => n.title);
+  return filterRecentHeadlines(raw, now, 14).slice(0, 2);
+}
 
 const BO_COLORS = {
   ZANGER: "#fbbf24",
@@ -948,13 +958,12 @@ export default function ZangerBriefSection({
     }
     let alive = true;
     const tickers = pivot30ScanKey.split(",").filter(Boolean);
-    const nowMs = Date.now();
     const cachedHit = {};
     const missing = [];
     for (const tk of tickers) {
-      const entry = _bars30Cache.get(tk);
-      if (entry && nowMs - entry.ts < BARS30_TTL_MS) {
-        cachedHit[tk] = entry.bars;
+      const hit = ohlcStore.getCached(tk, "30m");
+      if (hit) {
+        cachedHit[tk] = hit;
       } else {
         missing.push(tk);
       }
@@ -969,37 +978,23 @@ export default function ZangerBriefSection({
 
     const ac = new AbortController();
     setBars30Loading(true);
-    const chunks = [];
-    for (let i = 0; i < missing.length; i += 24) {
-      chunks.push(missing.slice(i, i + 24));
-    }
     const timerId = setTimeout(() => {
-      (async () => {
-        try {
-          for (const chunk of chunks) {
-            if (!alive || ac.signal.aborted) break;
-            const resp = await authFetch(
-              `/api/ohlc?tickers=${encodeURIComponent(chunk.join(","))}&interval=30m`,
-              { cache: "no-store", signal: ac.signal }
-            );
-            if (!resp.ok) continue;
-            const d = await resp.json();
-            if (!alive || ac.signal.aborted || !d?.items) continue;
-            const ts = Date.now();
-            const batch = {};
-            for (const tk of chunk) {
-              const bars = Array.isArray(d.items[tk]) ? d.items[tk] : [];
-              _bars30Cache.set(tk, { ts, bars });
-              batch[tk] = bars;
-            }
+      ohlcStore
+        .fetchBatch(missing, "30m", {
+          chunkSize: 24,
+          concurrency: 2,
+          signal: ac.signal,
+          onChunk: (batch) => {
+            if (!alive || ac.signal.aborted) return;
             setBars30Map((prev) => ({ ...prev, ...batch }));
-          }
-        } catch {
+          },
+        })
+        .catch(() => {
           // ignore aborted or transient network errors
-        } finally {
+        })
+        .finally(() => {
           if (alive) setBars30Loading(false);
-        }
-      })();
+        });
     }, 180);
 
     return () => {
@@ -1021,7 +1016,7 @@ export default function ZangerBriefSection({
     return map;
   }, [bars30Map, quotes, stockMap, liveOn]);
 
-  // Fetch fresh Finviz headlines via /api/live?news=TICKER for top 8 live movers (5m cache)
+  // Fetch fresh Finviz headlines via shared newsStore for top 8 live movers (5m LRU cache)
   const top8Key = useMemo(() => {
     const list = liveComputed ? liveComputed.movers : (snap?.zangerMovers || []);
     return list.slice(0, 8).map((m) => m.ticker).join(",");
@@ -1031,13 +1026,13 @@ export default function ZangerBriefSection({
     if (!liveOn || !top8Key) return;
     let alive = true;
     const tickers = top8Key.split(",").filter(Boolean);
-    const nowMs = Date.now();
+    const now = new Date();
     const initial = {};
     const toFetch = [];
     for (const tk of tickers) {
-      const cached = _newsCache.get(tk);
-      if (cached && nowMs - cached.ts < NEWS_TTL_MS) {
-        initial[tk] = cached.items;
+      const cached = getCachedNews(tk);
+      if (cached) {
+        initial[tk] = extractRecentHeadlines(cached, now);
       } else {
         toFetch.push(tk);
       }
@@ -1047,32 +1042,22 @@ export default function ZangerBriefSection({
     }
     if (!toFetch.length) return () => { alive = false; };
 
-    Promise.all(
-      toFetch.map(async (tk) => {
-        try {
-          const r = await authFetch(`/api/live?news=${encodeURIComponent(tk)}`, { cache: "no-store" });
-          if (!r.ok) return [tk, []];
-          const d = await r.json();
-          const raw = (d?.news || []).map((n) => ({
-            title: n.title || n.headline || "",
-            source: n.source || "",
-            date: n.date || n.time || "",
-            url: n.url || "",
-          })).filter((n) => n.title);
-          const fresh = filterRecentHeadlines(raw, new Date(), 14).slice(0, 2);
-          _newsCache.set(tk, { ts: Date.now(), items: fresh });
-          return [tk, fresh];
-        } catch {
-          return [tk, []];
+    const ac = new AbortController();
+    fetchBatchNews(toFetch, { concurrency: 4, signal: ac.signal, cache: "no-store" })
+      .then((res) => {
+        if (!alive || ac.signal.aborted) return;
+        const patch = {};
+        const stamp = new Date();
+        for (const tk of toFetch) {
+          patch[tk] = extractRecentHeadlines(res[tk], stamp);
         }
+        setLiveNews((prev) => ({ ...prev, ...patch }));
       })
-    ).then((pairs) => {
-      if (!alive) return;
-      const patch = {};
-      for (const [tk, items] of pairs) patch[tk] = items;
-      setLiveNews((prev) => ({ ...prev, ...patch }));
-    });
-    return () => { alive = false; };
+      .catch(() => { /* ignore aborted or transient network errors */ });
+    return () => {
+      alive = false;
+      ac.abort();
+    };
   }, [liveOn, top8Key]);
 
   const pc = (v) => (typeof v !== "number" ? A.textMuted : v >= 0 ? A.green : A.red);

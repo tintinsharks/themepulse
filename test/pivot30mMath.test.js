@@ -503,7 +503,7 @@ test("GET /api/ohlc batch mode enforces auth, dedupes/caps at 24, tolerates erro
     );
 
     assert.equal(batchRes.statusCode, 200);
-    assert.equal(batchRes.headers["Cache-Control"], "s-maxage=60, stale-while-revalidate=120");
+    assert.equal(batchRes.headers["Cache-Control"], "private, max-age=30");
     assert.equal(batchRes.body.ok, true);
     assert.equal(batchRes.body.interval, "30m");
     assert.equal(calls.length, 24, "should cap batch fetch at 24 unique tickers");

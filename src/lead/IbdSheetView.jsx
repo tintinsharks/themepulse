@@ -10,7 +10,7 @@ import {
   useRvolProfiles,
   useScanQuotes,
 } from "./core.jsx";
-import { authFetch } from "../utils.js";
+import { ohlcStore } from "../ohlcStore.js";
 import { useMarketQuality } from "../marketQualityStore.js";
 import { DEFAULT_GOTO_PRESET, GOTO_STORAGE_KEY, buildGoToBriefingAnalysis, filterGoToCandidates } from "./gotoAnalysis.js";
 import { buildBriefWhyPayload, useBriefWhy } from "./briefWhyClient.js";
@@ -25,8 +25,6 @@ const OHLC_BATCH_SIZE = 20;
 const PAPER_STORAGE_KEY = "tp-ibd-paper-mode";
 const MODE_STORAGE_KEY = "tp-ibd-mode";
 const TF_STORAGE_KEY = "tp-ibd-tf";
-const OHLC_CACHE_TTL_MS = 5 * 60 * 1000;
-const _ibdOhlcCache = new Map();
 const PASSTHROUGH_WHY_PRESET = {
   catTab: "all",
   baseFilter: "all",
@@ -362,19 +360,17 @@ export default function IbdSheetView({
     [pageCards]
   );
 
-  // Stream OHLC bars for all visible cards (up to 50) in chunks of 20 so the top 20 charts render immediately
+  // Stream OHLC bars for all visible cards (up to 50) via shared bounded LRU ohlcStore (concurrency 2)
   useEffect(() => {
     if (!visibleTickersKey) return undefined;
     let alive = true;
     const tks = visibleTickersKey.split(",").filter(Boolean);
-    const nowMs = Date.now();
     const initial = {};
     const missing = [];
     for (const tk of tks) {
-      const ck = `${timeframe}:${tk}`;
-      const hit = _ibdOhlcCache.get(ck);
-      if (hit && nowMs - hit.ts < OHLC_CACHE_TTL_MS) {
-        initial[ck] = hit.bars;
+      const hit = ohlcStore.getCached(tk, timeframe);
+      if (hit) {
+        initial[`${timeframe}:${tk}`] = hit;
       } else {
         missing.push(tk);
       }
@@ -386,34 +382,30 @@ export default function IbdSheetView({
       setLoadingBars(false);
       return () => { alive = false; };
     }
+    const ac = new AbortController();
     setLoadingBars(true);
-    const chunks = [];
-    for (let i = 0; i < missing.length; i += OHLC_BATCH_SIZE) {
-      chunks.push(missing.slice(i, i + OHLC_BATCH_SIZE));
-    }
-    (async () => {
-      try {
-        for (const chunk of chunks) {
-          if (!alive) return;
-          const r = await authFetch(`/api/ohlc?tickers=${encodeURIComponent(chunk.join(","))}&interval=${encodeURIComponent(timeframe)}`);
-          if (!alive) return;
-          const d = r.ok ? await r.json().catch(() => null) : null;
-          const items = d?.items || {};
+    ohlcStore
+      .fetchBatch(missing, timeframe, {
+        chunkSize: OHLC_BATCH_SIZE,
+        concurrency: 2,
+        signal: ac.signal,
+        onChunk: (chunkBars) => {
+          if (!alive || ac.signal.aborted) return;
           const patch = {};
-          const ts = Date.now();
-          for (const tk of chunk) {
-            const bars = Array.isArray(items[tk]) ? items[tk] : [];
-            const ck = `${timeframe}:${tk}`;
-            _ibdOhlcCache.set(ck, { ts, bars });
-            patch[ck] = bars;
+          for (const [tk, bars] of Object.entries(chunkBars)) {
+            patch[`${timeframe}:${tk}`] = bars;
           }
           setBarsMap((prev) => ({ ...prev, ...patch }));
-        }
-      } catch { /* ignore */ } finally {
+        },
+      })
+      .catch(() => { /* ignore aborted or transient network errors */ })
+      .finally(() => {
         if (alive) setLoadingBars(false);
-      }
-    })();
-    return () => { alive = false; };
+      });
+    return () => {
+      alive = false;
+      ac.abort();
+    };
   }, [visibleTickersKey, timeframe]);
 
   // Classic IBD Newspaper Print vs Active ThemePulse palette

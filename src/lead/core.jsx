@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { authFetch } from "../utils.js";
 import { quoteStore } from "../liveQuotes.js";
+import { ohlcStore } from "../ohlcStore.js";
 
 import {
   LEAD,
@@ -625,28 +626,53 @@ export const LEAD_INDEXES = [
   { t: "RSP", name: "S&P Equal Wt" },
 ];
 
-export const _ohlcCache = {};
 export function useIndexBars(tickers) {
   const [bars, setBars] = useState(() => {
     const m = {};
-    tickers.forEach((t) => { if (_ohlcCache[t]) m[t] = _ohlcCache[t]; });
+    (tickers || []).forEach((t) => {
+      const hit = ohlcStore.getCached(t, "1d");
+      if (hit?.length) m[t] = hit;
+    });
     return m;
   });
-  const key = tickers.join(",");
+  const key = (tickers || []).join(",");
   useEffect(() => {
+    const tks = key.split(",").filter(Boolean);
+    if (!tks.length) return undefined;
     let live = true;
-    key.split(",").forEach((t) => {
-      if (_ohlcCache[t]) return;
-      authFetch(`/api/ohlc?ticker=${encodeURIComponent(t)}`)
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => {
-          if (!d?.ohlc?.length) return;
-          _ohlcCache[t] = d.ohlc;
-          if (live) setBars((p) => ({ ...p, [t]: d.ohlc }));
-        })
-        .catch(() => {});
-    });
-    return () => { live = false; };
+    const cached = {};
+    const missing = [];
+    for (const t of tks) {
+      const hit = ohlcStore.getCached(t, "1d");
+      if (hit?.length) cached[t] = hit;
+      else missing.push(t);
+    }
+    if (Object.keys(cached).length) {
+      setBars((p) => ({ ...p, ...cached }));
+    }
+    if (!missing.length) return () => { live = false; };
+    const ac = new AbortController();
+    ohlcStore
+      .fetchBatch(missing, "1d", {
+        chunkSize: 24,
+        concurrency: 2,
+        signal: ac.signal,
+        onChunk: (patch) => {
+          if (!live || ac.signal.aborted) return;
+          const nonEmpty = {};
+          for (const [t, arr] of Object.entries(patch)) {
+            if (arr?.length) nonEmpty[t] = arr;
+          }
+          if (Object.keys(nonEmpty).length) {
+            setBars((p) => ({ ...p, ...nonEmpty }));
+          }
+        },
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+      ac.abort();
+    };
   }, [key]);
   return bars;
 }

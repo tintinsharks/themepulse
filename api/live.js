@@ -8,6 +8,8 @@
 //   FINVIZ_PASSWORD
 
 import { requireAuth } from "./auth.js";
+import { applyCors } from "./_lib/cors.js";
+import { fetchYahooWithCrumb, _resetYahooCrumbCache } from "./_lib/yahoo.js";
 import { sessionElapsedFrac } from "../src/lead/math.js";
 
 export const config = { maxDuration: 30 };
@@ -1072,6 +1074,7 @@ export function _resetLiveState() {
   orhCache = new Map();
   orhDate = null;
   orhHydratedDate = null;
+  _resetYahooCrumbCache();
 }
 
 export { MAX_AVG_VOL_CACHE_SIZE, MAX_AVG_VOL_BACKFILL, AVG_VOL_CONCURRENCY };
@@ -1406,44 +1409,10 @@ async function fetchFmpUniverse(tickers, apiKey) {
   return { universe, rawQuotes };
 }
 
-// ── Yahoo Finance Extended Hours (v7 batch quote with crumb) ──
-let yahooCrumb = null;
-let yahooCookies = null;
-let yahooCrumbExpiry = 0;
-
-async function getYahooCrumb() {
-  if (yahooCrumb && yahooCookies && Date.now() < yahooCrumbExpiry) {
-    return { crumb: yahooCrumb, cookies: yahooCookies };
-  }
-  // Step 1: Get cookies from fc.yahoo.com
-  const initResp = await fetchT("https://fc.yahoo.com", {
-    headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36" },
-    redirect: "manual",
-  });
-  const setCookies = initResp.headers.getSetCookie?.() || [];
-  const cookieStr = setCookies.map(c => c.split(";")[0]).join("; ");
-
-  // Step 2: Get crumb
-  const crumbResp = await fetchT("https://query2.finance.yahoo.com/v1/test/getcrumb", {
-    headers: {
-      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
-      Cookie: cookieStr,
-    },
-  });
-  if (!crumbResp.ok) throw new Error(`Yahoo crumb failed: ${crumbResp.status}`);
-  const crumb = await crumbResp.text();
-
-  yahooCrumb = crumb;
-  yahooCookies = cookieStr;
-  yahooCrumbExpiry = Date.now() + 10 * 60 * 1000; // 10 min cache
-  console.log(`Yahoo crumb refreshed (${crumb.length} chars)`);
-  return { crumb, cookies: cookieStr };
-}
-
+// ── Yahoo Finance Extended Hours (v7 batch quote via shared crumb helper) ──
 async function fetchYahooExtHours(tickers, session) {
   const BATCH = 200; // safe URL length for ~200 tickers
   const results = new Map();
-  const { crumb, cookies } = await getYahooCrumb();
 
   const pmFields = "symbol,preMarketPrice,preMarketChangePercent,preMarketVolume";
   const ahFields = "symbol,postMarketPrice,postMarketChangePercent,postMarketVolume";
@@ -1452,14 +1421,11 @@ async function fetchYahooExtHours(tickers, session) {
   for (let i = 0; i < tickers.length; i += BATCH) {
     const batch = tickers.slice(i, i + BATCH).join(",");
     try {
-      const url = `https://query2.finance.yahoo.com/v7/finance/quote?symbols=${batch}&crumb=${encodeURIComponent(crumb)}&fields=${fields}`;
-      const resp = await fetchT(url, {
-        headers: {
-          "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
-          Cookie: cookies,
-        },
-        signal: AbortSignal.timeout(10000),
-      });
+      const resp = await fetchYahooWithCrumb(
+        ({ crumb, host }) =>
+          `https://${host}/v7/finance/quote?symbols=${batch}&crumb=${encodeURIComponent(crumb)}&fields=${fields}`,
+        { timeoutMs: 10000 }
+      );
       if (!resp.ok) { console.error(`Yahoo v7 batch ${resp.status}`); continue; }
       const data = await resp.json();
       const quotes = data?.quoteResponse?.result || [];
@@ -1547,10 +1513,7 @@ export function scanMomentumBursts(rawQuotes, now = new Date()) {
 
 // ── Handler ──
 export default async function handler(req, res) {
-  // CORS
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  applyCors(req, res, { methods: "GET, OPTIONS" });
 
   if (req.method === "OPTIONS") {
     return res.status(200).end();

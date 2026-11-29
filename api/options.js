@@ -11,30 +11,25 @@
 //       → Batched multi-ticker scan (near-term flow + 25–65 DTE swing call chain)
 
 import { requireAuth } from "./auth.js";
+import { applyCors } from "./_lib/cors.js";
+import { createLruCache, fetchYahooWithCrumb, YAHOO_USER_AGENT } from "./_lib/yahoo.js";
 
 export const config = { maxDuration: 25 };
 
-const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36";
+const UA = YAHOO_USER_AGENT;
 
-// ── Warm caches (module-level across warm Vercel invocations) ────────────────
-const _cboeFullCache = new Map(); // ticker -> { data, exp }
-const _yahooCache = new Map();
+// ── Warm bounded LRU caches (module-level across warm Vercel invocations) ────
+const _cboeFullCache = createLruCache(250);
+const _yahooCache = createLruCache(250);
 const CHAIN_TTL_MS = 45 * 1000;
 const SCAN_TTL_MS = 60 * 1000;
 
-function cacheGet(map, key) {
-  const hit = map.get(key);
-  if (hit && hit.exp > Date.now()) return hit.data;
-  if (hit) map.delete(key);
-  return null;
+function cacheGet(cache, key) {
+  return cache.get(key) ?? null;
 }
 
-function cacheSet(map, key, data, ttlMs = CHAIN_TTL_MS) {
-  if (map.size > 250) {
-    const first = map.keys().next().value;
-    if (first) map.delete(first);
-  }
-  map.set(key, { data, exp: Date.now() + ttlMs });
+function cacheSet(cache, key, data, ttlMs = CHAIN_TTL_MS) {
+  cache.set(key, data, ttlMs);
 }
 
 function unixToIso(unix) {
@@ -230,43 +225,7 @@ function sliceCboeBundle(full, { dateUnix = null, wantSwing = true, compact = fa
   };
 }
 
-// ── Secondary Fallback: Yahoo Finance v7 Options (query1/query2 crumb) ───────
-let _crumb = null;
-let _cookies = null;
-let _crumbHost = "query1.finance.yahoo.com";
-let _crumbExp = 0;
-
-async function getYahooCrumb(force = false) {
-  if (!force && _crumb && _cookies && Date.now() < _crumbExp) {
-    return { crumb: _crumb, cookies: _cookies, host: _crumbHost };
-  }
-  const initResp = await fetch("https://fc.yahoo.com", {
-    headers: { "User-Agent": UA },
-    redirect: "manual",
-    signal: AbortSignal.timeout(7000),
-  });
-  const setCookies = initResp.headers.getSetCookie?.() || [];
-  const cookieStr = setCookies.map((c) => c.split(";")[0]).join("; ");
-
-  let lastStatus = 0;
-  for (const host of ["query1.finance.yahoo.com", "query2.finance.yahoo.com"]) {
-    const crumbResp = await fetch(`https://${host}/v1/test/getcrumb`, {
-      headers: { "User-Agent": UA, Cookie: cookieStr },
-      signal: AbortSignal.timeout(7000),
-    });
-    lastStatus = crumbResp.status;
-    if (crumbResp.ok) {
-      const crumb = await crumbResp.text();
-      _crumb = crumb;
-      _cookies = cookieStr;
-      _crumbHost = host;
-      _crumbExp = Date.now() + 10 * 60 * 1000;
-      return { crumb, cookies: cookieStr, host };
-    }
-  }
-  throw new Error(`Yahoo crumb failed: ${lastStatus}`);
-}
-
+// ── Secondary Fallback: Yahoo Finance v7 Options (shared crumb helper) ───────
 function slimYahooContract(c) {
   return {
     sym: c.contractSymbol || "",
@@ -284,19 +243,15 @@ function slimYahooContract(c) {
   };
 }
 
-async function fetchYahooOptionsRaw(ticker, dateUnix = null, retry = true) {
-  const { crumb, cookies, host } = await getYahooCrumb(false);
-  const qs = new URLSearchParams({ crumb });
-  if (dateUnix) qs.set("date", String(dateUnix));
-  const url = `https://${host}/v7/finance/options/${encodeURIComponent(ticker)}?${qs.toString()}`;
-  const resp = await fetch(url, {
-    headers: { "User-Agent": UA, Cookie: cookies },
-    signal: AbortSignal.timeout(9000),
-  });
-  if ((resp.status === 401 || resp.status === 403) && retry) {
-    await getYahooCrumb(true);
-    return fetchYahooOptionsRaw(ticker, dateUnix, false);
-  }
+async function fetchYahooOptionsRaw(ticker, dateUnix = null) {
+  const resp = await fetchYahooWithCrumb(
+    ({ crumb, host }) => {
+      const qs = new URLSearchParams({ crumb });
+      if (dateUnix) qs.set("date", String(dateUnix));
+      return `https://${host}/v7/finance/options/${encodeURIComponent(ticker)}?${qs.toString()}`;
+    },
+    { timeoutMs: 9000 }
+  );
   if (!resp.ok) throw new Error(`Yahoo options ${ticker} HTTP ${resp.status}`);
   const json = await resp.json();
   return json?.optionChain?.result?.[0] || null;
@@ -396,9 +351,7 @@ async function runPool(items, concurrency, fn) {
 }
 
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  applyCors(req, res, { methods: "GET, OPTIONS" });
   if (req.method === "OPTIONS") return res.status(200).end();
   if (!requireAuth(req, res)) return;
 

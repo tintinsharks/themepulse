@@ -18,10 +18,14 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
+      - run: npm run lint
+      - name: Lint API & scripts
+        run: npx eslint src api scripts/*.mjs
       - run: npm test
       - run: npm run build
-      - name: Check API syntax
+      - name: Check API & scripts syntax
         run: |
-          for f in api/*.js; do
+          find api -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+          for f in scripts/*.mjs; do
             node --check "$f"
           done

@@ -3,6 +3,8 @@
 // Data: FMP live quotes + market_monitor.json + breadth.json + universe_health.json + rs_rotation.json
 
 import { requireAuth } from "./auth.js";
+import { applyCors } from "./_lib/cors.js";
+import { fetchYahooWithCrumb, createLruCache, _resetYahooCrumbCache } from "./_lib/yahoo.js";
 
 export const config = { maxDuration: 30 };
 
@@ -48,49 +50,15 @@ async function fetchQuotes(tickers, apiKey) {
   } catch { return {}; }
 }
 
-// ── Yahoo Finance v7 live CME futures & DXY (24/5) ──
-let _yhCrumb = null;
-let _yhCookies = null;
-let _yhExpiry = 0;
-
-async function getYahooCrumb() {
-  if (_yhCrumb && _yhCookies && Date.now() < _yhExpiry) {
-    return { crumb: _yhCrumb, cookies: _yhCookies };
-  }
-  const initResp = await fetch("https://fc.yahoo.com", {
-    headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36" },
-    redirect: "manual",
-    signal: AbortSignal.timeout(6000),
-  });
-  const setCookies = initResp.headers.getSetCookie?.() || [];
-  const cookies = setCookies.map((c) => c.split(";")[0]).join("; ");
-  const crumbResp = await fetch("https://query2.finance.yahoo.com/v1/test/getcrumb", {
-    headers: {
-      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
-      Cookie: cookies,
-    },
-    signal: AbortSignal.timeout(6000),
-  });
-  if (!crumbResp.ok) throw new Error(`Yahoo crumb ${crumbResp.status}`);
-  const crumb = await crumbResp.text();
-  _yhCrumb = crumb;
-  _yhCookies = cookies;
-  _yhExpiry = Date.now() + 10 * 60 * 1000;
-  return { crumb, cookies };
-}
-
+// ── Yahoo Finance v7 live CME futures & DXY (24/5, shared crumb helper) ──
 async function fetchYahooLiveQuotes(symbols) {
   try {
-    const { crumb, cookies } = await getYahooCrumb();
     const fields = "symbol,regularMarketPrice,regularMarketChange,regularMarketChangePercent,preMarketPrice,preMarketChangePercent,postMarketPrice,postMarketChangePercent";
-    const url = `https://query2.finance.yahoo.com/v7/finance/quote?symbols=${encodeURIComponent(symbols.join(","))}&crumb=${encodeURIComponent(crumb)}&fields=${fields}`;
-    const r = await fetch(url, {
-      headers: {
-        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
-        Cookie: cookies,
-      },
-      signal: AbortSignal.timeout(7000),
-    });
+    const r = await fetchYahooWithCrumb(
+      ({ crumb, host }) =>
+        `https://${host}/v7/finance/quote?symbols=${encodeURIComponent(symbols.join(","))}&crumb=${encodeURIComponent(crumb)}&fields=${fields}`,
+      { timeoutMs: 7000 }
+    );
     if (!r.ok) return {};
     const d = await r.json();
     const out = {};
@@ -127,26 +95,26 @@ async function fetchFmpAftermarket(symbols, apiKey) {
   }
 }
 
-// ── Fetch lightweight JSON from own origin (30s in-memory cache) ──
+// ── Fetch lightweight JSON from own origin (30s bounded LRU cache) ──
 const STATIC_JSON_CACHE_TTL_MS = 30_000;
-const _jsonCache = new Map();
+const _jsonCache = createLruCache(64);
 
 export function _resetMarketQualityCache() {
   _jsonCache.clear();
+  _resetYahooCrumbCache();
 }
 
 async function fetchJson(origin, path) {
   const key = `${origin}${path}`;
-  const now = Date.now();
   const hit = _jsonCache.get(key);
-  if (hit && now - hit.ts < STATIC_JSON_CACHE_TTL_MS) {
-    return hit.data;
+  if (hit !== undefined) {
+    return hit;
   }
   try {
     const r = await fetch(key, { headers: { "User-Agent": "ThemePulse-Internal" }, signal: AbortSignal.timeout(10000) });
     if (!r.ok) return null;
     const data = await r.json();
-    _jsonCache.set(key, { ts: now, data });
+    _jsonCache.set(key, data, STATIC_JSON_CACHE_TTL_MS);
     return data;
   } catch { return null; }
 }
@@ -750,9 +718,7 @@ function generateAnalysis(total, scores, decision) {
 
 // ── Main handler ──
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  applyCors(req, res, { methods: "GET, OPTIONS" });
 
   if (req.method === "OPTIONS") return res.status(200).end();
   if (!requireAuth(req, res)) return;

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Card, ChangesPanel, EarningsBadge, FlagButton, MONO, TierMark, closingRange, etClock, pinReason, scoreZangerCandidate, th, useRvolProfiles, useScanQuotes, zvrFor } from "./core.jsx";
-import { authFetch } from "../utils.js";
+import { getCachedNews, fetchBatchNews } from "../newsStore.js";
 import { useMarketQuality } from "../marketQualityStore.js";
 import { collectBriefTickers, evalPivotStatus, filterRecentHeadlines, matchMacroLive, normalizeWrittenBrief } from "./briefLive.js";
 import { DEFAULT_GOTO_PRESET, GOTO_STORAGE_KEY, buildGoToBriefingAnalysis } from "./gotoAnalysis.js";
@@ -20,8 +20,18 @@ const VALID_SUBTABS = new Set(["live", "desk", "rotation"]);
 const safeUrl = (u) => (typeof u === "string" && /^https?:\/\//i.test(u) ? u : null);
 const SESSION_LABEL = { am: "Premarket", pm: "Postmarket", intraday: "Intraday", postmarket: "Postmarket" };
 const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const _goToBriefNewsCache = new Map();
-const GOTO_BRIEF_NEWS_TTL_MS = 10 * 60 * 1000;
+
+function extractBriefHeadlines(payload, now = new Date()) {
+  const raw = (payload?.news || [])
+    .map((n) => ({
+      title: n.title || n.headline || "",
+      source: n.source || "",
+      date: n.date || n.time || "",
+      url: n.url || "",
+    }))
+    .filter((n) => n.title);
+  return filterRecentHeadlines(raw, now, 14).slice(0, 2);
+}
 
 function fmtShortIsoDate(iso) {
   if (typeof iso !== "string") return null;
@@ -186,42 +196,32 @@ function WrittenBrief({
     if (!goToNewsKey) return undefined;
     let alive = true;
     const tks = goToNewsKey.split(",").filter(Boolean);
-    const nowMs = Date.now();
+    const now = new Date();
     const initial = {};
     const missing = [];
     for (const tk of tks) {
-      const hit = _goToBriefNewsCache.get(tk);
-      if (hit && nowMs - hit.ts < GOTO_BRIEF_NEWS_TTL_MS) initial[tk] = hit.items;
+      const hit = getCachedNews(tk);
+      if (hit) initial[tk] = extractBriefHeadlines(hit, now);
       else missing.push(tk);
     }
     if (Object.keys(initial).length) setGoToNews((prev) => ({ ...prev, ...initial }));
     if (!missing.length) return () => { alive = false; };
-    Promise.all(
-      missing.map(async (tk) => {
-        try {
-          const r = await authFetch(`/api/live?news=${encodeURIComponent(tk)}`, { cache: "no-store" });
-          if (!r.ok) return [tk, []];
-          const d = await r.json();
-          const raw = (d?.news || []).map((n) => ({
-            title: n.title || n.headline || "",
-            source: n.source || "",
-            date: n.date || n.time || "",
-            url: n.url || "",
-          })).filter((n) => n.title);
-          const fresh = filterRecentHeadlines(raw, new Date(), 14).slice(0, 2);
-          _goToBriefNewsCache.set(tk, { ts: Date.now(), items: fresh });
-          return [tk, fresh];
-        } catch {
-          return [tk, []];
+    const ac = new AbortController();
+    fetchBatchNews(missing, { concurrency: 4, signal: ac.signal, cache: "no-store" })
+      .then((res) => {
+        if (!alive || ac.signal.aborted) return;
+        const patch = {};
+        const stamp = new Date();
+        for (const tk of missing) {
+          patch[tk] = extractBriefHeadlines(res[tk], stamp);
         }
+        setGoToNews((prev) => ({ ...prev, ...patch }));
       })
-    ).then((pairs) => {
-      if (!alive) return;
-      const patch = {};
-      for (const [tk, items] of pairs) patch[tk] = items;
-      setGoToNews((prev) => ({ ...prev, ...patch }));
-    });
-    return () => { alive = false; };
+      .catch(() => { /* ignore aborted or transient network errors */ });
+    return () => {
+      alive = false;
+      ac.abort();
+    };
   }, [goToNewsKey]);
 
   const num = (v, dg = 2) => (typeof v === "number" ? v.toFixed(dg) : "—");

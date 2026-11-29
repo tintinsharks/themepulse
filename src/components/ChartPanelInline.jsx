@@ -6,6 +6,8 @@
 
 import { useEffect, useState, useMemo, useCallback, useRef } from "react";
 import { authFetch } from "../utils.js";
+import { createLruCache, ohlcStore } from "../ohlcStore.js";
+import { getCachedNews, fetchTickerNews } from "../newsStore.js";
 import { useAriaTheme } from "../themeContext.js";
 import { useLocalStorageList, useCustomAlerts, formatOrderPlan } from "../hooks/useUserData.js";
 import { useLiveQuotes } from "../hooks/useLiveQuotes.js";
@@ -87,6 +89,61 @@ function avgLetter(grades) {
   const idx = Math.max(0, Math.min(5, 5 - Math.round(avg)));
   return CANSLIM_LETTERS[idx];
 }
+// Pre-index industry RS, EPS YoY, and Sales YoY distributions ONCE per
+// stockMap object reference so ticker clicks rank in O(log N) instead of
+// scanning Object.values(stockMap) (~3k items) 3x on every click.
+const _stockRankIndexCache = new WeakMap();
+
+function upperBoundAsc(sortedAsc, target) {
+  let lo = 0;
+  let hi = sortedAsc.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if (sortedAsc[mid] <= target) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+
+function getStockRankIndex(stockMap) {
+  if (!stockMap || typeof stockMap !== "object") return null;
+  let cached = _stockRankIndexCache.get(stockMap);
+  if (cached) return cached;
+  const industryRs = new Map();
+  const epsVals = [];
+  const salesVals = [];
+  for (const s of Object.values(stockMap)) {
+    if (!s) continue;
+    if (s.industry && typeof s.rs_rank === "number" && Number.isFinite(s.rs_rank)) {
+      let arr = industryRs.get(s.industry);
+      if (!arr) {
+        arr = [];
+        industryRs.set(s.industry, arr);
+      }
+      arr.push(s.rs_rank);
+    }
+    if (typeof s.eps_yoy === "number" && Number.isFinite(s.eps_yoy)) {
+      epsVals.push(s.eps_yoy);
+    }
+    if (typeof s.sales_yoy === "number" && Number.isFinite(s.sales_yoy)) {
+      salesVals.push(s.sales_yoy);
+    }
+  }
+  const cmpAsc = (a, b) => a - b;
+  for (const arr of industryRs.values()) arr.sort(cmpAsc);
+  epsVals.sort(cmpAsc);
+  salesVals.sort(cmpAsc);
+  cached = { industryRs, epsVals, salesVals };
+  _stockRankIndexCache.set(stockMap, cached);
+  return cached;
+}
+
+function rankPctFromSorted(sortedAsc, val, minPeers) {
+  if (val == null || !Number.isFinite(val) || !sortedAsc || sortedAsc.length < minPeers) return null;
+  const better = sortedAsc.length - upperBoundAsc(sortedAsc, val);
+  return Math.round((1 - better / sortedAsc.length) * 100);
+}
+
 // Compact CANSLIM composite (letter A+..F) from synchronously-available
 // fields — same gradeBand thresholds as the full IBD scorecard, dropping
 // the async 12mo-RS and CF-vs-EPS criteria. Used in the chart panel's perf bar.
@@ -110,12 +167,9 @@ export function canslimComposite(stockInfo, annuals, stockMap) {
   const instTrans = stockInfo.inst_trans_pct ?? null;
   const pctFromHigh = stockInfo.pct_from_high ?? stockInfo.off_52w_high ?? null;
   const distFromHigh = pctFromHigh != null ? Math.abs(pctFromHigh) : null;
-  let industryPct = null;
   const industry = stockInfo.industry, myRs = stockInfo.rs_rank;
-  if (industry && myRs != null && stockMap) {
-    const peers = Object.values(stockMap).filter((s) => s && s.industry === industry && s.rs_rank != null);
-    if (peers.length >= 3) { const better = peers.filter((s) => s.rs_rank > myRs).length; industryPct = Math.round((1 - better / peers.length) * 100); }
-  }
+  const rankIdx = industry && myRs != null ? getStockRankIndex(stockMap) : null;
+  const industryPct = rankIdx ? rankPctFromSorted(rankIdx.industryRs.get(industry), myRs, 3) : null;
   return avgLetter([
     gradeBand(epsYoy, [100, 50, 25, 10, 0]),
     gradeBand(accel, [30, 10, 0, -10, -25]),
@@ -163,22 +217,9 @@ export function calcRiskSize(stopPrice, entryPrice, accountSize, riskPct, maxAll
   return { shares: finalShares, risk: actRisk, investedPct, capped, distPct, stopPrice };
 }
 
-const _tickerNewsCache = new Map();
-const _tickerOhlcCache = new Map();
-const _tickerEarningsCache = new Map();
-const TICKER_CACHE_TTL_MS = 5 * 60 * 1000;
-const INTRADAY_CACHE_TTL_MS = 45 * 1000;
+const _tickerEarningsCache = createLruCache(150);
+const EARNINGS_CACHE_TTL_MS = 5 * 60 * 1000;
 const TICKER_DEBOUNCE_MS = 120;
-function _ttlGet(map, key, ttlMs = TICKER_CACHE_TTL_MS) {
-  const hit = map.get(key);
-  if (!hit) return null;
-  if (Date.now() - hit.ts > ttlMs) { map.delete(key); return null; }
-  return hit.data;
-}
-function _ttlSet(map, key, data) {
-  if (map.size > 150) map.delete(map.keys().next().value);
-  map.set(key, { ts: Date.now(), data });
-}
 
 export function ChartPanelInline({
   ticker,
@@ -297,16 +338,14 @@ export function ChartPanelInline({
       setDescription(d?.description || "");
       setLiveEarningsDate(d?.earningsDate || null);
     };
-    const cached = _ttlGet(_tickerNewsCache, ticker);
+    const cached = getCachedNews(ticker);
     if (cached) { apply(cached); return; }
     setLiveEarningsDate(null);
     const ac = new AbortController();
     const tid = setTimeout(() => {
-      authFetch(`/api/live?news=${encodeURIComponent(ticker)}`, { signal: ac.signal })
-        .then((r) => (r.ok ? r.json() : null))
+      fetchTickerNews(ticker, { signal: ac.signal })
         .then((d) => {
           if (ac.signal.aborted) return;
-          if (d) _ttlSet(_tickerNewsCache, ticker, d);
           apply(d);
         })
         .catch(() => {
@@ -326,18 +365,14 @@ export function ChartPanelInline({
   useEffect(() => {
     if (!ticker) return;
     const interval = activeInterval;
-    const key = `${ticker}:${interval}`;
-    const ttl = interval === "30m" ? INTRADAY_CACHE_TTL_MS : TICKER_CACHE_TTL_MS;
-    const cached = _ttlGet(_tickerOhlcCache, key, ttl);
+    const cached = ohlcStore.getCached(ticker, interval);
     if (cached) { setOhlcState({ bars: cached, interval }); return; }
     const ac = new AbortController();
     const tid = setTimeout(() => {
-      authFetch(`/api/ohlc?ticker=${encodeURIComponent(ticker)}&interval=${interval}`, { signal: ac.signal })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => {
-          if (ac.signal.aborted || !d?.ohlc) return;
-          _ttlSet(_tickerOhlcCache, key, d.ohlc);
-          setOhlcState({ bars: d.ohlc, interval });
+      ohlcStore.fetchSingle(ticker, interval, { signal: ac.signal })
+        .then((bars) => {
+          if (ac.signal.aborted || !bars) return;
+          setOhlcState({ bars, interval });
         })
         .catch(() => {});
     }, TICKER_DEBOUNCE_MS);
@@ -377,7 +412,7 @@ export function ChartPanelInline({
   const avg30Vol = useMemo(() => {
     const dailyBars = ohlcState.interval === "1d"
       ? ohlcState.bars
-      : (_ttlGet(_tickerOhlcCache, `${ticker}:1d`, TICKER_CACHE_TTL_MS) || null);
+      : (ohlcStore.getCached(ticker, "1d") || null);
     if (Array.isArray(dailyBars) && dailyBars.length >= 5) {
       const clock = etClock();
       const last = dailyBars[dailyBars.length - 1];
@@ -464,16 +499,15 @@ export function ChartPanelInline({
 
   // CANSLIM composite + within-sector EPS/Rev growth percentiles for the perf bar.
   const canslimGrade = useMemo(() => canslimComposite(stockInfo, annuals, stockMap), [stockInfo, annuals, stockMap]);
-  const globalPct = useCallback((field) => {
-    const mine = stockInfo[field];
-    if (mine == null || !stockMap) return null;
-    const peers = Object.values(stockMap).filter((s) => s && s[field] != null);
-    if (peers.length < 10) return null;
-    const better = peers.filter((s) => s[field] > mine).length;
-    return Math.round((1 - better / peers.length) * 100);
-  }, [stockInfo, stockMap]);
-  const epsPct = useMemo(() => globalPct("eps_yoy"), [globalPct]);
-  const revPct = useMemo(() => globalPct("sales_yoy"), [globalPct]);
+  const rankIndex = useMemo(() => getStockRankIndex(stockMap), [stockMap]);
+  const epsPct = useMemo(
+    () => rankPctFromSorted(rankIndex?.epsVals, stockInfo.eps_yoy, 10),
+    [rankIndex, stockInfo.eps_yoy]
+  );
+  const revPct = useMemo(
+    () => rankPctFromSorted(rankIndex?.salesVals, stockInfo.sales_yoy, 10),
+    [rankIndex, stockInfo.sales_yoy]
+  );
 
   // 30-Minute Pivot + Opening Range + Floor Pivot / CPR analytics (30m mode only)
   const liveOrStockPrice = liveQuote?.price ?? stockInfo?.price;
@@ -485,7 +519,7 @@ export function ChartPanelInline({
   // Risk Management — ATR + 5 stop scenarios (mirrors ThinkScript indicator)
   // Avoid computing daily ATR / EMA extensions on 30m intraday bars; reuse cached 1d bars if available.
   const dailyBarsForMetrics = useMemo(
-    () => (tf === "30m" ? (_ttlGet(_tickerOhlcCache, `${ticker}:1d`) || []) : ohlcBars),
+    () => (tf === "30m" ? (ohlcStore.getCached(ticker, "1d") || []) : ohlcBars),
     [ticker, tf, ohlcBars]
   );
   const dailyATR = useMemo(() => calcWilderATR(dailyBarsForMetrics, tradeSettings.atrLen), [dailyBarsForMetrics, tradeSettings.atrLen]);
@@ -556,7 +590,7 @@ export function ChartPanelInline({
   const [erHist, setErHist] = useState(null);
   useEffect(() => {
     if (!ticker) return;
-    const cached = _ttlGet(_tickerEarningsCache, ticker);
+    const cached = _tickerEarningsCache.get(ticker, EARNINGS_CACHE_TTL_MS);
     if (cached) { setErHist(cached); return; }
     const ac = new AbortController();
     const tid = setTimeout(() => {
@@ -565,7 +599,7 @@ export function ChartPanelInline({
         .then((d) => {
           if (ac.signal.aborted || !d || !Array.isArray(d.history)) return;
           const entry = { ticker, history: d.history, next: d.next };
-          _ttlSet(_tickerEarningsCache, ticker, entry);
+          _tickerEarningsCache.set(ticker, entry, EARNINGS_CACHE_TTL_MS);
           setErHist(entry);
         })
         .catch(() => {});

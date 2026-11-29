@@ -6,6 +6,9 @@ import {
   bsPrice,
   bsGreeks,
   hvFromAdr,
+  computeYangZhangHv20,
+  estimateSignedFlow,
+  computeMultiExpiryGex,
   analyzeOptionChain,
   findSwingCallSetups,
   findDirectionalPlays,
@@ -198,4 +201,160 @@ test("sizePlayForBudget and findBestForBudget compute max contracts and pick opt
   const tiny = findBestForBudget(res, "bullish", 25, { earningsDays: 60 });
   assert.equal(tiny.best, null);
   assert.ok(tiny.minRequired > 25);
+});
+
+test("computeYangZhangHv20 handles insufficient bars, constant bars, realistic OHLC, and overnight gap sensitivity", () => {
+  // Insufficient / invalid inputs -> null so callers fall back to ADR20 / 1.35
+  assert.equal(computeYangZhangHv20(null), null);
+  assert.equal(computeYangZhangHv20([]), null);
+  const shortBars = Array.from({ length: 20 }, () => ({ open: 100, high: 102, low: 98, close: 101 }));
+  assert.equal(computeYangZhangHv20(shortBars), null, "20 bars is insufficient for 20 overnight returns");
+  assert.ok(computeYangZhangHv20(shortBars, { window: 19 }) != null, "20 bars suffices for window=19");
+
+  // Constant bars -> exact 0% annualized HV
+  const flatBars = Array.from({ length: 25 }, () => ({ open: 100, high: 100, low: 100, close: 100 }));
+  assert.equal(computeYangZhangHv20(flatBars), 0);
+
+  // Realistic daily OHLC (~2% intraday swing, mild overnight gaps) in both {open,high,low,close} and {o,h,l,c}
+  const realisticLong = [];
+  let prevClose = 100;
+  for (let i = 0; i < 30; i++) {
+    const gap = i % 2 === 0 ? 0.005 : -0.004;
+    const body = i % 3 === 0 ? 0.012 : i % 3 === 1 ? -0.011 : 0.004;
+    const open = +(prevClose * (1 + gap)).toFixed(4);
+    const close = +(open * (1 + body)).toFixed(4);
+    const high = +(Math.max(open, close) * 1.009).toFixed(4);
+    const low = +(Math.min(open, close) * 0.991).toFixed(4);
+    realisticLong.push({ open, high, low, close });
+    prevClose = close;
+  }
+  const realisticShort = realisticLong.map((b) => ({ o: b.open, h: b.high, l: b.low, c: b.close }));
+  const yzLong = computeYangZhangHv20(realisticLong);
+  const yzShort = computeYangZhangHv20(realisticShort);
+  assert.equal(yzLong, yzShort, "short {o,h,l,c} and long {open,high,low,close} shapes must match identically");
+  assert.ok(yzLong > 15 && yzLong < 45, `expected realistic annualized HV% in 15..45%, got ${yzLong}`);
+
+  // Gap-sensitive vs close-to-close:
+  // Series A has alternating +/-3% overnight gaps that fade back to close=100 every day.
+  // Close-to-close volatility is 0%, while Yang-Zhang captures both overnight gaps and intraday range.
+  const gappyFlatClose = Array.from({ length: 25 }, (_, i) => {
+    const open = i % 2 === 0 ? 103 : 97;
+    const close = 100;
+    return { open, high: Math.max(open, close) + 0.5, low: Math.min(open, close) - 0.5, close };
+  });
+  const yzGappy = computeYangZhangHv20(gappyFlatClose);
+  assert.ok(yzGappy > 50, `expected high Yang-Zhang HV% on +/-3% gap reversals (close-to-close is 0%), got ${yzGappy}`);
+
+  // Compare same close-to-close path with vs without overnight gaps: Yang-Zhang strictly higher when gappy
+  const noGapSameClose = Array.from({ length: 25 }, (_, i) => {
+    const prev = i === 0 ? 100 : (i % 2 === 1 ? 101 : 100);
+    const close = i % 2 === 0 ? 101 : 100;
+    const open = prev;
+    return { open, high: Math.max(open, close) + 0.2, low: Math.min(open, close) - 0.2, close };
+  });
+  const bigGapSameClose = noGapSameClose.map((b, i) => {
+    const open = i % 2 === 0 ? b.open * 1.035 : b.open * 0.965;
+    return { open, high: Math.max(open, b.close) + 0.2, low: Math.min(open, b.close) - 0.2, close: b.close };
+  });
+  assert.ok(
+    computeYangZhangHv20(bigGapSameClose) > computeYangZhangHv20(noGapSameClose) * 2,
+    "Yang-Zhang HV20 must reflect overnight gap risk invisible to close-to-close paths"
+  );
+
+  // analyzeOptionChain uses Yang-Zhang when valid ohlcBars supplied, and falls back to hvFromAdr when insufficient
+  const chain = buildSampleChain(100, 38);
+  const withYz = analyzeOptionChain(chain, 100, { ticker: "TEST", adr20: 3.0, ohlcBars: realisticLong });
+  assert.equal(withYz.hv20, Math.round((yzLong / 100) * 1000) / 1000);
+  const fallbackAdr = analyzeOptionChain(chain, 100, { ticker: "TEST", adr20: 3.0, ohlcBars: shortBars });
+  assert.equal(fallbackAdr.hv20, hvFromAdr(3.0));
+});
+
+test("estimateSignedFlow classifies BUY_ASK, SELL_BID, MID, and UNKNOWN using bid/ask spread", () => {
+  // Trade at ask -> BUY_ASK, positive signedVol
+  const atAsk = estimateSignedFlow({ type: "call", bid: 2.0, ask: 2.2, last: 2.2, vol: 500, oi: 200 });
+  assert.equal(atAsk.direction, "BUY_ASK");
+  assert.equal(atAsk.signedVol, 500);
+  assert.equal(atAsk.volOiRatio, 2.5);
+  assert.equal(atAsk.netSentiment, "BULLISH");
+
+  // Trade above ask (sweep) with volume/openInterest aliases
+  const aboveAskPut = estimateSignedFlow({ type: "put", bid: 1.5, ask: 1.7, last: 1.75, volume: 300, openInterest: 150 });
+  assert.equal(aboveAskPut.direction, "BUY_ASK");
+  assert.equal(aboveAskPut.signedVol, 300);
+  assert.equal(aboveAskPut.volOiRatio, 2);
+  assert.equal(aboveAskPut.netSentiment, "BEARISH");
+
+  // Trade at bid -> SELL_BID, negative signedVol
+  const atBid = estimateSignedFlow({ type: "call", bid: 2.0, ask: 2.2, last: 2.0, vol: 400, oi: 800 });
+  assert.equal(atBid.direction, "SELL_BID");
+  assert.equal(atBid.signedVol, -400);
+  assert.equal(atBid.volOiRatio, 0.5);
+  assert.equal(atBid.netSentiment, "BEARISH");
+
+  // Trade at mid -> MID, signedVol = 0
+  const atMid = estimateSignedFlow({ type: "call", bid: 2.0, ask: 2.2, last: 2.1, vol: 600, oi: 300 });
+  assert.equal(atMid.direction, "MID");
+  assert.equal(atMid.signedVol, 0);
+  assert.equal(atMid.volOiRatio, 2);
+  assert.equal(atMid.netSentiment, "NEUTRAL");
+
+  // Mark fallback when last is absent
+  const markFallback = estimateSignedFlow({ type: "put", bid: 3.0, ask: 3.4, mark: 3.05, vol: 250, oi: 500 });
+  assert.equal(markFallback.direction, "SELL_BID");
+  assert.equal(markFallback.signedVol, -250);
+  assert.equal(markFallback.netSentiment, "BULLISH");
+
+  // Missing quotes / null contract -> UNKNOWN, signedVol = 0
+  const unknown = estimateSignedFlow({ bid: 0, ask: 0, last: 1.5, vol: 100, oi: 100 });
+  assert.equal(unknown.direction, "UNKNOWN");
+  assert.equal(unknown.signedVol, 0);
+  assert.equal(estimateSignedFlow(null).direction, "UNKNOWN");
+  assert.equal(estimateSignedFlow(null).signedVol, 0);
+});
+
+test("computeMultiExpiryGex aggregates dealer gamma across near + next expiries and flat contract lists", () => {
+  assert.equal(computeMultiExpiryGex(null, 100), null);
+  assert.equal(computeMultiExpiryGex([], 0), null);
+
+  const nearChain = { ...buildSampleChain(100, 14), date: "2026-12-18" };
+  const nextChain = { ...buildSampleChain(100, 42), date: "2027-01-15" };
+
+  const nearOnly = computeMultiExpiryGex([nearChain], 100);
+  const nextOnly = computeMultiExpiryGex([nextChain], 100);
+  const combined = computeMultiExpiryGex([nearChain, nextChain], 100);
+
+  assert.ok(nearOnly && nextOnly && combined);
+  assert.equal(combined.expiryCount, 2);
+  assert.equal(combined.expiries[0].expDate, "2026-12-18");
+  assert.equal(combined.expiries[1].expDate, "2027-01-15");
+
+  // Combined net/call/put GEX equals sum of individual expiries (within rounding tolerance of ±1)
+  assert.ok(Math.abs(combined.netGex - (nearOnly.netGex + nextOnly.netGex)) <= 1);
+  assert.ok(Math.abs(combined.callGex - (nearOnly.callGex + nextOnly.callGex)) <= 1);
+  assert.ok(Math.abs(combined.putGex - (nearOnly.putGex + nextOnly.putGex)) <= 1);
+
+  // Single-chain GEX matches analyzeOptionChain netGex convention
+  const singleAnalysis = analyzeOptionChain(nearChain, 100, { ticker: "TEST" });
+  assert.ok(Math.abs(nearOnly.netGex - singleAnalysis.netGex) <= 5);
+
+  // Shared strikes aggregate OI across both expiries
+  const strike110 = combined.byStrike.find((r) => r.strike === 110);
+  assert.equal(strike110.callOi, 18000);
+
+  // Flat multi-expiry contract array with explicit gamma + gamma flip detection
+  const flatContracts = [
+    // Below spot: heavy puts -> negative GEX
+    { strike: 95, type: "put", oi: 5000, gamma: 0.04, expDate: "2026-12-18", dte: 14 },
+    { strike: 95, type: "put", oi: 3000, gamma: 0.025, expDate: "2027-01-15", dte: 42 },
+    // Above spot: heavy calls -> positive GEX
+    { strike: 105, type: "call", oi: 6000, gamma: 0.04, expDate: "2026-12-18", dte: 14 },
+    { strike: 105, type: "call", oi: 4000, gamma: 0.025, expDate: "2027-01-15", dte: 42 },
+  ];
+  const flatRes = computeMultiExpiryGex(flatContracts, 100);
+  assert.equal(flatRes.expiryCount, 2);
+  assert.ok(flatRes.callGex > 0);
+  assert.ok(flatRes.putGex < 0);
+  assert.ok(flatRes.netGex > 0);
+  assert.equal(flatRes.regime, "POSITIVE_GAMMA");
+  assert.ok(flatRes.gammaFlip > 95 && flatRes.gammaFlip < 105, `expected gammaFlip between 95 and 105, got ${flatRes.gammaFlip}`);
 });

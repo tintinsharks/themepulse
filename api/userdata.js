@@ -19,10 +19,29 @@
 // ════════════════════════════════════════════════════════════════════════════
 
 import { requireAuth } from "./auth.js";
+import { applyCors } from "./_lib/cors.js";
+import { mergeTrades, mergeCustomAlerts } from "../src/wheelTrades.js";
 
 const DATA_KEY = "tp_user_state";
 const ANALYZED_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 1 week
 const ANALYZED_MAX = 50;
+const MAX_CAS_RETRIES = 3;
+
+const CAS_SET_LUA = [
+  "local cur = redis.call('GET', KEYS[1])",
+  "local curRev = 0",
+  "if cur then",
+  "  local ok, parsed = pcall(cjson.decode, cur)",
+  "  if ok and type(parsed) == 'table' and tonumber(parsed['_rev']) then",
+  "    curRev = tonumber(parsed['_rev'])",
+  "  end",
+  "end",
+  "if curRev ~= tonumber(ARGV[1]) then",
+  "  return 0",
+  "end",
+  "redis.call('SET', KEYS[1], ARGV[2])",
+  "return 1",
+].join("\n");
 
 async function redisCmd(...args) {
   const resp = await fetch(process.env.UPSTASH_REDIS_REST_URL, {
@@ -53,6 +72,7 @@ function applyAnalyzedTtl(picks) {
 
 function emptyState() {
   return {
+    _rev: 0,
     analyzedPicks: [],
     watchlist: [],
     portfolio: [],
@@ -158,20 +178,112 @@ function applyListOps(field, list, ops) {
   return (list || []).filter((t) => (ops || {})[`${field}:${t}`]?.op !== "del");
 }
 
-const ALLOWED_ORIGINS = new Set([
-  "https://themepulse.vercel.app",
-  "http://localhost:5173",
-  "http://localhost:4173",
-]);
+function unionTickers(a, b) {
+  const out = [];
+  const seen = new Set();
+  for (const t of [...(a || []), ...(b || [])]) {
+    if (typeof t !== "string" || !t || seen.has(t)) continue;
+    seen.add(t);
+    out.push(t);
+  }
+  return out;
+}
+
+function mergeAnalyzedPicks(existingPicks, incomingPicks) {
+  if (!Array.isArray(incomingPicks)) return applyAnalyzedTtl(existingPicks);
+  const byKey = new Map();
+  for (const p of [...(existingPicks || []), ...incomingPicks]) {
+    if (!p || typeof p !== "object" || !p.analyzed_at) continue;
+    const key = p.ticker ? String(p.ticker).toUpperCase() : `${p.symbol || ""}::${p.analyzed_at}`;
+    const prev = byKey.get(key);
+    if (!prev || String(p.analyzed_at) > String(prev.analyzed_at)) {
+      byKey.set(key, p);
+    }
+  }
+  const combined = [...byKey.values()].sort((a, b) =>
+    String(b.analyzed_at || "").localeCompare(String(a.analyzed_at || ""))
+  );
+  return applyAnalyzedTtl(combined);
+}
+
+function normalizeRev(val) {
+  const n = Number(val);
+  return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+}
+
+export function mergeUserState(existing, body, nowIso = new Date().toISOString()) {
+  const base = { ...emptyState(), ...(existing || {}) };
+  const incoming = body && typeof body === "object" ? body : {};
+  const ops = mergeListOps(base.listOps, incoming.listOps);
+
+  const pickList = (field) => {
+    const raw = Array.isArray(incoming[field])
+      ? unionTickers(base[field], incoming[field])
+      : base[field];
+    return applyListOps(field, raw, ops);
+  };
+
+  // A clear only ever moves forward, so an older client can't undo it —
+  // but never past now, so it can't swallow future imports.
+  const wheelClearedAt = clampClear(newest(base.wheelClearedAt, incoming.wheelClearedAt), nowIso);
+  const equityClearedAt = clampClear(newest(base.equityClearedAt, incoming.equityClearedAt), nowIso);
+
+  const mergedWheel = Array.isArray(incoming.wheelTrades)
+    ? mergeTrades(base.wheelTrades || [], incoming.wheelTrades, nowIso).trades
+    : (base.wheelTrades || []);
+  const mergedEquity = Array.isArray(incoming.equityTrades)
+    ? mergeTrades(base.equityTrades || [], incoming.equityTrades, nowIso).trades
+    : (base.equityTrades || []);
+
+  const mergedAlerts = Array.isArray(incoming.customAlerts)
+    ? mergeCustomAlerts(base.customAlerts || [], incoming.customAlerts, ops)
+    : sanitizeCustomAlerts(base.customAlerts, ops);
+
+  return {
+    _rev: normalizeRev(base._rev) + 1,
+    wheelTrades: applyWheelClear(mergedWheel, wheelClearedAt),
+    wheelClearedAt,
+    equityTrades: applyWheelClear(mergedEquity, equityClearedAt),
+    equityClearedAt,
+    customAlerts: mergedAlerts,
+    analyzedPicks: mergeAnalyzedPicks(base.analyzedPicks, incoming.analyzedPicks),
+    watchlist: pickList("watchlist"),
+    portfolio: pickList("portfolio"),
+    focus: pickList("focus"),
+    ondeck: pickList("ondeck"),
+    listOps: ops,
+    updated_at: nowIso,
+  };
+}
+
+async function compareAndSwapState(expectedRev, serialized) {
+  try {
+    const res = await redisCmd("EVAL", CAS_SET_LUA, 1, DATA_KEY, String(expectedRev), serialized);
+    const committed = res?.result === 1 || res?.result === "1" || res?.result === true;
+    return { committed, conflict: !committed };
+  } catch (err) {
+    const msg = String(err?.message || "");
+    if (!/unexpected redis cmd|unknown command|NOSCRIPT|not allowed/i.test(msg)) {
+      throw err;
+    }
+    // Fallback for GET/SET-only environments: re-check _rev before SET
+    const cur = await redisCmd("GET", DATA_KEY);
+    let latestRev = 0;
+    if (cur?.result) {
+      try {
+        latestRev = normalizeRev(JSON.parse(cur.result)?._rev);
+      } catch { /* treat corrupt JSON as rev 0 */ }
+    }
+    if (latestRev !== expectedRev) {
+      return { committed: false, conflict: true };
+    }
+    await redisCmd("SET", DATA_KEY, serialized);
+    return { committed: true, conflict: false };
+  }
+}
 
 export default async function handler(req, res) {
-  const origin = req.headers.origin;
-  if (origin && ALLOWED_ORIGINS.has(origin)) {
-    res.setHeader("Access-Control-Allow-Origin", origin);
-    res.setHeader("Vary", "Origin");
-  }
-  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  applyCors(req, res, { methods: "GET, POST, OPTIONS" });
   if (req.method === "OPTIONS") return res.status(200).end();
 
   if (!process.env.UPSTASH_REDIS_REST_URL || !process.env.UPSTASH_REDIS_REST_TOKEN) {
@@ -301,54 +413,36 @@ export default async function handler(req, res) {
     }
 
     if (req.method === "POST") {
+      res.setHeader("Cache-Control", "private, no-store");
       const body = req.body || {};
-      // Pull current state so we can merge instead of clobber if caller
-      // sends a partial blob (e.g., just a watchlist update)
-      let existing = emptyState();
-      try {
+      let lastRev = 0;
+
+      for (let attempt = 0; attempt <= MAX_CAS_RETRIES; attempt++) {
+        let existing = emptyState();
         const cur = await redisCmd("GET", DATA_KEY);
-        if (cur.result) existing = { ...emptyState(), ...JSON.parse(cur.result) };
-      } catch {
-        /* fall through with empty */
+        if (cur?.result) {
+          try {
+            existing = { ...emptyState(), ...JSON.parse(cur.result) };
+          } catch {
+            existing = emptyState();
+          }
+        }
+        const expectedRev = normalizeRev(existing._rev);
+        lastRev = expectedRev;
+
+        const merged = mergeUserState(existing, body);
+        const { committed } = await compareAndSwapState(expectedRev, JSON.stringify(merged));
+        if (committed) {
+          return res.status(200).json({ ok: true, ...merged });
+        }
       }
 
-      const ops = mergeListOps(existing.listOps, body.listOps);
-      const pick = (field) =>
-        applyListOps(field, Array.isArray(body[field]) ? body[field] : existing[field], ops);
-      // A clear only ever moves forward, so an older client can't undo it —
-      // but never past now, so it can't swallow future imports.
-      const wheelClearedAt = clampClear(newest(existing.wheelClearedAt, body.wheelClearedAt));
-      const equityClearedAt = clampClear(newest(existing.equityClearedAt, body.equityClearedAt));
-      const merged = {
-        wheelTrades: applyWheelClear(
-          Array.isArray(body.wheelTrades) ? body.wheelTrades : existing.wheelTrades,
-          wheelClearedAt
-        ),
-        wheelClearedAt,
-        equityTrades: applyWheelClear(
-          Array.isArray(body.equityTrades) ? body.equityTrades : existing.equityTrades,
-          equityClearedAt
-        ),
-        equityClearedAt,
-        customAlerts: sanitizeCustomAlerts(
-          Array.isArray(body.customAlerts) ? body.customAlerts : existing.customAlerts,
-          ops
-        ),
-        analyzedPicks: applyAnalyzedTtl(
-          Array.isArray(body.analyzedPicks)
-            ? body.analyzedPicks
-            : existing.analyzedPicks
-        ),
-        watchlist: pick("watchlist"),
-        portfolio: pick("portfolio"),
-        focus: pick("focus"),
-        ondeck: pick("ondeck"),
-        listOps: ops,
-        updated_at: new Date().toISOString(),
-      };
-
-      await redisCmd("SET", DATA_KEY, JSON.stringify(merged));
-      return res.status(200).json({ ok: true, ...merged });
+      return res.status(409).json({
+        ok: false,
+        error: "conflict",
+        _rev: lastRev,
+        message: "Concurrent update conflict after retries — please retry.",
+      });
     }
 
     return res.status(405).json({ ok: false, error: "Method not allowed" });

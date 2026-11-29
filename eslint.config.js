@@ -1,7 +1,48 @@
-// Minimal guard: no-undef only. Purpose: catch dangling identifiers after
-// edits to the 13k-line App.jsx (the bundler doesn't check them — a removed
-// state var referenced elsewhere ships fine and breaks at runtime).
+// Lint guard for frontend (`src/`), Vercel serverless functions (`api/`), and
+// Node CLI scripts (`scripts/*.mjs`). Catches dangling identifiers, hook errors,
+// and real JS bugs (`no-undef`, `no-const-assign`, `no-dupe-keys`, `no-unreachable`)
+// that the bundler or runtime would otherwise miss until execution.
 import reactHooks from "eslint-plugin-react-hooks";
+
+const NODE_GLOBALS = {
+  process: "readonly",
+  Buffer: "readonly",
+  console: "readonly",
+  global: "readonly",
+  globalThis: "readonly",
+  setTimeout: "readonly",
+  clearTimeout: "readonly",
+  setInterval: "readonly",
+  clearInterval: "readonly",
+  setImmediate: "readonly",
+  clearImmediate: "readonly",
+  queueMicrotask: "readonly",
+  URL: "readonly",
+  URLSearchParams: "readonly",
+  fetch: "readonly",
+  Request: "readonly",
+  Response: "readonly",
+  Headers: "readonly",
+  FormData: "readonly",
+  Blob: "readonly",
+  File: "readonly",
+  AbortController: "readonly",
+  AbortSignal: "readonly",
+  Event: "readonly",
+  EventTarget: "readonly",
+  CustomEvent: "readonly",
+  TextEncoder: "readonly",
+  TextDecoder: "readonly",
+  atob: "readonly",
+  btoa: "readonly",
+  structuredClone: "readonly",
+  crypto: "readonly",
+  performance: "readonly",
+  ReadableStream: "readonly",
+  WritableStream: "readonly",
+  TransformStream: "readonly",
+  DOMException: "readonly",
+};
 
 export default [
   {
@@ -27,8 +68,31 @@ export default [
     linterOptions: { reportUnusedDisableDirectives: "off" },
     rules: {
       "no-undef": "error",
+      "no-const-assign": "error",
+      "no-dupe-keys": "error",
+      "no-unreachable": "error",
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "warn",
+      "no-unused-vars": ["warn", { argsIgnorePattern: "^_", varsIgnorePattern: "^_", caughtErrorsIgnorePattern: "^_" }],
+    },
+  },
+  {
+    files: ["api/**/*.js", "scripts/*.mjs"],
+    languageOptions: {
+      ecmaVersion: 2024,
+      sourceType: "module",
+      globals: NODE_GLOBALS,
+    },
+    linterOptions: { reportUnusedDisableDirectives: "off" },
+    rules: {
+      "no-undef": "error",
+      "no-const-assign": "error",
+      "no-dupe-keys": "error",
+      "no-unreachable": "error",
+      "no-dupe-args": "error",
+      "no-duplicate-case": "error",
+      "use-isnan": "error",
+      "valid-typeof": "error",
       "no-unused-vars": ["warn", { argsIgnorePattern: "^_", varsIgnorePattern: "^_", caughtErrorsIgnorePattern: "^_" }],
     },
   },

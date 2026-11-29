@@ -5,23 +5,19 @@
 // ──────────────────────────────────────────────────────────────────────────
 
 import React, { useEffect, useState, useMemo, useCallback } from "react";
-import { authFetch } from "../utils.js";
+import { ohlcStore, computeVcpSeries } from "../ohlcStore.js";
 import { useAriaTheme } from "../themeContext.js";
 import { computeRvolAtTime, formatEtTime } from "../lead/pivot30mMath.js";
 import { detectChartPatterns } from "../lead/patternMath.js";
 
-// Cached daily OHLC fetch (shared across chart selections).
-const _ohlcCache = new Map();
+export { computeVcpSeries };
+
+// Cached daily OHLC fetch (backed by unified bounded LRU ohlcStore).
 export async function fetchOhlcBars(ticker) {
-  if (_ohlcCache.has(ticker)) return _ohlcCache.get(ticker);
   try {
-    const r = await authFetch(`/api/ohlc?ticker=${encodeURIComponent(ticker)}`);
-    const d = r.ok ? await r.json() : null;
-    const bars = (d?.ohlc || []).filter((x) => x.close != null);
-    _ohlcCache.set(ticker, bars);
-    return bars;
+    const bars = await ohlcStore.fetchSingle(ticker, "1d");
+    return bars || [];
   } catch {
-    _ohlcCache.set(ticker, []);
     return [];
   }
 }
@@ -183,58 +179,8 @@ export function DailyChartSVG({
     const fullC = ohlc.map(b => b.close), fullH = ohlc.map(b => b.high), fullL = ohlc.map(b => b.low);
     const fullV = ohlc.map(b => b.volume || 0);
 
-    // VCP scores for the full dataset
-    const vcpScores = new Array(ohlc.length).fill(null);
-    const TIGHT_LB = 5, ADR_LB = 20, HIST_LB = 50;
-    for (let i = 0; i < ohlc.length; i++) {
-      if (i < Math.max(TIGHT_LB, ADR_LB) - 1) continue;
-      let adrSum = 0, adrCount = 0;
-      for (let j = i - ADR_LB + 1; j <= i; j++) {
-        if (j < 0) continue;
-        const mid = (ohlc[j].high + ohlc[j].low) / 2;
-        if (mid > 0) { adrSum += (ohlc[j].high - ohlc[j].low) / mid * 100; adrCount++; }
-      }
-      if (adrCount === 0) continue;
-      const adr = adrSum / adrCount;
-      if (adr <= 0) continue;
-      let hiC = -Infinity, loC = Infinity, hiH = -Infinity, loL = Infinity;
-      for (let j = i - TIGHT_LB + 1; j <= i; j++) {
-        if (j < 0) continue;
-        hiC = Math.max(hiC, ohlc[j].close); loC = Math.min(loC, ohlc[j].close);
-        hiH = Math.max(hiH, ohlc[j].high); loL = Math.min(loL, ohlc[j].low);
-      }
-      const midC = (hiC + loC) / 2, midHL = (hiH + loL) / 2;
-      if (midC <= 0 || midHL <= 0) continue;
-      const closeSpread = (hiC - loC) / midC * 100 / adr;
-      const swingSpread = (hiH - loL) / midHL * 100 / adr;
-      const rawScore = (closeSpread + swingSpread) / 2;
-      let histMin = rawScore, histMax = rawScore;
-      for (let h = i - HIST_LB + 1; h <= i; h++) {
-        if (h < Math.max(TIGHT_LB, ADR_LB) - 1 || h < 0) continue;
-        let hAdrSum = 0, hAdrN = 0;
-        for (let j2 = h - ADR_LB + 1; j2 <= h; j2++) {
-          if (j2 < 0) continue;
-          const mid = (ohlc[j2].high + ohlc[j2].low) / 2;
-          if (mid > 0) { hAdrSum += (ohlc[j2].high - ohlc[j2].low) / mid * 100; hAdrN++; }
-        }
-        if (hAdrN === 0) continue;
-        const hAdr = hAdrSum / hAdrN;
-        if (hAdr <= 0) continue;
-        let hHiC = -Infinity, hLoC = Infinity, hHiH = -Infinity, hLoL = Infinity;
-        for (let j2 = h - TIGHT_LB + 1; j2 <= h; j2++) {
-          if (j2 < 0) continue;
-          hHiC = Math.max(hHiC, ohlc[j2].close); hLoC = Math.min(hLoC, ohlc[j2].close);
-          hHiH = Math.max(hHiH, ohlc[j2].high); hLoL = Math.min(hLoL, ohlc[j2].low);
-        }
-        const hMidC = (hHiC + hLoC) / 2, hMidHL = (hHiH + hLoL) / 2;
-        if (hMidC <= 0 || hMidHL <= 0) continue;
-        const hRaw = ((hHiC - hLoC) / hMidC * 100 / hAdr + (hHiH - hLoL) / hMidHL * 100 / hAdr) / 2;
-        histMin = Math.min(histMin, hRaw);
-        histMax = Math.max(histMax, hRaw);
-      }
-      const range = histMax - histMin;
-      vcpScores[i] = range > 0 ? Math.max(0, Math.min(100, (rawScore - histMin) / range * 100)) : 50;
-    }
+    // VCP scores for the full dataset (O(N) sliding window)
+    const vcpScores = computeVcpSeries(ohlc);
 
     // 14-period Wilder RSI
     const rsiVals = new Array(ohlc.length).fill(null);
