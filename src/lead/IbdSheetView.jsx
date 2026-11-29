@@ -256,6 +256,12 @@ export default function IbdSheetView({
     });
   }, [filteredRanked, stockMap, tickerLayer, layers, themes]);
 
+  const analyzedMoverCount = useMemo(() => {
+    const map = whyData?.movers || {};
+    return pageCards.filter((c) => Boolean(map[c.ticker])).length;
+  }, [whyData, pageCards]);
+  const needsAll50Upgrade = Boolean(whyData) && pageCards.length > 20 && analyzedMoverCount < Math.floor(pageCards.length * 0.7);
+
   const triggerIbdWhy = (force = false) => {
     if (whyLocked && (force || !whyData)) return;
     setWhyOpen(true);
@@ -530,18 +536,22 @@ export default function IbdSheetView({
         <div style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
           <button
             type="button"
-            disabled={whyLoading || pageCards.length === 0 || (!whyData && whyLocked)}
+            disabled={whyLoading || pageCards.length === 0 || ((!whyData || needsAll50Upgrade) && whyLocked && !whyData)}
             onClick={() => {
               if (!whyData) {
                 triggerIbdWhy(false);
+              } else if (needsAll50Upgrade && !whyLocked) {
+                triggerIbdWhy(true);
               } else {
                 setWhyOpen((v) => !v);
               }
             }}
             title={whyData
-              ? (whyOpen
-                ? "Hide saved AI Desk Note (stays saved until next refresh)"
-                : "Show saved AI Desk Note (stays saved until next refresh)")
+              ? (needsAll50Upgrade && !whyLocked
+                ? `Only ${analyzedMoverCount}/${pageCards.length} movers analyzed — click to analyze all ${pageCards.length} (${whyUsage?.remaining ?? 3}/${whyUsage?.limit ?? 3} runs left today)`
+                : (whyOpen
+                  ? "Hide saved AI Desk Note (stays saved until next refresh)"
+                  : "Show saved AI Desk Note (stays saved until next refresh)"))
               : (whyLocked
                 ? `Daily lockout active (${whyUsage?.used ?? 3}/${whyUsage?.limit ?? 3} runs used today) — resets at midnight ET`
                 : `Run on-demand Gemini + Google Search synthesis for all ${pageCards.length} movers (${whyUsage?.remaining ?? 3}/${whyUsage?.limit ?? 3} runs left today)`)}
@@ -566,10 +576,12 @@ export default function IbdSheetView({
             }}
           >
             {whyLoading
-              ? "✨ Analyzing…"
+              ? `✨ Analyzing ${pageCards.length}…`
               : !whyData
-                ? (whyLocked ? `🔒 Limit ${whyUsage?.used ?? 3}/${whyUsage?.limit ?? 3}` : `✨ Analyze Why (${whyUsage?.remaining ?? 3}/${whyUsage?.limit ?? 3})`)
-                : (whyOpen ? "✨ AI Note ▴" : "✨ AI Note ▾")}
+                ? (whyLocked ? `🔒 Limit ${whyUsage?.used ?? 3}/${whyUsage?.limit ?? 3}` : `✨ Analyze All ${pageCards.length} (${whyUsage?.remaining ?? 3}/${whyUsage?.limit ?? 3})`)
+                : needsAll50Upgrade && !whyLocked
+                  ? `✨ Analyze All ${pageCards.length} (${whyUsage?.remaining ?? 3} left)`
+                  : (whyOpen ? "✨ AI Note ▴" : "✨ AI Note ▾")}
           </button>
           <button
             type="button"

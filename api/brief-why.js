@@ -385,6 +385,21 @@ export function buildWhyPrompt({ date = "", session = "intraday", macro = null, 
   ].filter(Boolean).join("\n");
 }
 
+export function buildMoversOnlyPrompt(movers = [], { date = "" } = {}) {
+  const lines = movers.map((m) =>
+    `- ${m.ticker} (${m.company || m.ticker} · ${m.theme}${m.layer ? ` / ${m.layer}` : ""}): ${m.chg != null ? `${m.chg >= 0 ? "+" : ""}${m.chg}%` : "—"}, ${m.zvr != null ? `${m.zvr}x vol` : "—"}, RS ${m.rs ?? "—"}${m.earningsDays != null && m.earningsDays >= 0 && m.earningsDays <= 14 ? `, ER in ${m.earningsDays}d` : ""}${m.topHeadline ? ` · "${m.topHeadline}"` : ""}`
+  ).join("\n");
+  return [
+    `You are an Investor's Business Daily (IBD 50) equity desk editor writing crisp 1-line company/catalyst blurbs for ${date || "today"}.`,
+    `For EVERY ticker below (${movers.length} total), write one punchy IBD-50-style sentence (max 95 chars) stating what the company does plus its key growth or tape catalyst.`,
+    "",
+    lines,
+    "",
+    `Return ONLY valid JSON: { "movers": { "TICKER": "1 crisp IBD-50-style sentence (<= 95 chars)." } }`,
+    `Include EVERY single one of the ${movers.length} tickers above using exact uppercase ticker keys.`,
+  ].join("\n");
+}
+
 function extractJsonObject(text) {
   if (typeof text !== "string" || !text.trim()) return null;
   let cleaned = text.trim();
@@ -565,7 +580,9 @@ export default async function handler(req, res) {
   let model = normalizeModelId(process.env.GEMINI_WHY_MODEL) || _discoveredModel || DEFAULT_MODEL;
   let grounded = true;
   let fallbackSources = [];
-  const prompt = buildWhyPrompt({ date, session, macro: body.macro || null, clusters, topLeaders, pageMovers });
+  const primaryMovers = pageMovers.slice(0, 25);
+  const extraMovers = pageMovers.slice(25, 50);
+  const prompt = buildWhyPrompt({ date, session, macro: body.macro || null, clusters, topLeaders, pageMovers: primaryMovers });
 
   const thinkingConfigFor = (modelId) => {
     if (/gemini-2\.5/i.test(modelId)) return { thinkingBudget: 0 };
@@ -618,6 +635,23 @@ export default async function handler(req, res) {
       return discoveredList;
     };
 
+    const runExtraMoversBatch = async (batch, modelId) => {
+      if (!batch.length) return {};
+      try {
+        const p = buildMoversOnlyPrompt(batch, { date });
+        const r = await callWithThinkingSafe(modelId, p, false, ac.signal);
+        if (!r.ok) return {};
+        const j = await r.json().catch(() => null);
+        const parsedExtra = parseGeminiWhyResponse(j, []);
+        return parsedExtra?.ok && parsedExtra.movers ? parsedExtra.movers : {};
+      } catch {
+        return {};
+      }
+    };
+
+    // Run #26–#50 mover 1-liners in parallel with the grounded primary call so all 50 finish fast
+    const extraPromise = extraMovers.length ? runExtraMoversBatch(extraMovers, model) : Promise.resolve({});
+
     let resp = await callWithThinkingSafe(model, prompt, true, ac.signal);
 
     // 1. If the default/configured model returns 404, query /v1beta/models and retry with live Flash model.
@@ -651,7 +685,7 @@ export default async function handler(req, res) {
         macro: body.macro || null,
         clusters: enrichedClusters,
         topLeaders,
-        pageMovers,
+        pageMovers: primaryMovers,
       });
 
       resp = await callWithThinkingSafe(model, fallbackPrompt, false, ac.signal);
@@ -688,7 +722,7 @@ export default async function handler(req, res) {
       });
     }
 
-    const raw = await resp.json();
+    const [raw, extraMap] = await Promise.all([resp.json(), extraPromise]);
     const parsed = parseGeminiWhyResponse(raw, clusters.map((c) => c.theme));
     if (!parsed.ok) {
       return res.status(502).json({
@@ -696,6 +730,14 @@ export default async function handler(req, res) {
         error: "parse_failed",
         message: "Gemini returned an unexpected format — try refreshing.",
       });
+    }
+
+    const mergedMovers = { ...(parsed.movers || {}), ...(extraMap || {}) };
+    // Best-effort fill-in if any of the 50 movers were skipped (e.g. model switched on 404 or dropped a ticker)
+    const missingMovers = pageMovers.filter((m) => !mergedMovers[m.ticker]);
+    if (missingMovers.length > 0 && missingMovers.length <= 30) {
+      const filled = await runExtraMoversBatch(missingMovers, model);
+      Object.assign(mergedMovers, filled);
     }
 
     const sources = parsed.sources?.length ? parsed.sources : fallbackSources;
@@ -710,7 +752,7 @@ export default async function handler(req, res) {
       macroTakeaway: parsed.macroTakeaway,
       themes: parsed.themes,
       standouts: parsed.standouts,
-      movers: parsed.movers || {},
+      movers: mergedMovers,
       sources,
       usage: nextUsage,
     };

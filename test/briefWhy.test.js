@@ -356,6 +356,95 @@ test("/api/brief-why falls back to ungrounded Flash-Lite + Yahoo headlines when 
   }
 });
 
+test("/api/brief-why analyzes all 50 movers via parallel 25+25 batches while counting as 1 daily run", async () => {
+  const prevPin = process.env.TP_PIN;
+  const prevSecret = process.env.TP_SESSION_SECRET;
+  const prevKey = process.env.GEMINI_API_KEY;
+  const origFetch = globalThis.fetch;
+  _resetBriefWhyState();
+
+  try {
+    process.env.TP_PIN = "2468";
+    process.env.TP_SESSION_SECRET = "test-secret";
+    process.env.GEMINI_API_KEY = "fake-test-key";
+    const tok = createToken("2468");
+    const authHeaders = { authorization: `Bearer ${tok}` };
+
+    const fiftyMovers = Array.from({ length: 50 }, (_, i) => ({
+      ticker: `TK${i + 1}`,
+      company: `Company ${i + 1}`,
+      theme: i % 2 === 0 ? "Cybersecurity" : "Internet",
+      layer: "Core",
+      chg: 3.1,
+      zvr: 1.5,
+      rs: 92,
+    }));
+
+    let geminiCalls = 0;
+    globalThis.fetch = async (_url, opts) => {
+      geminiCalls += 1;
+      const sent = JSON.parse(opts.body);
+      const text = sent.contents[0].parts[0].text;
+      const isSecondHalf = text.includes("- TK26 (Company 26");
+      const moversOut = {};
+      const start = isSecondHalf ? 26 : 1;
+      const end = isSecondHalf ? 50 : 25;
+      for (let i = start; i <= end; i++) {
+        moversOut[`TK${i}`] = `IBD blurb for TK${i}.`;
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          candidates: [
+            {
+              content: {
+                parts: [
+                  {
+                    text: JSON.stringify(
+                      isSecondHalf
+                        ? { movers: moversOut }
+                        : {
+                            macroTakeaway: "Broad growth leadership across 50 movers.",
+                            themes: [
+                              { theme: "Cybersecurity", why: "Security leaders breaking out." },
+                              { theme: "Internet", why: "Digital ad names accelerating." },
+                            ],
+                            standouts: [{ ticker: "TK1", kind: "leader", note: "Top setup." }],
+                            movers: moversOut,
+                          }
+                    ),
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+      };
+    };
+
+    const res = mockRes();
+    await briefWhyHandler(
+      { method: "POST", headers: authHeaders, body: { date: "2026-11-28", session: "intraday", clusters: SAMPLE_CLUSTERS, pageMovers: fiftyMovers } },
+      res
+    );
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.ok, true);
+    assert.equal(geminiCalls, 2);
+    assert.equal(Object.keys(res.body.movers).length, 50);
+    assert.equal(res.body.movers.TK1, "IBD blurb for TK1.");
+    assert.equal(res.body.movers.TK50, "IBD blurb for TK50.");
+    assert.equal(res.body.usage.used, 1);
+    assert.equal(res.body.usage.remaining, 2);
+  } finally {
+    _resetBriefWhyState();
+    globalThis.fetch = origFetch;
+    if (prevPin === undefined) delete process.env.TP_PIN; else process.env.TP_PIN = prevPin;
+    if (prevSecret === undefined) delete process.env.TP_SESSION_SECRET; else process.env.TP_SESSION_SECRET = prevSecret;
+    if (prevKey === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = prevKey;
+  }
+});
+
 test("/api/brief-why handles method check, missing API key, empty clusters, live call, and warm cache", async () => {
   const prevPin = process.env.TP_PIN;
   const prevSecret = process.env.TP_SESSION_SECRET;
