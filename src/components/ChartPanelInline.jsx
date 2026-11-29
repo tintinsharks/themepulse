@@ -258,6 +258,24 @@ export function ChartPanelInline({
   useEffect(() => {
     try { localStorage.setItem("tp-quick-stop-mode", quickStopMode); } catch {}
   }, [quickStopMode]);
+  useEffect(() => {
+    const onChartStop = (e) => {
+      const detail = e?.detail;
+      if (!detail || typeof detail !== "object") return;
+      if (detail.tf === "30m" || detail.tf === "D" || detail.tf === "W") {
+        setTf(detail.tf);
+        try { localStorage.setItem("themepulse-chart-tf", detail.tf); } catch {}
+      }
+      if (detail.mode === "lod" || detail.mode === "pdl" || detail.mode === "atr05" || detail.mode === "atr1" || detail.mode === "atr2") {
+        setQuickStopMode(detail.mode);
+      }
+      if (typeof detail.plot === "boolean") {
+        setPlotQuickStop(detail.plot);
+      }
+    };
+    window.addEventListener("tp-chart-stop", onChartStop);
+    return () => window.removeEventListener("tp-chart-stop", onChartStop);
+  }, []);
   const [tradeSettings, setTradeSettings] = useState(() => {
     try { return JSON.parse(localStorage.getItem("themepulse-risk-settings") || "null") ||
       { accountSize: 300000, riskPct: 1.0, maxAllocPct: 25.0, atrLen: 14 }; }

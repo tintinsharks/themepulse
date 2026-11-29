@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { authFetch } from "../utils.js";
+import { quoteStore } from "../liveQuotes.js";
 import {
   AdrFilter,
   Card,
@@ -30,8 +31,13 @@ import {
   evalScanHits,
 } from "./scannerMath.js";
 import { analyze30mPivot, score30mSetup } from "./pivot30mMath.js";
+import {
+  collectEpLiveCandidates,
+  evaluateDay0EpBgu,
+  evaluatePegDeFlags,
+} from "./epBguMath.js";
 
-// ── Scanner: Elite RS + 30m Pivot + preset momentum & Stockbee scans ───────
+// ── Scanner: Elite RS + 30m Pivot + EP/BGU + preset momentum & Stockbee scans
 const PIVOT30_SCAN = "pivot30";
 const PIVOT30_ACCENT = "#fb923c";
 const PIVOT30_MAX = 24;
@@ -47,7 +53,12 @@ const PIVOT30_UNIVERSES = [
 ];
 const VALID_PIVOT_UNIVERSES = new Set(PIVOT30_UNIVERSES.map(([k]) => k));
 
-const VALID_SCANS = new Set([...ALL_SCANS.map(([k]) => k), PIVOT30_SCAN]);
+const EP_SCAN = "epbgu";
+const EP_ACCENT = "#f59e0b";
+const EP_NOTE =
+  "Episodic Pivot (EP) / Buyable Gap-Up (BGU) & Post-Earnings Gap (PEG / DE) Flags · O'Neil / Morales-Kacher / Qullamaggie · click any Day-0 row to plot its LOD hard stop";
+
+const VALID_SCANS = new Set([...ALL_SCANS.map(([k]) => k), PIVOT30_SCAN, EP_SCAN]);
 const ELITE_IDS = new Set(ELITE_RS_SCANS.map(([k]) => k));
 
 function normTicker(x) {
@@ -56,7 +67,7 @@ function normTicker(x) {
 }
 
 function defaultSortFor(k) {
-  if (k === PIVOT30_SCAN) return { k: "score", d: -1 };
+  if (k === PIVOT30_SCAN || k === EP_SCAN) return { k: "score", d: -1 };
   if (k === "s20") return { k: "ago", d: 1 };
   return { k: "thrust", d: -1 };
 }
@@ -91,6 +102,7 @@ function fmtRisk(v) {
 function ScannerPanel({
   A,
   stockMap,
+  pipeline = null,
   onTicker,
   chartTicker,
   tickerLayer,
@@ -136,6 +148,10 @@ function ScannerPanel({
   const [pivotErr, setPivotErr] = useState(null);
   const [pivotUpdatedAt, setPivotUpdatedAt] = useState(null);
   const [pivotNonce, setPivotNonce] = useState(0);
+
+  // EP / BGU tab state ("live" | "peg" | null = auto-pick live if active else peg)
+  const [epModeChoice, setEpModeChoice] = useState(null);
+  const [epDeOnly, setEpDeOnly] = useState(false);
 
   const toggleNoHealth = () => {
     setNoHealth((prev) => {
@@ -332,10 +348,24 @@ function ScannerPanel({
     return m;
   }, [stockMap]);
 
+  // Candidate net for live EP/BGU & PEG/DE quote polling
+  const epCandidates = useMemo(
+    () =>
+      collectEpLiveCandidates({
+        stockMap,
+        pegSetups: pipeline?.peg_setups,
+        epSignals: pipeline?.ep_signals,
+        historicalEarningsMovers: pipeline?.historical_earnings_movers,
+        passesFilters,
+      }),
+    [stockMap, pipeline?.peg_setups, pipeline?.ep_signals, pipeline?.historical_earnings_movers, passesFilters]
+  );
+
   // Quote all hits for active scan + widened live candidate nets for all 5 Elite RS scans
   // (plus antic/hot) so names crossing 50d/8w/20EMA or rallying into 52wH bands enter live every 60s.
   const live = useMemo(() => {
     if (scan === PIVOT30_SCAN) return pivotCandidates;
+    if (scan === EP_SCAN) return epCandidates;
     const set = new Set();
     for (const [t, h] of Object.entries(pre)) {
       if (h[scan]) { set.add(t); continue; }
@@ -361,7 +391,7 @@ function ScannerPanel({
       ) set.add(t);
     }
     return [...set];
-  }, [pre, scan, stockMap, pivotCandidates]);
+  }, [pre, scan, stockMap, pivotCandidates, epCandidates]);
 
   const { quotes, at } = useScanQuotes(live, true);
 
@@ -380,7 +410,7 @@ function ScannerPanel({
   }, [pre, quotes, stockMap, profiles, passesFilters]);
 
   const rows = useMemo(() => {
-    if (scan === PIVOT30_SCAN) return [];
+    if (scan === PIVOT30_SCAN || scan === EP_SCAN) return [];
     const out = [];
     Object.values(stockMap || {}).forEach((s) => {
       if (!passesFilters(s)) return;
@@ -543,9 +573,91 @@ function ScannerPanel({
     return pivotAllRows;
   }, [scan, actionableOnly, pivotActionableRows, pivotAllRows]);
 
+  // Evaluated EP / BGU (Day-0 Live + Days 1-30 PEG / DE Flags)
+  const { epLiveRows, epPegRows, epDeCount } = useMemo(() => {
+    const mergedQuotes = new Map(quoteStore.getMap(Object.keys(stockMap || {})));
+    if (quotes instanceof Map) {
+      for (const [k, v] of quotes.entries()) mergedQuotes.set(k, v);
+    }
+    const zvrOf = (s, q) => zvrFor(s, q, profiles);
+    const enrich = (arr) =>
+      arr.map((r) => {
+        const s = stockMap?.[r.t];
+        const L = tickerLayer?.[r.t];
+        return {
+          ...r,
+          rsl: s ? rsLeads(s) : null,
+          layer: L?.name || s?.industry || "",
+          layerSt: L?.st,
+        };
+      });
+
+    const liveArr = enrich(
+      evaluateDay0EpBgu({
+        stockMap,
+        quotes: mergedQuotes,
+        epSignals: pipeline?.ep_signals,
+        historicalEarningsMovers: pipeline?.historical_earnings_movers,
+        zvrOf,
+        passesFilters,
+      })
+    );
+    const pegArr = enrich(
+      evaluatePegDeFlags({
+        stockMap,
+        quotes: mergedQuotes,
+        pegSetups: pipeline?.peg_setups,
+        epSignals: pipeline?.ep_signals,
+        historicalEarningsMovers: pipeline?.historical_earnings_movers,
+        zvrOf,
+        passesFilters,
+      })
+    );
+
+    const sortRows = (arr) => {
+      const { k, d } = sort;
+      return [...arr].sort((x, y) => {
+        const a = x[k];
+        const b = y[k];
+        if (a == null && b == null) return (y.score - x.score) || x.t.localeCompare(y.t);
+        if (a == null) return 1;
+        if (b == null) return -1;
+        if (typeof a === "string" || typeof b === "string") {
+          const cmp = String(a).localeCompare(String(b)) * d;
+          return cmp || (y.score - x.score) || x.t.localeCompare(y.t);
+        }
+        return (a - b) * d || (y.score - x.score) || x.t.localeCompare(y.t);
+      });
+    };
+
+    return {
+      epLiveRows: scan === EP_SCAN ? sortRows(liveArr) : liveArr,
+      epPegRows: scan === EP_SCAN ? sortRows(pegArr) : pegArr,
+      epDeCount: pegArr.filter((r) => r.deReady).length,
+    };
+  }, [
+    scan,
+    stockMap,
+    tickerLayer,
+    quotes,
+    profiles,
+    pipeline?.peg_setups,
+    pipeline?.ep_signals,
+    pipeline?.historical_earnings_movers,
+    passesFilters,
+    sort,
+  ]);
+
+  const epMode = epModeChoice ?? (epLiveRows.length > 0 ? "live" : "peg");
+  const epDisplayRows = useMemo(() => {
+    if (scan !== EP_SCAN) return [];
+    if (epMode === "live") return epLiveRows;
+    return epDeOnly ? epPegRows.filter((r) => r.deReady) : epPegRows;
+  }, [scan, epMode, epLiveRows, epPegRows, epDeOnly]);
+
   const copyTickers = useMemo(
-    () => (scan === PIVOT30_SCAN ? pivotDisplayRows : rows).map((r) => r.t),
-    [scan, pivotDisplayRows, rows]
+    () => (scan === PIVOT30_SCAN ? pivotDisplayRows : scan === EP_SCAN ? epDisplayRows : rows).map((r) => r.t),
+    [scan, pivotDisplayRows, epDisplayRows, rows]
   );
 
   const spyChg = indexQuotes?.SPY?.change ?? stockMap?.SPY?.change_pct ?? null;
@@ -569,7 +681,7 @@ function ScannerPanel({
       onClick={() =>
         setSort((p) => ({
           k,
-          d: p.k === k ? -p.d : (k === "ago" || k === "rslAgo" || k === "er" || k === "t" || k === "layer" || k === "riskPct" ? 1 : -1),
+          d: p.k === k ? -p.d : (k === "ago" || k === "rslAgo" || k === "er" || k === "t" || k === "layer" || k === "riskPct" || k === "daysSince" || k === "retracement" || k === "volContraction" ? 1 : -1),
         }))
       }
     >
@@ -601,10 +713,25 @@ function ScannerPanel({
     } catch { /* ignore */ }
   };
 
+  const onEpRowClick = (r) => {
+    onTicker(r.t);
+    try {
+      if (r.mode === "live") {
+        window.dispatchEvent(new CustomEvent("tp-chart-stop", { detail: { mode: "lod", plot: true, tf: "D" } }));
+      } else {
+        window.dispatchEvent(new CustomEvent("tp-chart-tf", { detail: "D" }));
+      }
+    } catch { /* ignore */ }
+  };
+
   const pivotPillActive = scan === PIVOT30_SCAN;
   const pivotPillCount = pivotUpdatedAt
     ? pivotActionableRows.length
     : pivotCandidates.length;
+  const epPillActive = scan === EP_SCAN;
+  const epPillCount = epLiveRows.length > 0
+    ? `${epLiveRows.length}·${epPegRows.length}`
+    : epPegRows.length;
 
   return (
     <Card
@@ -682,6 +809,30 @@ function ScannerPanel({
             {pivotPillCount}
           </span>
         </button>
+        <button
+          key={EP_SCAN}
+          type="button"
+          onClick={() => pick(EP_SCAN)}
+          title={EP_NOTE}
+          style={{
+            background: epPillActive ? `${EP_ACCENT}20` : "transparent",
+            border: `1px solid ${epPillActive ? EP_ACCENT : A.border}`,
+            color: epPillActive ? EP_ACCENT : A.textDim,
+            borderRadius: 14,
+            padding: "3px 10px",
+            fontSize: 11,
+            fontWeight: epPillActive ? 700 : 600,
+            cursor: "pointer",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 5,
+          }}
+        >
+          <span>⚡ EP / BGU</span>
+          <span style={{ color: epPillActive ? EP_ACCENT : A.textMuted, fontFamily: MONO, fontSize: 10.5, fontWeight: 500 }}>
+            {epPillCount}
+          </span>
+        </button>
       </div>
 
       {/* Row 2: Classic Momentum & Stockbee Scans */}
@@ -711,7 +862,7 @@ function ScannerPanel({
       {/* Filter & Description Strip */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8, marginBottom: 8, paddingBottom: 7, borderBottom: `1px solid ${A.border}` }}>
         <div style={{ fontSize: 10.5, color: A.textMuted, flex: "1 1 260px" }}>
-          {scan === PIVOT30_SCAN ? PIVOT30_NOTE : SCAN_NOTES[scan]}
+          {scan === PIVOT30_SCAN ? PIVOT30_NOTE : scan === EP_SCAN ? EP_NOTE : SCAN_NOTES[scan]}
           {" "}· <span style={{ color: "#fbbf24" }}>●</span> Elite RS (≥95)
           {" "}· <span style={{ color: A.blue || "#3b82f6" }}>●</span> RS line new 52w high before price
         </div>
@@ -823,6 +974,74 @@ function ScannerPanel({
             >
               ↻ Refresh
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* EP / BGU Mode Toggle: Day-0 Live | PEG / DE Flags */}
+      {scan === EP_SCAN && (
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8, marginBottom: 8 }}>
+          <div style={{ display: "inline-flex", alignItems: "center", flexWrap: "wrap", gap: 5 }}>
+            <span style={{ fontSize: 10, fontWeight: 700, color: A.textMuted, letterSpacing: 0.45, marginRight: 2 }}>MODE</span>
+            {[
+              ["live", "Day-0 Live", epLiveRows.length, "Live open gaps ≥ max(4%, 0.75× ADR) on ZVR ≥ 1.5× holding above LOD (CR ≥ 50%) — click any row to plot its LOD hard stop"],
+              ["peg", "PEG / DE Flags", epPegRows.length, "Days 1–30 Post-Earnings Gap & Delayed-Entry consolidations holding their gap on drying volume (DE READY pinned at top)"],
+            ].map(([k, label, count, tip]) => {
+              const active = epMode === k;
+              return (
+                <button
+                  key={k}
+                  type="button"
+                  title={tip}
+                  onClick={() => {
+                    setEpModeChoice(k);
+                    setSort({ k: "score", d: -1 });
+                  }}
+                  style={{
+                    background: active ? `${EP_ACCENT}1f` : "transparent",
+                    border: `1px solid ${active ? EP_ACCENT : A.border}`,
+                    color: active ? EP_ACCENT : A.textDim,
+                    borderRadius: 12,
+                    padding: "2px 9px",
+                    fontSize: 10.5,
+                    fontWeight: active ? 700 : 600,
+                    cursor: "pointer",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 5,
+                  }}
+                >
+                  <span>{label}</span>
+                  <span style={{ fontFamily: MONO, fontSize: 10, opacity: 0.85 }}>{count}</span>
+                </button>
+              );
+            })}
+            {epMode === "peg" && epDeCount > 0 && (
+              <button
+                type="button"
+                onClick={() => setEpDeOnly((v) => !v)}
+                title="Show only Wiedmaier Delayed-Entry (DE READY) trigger setups"
+                style={{
+                  marginLeft: 4,
+                  background: epDeOnly ? `${A.green}1f` : "transparent",
+                  border: `1px solid ${epDeOnly ? A.green : A.border}`,
+                  color: epDeOnly ? A.green : A.textDim,
+                  borderRadius: 6,
+                  padding: "2px 8px",
+                  fontSize: 10.5,
+                  fontWeight: epDeOnly ? 700 : 600,
+                  cursor: "pointer",
+                  fontFamily: MONO,
+                }}
+              >
+                DE Ready ({epDeCount})
+              </button>
+            )}
+          </div>
+          <div style={{ fontSize: 10, fontFamily: MONO, color: A.textMuted }}>
+            {epMode === "live"
+              ? "Stop = Day Low · Actionable ≤ max(8%, 1.25× ADR)"
+              : "Held gap · Retracement ≤ 50% · Vol contraction ≤ 0.75×"}
           </div>
         </div>
       )}
@@ -1065,6 +1284,247 @@ function ScannerPanel({
               </table>
             </div>
           </>
+        )
+      ) : scan === EP_SCAN ? (
+        !epDisplayRows.length ? (
+          <div style={{ fontSize: 11, color: A.textMuted, padding: "8px 2px", display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+            <span>
+              {epMode === "live"
+                ? "No liquid Day-0 Buyable Gap-Ups or Episodic Pivots right now (gap ≥ max(4%, 0.75× ADR), ZVR ≥ 1.5×, CR ≥ 50%)."
+                : "No liquid PEG / DE Flag setups match the current filters."}
+            </span>
+            {epMode === "live" && epPegRows.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setEpModeChoice("peg")}
+                style={{
+                  background: "transparent",
+                  border: `1px solid ${EP_ACCENT}`,
+                  color: EP_ACCENT,
+                  borderRadius: 6,
+                  padding: "2px 8px",
+                  fontSize: 10.5,
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                View {epPegRows.length} PEG / DE Flags
+              </button>
+            )}
+          </div>
+        ) : epMode === "live" ? (
+          <div style={{ overflowX: "auto", maxHeight: "calc(100vh - 290px)", overflowY: "auto" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse" }}>
+              <thead style={{ position: "sticky", top: 0, background: A.bgCard, zIndex: 1 }}>
+                <tr>
+                  {col("t", "Ticker", "Sort by ticker", "left")}
+                  {col("score", "Type", "EP (≥8% gap + ≥2.5× vol or catalyst) vs BGU (Buyable Gap-Up)", "left")}
+                  {col("status", "Status", "ACTIONABLE (risk to LOD ≤ max(8%, 1.25× ADR)) vs WAIT 30m", "left")}
+                  {col("gapPct", "Gap%", "Open gap % vs prior close")}
+                  {col("chg", "Chg%", "Live % change")}
+                  {col("zvr", "ZVR", "Zanger Volume Ratio vs intraday profile")}
+                  {col("cr", "CR%", "Closing / intraday range position (0–100%)")}
+                  {col("stop", "LOD Stop", "Intraday Low of Day hard stop (click row to plot on chart)")}
+                  {col("riskPct", "Risk%", "Distance from live price to LOD stop")}
+                  {col("rs", "RS", "Relative Strength rank")}
+                  {col("dv", "$Vol", "Today's dollar volume")}
+                  {col("layer", "Layer", "ThemePulse layer / industry", "left")}
+                </tr>
+              </thead>
+              <tbody>
+                {epDisplayRows.map((r) => {
+                  const on = chartTicker === r.t;
+                  const typeColor = r.kind === "EP" ? EP_ACCENT : (A.cyan || "#38bdf8");
+                  const statusColor = r.actionable ? A.green : "#fbbf24";
+                  return (
+                    <tr
+                      key={r.t}
+                      data-nav={r.t}
+                      className={on ? "tp-click-row tp-row-active" : "tp-click-row"}
+                      onClick={() => onEpRowClick(r)}
+                      title={r.catalystTip || undefined}
+                      style={{
+                        cursor: "pointer",
+                        background: on ? A.bgHover : "transparent",
+                        boxShadow: on ? `inset 2px 0 0 ${A.green}` : "none",
+                      }}
+                    >
+                      <td style={std()}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
+                          <FlagButton t={r.t} A={A} />
+                          <span style={{ color: on ? A.green : A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span>
+                          <TierMark t={r.t} />
+                          <EarningsBadge s={stockMap?.[r.t]} />
+                          <RslDot tip={r.rsl} A={A} />
+                        </div>
+                      </td>
+                      <td style={std("left", { whiteSpace: "nowrap" })}>
+                        <span
+                          style={{
+                            display: "inline-block",
+                            padding: "1px 6px",
+                            borderRadius: 4,
+                            fontSize: 10,
+                            fontWeight: 700,
+                            fontFamily: MONO,
+                            color: typeColor,
+                            background: `${typeColor}1f`,
+                            border: `1px solid ${typeColor}55`,
+                          }}
+                        >
+                          {r.kind}
+                        </span>
+                      </td>
+                      <td style={std("left", { whiteSpace: "nowrap" })}>
+                        <span style={{ fontFamily: MONO, fontSize: 10, fontWeight: 700, color: statusColor }}>
+                          {r.status}
+                        </span>
+                      </td>
+                      <td style={std("right", { fontFamily: MONO, fontWeight: 700, color: A.green, whiteSpace: "nowrap" })}>
+                        {pct(r.gapPct, 1)}
+                      </td>
+                      <td style={std("right", { fontFamily: MONO, fontWeight: 700, color: pc(r.chg), whiteSpace: "nowrap" })}>
+                        {pct(r.chg, 1)}
+                      </td>
+                      <td style={std("right", { fontFamily: MONO, color: r.zvr >= 2.5 ? "#fbbf24" : A.green, fontWeight: 700, whiteSpace: "nowrap" })}>
+                        {r.zvr != null ? `${r.zvr.toFixed(1)}×` : "—"}
+                      </td>
+                      <td style={std("right", { fontFamily: MONO, color: (r.cr ?? 0) >= 75 ? A.green : A.textDim, whiteSpace: "nowrap" })}>
+                        {r.cr != null ? `${r.cr}%` : "—"}
+                      </td>
+                      <td style={std("right", { fontFamily: MONO, color: A.textDim, whiteSpace: "nowrap" })}>
+                        {fmtPx(r.stop)}
+                      </td>
+                      <td
+                        title={r.riskAdr != null ? `${r.riskAdr.toFixed(2)}× ADR` : undefined}
+                        style={std("right", { fontFamily: MONO, color: r.riskPct == null ? A.textMuted : r.actionable ? A.green : "#fbbf24", fontWeight: 600, whiteSpace: "nowrap" })}
+                      >
+                        {fmtRisk(r.riskPct)}
+                      </td>
+                      <td style={std("right", { fontFamily: MONO, fontWeight: 700, color: r.rs >= 90 ? A.green : r.rs >= 70 ? A.yellow : r.rs != null ? A.red : A.textMuted })}>
+                        {r.rs ?? "—"}
+                      </td>
+                      <td title={r.avgDv ? `Avg daily $Vol: ${fmtDollarVol(r.avgDv)}` : undefined} style={std("right", { fontFamily: MONO, color: (r.dv ?? 0) >= 100e6 ? A.text : A.textDim, whiteSpace: "nowrap" })}>
+                        {fmtDollarVol(r.dv)}
+                      </td>
+                      <td style={std("left", { fontSize: 10.5, maxWidth: 145, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" })}>
+                        <LayerLink r={r} A={A} onLayer={onLayer} />
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <div style={{ overflowX: "auto", maxHeight: "calc(100vh - 290px)", overflowY: "auto" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse" }}>
+              <thead style={{ position: "sticky", top: 0, background: A.bgCard, zIndex: 1 }}>
+                <tr>
+                  {col("t", "Ticker", "Sort by ticker", "left")}
+                  {col("score", "Pattern", "DE READY (delayed-entry trigger) · Flat Top · PEG Base · EP Flag", "left")}
+                  {col("gapPct", "Gap%", "Original earnings / catalyst gap %")}
+                  {col("daysSince", "Days", "Trading sessions since gap day")}
+                  {col("retracement", "Ret%", "% of gap retraced (lower = tighter hold)")}
+                  {col("volContraction", "VolDry", "Post-gap volume ratio vs gap day (lower = tighter dry-up)")}
+                  {col("deTrigger", "Trigger / Px", "Delayed-entry breakout trigger (or live price)")}
+                  {col("chg", "Chg%", "Live % change")}
+                  {col("zvr", "ZVR", "Zanger Volume Ratio vs intraday profile")}
+                  {col("rs", "RS", "Relative Strength rank")}
+                  {col("dv", "$Vol", "Today's dollar volume (falls back to avg daily $vol)")}
+                  {col("layer", "Layer", "ThemePulse layer / industry", "left")}
+                </tr>
+              </thead>
+              <tbody>
+                {epDisplayRows.map((r) => {
+                  const on = chartTicker === r.t;
+                  const patColor = r.deReady ? A.green : r.pattern === "Flat Top" ? EP_ACCENT : (A.cyan || "#38bdf8");
+                  return (
+                    <tr
+                      key={r.t}
+                      data-nav={r.t}
+                      className={on ? "tp-click-row tp-row-active" : "tp-click-row"}
+                      onClick={() => onEpRowClick(r)}
+                      title={r.catalystTip || undefined}
+                      style={{
+                        cursor: "pointer",
+                        background: on ? A.bgHover : "transparent",
+                        boxShadow: on ? `inset 2px 0 0 ${A.green}` : "none",
+                      }}
+                    >
+                      <td style={std()}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
+                          <FlagButton t={r.t} A={A} />
+                          <span style={{ color: on ? A.green : A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span>
+                          <TierMark t={r.t} />
+                          <EarningsBadge s={stockMap?.[r.t]} />
+                          <RslDot tip={r.rsl} A={A} />
+                        </div>
+                      </td>
+                      <td style={std("left", { whiteSpace: "nowrap" })}>
+                        <span
+                          style={{
+                            display: "inline-block",
+                            padding: "1px 6px",
+                            borderRadius: 4,
+                            fontSize: 10,
+                            fontWeight: 700,
+                            fontFamily: MONO,
+                            color: patColor,
+                            background: `${patColor}1f`,
+                            border: `1px solid ${patColor}55`,
+                          }}
+                        >
+                          {r.pattern}
+                        </span>
+                      </td>
+                      <td style={std("right", { fontFamily: MONO, fontWeight: 700, color: A.green, whiteSpace: "nowrap" })}>
+                        {pct(r.gapPct, 1)}
+                      </td>
+                      <td style={std("right", { fontFamily: MONO, color: A.textDim, whiteSpace: "nowrap" })}>
+                        {r.daysSince != null ? `${r.daysSince}d` : "—"}
+                      </td>
+                      <td style={std("right", { fontFamily: MONO, color: r.retracement == null ? A.textMuted : r.retracement <= 10 ? A.green : r.retracement <= 25 ? A.textDim : "#fbbf24", whiteSpace: "nowrap" })}>
+                        {r.retracement != null ? `${r.retracement.toFixed(1)}%` : "—"}
+                      </td>
+                      <td style={std("right", { fontFamily: MONO, color: r.volContraction == null ? A.textMuted : r.volContraction <= 0.3 ? A.green : A.textDim, whiteSpace: "nowrap" })}>
+                        {r.volContraction != null ? `${r.volContraction.toFixed(2)}×` : "—"}
+                      </td>
+                      <td style={std("right", { fontFamily: MONO, whiteSpace: "nowrap" })}>
+                        {r.deTrigger != null ? (
+                          <>
+                            <span style={{ color: A.text, fontWeight: 700 }}>{fmtPx(r.deTrigger)}</span>
+                            {r.distToTriggerPct != null && (
+                              <span style={{ marginLeft: 4, fontSize: 9.5, color: r.distToTriggerPct >= 0 ? A.green : "#fbbf24" }}>
+                                {r.distToTriggerPct > 0 ? "+" : ""}{r.distToTriggerPct.toFixed(1)}%
+                              </span>
+                            )}
+                          </>
+                        ) : (
+                          <span style={{ color: A.textDim }}>{fmtPx(r.px)}</span>
+                        )}
+                      </td>
+                      <td style={std("right", { fontFamily: MONO, color: pc(r.chg), fontWeight: 700, whiteSpace: "nowrap" })}>
+                        {pct(r.chg, 1)}
+                      </td>
+                      <td style={std("right", { fontFamily: MONO, color: r.zvr == null ? A.textMuted : r.zvr >= 2 ? "#fbbf24" : r.zvr >= 1.5 ? A.green : A.textDim, fontWeight: (r.zvr ?? 0) >= 1.5 ? 700 : 400, whiteSpace: "nowrap" })}>
+                        {r.zvr != null ? `${r.zvr.toFixed(1)}×` : "—"}
+                      </td>
+                      <td style={std("right", { fontFamily: MONO, fontWeight: 700, color: r.rs >= 90 ? A.green : r.rs >= 70 ? A.yellow : r.rs != null ? A.red : A.textMuted })}>
+                        {r.rs ?? "—"}
+                      </td>
+                      <td title={r.avgDv ? `Avg daily $Vol: ${fmtDollarVol(r.avgDv)}` : undefined} style={std("right", { fontFamily: MONO, color: (r.dv ?? 0) >= 100e6 ? A.text : A.textDim, whiteSpace: "nowrap" })}>
+                        {fmtDollarVol(r.dv)}
+                      </td>
+                      <td style={std("left", { fontSize: 10.5, maxWidth: 145, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" })}>
+                        <LayerLink r={r} A={A} onLayer={onLayer} />
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )
       ) : !rows.length ? (
         <div style={{ fontSize: 11, color: A.textMuted, padding: "6px 2px" }}>No names pass right now.</div>

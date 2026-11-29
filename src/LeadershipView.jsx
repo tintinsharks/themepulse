@@ -694,6 +694,7 @@ export default function LeadershipView({
               <ScannerPanel
                 A={A}
                 stockMap={stockMapX}
+                pipeline={pipeline}
                 onTicker={onTickerClick}
                 chartTicker={chartTicker}
                 tickerLayer={tickerLayer}
