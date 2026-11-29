@@ -79,9 +79,10 @@ export function layerStats(tickers, stockMap) {
 // Daily price breadth & dollar-volume flow across a layer or theme's members.
 // Uses live intraday quotes (px_live, vol_live, chg_live) when isLive is true,
 // otherwise falls back to last-session EOD rel_volume × avg_dollar_vol_raw.
-export function computeLayerDayFlow(tickers, stockMap, { isLive = false, volFrac = 1 } = {}) {
+export function computeLayerDayFlow(tickers, stockMap, { isLive = false, volFrac = 1, spyChg = null } = {}) {
   const frac = Math.max(0.08, Math.min(1, Number.isFinite(volFrac) ? volFrac : 1));
   const chgs = [];
+  const memberRvols = [];
   let green = 0;
   let dv = 0;
   let upDv = 0;
@@ -122,11 +123,24 @@ export function computeLayerDayFlow(tickers, stockMap, { isLive = false, volFrac
     if (dayDv > 0 && expDv > 0) {
       measuredDv += dayDv;
       expectedDv += expDv;
+      memberRvols.push(dayDv / expDv);
+    } else if (!isLive && s.rel_volume > 0 && Number.isFinite(s.rel_volume)) {
+      memberRvols.push(s.rel_volume);
     }
   }
   chgs.sort((a, b) => a - b);
   const m = chgs.length >> 1;
   const today = chgs.length ? (chgs.length % 2 ? chgs[m] : (chgs[m - 1] + chgs[m]) / 2) : null;
+  const topChg = chgs.length ? chgs[chgs.length - 1] : null;
+  const dispersion = today != null && topChg != null ? +(topChg - today).toFixed(2) : null;
+  const excessChg = today != null && typeof spyChg === "number" && Number.isFinite(spyChg)
+    ? +(today - spyChg).toFixed(2)
+    : null;
+  memberRvols.sort((a, b) => a - b);
+  const rm = memberRvols.length >> 1;
+  const medRvol = memberRvols.length
+    ? +(memberRvols.length % 2 ? memberRvols[rm] : (memberRvols[rm - 1] + memberRvols[rm]) / 2).toFixed(2)
+    : null;
   const netDv = dv > 0 ? upDv - dnDv : null;
   const rvol = expectedDv > 0 ? +(measuredDv / expectedDv).toFixed(2) : null;
   const netDir = dv > 0 && netDv != null ? netDv / dv : 0;
@@ -140,6 +154,9 @@ export function computeLayerDayFlow(tickers, stockMap, { isLive = false, volFrac
     dv: dv > 0 ? dv : null,
     netDv,
     rvol,
+    medRvol,
+    excessChg,
+    dispersion,
     thrust,
   };
 }
@@ -300,7 +317,7 @@ export function scoreAPlusSetup(row, { themeClusterCount = 0 } = {}) {
   const boCount = Array.isArray(row.breakoutTypes) ? row.breakoutTypes.length : 0;
   const boPts = boCount >= 2 ? 6 : boCount === 1 ? 4 : row.rsl ? 2 : 0;
   const clusterPts = themeClusterCount >= 5 ? 5 : themeClusterCount >= 3 ? 3 : themeClusterCount >= 2 ? 1 : 0;
-  const layerPts = row.layerStatus === "lead" ? 3 : row.layerStatus === "emerg" ? 2 : 0;
+  const layerPts = row.layerStatus === "lead" ? 3 : 0;
   const themePts = Math.min(8, clusterPts + layerPts);
   const structPts = Math.min(50, rsPts + emaPts + freshPts + ppPts + boPts + themePts);
 
@@ -447,6 +464,24 @@ export function ema(vals, n) {
     out.push(i >= n - 1 ? e : null);
   });
   return out;
+}
+
+// Null-safe EMA smoother for sparse/noisy daily breadth series (e.g. 5-session EMA
+// so small-member layers don't whipsaw rotation bars by 25-point jumps).
+export function smoothEmaSeries(vals, n = 5) {
+  if (!Array.isArray(vals) || !vals.length) return [];
+  const validCount = vals.filter((v) => v != null && Number.isFinite(v)).length;
+  if (!validCount) return vals.map(() => null);
+  const span = Math.max(1, Math.min(n, validCount));
+  const k = 2 / (span + 1);
+  let e = null;
+  let seen = 0;
+  return vals.map((v) => {
+    if (v == null || !Number.isFinite(v)) return null;
+    seen += 1;
+    e = e == null ? v : v * k + e * (1 - k);
+    return seen >= span ? Math.round(e * 10) / 10 : null;
+  });
 }
 
 export function sma(vals, n) {
@@ -808,7 +843,7 @@ export function computeTiers(stockMap, tickerLayer, latestBarDate = null) {
     const rs = s.rs_rank ?? 0, off = s.off_52w_high ?? -100;
     if (rs >= 90 && off >= -25 && !pinReason(s)) { leaders.add(s.ticker); return; }
     const st = tickerLayer?.[s.ticker]?.st;
-    if (rs >= 75 && (st === "lead" || st === "emerg") && (off >= -8 || s.rs_line_new_high || rsLeads(s))) em.push(s);
+    if (rs >= 75 && st === "lead" && (off >= -8 || s.rs_line_new_high || rsLeads(s))) em.push(s);
   });
   em.sort((a, b) => (b.rs_rank ?? 0) - (a.rs_rank ?? 0) || (b.off_52w_high ?? -100) - (a.off_52w_high ?? -100));
   return { leaders, emerging: new Set(em.slice(0, 40).map((s) => s.ticker)), eliteRs };
@@ -863,7 +898,7 @@ export function withEpsRating(stockMap, latestBarDate = null) {
   return out;
 }
 
-export const RS_W = [["return_1m", 0.4], ["return_3m", 0.2], ["return_6m", 0.2], ["return_1y", 0.2]];
+export const RS_W = [["return_3m", 0.35], ["return_6m", 0.25], ["return_1m", 0.20], ["return_1y", 0.20]];
 export function rsScore(s, f) {
   let sum = 0, w = 0;
   for (const [k, wt] of RS_W) {
@@ -932,7 +967,7 @@ export function scoreZangerCandidate({ s, q, layer, tier, profiles, now = new Da
   if (latestBarDate && isStaleBar(s, latestBarDate)) return null;
   if (pinReason(s)) return null;
   const adv = s.avg_dollar_vol_raw ?? 0;
-  const inStrongLayer = Boolean(layer && (layer.st === "lead" || layer.st === "emerg"));
+  const inStrongLayer = Boolean(layer && layer.st === "lead");
   const rs = s.rs_rank ?? 0;
   const inCoreBase =
     adv >= 20e6 &&
@@ -1041,7 +1076,7 @@ export function scoreZangerCandidate({ s, q, layer, tier, profiles, now = new Da
 
   const zvrPts = Math.min(35, (Math.min(zvr ?? 0, 4.0) / 4.0) * 35);
   const rsPts = (rs / 100) * 25;
-  const layerPts = layer?.st === "lead" ? 15 : layer?.st === "emerg" ? 9 : 0;
+  const layerPts = layer?.st === "lead" ? 15 : 0;
   const crPts = cr != null ? (cr / 100) * 10 : 5;
   const epsPts = eps != null ? (eps / 100) * 10 : 0;
   const proxPts = off52 != null ? Math.max(0, 5 + off52 * 0.25) : 2;

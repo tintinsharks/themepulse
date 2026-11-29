@@ -24,6 +24,14 @@ import {
   sizePlayForBudget,
 } from "./optionsMath.js";
 import { NDX_CONSTITUENTS } from "./qqqMath.js";
+import {
+  EQUITY_RISK_STORAGE_KEY,
+  OPTIONS_HORIZON_STORAGE_KEY,
+  formatEquityRiskLabel,
+  parseEquityRiskBudget,
+  readEquityRiskBudget,
+  resolveOptionsHorizon,
+} from "../components/commandPaletteMath.js";
 
 // ── Formatting helpers ───────────────────────────────────────────────────────
 const fmtPx = (v) => (v == null || !Number.isFinite(v) ? "—" : `$${v.toFixed(2)}`);
@@ -77,8 +85,19 @@ export default function OptionsPanel({
     return () => window.removeEventListener("tp-options-outlook", onSync);
   }, []);
 
-  const [horizon, setHorizon] = useState("swing"); // "short" | "swing" | "leaps"
+  const [horizon, setHorizon] = useState(() => {
+    try {
+      return resolveOptionsHorizon(localStorage.getItem(OPTIONS_HORIZON_STORAGE_KEY), "swing");
+    } catch { /* ignore */ }
+    return "swing";
+  }); // "short" | "swing" | "leaps"
   const [customDate, setCustomDate] = useState(null); // explicit expiry override if chosen from dropdown
+  const pickHorizon = useCallback((h) => {
+    const next = resolveOptionsHorizon(h, "swing");
+    setHorizon(next);
+    setCustomDate(null);
+    try { localStorage.setItem(OPTIONS_HORIZON_STORAGE_KEY, next); } catch { /* ignore */ }
+  }, []);
 
   // Dedicated $ budget for position sizing & best-contract-for-budget optimizer
   const [budgetStr, setBudgetStr] = useState(() => {
@@ -88,15 +107,53 @@ export default function OptionsPanel({
     } catch { /* ignore */ }
     return "2000";
   });
-  const setBudgetValue = (val) => {
+  const setBudgetValue = useCallback((val) => {
     const clean = String(val).replace(/[^\d.]/g, "");
     setBudgetStr(clean);
     try { localStorage.setItem("tp-options-budget", clean); } catch { /* ignore */ }
-  };
+  }, []);
   const budget = useMemo(() => {
     const n = parseFloat(budgetStr);
     return Number.isFinite(n) && n > 0 ? n : null;
   }, [budgetStr]);
+
+  // Equity-to-Options Risk Bridge: read ChartPanelInline's tp-quick-risk-usd budget
+  const [equityRiskUsd, setEquityRiskUsd] = useState(() => readEquityRiskBudget());
+  const syncEquityRisk = useCallback(() => {
+    const next = readEquityRiskBudget();
+    setEquityRiskUsd((prev) => (prev === next ? prev : next));
+  }, []);
+  useEffect(() => {
+    const onStorage = (e) => {
+      if (!e || e.key === null || e.key === EQUITY_RISK_STORAGE_KEY) {
+        const next = e?.newValue != null ? parseEquityRiskBudget(e.newValue) : readEquityRiskBudget();
+        setEquityRiskUsd(next);
+      }
+    };
+    const onCustom = (e) => {
+      const next = e?.detail != null ? parseEquityRiskBudget(e.detail) : readEquityRiskBudget();
+      setEquityRiskUsd(next);
+    };
+    window.addEventListener("storage", onStorage);
+    window.addEventListener(EQUITY_RISK_STORAGE_KEY, onCustom);
+    window.addEventListener("tp-risk-usd-changed", onCustom);
+    window.addEventListener("focus", syncEquityRisk);
+    document.addEventListener("visibilitychange", syncEquityRisk);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener(EQUITY_RISK_STORAGE_KEY, onCustom);
+      window.removeEventListener("tp-risk-usd-changed", onCustom);
+      window.removeEventListener("focus", syncEquityRisk);
+      document.removeEventListener("visibilitychange", syncEquityRisk);
+    };
+  }, [syncEquityRisk]);
+  const matchEquityRisk = useCallback(() => {
+    const latest = readEquityRiskBudget() ?? equityRiskUsd;
+    if (latest != null && latest > 0) {
+      setEquityRiskUsd(latest);
+      setBudgetValue(String(latest));
+    }
+  }, [equityRiskUsd, setBudgetValue]);
 
   const [tickerInput, setTickerInput] = useState("");
   const [bundle, setBundle] = useState(null);
@@ -510,7 +567,7 @@ export default function OptionsPanel({
                   <button
                     key={h}
                     type="button"
-                    onClick={() => { setHorizon(h); setCustomDate(null); }}
+                    onClick={() => pickHorizon(h)}
                     style={chipStyle(!customDate && horizon === h, A.cyan)}
                   >
                     {lbl}
@@ -589,6 +646,8 @@ export default function OptionsPanel({
 
           {/* MAX RISK $ INPUT BAR */}
           <div
+            onMouseEnter={syncEquityRisk}
+            onFocus={syncEquityRisk}
             style={{
               display: "flex",
               alignItems: "center",
@@ -663,6 +722,16 @@ export default function OptionsPanel({
                     {lbl}
                   </button>
                 ))}
+                {equityRiskUsd != null && equityRiskUsd > 0 && (
+                  <button
+                    type="button"
+                    onClick={matchEquityRisk}
+                    title={`Match your Equity Chart risk budget (${formatEquityRiskLabel(equityRiskUsd)}) from ChartPanelInline`}
+                    style={chipStyle(budget === equityRiskUsd, A.cyan)}
+                  >
+                    Match Equity Risk ({formatEquityRiskLabel(equityRiskUsd)})
+                  </button>
+                )}
               </div>
             </div>
             <span style={{ fontSize: 10.5, color: A.textMuted }}>

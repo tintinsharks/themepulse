@@ -204,7 +204,7 @@ test("epsGrowth and withEpsRating rank faster growers higher and flag accelerati
 
 test("rsScore and layerRanksFrom rank layers monotonically with shrinkage", () => {
   const score = rsScore({ return_1m: 10, return_3m: 20, return_6m: 30, return_1y: 40 }, 1);
-  assert.ok(Math.abs(score - 22) < 1e-9);
+  assert.ok(Math.abs(score - 24.5) < 1e-9);
   const stockMap = {
     A1: { rs_score_live: 50 },
     A2: { rs_score_live: 60 },

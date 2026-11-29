@@ -8,6 +8,7 @@ import React, { useEffect, useState, useMemo, useCallback } from "react";
 import { authFetch } from "../utils.js";
 import { useAriaTheme } from "../themeContext.js";
 import { computeRvolAtTime, formatEtTime } from "../lead/pivot30mMath.js";
+import { detectChartPatterns } from "../lead/patternMath.js";
 
 // Cached daily OHLC fetch (shared across chart selections).
 const _ohlcCache = new Map();
@@ -99,6 +100,29 @@ export function DailyChartSVG({
   const rvolAtTime = useMemo(
     () => (isIntraday && ohlc?.length ? computeRvolAtTime(ohlc) : null),
     [isIntraday, ohlc]
+  );
+
+  // Geometric pattern & exact pivot detection — Daily (D) charts with >= 25 bars only
+  const isDailyBars = useMemo(() => {
+    if (isIntraday || !Array.isArray(ohlc) || ohlc.length < 25) return false;
+    const gaps = [];
+    const from = Math.max(1, ohlc.length - 12);
+    for (let i = from; i < ohlc.length; i++) {
+      const d1 = ohlc[i - 1]?.date;
+      const d2 = ohlc[i]?.date;
+      if (d1 && d2) {
+        const diff = (Date.parse(`${d2}T00:00:00Z`) - Date.parse(`${d1}T00:00:00Z`)) / 86400000;
+        if (Number.isFinite(diff) && diff > 0) gaps.push(diff);
+      }
+    }
+    if (!gaps.length) return true;
+    gaps.sort((a, b) => a - b);
+    return gaps[Math.floor(gaps.length / 2)] <= 4;
+  }, [isIntraday, ohlc]);
+
+  const patternResult = useMemo(
+    () => (isDailyBars && ohlc?.length >= 25 ? detectChartPatterns(ohlc, stock) : null),
+    [isDailyBars, ohlc, stock]
   );
 
   // Measure container width + height (chart price panel grows to fill height)
@@ -275,12 +299,38 @@ export function DailyChartSVG({
     let pMax = rawMax;
     let pMin = rawMin;
 
-    // Daily/Weekly Guirao resistance pivot line: only active when valid and
-    // within ±15% of the latest close (zero clutter when far away or missing).
-    const rawGuiraoPivot = stock?.guirao_resistance ?? guiraoResistance ?? null;
+    // Geometric pattern pivot (Daily charts, primary pivot within [-12%, +8%] of latest close)
+    // falls back to Guirao resistance pivot when no active pattern pivot applies (never both).
     const latestClose = bars[bars.length - 1]?.close ?? null;
+    const rawPrimaryPattern = !isIntraday ? (patternResult?.primary || null) : null;
+    const rawPatternPivot = rawPrimaryPattern?.pivotPx ?? null;
+    const patternDistPct = (
+      typeof rawPatternPivot === "number" &&
+      Number.isFinite(rawPatternPivot) &&
+      rawPatternPivot > 0 &&
+      typeof latestClose === "number" &&
+      Number.isFinite(latestClose) &&
+      latestClose > 0
+    ) ? ((latestClose - rawPatternPivot) / rawPatternPivot) * 100 : null;
+    const patternPivot = (
+      rawPrimaryPattern &&
+      patternDistPct != null &&
+      patternDistPct >= -12 &&
+      patternDistPct <= 8
+    ) ? {
+      price: rawPatternPivot,
+      shortLabel: rawPrimaryPattern.shortLabel || rawPrimaryPattern.type,
+      type: rawPrimaryPattern.type,
+      stopPx: rawPrimaryPattern.stopPx ?? null,
+      distPct: patternDistPct,
+      volDryUp: Boolean(rawPrimaryPattern.volDryUp),
+      contractions: rawPrimaryPattern.contractions || [],
+    } : null;
+
+    const rawGuiraoPivot = stock?.guirao_resistance ?? guiraoResistance ?? null;
     const guiraoPivot = (
       !isIntraday &&
+      patternPivot == null &&
       typeof rawGuiraoPivot === "number" &&
       Number.isFinite(rawGuiraoPivot) &&
       rawGuiraoPivot > 0 &&
@@ -289,9 +339,11 @@ export function DailyChartSVG({
       latestClose > 0 &&
       Math.abs((rawGuiraoPivot - latestClose) / latestClose) <= 0.15
     ) ? rawGuiraoPivot : null;
-    if (guiraoPivot != null) {
-      if (guiraoPivot > pMax && guiraoPivot <= rawMax * 1.15) pMax = guiraoPivot * 1.015;
-      if (guiraoPivot < pMin && guiraoPivot >= rawMin * 0.85) pMin = Math.max(0.01, guiraoPivot * 0.985);
+
+    const activePivotPx = patternPivot ? patternPivot.price : guiraoPivot;
+    if (activePivotPx != null) {
+      if (activePivotPx > pMax && activePivotPx <= rawMax * 1.15) pMax = activePivotPx * 1.015;
+      if (activePivotPx < pMin && activePivotPx >= rawMin * 0.85) pMin = Math.max(0.01, activePivotPx * 0.985);
     }
 
     // In 30m intraday mode, include pivot / OR / CPR levels in y-axis scale
@@ -823,9 +875,39 @@ export function DailyChartSVG({
       }
     }
 
-    // Subtle dashed Guirao resistance pivot line (daily/weekly only, within ±15% of close)
+    // Crisp dashed pivot line (geometric pattern pivot takes precedence over Guirao resistance; never both)
     let guiraoPivotEl = null;
-    if (guiraoPivot != null && guiraoPivot >= pMin && guiraoPivot <= pMax) {
+    if (patternPivot != null && patternPivot.price >= pMin && patternPivot.price <= pMax) {
+      const ly = py(patternPivot.price);
+      const pvColor =
+        patternPivot.shortLabel === "VCP"
+          ? (chLight ? "#0284c7" : "#38bdf8")
+          : patternPivot.shortLabel === "HTF"
+            ? (chLight ? "#7e22ce" : "#c084fc")
+            : patternPivot.shortLabel === "Flag"
+              ? (chLight ? "#0f766e" : "#2dd4bf")
+              : (chLight ? "#b45309" : "#f59e0b");
+      const lbl = `${patternPivot.shortLabel} $${patternPivot.price.toFixed(2)}`;
+      const lblW = lbl.length * 4.7 + 9;
+      const lblY = Math.max(pad.t + 10, Math.min(pad.t + priceH - 4, ly - 3));
+      const cStr = patternPivot.contractions.length
+        ? ` · ${patternPivot.contractions.map((c) => `${c.depthPct.toFixed(0)}%`).join("→")}`
+        : "";
+      const tipText = `${patternPivot.type} pivot $${patternPivot.price.toFixed(2)} (${patternPivot.distPct >= 0 ? "+" : ""}${patternPivot.distPct.toFixed(1)}% vs close)${patternPivot.stopPx != null ? ` · Stop $${patternPivot.stopPx.toFixed(2)}` : ""}${cStr}${patternPivot.volDryUp ? " · VolDry" : ""}`;
+      guiraoPivotEl = (
+        <g key="pattern_pivot">
+          <title>{tipText}</title>
+          <line x1={pad.l} y1={ly} x2={chartRight} y2={ly}
+            stroke={pvColor} strokeWidth={1} strokeDasharray="4,3" opacity={0.72} />
+          <rect x={chartRight - lblW - 2} y={lblY - 8.5} width={lblW} height={11} rx={2}
+            fill={CH_ARIA.bg} fillOpacity={0.92} stroke={pvColor} strokeWidth={0.7} opacity={0.95} />
+          <text x={chartRight - lblW / 2 - 2} y={lblY - 0.8} textAnchor="middle"
+            fontSize={7} fontWeight={700} fontFamily="ui-monospace,monospace" fill={pvColor} opacity={0.98}>
+            {lbl}
+          </text>
+        </g>
+      );
+    } else if (guiraoPivot != null && guiraoPivot >= pMin && guiraoPivot <= pMax) {
       const ly = py(guiraoPivot);
       const pctFromClose = ((guiraoPivot - latestClose) / latestClose) * 100;
       const pvColor = chLight ? "#b45309" : "#f59e0b";
@@ -1066,7 +1148,7 @@ export function DailyChartSVG({
       volTop, volH, y60, y40, rsiPathD, lastRsiX, lastRsiY, lastRsi,
       rsiOverboughtPathD, rsiOversoldPathD, rvolPane, rvolSlice,
     };
-  }, [ohlc, precomputed, quarters, visibleCount, endIdx, containerW, containerH, benchMap, owned, CH_ARIA, isIntraday, pivot30, showCpr, rvolAtTime, volSubTab, showRS, stock, guiraoResistance]);
+  }, [ohlc, precomputed, quarters, visibleCount, endIdx, containerW, containerH, benchMap, owned, CH_ARIA, isIntraday, pivot30, showCpr, rvolAtTime, volSubTab, showRS, stock, guiraoResistance, patternResult]);
 
   // Wheel zoom — LightweightCharts style: right edge stays pinned,
   // ~3 bars per wheel tick (deltaY normalized to ±1 for trackpad smoothness)

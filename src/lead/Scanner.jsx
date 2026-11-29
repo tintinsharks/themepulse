@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { authFetch } from "../utils.js";
 import { quoteStore } from "../liveQuotes.js";
+import { useLocalStorageList } from "../hooks/useUserData.js";
 import {
   AdrFilter,
   Card,
@@ -36,6 +37,7 @@ import {
   evaluateDay0EpBgu,
   evaluatePegDeFlags,
 } from "./epBguMath.js";
+import { computeIntradayRsImpulse } from "./patternMath.js";
 
 // ── Scanner: Elite RS + 30m Pivot + EP/BGU + preset momentum & Stockbee scans
 const PIVOT30_SCAN = "pivot30";
@@ -101,6 +103,62 @@ function fmtRisk(v) {
   return v == null || !Number.isFinite(v) ? "—" : `-${Math.abs(v).toFixed(1)}%`;
 }
 
+function csvCell(v) {
+  const s = v == null ? "" : String(v);
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+function WatchMiniBtn({ t, active, onToggle, A }) {
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation();
+        onToggle(t);
+      }}
+      title={active ? `In Watchlist — click to remove ${t}` : `Add ${t} to Watchlist`}
+      aria-label={active ? `Remove ${t} from watchlist` : `Add ${t} to watchlist`}
+      style={{
+        background: active ? `${A.cyan || "#38bdf8"}1c` : "transparent",
+        border: `1px solid ${active ? `${A.cyan || "#38bdf8"}66` : "transparent"}`,
+        color: active ? (A.cyan || "#38bdf8") : A.textMuted,
+        borderRadius: 3,
+        padding: "0 3px",
+        fontSize: 9,
+        fontWeight: active ? 800 : 600,
+        fontFamily: MONO,
+        lineHeight: "13px",
+        cursor: "pointer",
+        opacity: active ? 1 : 0.45,
+        marginRight: 2,
+      }}
+    >
+      {active ? "✓W" : "+W"}
+    </button>
+  );
+}
+
+function VsSpyCell({ spread, impulse, spyChg, A }) {
+  if (spread == null || impulse == null) {
+    return <span style={{ color: A.textMuted }}>—</span>;
+  }
+  const color = impulse >= 0.75 ? A.green : spread >= 0 ? (A.green || "#22c55e") : A.red;
+  const spyTip = spyChg != null ? ` (SPY ${spyChg >= 0 ? "+" : ""}${spyChg.toFixed(2)}%)` : "";
+  return (
+    <span
+      title={`Intraday RS vs SPY: ${spread >= 0 ? "+" : ""}${spread.toFixed(2)}% spread · ${impulse >= 0 ? "+" : ""}${impulse.toFixed(2)}× ADR impulse${spyTip}`}
+      style={{ display: "inline-flex", alignItems: "baseline", gap: 3, whiteSpace: "nowrap" }}
+    >
+      <span style={{ color, fontWeight: Math.abs(impulse) >= 0.5 ? 700 : 500 }}>
+        {spread > 0 ? "+" : ""}{spread.toFixed(1)}%
+      </span>
+      <span style={{ fontSize: 9.5, color: impulse >= 0.75 ? "#fbbf24" : A.textMuted, fontWeight: impulse >= 0.75 ? 700 : 400 }}>
+        {impulse > 0 ? "+" : ""}{impulse.toFixed(1)}×
+      </span>
+    </span>
+  );
+}
+
 function ScannerPanel({
   A,
   stockMap,
@@ -154,6 +212,25 @@ function ScannerPanel({
   // EP / BGU tab state ("live" | "peg" | null = auto-pick live if active else peg)
   const [epModeChoice, setEpModeChoice] = useState(null);
   const [epDeOnly, setEpDeOnly] = useState(false);
+
+  // Power filters (inside existing filter strip — zero extra rows)
+  const [searchQuery, setSearchQuery] = useState("");
+  const [layerFilter, setLayerFilter] = useState("");
+  const [csvCopied, setCsvCopied] = useState(false);
+  const csvTimerRef = useRef(null);
+  useEffect(() => () => {
+    if (csvTimerRef.current) clearTimeout(csvTimerRef.current);
+  }, []);
+
+  // Reactive Watchlist toggle (shared with ChartPanelInline & FocusCockpitDrawer)
+  const [wlStore, setWlStore] = useLocalStorageList("themepulse-watchlist");
+  const toggleWatchlist = useCallback((t) => {
+    const sym = normTicker(t);
+    if (!sym) return;
+    setWlStore((prev) =>
+      prev.includes(sym) ? prev.filter((x) => x !== sym) : [...prev, sym]
+    );
+  }, [setWlStore]);
 
   const toggleNoHealth = () => {
     setNoHealth((prev) => {
@@ -212,6 +289,7 @@ function ScannerPanel({
     };
     (portfolio || []).forEach((t) => push(t, pf));
     (watchlist || []).forEach((t) => push(t, wl));
+    (wlStore || []).forEach((t) => push(t, wl));
     Object.entries(flags || {})
       .filter(([, v]) => v?.c)
       .map(([t]) => normTicker(t))
@@ -219,7 +297,46 @@ function ScannerPanel({
       .sort()
       .forEach((t) => push(t, null));
     return { userTickers: out, pfSet: pf, wlSet: wl };
-  }, [portfolio, watchlist, flags]);
+  }, [portfolio, watchlist, wlStore, flags]);
+
+  // Available Themes & Layers for the compact filter dropdown
+  const { themeOptions, layerOptions } = useMemo(() => {
+    const themes = new Set();
+    const layers = new Set();
+    Object.values(tickerLayer || {}).forEach((L) => {
+      if (L?.theme) themes.add(L.theme);
+      if (L?.name) layers.add(L.name);
+    });
+    return {
+      themeOptions: [...themes].sort((a, b) => a.localeCompare(b)),
+      layerOptions: [...layers].sort((a, b) => a.localeCompare(b)),
+    };
+  }, [tickerLayer]);
+
+  const normQuery = searchQuery.trim().toLowerCase();
+  const matchesSearchAndLayer = useCallback((t, rowLayer = "") => {
+    const L = tickerLayer?.[t];
+    const s = stockMap?.[t];
+    if (layerFilter) {
+      if (layerFilter.startsWith("theme:")) {
+        if ((L?.theme || "") !== layerFilter.slice(6)) return false;
+      } else if (layerFilter.startsWith("layer:")) {
+        const effLayer = L?.name || s?.industry || rowLayer || "";
+        if (effLayer !== layerFilter.slice(6)) return false;
+      }
+    }
+    if (normQuery) {
+      const hay = `${t} ${s?.company || ""} ${L?.theme || ""} ${L?.name || ""} ${rowLayer || ""}`.toLowerCase();
+      if (!hay.includes(normQuery)) return false;
+    }
+    return true;
+  }, [tickerLayer, stockMap, layerFilter, normQuery]);
+
+  const spyChg = indexQuotes?.SPY?.change ?? stockMap?.SPY?.change_pct ?? null;
+  const qqqChg = indexQuotes?.QQQ?.change ?? stockMap?.QQQ?.change_pct ?? null;
+  const spyOff = stockMap?.SPY?.off_52w_high ?? null;
+  const qqqOff = stockMap?.QQQ?.off_52w_high ?? null;
+  const redTape = (spyChg != null && spyChg < 0) || (qqqChg != null && qqqChg < 0);
 
   // Top liquid Elite RS leaders (RS >= 90, avg $vol >= $20M, passes No Health & ADR filters)
   const elitePivotCandidates = useMemo(() => {
@@ -467,6 +584,10 @@ function ScannerPanel({
       const dv = liveVol && px ? liveVol * px : avgDv;
       const ma8wLvl = s.ma8w_lvl ?? (s.close > 0 && s.pct_from_8w != null ? s.close / (1 + s.pct_from_8w / 100) : null);
       const p8w = ma8wLvl && px ? ((px / ma8wLvl) - 1) * 100 : (s.pct_from_8w ?? null);
+      const adrVal = s.adr20 ?? s.adr_pct;
+      const rsImp = computeIntradayRsImpulse(chg, spyChg, adrVal);
+      const rowLayer = L?.name || s.industry || "";
+      if (!matchesSearchAndLayer(s.ticker, rowLayer)) return;
       out.push({
         t: s.ticker,
         company: s.company || "",
@@ -479,11 +600,13 @@ function ScannerPanel({
         chg,
         zvr,
         thrust,
+        vsSpySpread: rsImp.spreadPct,
+        vsSpyImpulse: rsImp.impulseAdr,
         r1w: s.return_1w,
         r1m: s.return_1m,
         r3m: s.return_3m,
         r6m: s.return_6m,
-        adr: s.adr20 ?? s.adr_pct,
+        adr: adrVal,
         adr5: s.adr5,
         off,
         rs: s.rs_rank,
@@ -499,7 +622,7 @@ function ScannerPanel({
         p8w,
         pp30: s.pp_count_30d ?? null,
         udv: s.udv20 ?? null,
-        layer: L?.name || s.industry || "",
+        layer: rowLayer,
         layerSt: L?.st,
       });
     });
@@ -512,7 +635,7 @@ function ScannerPanel({
       return (a - b) * d || x.t.localeCompare(y.t);
     });
     return out;
-  }, [stockMap, quotes, profiles, scan, sort, tickerLayer, passesFilters]);
+  }, [stockMap, quotes, profiles, scan, sort, tickerLayer, passesFilters, spyChg, matchesSearchAndLayer]);
 
   // Evaluated 30m Pivot rows
   const pivotAllRows = useMemo(() => {
@@ -527,7 +650,9 @@ function ScannerPanel({
       const zvr = s
         ? (zvrFor(s, q, profiles) ?? (s.rel_volume > 0 ? +s.rel_volume.toFixed(2) : null))
         : null;
-      const thrust = stockThrust(chg, zvr, s?.adr20 ?? s?.adr_pct);
+      const adrVal = s?.adr20 ?? s?.adr_pct;
+      const thrust = stockThrust(chg, zvr, adrVal);
+      const rsImp = computeIntradayRsImpulse(chg, spyChg, adrVal);
       const liveVol = q?.volume > 0 ? q.volume : null;
       const avgDv = s?.avg_dollar_vol_raw || (s?.avg_volume_raw && px ? s.avg_volume_raw * px : null);
       const dv = liveVol && px ? liveVol * px : avgDv;
@@ -585,6 +710,8 @@ function ScannerPanel({
         setupTip,
         px: px ?? analysis?.lastPrice ?? null,
         chg,
+        vsSpySpread: rsImp.spreadPct,
+        vsSpyImpulse: rsImp.impulseAdr,
         zvr,
         thrust,
         rs: s?.rs_rank ?? null,
@@ -611,7 +738,7 @@ function ScannerPanel({
       return (a - b) * d || (y.score - x.score) || ((y.thrust ?? -999) - (x.thrust ?? -999)) || x.t.localeCompare(y.t);
     });
     return out;
-  }, [scan, pivotCandidates, stockMap, tickerLayer, quotes, pivotBars, profiles, A, pfSet, wlSet, sort]);
+  }, [scan, pivotCandidates, stockMap, tickerLayer, quotes, pivotBars, profiles, A, pfSet, wlSet, sort, spyChg]);
 
   const pivotActionableRows = useMemo(
     () => pivotAllRows.filter((r) => r.actionable),
@@ -626,9 +753,10 @@ function ScannerPanel({
 
   const pivotDisplayRows = useMemo(() => {
     if (scan !== PIVOT30_SCAN) return [];
-    if (actionableOnly && pivotActionableRows.length > 0) return pivotActionableRows;
-    return pivotAllRows;
-  }, [scan, actionableOnly, pivotActionableRows, pivotAllRows]);
+    const base = actionableOnly && pivotActionableRows.length > 0 ? pivotActionableRows : pivotAllRows;
+    if (!normQuery && !layerFilter) return base;
+    return base.filter((r) => matchesSearchAndLayer(r.t, r.layer));
+  }, [scan, actionableOnly, pivotActionableRows, pivotAllRows, normQuery, layerFilter, matchesSearchAndLayer]);
 
   // Evaluated EP / BGU (Day-0 Live + Days 1-30 PEG / DE Flags)
   const { epLiveRows, epPegRows, epDeCount } = useMemo(() => {
@@ -708,20 +836,66 @@ function ScannerPanel({
   const epMode = epModeChoice ?? (epLiveRows.length > 0 ? "live" : "peg");
   const epDisplayRows = useMemo(() => {
     if (scan !== EP_SCAN) return [];
-    if (epMode === "live") return epLiveRows;
-    return epDeOnly ? epPegRows.filter((r) => r.deReady) : epPegRows;
-  }, [scan, epMode, epLiveRows, epPegRows, epDeOnly]);
+    const base = epMode === "live"
+      ? epLiveRows
+      : (epDeOnly ? epPegRows.filter((r) => r.deReady) : epPegRows);
+    if (!normQuery && !layerFilter) return base;
+    return base.filter((r) => matchesSearchAndLayer(r.t, r.layer));
+  }, [scan, epMode, epLiveRows, epPegRows, epDeOnly, normQuery, layerFilter, matchesSearchAndLayer]);
 
   const copyTickers = useMemo(
     () => (scan === PIVOT30_SCAN ? pivotDisplayRows : scan === EP_SCAN ? epDisplayRows : rows).map((r) => r.t),
     [scan, pivotDisplayRows, epDisplayRows, rows]
   );
 
-  const spyChg = indexQuotes?.SPY?.change ?? stockMap?.SPY?.change_pct ?? null;
-  const qqqChg = indexQuotes?.QQQ?.change ?? stockMap?.QQQ?.change_pct ?? null;
-  const spyOff = stockMap?.SPY?.off_52w_high ?? null;
-  const qqqOff = stockMap?.QQQ?.off_52w_high ?? null;
-  const redTape = (spyChg != null && spyChg < 0) || (qqqChg != null && qqqChg < 0);
+  const exportCsv = useCallback(() => {
+    const src = scan === PIVOT30_SCAN ? pivotDisplayRows : scan === EP_SCAN ? epDisplayRows : [];
+    if (!src.length) return;
+    const lines = ["Ticker,Setup,Entry/Trigger,Stop,Risk%"];
+    for (const r of src) {
+      let setup = "";
+      let entryVal = null;
+      let stopVal = r.stop ?? null;
+      let riskVal = r.riskPct ?? null;
+      if (scan === PIVOT30_SCAN) {
+        setup = r.badge || r.state || "";
+        entryVal = r.entry ?? null;
+      } else if (epMode === "live") {
+        setup = [r.kind, r.status].filter(Boolean).join(" ");
+        entryVal = r.px ?? null;
+      } else {
+        setup = r.pattern || "PEG";
+        entryVal = r.deTrigger ?? r.px ?? null;
+      }
+      lines.push([
+        csvCell(r.t),
+        csvCell(setup),
+        csvCell(entryVal != null && Number.isFinite(entryVal) ? entryVal.toFixed(2) : ""),
+        csvCell(stopVal != null && Number.isFinite(stopVal) ? stopVal.toFixed(2) : ""),
+        csvCell(riskVal != null && Number.isFinite(riskVal) ? `-${Math.abs(riskVal).toFixed(1)}%` : ""),
+      ].join(","));
+    }
+    const csvText = lines.join("\n");
+    try {
+      const blob = new Blob([csvText], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `themepulse-${scan}-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch { /* ignore */ }
+    try {
+      if (navigator?.clipboard?.writeText) {
+        navigator.clipboard.writeText(csvText).catch(() => {});
+      }
+    } catch { /* ignore */ }
+    setCsvCopied(true);
+    if (csvTimerRef.current) clearTimeout(csvTimerRef.current);
+    csvTimerRef.current = setTimeout(() => setCsvCopied(false), 1800);
+  }, [scan, epMode, pivotDisplayRows, epDisplayRows]);
 
   const col = (k, label, title, align = "right") => (
     <th
@@ -759,9 +933,15 @@ function ScannerPanel({
           ? [["rslAgo", "RSL", "Sessions since RS line 52w high", (r) => (r.rslAgo != null ? `${r.rslAgo}d` : "NH")], ["pp30", "PP30", "Pocket pivots in last 30 sessions", (r) => r.pp30 ?? "—"]]
           : scan === "resil"
             ? [["p8w", "vs 8w", "% above rising 8-week MA", (r) => pct(r.p8w)], ["pp30", "PP30", "Pocket pivots in last 30 sessions", (r) => r.pp30 ?? "—"]]
-            : ELITE_IDS.has(scan)
-              ? [["pp30", "PP30", "Pocket pivots in last 30 sessions", (r) => r.pp30 ?? "—"], ["udv", "U/D", "20-day up/down volume ratio", (r) => (r.udv != null ? `${r.udv.toFixed(1)}×` : "—")]]
-              : [];
+            : scan === "grnred"
+              ? [
+                  ["vsSpyImpulse", "vs SPY", "Live Intraday RS Impulse vs SPY: spread% & ADR-normalized (Chg% − SPY%) ÷ max(ADR, 2)", (r) => <VsSpyCell spread={r.vsSpySpread} impulse={r.vsSpyImpulse} spyChg={spyChg} A={A} />],
+                  ["pp30", "PP30", "Pocket pivots in last 30 sessions", (r) => r.pp30 ?? "—"],
+                  ["udv", "U/D", "20-day up/down volume ratio", (r) => (r.udv != null ? `${r.udv.toFixed(1)}×` : "—")],
+                ]
+              : ELITE_IDS.has(scan)
+                ? [["pp30", "PP30", "Pocket pivots in last 30 sessions", (r) => r.pp30 ?? "—"], ["udv", "U/D", "20-day up/down volume ratio", (r) => (r.udv != null ? `${r.udv.toFixed(1)}×` : "—")]]
+                : [];
 
   const onPivotRowClick = (ticker) => {
     onTicker(ticker);
@@ -807,7 +987,34 @@ function ScannerPanel({
           {at && <span style={{ color: A.textMuted }}>· Live {at.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</span>}
         </span>
       }
-      right={<CopyTickersBtn A={A} tickers={copyTickers} label="Copy TV" />}
+      right={
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+          {(scan === PIVOT30_SCAN || scan === EP_SCAN) && (
+            <button
+              type="button"
+              onClick={exportCsv}
+              disabled={!copyTickers.length}
+              title="Download & copy Ticker,Setup,Entry/Trigger,Stop,Risk% as CSV"
+              style={{
+                background: csvCopied ? `${A.green}1f` : "transparent",
+                border: `1px solid ${csvCopied ? A.green : A.border}`,
+                color: csvCopied ? A.green : A.textDim,
+                borderRadius: 6,
+                padding: "3px 8px",
+                fontSize: 10.5,
+                fontWeight: 600,
+                fontFamily: MONO,
+                cursor: copyTickers.length ? "pointer" : "default",
+                opacity: copyTickers.length ? 1 : 0.45,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {csvCopied ? "CSV ✓" : "CSV"}
+            </button>
+          )}
+          <CopyTickersBtn A={A} tickers={copyTickers} label="Copy TV" />
+        </div>
+      }
     >
       {/* Row 1: Elite Relative Strength Scans + 30m Pivot */}
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 5, marginBottom: 6 }}>
@@ -923,7 +1130,94 @@ function ScannerPanel({
           {" "}· <span style={{ color: "#fbbf24" }}>●</span> Elite RS (≥95)
           {" "}· <span style={{ color: A.blue || "#3b82f6" }}>●</span> RS line new 52w high before price
         </div>
-        <div style={{ display: "inline-flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
+        <div style={{ display: "inline-flex", alignItems: "center", flexWrap: "wrap", gap: 6, flexShrink: 0 }}>
+          <span
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              border: `1px solid ${normQuery ? (A.cyan || "#38bdf8") : A.border}`,
+              borderRadius: 6,
+              background: normQuery ? A.bgHover : "transparent",
+              padding: "1px 6px",
+            }}
+          >
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search…"
+              aria-label="Search ticker, company, or layer"
+              style={{
+                width: 82,
+                background: "transparent",
+                border: "none",
+                color: A.text,
+                fontSize: 11,
+                fontFamily: MONO,
+                padding: "1px 0",
+                outline: "none",
+              }}
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                aria-label="Clear search"
+                title="Clear search"
+                style={{
+                  background: "none",
+                  border: "none",
+                  color: A.textMuted,
+                  fontSize: 11,
+                  lineHeight: 1,
+                  cursor: "pointer",
+                  padding: "0 0 0 3px",
+                }}
+              >
+                ×
+              </button>
+            )}
+          </span>
+          {(themeOptions.length > 0 || layerOptions.length > 0) && (
+            <select
+              value={layerFilter}
+              onChange={(e) => setLayerFilter(e.target.value)}
+              aria-label="Filter by theme or layer"
+              title="Filter scanner rows by ThemePulse theme or layer"
+              style={{
+                maxWidth: 146,
+                background: layerFilter ? A.bgHover : A.bgCard,
+                border: `1px solid ${layerFilter ? (A.cyan || "#38bdf8") : A.border}`,
+                color: layerFilter ? (A.cyan || "#38bdf8") : A.textDim,
+                borderRadius: 6,
+                padding: "2px 6px",
+                fontSize: 11,
+                fontWeight: layerFilter ? 700 : 500,
+                cursor: "pointer",
+                outline: "none",
+              }}
+            >
+              <option value="">All Layers</option>
+              {themeOptions.length > 0 && (
+                <optgroup label="Themes">
+                  {themeOptions.map((thName) => (
+                    <option key={`t:${thName}`} value={`theme:${thName}`}>
+                      {thName}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+              {layerOptions.length > 0 && (
+                <optgroup label="Layers">
+                  {layerOptions.map((lName) => (
+                    <option key={`l:${lName}`} value={`layer:${lName}`}>
+                      {lName}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+            </select>
+          )}
           <button
             type="button"
             onClick={toggleNoHealth}
@@ -1185,6 +1479,7 @@ function ScannerPanel({
                     {col("target2R", "+2R", "2R profit target from entry & stop")}
                     {col("orRank", "OR", "Opening Range (first 30m) status", "left")}
                     {col("chg", "Live", "Live price & day % change (sort by Chg%)")}
+                    {col("vsSpyImpulse", "vs SPY", "Live Intraday RS Impulse vs SPY: (Chg% − SPY%) ÷ max(ADR, 2)")}
                     {col("zvr", "ZVR", "Zanger Volume Ratio vs 10d intraday profile (falls back to EOD RVol)")}
                     {col("rs", "RS", "Relative Strength rank")}
                     {col("dv", "$Vol", "Today's dollar volume (Price × Live Volume; falls back to avg daily $vol)")}
@@ -1224,6 +1519,7 @@ function ScannerPanel({
                         <td style={std()}>
                           <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
                             <FlagButton t={r.t} A={A} />
+                            <WatchMiniBtn t={r.t} active={wlSet.has(r.t)} onToggle={toggleWatchlist} A={A} />
                             <span style={{ color: on ? A.green : A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span>
                             <TierMark t={r.t} />
                             <EarningsBadge s={stockMap?.[r.t]} />
@@ -1319,6 +1615,9 @@ function ScannerPanel({
                           <span style={{ color: A.text }}>{fmtPx(r.px)}</span>{" "}
                           <span style={{ color: pc(r.chg), fontWeight: 700 }}>{pct(r.chg, 1)}</span>
                         </td>
+                        <td style={std("right", { fontFamily: MONO, whiteSpace: "nowrap" })}>
+                          <VsSpyCell spread={r.vsSpySpread} impulse={r.vsSpyImpulse} spyChg={spyChg} A={A} />
+                        </td>
                         <td style={std("right", { fontFamily: MONO, color: r.zvr == null ? A.textMuted : r.zvr >= 2 ? "#fbbf24" : r.zvr >= 1.5 ? A.green : A.textDim, fontWeight: (r.zvr ?? 0) >= 1.5 ? 700 : 400, whiteSpace: "nowrap" })}>
                           {r.zvr != null ? `${r.zvr.toFixed(1)}×` : "—"}
                         </td>
@@ -1409,6 +1708,7 @@ function ScannerPanel({
                       <td style={std()}>
                         <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
                           <FlagButton t={r.t} A={A} />
+                          <WatchMiniBtn t={r.t} active={wlSet.has(r.t)} onToggle={toggleWatchlist} A={A} />
                           <span style={{ color: on ? A.green : A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span>
                           <TierMark t={r.t} />
                           <EarningsBadge s={stockMap?.[r.t]} />
@@ -1512,6 +1812,7 @@ function ScannerPanel({
                       <td style={std()}>
                         <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
                           <FlagButton t={r.t} A={A} />
+                          <WatchMiniBtn t={r.t} active={wlSet.has(r.t)} onToggle={toggleWatchlist} A={A} />
                           <span style={{ color: on ? A.green : A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span>
                           <TierMark t={r.t} />
                           <EarningsBadge s={stockMap?.[r.t]} />
@@ -1625,6 +1926,7 @@ function ScannerPanel({
                     <td style={std()}>
                       <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
                         <FlagButton t={r.t} A={A} />
+                        <WatchMiniBtn t={r.t} active={wlSet.has(r.t)} onToggle={toggleWatchlist} A={A} />
                         <span style={{ color: on ? A.green : A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span>
                         <TierMark t={r.t} />
                         <EarningsBadge s={stockMap?.[r.t]} />

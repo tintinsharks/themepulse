@@ -39,6 +39,7 @@ export const DEFAULT_GOTO_PRESET = {
   noHealth: true,
   themeFilter: null,
   excludedThemes: DEFAULT_GOTO_EXCLUDED,
+  dynamicRotation: true,
   minAdr: 3.5,
   minZvr: 1.0,
   minRs: 0,
@@ -66,10 +67,89 @@ export function detectCatalystDrivers(titles = []) {
   return hits.slice(0, 3);
 }
 
-// Apply Go-To preset criteria to an array of scoreZangerCandidate rows.
-export function filterGoToCandidates(allScored = [], { preset = DEFAULT_GOTO_PRESET, stockMap = {}, tickerLayer = {} } = {}) {
+const THEME_ROTATION_ALIASES = {
+  "financial services": "financials",
+  "basic materials": "materials",
+};
+
+function normThemeKey(name) {
+  const k = String(name || "").trim().toLowerCase();
+  return THEME_ROTATION_ALIASES[k] || k;
+}
+
+// Dynamically resolve excluded themes: cyclical/defensive themes in
+// DEFAULT_GOTO_EXCLUDED (Energy, Industrials, Materials, Defense, Financials, etc.)
+// are un-excluded when they achieve confirmed `lead` status or median RS >= 85
+// (opt-in via `preset.dynamicRotation !== false`).
+export function resolveExcludedThemes(preset = DEFAULT_GOTO_PRESET, { layers = [], themes = [] } = {}) {
   const p = { ...DEFAULT_GOTO_PRESET, ...(preset || {}) };
-  const excl = new Set(Array.isArray(p.excludedThemes) ? p.excludedThemes : DEFAULT_GOTO_EXCLUDED);
+  const base = Array.isArray(p.excludedThemes) ? p.excludedThemes : DEFAULT_GOTO_EXCLUDED;
+  const layerList = Array.isArray(layers) ? layers : [];
+  const themeList = Array.isArray(themes) ? themes : [];
+
+  if (p.dynamicRotation === false || (!layerList.length && !themeList.length)) {
+    return { excluded: new Set(base), unexcluded: [] };
+  }
+
+  const promotedKeys = new Set();
+
+  // 1. Theme-level leadership or median RS >= 85
+  for (const t of themeList) {
+    const key = normThemeKey(t?.theme);
+    if (!key) continue;
+    const medRs = t?.stats?.rsMed ?? t?.rsMed ?? t?.medianRs ?? null;
+    if (t?.st === "lead" || (typeof medRs === "number" && Number.isFinite(medRs) && medRs >= 85)) {
+      promotedKeys.add(key);
+    }
+  }
+
+  // 2. Layer-level leadership or median RS >= 85 grouped by canonical theme
+  const layersByKey = new Map();
+  for (const l of layerList) {
+    const key = normThemeKey(l?.theme);
+    if (!key) continue;
+    if (!layersByKey.has(key)) layersByKey.set(key, []);
+    layersByKey.get(key).push(l);
+  }
+  for (const [key, list] of layersByKey.entries()) {
+    if (promotedKeys.has(key)) continue;
+    const rsVals = list
+      .map((l) => l?.stats?.rsMed ?? l?.rsMed ?? l?.medianRs ?? null)
+      .filter((v) => typeof v === "number" && Number.isFinite(v))
+      .sort((a, b) => a - b);
+    const mid = rsVals.length >> 1;
+    const medRs = rsVals.length
+      ? (rsVals.length % 2 ? rsVals[mid] : (rsVals[mid - 1] + rsVals[mid]) / 2)
+      : null;
+    if (medRs != null && medRs >= 85) {
+      promotedKeys.add(key);
+      continue;
+    }
+    const leadCount = list.filter((l) => l?.st === "lead").length;
+    const brkCount = list.filter((l) => l?.st === "brk").length;
+    const nowVals = list.map((l) => l?.now).filter((v) => typeof v === "number" && Number.isFinite(v));
+    const avgNow = nowVals.length ? nowVals.reduce((s, v) => s + v, 0) / nowVals.length : 0;
+    if (leadCount > 0 && (leadCount / list.length >= 0.5 || (avgNow >= 75 && brkCount === 0))) {
+      promotedKeys.add(key);
+    }
+  }
+
+  const excluded = new Set();
+  const unexcluded = [];
+  for (const name of base) {
+    if (promotedKeys.has(normThemeKey(name))) {
+      unexcluded.push(name);
+    } else {
+      excluded.add(name);
+    }
+  }
+  return { excluded, unexcluded };
+}
+
+// Apply Go-To preset criteria to an array of scoreZangerCandidate rows.
+export function filterGoToCandidates(allScored = [], { preset = DEFAULT_GOTO_PRESET, stockMap = {}, tickerLayer = {}, layers = [], themes = [] } = {}) {
+  const p = { ...DEFAULT_GOTO_PRESET, ...(preset || {}) };
+  const { excluded: excl } = resolveExcludedThemes(p, { layers, themes });
 
   return (Array.isArray(allScored) ? allScored : []).filter((r) => {
     if (!r?.ticker) return false;
@@ -144,7 +224,8 @@ export function buildGoToBriefingAnalysis({
   maxClusters = 8,
   now = new Date(),
 } = {}) {
-  const matched = filterGoToCandidates(allScored, { preset, stockMap, tickerLayer });
+  const { unexcluded: unexcludedThemes } = resolveExcludedThemes(preset, { layers, themes });
+  const matched = filterGoToCandidates(allScored, { preset, stockMap, tickerLayer, layers, themes });
 
   // Count green movers per theme inside the Go-To pool for hot-theme cluster scoring
   const greenThemeCounts = new Map();
@@ -384,6 +465,7 @@ export function buildGoToBriefingAnalysis({
     leaders: graded.slice(0, maxLeaders),
     allGradedCount: graded.length,
     themeClusters: finalClusters,
+    unexcludedThemes,
     newsTargets,
   };
 }

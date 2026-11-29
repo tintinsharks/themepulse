@@ -228,7 +228,7 @@ export function scoreNextLeader(row = {}, s = {}, layer = null, now = new Date()
   const q0 = Array.isArray(s.quarters) ? s.quarters[0] : null;
   const qEps = typeof q0?.eps_yoy === "number" ? q0.eps_yoy : (typeof s.eps_yoy === "number" ? s.eps_yoy : null);
   const qSales = typeof q0?.sales_yoy === "number" ? q0.sales_yoy : (typeof s.sales_yoy === "number" ? s.sales_yoy : null);
-  const groupLeading = (layer?.now ?? 0) >= 75 || layer?.st === "lead" || layer?.st === "emerg";
+  const groupLeading = layer?.st === "lead" || (!layer?.st && (layer?.now ?? 0) >= 88);
   const surpStreak = Number(s.positive_surprise_streak) || 0;
 
   let score = 0;

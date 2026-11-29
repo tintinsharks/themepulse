@@ -35,6 +35,7 @@ import { analyze30mPivot } from "./pivot30mMath.js";
 import BreakoutFollowThroughCard from "./BreakoutFollowThroughCard.jsx";
 import SignalAttributionCard from "./SignalAttributionCard.jsx";
 import MarketBreadthCard from "../components/MarketBreadthCard.jsx";
+import WhyScoredPopover from "./WhyScoredPopover.jsx";
 
 const BRIEF_DIR = "/data/briefs/";
 const MONO = "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace";
@@ -70,6 +71,8 @@ const BASE_FILTERS = [
 const VALID_BASE_FILTERS = new Set(BASE_FILTERS.map(([k]) => k));
 
 const GOTO_STORAGE_KEY = "tp-brief-goto-preset-v2";
+const PRESETS_STORAGE_KEY = "tp-brief-presets-v1";
+const MOVERS_PAGE_CAP = 60;
 const DEFAULT_GOTO_EXCLUDED = [
   "Financial Services",
   "Utilities",
@@ -104,35 +107,100 @@ const DEFAULT_GOTO_PRESET = {
   cleanOnly: false,
 };
 
+const BREAKOUTS_PRESET = {
+  catTab: "bo",
+  baseFilter: "all",
+  boFilter: null,
+  only9M: false,
+  onlyOrh: false,
+  only30m: false,
+  onlyNear52w: true,
+  onlyFresh: false,
+  onlyEmaStack: false,
+  onlyPp: false,
+  minDollarVol: 20e6,
+  noHealth: true,
+  themeFilter: null,
+  excludedThemes: [],
+  minAdr: 3.5,
+  minZvr: 1.5,
+  minRs: 75,
+  epsOnly: false,
+  cleanOnly: false,
+};
+
+const TIGHT_BASES_PRESET = {
+  catTab: "rsl",
+  baseFilter: "core",
+  boFilter: null,
+  only9M: false,
+  onlyOrh: false,
+  only30m: false,
+  onlyNear52w: true,
+  onlyFresh: true,
+  onlyEmaStack: true,
+  onlyPp: false,
+  minDollarVol: 20e6,
+  noHealth: true,
+  themeFilter: null,
+  excludedThemes: [],
+  minAdr: 3.0,
+  minZvr: 1.0,
+  minRs: 80,
+  epsOnly: false,
+  cleanOnly: true,
+};
+
+function sanitizePresetConfig(raw, fallback = DEFAULT_GOTO_PRESET) {
+  if (!raw || typeof raw !== "object") return fallback;
+  return {
+    catTab: VALID_CAT_TABS.has(raw.catTab) && raw.catTab !== "ext" ? raw.catTab : fallback.catTab,
+    baseFilter: VALID_BASE_FILTERS.has(raw.baseFilter) ? raw.baseFilter : fallback.baseFilter,
+    boFilter: BO_KEYS.includes(raw.boFilter) ? raw.boFilter : null,
+    only9M: Boolean(raw.only9M),
+    onlyOrh: Boolean(raw.onlyOrh),
+    only30m: Boolean(raw.only30m),
+    onlyNear52w: raw.onlyNear52w == null ? fallback.onlyNear52w : Boolean(raw.onlyNear52w),
+    onlyFresh: raw.onlyFresh == null ? fallback.onlyFresh : Boolean(raw.onlyFresh),
+    onlyEmaStack: Boolean(raw.onlyEmaStack),
+    onlyPp: Boolean(raw.onlyPp),
+    minDollarVol: typeof raw.minDollarVol === "number" && Number.isFinite(raw.minDollarVol) && raw.minDollarVol >= 0 ? raw.minDollarVol : fallback.minDollarVol,
+    noHealth: raw.noHealth == null ? fallback.noHealth : Boolean(raw.noHealth),
+    themeFilter: typeof raw.themeFilter === "string" && raw.themeFilter ? raw.themeFilter : null,
+    excludedThemes: Array.isArray(raw.excludedThemes)
+      ? raw.excludedThemes.filter((x) => typeof x === "string" && x)
+      : fallback.excludedThemes,
+    minAdr: raw.minAdr === null ? null : (typeof raw.minAdr === "number" && Number.isFinite(raw.minAdr) ? raw.minAdr : fallback.minAdr),
+    minZvr: typeof raw.minZvr === "number" && Number.isFinite(raw.minZvr) ? raw.minZvr : 1.0,
+    minRs: typeof raw.minRs === "number" && Number.isFinite(raw.minRs) ? raw.minRs : 0,
+    epsOnly: Boolean(raw.epsOnly),
+    cleanOnly: Boolean(raw.cleanOnly),
+  };
+}
+
 function loadGotoPreset() {
   try {
     const raw = JSON.parse(localStorage.getItem(GOTO_STORAGE_KEY) || "null");
-    if (!raw || typeof raw !== "object") return DEFAULT_GOTO_PRESET;
-    return {
-      catTab: VALID_CAT_TABS.has(raw.catTab) && raw.catTab !== "ext" ? raw.catTab : DEFAULT_GOTO_PRESET.catTab,
-      baseFilter: VALID_BASE_FILTERS.has(raw.baseFilter) ? raw.baseFilter : DEFAULT_GOTO_PRESET.baseFilter,
-      boFilter: BO_KEYS.includes(raw.boFilter) ? raw.boFilter : null,
-      only9M: Boolean(raw.only9M),
-      onlyOrh: Boolean(raw.onlyOrh),
-      only30m: Boolean(raw.only30m),
-      onlyNear52w: raw.onlyNear52w == null ? DEFAULT_GOTO_PRESET.onlyNear52w : Boolean(raw.onlyNear52w),
-      onlyFresh: raw.onlyFresh == null ? DEFAULT_GOTO_PRESET.onlyFresh : Boolean(raw.onlyFresh),
-      onlyEmaStack: Boolean(raw.onlyEmaStack),
-      onlyPp: Boolean(raw.onlyPp),
-      minDollarVol: typeof raw.minDollarVol === "number" && Number.isFinite(raw.minDollarVol) && raw.minDollarVol >= 0 ? raw.minDollarVol : DEFAULT_GOTO_PRESET.minDollarVol,
-      noHealth: raw.noHealth == null ? DEFAULT_GOTO_PRESET.noHealth : Boolean(raw.noHealth),
-      themeFilter: typeof raw.themeFilter === "string" && raw.themeFilter ? raw.themeFilter : null,
-      excludedThemes: Array.isArray(raw.excludedThemes)
-        ? raw.excludedThemes.filter((x) => typeof x === "string" && x)
-        : DEFAULT_GOTO_EXCLUDED,
-      minAdr: raw.minAdr === null ? null : (typeof raw.minAdr === "number" && Number.isFinite(raw.minAdr) ? raw.minAdr : DEFAULT_GOTO_PRESET.minAdr),
-      minZvr: typeof raw.minZvr === "number" && Number.isFinite(raw.minZvr) ? raw.minZvr : 1.0,
-      minRs: typeof raw.minRs === "number" && Number.isFinite(raw.minRs) ? raw.minRs : 0,
-      epsOnly: Boolean(raw.epsOnly),
-      cleanOnly: Boolean(raw.cleanOnly),
-    };
+    return sanitizePresetConfig(raw, DEFAULT_GOTO_PRESET);
   } catch {
     return DEFAULT_GOTO_PRESET;
+  }
+}
+
+function loadCustomPresets() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(PRESETS_STORAGE_KEY) || "[]");
+    if (!Array.isArray(raw)) return [];
+    return raw
+      .filter((p) => p && typeof p.name === "string" && p.name.trim() && p.config && typeof p.config === "object")
+      .slice(0, 10)
+      .map((p, idx) => ({
+        id: typeof p.id === "string" && p.id ? p.id : `custom-${idx + 1}`,
+        name: p.name.trim().slice(0, 28),
+        config: sanitizePresetConfig(p.config, { ...DEFAULT_GOTO_PRESET, excludedThemes: [] }),
+      }));
+  } catch {
+    return [];
   }
 }
 
@@ -141,6 +209,31 @@ function sameStringSet(setA, arrB) {
   if (setA.size !== b.size) return false;
   for (const x of setA) if (!b.has(x)) return false;
   return true;
+}
+
+function matchesPreset(cur, target) {
+  if (!cur || !target) return false;
+  return (
+    cur.catTab === target.catTab &&
+    cur.baseFilter === target.baseFilter &&
+    cur.boFilter === target.boFilter &&
+    cur.only9M === Boolean(target.only9M) &&
+    cur.onlyOrh === Boolean(target.onlyOrh) &&
+    cur.only30m === Boolean(target.only30m) &&
+    cur.onlyNear52w === Boolean(target.onlyNear52w) &&
+    cur.onlyFresh === Boolean(target.onlyFresh) &&
+    cur.onlyEmaStack === Boolean(target.onlyEmaStack) &&
+    cur.onlyPp === Boolean(target.onlyPp) &&
+    cur.minDollarVol === (target.minDollarVol ?? 0) &&
+    cur.noHealth === Boolean(target.noHealth) &&
+    cur.themeFilter === (target.themeFilter ?? null) &&
+    sameStringSet(cur.excludedThemes, target.excludedThemes) &&
+    cur.minAdr === (target.minAdr ?? null) &&
+    cur.minZvr === (target.minZvr ?? 1.0) &&
+    cur.minRs === (target.minRs ?? 0) &&
+    cur.epsOnly === Boolean(target.epsOnly) &&
+    cur.cleanOnly === Boolean(target.cleanOnly)
+  );
 }
 
 const CAT_TABS = [
@@ -222,7 +315,13 @@ export default function ZangerBriefSection({
   const [liveOn, setLiveOn] = useState(true);
   const { data: mq } = useMarketQuality(liveOn);
   const [gotoPreset, setGotoPreset] = useState(loadGotoPreset);
-  const [gotoSavedToast, setGotoSavedToast] = useState(false);
+  const [customPresets, setCustomPresets] = useState(loadCustomPresets);
+  const [presetsMenuOpen, setPresetsMenuOpen] = useState(false);
+  const [presetNameDraft, setPresetNameDraft] = useState("");
+  const [presetToast, setPresetToast] = useState("");
+  const presetsMenuRef = useRef(null);
+  const [whyTicker, setWhyTicker] = useState(null);
+  const [showAllMovers, setShowAllMovers] = useState(false);
   const [baseFilter, setBaseFilter] = useState(() => {
     try {
       const savedBase = localStorage.getItem("tp-brief-base");
@@ -339,6 +438,29 @@ export default function ZangerBriefSection({
   const [cleanOnly, setCleanOnly] = useState(() => loadGotoPreset().cleanOnly);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
+  const flashPresetToast = (msg) => {
+    setPresetToast(msg);
+    setTimeout(() => setPresetToast(""), 1800);
+  };
+
+  useEffect(() => {
+    if (!presetsMenuOpen) return undefined;
+    const onDown = (e) => {
+      if (presetsMenuRef.current && !presetsMenuRef.current.contains(e.target)) {
+        setPresetsMenuOpen(false);
+      }
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") setPresetsMenuOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [presetsMenuOpen]);
+
   const applyGotoPreset = (preset = gotoPreset) => {
     setCatTab(preset.catTab);
     setBaseFilter(preset.baseFilter);
@@ -360,6 +482,7 @@ export default function ZangerBriefSection({
     setEpsOnly(preset.epsOnly);
     setCleanOnly(preset.cleanOnly);
     setMoverSort({ k: "aplus", d: -1 });
+    setShowAllMovers(false);
     try {
       localStorage.setItem("tp-brief-cat", preset.catTab);
       localStorage.setItem("tp-brief-base", preset.baseFilter);
@@ -369,59 +492,105 @@ export default function ZangerBriefSection({
     } catch { /* ignore */ }
   };
 
+  const getCurrentFilterConfig = () => ({
+    catTab: catTab === "ext" ? "all" : catTab,
+    baseFilter,
+    boFilter,
+    only9M,
+    onlyOrh,
+    only30m,
+    onlyNear52w,
+    onlyFresh,
+    onlyEmaStack,
+    onlyPp,
+    minDollarVol,
+    noHealth,
+    themeFilter,
+    excludedThemes: [...excludedThemes],
+    minAdr,
+    minZvr,
+    minRs,
+    epsOnly,
+    cleanOnly,
+  });
+
   const saveCurrentAsGoto = () => {
-    const next = {
-      catTab: catTab === "ext" ? "all" : catTab,
-      baseFilter,
-      boFilter,
-      only9M,
-      onlyOrh,
-      only30m,
-      onlyNear52w,
-      onlyFresh,
-      onlyEmaStack,
-      onlyPp,
-      minDollarVol,
-      noHealth,
-      themeFilter,
-      excludedThemes: [...excludedThemes],
-      minAdr,
-      minZvr,
-      minRs,
-      epsOnly,
-      cleanOnly,
-    };
+    const next = getCurrentFilterConfig();
     setGotoPreset(next);
     try { localStorage.setItem(GOTO_STORAGE_KEY, JSON.stringify(next)); } catch { /* ignore */ }
-    setGotoSavedToast(true);
-    setTimeout(() => setGotoSavedToast(false), 1800);
+    setPresetsMenuOpen(false);
+    flashPresetToast("★ Go-To Saved ✓");
   };
 
-  const isGotoActive = useMemo(() => (
-    catTab === gotoPreset.catTab &&
-    baseFilter === gotoPreset.baseFilter &&
-    boFilter === gotoPreset.boFilter &&
-    only9M === gotoPreset.only9M &&
-    onlyOrh === gotoPreset.onlyOrh &&
-    only30m === gotoPreset.only30m &&
-    onlyNear52w === gotoPreset.onlyNear52w &&
-    onlyFresh === Boolean(gotoPreset.onlyFresh) &&
-    onlyEmaStack === Boolean(gotoPreset.onlyEmaStack) &&
-    onlyPp === Boolean(gotoPreset.onlyPp) &&
-    minDollarVol === (gotoPreset.minDollarVol ?? 0) &&
-    noHealth === gotoPreset.noHealth &&
-    themeFilter === gotoPreset.themeFilter &&
-    sameStringSet(excludedThemes, gotoPreset.excludedThemes) &&
-    minAdr === gotoPreset.minAdr &&
-    minZvr === gotoPreset.minZvr &&
-    minRs === gotoPreset.minRs &&
-    epsOnly === gotoPreset.epsOnly &&
-    cleanOnly === gotoPreset.cleanOnly
-  ), [
+  const persistCustomPresets = (nextList) => {
+    setCustomPresets(nextList);
+    try { localStorage.setItem(PRESETS_STORAGE_KEY, JSON.stringify(nextList)); } catch { /* ignore */ }
+  };
+
+  const saveCustomPreset = (rawName) => {
+    const trimmed = String(rawName || "").trim().slice(0, 28);
+    const name = trimmed || `Custom ${customPresets.length + 1}`;
+    const config = getCurrentFilterConfig();
+    const existingIdx = customPresets.findIndex((p) => p.name.toLowerCase() === name.toLowerCase());
+    let nextList;
+    if (existingIdx >= 0) {
+      nextList = customPresets.map((p, i) => (i === existingIdx ? { ...p, name, config } : p));
+    } else {
+      const id = `custom-${Date.now().toString(36)}`;
+      nextList = [...customPresets.slice(0, 9), { id, name, config }];
+    }
+    persistCustomPresets(nextList);
+    setPresetNameDraft("");
+    setPresetsMenuOpen(false);
+    flashPresetToast(`Saved "${name}" ✓`);
+  };
+
+  const deleteCustomPreset = (id) => {
+    persistCustomPresets(customPresets.filter((p) => p.id !== id));
+  };
+
+  const currentFilterState = useMemo(() => ({
+    catTab,
+    baseFilter,
+    boFilter,
+    only9M,
+    onlyOrh,
+    only30m,
+    onlyNear52w,
+    onlyFresh,
+    onlyEmaStack,
+    onlyPp,
+    minDollarVol,
+    noHealth,
+    themeFilter,
+    excludedThemes,
+    minAdr,
+    minZvr,
+    minRs,
+    epsOnly,
+    cleanOnly,
+  }), [
     catTab, baseFilter, boFilter, only9M, onlyOrh, only30m, onlyNear52w,
     onlyFresh, onlyEmaStack, onlyPp, minDollarVol,
-    noHealth, themeFilter, excludedThemes, minAdr, minZvr, minRs, epsOnly, cleanOnly, gotoPreset,
+    noHealth, themeFilter, excludedThemes, minAdr, minZvr, minRs, epsOnly, cleanOnly,
   ]);
+
+  const isGotoActive = useMemo(
+    () => matchesPreset(currentFilterState, gotoPreset),
+    [currentFilterState, gotoPreset]
+  );
+  const isBreakoutsPresetActive = useMemo(
+    () => matchesPreset(currentFilterState, BREAKOUTS_PRESET),
+    [currentFilterState]
+  );
+  const isTightBasesPresetActive = useMemo(
+    () => matchesPreset(currentFilterState, TIGHT_BASES_PRESET),
+    [currentFilterState]
+  );
+  const activeCustomPresetId = useMemo(
+    () => customPresets.find((p) => matchesPreset(currentFilterState, p.config))?.id || null,
+    [currentFilterState, customPresets]
+  );
 
   // Support bookmarkable URL hotlink (?preset=goto or #goto)
   useEffect(() => {
@@ -1117,6 +1286,7 @@ export default function ZangerBriefSection({
     if (t !== "bo" && t !== "zanger" && t !== "all") setBoFilter(null);
     try { localStorage.setItem("tp-brief-cat", t); } catch { /* ignore */ }
     setMoverSort({ k: "aplus", d: -1 });
+    setShowAllMovers(false);
   };
   const ph = snap?.phase || { id: "midday", label: "INTRADAY UPDATE", subtitle: "", accent: A.green };
   const portAlerts = livePortAlerts || snap?.portfolioAlerts || {};
@@ -1344,7 +1514,7 @@ export default function ZangerBriefSection({
     aPlusByTicker.set(r.ticker, scoreAPlusSetup(r, { themeClusterCount: clusterN }));
   }
 
-  const sortedMovers = [...filteredRows].sort((a, b) => {
+  const allSortedMovers = [...filteredRows].sort((a, b) => {
     return cmpSort(a, b, moverSort, (r, k) => {
       if (k === "aplus") return aPlusByTicker.get(r.ticker)?.score ?? 0;
       if (k === "sig") {
@@ -1359,7 +1529,28 @@ export default function ZangerBriefSection({
       if (k === "thrust") return stockThrust(r.chg, r.zvr, r.adr);
       return r[k];
     });
-  }).slice(0, 60);
+  });
+  const sortedMovers = showAllMovers ? allSortedMovers : allSortedMovers.slice(0, MOVERS_PAGE_CAP);
+
+  const whyRow = whyTicker
+    ? (allSortedMovers.find((r) => r.ticker === whyTicker) || universePool.find((r) => r.ticker === whyTicker) || null)
+    : null;
+  const whyClusterCount = whyRow?.theme ? (themeClusterCounts.get(whyRow.theme) || 0) : 0;
+  const whyAp = whyRow ? (aPlusByTicker.get(whyRow.ticker) || scoreAPlusSetup(whyRow, { themeClusterCount: whyClusterCount })) : null;
+  const whyHeadlines = (() => {
+    if (!whyRow) return [];
+    const now = new Date();
+    const hasLive = liveOn && Object.prototype.hasOwnProperty.call(liveNews, whyRow.ticker);
+    const liveList = hasLive ? liveNews[whyRow.ticker] : null;
+    if (liveList?.length) return liveList;
+    const snapList = filterRecentHeadlines(headlines[whyRow.ticker] || [], now, 14);
+    if (snapList.length) return snapList;
+    return filterRecentHeadlines(
+      (whyRow.pipelineNews || []).map((t) => (typeof t === "string" ? { title: t } : t)).filter((x) => x?.title),
+      now,
+      14
+    );
+  })();
 
   const filteredPortRows = portItems.filter((r) => {
     if (portFilter === "pf") return r.inPf ?? r.list === "PORT";
@@ -1859,13 +2050,13 @@ export default function ZangerBriefSection({
         sub={
           catTab === "ext"
             ? `Pre-market (${extMeta.pmCount}) & after-hours (${extMeta.ahCount}) · click any row to chart`
-            : `${liveComputed?.isLive ? "Live 60s · " : ""}${baseFilter === "adr5liq" ? "Base: ADR 5%+ Liq · " : baseFilter === "core" ? "Base: >50d Leaders · " : "Entire universe · "}${sortedMovers.length} shown · click any row to chart`
+            : `${liveComputed?.isLive ? "Live 60s · " : ""}${baseFilter === "adr5liq" ? "Base: ADR 5%+ Liq · " : baseFilter === "core" ? "Base: >50d Leaders · " : "Entire universe · "}${allSortedMovers.length > sortedMovers.length ? `top ${sortedMovers.length} of ${allSortedMovers.length}` : `${sortedMovers.length} shown`} · click A+ to inspect · click any row to chart`
         }
         right={
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 4, flexWrap: "wrap" }}>
             <button
               type="button"
-              onClick={() => applyGotoPreset()}
+              onClick={() => applyGotoPreset(gotoPreset)}
               title={`1-click Go-To screen (${gotoPreset.catTab === "all" ? "All Stocks" : gotoPreset.catTab} · ${gotoPreset.baseFilter === "all" ? "All Universe" : gotoPreset.baseFilter}${gotoPreset.onlyNear52w ? " · ≤15% 52wH" : ""}${gotoPreset.onlyFresh ? " · Fresh" : ""}${gotoPreset.onlyEmaStack ? " · EMA Stack" : ""}${gotoPreset.minDollarVol ? ` · ≥$${Math.round(gotoPreset.minDollarVol / 1e6)}M` : ""}${gotoPreset.onlyPp ? " · PP≥2" : ""}${gotoPreset.noHealth ? " · No Health" : ""}${gotoPreset.excludedThemes?.length ? ` · ${gotoPreset.excludedThemes.length} themes excluded` : ""}) · bookmark ?preset=goto`}
               style={{
                 display: "inline-flex",
@@ -1875,34 +2066,248 @@ export default function ZangerBriefSection({
                 border: `1px solid ${isGotoActive ? "#fbbf24" : A.border}`,
                 color: isGotoActive ? "#fbbf24" : A.textDim,
                 borderRadius: 6,
-                padding: "3px 8px",
-                fontSize: 11,
+                padding: "3px 7px",
+                fontSize: 10.5,
                 fontWeight: isGotoActive ? 800 : 600,
                 cursor: "pointer",
                 whiteSpace: "nowrap",
               }}
             >
-              <span>{gotoSavedToast ? "★ Go-To Saved ✓" : "★ Go-To"}</span>
+              <span>★ Go-To</span>
             </button>
-            {!isGotoActive && catTab !== "ext" && (
-              <button
-                type="button"
-                onClick={saveCurrentAsGoto}
-                title="Save your current tab & filters as your new ★ Go-To screen"
-                style={{
-                  background: "transparent",
-                  border: `1px solid ${A.border}`,
-                  color: A.textMuted,
-                  borderRadius: 6,
-                  padding: "3px 7px",
-                  fontSize: 10.5,
-                  fontWeight: 600,
-                  cursor: "pointer",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                Save Go-To
-              </button>
+            <button
+              type="button"
+              onClick={() => applyGotoPreset(BREAKOUTS_PRESET)}
+              title="Breakouts preset: Breakouts tab · ≤15% 52wH · ZVR ≥ 1.5x · RS ≥ 75 · ADR ≥ 3.5% · ≥$20M · No Health"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                background: isBreakoutsPresetActive ? `${A.green}22` : "transparent",
+                border: `1px solid ${isBreakoutsPresetActive ? A.green : A.border}`,
+                color: isBreakoutsPresetActive ? A.green : A.textDim,
+                borderRadius: 6,
+                padding: "3px 7px",
+                fontSize: 10.5,
+                fontWeight: isBreakoutsPresetActive ? 800 : 600,
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+              }}
+            >
+              Breakouts
+            </button>
+            <button
+              type="button"
+              onClick={() => applyGotoPreset(TIGHT_BASES_PRESET)}
+              title="Tight Bases preset: RS Leading · >50d Leaders · Fresh + EMA Stack · ≤15% 52wH · RS ≥ 80 · Clean layers"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                background: isTightBasesPresetActive ? `${A.cyan}22` : "transparent",
+                border: `1px solid ${isTightBasesPresetActive ? A.cyan : A.border}`,
+                color: isTightBasesPresetActive ? A.cyan : A.textDim,
+                borderRadius: 6,
+                padding: "3px 7px",
+                fontSize: 10.5,
+                fontWeight: isTightBasesPresetActive ? 800 : 600,
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+              }}
+            >
+              Tight Bases
+            </button>
+            {customPresets.slice(0, 2).map((cp) => {
+              const active = activeCustomPresetId === cp.id;
+              return (
+                <button
+                  key={cp.id}
+                  type="button"
+                  onClick={() => applyGotoPreset(cp.config)}
+                  title={`Load saved preset "${cp.name}"`}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    background: active ? `${A.purple || "#a78bfa"}22` : "transparent",
+                    border: `1px solid ${active ? (A.purple || "#a78bfa") : A.border}`,
+                    color: active ? (A.purple || "#a78bfa") : A.textDim,
+                    borderRadius: 6,
+                    padding: "3px 7px",
+                    fontSize: 10.5,
+                    fontWeight: active ? 800 : 600,
+                    cursor: "pointer",
+                    whiteSpace: "nowrap",
+                    maxWidth: 110,
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                  }}
+                >
+                  {cp.name}
+                </button>
+              );
+            })}
+            {catTab !== "ext" && (
+              <div ref={presetsMenuRef} style={{ position: "relative", display: "inline-flex" }}>
+                <button
+                  type="button"
+                  onClick={() => setPresetsMenuOpen((v) => !v)}
+                  aria-expanded={presetsMenuOpen}
+                  title="Save or load custom filter presets"
+                  style={{
+                    background: presetsMenuOpen || presetToast ? `${A.cyan}1f` : "transparent",
+                    border: `1px solid ${presetsMenuOpen || presetToast ? A.cyan : A.border}`,
+                    color: presetsMenuOpen || presetToast ? A.cyan : A.textMuted,
+                    borderRadius: 6,
+                    padding: "3px 7px",
+                    fontSize: 10.5,
+                    fontWeight: 600,
+                    cursor: "pointer",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {presetToast || (customPresets.length > 0 ? `Save / Load (${customPresets.length}) ▾` : "+ Save ▾")}
+                </button>
+                {presetsMenuOpen && (
+                  <div
+                    style={{
+                      position: "absolute",
+                      right: 0,
+                      top: "calc(100% + 5px)",
+                      zIndex: 45,
+                      width: 256,
+                      background: A.bgCard,
+                      border: `1px solid ${A.borderLight || A.border}`,
+                      borderRadius: 8,
+                      boxShadow: A.shadow || "0 10px 28px rgba(0,0,0,0.45)",
+                      padding: 9,
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: 7,
+                    }}
+                  >
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        saveCustomPreset(presetNameDraft);
+                      }}
+                      style={{ display: "flex", gap: 5 }}
+                    >
+                      <input
+                        type="text"
+                        value={presetNameDraft}
+                        onChange={(e) => setPresetNameDraft(e.target.value)}
+                        placeholder={`Preset name (Custom ${customPresets.length + 1})`}
+                        maxLength={28}
+                        style={{
+                          flex: 1,
+                          minWidth: 0,
+                          background: A.bg,
+                          border: `1px solid ${A.border}`,
+                          borderRadius: 5,
+                          color: A.text,
+                          fontSize: 11,
+                          padding: "3px 7px",
+                          outline: "none",
+                        }}
+                      />
+                      <button
+                        type="submit"
+                        style={{
+                          background: `${A.green}22`,
+                          border: `1px solid ${A.green}`,
+                          color: A.green,
+                          borderRadius: 5,
+                          padding: "3px 8px",
+                          fontSize: 10.5,
+                          fontWeight: 700,
+                          cursor: "pointer",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        Save
+                      </button>
+                    </form>
+                    <button
+                      type="button"
+                      onClick={saveCurrentAsGoto}
+                      style={{
+                        textAlign: "left",
+                        background: "transparent",
+                        border: `1px solid ${A.border}`,
+                        borderRadius: 5,
+                        padding: "4px 7px",
+                        fontSize: 10.5,
+                        fontWeight: 600,
+                        color: "#fbbf24",
+                        cursor: "pointer",
+                      }}
+                    >
+                      ★ Overwrite Go-To with current filters
+                    </button>
+                    {customPresets.length > 0 && (
+                      <div style={{ borderTop: `1px solid ${A.border}`, paddingTop: 6, display: "flex", flexDirection: "column", gap: 3 }}>
+                        <div style={{ fontSize: 9.5, fontWeight: 700, color: A.textMuted, letterSpacing: 0.4, textTransform: "uppercase" }}>
+                          Saved Custom Presets
+                        </div>
+                        {customPresets.map((cp) => {
+                          const active = activeCustomPresetId === cp.id;
+                          return (
+                            <div
+                              key={cp.id}
+                              style={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: 5,
+                                padding: "2px 4px",
+                                borderRadius: 5,
+                                background: active ? A.bgHover : "transparent",
+                              }}
+                            >
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  applyGotoPreset(cp.config);
+                                  setPresetsMenuOpen(false);
+                                }}
+                                style={{
+                                  flex: 1,
+                                  textAlign: "left",
+                                  background: "none",
+                                  border: "none",
+                                  padding: "2px 2px",
+                                  color: active ? (A.purple || "#a78bfa") : A.text,
+                                  fontSize: 11,
+                                  fontWeight: active ? 700 : 500,
+                                  cursor: "pointer",
+                                  overflow: "hidden",
+                                  textOverflow: "ellipsis",
+                                  whiteSpace: "nowrap",
+                                }}
+                              >
+                                {cp.name}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => deleteCustomPreset(cp.id)}
+                                title={`Delete preset "${cp.name}"`}
+                                aria-label={`Delete preset ${cp.name}`}
+                                style={{
+                                  background: "none",
+                                  border: "none",
+                                  color: A.textMuted,
+                                  cursor: "pointer",
+                                  fontSize: 11,
+                                  padding: "1px 4px",
+                                }}
+                              >
+                                ✕
+                              </button>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
             )}
             <CopyTickersBtn
               A={A}
@@ -2634,9 +3039,24 @@ export default function ZangerBriefSection({
                       const ap = aPlusByTicker.get(m.ticker);
                       const apColor = !ap ? A.textMuted : ap.tone === "good" ? A.green : ap.tone === "cyan" ? A.cyan : ap.tone === "amber" ? "#f59e0b" : A.textMuted;
                       return (
-                        <td title={ap?.tip || undefined} style={mtd("right", { whiteSpace: "nowrap" })}>
+                        <td
+                          onClick={(e) => {
+                            if (ap) {
+                              e.stopPropagation();
+                              setWhyTicker(m.ticker);
+                            }
+                          }}
+                          title={ap ? `${ap.tip} — Click to inspect Why It Scored` : undefined}
+                          style={mtd("right", { whiteSpace: "nowrap" })}
+                        >
                           {ap ? (
-                            <span
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setWhyTicker(m.ticker);
+                              }}
+                              aria-label={`Inspect why ${m.ticker} scored ${ap.grade} ${ap.score}`}
                               style={{
                                 display: "inline-flex",
                                 alignItems: "center",
@@ -2649,11 +3069,12 @@ export default function ZangerBriefSection({
                                 color: apColor,
                                 background: ap.score >= 50 ? `${apColor}18` : "transparent",
                                 border: `1px solid ${ap.score >= 50 ? `${apColor}55` : "transparent"}`,
+                                cursor: "pointer",
                               }}
                             >
                               <span>{ap.grade}</span>
                               <span style={{ opacity: 0.85 }}>{ap.score}</span>
-                            </span>
+                            </button>
                           ) : "—"}
                         </td>
                       );
@@ -2724,6 +3145,46 @@ export default function ZangerBriefSection({
                 })}
               </tbody>
             </table>
+          </div>
+        )}
+
+        {allSortedMovers.length > MOVERS_PAGE_CAP && (
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 8,
+              marginTop: 7,
+              paddingTop: 6,
+              borderTop: `1px solid ${A.border}`,
+              fontSize: 11,
+              color: A.textMuted,
+            }}
+          >
+            <span style={{ fontFamily: MONO, fontVariantNumeric: "tabular-nums" }}>
+              {showAllMovers
+                ? `Showing all ${allSortedMovers.length} matching stocks`
+                : `Showing top ${MOVERS_PAGE_CAP} of ${allSortedMovers.length} matching stocks`}
+            </span>
+            <button
+              type="button"
+              onClick={() => setShowAllMovers((v) => !v)}
+              style={{
+                background: showAllMovers ? "transparent" : `${A.cyan}1a`,
+                border: `1px solid ${showAllMovers ? A.border : A.cyan}`,
+                color: showAllMovers ? A.textDim : A.cyan,
+                borderRadius: 6,
+                padding: "3px 10px",
+                fontSize: 11,
+                fontWeight: 700,
+                fontFamily: MONO,
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {showAllMovers ? `Top ${MOVERS_PAGE_CAP}` : `Show all (${allSortedMovers.length})`}
+            </button>
           </div>
         )}
 
@@ -2988,6 +3449,21 @@ export default function ZangerBriefSection({
           </div>
         )}
       </div>
+
+      {whyRow && (
+        <WhyScoredPopover
+          A={A}
+          row={whyRow}
+          stock={stockMap?.[whyRow.ticker] || null}
+          ap={whyAp}
+          themeClusterCount={whyClusterCount}
+          initialHeadlines={whyHeadlines}
+          liveOn={liveOn}
+          asOf={at}
+          onClose={() => setWhyTicker(null)}
+          onTicker={onTicker}
+        />
+      )}
     </div>
   );
 }

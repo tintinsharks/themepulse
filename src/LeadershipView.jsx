@@ -4,6 +4,7 @@
 // the sticky chart panel.
 // ──────────────────────────────────────────────────────────────────────────
 import React, { useCallback, useEffect, useMemo, useRef, useState, Suspense } from "react";
+import { useLocalStorageList } from "./hooks/useUserData.js";
 import {
   Card,
   LEAD_INDEXES,
@@ -11,6 +12,7 @@ import {
   PEAK_LOOKBACK,
   SPARK_N,
   TierCtx,
+  _flags,
   classify,
   computeLayerDayFlow,
   computeTiers,
@@ -20,6 +22,7 @@ import {
   rankHeld,
   rankTrend,
   sessionElapsedFrac,
+  setFlag,
   useIndexBars,
   useJson,
   useLiveRS,
@@ -99,14 +102,30 @@ export default function LeadershipView({
   const liveRs = useLiveRS(epsMap);
   const stockMap = liveRs.map;
   const [ibdChartOpen, setIbdChartOpen] = useState(false);
+  const [mobileChartOpen, setMobileChartOpen] = useState(false);
+  const [, setFocus] = useLocalStorageList("themepulse-focus");
 
-  // ↑/↓ steps through visible table rows and loads each ticker in the chart.
-  // Tracks the last-interacted table so pressing ↑/↓ in Breakouts & Intraday Volume Movers
-  // stays inside that table even when a ticker also appears in Portfolio Pulse or Brief above it.
+  useEffect(() => {
+    if (!mobileChartOpen || typeof window === "undefined") return;
+    const raf = requestAnimationFrame(() => {
+      try {
+        const Evt = window.Event || CustomEvent;
+        window.dispatchEvent(new Evt("resize"));
+      } catch { /* ignore */ }
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [mobileChartOpen]);
+
+  // Keyboard-first chart triage (zero UI chrome):
+  //   ↑/↓ or j/k — step next/prev visible [data-nav] row into the chart
+  //   1/2/3 — toggle Red / Amber (gold) / Blue flag on chartTicker · 0 clears
+  //   w — toggle Watchlist on chartTicker · f — toggle Focus (themepulse-focus)
+  //   d/m — switch chart timeframe Daily / 30m via tp-chart-tf event
+  //   Escape — close mobile chart drawer when open
   const stocksRef = useRef(null);
   const activeTableRef = useRef(null);
-  const navRef = useRef({ chartTicker, onTickerClick });
-  navRef.current = { chartTicker, onTickerClick };
+  const navRef = useRef({ chartTicker, onTickerClick, setWatchlist, setFocus, mobileChartOpen });
+  navRef.current = { chartTicker, onTickerClick, setWatchlist, setFocus, mobileChartOpen };
   useEffect(() => {
     const onPointer = (e) => {
       const box = stocksRef.current;
@@ -175,25 +194,84 @@ export default function LeadershipView({
       return [...box.querySelectorAll("tr[data-nav]")];
     };
     const onKey = (e) => {
-      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const el = e.target;
       if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
-      const box = stocksRef.current;
-      if (!box) return;
-      const { chartTicker: cur, onTickerClick: go } = navRef.current;
-      const rows = pickNavRows(box, cur);
-      if (!rows.length) return;
-      e.preventDefault();
-      const i = rows.findIndex((r) => r.dataset.nav === cur);
-      const j = i < 0 ? (e.key === "ArrowDown" ? 0 : rows.length - 1)
-        : Math.max(0, Math.min(rows.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)));
-      if (j === i) return;
-      scrollRowIntoView(rows[j]);
-      if (rows[j].dataset.navTf) {
-        try { window.dispatchEvent(new CustomEvent("tp-chart-tf", { detail: rows[j].dataset.navTf })); } catch { /* ignore */ }
+
+      const {
+        chartTicker: cur,
+        onTickerClick: go,
+        setWatchlist: updateWatchlist,
+        setFocus: updateFocus,
+        mobileChartOpen: drawerOpen,
+      } = navRef.current;
+
+      if (e.key === "Escape" && drawerOpen) {
+        e.preventDefault();
+        setMobileChartOpen(false);
+        return;
       }
-      go(rows[j].dataset.nav);
+
+      const isStepNext = e.key === "ArrowDown" || (!e.shiftKey && e.key === "j");
+      const isStepPrev = e.key === "ArrowUp" || (!e.shiftKey && e.key === "k");
+      if (isStepNext || isStepPrev) {
+        const box = stocksRef.current;
+        if (!box) return;
+        const rows = pickNavRows(box, cur);
+        if (!rows.length) return;
+        e.preventDefault();
+        const i = rows.findIndex((r) => r.dataset.nav === cur);
+        const j = i < 0 ? (isStepNext ? 0 : rows.length - 1)
+          : Math.max(0, Math.min(rows.length - 1, i + (isStepNext ? 1 : -1)));
+        if (j === i) return;
+        scrollRowIntoView(rows[j]);
+        if (rows[j].dataset.navTf) {
+          try { window.dispatchEvent(new CustomEvent("tp-chart-tf", { detail: rows[j].dataset.navTf })); } catch { /* ignore */ }
+        }
+        go(rows[j].dataset.nav);
+        return;
+      }
+
+      if (e.shiftKey) return;
+
+      if (e.key === "d" || e.key === "m") {
+        e.preventDefault();
+        try {
+          window.dispatchEvent(new CustomEvent("tp-chart-tf", { detail: e.key === "d" ? "D" : "30m" }));
+        } catch { /* ignore */ }
+        return;
+      }
+
+      if (!cur) return;
+
+      if (e.key === "1" || e.key === "2" || e.key === "3" || e.key === "0") {
+        e.preventDefault();
+        if (e.key === "0") {
+          setFlag(cur, null);
+        } else {
+          const color = e.key === "1" ? "red" : e.key === "2" ? "gold" : "blue";
+          const current = _flags.map[cur]?.c || null;
+          setFlag(cur, current === color ? null : color);
+        }
+        return;
+      }
+
+      if (e.key === "w" && typeof updateWatchlist === "function") {
+        e.preventDefault();
+        updateWatchlist((prev) => {
+          const list = Array.isArray(prev) ? prev : [];
+          return list.includes(cur) ? list.filter((x) => x !== cur) : [...list, cur];
+        });
+        return;
+      }
+
+      if (e.key === "f" && typeof updateFocus === "function") {
+        e.preventDefault();
+        updateFocus((prev) => {
+          const list = Array.isArray(prev) ? prev : [];
+          return list.includes(cur) ? list.filter((x) => x !== cur) : [...list, cur];
+        });
+      }
     };
     window.addEventListener("mousedown", onPointer, true);
     window.addEventListener("keydown", onKey);
@@ -227,6 +305,14 @@ export default function LeadershipView({
     return d;
   }, [isLive, rot, members, stockMap]);
 
+  const spyChg = useMemo(() => {
+    const q = indexQuotes?.get?.("SPY");
+    if (typeof q?.change === "number" && Number.isFinite(q.change)) return q.change;
+    const s = stockMap?.SPY;
+    if (typeof s?.change_pct === "number" && Number.isFinite(s.change_pct)) return s.change_pct;
+    return null;
+  }, [indexQuotes, stockMap]);
+
   const layers = useMemo(() => {
     if (!rot?.layers) return [];
     const sparkDates = dates.slice(-SPARK_N);
@@ -254,15 +340,19 @@ export default function LeadershipView({
         const passed = conf.passed.filter((k) => k !== "leaders").concat(l90d != null && l90d >= 2 ? ["leaders"] : []);
         conf = { ...conf, l90, l90d, passed, l90Live: true };
       }
-      const dayFlow = computeLayerDayFlow(tks, stockMap || {}, { isLive, volFrac });
+      const dayFlow = computeLayerDayFlow(tks, stockMap || {}, { isLive, volFrac, spyChg });
       return { ...l, key, hist: h, st, peak, trend: rankTrend(h), held: rankHeld(hClose), stats, conf, today: dayFlow.today, dayFlow, rankLive: dl != null };
     });
-  }, [rot, hist, dates, members, stockMap, layerBreadth, liveRank, isLive]);
+  }, [rot, hist, dates, members, stockMap, layerBreadth, liveRank, isLive, spyChg]);
 
   const themes = useMemo(() => {
     const by = {};
     layers.forEach((l) => { (by[l.themeId] ||= { themeId: l.themeId, theme: l.theme, layers: [] }).layers.push(l); });
     const avg = (arr) => arr.reduce((s, x) => s + x, 0) / (arr.length || 1);
+    const meanFinite = (arr) => {
+      const v = arr.filter((x) => typeof x === "number" && Number.isFinite(x));
+      return v.length ? +(v.reduce((s, x) => s + x, 0) / v.length).toFixed(2) : null;
+    };
     const volFrac = isLive ? sessionElapsedFrac() : 1;
     return Object.values(by).map((t) => {
       const L = t.layers;
@@ -280,11 +370,36 @@ export default function LeadershipView({
       else if (counts.weak + counts.brk >= 1 && now < m1) st = "weak";
       else if (now - m1 >= 15 && now >= 55) st = "emerg";
       const tks = [...new Set(L.flatMap((l) => members[l.key] || (l.holds || []).map((x) => x.t)))];
-      const dayFlow = computeLayerDayFlow(tks, stockMap || {}, { isLive, volFrac });
+      const dayFlow = computeLayerDayFlow(tks, stockMap || {}, { isLive, volFrac, spyChg });
       const heldAvg = avg(L.map((l) => l.held?.held ?? 0));
-      return { ...t, counts, now, w1, m1, hist: h, st, trend: rankTrend(h), stats: layerStats(tks, stockMap || {}), today: dayFlow.today, dayFlow, heldAvg };
+      const rsDay = meanFinite(L.map((l) => l.rsDay));
+      const rsWk = meanFinite(L.map((l) => l.rsWk));
+      const rsMth = meanFinite(L.map((l) => l.rsMth));
+      const dshift = meanFinite(L.map((l) => l.dshift));
+      const persist = meanFinite(L.map((l) => l.persist));
+      const streak = Math.max(0, ...L.map((l) => (typeof l.streak === "number" ? l.streak : 0)));
+      return {
+        ...t,
+        counts,
+        now,
+        w1,
+        m1,
+        rsDay,
+        rsWk,
+        rsMth,
+        dshift,
+        persist,
+        streak,
+        hist: h,
+        st,
+        trend: rankTrend(h),
+        stats: layerStats(tks, stockMap || {}),
+        today: dayFlow.today,
+        dayFlow,
+        heldAvg,
+      };
     }).sort((a, b) => b.now - a.now);
-  }, [layers, members, stockMap, isLive]);
+  }, [layers, members, stockMap, isLive, spyChg]);
 
   // ticker → best layer it sits in (leading layers win ties)
   const tickerLayer = useMemo(() => {
@@ -545,12 +660,36 @@ export default function LeadershipView({
           .tp-split-handle[data-dragging="true"]::before {
             background: ${A.borderLight};
           }
+          .tp-mobile-chart-fab,
+          .tp-mobile-drawer-backdrop,
+          .tp-mobile-drawer-head {
+            display: none;
+          }
           @media (max-width: 900px) {
             .tp-split-presets { display: none !important; }
             .tp-lead-row { flex-direction: column; align-items: stretch !important; gap: 10px !important; }
             .tp-lead-row > div { flex: 1 1 auto !important; width: 100% !important; }
             .tp-split-handle { display: none !important; }
-            .tp-lead-chart { position: static !important; max-height: none !important; }
+            .tp-lead-chart { display: none !important; }
+            .tp-lead-chart.tp-mobile-open {
+              display: block !important;
+              position: fixed !important;
+              top: 0 !important;
+              right: 0 !important;
+              bottom: 0 !important;
+              width: min(94vw, 520px) !important;
+              max-width: 100vw !important;
+              max-height: 100vh !important;
+              z-index: 51 !important;
+              background: ${A.bg};
+              border-left: 1px solid ${A.border};
+              box-shadow: -8px 0 32px rgba(0, 0, 0, 0.45);
+              padding: 10px 12px 24px;
+              overflow-y: auto;
+            }
+            .tp-mobile-drawer-backdrop { display: block !important; }
+            .tp-mobile-drawer-head { display: flex !important; }
+            .tp-mobile-chart-fab { display: inline-flex !important; }
             .tp-lead-label { width: 84px !important; }
             .tp-topbar { padding: 8px 12px !important; }
           }
@@ -775,6 +914,20 @@ export default function LeadershipView({
               <span className="tp-split-rail" />
             </div>
           )}
+          {Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen) && mobileChartOpen && (
+            <div
+              className="tp-mobile-drawer-backdrop"
+              onClick={() => setMobileChartOpen(false)}
+              aria-hidden="true"
+              style={{
+                position: "fixed",
+                inset: 0,
+                zIndex: 50,
+                background: "rgba(0, 0, 0, 0.52)",
+                backdropFilter: "blur(2px)",
+              }}
+            />
+          )}
           {Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen) && (
             <div
               style={{
@@ -786,10 +939,74 @@ export default function LeadershipView({
                 overflowY: "auto",
                 pointerEvents: draggingSplit ? "none" : undefined,
               }}
-              className="tp-lead-chart"
+              className={mobileChartOpen ? "tp-lead-chart tp-mobile-open" : "tp-lead-chart"}
             >
+              <div
+                className="tp-mobile-drawer-head"
+                style={{
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  paddingBottom: 8,
+                  marginBottom: 8,
+                  borderBottom: `1px solid ${A.border}`,
+                  position: "sticky",
+                  top: 0,
+                  background: A.bg,
+                  zIndex: 2,
+                }}
+              >
+                <span style={{ fontSize: 12, fontWeight: 700, fontFamily: "monospace", color: A.text }}>
+                  📈 {chartTicker || "Chart"}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setMobileChartOpen(false)}
+                  aria-label="Close chart drawer"
+                  style={{
+                    background: "transparent",
+                    border: `1px solid ${A.border}`,
+                    color: A.textDim,
+                    borderRadius: 6,
+                    padding: "3px 9px",
+                    fontSize: 11,
+                    fontWeight: 600,
+                    cursor: "pointer",
+                  }}
+                >
+                  ✕ Close
+                </button>
+              </div>
               {chartSlot}
             </div>
+          )}
+          {Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen) && !mobileChartOpen && (
+            <button
+              type="button"
+              className="tp-mobile-chart-fab"
+              onClick={() => setMobileChartOpen(true)}
+              aria-label={`Open chart drawer for ${chartTicker || "ticker"}`}
+              style={{
+                position: "fixed",
+                right: 16,
+                bottom: 18,
+                zIndex: 45,
+                alignItems: "center",
+                gap: 6,
+                padding: "8px 13px",
+                borderRadius: 999,
+                background: A.bgCard,
+                border: `1px solid ${A.green}`,
+                color: A.text,
+                fontSize: 12,
+                fontWeight: 700,
+                fontFamily: "monospace",
+                cursor: "pointer",
+                boxShadow: "0 6px 20px rgba(0, 0, 0, 0.42)",
+                backdropFilter: "blur(10px)",
+              }}
+            >
+              <span>📈 Chart: {chartTicker || "SPY"}</span>
+            </button>
           )}
         </div>
       </Suspense>

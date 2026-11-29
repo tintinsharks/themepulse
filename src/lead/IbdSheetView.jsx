@@ -23,6 +23,8 @@ import IbdMiniChartSVG from "./IbdMiniChartSVG.jsx";
 const MAX_SHEET_SIZE = 50;
 const OHLC_BATCH_SIZE = 20;
 const PAPER_STORAGE_KEY = "tp-ibd-paper-mode";
+const MODE_STORAGE_KEY = "tp-ibd-mode";
+const TF_STORAGE_KEY = "tp-ibd-tf";
 const OHLC_CACHE_TTL_MS = 5 * 60 * 1000;
 const _ibdOhlcCache = new Map();
 const PASSTHROUGH_WHY_PRESET = {
@@ -54,6 +56,7 @@ const SCREEN_MODES = [
   { id: "movers", label: "⚡ Volume Movers", tip: "Breakouts + ZVR ≥ 1.5x strong-close volume surges" },
   { id: "all", label: "📋 All Liquid (A+)", tip: "All liquid stocks ($20M+, ADR ≥ 3.5%) ranked by A+ Setup Score" },
 ];
+const VALID_SCREEN_MODES = new Set(SCREEN_MODES.map((m) => m.id));
 
 function readSavedGoToPreset() {
   try {
@@ -93,10 +96,48 @@ export default function IbdSheetView({
   chartOpen = false,
   onToggleChart,
 }) {
-  const [screenMode, setScreenMode] = useState("goto");
-  const [timeframe, setTimeframe] = useState("1d"); // "1d" (default per preference) | "1wk"
+  const [screenMode, setScreenMode] = useState(() => {
+    try {
+      const saved = localStorage.getItem(MODE_STORAGE_KEY);
+      if (saved && VALID_SCREEN_MODES.has(saved)) return saved;
+    } catch { /* ignore */ }
+    return "goto";
+  });
+  const [timeframe, setTimeframe] = useState(() => {
+    try {
+      const saved = localStorage.getItem(TF_STORAGE_KEY);
+      if (saved === "1d" || saved === "1wk") return saved;
+    } catch { /* ignore */ }
+    return "1d";
+  }); // "1d" (default per preference) | "1wk"
   const [themeFilter, setThemeFilter] = useState("");
-  const [sort, setSort] = useState({ k: "aPlusScore", d: -1 });
+  const [sort, setSort] = useState(() => ({
+    k: screenMode === "next" ? "nlScore" : "aPlusScore",
+    d: -1,
+  }));
+  const [listOpenWithChart, setListOpenWithChart] = useState(false);
+
+  const selectScreenMode = (id) => {
+    if (!VALID_SCREEN_MODES.has(id)) return;
+    setScreenMode(id);
+    setSort({ k: id === "next" ? "nlScore" : "aPlusScore", d: -1 });
+    try { localStorage.setItem(MODE_STORAGE_KEY, id); } catch { /* ignore */ }
+  };
+
+  const selectTimeframe = (id) => {
+    if (id !== "1d" && id !== "1wk") return;
+    setTimeframe(id);
+    try { localStorage.setItem(TF_STORAGE_KEY, id); } catch { /* ignore */ }
+  };
+
+  // Allow Cmd+K Command Palette to open the side chart when jumping to a ticker from IBD SHEET
+  useEffect(() => {
+    const onOpen = () => {
+      if (!chartOpen && onToggleChart) onToggleChart(true);
+    };
+    window.addEventListener("tp-ibd-open-chart", onOpen);
+    return () => window.removeEventListener("tp-ibd-open-chart", onOpen);
+  }, [chartOpen, onToggleChart]);
   const { data: whyData, usage: whyUsage, locked: whyLocked, loading: whyLoading, error: whyError, updatedAt: whyUpdatedAt, run: runBriefWhy } = useBriefWhy();
   const [whyOpen, setWhyOpen] = useState(true);
   const { data: mq } = useMarketQuality(true);
@@ -480,10 +521,7 @@ export default function IbdSheetView({
                 key={m.id}
                 type="button"
                 title={m.tip}
-                onClick={() => {
-                  setScreenMode(m.id);
-                  setSort({ k: m.id === "next" ? "nlScore" : "aPlusScore", d: -1 });
-                }}
+                onClick={() => selectScreenMode(m.id)}
                 style={{
                   background: on ? (m.id === "goto" ? "rgba(251,191,36,0.16)" : A.glowGreen) : "transparent",
                   border: `1px solid ${on ? (m.id === "goto" ? "#fbbf24" : A.green) : A.border}`,
@@ -539,7 +577,7 @@ export default function IbdSheetView({
               <button
                 key={id}
                 type="button"
-                onClick={() => setTimeframe(id)}
+                onClick={() => selectTimeframe(id)}
                 style={{
                   background: on ? "rgba(56,189,248,0.18)" : "transparent",
                   border: "none",
@@ -624,6 +662,25 @@ export default function IbdSheetView({
           >
             📰 {paperMode ? "Paper Mode ON" : "Paper Mode"}
           </button>
+          {chartOpen && (
+            <button
+              type="button"
+              onClick={() => setListOpenWithChart((v) => !v)}
+              title={listOpenWithChart ? "Collapse ranked list table while chart is open" : "Expand ranked 1–50 list table above cards"}
+              style={{
+                background: listOpenWithChart ? "rgba(56,189,248,0.16)" : "transparent",
+                border: `1px solid ${listOpenWithChart ? A.cyan : A.border}`,
+                color: listOpenWithChart ? A.cyan : A.textDim,
+                borderRadius: 6,
+                padding: "3px 9px",
+                fontSize: 11,
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              {listOpenWithChart ? "Hide List" : "Show List"}
+            </button>
+          )}
           {onToggleChart && (
             <button
               type="button"
@@ -719,16 +776,20 @@ export default function IbdSheetView({
             }}
           >
             {/* ── LEFT COLUMN: IBD 50 MASTHEAD + STICKY SCROLLABLE 1–50 LEADERBOARD ── */}
+            {(!chartOpen || listOpenWithChart) && (
             <div
               style={{
                 display: "flex",
                 flexDirection: "column",
                 gap: 10,
                 minWidth: 0,
-                ...(chartOpen ? {} : { position: "sticky", top: 56, maxHeight: "calc(100vh - 72px)", overflowY: "auto", paddingRight: 4 }),
+                ...(chartOpen
+                  ? { maxHeight: 360, overflowY: "auto", paddingRight: 4, borderBottom: `1px solid ${P.rule}`, paddingBottom: 10 }
+                  : { position: "sticky", top: 56, maxHeight: "calc(100vh - 72px)", overflowY: "auto", paddingRight: 4 }),
               }}
             >
-              {/* Deep Navy Masthead Block */}
+              {/* Deep Navy Masthead Block (compact mode hides giant masthead when side chart is open) */}
+              {!chartOpen && (
               <div
                 style={{
                   background: P.mastheadBg,
@@ -775,6 +836,7 @@ export default function IbdSheetView({
                   {at ? " · LIVE" : ""}
                 </div>
               </div>
+              )}
 
               {/* Ranked Companies Table (1–15 / 16–30) */}
               <div>
@@ -782,7 +844,8 @@ export default function IbdSheetView({
                   style={{
                     display: "flex",
                     justifyContent: "space-between",
-                    alignItems: "baseline",
+                    alignItems: "center",
+                    gap: 8,
                     borderBottom: `2px solid ${P.ruleStrong}`,
                     paddingBottom: 3,
                     marginBottom: 2,
@@ -791,8 +854,28 @@ export default function IbdSheetView({
                   <span style={{ fontSize: 10, fontWeight: 900, letterSpacing: 0.8, textTransform: "uppercase", color: P.ink }}>
                     COMPANIES 1–{pageCards.length}
                   </span>
-                  <span style={{ fontSize: 9.5, fontFamily: MONO, color: P.inkMuted }}>
-                    {filteredRanked.length} matched
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                    <span style={{ fontSize: 9.5, fontFamily: MONO, color: P.inkMuted }}>
+                      {filteredRanked.length} matched
+                    </span>
+                    {chartOpen && (
+                      <button
+                        type="button"
+                        onClick={() => setListOpenWithChart(false)}
+                        style={{
+                          background: "transparent",
+                          border: `1px solid ${P.rule}`,
+                          color: P.inkDim,
+                          borderRadius: 5,
+                          padding: "1px 7px",
+                          fontSize: 9.5,
+                          fontWeight: 700,
+                          cursor: "pointer",
+                        }}
+                      >
+                        Hide List
+                      </button>
+                    )}
                   </span>
                 </div>
 
@@ -943,6 +1026,7 @@ export default function IbdSheetView({
                 Click any card or row to open interactive ATR stop lines &amp; Risk/Shares sizing.
               </div>
             </div>
+            )}
 
             {/* ── RIGHT COLUMN: 3×5 MINI-CHART GRID ── */}
             <div style={{ minWidth: 0 }}>
@@ -959,17 +1043,39 @@ export default function IbdSheetView({
                   marginBottom: 10,
                 }}
               >
-                <div
-                  style={{
-                    fontFamily: P.serif,
-                    fontSize: 24,
-                    fontWeight: 900,
-                    letterSpacing: 1.2,
-                    color: P.ink,
-                    lineHeight: 1.0,
-                  }}
-                >
-                  THEMEPULSE {timeframe === "1wk" ? "WEEKLY" : "DAILY"}
+                <div style={{ display: "inline-flex", alignItems: "baseline", gap: 10, flexWrap: "wrap" }}>
+                  <div
+                    style={{
+                      fontFamily: P.serif,
+                      fontSize: 24,
+                      fontWeight: 900,
+                      letterSpacing: 1.2,
+                      color: P.ink,
+                      lineHeight: 1.0,
+                    }}
+                  >
+                    THEMEPULSE {timeframe === "1wk" ? "WEEKLY" : "DAILY"}
+                  </div>
+                  {chartOpen && !listOpenWithChart && (
+                    <button
+                      type="button"
+                      onClick={() => setListOpenWithChart(true)}
+                      title="Expand ranked 1–50 leaderboard table"
+                      style={{
+                        background: "transparent",
+                        border: `1px solid ${P.rule}`,
+                        color: P.inkDim,
+                        borderRadius: 5,
+                        padding: "2px 8px",
+                        fontSize: 10,
+                        fontFamily: MONO,
+                        fontWeight: 700,
+                        cursor: "pointer",
+                      }}
+                    >
+                      Show List ({pageCards.length})
+                    </button>
+                  )}
                 </div>
                 <div style={{ fontFamily: MONO, fontSize: 10, color: P.inkMuted, letterSpacing: 0.4 }}>
                   {formatWeekBanner()} · {timeframe === "1wk" ? "10w Red · 40w Dashed" : "21e Blue · 50d Red"}

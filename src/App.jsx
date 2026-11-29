@@ -12,6 +12,7 @@ import { useLocalStorageList } from "./hooks/useUserData.js";
 import { ErrorBoundary } from "./components/ErrorBoundary.jsx";
 import { AuthGate, LockButton } from "./components/AuthGate.jsx";
 import { ChartPanelInline } from "./components/ChartPanelInline.jsx";
+import { CommandPalette } from "./components/CommandPalette.jsx";
 import { useTradeAlerts, AlertsBell } from "./components/TradeAlerts.jsx";
 
 const FocusCockpitDrawer = lazy(() => import("./lead/FocusCockpitDrawer.jsx"));
@@ -126,6 +127,8 @@ function AppMain() {
   const [watchlist, setWatchlist] = useLocalStorageList("themepulse-watchlist");
   const [focusList] = useLocalStorageList("themepulse-focus");
   const [cockpitOpen, setCockpitOpen] = useState(false);
+  const [cockpitTab, setCockpitTab] = useState("focus");
+  const [paletteOpen, setPaletteOpen] = useState(false);
   // Active ticker & top-level view: URL query (?view=...&ticker=...) takes precedence over localStorage.
   const [chartTicker, setChartTicker] = useState(() => {
     try {
@@ -260,6 +263,111 @@ function AppMain() {
   // 🔔 Trade alerts (portfolio + focus, RTH): DE trigger breaks, BO firing, DIST on holdings
   const tradeAlerts = useTradeAlerts(stockMap);
 
+  const openCockpit = useCallback((tab = "focus") => {
+    setCockpitTab(tab);
+    setCockpitOpen(true);
+  }, []);
+
+  const handlePaletteTicker = useCallback((ticker) => {
+    handleTickerClick(ticker);
+    if (mainView === "ibd") {
+      try { window.dispatchEvent(new CustomEvent("tp-ibd-open-chart")); } catch {}
+    }
+  }, [handleTickerClick, mainView]);
+
+  // Global Cmd/Ctrl+K shortcut to toggle Command Palette
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && String(e.key || "").toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((v) => !v);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const paletteActions = useMemo(() => [
+    {
+      id: "view:brief",
+      kind: "view",
+      label: "BRIEF",
+      subtitle: "Daily Brief, Live Tape & Theme Rotation",
+      keywords: ["brief", "tape", "zanger", "leaders", "market", "breadth"],
+      active: mainView === "brief",
+      run: () => switchView("brief"),
+    },
+    {
+      id: "view:ibd",
+      kind: "view",
+      label: "IBD SHEET",
+      subtitle: "ThemePulse 50 mini-chart newspaper spread",
+      keywords: ["ibd", "sheet", "50", "next leaders", "paper"],
+      active: mainView === "ibd",
+      run: () => switchView("ibd"),
+    },
+    {
+      id: "view:qqq",
+      kind: "view",
+      label: "QQQ",
+      subtitle: "Nasdaq-100 internals, ladder & tactical bias",
+      keywords: ["qqq", "ndx", "nasdaq", "internals", "index"],
+      active: mainView === "qqq",
+      run: () => switchView("qqq"),
+    },
+    {
+      id: "view:scanner",
+      kind: "view",
+      label: "SCANNER",
+      subtitle: "Elite RS, 30m Pivot, EP/BGU & Green-on-Red scans",
+      keywords: ["scanner", "scan", "pivot", "30m", "ep", "bgu", "elite"],
+      active: mainView === "scanner",
+      run: () => switchView("scanner"),
+    },
+    {
+      id: "view:options",
+      kind: "view",
+      label: "OPTIONS",
+      subtitle: "Directional options playbook, budget sizing & flow",
+      keywords: ["options", "calls", "puts", "chain", "flow", "spread"],
+      active: mainView === "options",
+      run: () => switchView("options"),
+    },
+    {
+      id: "view:cockpit",
+      kind: "view",
+      label: "⚡ COCKPIT",
+      subtitle: "Slide-over execution drawer (Focus, Lists, Alerts, Journal)",
+      keywords: ["cockpit", "drawer", "lists", "alerts", "execution"],
+      active: cockpitOpen,
+      run: () => openCockpit("focus"),
+    },
+    {
+      id: "action:theme",
+      kind: "action",
+      label: "Toggle Dark/Light Mode",
+      subtitle: `Switch to ${themeMode === "dark" ? "Light" : "Dark"} ARIA theme`,
+      keywords: ["theme", "dark", "light", "mode", "appearance"],
+      run: () => toggleTheme(),
+    },
+    {
+      id: "action:focus",
+      kind: "action",
+      label: "Open Focus ⚡",
+      subtitle: `High-priority execution list (${focusList.length} names)`,
+      keywords: ["focus", "fc", "watchlist", "order plan"],
+      run: () => openCockpit("focus"),
+    },
+    {
+      id: "action:journal",
+      kind: "action",
+      label: "Open Schwab Journal",
+      subtitle: "Realized Gain/Loss CSV import & Minervini post-analysis",
+      keywords: ["schwab", "journal", "trades", "csv", "post-analysis", "minervini"],
+      run: () => openCockpit("journal"),
+    },
+  ], [mainView, cockpitOpen, themeMode, focusList.length, switchView, openCockpit, toggleTheme]);
+
   // ── Now safe to do conditional early returns ───────────────────────────
   if (data.loading) {
     return (
@@ -327,10 +435,20 @@ function AppMain() {
       }}
     >
       <AlertsBell alerts={tradeAlerts} onTicker={handleTickerClick} ARIA={ARIA} />
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        ARIA={ARIA}
+        themeMode={themeMode}
+        stocks={stocks}
+        actions={paletteActions}
+        onSelectTicker={handlePaletteTicker}
+      />
       {cockpitOpen && (
         <Suspense fallback={null}>
           <FocusCockpitDrawer
             open={cockpitOpen}
+            initialTab={cockpitTab}
             onClose={() => setCockpitOpen(false)}
             ARIA={ARIA}
             stockMap={stockMap}
@@ -449,6 +567,26 @@ function AppMain() {
               </span>
             )}
           </span>
+          <button
+            type="button"
+            onClick={() => setPaletteOpen(true)}
+            title="Command Palette — jump to any ticker, view, or action (⌘K / Ctrl+K)"
+            style={{
+              background: "transparent",
+              border: `1px solid ${ARIA.border}`,
+              color: ARIA.textMuted,
+              padding: "3px 7px",
+              borderRadius: 6,
+              cursor: "pointer",
+              fontFamily: FONT_MONO,
+              fontSize: 10.5,
+              fontWeight: 700,
+              letterSpacing: 0.2,
+              lineHeight: 1.3,
+            }}
+          >
+            ⌘K
+          </button>
           <LockButton ARIA={ARIA} />
           <button
             onClick={toggleTheme}

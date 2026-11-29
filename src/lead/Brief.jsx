@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { CONF_LABEL, Card, Delta, EarningsBadge, EPS_TIP, ExtHoursMovers, FlagButton, LayerLink, LayerMembers, MONO, StockTable, TierMark, closingRange, pinReason, scoreZangerCandidate, statusColor, td, th, useRvolProfiles, useScanQuotes, zvrFor } from "./core.jsx";
+import { useEffect, useMemo, useState } from "react";
+import { Card, ChangesPanel, EarningsBadge, FlagButton, MONO, TierMark, closingRange, etClock, pinReason, scoreZangerCandidate, th, useRvolProfiles, useScanQuotes, zvrFor } from "./core.jsx";
 import { authFetch } from "../utils.js";
 import { useMarketQuality } from "../marketQualityStore.js";
 import { collectBriefTickers, evalPivotStatus, filterRecentHeadlines, matchMacroLive, normalizeWrittenBrief } from "./briefLive.js";
@@ -8,17 +8,30 @@ import { evalScanHits } from "./scannerMath.js";
 import RotationView from "./Rotation.jsx";
 import ZangerBriefSection from "./ZangerBriefSection.jsx";
 
-// ── Written briefs (BRIEF → Written) ─────────────────────────────────────
+// ── Written briefs (BRIEF → Desk Brief) ──────────────────────────────────
 // Dated snapshots in public/data/briefs/ (brief-index.json + <id>.json),
 // committed by the Gmail → GitHub bridge. Everything is rendered as text —
 // never as HTML — and links are limited to http(s). When viewing the latest
 // brief, live intraday quotes & macro data overlay prices, Chg%, ZVR, CR%,
 // and pivot/buy-zone/stop status automatically (toggleable to Snapshot).
 const BRIEF_DIR = "/data/briefs/";
+const SUBTAB_STORAGE_KEY = "tp-brief-subtab";
+const VALID_SUBTABS = new Set(["live", "desk", "rotation"]);
 const safeUrl = (u) => (typeof u === "string" && /^https?:\/\//i.test(u) ? u : null);
-const SESSION_LABEL = { am: "Premarket", pm: "Postmarket", intraday: "Intraday" };
+const SESSION_LABEL = { am: "Premarket", pm: "Postmarket", intraday: "Intraday", postmarket: "Postmarket" };
+const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const _goToBriefNewsCache = new Map();
 const GOTO_BRIEF_NEWS_TTL_MS = 10 * 60 * 1000;
+
+function fmtShortIsoDate(iso) {
+  if (typeof iso !== "string") return null;
+  const m = iso.trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return null;
+  const mo = Number(m[2]) - 1;
+  const dy = Number(m[3]);
+  if (mo < 0 || mo > 11 || !Number.isFinite(dy)) return null;
+  return `${MONTHS_SHORT[mo]} ${dy}`;
+}
 
 function readSavedGoToPreset() {
   try {
@@ -28,8 +41,21 @@ function readSavedGoToPreset() {
   return DEFAULT_GOTO_PRESET;
 }
 
-function WrittenBrief({ A, stockMap, tickerLayer = {}, layers = [], themes = [], tiers, onTicker, chartTicker, modeSwitch }) {
-  const [index, setIndex] = useState(null);
+function WrittenBrief({
+  A,
+  stockMap,
+  tickerLayer = {},
+  layers = [],
+  themes = [],
+  tiers,
+  onTicker,
+  chartTicker,
+  briefIndex = null,
+  briefIndexErr = null,
+  liveTapeDate = null,
+  onActiveBriefMeta,
+}) {
+  const [localIndex, setLocalIndex] = useState(null);
   const [sel, setSel] = useState(null);
   const [brief, setBrief] = useState(null);
   const [err, setErr] = useState(null);
@@ -40,36 +66,54 @@ function WrittenBrief({ A, stockMap, tickerLayer = {}, layers = [], themes = [],
   const [brkSort, setBrkSort] = useState({ k: null, d: -1 });
   const [goToThemeFocus, setGoToThemeFocus] = useState(null);
   const [goToNews, setGoToNews] = useState({});
-  const [collapsed, setCollapsed] = useState(() => {
-    try {
-      const v = localStorage.getItem("tp-written-collapsed");
-      return v === "true" || v === "1";
-    } catch {
-      return false;
-    }
-  });
-  const toggleCollapsed = () => setCollapsed((v) => {
-    const next = !v;
-    try { localStorage.setItem("tp-written-collapsed", String(next)); } catch { /* ignore */ }
-    return next;
-  });
   const profiles = useRvolProfiles();
 
+  const index = briefIndex !== null ? briefIndex : localIndex;
+
   useEffect(() => {
-    fetch(`${BRIEF_DIR}brief-index.json?t=${Date.now()}`).then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((ix) => { const list = Array.isArray(ix?.briefs) ? ix.briefs : []; setIndex(list); setSel(list[0]?.file || ix?.latest || null); })
-      .catch(() => setErr("No written briefs published yet."));
-  }, []);
+    if (briefIndex !== null) {
+      if (briefIndex.length > 0) {
+        setSel((cur) => (cur && briefIndex.some((b) => b.file === cur) ? cur : briefIndex[0]?.file || null));
+      }
+      return undefined;
+    }
+    let alive = true;
+    fetch(`${BRIEF_DIR}brief-index.json?t=${Date.now()}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((ix) => {
+        if (!alive) return;
+        const list = Array.isArray(ix?.briefs) ? ix.briefs : [];
+        setLocalIndex(list);
+        setSel(list[0]?.file || ix?.latest || null);
+      })
+      .catch(() => { if (alive) setErr("No written briefs published yet."); });
+    return () => { alive = false; };
+  }, [briefIndex]);
+
   useEffect(() => {
-    if (!sel || !/^[a-z0-9_-]+\.json$/i.test(sel)) return;
+    if (!sel || !/^[a-z0-9_-]+\.json$/i.test(sel)) return undefined;
+    let alive = true;
     setBrief(null);
     const isLatest = !index?.length || index[0]?.file === sel;
     setLiveOn(isLatest);
-    fetch(`${BRIEF_DIR}${sel}`).then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((b) => { setBrief(b); setErr(null); }).catch(() => setErr(`Couldn't load ${sel}.`));
+    fetch(`${BRIEF_DIR}${sel}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((b) => { if (alive) { setBrief(b); setErr(null); } })
+      .catch(() => { if (alive) setErr(`Couldn't load ${sel}.`); });
+    return () => { alive = false; };
   }, [sel, index]);
 
   const normBrief = useMemo(() => normalizeWrittenBrief(brief), [brief]);
+
+  useEffect(() => {
+    if (!onActiveBriefMeta || !normBrief?.date) return;
+    onActiveBriefMeta({
+      date: normBrief.date,
+      session: normBrief.session || null,
+      file: sel || null,
+    });
+  }, [onActiveBriefMeta, normBrief?.date, normBrief?.session, sel]);
+
   const showGoToBrief = normBrief?.session === "intraday" || normBrief?.session === "pm";
   const goToPreset = useMemo(() => readSavedGoToPreset(), [sel]); // eslint-disable-line react-hooks/exhaustive-deps
   const goToPoolTickers = useMemo(() => {
@@ -134,8 +178,8 @@ function WrittenBrief({ A, stockMap, tickerLayer = {}, layers = [], themes = [],
   }, [showGoToBrief, goToPoolTickers, liveOn, quotes, stockMap, tickerLayer, tiers, profiles, goToPreset, layers, themes, goToNews, externalWhyByTheme]);
 
   const goToNewsKey = useMemo(
-    () => (showGoToBrief && !collapsed && goToAnalysis?.newsTargets?.length ? goToAnalysis.newsTargets.slice(0, 10).join(",") : ""),
-    [showGoToBrief, collapsed, goToAnalysis]
+    () => (showGoToBrief && goToAnalysis?.newsTargets?.length ? goToAnalysis.newsTargets.slice(0, 10).join(",") : ""),
+    [showGoToBrief, goToAnalysis]
   );
 
   useEffect(() => {
@@ -291,39 +335,16 @@ function WrittenBrief({ A, stockMap, tickerLayer = {}, layers = [], themes = [],
       </button>
       {index && index.length > 0 && (
         <select value={sel || ""} onChange={(e) => setSel(e.target.value)}
+          aria-label="Select written brief snapshot"
           style={{ background: A.bg, color: A.text, border: `1px solid ${A.borderLight || A.border}`, borderRadius: 6, fontSize: 11, padding: "3px 6px", maxWidth: 260, fontVariantNumeric: "tabular-nums" }}>
           {index.map((b) => <option key={b.id || b.file} value={b.file}>{label(b)}</option>)}
         </select>
       )}
-      {brief && (
-        <button
-          type="button"
-          onClick={toggleCollapsed}
-          title={collapsed ? "Expand full Written Brief" : "Collapse Written Brief to compact summary"}
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 4,
-            background: collapsed ? A.glowGreen : "transparent",
-            border: `1px solid ${collapsed ? A.green : (A.borderLight || A.border)}`,
-            color: collapsed ? A.green : A.textDim,
-            borderRadius: 6,
-            padding: "3px 9px",
-            fontSize: 11,
-            fontWeight: 600,
-            cursor: "pointer",
-            whiteSpace: "nowrap",
-            transition: "background 0.15s, border-color 0.15s, color 0.15s",
-          }}
-        >
-          {collapsed ? "Expand full brief ▾" : "Collapse ▴"}
-        </button>
-      )}
-      {modeSwitch}
     </div>
   );
-  if (err && !normBrief) return <Card A={A} title="Written brief" right={picker}><div style={{ fontSize: 12, color: A.textMuted }}>{err}</div></Card>;
-  if (!normBrief) return <Card A={A} title="Written brief" right={picker}><div style={{ fontSize: 12, color: A.textMuted }}>Loading…</div></Card>;
+  const displayErr = err || briefIndexErr;
+  if (displayErr && !normBrief) return <Card A={A} title="Desk Brief" right={picker}><div style={{ fontSize: 12, color: A.textMuted }}>{displayErr}</div></Card>;
+  if (!normBrief) return <Card A={A} title="Desk Brief" right={picker}><div style={{ fontSize: 12, color: A.textMuted }}>Loading…</div></Card>;
 
   const rg = normBrief.regime;
   const br = rg.breadth;
@@ -340,68 +361,93 @@ function WrittenBrief({ A, stockMap, tickerLayer = {}, layers = [], themes = [],
         return evalPivotStatus(px, f)?.state === "buy_zone";
       }).length
     : 0;
+  const briefShortDate = fmtShortIsoDate(normBrief.date) || normBrief.date || null;
+  const sessionLabel = SESSION_LABEL[normBrief.session] || normBrief.session || "";
+  const isStaleVsTape = Boolean(liveTapeDate && normBrief.date && normBrief.date < liveTapeDate);
+  const liveShortDate = fmtShortIsoDate(liveTapeDate) || liveTapeDate;
+  const badgeColor = isStaleVsTape ? (A.yellow || "#f59e0b") : A.cyan;
 
   return (
     <div>
       <Card
         A={A}
-        title="Written brief"
-        sub={`${SESSION_LABEL[normBrief.session] || normBrief.session || ""} · ${normBrief.date || ""}${normBrief.dataAsOf ? ` · written ${normBrief.dataAsOf}` : ""}${liveOn && at ? ` · intraday overlay active (60s refresh)` : ""}`}
+        title={
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+            <span>Desk Brief</span>
+            {briefShortDate && (
+              <span
+                title={
+                  isStaleVsTape
+                    ? `Written snapshot from ${normBrief.date} (older than Live Tape ${liveTapeDate})`
+                    : `Written snapshot from ${normBrief.date}${sessionLabel ? ` · ${sessionLabel}` : ""}`
+                }
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
+                  fontFamily: MONO,
+                  fontSize: 10,
+                  fontWeight: 700,
+                  padding: "1.5px 7px",
+                  borderRadius: 5,
+                  color: badgeColor,
+                  background: `${badgeColor}1a`,
+                  border: `1px solid ${badgeColor}66`,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                <span>{briefShortDate}{sessionLabel ? ` · ${sessionLabel}` : ""}</span>
+                {isStaleVsTape && liveShortDate && (
+                  <span style={{ opacity: 0.9 }}>· Tape {liveShortDate}</span>
+                )}
+              </span>
+            )}
+          </span>
+        }
+        sub={`${normBrief.dataAsOf ? `written ${normBrief.dataAsOf}` : `${sessionLabel}${normBrief.date ? ` · ${normBrief.date}` : ""}`}${liveOn && at ? ` · intraday overlay active (60s refresh)` : ""}`}
         right={picker}
       >
-        {normBrief.headline && <div style={{ fontSize: 16, fontWeight: 700, color: A.text, lineHeight: 1.35, marginBottom: collapsed ? 4 : 6 }}>{String(normBrief.headline)}</div>}
-        {(rg.posture || (collapsed && (inBuyCount > 0 || arr(normBrief.focusSetups).length > 0))) && (
+        {normBrief.headline && <div style={{ fontSize: 16, fontWeight: 700, color: A.text, lineHeight: 1.35, marginBottom: 6 }}>{String(normBrief.headline)}</div>}
+        {rg.posture && (
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-            {rg.posture && <div style={{ fontSize: 12, fontWeight: 700, color: /correction|defensive|risk off/i.test(rg.posture) ? A.red : A.green }}>{String(rg.posture)}</div>}
-            {collapsed && inBuyCount > 0 && (
-              <span style={{ fontSize: 10, fontWeight: 700, fontFamily: MONO, fontVariantNumeric: "tabular-nums", padding: "1px 6px", borderRadius: 4, background: "rgba(34,197,94,0.16)", border: `1px solid ${A.green}`, color: A.green }}>
-                {inBuyCount} IN BUY ZONE
-              </span>
-            )}
-            {collapsed && arr(normBrief.focusSetups).length > 0 && (
-              <span style={{ fontSize: 10, fontWeight: 600, fontVariantNumeric: "tabular-nums", padding: "1px 6px", borderRadius: 4, border: `1px solid ${A.borderLight || A.border}`, color: A.textMuted }}>
-                <span style={{ fontFamily: MONO }}>{arr(normBrief.focusSetups).length}</span> {normBrief.focusTitle.toLowerCase()}
-              </span>
-            )}
+            <div style={{ fontSize: 12, fontWeight: 700, color: /correction|defensive|risk off/i.test(rg.posture) ? A.red : A.green }}>{String(rg.posture)}</div>
           </div>
         )}
-        {!collapsed && rg.note && <div style={{ fontSize: 11, color: A.textDim, marginTop: 3, lineHeight: 1.45 }}>{String(rg.note)}</div>}
-        {!collapsed && (
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginTop: 10, borderTop: `1px solid ${A.border}`, paddingTop: 10 }}>
-            {arr(rg.indexes).map((x) => {
-              const li = liveInfo(x.symbol);
-              const px = li?.px ?? x.price;
-              const chg = li?.chg ?? x.chgPct;
-              const cr = li?.cr ?? x.closingRangePct;
-              const offHi = li?.offHi ?? x.offHighPct;
-              const snapTip = [li ? `Brief snapshot: ${num(x.price)} (${pct(x.chgPct, 2)})` : null, x.note].filter(Boolean).join(" — ") || undefined;
-              return (
-                <div key={x.symbol} title={snapTip} style={{ minWidth: 130 }}>
-                  <div style={{ fontSize: 11, color: A.textMuted, display: "flex", alignItems: "center", gap: 4 }}>
-                    <Tk t={x.symbol} />
-                    {li && <span style={{ padding: "0 4px", borderRadius: 4, background: A.glowGreen, fontSize: 10, fontWeight: 700, color: A.green, fontFamily: MONO }}>LIVE</span>}
-                  </div>
-                  <div style={{ fontSize: 16, fontWeight: 700, color: pc(chg), fontFamily: MONO, fontVariantNumeric: "tabular-nums" }}>
-                    {num(px)} <span style={{ fontSize: 11 }}>{pct(chg, 2)}</span>
-                  </div>
-                  <div style={{ fontSize: 10, color: A.textMuted, fontFamily: MONO, fontVariantNumeric: "tabular-nums" }}>
-                    off high {pct(offHi)} · CR {typeof cr === "number" ? `${cr.toFixed(0)}%` : "—"}
-                    {!li && typeof x.afterHours === "number" ? ` · AH ${num(x.afterHours)}` : ""}
-                  </div>
+        {rg.note && <div style={{ fontSize: 11, color: A.textDim, marginTop: 3, lineHeight: 1.45 }}>{String(rg.note)}</div>}
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginTop: 10, borderTop: `1px solid ${A.border}`, paddingTop: 10 }}>
+          {arr(rg.indexes).map((x) => {
+            const li = liveInfo(x.symbol);
+            const px = li?.px ?? x.price;
+            const chg = li?.chg ?? x.chgPct;
+            const cr = li?.cr ?? x.closingRangePct;
+            const offHi = li?.offHi ?? x.offHighPct;
+            const snapTip = [li ? `Brief snapshot: ${num(x.price)} (${pct(x.chgPct, 2)})` : null, x.note].filter(Boolean).join(" — ") || undefined;
+            return (
+              <div key={x.symbol} title={snapTip} style={{ minWidth: 130 }}>
+                <div style={{ fontSize: 11, color: A.textMuted, display: "flex", alignItems: "center", gap: 4 }}>
+                  <Tk t={x.symbol} />
+                  {li && <span style={{ padding: "0 4px", borderRadius: 4, background: A.glowGreen, fontSize: 10, fontWeight: 700, color: A.green, fontFamily: MONO }}>LIVE</span>}
                 </div>
-              );
-            })}
-            {Object.keys(br).length > 0 && (
-              <div style={{ fontSize: 11, color: A.textDim, lineHeight: 1.6, fontVariantNumeric: "tabular-nums" }}>
-                <span style={{ color: A.green }}><span style={{ fontFamily: MONO }}>{br.leadingLayers ?? "—"}</span> leading</span> · <span style={{ color: A.cyan }}><span style={{ fontFamily: MONO }}>{br.emergingLayers ?? "—"}</span> emerging</span><br />
-                <span style={{ color: A.yellow }}><span style={{ fontFamily: MONO }}>{br.weakeningLayers ?? "—"}</span> weakening</span> · <span style={{ color: A.red }}><span style={{ fontFamily: MONO }}>{br.breakingDownLayers ?? "—"}</span> breaking down</span> · <span style={{ fontFamily: MONO }}>{br.laggingLayers ?? "—"}</span> lagging
+                <div style={{ fontSize: 16, fontWeight: 700, color: pc(chg), fontFamily: MONO, fontVariantNumeric: "tabular-nums" }}>
+                  {num(px)} <span style={{ fontSize: 11 }}>{pct(chg, 2)}</span>
+                </div>
+                <div style={{ fontSize: 10, color: A.textMuted, fontFamily: MONO, fontVariantNumeric: "tabular-nums" }}>
+                  off high {pct(offHi)} · CR {typeof cr === "number" ? `${cr.toFixed(0)}%` : "—"}
+                  {!li && typeof x.afterHours === "number" ? ` · AH ${num(x.afterHours)}` : ""}
+                </div>
               </div>
-            )}
-          </div>
-        )}
+            );
+          })}
+          {Object.keys(br).length > 0 && (
+            <div style={{ fontSize: 11, color: A.textDim, lineHeight: 1.6, fontVariantNumeric: "tabular-nums" }}>
+              <span style={{ color: A.green }}><span style={{ fontFamily: MONO }}>{br.leadingLayers ?? "—"}</span> leading</span> · <span style={{ color: A.cyan }}><span style={{ fontFamily: MONO }}>{br.emergingLayers ?? "—"}</span> emerging</span><br />
+              <span style={{ color: A.yellow }}><span style={{ fontFamily: MONO }}>{br.weakeningLayers ?? "—"}</span> weakening</span> · <span style={{ color: A.red }}><span style={{ fontFamily: MONO }}>{br.breakingDownLayers ?? "—"}</span> breaking down</span> · <span style={{ fontFamily: MONO }}>{br.laggingLayers ?? "—"}</span> lagging
+            </div>
+          )}
+        </div>
       </Card>
 
-      {!collapsed && arr(normBrief.macroTape).length > 0 && (
+      {arr(normBrief.macroTape).length > 0 && (
         <Card A={A} title="Macro tape" sub={liveOn && mq ? "Live VIX / 10Y / Crude / DXY overlaid from /api/market-quality" : undefined}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12 }}>
             {arr(normBrief.macroTape).map((m, i) => {
@@ -426,7 +472,7 @@ function WrittenBrief({ A, stockMap, tickerLayer = {}, layers = [], themes = [],
         </Card>
       )}
 
-      {!collapsed && arr(normBrief.focusSetups).length > 0 && (
+      {arr(normBrief.focusSetups).length > 0 && (
         <Card
           A={A}
           title={
@@ -547,7 +593,7 @@ function WrittenBrief({ A, stockMap, tickerLayer = {}, layers = [], themes = [],
         </Card>
       )}
 
-      {!collapsed && arr(normBrief.breakouts).length > 0 && (
+      {arr(normBrief.breakouts).length > 0 && (
         <Card
           A={A}
           title="ThemePulse Breakouts"
@@ -617,7 +663,7 @@ function WrittenBrief({ A, stockMap, tickerLayer = {}, layers = [], themes = [],
         </Card>
       )}
 
-      {!collapsed && arr(normBrief.portfolioUpdates).length > 0 && (
+      {arr(normBrief.portfolioUpdates).length > 0 && (
         <Card
           A={A}
           title="Portfolio, Watchlist & Flagged Updates"
@@ -688,7 +734,7 @@ function WrittenBrief({ A, stockMap, tickerLayer = {}, layers = [], themes = [],
         </Card>
       )}
 
-      {!collapsed && normBrief.layerUpdates && (normBrief.layerUpdates.summary || arr(normBrief.layerUpdates.rows).length > 0) && (
+      {normBrief.layerUpdates && (normBrief.layerUpdates.summary || arr(normBrief.layerUpdates.rows).length > 0) && (
         <Card A={A} title="Layer & Theme Rotation Updates" sub="Pulled from ThemePulse Layers">
           {normBrief.layerUpdates.summary && (
             <div style={{ fontSize: 11.5, color: A.textDim, marginBottom: arr(normBrief.layerUpdates.rows).length ? 8 : 0, lineHeight: 1.45 }}>
@@ -745,7 +791,7 @@ function WrittenBrief({ A, stockMap, tickerLayer = {}, layers = [], themes = [],
         </Card>
       )}
 
-      {!collapsed && arr(normBrief.extendedMovers).length > 0 && (() => {
+      {arr(normBrief.extendedMovers).length > 0 && (() => {
         const extRowsList = arr(normBrief.extendedMovers).map((m) => {
           const li = liveInfo(m.ticker);
           const isExt = Boolean(li?.extSession);
@@ -836,7 +882,7 @@ function WrittenBrief({ A, stockMap, tickerLayer = {}, layers = [], themes = [],
         );
       })()}
 
-      {!collapsed && arr(normBrief.breakdowns).length > 0 && (
+      {arr(normBrief.breakdowns).length > 0 && (
         <Card A={A} title="Breakdowns">
           <div style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse" }}>
@@ -889,7 +935,7 @@ function WrittenBrief({ A, stockMap, tickerLayer = {}, layers = [], themes = [],
         </Card>
       )}
 
-      {!collapsed && pulseEntries.length > 0 && (
+      {pulseEntries.length > 0 && (
         <Card A={A} title="Leading pulse">
           {pulseEntries.map(([k, list]) => {
             const niceLabel = k.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
@@ -903,7 +949,7 @@ function WrittenBrief({ A, stockMap, tickerLayer = {}, layers = [], themes = [],
         </Card>
       )}
 
-      {!collapsed && (arr(normBrief.radar).length > 0 || hasSkip) && (
+      {(arr(normBrief.radar).length > 0 || hasSkip) && (
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
           {arr(normBrief.radar).length > 0 && (
             <div style={{ flex: "1 1 300px", minWidth: 0 }}>
@@ -943,7 +989,7 @@ function WrittenBrief({ A, stockMap, tickerLayer = {}, layers = [], themes = [],
         </div>
       )}
 
-      {!collapsed && showGoToBrief && goToAnalysis && goToAnalysis.totalMatched > 0 && (() => {
+      {showGoToBrief && goToAnalysis && goToAnalysis.totalMatched > 0 && (() => {
         const gc = goToAnalysis.gradeCounts || {};
         const gradeCol = (g) => (g === "A+" ? A.green : g === "A" ? A.cyan : g === "B" ? "#f59e0b" : A.textMuted);
         const visibleLeaders = goToThemeFocus
@@ -1181,29 +1227,67 @@ function WrittenBrief({ A, stockMap, tickerLayer = {}, layers = [], themes = [],
   );
 }
 
+function readInitialSubtab() {
+  try {
+    const qs = new URLSearchParams(window.location.search);
+    if (qs.get("preset") === "goto" || window.location.hash === "#goto") return "live";
+    const saved = localStorage.getItem(SUBTAB_STORAGE_KEY);
+    if (VALID_SUBTABS.has(saved)) return saved;
+  } catch { /* ignore */ }
+  return "live";
+}
+
 function BriefPanel(props) {
   const { A } = props;
-  const [mode, setMode] = useState("written");
-  const [activeSec, setActiveSec] = useState("sec-written");
+  const [subtab, setSubtab] = useState(readInitialSubtab);
+  const [activeSec, setActiveSec] = useState("sec-breadth");
   const [breadthTab, setBreadthTab] = useState("breadth");
   const [breadthFocus, setBreadthFocus] = useState(null);
+  const [briefIndex, setBriefIndex] = useState(null);
+  const [briefIndexErr, setBriefIndexErr] = useState(null);
+  const [activeDeskMeta, setActiveDeskMeta] = useState(null);
 
-  const jumpSections = useMemo(() => [
-    { id: "sec-written", scrollId: "sec-written", label: mode === "live" ? "Live Brief" : "Written" },
+  const pickSubtab = (next) => {
+    if (!VALID_SUBTABS.has(next)) return;
+    setSubtab(next);
+    try { localStorage.setItem(SUBTAB_STORAGE_KEY, next); } catch { /* ignore */ }
+  };
+
+  // Prefetch brief-index.json once so Desk Brief freshness date is always visible on the tab pill
+  useEffect(() => {
+    let alive = true;
+    fetch(`${BRIEF_DIR}brief-index.json?t=${Date.now()}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((ix) => {
+        if (!alive) return;
+        const list = Array.isArray(ix?.briefs) ? ix.briefs : [];
+        setBriefIndex(list);
+        setBriefIndexErr(null);
+      })
+      .catch(() => {
+        if (!alive) return;
+        setBriefIndex([]);
+        setBriefIndexErr("No written briefs published yet.");
+      });
+    return () => { alive = false; };
+  }, []);
+
+  const liveJumpSections = useMemo(() => [
     { id: "sec-breadth", scrollId: "sec-breadth", label: "Breadth", cardTab: "breadth" },
     { id: "sec-layers", scrollId: "sec-layers", label: "Layers", cardTab: "layers" },
     { id: "sec-portfolio", scrollId: "sec-portfolio", label: "Portfolio" },
     { id: "sec-breakouts", scrollId: "sec-breakouts", label: "Breakouts" },
     { id: "sec-followthrough", scrollId: "sec-followthrough", label: "Follow-Through" },
-  ], [mode]);
+  ], []);
 
   useEffect(() => {
+    if (subtab !== "live") return undefined;
     let raf = 0;
-    const scrollTargets = ["sec-written", "sec-breadth", "sec-layers", "sec-portfolio", "sec-breakouts", "sec-followthrough"];
+    const scrollTargets = ["sec-breadth", "sec-layers", "sec-portfolio", "sec-breakouts", "sec-followthrough"];
     const updateActive = () => {
       raf = 0;
       const threshold = 116;
-      let current = "sec-written";
+      let current = "sec-breadth";
       for (const domId of scrollTargets) {
         const el = document.getElementById(domId);
         if (!el) continue;
@@ -1221,7 +1305,58 @@ function BriefPanel(props) {
       window.removeEventListener("scroll", onScroll);
       if (raf) window.cancelAnimationFrame(raf);
     };
-  }, [jumpSections, breadthTab]);
+  }, [subtab, breadthTab]);
+
+  // Per-source freshness dates for the 3 sub-tab pills
+  const latestStockDate = useMemo(() => {
+    let maxD = null;
+    for (const s of Object.values(props.stockMap || {})) {
+      const d = typeof s?.last_bar_date === "string" ? s.last_bar_date.trim().slice(0, 10) : null;
+      if (d && (!maxD || d > maxD)) maxD = d;
+    }
+    return maxD;
+  }, [props.stockMap]);
+
+  const rotDate = Array.isArray(props.dates) && props.dates.length
+    ? String(props.dates[props.dates.length - 1]).slice(0, 10)
+    : null;
+  const clock = etClock();
+  const liveDate = clock.rth
+    ? clock.session
+    : (props.breadth?.date ? String(props.breadth.date).slice(0, 10) : null) || latestStockDate || rotDate || clock.session;
+  const deskDate = activeDeskMeta?.date
+    ? String(activeDeskMeta.date).slice(0, 10)
+    : (briefIndex?.[0]?.date ? String(briefIndex[0].date).slice(0, 10) : null);
+
+  const sourceDates = [liveDate, deskDate, rotDate].filter(Boolean);
+  const datesDiffer = new Set(sourceDates).size > 1;
+  const newestDate = sourceDates.length
+    ? sourceDates.reduce((m, d) => (d > m ? d : m), sourceDates[0])
+    : null;
+
+  const subtabs = [
+    {
+      id: "live",
+      label: "Live Tape",
+      date: liveDate,
+      accent: A.green,
+      tip: `Live Breadth, Intraday Movers, Breakouts & Follow-Through${liveDate ? ` · as of ${liveDate}` : ""}`,
+    },
+    {
+      id: "desk",
+      label: "Desk Brief",
+      date: deskDate,
+      accent: A.cyan,
+      tip: `Written Desk Brief narrative & Focus Setups${deskDate ? ` · snapshot ${deskDate}` : ""}`,
+    },
+    {
+      id: "rotation",
+      label: "Theme Rotation",
+      date: rotDate,
+      accent: A.purple || "#a78bfa",
+      tip: `What Changed Today & Theme/Layer RS Rotation${rotDate ? ` · layers as of ${rotDate}` : ""}`,
+    },
+  ];
 
   const jumpTo = (sec) => {
     setActiveSec(sec.id);
@@ -1232,45 +1367,20 @@ function BriefPanel(props) {
     document.getElementById(sec.scrollId || sec.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const modeSwitch = (
-    <div style={{ display: "inline-flex", border: `1px solid ${A.borderLight || A.border}`, borderRadius: 6, overflow: "hidden", background: A.bgRow }}>
-      {[["written", "Written"], ["live", "Live"]].map(([k, l]) => {
-        const active = mode === k;
-        return (
-          <button
-            key={k}
-            type="button"
-            onClick={() => setMode(k)}
-            style={{
-              background: active ? A.bgHover : "transparent",
-              color: active ? A.text : A.textMuted,
-              border: "none",
-              padding: "3px 10px",
-              fontSize: 11,
-              fontWeight: active ? 700 : 600,
-              cursor: "pointer",
-              transition: "background 0.15s, color 0.15s",
-            }}
-          >
-            {l}
-          </button>
-        );
-      })}
-    </div>
-  );
-
   return (
     <>
       <div
         role="navigation"
-        aria-label="Brief sections"
+        aria-label="Brief workspace"
         style={{
           position: "sticky",
           top: 48,
           zIndex: 20,
           display: "flex",
           alignItems: "center",
-          gap: 8,
+          justifyContent: "space-between",
+          gap: 10,
+          flexWrap: "wrap",
           padding: "6px 10px",
           marginBottom: 10,
           background: A.bgCardGlass || A.bgCard,
@@ -1282,292 +1392,190 @@ function BriefPanel(props) {
           boxShadow: A.shadow,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 4, overflowX: "auto", flexWrap: "nowrap", minWidth: 0 }}>
-          {jumpSections.map((s) => {
-            const active = activeSec === s.id;
+        {/* 3 mutually exclusive persisted sub-tabs */}
+        <div
+          role="tablist"
+          aria-label="Brief views"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 4,
+            flexWrap: "wrap",
+          }}
+        >
+          {subtabs.map((t) => {
+            const active = subtab === t.id;
+            const shortDate = fmtShortIsoDate(t.date);
+            const isStale = Boolean(datesDiffer && t.date && newestDate && t.date < newestDate);
+            const amber = A.yellow || "#f59e0b";
             return (
               <button
-                key={s.id}
+                key={t.id}
+                role="tab"
                 type="button"
-                onClick={() => jumpTo(s)}
+                aria-selected={active}
+                title={
+                  isStale
+                    ? `${t.tip} (older than latest ${newestDate})`
+                    : t.tip
+                }
+                onClick={() => pickSubtab(t.id)}
                 style={{
-                  background: active ? A.glowGreen : "transparent",
-                  border: `1px solid ${active ? A.green : "transparent"}`,
-                  color: active ? A.green : A.textDim,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 6,
+                  background: active ? `${t.accent}20` : "transparent",
+                  border: `1px solid ${active ? t.accent : A.border}`,
+                  color: active ? t.accent : A.textDim,
                   borderRadius: 6,
-                  padding: "3px 9px",
-                  fontSize: 11,
+                  padding: "4px 10px",
+                  fontSize: 11.5,
                   fontWeight: active ? 700 : 600,
                   cursor: "pointer",
                   whiteSpace: "nowrap",
-                  flexShrink: 0,
-                  fontVariantNumeric: "tabular-nums",
                   transition: "background 0.15s, border-color 0.15s, color 0.15s",
                 }}
               >
-                {s.label}
+                <span>{t.label}</span>
+                {datesDiffer && shortDate && (
+                  <span
+                    style={{
+                      fontFamily: MONO,
+                      fontSize: 9.5,
+                      fontWeight: 700,
+                      padding: "0.5px 5px",
+                      borderRadius: 4,
+                      color: isStale ? amber : (active ? t.accent : A.textMuted),
+                      background: isStale ? `${amber}1f` : (active ? `${t.accent}18` : A.bgRow || A.bg),
+                      border: `1px solid ${isStale ? `${amber}66` : (active ? `${t.accent}55` : A.border)}`,
+                      fontVariantNumeric: "tabular-nums",
+                    }}
+                  >
+                    {shortDate}
+                  </span>
+                )}
               </button>
             );
           })}
         </div>
-        <div style={{ marginLeft: "auto", flexShrink: 0 }}>
-          {modeSwitch}
-        </div>
-      </div>
-      <div id="sec-written" style={{ scrollMarginTop: 96 }}>
-        {mode === "written"
-          ? (
-            <WrittenBrief
-              A={A}
-              stockMap={props.stockMap}
-              tickerLayer={props.tickerLayer}
-              layers={props.layers}
-              themes={props.themes}
-              tiers={props.tiers}
-              onTicker={props.onTicker}
-              chartTicker={props.chartTicker}
-            />
-          )
-          : <LiveBrief {...props} />}
-      </div>
-      <ZangerBriefSection
-        A={A}
-        stockMap={props.stockMap}
-        tickerLayer={props.tickerLayer}
-        layers={props.layers}
-        themes={props.themes}
-        members={props.members}
-        tiers={props.tiers}
-        breadth={props.breadth}
-        monitor={props.monitor}
-        pipeline={props.pipeline}
-        indexQuotes={props.indexQuotes}
-        idxBars={props.idxBars}
-        portfolio={props.portfolio}
-        setPortfolio={props.setPortfolio}
-        watchlist={props.watchlist}
-        setWatchlist={props.setWatchlist}
-        onTicker={props.onTicker}
-        chartTicker={props.chartTicker}
-        onLayer={props.layerOfTicker}
-        onTheme={props.onTheme}
-        breadthFocus={breadthFocus}
-        onBreadthTabChange={setBreadthTab}
-      />
-    </>
-  );
-}
 
-// ── Brief (BRIEF view) ────────────────────────────────────────────────────
-// The market brief rebuilt from live ThemePulse data, in the order the static
-// written brief uses: headline strip → strongest stocks in the strongest
-// themes (RS & EPS >= 80) → pre/after-market → rotation → emerging layers
-// (confirmed vs unconfirmed) → breakdowns (leaders cracking, leaders breaking
-// down). Every ticker charts on click; every layer / theme opens its members.
-const isRising = (l) => l.st === "emerg" || (l.st !== "lead" && (l.now - (l.m1 ?? l.now)) >= 10 && (l.trend?.slope ?? 0) > 0);
-
-function LiveBrief({ A, themes, layers, stockMap, tickerLayer, members, brk, pipeline, dates, theme, lb,
-  onTicker, chartTicker, onLayer, onTheme, layerOfTicker, modeSwitch }) {
-  const [openLayerKey, setOpenLayerKey] = useState(null);
-  const toggleInlineLayer = (l) => {
-    if (!l) return;
-    const next = openLayerKey === l.key ? null : l.key;
-    setOpenLayerKey(next);
-    if (next && onTicker) {
-      const top = (members?.[l.key] || (l.holds || []).map((h) => h.t))
-        .filter((t) => stockMap?.[t])
-        .sort((a, b) => (stockMap[b]?.rs_rank ?? 0) - (stockMap[a]?.rs_rank ?? 0))[0];
-      if (top) onTicker(top);
-    }
-  };
-  const pct = (v, dg = 1) => (v == null ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(dg)}%`);
-  const pc = (v) => (v == null ? A.textMuted : v >= 0 ? A.green : A.red);
-  const rsC = (v) => (v >= 90 ? A.green : v >= 70 ? A.yellow : v != null ? A.red : A.textMuted);
-  const epsC = (v) => (v >= 80 ? A.green : v >= 50 ? A.yellow : v != null ? A.red : A.textMuted);
-  const tks = (l) => members[l.key] || (l.holds || []).map((h) => h.t);
-
-  const top = useMemo(() => [...themes].sort((a, b) => b.now - a.now).slice(0, 5), [themes]);
-  const byM1 = useMemo(() => [...themes].filter((t) => t.m1 != null).sort((a, b) => (b.now - b.m1) - (a.now - a.m1)), [themes]);
-
-  // strongest stocks in the strongest themes: RS >= 80 and EPS >= 80
-  const strongest = useMemo(() => top.map((t) => {
-    const set = [...new Set(t.layers.flatMap(tks))];
-    const rows = set.map((x) => stockMap[x]).filter((s) => s && (s.rs_rank ?? 0) >= 80 && (s.eps_rating ?? 0) >= 80)
-      .sort((a, b) => (b.rs_rank - a.rs_rank) || (b.eps_rating - a.eps_rating)).slice(0, 6);
-    return { t, rows, leading: t.layers.filter((l) => l.st === "lead").length };
-  }), [top, stockMap, members]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const emerging = useMemo(() => layers.filter(isRising)
-    .map((l) => ({ l, cf: l.conf, names: tks(l).map((x) => stockMap[x]).filter((s) => s && (s.rs_rank ?? 0) >= 80)
-      .sort((a, b) => b.rs_rank - a.rs_rank).slice(0, 4) }))
-    .sort((a, b) => ((b.cf?.passed.length ?? 0) - (a.cf?.passed.length ?? 0)) || ((b.l.now - b.l.m1) - (a.l.now - a.l.m1)))
-    .slice(0, 12), [layers, stockMap, members]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const exiting = useMemo(() => layers.filter((l) => (l.conf?.lx ?? 0) >= 2 && (l.st === "lead" || l.st === "weak" || l.now >= 70))
-    .sort((a, b) => b.conf.lx - a.conf.lx).slice(0, 10), [layers]);
-  const totalExits = layers.reduce((n, l) => n + (l.conf?.lx ?? 0), 0);
-  const leadingN = layers.filter((l) => l.st === "lead").length;
-
-  const H = ({ children, sub }) => (
-    <div style={{ margin: "4px 0 8px" }}>
-      <div style={{ fontSize: 13.5, fontWeight: 700, color: A.text, letterSpacing: "-0.01em" }}>{children}</div>
-      {sub && <div style={{ fontSize: 11, color: A.textMuted, marginTop: 2 }}>{sub}</div>}
-    </div>
-  );
-  const Tk = ({ t }) => (
-    <><span onClick={(e) => { e.stopPropagation(); onTicker(t); }} style={{ cursor: "pointer", fontFamily: MONO, fontWeight: 700,
-      color: chartTicker === t ? A.green : A.text }}>{t}</span><TierMark t={t} /></>
-  );
-  const Metric = ({ big, color, label, sub }) => (
-    <div style={{ flex: "1 1 180px", minWidth: 0 }}>
-      <div style={{ fontSize: 20, fontWeight: 700, color, fontVariantNumeric: "tabular-nums" }}>{big}</div>
-      <div style={{ fontSize: 11, fontWeight: 600, color: A.text, marginTop: 2 }}>{label}</div>
-      <div style={{ fontSize: 10, color: A.textMuted, marginTop: 2, lineHeight: 1.4 }}>{sub}</div>
-    </div>
-  );
-  const up = byM1[0], dn = byM1[byM1.length - 1];
-
-  return (
-    <div>
-      <Card A={A} title="Market brief" sub={`Live from ThemePulse · layers as of ${dates[dates.length - 1] || "—"}`}
-        right={modeSwitch}>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 16, borderTop: `1px solid ${A.border}`, borderBottom: `1px solid ${A.border}`, padding: "10px 0" }}>
-          {top[0] && <Metric big={`${top[0].theme} ${Math.round(top[0].now)}`} color={A.green}
-            label={`Strongest themes${top[1] ? ` · then ${top[1].theme} ${Math.round(top[1].now)}` : ""}`}
-            sub={`${leadingN} layers leading (rank ≥ 88) across the universe`} />}
-          {up && dn && <Metric big={`${up.theme} +${Math.round(up.now - up.m1)}`} color={A.cyan}
-            label="Biggest 1-month rotation in"
-            sub={`Out: ${dn.theme} ${Math.round(dn.now - dn.m1)} · rank change over a month`} />}
-          <Metric big={`${totalExits} exits`} color={totalExits ? A.red : A.textMuted} label="Leaders cracking this week"
-            sub={exiting[0] ? `Most in ${exiting[0].name} (${exiting[0].conf.lx}) — RS 90+ names now below the 50-day or under RS 80` : "No layer has 2+ leaders cracking"} />
-        </div>
-      </Card>
-
-      <Card A={A} title="Strongest stocks in the strongest themes" sub="Top 5 themes by rank · members with RS ≥ 80 and EPS ≥ 80 · click a ticker to chart, a theme or layer to open its stocks">
-        <div style={{ overflowX: "auto" }}>
-          <table style={{ width: "100%", borderCollapse: "collapse" }}>
-            <thead style={{ position: "sticky", top: 0, background: A.bgCard, zIndex: 1 }}><tr>
-              <th style={th(A)}>Ticker</th><th style={th(A)}>Layer</th>
-              <th style={th(A, "right")}>RS</th><th style={th(A, "right")} title={EPS_TIP}>EPS</th>
-              <th style={th(A, "right")}>vs 50d</th><th style={th(A, "right")}>Off high</th><th style={th(A, "right")}>1M</th>
-            </tr></thead>
-            <tbody>
-              {strongest.map(({ t, rows, leading }) => (
-                <React.Fragment key={t.themeId}>
-                  <tr className="tp-click-row" onClick={() => onTheme(t.themeId)} style={{ cursor: "pointer" }} title="Show every stock in this theme">
-                    <td colSpan={7} style={{ ...td(A), paddingTop: 10, color: A.text, fontWeight: 700, borderBottom: `1px solid ${A.textDim}` }}>
-                      {t.theme} <span style={{ color: statusColor(t.st, A), fontFamily: MONO }}>{Math.round(t.now)}</span>
-                      <span style={{ color: A.textMuted, fontWeight: 400, fontSize: 11 }}> · <span style={{ fontFamily: MONO }}>{leading}/{t.layers.length}</span> layers leading · 1m <Delta v={t.now - t.m1} A={A} /></span>
-                    </td>
-                  </tr>
-                  {rows.length ? rows.map((s) => {
-                    const L = tickerLayer[s.ticker];
-                    const isCharted = chartTicker === s.ticker;
-                    return (
-                      <tr
-                        key={s.ticker}
-                        data-nav={s.ticker}
-                        className={isCharted ? "tp-click-row tp-row-active" : "tp-click-row"}
-                        onClick={() => onTicker(s.ticker)}
-                        style={{
-                          cursor: "pointer",
-                          background: isCharted ? A.bgHover : "transparent",
-                          boxShadow: isCharted ? `inset 2px 0 0 ${A.green}` : "none",
-                        }}
-                      >
-                        <td style={td(A)}><FlagButton t={s.ticker} A={A} /><Tk t={s.ticker} /></td>
-                        <td style={{ ...td(A), fontSize: 11 }}><LayerLink r={{ t: s.ticker, layer: L?.name, layerSt: L?.st }} A={A} onLayer={layerOfTicker} /></td>
-                        <td style={{ ...td(A, "right"), color: rsC(s.rs_rank), fontWeight: 700 }}>{s.rs_rank}</td>
-                        <td title={s.eps_tip || ""} style={{ ...td(A, "right"), color: epsC(s.eps_rating) }}>{s.eps_rating}{s.eps_accel ? <span style={{ color: A.green, fontSize: 9.5 }}>▲</span> : null}</td>
-                        <td style={{ ...td(A, "right"), color: pc(s.sma50_pct) }}>{pct(s.sma50_pct)}</td>
-                        <td style={td(A, "right")}>{pct(s.off_52w_high)}</td>
-                        <td style={{ ...td(A, "right"), color: pc(s.return_1m) }}>{pct(s.return_1m)}</td>
-                      </tr>
-                    );
-                  }) : (
-                    <tr><td colSpan={7} style={{ ...td(A), color: A.textMuted, fontSize: 11 }}>No member clears RS 80 and EPS 80.</td></tr>
-                  )}
-                </React.Fragment>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Card>
-
-      <Card A={A} title="Pre-market & after-hours movers">
-        <ExtHoursMovers A={A} pipeline={pipeline} stockMap={stockMap} tickerLayer={tickerLayer} onTicker={onTicker} chartTicker={chartTicker} onLayer={layerOfTicker} />
-      </Card>
-
-      <Card A={A} title="Rotation" sub="RS rank change by layer or theme">
-        <RotationView A={A} layers={layers} themes={themes} dates={dates} theme={theme} lb={lb}
-          onLayer={onLayer} onTheme={(id) => onTheme(id)} />
-      </Card>
-
-      <Card A={A} title="Emerging layers" sub="Rank rising (Emerging, or +10 in a month and still climbing) · confirmed = 2+ of accumulation days, money flowing in, new RS 90+ leaders · early rotation backtested negative, so unconfirmed is a watchlist only">
-        {!emerging.length ? <div style={{ fontSize: 11, color: A.textMuted }}>None.</div> : emerging.map(({ l, cf, names }) => {
-          const ok = (cf?.passed.length ?? 0) >= 2;
-          const open = openLayerKey === l.key;
-          const c = statusColor(l.st, A);
-          return (
-            <div key={l.key} style={{ borderBottom: `1px solid ${A.border}` }}>
-              <div onClick={() => toggleInlineLayer(l)} title={open ? "Collapse members" : "Expand members below"}
-                style={{ display: "flex", gap: 10, alignItems: "baseline", flexWrap: "wrap", padding: "6px 0", cursor: "pointer", background: open ? A.bgHover : "transparent", boxShadow: open ? `inset 3px 0 0 ${c}` : "none", paddingLeft: open ? 8 : 0 }}>
-                <span style={{ minWidth: 170, color: A.text, fontWeight: 600, fontSize: 12 }}>
-                  <span style={{ color: open ? c : A.textMuted, fontSize: 10, marginRight: 5, fontFamily: MONO }}>{open ? "▾" : "▸"}</span>
-                  {l.name} <span style={{ color: A.textMuted, fontWeight: 400, fontSize: 10 }}>{l.theme}</span>
-                </span>
-                <span style={{ fontSize: 11, color: c, fontWeight: 700, minWidth: 70, fontVariantNumeric: "tabular-nums" }}><span style={{ fontFamily: MONO }}>{l.now}</span> <span style={{ color: A.textMuted, fontWeight: 400 }}>1m</span> <Delta v={l.now - l.m1} A={A} /></span>
-                <span style={{ fontSize: 10, fontWeight: 700, fontFamily: MONO, padding: "1px 6px", borderRadius: 4, border: `1px solid ${ok ? A.green : A.textMuted}`, color: ok ? A.green : A.textMuted }}>
-                  {cf ? (ok ? "confirmed" : "unconfirmed") : "no volume data"}
-                </span>
-                {cf?.passed.length ? <span style={{ fontSize: 10, color: A.textMuted }}>{cf.passed.map((k) => CONF_LABEL[k]).join(" · ")}</span> : null}
-                <span style={{ fontSize: 11, marginLeft: "auto", fontVariantNumeric: "tabular-nums" }}>
-                  {names.map((s) => <span key={s.ticker} style={{ marginLeft: 8 }}><Tk t={s.ticker} /> <span style={{ color: rsC(s.rs_rank), fontSize: 10, fontFamily: MONO }}>{s.rs_rank}</span></span>)}
-                </span>
-              </div>
-              {open && (
-                <div style={{ padding: "8px 10px 10px 12px", background: A.bg, boxShadow: `inset 3px 0 0 ${c}` }}>
-                  <LayerMembers A={A} layer={l} tickers={tks(l)} stockMap={stockMap} onTicker={onTicker} chartTicker={chartTicker} maxHeight={340} onClose={() => setOpenLayerKey(null)} />
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </Card>
-
-      <Card A={A} title="Breakdowns" sub="Layers losing leaders this week (were RS 90+, now below the 50-day or under RS 80), then individual leaders breaking down">
-        {exiting.length > 0 && (
-          <div style={{ marginBottom: 10 }}>
-            {exiting.map((l) => {
-              const open = openLayerKey === l.key;
-              const c = statusColor(l.st, A);
+        {/* Section quick-jump pills on Live Tape */}
+        {subtab === "live" && (
+          <div style={{ display: "flex", alignItems: "center", gap: 3, overflowX: "auto", flexWrap: "nowrap", minWidth: 0 }}>
+            {liveJumpSections.map((s) => {
+              const active = activeSec === s.id;
               return (
-                <div key={l.key} style={{ borderBottom: `1px solid ${A.border}` }}>
-                  <div onClick={() => toggleInlineLayer(l)} title={open ? "Collapse members" : "Expand members below"}
-                    style={{ display: "flex", gap: 10, alignItems: "baseline", flexWrap: "wrap", padding: "5px 0", cursor: "pointer", background: open ? A.bgHover : "transparent", boxShadow: open ? `inset 3px 0 0 ${c}` : "none", paddingLeft: open ? 8 : 0 }}>
-                    <span style={{ minWidth: 170, color: A.text, fontWeight: 600, fontSize: 12 }}>
-                      <span style={{ color: open ? c : A.textMuted, fontSize: 10, marginRight: 5, fontFamily: MONO }}>{open ? "▾" : "▸"}</span>
-                      {l.name} <span style={{ color: A.textMuted, fontWeight: 400, fontSize: 10 }}>{l.theme}</span>
-                    </span>
-                    <span style={{ fontSize: 11, color: A.red, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}><span style={{ fontFamily: MONO }}>{l.conf.lx}</span> out</span>
-                    <span style={{ fontSize: 11 }}>{l.conf.lxT.slice(0, 10).map((t) => <span key={t} style={{ marginRight: 8 }}><Tk t={t} /></span>)}</span>
-                  </div>
-                  {open && (
-                    <div style={{ padding: "8px 10px 10px 12px", background: A.bg, boxShadow: `inset 3px 0 0 ${c}` }}>
-                      <LayerMembers A={A} layer={l} tickers={tks(l)} stockMap={stockMap} onTicker={onTicker} chartTicker={chartTicker} maxHeight={340} onClose={() => setOpenLayerKey(null)} />
-                    </div>
-                  )}
-                </div>
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => jumpTo(s)}
+                  style={{
+                    background: active ? A.glowGreen : "transparent",
+                    border: `1px solid ${active ? A.green : "transparent"}`,
+                    color: active ? A.green : A.textMuted,
+                    borderRadius: 6,
+                    padding: "2.5px 8px",
+                    fontSize: 10.5,
+                    fontWeight: active ? 700 : 600,
+                    cursor: "pointer",
+                    whiteSpace: "nowrap",
+                    flexShrink: 0,
+                    fontVariantNumeric: "tabular-nums",
+                    transition: "background 0.15s, border-color 0.15s, color 0.15s",
+                  }}
+                >
+                  {s.label}
+                </button>
               );
             })}
           </div>
         )}
-        <H sub="Held the top RS decile ≥ 40% of the quarter, now RS < 70 or ≥ 8% below the 50-day">Leaders breaking down</H>
-        <StockTable rows={brk.slice(0, 20)} A={A} onTicker={onTicker} chartTicker={chartTicker} mode="brk" onLayer={layerOfTicker} />
-      </Card>
-    </div>
+      </div>
+
+      {/* Mutually exclusive tab panels — zero written/live vertical stacking */}
+      {subtab === "live" && (
+        <div role="tabpanel" aria-label="Live Tape">
+          <ZangerBriefSection
+            A={A}
+            stockMap={props.stockMap}
+            tickerLayer={props.tickerLayer}
+            layers={props.layers}
+            themes={props.themes}
+            members={props.members}
+            tiers={props.tiers}
+            breadth={props.breadth}
+            monitor={props.monitor}
+            pipeline={props.pipeline}
+            indexQuotes={props.indexQuotes}
+            idxBars={props.idxBars}
+            portfolio={props.portfolio}
+            setPortfolio={props.setPortfolio}
+            watchlist={props.watchlist}
+            setWatchlist={props.setWatchlist}
+            onTicker={props.onTicker}
+            chartTicker={props.chartTicker}
+            onLayer={props.layerOfTicker}
+            onTheme={props.onTheme}
+            breadthFocus={breadthFocus}
+            onBreadthTabChange={setBreadthTab}
+          />
+        </div>
+      )}
+
+      {subtab === "desk" && (
+        <div role="tabpanel" aria-label="Desk Brief">
+          <WrittenBrief
+            A={A}
+            stockMap={props.stockMap}
+            tickerLayer={props.tickerLayer}
+            layers={props.layers}
+            themes={props.themes}
+            tiers={props.tiers}
+            onTicker={props.onTicker}
+            chartTicker={props.chartTicker}
+            briefIndex={briefIndex}
+            briefIndexErr={briefIndexErr}
+            liveTapeDate={liveDate}
+            onActiveBriefMeta={setActiveDeskMeta}
+          />
+        </div>
+      )}
+
+      {subtab === "rotation" && (
+        <div role="tabpanel" aria-label="Theme Rotation">
+          <ChangesPanel
+            A={A}
+            layers={props.layers}
+            themes={props.themes}
+            bars={props.idxBars || {}}
+            liveQuotes={props.indexQuotes}
+            date={rotDate}
+            onTicker={props.onTicker}
+            onLayer={props.onLayer}
+            onTheme={props.onTheme}
+          />
+          <Card
+            A={A}
+            title="Theme & Layer Rotation"
+            sub={rotDate
+              ? `RS rank change by layer or theme · layers as of ${rotDate} · click bars to compare, double-click to open`
+              : "RS rank change by layer or theme · click bars to compare, double-click to open"}
+          >
+            <RotationView
+              A={A}
+              layers={props.layers}
+              themes={props.themes}
+              dates={props.dates}
+              theme={props.theme}
+              lb={props.lb}
+              onLayer={props.onLayer}
+              onTheme={(id) => props.onTheme(id)}
+            />
+          </Card>
+        </div>
+      )}
+    </>
   );
 }
-
 
 export default BriefPanel;
