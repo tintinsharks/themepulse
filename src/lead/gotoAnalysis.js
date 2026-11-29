@@ -114,35 +114,6 @@ export function filterGoToCandidates(allScored = [], { preset = DEFAULT_GOTO_PRE
   });
 }
 
-// Compute the ThemePulse 50 (top 50 ★ Go-To Leaders ranked by descending A+ Setup Score,
-// matching the IBD SHEET order) and return a Map<ticker, rank (1..50)>.
-export function computeThemePulse50Map(allScored = [], { preset = DEFAULT_GOTO_PRESET, stockMap = {}, tickerLayer = {} } = {}) {
-  const matched = filterGoToCandidates(allScored, { preset, stockMap, tickerLayer });
-  const greenThemeCounts = new Map();
-  for (const r of matched) {
-    if ((r.chg ?? 0) > 0 && r.theme && r.theme !== "—") {
-      greenThemeCounts.set(r.theme, (greenThemeCounts.get(r.theme) || 0) + 1);
-    }
-  }
-  const ranked = matched.map((r) => {
-    const clusterN = r.theme ? (greenThemeCounts.get(r.theme) || 0) : 0;
-    const ap = scoreAPlusSetup(r, { themeClusterCount: clusterN });
-    return { ticker: r.ticker, aPlusScore: ap.score, rs: r.rs ?? 0, chg: r.chg ?? -999 };
-  });
-  ranked.sort((a, b) =>
-    (b.aPlusScore - a.aPlusScore)
-    || (b.rs - a.rs)
-    || (b.chg - a.chg)
-    || a.ticker.localeCompare(b.ticker)
-  );
-  const map = new Map();
-  const cap = Math.min(50, ranked.length);
-  for (let i = 0; i < cap; i++) {
-    map.set(ranked[i].ticker, i + 1);
-  }
-  return map;
-}
-
 function getFreshHeadlinesFor(ticker, row, headlines, now) {
   const rawLive = headlines instanceof Map ? headlines.get(ticker) : headlines?.[ticker];
   const normalizedLive = Array.isArray(rawLive)

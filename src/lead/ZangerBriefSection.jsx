@@ -31,7 +31,6 @@ import { authFetch } from "../utils.js";
 import { computeLivePortfolioPulse, filterRecentHeadlines } from "./briefLive.js";
 import { evalScanHits } from "./scannerMath.js";
 import { analyze30mPivot } from "./pivot30mMath.js";
-import { computeThemePulse50Map } from "./gotoAnalysis.js";
 import BreakoutFollowThroughCard from "./BreakoutFollowThroughCard.jsx";
 import MarketBreadthCard from "../components/MarketBreadthCard.jsx";
 
@@ -262,7 +261,6 @@ export default function ZangerBriefSection({
   };
   const [onlyFresh, setOnlyFresh] = useState(() => loadGotoPreset().onlyFresh); // buy-zone: near/above 20d SMA & <= 2x ADR above 20d
   const [onlyEmaStack, setOnlyEmaStack] = useState(() => loadGotoPreset().onlyEmaStack); // bullish 8 > 20 > 50 EMA stack
-  const [onlyTp50, setOnlyTp50] = useState(false); // filter to ThemePulse 50 (top 50 IBD Sheet Go-To leaders)
   const [onlyPp, setOnlyPp] = useState(() => loadGotoPreset().onlyPp); // >= 2 pocket pivots in last 30 sessions
   const [minDollarVol, setMinDollarVol] = useState(() => loadGotoPreset().minDollarVol); // 0 | 20e6 | 50e6 | 100e6
   const [bars30Map, setBars30Map] = useState({});
@@ -349,7 +347,6 @@ export default function ZangerBriefSection({
     setOnlyNear52w(preset.onlyNear52w);
     setOnlyFresh(Boolean(preset.onlyFresh));
     setOnlyEmaStack(Boolean(preset.onlyEmaStack));
-    setOnlyTp50(false);
     setOnlyPp(Boolean(preset.onlyPp));
     setMinDollarVol(preset.minDollarVol ?? 0);
     setNoHealth(preset.noHealth);
@@ -1042,7 +1039,6 @@ export default function ZangerBriefSection({
 
   const movers = liveComputed ? liveComputed.movers : (snap?.zangerMovers || []);
   const universePool = liveComputed ? liveComputed.allScored : [...(snap?.zangerMovers || []), ...(snap?.onDeckRsl || [])];
-  const tp50RankMap = computeThemePulse50Map(universePool, { preset: gotoPreset, stockMap, tickerLayer });
   const matchesTab = (r) => {
     if (catTab === "bo") return Boolean(r.isBreakout);
     if (catTab === "zanger") return Boolean(r.qualifiesZanger);
@@ -1170,7 +1166,6 @@ export default function ZangerBriefSection({
     return Boolean(s?.sma20_pct != null && s.sma20_pct >= -1.0 && (s.sma20_pct / Math.max(s.adr20 ?? s.adr_pct ?? 4, 1.5)) <= 2.0);
   };
   const isRowEmaStack = (r) => Boolean(r?.emaStack ?? stockMap?.[r?.ticker]?.ema_stack);
-  const isRowTp50 = (r) => tp50RankMap.has(r?.ticker);
   const getRowPpCount = (r) => r?.ppCount ?? stockMap?.[r?.ticker]?.pp_count_30d ?? 0;
   const getRowAvgDollarVol = (r) => r?.avgDollarVol ?? stockMap?.[r?.ticker]?.avg_dollar_vol_raw ?? 0;
 
@@ -1187,7 +1182,6 @@ export default function ZangerBriefSection({
     if (onlyNear52w && !isRowNear52w(r)) return false;
     if (onlyFresh && !isRowFresh(r)) return false;
     if (onlyEmaStack && !isRowEmaStack(r)) return false;
-    if (onlyTp50 && !isRowTp50(r)) return false;
     if (onlyPp && getRowPpCount(r) < 2) return false;
     if (minDollarVol > 0 && getRowAvgDollarVol(r) < minDollarVol) return false;
     if ((catTab === "zanger" || catTab === "bo" || catTab === "all") && minZvr > 1.0 && (r.zvr ?? 0) < minZvr) return false;
@@ -1216,7 +1210,6 @@ export default function ZangerBriefSection({
   const countNear52w = tabBaseRows.filter(isRowNear52w).length;
   const countFresh = tabBaseRows.filter(isRowFresh).length;
   const countEmaStack = tabBaseRows.filter(isRowEmaStack).length;
-  const countTp50 = tabBaseRows.filter(isRowTp50).length;
 
   const filteredNoTheme = syncFilteredNoTheme.filter((r) => {
     if (onlyOrh && !isRowOrh(r)) return false;
@@ -2065,13 +2058,6 @@ export default function ZangerBriefSection({
                 >
                   EMA <span style={{ opacity: 0.75 }}>{countEmaStack}</span>
                 </button>
-                <button
-                  onClick={() => setOnlyTp50((v) => !v)}
-                  title="ThemePulse 50 — top 50 ★ Go-To Leaders on the IBD Sheet"
-                  style={{ ...chipStyle(onlyTp50, "#60a5fa"), fontFamily: MONO, fontSize: 10.5 }}
-                >
-                  50 <span style={{ opacity: 0.75 }}>{countTp50}</span>
-                </button>
                 {bars30Loading ? (
                   <span style={{ fontSize: 9.5, fontFamily: MONO, color: A.textMuted }}>
                     30m… ({pivot30Scan.scanned})
@@ -2128,13 +2114,6 @@ export default function ZangerBriefSection({
                   style={{ ...chipStyle(onlyEmaStack, "#a78bfa"), fontFamily: MONO, fontSize: 10.5 }}
                 >
                   EMA <span style={{ opacity: 0.75 }}>{countEmaStack}</span>
-                </button>
-                <button
-                  onClick={() => setOnlyTp50((v) => !v)}
-                  title="ThemePulse 50 — top 50 ★ Go-To Leaders on the IBD Sheet"
-                  style={{ ...chipStyle(onlyTp50, "#60a5fa"), fontFamily: MONO, fontSize: 10.5 }}
-                >
-                  50 <span style={{ opacity: 0.75 }}>{countTp50}</span>
                 </button>
                 {bars30Loading ? (
                   <span style={{ fontSize: 9.5, fontFamily: MONO, color: A.textMuted }}>
@@ -2528,27 +2507,6 @@ export default function ZangerBriefSection({
                       <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
                         <FlagButton t={m.ticker} A={A} />
                         <Tk t={m.ticker} />
-                        {tp50RankMap.has(m.ticker) && (
-                          <span
-                            title={`ThemePulse 50 #${tp50RankMap.get(m.ticker)} — top 50 ★ Go-To Leader on IBD Sheet`}
-                            style={{
-                              fontSize: 8.5,
-                              fontWeight: 800,
-                              fontFamily: MONO,
-                              padding: "0px 3.5px",
-                              lineHeight: 1.35,
-                              borderRadius: 3,
-                              background: "rgba(37,99,235,0.24)",
-                              color: "#93c5fd",
-                              border: "1px solid rgba(96,165,250,0.65)",
-                              marginLeft: 2,
-                              whiteSpace: "nowrap",
-                              flexShrink: 0,
-                            }}
-                          >
-                            50
-                          </span>
-                        )}
                         {m.isBreakout ? (
                           <span
                             title={`🔥 Breakout (${(m.breakoutTypes || []).join(", ")})`}
