@@ -126,3 +126,20 @@ export function flagRowHighlight(colorHex, { selected = false, selectedAccent = 
     boxShadow: selected && selectedAccent ? `inset 2px 0 0 ${selectedAccent}` : "none",
   };
 }
+
+/**
+ * Safely resolves a display string for a stock's layer/theme label.
+ * Handles tickerLayer entries as well as dashboard_data.json's `stock.themes`
+ * array where items are `{ theme, subtheme }` objects (never returning an object).
+ */
+export function resolveLayerName(layerObj, stock) {
+  if (typeof layerObj?.name === "string" && layerObj.name.trim()) return layerObj.name.trim();
+  const firstTheme = Array.isArray(stock?.themes) ? stock.themes[0] : null;
+  if (typeof firstTheme === "string" && firstTheme.trim()) return firstTheme.trim();
+  if (firstTheme && typeof firstTheme === "object") {
+    const label = firstTheme.subtheme || firstTheme.theme || firstTheme.name;
+    if (typeof label === "string" && label.trim()) return label.trim();
+  }
+  if (typeof stock?.industry === "string" && stock.industry.trim()) return stock.industry.trim();
+  return null;
+}

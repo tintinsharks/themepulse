@@ -9,6 +9,7 @@ import {
   flagRowHighlight,
   getFlagColor,
   groupByFlagColor,
+  resolveLayerName,
   summarizeFlagCounts,
 } from "./cockpitFlagsMath.js";
 
@@ -516,12 +517,15 @@ export function LayerTable({ rows: rowsIn, A, onTicker, chartTicker, stockMap, s
 // Layer name in a stock row — click opens that layer's members in the Stocks
 // box (and charts this stock) instead of selecting the row.
 export function LayerLink({ r, A, onLayer }) {
-  if (!r.layer) return <span style={{ color: A.textMuted }}>—</span>;
+  const label = typeof r?.layer === "string"
+    ? r.layer
+    : (r?.layer && typeof r.layer === "object" ? (r.layer.subtheme || r.layer.theme || r.layer.name || "") : "");
+  if (!label) return <span style={{ color: A.textMuted }}>—</span>;
   return (
     <span onClick={onLayer ? (e) => { e.stopPropagation(); onLayer(r.t ?? r.ticker); } : undefined}
       title={onLayer ? "Show every stock in this layer" : undefined}
       style={{ color: statusColor(r.layerSt, A), cursor: onLayer ? "pointer" : "inherit", textDecoration: onLayer ? "underline dotted" : "none", textUnderlineOffset: 2 }}>
-      {r.layer}
+      {label}
     </span>
   );
 }
@@ -1545,7 +1549,7 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
       adr: s.adr20 ?? s.adr_pct ?? null,
       offHi: hi && px ? (px / hi - 1) * 100 : (s.off_52w_high ?? null),
       rs: s.rs_rank ?? null, eps: s.eps_rating ?? null, epsTip: s.eps_tip, epsAcc: s.eps_accel,
-      layer: L?.name || s.themes?.[0] || s.industry || null, layerSt: L?.st || null,
+      layer: resolveLayerName(L, s), layerSt: L?.st || null,
     };
   });
   rows.sort((a, b) => {
@@ -1925,7 +1929,7 @@ export function WatchlistPortfolioTab({
         epsAcc: s.eps_accel,
         erDays: s.earnings_days ?? null,
         rslTip: rsLeads(s),
-        layer: L?.name || s.themes?.[0] || s.industry || null,
+        layer: resolveLayerName(L, s),
         layerSt: L?.st || null,
         flagColor: getFlagColor(flags, t),
       };

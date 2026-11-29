@@ -19,6 +19,7 @@ import {
   filterByFlag,
   groupByFlagColor,
   flagRowHighlight,
+  resolveLayerName,
 } from "../src/lead/cockpitFlagsMath.js";
 
 test("parseSchwabAllRealized parses both stocks and options while parseSchwabRealized keeps skipping stocks", () => {
@@ -365,4 +366,12 @@ test("cockpitFlagsMath counts, filters, groups by color, and styles flagged rows
   const hlPlain = flagRowHighlight(null);
   assert.equal(hlPlain.background, "transparent");
   assert.equal(hlPlain.boxShadow, "none");
+
+  // Regression: dashboard_data.json stock.themes contains { theme, subtheme } objects, never render raw objects
+  assert.equal(resolveLayerName({ name: "AI Infrastructure" }, { themes: [{ theme: "AI", subtheme: "GPU" }] }), "AI Infrastructure");
+  assert.equal(resolveLayerName(null, { themes: [{ theme: "HEALTHCARE", subtheme: "Biotech" }] }), "Biotech");
+  assert.equal(resolveLayerName(null, { themes: [{ theme: "ENERGY" }] }), "ENERGY");
+  assert.equal(resolveLayerName(null, { themes: ["Semiconductors"] }), "Semiconductors");
+  assert.equal(resolveLayerName(null, { themes: [], industry: "Software" }), "Software");
+  assert.equal(resolveLayerName(null, {}), null);
 });
