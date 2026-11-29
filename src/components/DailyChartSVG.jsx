@@ -76,8 +76,8 @@ export function DailyChartSVG({
   stock = null,
   guiraoResistance = null,
 }) {
-  const MAX_BARS = 375;
-  const defaultBars = isIntraday ? Math.min(ohlc?.length || 65, 65) : 168;   // ~8 months daily or ~5d 30m
+  const MAX_BARS = 504; // up to 2 years daily
+  const defaultBars = isIntraday ? Math.min(ohlc?.length || 65, 65) : 252;   // 1 year daily (252 sessions) or ~5d 30m
   const minVisible = isIntraday ? 15 : 30;
 
   // Visible window: endIdx is always the right edge (exclusive), visibleCount is how many bars to show
@@ -137,11 +137,11 @@ export function DailyChartSVG({
     return () => ro.disconnect();
   }, []);
 
-  // Reset view when ticker or timeframe changes (ohlc / isIntraday changes)
+  // Reset view when ticker or timeframe changes (ohlc / defaultBars changes)
   useEffect(() => {
-    setVisibleCount(isIntraday ? Math.min(ohlc?.length || 65, 65) : 168);
+    setVisibleCount(defaultBars);
     setEndIdx(null);
-  }, [ohlc, isIntraday]);
+  }, [ohlc, defaultBars]);
 
   // Default indicator sub-pane to RVol@T on 30m intraday charts, Vol on D/W
   useEffect(() => {
@@ -238,8 +238,9 @@ export function DailyChartSVG({
     const priceH = Math.max(170, Math.min(900, (containerH || 380) - volH - volGap - pad.t - pad.b - footerReserve));
     const totalH = priceH + volGap + volH + pad.t + pad.b;
     const chartRight = W - pad.r;
-    const bw = Math.max(2, (chartRight - pad.l) / bars.length - 1);
-    const gap = 1;
+    const barStep = (chartRight - pad.l) / bars.length;
+    const gap = barStep >= 3.2 ? 1 : barStep >= 2 ? 0.6 : 0.4;
+    const bw = Math.max(0.8, barStep - gap);
     const rawMax = Math.max(...bars.map(b => b.high));
     const rawMin = Math.min(...bars.map(b => b.low));
     let pMax = rawMax;
