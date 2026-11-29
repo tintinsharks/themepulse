@@ -1,9 +1,10 @@
 // ──────────────────────────────────────────────────────────────────────────
 // FocusCockpitDrawer — Slide-over execution cockpit closing the loop:
-//   Focus ⚡ (live ⚡FC list + LOD Stop/Risk + Copy Plan + Alert)
-//   Lists   (Portfolio · Watchlist · Flagged unified view)
-//   Alerts  (Armed custom Pivot / Stop / ORH alerts + Web Audio chime toggle)
-//   Journal (Schwab Realized Gain/Loss CSV import + Minervini post-analysis)
+//   Focus ⚡   (live ⚡FC list + LOD Stop/Risk + Copy Plan + Alert + flag highlight)
+//   Flagged ⚑  (review flagged tickers by color or all, grouped/flat + ⚡FC promote)
+//   Lists      (Portfolio & Watchlist with flag-color highlight & filter)
+//   Alerts     (Armed custom Pivot / Stop / ORH alerts + Web Audio chime toggle)
+//   Journal    (Schwab Realized Gain/Loss CSV import + Minervini post-analysis)
 // ──────────────────────────────────────────────────────────────────────────
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -23,12 +24,14 @@ import {
 import {
   CopyTickersBtn,
   EarningsBadge,
+  FLAG_ORDER,
   FlagButton,
   FlaggedTab,
   MONO,
   TierMark,
   WatchlistPortfolioTab,
   computeRiskPosition,
+  flagHex,
   td,
   th,
   useFlags,
@@ -36,6 +39,12 @@ import {
   useScanQuotes,
   zvrFor,
 } from "./core.jsx";
+import {
+  filterByFlag,
+  flagRowHighlight,
+  getFlagColor,
+  summarizeFlagCounts,
+} from "./cockpitFlagsMath.js";
 
 function copyText(text, onDone) {
   if (!text) return;
@@ -67,9 +76,55 @@ const fmtUsd = (v, signed = true) => {
   return `${sign}$${Math.abs(v).toLocaleString("en-US", { maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 2 })}`;
 };
 
+// Compact shared flag-color filter bar for Cockpit tabs (Focus, Alerts)
+function FlagFilterBar({ A, totalCount, counts, value, onChange }) {
+  if (!counts?.total) return null;
+  const pills = [
+    [null, "All", totalCount, null],
+    ["flagged", "⚑ Flagged", counts.total, A.gold || "#e3b341"],
+    ...FLAG_ORDER.map((c) => [c, c[0].toUpperCase() + c.slice(1), counts[c], flagHex(c, A)]),
+  ];
+  return (
+    <div style={{ display: "flex", gap: 5, alignItems: "center", marginBottom: 8, flexWrap: "wrap" }}>
+      <span style={{ fontSize: 10, fontFamily: MONO, color: A.textMuted, textTransform: "uppercase", letterSpacing: 0.4 }}>
+        Flags:
+      </span>
+      {pills.map(([k, label, n, hex]) => {
+        if (k && k !== "flagged" && n === 0 && value !== k) return null;
+        const on = value === k;
+        return (
+          <button
+            key={k || "all-flags"}
+            type="button"
+            onClick={() => onChange(on && k ? null : k)}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 4,
+              background: on ? (hex ? `${hex}22` : A.bgHover) : "transparent",
+              border: `1px solid ${on ? (hex || A.borderLight || A.border) : A.border}`,
+              color: on && hex ? hex : A.textDim,
+              borderRadius: 5,
+              padding: "2px 7px",
+              fontSize: 10.5,
+              fontWeight: on ? 700 : 600,
+              cursor: "pointer",
+            }}
+          >
+            {k && k !== "flagged" && <span style={{ width: 7, height: 7, borderRadius: "50%", background: hex }} />}
+            {label} <span style={{ fontFamily: MONO, fontSize: 9.5, opacity: 0.85 }}>{n}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 // ── Tab 1: Focus ⚡ ──────────────────────────────────────────────────────────
 function FocusTab({ A, stockMap, onTicker, chartTicker, active }) {
   const [focus, setFocus] = useLocalStorageList("themepulse-focus");
+  const flags = useFlags();
+  const [flagFilter, setFlagFilter] = useState(null);
   const { alerts: customAlerts, addAlert, removeAlert } = useCustomAlerts();
   const profiles = useRvolProfiles();
   const { quotes, at } = useScanQuotes(focus, active);
@@ -130,6 +185,11 @@ function FocusTab({ A, stockMap, onTicker, chartTicker, active }) {
     return m;
   }, [customAlerts]);
 
+  const focusFlagCounts = useMemo(
+    () => summarizeFlagCounts(flags, focus),
+    [flags, focus]
+  );
+
   const rows = useMemo(() => {
     return (focus || []).map((t) => {
       const s = stockMap?.[t] || {};
@@ -154,9 +214,18 @@ function FocusTab({ A, stockMap, onTicker, chartTicker, active }) {
             target2R: pos.target2R,
           })
         : "";
-      return { t, s, q, px, chg, zvr, rs, adr, lod, pos, plan, armed: alertsByTicker.get(t) || [] };
+      return {
+        t, s, q, px, chg, zvr, rs, adr, lod, pos, plan,
+        armed: alertsByTicker.get(t) || [],
+        flagColor: getFlagColor(flags, t),
+      };
     });
-  }, [focus, stockMap, quotes, profiles, riskUsd, alertsByTicker]);
+  }, [focus, stockMap, quotes, profiles, riskUsd, alertsByTicker, flags]);
+
+  const visibleRows = useMemo(
+    () => filterByFlag(rows, flags, flagFilter, (r) => r.t),
+    [rows, flags, flagFilter]
+  );
 
   const handleCopy = (row) => {
     if (!row.plan) return;
@@ -248,7 +317,7 @@ function FocusTab({ A, stockMap, onTicker, chartTicker, active }) {
           />
         </label>
         <span style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 6 }}>
-          <CopyTickersBtn tickers={focus} A={A} label="Copy List" />
+          <CopyTickersBtn tickers={visibleRows.map((r) => r.t)} A={A} label="Copy List" />
           {at && focus.length > 0 && (
             <span style={{ fontSize: 10, color: A.textMuted, fontFamily: MONO }}>
               {at.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
@@ -257,9 +326,19 @@ function FocusTab({ A, stockMap, onTicker, chartTicker, active }) {
         </span>
       </div>
 
-      {rows.length === 0 ? (
+      <FlagFilterBar
+        A={A}
+        totalCount={rows.length}
+        counts={focusFlagCounts}
+        value={flagFilter}
+        onChange={setFlagFilter}
+      />
+
+      {visibleRows.length === 0 ? (
         <div style={{ fontSize: 11.5, color: A.textMuted, padding: "18px 8px", textAlign: "center", border: `1px dashed ${A.border}`, borderRadius: 8 }}>
-          No Focus names yet. Click <strong style={{ color: A.cyan }}>⚡FC</strong> in any chart header or add tickers above to track your high-priority execution setups live.
+          {rows.length > 0
+            ? "No Focus tickers match that flag filter."
+            : <>No Focus names yet. Click <strong style={{ color: A.cyan }}>⚡FC</strong> in any chart header or add tickers above to track your high-priority execution setups live.</>}
         </div>
       ) : (
         <div style={{ overflowX: "auto" }}>
@@ -276,17 +355,20 @@ function FocusTab({ A, stockMap, onTicker, chartTicker, active }) {
               </tr>
             </thead>
             <tbody>
-              {rows.map((r) => {
+              {visibleRows.map((r) => {
                 const isSelected = chartTicker === r.t;
                 const isCopied = copiedTicker === r.t;
+                const cHex = r.flagColor ? flagHex(r.flagColor, A) : null;
+                const hl = flagRowHighlight(cHex, { selected: isSelected, selectedAccent: A.cyan, hoverBg: A.bgHover });
                 return (
                   <tr
                     key={r.t}
+                    data-nav={r.t}
                     onClick={() => onTicker?.(r.t)}
                     style={{
                       cursor: "pointer",
-                      background: isSelected ? A.bgHover : "transparent",
-                      boxShadow: isSelected ? `inset 2px 0 0 ${A.cyan}` : "none",
+                      background: hl.background,
+                      boxShadow: hl.boxShadow,
                     }}
                   >
                     <td style={td(A)}>
@@ -387,80 +469,32 @@ function FocusTab({ A, stockMap, onTicker, chartTicker, active }) {
   );
 }
 
-// ── Tab 2: Lists (Portfolio · Watchlist · Flagged) ───────────────────────────
+// ── Tab 2: Lists (Portfolio & Watchlist) ─────────────────────────────────────
 function ListsTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer }) {
-  const [sub, setSub] = useState("pw");
   const [portfolio, setPortfolio] = useLocalStorageList("themepulse-portfolio");
   const [watchlist, setWatchlist] = useLocalStorageList("themepulse-watchlist");
-  const flags = useFlags();
-  const flaggedCount = useMemo(
-    () => Object.values(flags || {}).filter((v) => v?.c).length,
-    [flags]
-  );
 
   return (
-    <div>
-      <div style={{ display: "flex", gap: 6, marginBottom: 10 }}>
-        {[
-          ["pw", `Portfolio & Watchlist`, portfolio.length + watchlist.length],
-          ["flagged", `Flagged`, flaggedCount],
-        ].map(([id, label, count]) => {
-          const on = sub === id;
-          return (
-            <button
-              key={id}
-              type="button"
-              onClick={() => setSub(id)}
-              style={{
-                background: on ? A.bgHover : "transparent",
-                border: `1px solid ${on ? A.borderLight || A.border : A.border}`,
-                color: on ? A.text : A.textMuted,
-                borderRadius: 6,
-                padding: "4px 10px",
-                fontSize: 11,
-                fontWeight: on ? 700 : 600,
-                cursor: "pointer",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-              }}
-            >
-              {label}
-              <span style={{ fontFamily: MONO, fontSize: 10, color: A.textMuted }}>{count}</span>
-            </button>
-          );
-        })}
-      </div>
-      {sub === "pw" ? (
-        <WatchlistPortfolioTab
-          A={A}
-          stockMap={stockMap}
-          tickerLayer={tickerLayer}
-          onTicker={onTicker}
-          chartTicker={chartTicker}
-          onLayer={onLayer}
-          portfolio={portfolio}
-          setPortfolio={setPortfolio}
-          watchlist={watchlist}
-          setWatchlist={setWatchlist}
-        />
-      ) : (
-        <FlaggedTab
-          A={A}
-          stockMap={stockMap}
-          tickerLayer={tickerLayer}
-          onTicker={onTicker}
-          chartTicker={chartTicker}
-          onLayer={onLayer}
-        />
-      )}
-    </div>
+    <WatchlistPortfolioTab
+      A={A}
+      stockMap={stockMap}
+      tickerLayer={tickerLayer}
+      onTicker={onTicker}
+      chartTicker={chartTicker}
+      onLayer={onLayer}
+      portfolio={portfolio}
+      setPortfolio={setPortfolio}
+      watchlist={watchlist}
+      setWatchlist={setWatchlist}
+    />
   );
 }
 
 // ── Tab 3: Alerts (Custom Pivot / Stop / ORH + Audio Toggle) ─────────────────
 function AlertsTab({ A, stockMap, onTicker, chartTicker, active }) {
   const { alerts, addAlert, removeAlert, clearAlerts } = useCustomAlerts();
+  const flags = useFlags();
+  const [flagFilter, setFlagFilter] = useState(null);
   const [ticker, setTicker] = useState(chartTicker || "");
   const [type, setType] = useState("above");
   const [price, setPrice] = useState("");
@@ -481,6 +515,14 @@ function AlertsTab({ A, stockMap, onTicker, chartTicker, active }) {
   }, []);
 
   const tickers = useMemo(() => [...new Set((alerts || []).map((a) => a.ticker))], [alerts]);
+  const alertFlagCounts = useMemo(
+    () => summarizeFlagCounts(flags, tickers),
+    [flags, tickers]
+  );
+  const visibleAlerts = useMemo(
+    () => filterByFlag(alerts, flags, flagFilter, (a) => a.ticker),
+    [alerts, flags, flagFilter]
+  );
   const { quotes } = useScanQuotes(tickers, active);
 
   const toggleAudio = () => {
@@ -632,9 +674,19 @@ function AlertsTab({ A, stockMap, onTicker, chartTicker, active }) {
         </button>
       </form>
 
-      {alerts.length === 0 ? (
+      <FlagFilterBar
+        A={A}
+        totalCount={alerts.length}
+        counts={alertFlagCounts}
+        value={flagFilter}
+        onChange={setFlagFilter}
+      />
+
+      {visibleAlerts.length === 0 ? (
         <div style={{ fontSize: 11.5, color: A.textMuted, padding: "18px 8px", textAlign: "center", border: `1px dashed ${A.border}`, borderRadius: 8 }}>
-          No armed custom alerts. Use the form above or click <strong style={{ color: A.yellow }}>🔔 Alert</strong> in the chart risk bar.
+          {alerts.length > 0
+            ? "No armed alerts match that flag filter."
+            : <>No armed custom alerts. Use the form above or click <strong style={{ color: A.yellow }}>🔔 Alert</strong> in the chart risk bar.</>}
         </div>
       ) : (
         <div style={{ overflowX: "auto" }}>
@@ -651,20 +703,32 @@ function AlertsTab({ A, stockMap, onTicker, chartTicker, active }) {
               </tr>
             </thead>
             <tbody>
-              {alerts.map((a) => {
+              {visibleAlerts.map((a) => {
                 const m = typeMeta[a.type] || typeMeta.above;
                 const q = quotes.get(a.ticker);
                 const st = stockMap?.[a.ticker];
                 const livePx = q?.rthPrice ?? q?.price ?? st?.px_live ?? st?.close ?? null;
                 const targetPx = a.type === "orh" ? (q?.orh ?? a.price) : a.price;
                 const distPct = livePx > 0 && targetPx > 0 ? ((targetPx / livePx) - 1) * 100 : null;
+                const flagC = getFlagColor(flags, a.ticker);
+                const cHex = flagC ? flagHex(flagC, A) : null;
+                const isSel = chartTicker === a.ticker;
+                const hl = flagRowHighlight(cHex, { selected: isSel, selectedAccent: A.yellow, hoverBg: A.bgHover });
                 return (
                   <tr
                     key={a.id}
+                    data-nav={a.ticker}
                     onClick={() => onTicker?.(a.ticker)}
-                    style={{ cursor: "pointer" }}
+                    style={{
+                      cursor: "pointer",
+                      background: hl.background,
+                      boxShadow: hl.boxShadow,
+                    }}
                   >
-                    <td style={{ ...td(A), fontFamily: MONO, fontWeight: 700, color: A.text }}>{a.ticker}</td>
+                    <td style={{ ...td(A), fontFamily: MONO, fontWeight: 700, color: A.text }}>
+                      <FlagButton t={a.ticker} A={A} />
+                      {a.ticker}
+                    </td>
                     <td style={td(A)}>
                       <span
                         style={{
@@ -715,8 +779,9 @@ function AlertsTab({ A, stockMap, onTicker, chartTicker, active }) {
 }
 
 // ── Tab 4: Journal (Schwab CSV → Minervini Post-Analysis) ────────────────────
-function JournalTab({ A, onTicker }) {
+function JournalTab({ A, onTicker, chartTicker }) {
   const { allTrades, importTrades, clearJournal } = useJournalTrades();
+  const flags = useFlags();
   const [filter, setFilter] = useState("all"); // "all" | "stock" | "option"
   const [csvOpen, setCsvOpen] = useState(() => allTrades.length === 0);
   const [csvText, setCsvText] = useState("");
@@ -1038,16 +1103,28 @@ function JournalTab({ A, onTicker }) {
               </tr>
             </thead>
             <tbody>
-              {kpi.trades.map((t, idx) => (
+              {kpi.trades.map((t, idx) => {
+                const flagC = getFlagColor(flags, t.underlying);
+                const cHex = flagC ? flagHex(flagC, A) : null;
+                const isSel = chartTicker === t.underlying;
+                const hl = flagRowHighlight(cHex, { selected: isSel, selectedAccent: A.blue, hoverBg: A.bgHover });
+                return (
                 <tr
                   key={`${t.symbol}-${t.closed || ""}-${t.realized}-${idx}`}
+                  data-nav={t.underlying}
                   onClick={() => onTicker?.(t.underlying)}
-                  style={{ cursor: "pointer" }}
+                  style={{ cursor: "pointer", background: hl.background, boxShadow: hl.boxShadow }}
                 >
                   <td style={{ ...td(A), fontFamily: MONO, fontSize: 11, color: A.textMuted }}>
                     {t.closed || "—"}
                   </td>
                   <td style={{ ...td(A), fontFamily: MONO, fontWeight: 700, color: A.text }}>
+                    {cHex && (
+                      <span
+                        title={`Flagged ${flagC}`}
+                        style={{ display: "inline-block", width: 7, height: 7, borderRadius: "50%", background: cHex, marginRight: 5, verticalAlign: "middle" }}
+                      />
+                    )}
                     {t.underlying}
                   </td>
                   <td style={td(A)}>
@@ -1095,7 +1172,8 @@ function JournalTab({ A, onTicker }) {
                     {t.daysHeld != null ? `${t.daysHeld}d` : "—"}
                   </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -1119,17 +1197,17 @@ export function FocusCockpitDrawer({
   const ctxAria = useAriaTheme();
   const A = AriaProp || ctxAria;
   const [tab, setTab] = useState(initialTab);
-  const [focus] = useLocalStorageList("themepulse-focus");
+  const [focus, setFocus] = useLocalStorageList("themepulse-focus");
   const [portfolio] = useLocalStorageList("themepulse-portfolio");
   const [watchlist] = useLocalStorageList("themepulse-watchlist");
   const { alerts: customAlerts } = useCustomAlerts();
   const { allTrades } = useJournalTrades();
   const flags = useFlags();
+  const drawerRef = useRef(null);
+  const navRef = useRef({ chartTicker, onTicker, onClose });
+  navRef.current = { chartTicker, onTicker, onClose };
 
-  const flaggedCount = useMemo(
-    () => Object.values(flags || {}).filter((v) => v?.c).length,
-    [flags]
-  );
+  const flagCounts = useMemo(() => summarizeFlagCounts(flags), [flags]);
 
   useEffect(() => {
     if (open && initialTab) setTab(initialTab);
@@ -1138,17 +1216,41 @@ export function FocusCockpitDrawer({
   useEffect(() => {
     if (!open) return;
     const onKey = (e) => {
-      if (e.key === "Escape") onClose?.();
+      if (e.key === "Escape") {
+        navRef.current.onClose?.();
+        return;
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      const el = e.target;
+      if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+      const isNext = e.key === "ArrowDown" || e.key === "j";
+      const isPrev = e.key === "ArrowUp" || e.key === "k";
+      if (!isNext && !isPrev) return;
+      const box = drawerRef.current;
+      if (!box) return;
+      const rows = [...box.querySelectorAll("tr[data-nav]")];
+      if (!rows.length) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const cur = navRef.current.chartTicker;
+      const i = rows.findIndex((r) => r.dataset.nav === cur);
+      const j = i < 0
+        ? (isNext ? 0 : rows.length - 1)
+        : Math.max(0, Math.min(rows.length - 1, i + (isNext ? 1 : -1)));
+      if (j === i) return;
+      rows[j].scrollIntoView({ block: "nearest" });
+      navRef.current.onTicker?.(rows[j].dataset.nav);
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [open]);
 
   if (!open) return null;
 
   const tabs = [
     { id: "focus", label: "Focus ⚡", count: focus.length, accent: A.cyan },
-    { id: "lists", label: "Lists", count: portfolio.length + watchlist.length + flaggedCount, accent: A.green },
+    { id: "flagged", label: "Flagged ⚑", count: flagCounts.total, accent: A.gold || "#e3b341", flagDots: true },
+    { id: "lists", label: "Lists", count: portfolio.length + watchlist.length, accent: A.green },
     { id: "alerts", label: "Alerts", count: customAlerts.length, accent: A.yellow },
     { id: "journal", label: "Journal", count: allTrades.length, accent: A.blue },
   ];
@@ -1169,6 +1271,7 @@ export function FocusCockpitDrawer({
       onClick={() => onClose?.()}
     >
       <div
+        ref={drawerRef}
         onClick={(e) => e.stopPropagation()}
         style={{
           width: "min(760px, 96vw)",
@@ -1182,7 +1285,7 @@ export function FocusCockpitDrawer({
           overflow: "hidden",
         }}
       >
-        {/* Header + 4 crisp tabs */}
+        {/* Header + 5 crisp tabs */}
         <div
           style={{
             display: "flex",
@@ -1206,6 +1309,9 @@ export function FocusCockpitDrawer({
                   key={t.id}
                   type="button"
                   onClick={() => setTab(t.id)}
+                  title={t.flagDots && flagCounts.total > 0
+                    ? `Flagged tickers — Red ${flagCounts.red} · Blue ${flagCounts.blue} · Gold ${flagCounts.gold}`
+                    : undefined}
                   style={{
                     background: on ? `${t.accent}1f` : "transparent",
                     border: `1px solid ${on ? t.accent : A.border}`,
@@ -1221,7 +1327,18 @@ export function FocusCockpitDrawer({
                   }}
                 >
                   <span>{t.label}</span>
-                  <span style={{ fontFamily: MONO, fontSize: 10, opacity: 0.85 }}>{t.count}</span>
+                  {t.flagDots && flagCounts.total > 0 ? (
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontFamily: MONO, fontSize: 10 }}>
+                      {FLAG_ORDER.map((c) => flagCounts[c] > 0 ? (
+                        <span key={c} style={{ display: "inline-flex", alignItems: "center", gap: 2, color: flagHex(c, A), fontWeight: 700 }}>
+                          <span style={{ width: 6, height: 6, borderRadius: "50%", background: flagHex(c, A) }} />
+                          {flagCounts[c]}
+                        </span>
+                      ) : null)}
+                    </span>
+                  ) : (
+                    <span style={{ fontFamily: MONO, fontSize: 10, opacity: 0.85 }}>{t.count}</span>
+                  )}
                 </button>
               );
             })}
@@ -1256,6 +1373,23 @@ export function FocusCockpitDrawer({
               active={open && tab === "focus"}
             />
           )}
+          {tab === "flagged" && (
+            <div>
+              <div style={{ fontSize: 10.5, color: A.textMuted, marginBottom: 8, fontFamily: MONO }}>
+                Review by color or all · ↑/↓ or j/k steps through rows · 1 Red · 2 Gold · 3 Blue · 0 Clear
+              </div>
+              <FlaggedTab
+                A={A}
+                stockMap={stockMap}
+                tickerLayer={tickerLayer}
+                onTicker={onTicker}
+                chartTicker={chartTicker}
+                onLayer={onLayer}
+                focus={focus}
+                setFocus={setFocus}
+              />
+            </div>
+          )}
           {tab === "lists" && (
             <ListsTab
               A={A}
@@ -1276,7 +1410,7 @@ export function FocusCockpitDrawer({
             />
           )}
           {tab === "journal" && (
-            <JournalTab A={A} onTicker={onTicker} />
+            <JournalTab A={A} onTicker={onTicker} chartTicker={chartTicker} />
           )}
         </div>
       </div>

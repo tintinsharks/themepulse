@@ -4,6 +4,13 @@ import React, { createContext, useContext, useEffect, useMemo, useRef, useState 
 import { authFetch } from "../utils.js";
 import { quoteStore } from "../liveQuotes.js";
 import { ohlcStore } from "../ohlcStore.js";
+import {
+  filterByFlag,
+  flagRowHighlight,
+  getFlagColor,
+  groupByFlagColor,
+  summarizeFlagCounts,
+} from "./cockpitFlagsMath.js";
 
 import {
   LEAD,
@@ -1492,11 +1499,20 @@ export function FlagButton({ t, A }) {
   );
 }
 
-export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer, keep }) {
+export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer, keep, focus = [], setFocus = null }) {
   const flags = useFlags();
   const profiles = useJson("/data/rvol_profiles.json");
   const [only, setOnly] = useState(null);
+  const [grouped, setGrouped] = useState(() => {
+    try { return localStorage.getItem("tp-flagged-grouped") !== "0"; } catch { return true; }
+  });
+  const toggleGrouped = () => setGrouped((v) => {
+    const next = !v;
+    try { localStorage.setItem("tp-flagged-grouped", next ? "1" : "0"); } catch { /* ignore */ }
+    return next;
+  });
   const tickers = Object.entries(flags).filter(([, v]) => v?.c).map(([t]) => t).filter((t) => !keep || keep(t)).sort();
+  const focusSet = useMemo(() => new Set(focus || []), [focus]);
   const { quotes, at } = useScanQuotes(tickers, true);
   // default: ADR-adjusted Stock Thrust descending ((Chg% ÷ ADR%) × ZVR); header clicks sort by any column
   const [sort, setSort] = useState({ k: "thrust", d: -1 });
@@ -1508,9 +1524,9 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
   // Same columns and maths as the Intraday scan, but no filters: a flagged
   // name shows even when it fails the scan today.
   const rows = tickers.filter((t) => !only || flags[t].c === only).map((t) => {
-    const q = quotes.get(t), s = stockMap?.[t] || {}, L = tickerLayer[t];
+    const q = quotes.get(t), s = stockMap?.[t] || {}, L = tickerLayer?.[t];
     const c0 = s.close || s.price;
-    const px = q?.price ?? c0 ?? null;
+    const px = q?.rthPrice ?? q?.price ?? c0 ?? null;
     const hiLvl = s.hi52_lvl ?? (c0 && s.off_52w_high != null ? c0 / (1 + s.off_52w_high / 100) : null);
     const hi = Math.max(hiLvl || 0, q?.yearHigh || 0) || null;
     const avg10 = (s.last_bar_date && s.last_bar_date === clock.session && s.avg_vol_10d_prior) || s.avg_vol_10d || s.avg_volume_raw;
@@ -1520,15 +1536,16 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
       const exp = expectedVolAt(profiles?.p?.[t], rm);
       zvr = exp ? +(q.volume / exp).toFixed(2) : avg10 ? +(q.volume / (avg10 * frac)).toFixed(2) : null;
     }
-    const chg = q?.change ?? (q?.previousClose ? (q.price / q.previousClose - 1) * 100 : s.change_pct ?? null);
+    const chg = q?.change ?? (q?.previousClose && px ? (px / q.previousClose - 1) * 100 : s.change_pct ?? null);
     return {
       t, c: flags[t].c, flag: FLAG_ORDER.indexOf(flags[t].c), px, zvr,
       chg,
       thrust: stockThrust(chg, zvr, s.adr20 ?? s.adr_pct),
-      fromOpen: q?.open ? (q.price / q.open - 1) * 100 : null,
+      fromOpen: q?.open && px ? (px / q.open - 1) * 100 : null,
       adr: s.adr20 ?? s.adr_pct ?? null,
-      offHi: hi && px ? (px / hi - 1) * 100 : null,
-      rs: s.rs_rank ?? null, eps: s.eps_rating ?? null, epsTip: s.eps_tip, epsAcc: s.eps_accel, layer: L?.name, layerSt: L?.st,
+      offHi: hi && px ? (px / hi - 1) * 100 : (s.off_52w_high ?? null),
+      rs: s.rs_rank ?? null, eps: s.eps_rating ?? null, epsTip: s.eps_tip, epsAcc: s.eps_accel,
+      layer: L?.name || s.themes?.[0] || s.industry || null, layerSt: L?.st || null,
     };
   });
   rows.sort((a, b) => {
@@ -1544,71 +1561,234 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
       onClick={() => setSort((p) => ({ k, d: p.k === k ? -p.d : k === "flag" ? 1 : -1 }))}>{label}{sort.k === k ? (sort.d < 0 ? " ▼" : " ▲") : ""}</th>
   );
   const pct = (v, dgt = 1) => (v == null ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(dgt)}%`);
-  const counts = Object.fromEntries(FLAG_ORDER.map((k) => [k, tickers.filter((t) => flags[t].c === k).length]));
+  const counts = summarizeFlagCounts(flags, tickers);
+  const toggleFocusTicker = (t) => {
+    if (!setFocus) return;
+    setFocus((prev) => {
+      const arr = Array.isArray(prev) ? prev : [];
+      return arr.includes(t) ? arr.filter((x) => x !== t) : [...arr, t];
+    });
+  };
+  const showGrouped = grouped && !only && rows.length > 0;
+  const groups = showGrouped ? groupByFlagColor(rows, (r) => r.c) : null;
+
+  const renderTable = (tableRows, maxH = 520) => (
+    <div style={{ overflowX: "auto", maxHeight: maxH, overflowY: "auto" }}>
+      <table style={{ width: "100%", borderCollapse: "collapse" }}>
+        <thead style={{ position: "sticky", top: 0, background: A.bgCard || A.bg, zIndex: 1 }}>
+          <tr>
+            {col("flag", "Ticker", "left", "Click to group by flag colour")}
+            {col("zvr", "ZVR", "right", "Relative volume at time: today's volume ÷ the stock's average volume by this time of day. 1.00 = normal pace. After hours: the last value from the session")}
+            {col("chg", "Chg")}
+            {col("thrust", "Thrust", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
+            {col("fromOpen", "From open")}
+            {col("adr", "ADR")}
+            {col("offHi", "Off high")}
+            {col("rs", "RS")}
+            {col("eps", "EPS", "right", EPS_TIP)}
+            <th style={th(A)}>Layer</th>
+            <th style={th(A, "right")}>Act</th>
+          </tr>
+        </thead>
+        <tbody>
+          {tableRows.map((r) => {
+            const on = chartTicker === r.t;
+            const cHex = flagHex(r.c, A);
+            const hl = flagRowHighlight(cHex, { selected: on, selectedAccent: A.green, hoverBg: A.bgHover });
+            const inFc = focusSet.has(r.t);
+            return (
+              <tr
+                key={r.t}
+                data-nav={r.t}
+                className={on ? "tp-click-row tp-row-active" : "tp-click-row"}
+                onClick={() => onTicker(r.t)}
+                style={{
+                  cursor: "pointer",
+                  background: hl.background,
+                  boxShadow: hl.boxShadow,
+                }}
+              >
+                <td style={td(A)}>
+                  <FlagButton t={r.t} A={A} />
+                  <span style={{ color: A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span>
+                  <TierMark t={r.t} />
+                  <EarningsBadge s={stockMap?.[r.t]} />
+                </td>
+                <td style={{ ...td(A, "right"), color: r.zvr >= 1.5 ? A.green : r.zvr >= 1 ? A.text : A.textMuted, fontWeight: r.zvr >= 1.5 ? 700 : 400 }}>{r.zvr == null ? "—" : r.zvr.toFixed(2)}</td>
+                <td style={{ ...td(A, "right"), color: (r.chg ?? 0) >= 0 ? A.green : A.red, fontWeight: 600 }}>{pct(r.chg, 2)}</td>
+                <td style={{ ...td(A, "right"), color: r.thrust == null ? A.textMuted : r.thrust > 0 ? A.green : r.thrust < 0 ? A.red : A.textMuted, fontWeight: r.thrust != null && Math.abs(r.thrust) >= 1.5 ? 700 : 500, fontFamily: MONO }}>{r.thrust != null ? `${r.thrust > 0 ? "+" : ""}${r.thrust.toFixed(1)}` : "—"}</td>
+                <td style={{ ...td(A, "right"), color: (r.fromOpen ?? 0) >= 0 ? A.green : A.red, fontWeight: 700 }}>{pct(r.fromOpen, 2)}</td>
+                <td style={td(A, "right")}>{r.adr == null ? "—" : `${r.adr.toFixed(1)}%`}</td>
+                <td style={td(A, "right")}>{pct(r.offHi)}</td>
+                <td style={{ ...td(A, "right"), color: r.rs >= 90 ? A.green : r.rs >= 70 ? A.yellow : r.rs != null ? A.red : A.textMuted }}>{r.rs ?? "—"}</td>
+                <td title={r.epsTip || ""} style={{ ...td(A, "right"), color: r.eps >= 80 ? A.green : r.eps >= 50 ? A.yellow : r.eps != null ? A.red : A.textMuted }}>{r.eps ?? "—"}{r.epsAcc ? <span style={{ color: A.green, fontSize: 9.5 }}>▲</span> : null}</td>
+                <td style={{ ...td(A), fontSize: 11, maxWidth: 160, overflow: "hidden", textOverflow: "ellipsis" }}>
+                  <LayerLink r={r} A={A} onLayer={onLayer} />
+                </td>
+                <td style={td(A, "right")} onClick={(e) => e.stopPropagation()}>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+                    {setFocus && (
+                      <button
+                        type="button"
+                        onClick={() => toggleFocusTicker(r.t)}
+                        title={inFc ? `Remove ${r.t} from Focus ⚡` : `Promote ${r.t} to Focus ⚡`}
+                        style={{
+                          background: inFc ? `${A.cyan}22` : "transparent",
+                          border: `1px solid ${inFc ? A.cyan : A.border}`,
+                          color: inFc ? A.cyan : A.textMuted,
+                          borderRadius: 3,
+                          padding: "1px 4px",
+                          fontSize: 9.5,
+                          fontFamily: MONO,
+                          fontWeight: 700,
+                          cursor: "pointer",
+                        }}
+                      >
+                        ⚡FC
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setFlag(r.t, null)}
+                      title={`Clear ${r.c} flag on ${r.t}`}
+                      style={{
+                        background: "transparent",
+                        border: "none",
+                        color: A.textMuted,
+                        cursor: "pointer",
+                        fontSize: 11,
+                        padding: "0 2px",
+                      }}
+                    >
+                      ✕
+                    </button>
+                  </span>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+
   return (
     <div>
-      <div style={{ display: "flex", gap: 6, alignItems: "center", marginBottom: 6, flexWrap: "wrap" }}>
-        {[null, ...FLAG_ORDER].map((k) => (
-          <button key={k || "all"} type="button" onClick={() => setOnly(k)}
-            style={{ display: "flex", alignItems: "center", gap: 5, background: only === k ? A.bgHover : "transparent",
-              border: `1px solid ${only === k ? A.borderLight : A.border}`, borderRadius: 6, padding: "3px 9px", fontSize: 11, fontWeight: only === k ? 700 : 600, color: A.text, cursor: "pointer", transition: "background-color 140ms ease, border-color 140ms ease" }}>
-            {k ? <span style={{ width: 9, height: 9, borderRadius: "50%", background: flagHex(k, A) }} /> : null}
-            {k ? k[0].toUpperCase() + k.slice(1) : "All"} <span style={{ color: A.textMuted, fontFamily: MONO, fontSize: 10 }}>{k ? counts[k] : tickers.length}</span>
+      <div style={{ display: "flex", gap: 6, alignItems: "center", marginBottom: 8, flexWrap: "wrap" }}>
+        {[null, ...FLAG_ORDER].map((k) => {
+          const active = only === k;
+          const hex = k ? flagHex(k, A) : null;
+          return (
+            <button key={k || "all"} type="button" onClick={() => setOnly(k)}
+              style={{
+                display: "flex", alignItems: "center", gap: 5,
+                background: active ? (hex ? `${hex}22` : A.bgHover) : "transparent",
+                border: `1px solid ${active ? (hex || A.borderLight) : A.border}`,
+                borderRadius: 6, padding: "3px 9px", fontSize: 11,
+                fontWeight: active ? 700 : 600,
+                color: active && hex ? hex : A.text,
+                cursor: "pointer",
+                transition: "background-color 140ms ease, border-color 140ms ease",
+              }}>
+              {k ? <span style={{ width: 9, height: 9, borderRadius: "50%", background: hex }} /> : null}
+              {k ? k[0].toUpperCase() + k.slice(1) : "All"} <span style={{ color: active && hex ? hex : A.textMuted, fontFamily: MONO, fontSize: 10 }}>{k ? counts[k] : tickers.length}</span>
+            </button>
+          );
+        })}
+        {!only && tickers.length > 0 && (
+          <button
+            type="button"
+            onClick={toggleGrouped}
+            title={grouped ? "Switch to a single flat table across all flag colors" : "Group flagged tickers into Red / Blue / Gold sections"}
+            style={{
+              background: grouped ? A.bgHover : "transparent",
+              border: `1px solid ${grouped ? (A.borderLight || A.border) : A.border}`,
+              color: grouped ? A.text : A.textMuted,
+              borderRadius: 6,
+              padding: "3px 8px",
+              fontSize: 10.5,
+              fontFamily: MONO,
+              fontWeight: grouped ? 700 : 600,
+              cursor: "pointer",
+            }}
+          >
+            {grouped ? "By Color" : "Flat"}
           </button>
-        ))}
+        )}
         <span style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 8 }}>
           <CopyTickersBtn tickers={rows.map((r) => r.t)} A={A} />
           {at && tickers.length ? <span style={{ fontSize: 10, color: A.textMuted }}>{`Live · ${at.toLocaleTimeString()}`}</span> : null}
         </span>
       </div>
       {!rows.length ? (
-        <div style={{ fontSize: 11, color: A.textMuted, padding: "6px 2px" }}>
-          {tickers.length ? "No flags of this color." : "Nothing flagged yet. Click the ⚐ next to any ticker in the other tabs."}
+        <div style={{ fontSize: 11.5, color: A.textMuted, padding: "18px 8px", textAlign: "center", border: `1px dashed ${A.border}`, borderRadius: 8 }}>
+          {tickers.length ? "No flags of this color." : "Nothing flagged yet. Click ⚐ next to any ticker (or press 1 / 2 / 3 on a chart) to flag Red, Gold, or Blue."}
         </div>
-      ) : (
-        <div style={{ overflowX: "auto", maxHeight: 520, overflowY: "auto" }}>
-          <table style={{ width: "100%", borderCollapse: "collapse" }}>
-            <thead style={{ position: "sticky", top: 0, background: A.bgCard || A.bg, zIndex: 1 }}>
-              <tr>
-                {col("flag", "Ticker", "left", "Click to group by flag colour")}
-                {col("zvr", "ZVR", "right", "Relative volume at time: today's volume ÷ the stock's average volume by this time of day. 1.00 = normal pace. After hours: the last value from the session")}{col("chg", "Chg")}{col("thrust", "Thrust", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}{col("fromOpen", "From open")}
-                {col("adr", "ADR")}{col("offHi", "Off high")}{col("rs", "RS")}{col("eps", "EPS", "right", EPS_TIP)}
-                <th style={th(A)}>Layer</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => {
-                const on = chartTicker === r.t;
-                return (
-                <tr
-                  key={r.t}
-                  data-nav={r.t}
-                  className={on ? "tp-click-row tp-row-active" : "tp-click-row"}
-                  onClick={() => onTicker(r.t)}
+      ) : showGrouped ? (
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          {groups.map((g) => {
+            const hex = flagHex(g.color, A);
+            return (
+              <div
+                key={g.color}
+                style={{
+                  border: `1px solid ${hex}44`,
+                  borderLeft: `3px solid ${hex}`,
+                  borderRadius: 7,
+                  overflow: "hidden",
+                  background: A.bgCard,
+                }}
+              >
+                <div
                   style={{
-                    cursor: "pointer",
-                    background: on ? A.bgHover : "transparent",
-                    boxShadow: on ? `inset 2px 0 0 ${A.green}` : "none",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 8,
+                    padding: "5px 10px",
+                    background: `${hex}18`,
+                    borderBottom: `1px solid ${hex}33`,
                   }}
                 >
-                  <td style={td(A)}><FlagButton t={r.t} A={A} /><span style={{ color: A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span><TierMark t={r.t} /><EarningsBadge s={stockMap?.[r.t]} /></td>
-                  <td style={{ ...td(A, "right"), color: r.zvr >= 1.5 ? A.green : r.zvr >= 1 ? A.text : A.textMuted, fontWeight: r.zvr >= 1.5 ? 700 : 400 }}>{r.zvr == null ? "—" : r.zvr.toFixed(2)}</td>
-                  <td style={{ ...td(A, "right"), color: (r.chg ?? 0) >= 0 ? A.green : A.red }}>{pct(r.chg, 2)}</td>
-                  <td style={{ ...td(A, "right"), color: r.thrust == null ? A.textMuted : r.thrust > 0 ? A.green : r.thrust < 0 ? A.red : A.textMuted, fontWeight: r.thrust != null && Math.abs(r.thrust) >= 1.5 ? 700 : 500, fontFamily: MONO }}>{r.thrust != null ? `${r.thrust > 0 ? "+" : ""}${r.thrust.toFixed(1)}` : "—"}</td>
-                  <td style={{ ...td(A, "right"), color: (r.fromOpen ?? 0) >= 0 ? A.green : A.red, fontWeight: 700 }}>{pct(r.fromOpen, 2)}</td>
-                  <td style={td(A, "right")}>{r.adr == null ? "—" : `${r.adr.toFixed(1)}%`}</td>
-                  <td style={td(A, "right")}>{pct(r.offHi)}</td>
-                  <td style={{ ...td(A, "right"), color: r.rs >= 90 ? A.green : r.rs >= 70 ? A.yellow : r.rs != null ? A.red : A.textMuted }}>{r.rs ?? "—"}</td>
-                  <td title={r.epsTip || ""} style={{ ...td(A, "right"), color: r.eps >= 80 ? A.green : r.eps >= 50 ? A.yellow : r.eps != null ? A.red : A.textMuted }}>{r.eps ?? "—"}{r.epsAcc ? <span style={{ color: A.green, fontSize: 9.5 }}>▲</span> : null}</td>
-                  <td style={{ ...td(A), fontSize: 11, maxWidth: 180, overflow: "hidden", textOverflow: "ellipsis" }}>
-                    <LayerLink r={r} A={A} onLayer={onLayer} />
-                  </td>
-                </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                  <button
+                    type="button"
+                    onClick={() => setOnly(g.color)}
+                    title={`Filter to ${g.label} flags only`}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 6,
+                      background: "transparent",
+                      border: "none",
+                      padding: 0,
+                      cursor: "pointer",
+                      color: hex,
+                      fontSize: 11,
+                      fontWeight: 800,
+                      fontFamily: MONO,
+                      letterSpacing: 0.4,
+                      textTransform: "uppercase",
+                    }}
+                  >
+                    <span style={{ width: 8, height: 8, borderRadius: "50%", background: hex }} />
+                    {g.label}
+                    <span style={{ opacity: 0.85 }}>({g.count})</span>
+                  </button>
+                  {g.avgChg != null && (
+                    <span style={{ fontSize: 10.5, fontFamily: MONO, fontWeight: 700, color: g.avgChg >= 0 ? A.green : A.red }}>
+                      avg {g.avgChg > 0 ? "+" : ""}{g.avgChg.toFixed(2)}%
+                    </span>
+                  )}
+                  <span style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 6 }}>
+                    <CopyTickersBtn tickers={g.rows.map((r) => r.t)} A={A} label={`Copy ${g.label}`} />
+                  </span>
+                </div>
+                {renderTable(g.rows, 340)}
+              </div>
+            );
+          })}
         </div>
+      ) : (
+        renderTable(rows, 540)
       )}
     </div>
   );
@@ -1630,7 +1810,9 @@ export function WatchlistPortfolioTab({
   setWatchlist,
 }) {
   const profiles = useJson("/data/rvol_profiles.json");
+  const flags = useFlags();
   const [only, setOnly] = useState(null); // null = all | "pf" | "wl"
+  const [flagFilter, setFlagFilter] = useState(null); // null | "flagged" | "red" | "blue" | "gold"
   const [input, setInput] = useState("");
   const [sort, setSort] = useState({ k: "group", d: 1 });
 
@@ -1644,11 +1826,21 @@ export function WatchlistPortfolioTab({
     return out;
   }, [portfolio, watchlist]);
 
-  const visibleTickers = useMemo(() => {
+  const scopeTickers = useMemo(() => {
     if (only === "pf") return allTickers.filter((t) => pfSet.has(t));
     if (only === "wl") return allTickers.filter((t) => wlSet.has(t));
     return allTickers;
   }, [allTickers, only, pfSet, wlSet]);
+
+  const flagCounts = useMemo(
+    () => summarizeFlagCounts(flags, scopeTickers),
+    [flags, scopeTickers]
+  );
+
+  const visibleTickers = useMemo(
+    () => filterByFlag(scopeTickers, flags, flagFilter),
+    [scopeTickers, flags, flagFilter]
+  );
 
   const { quotes, at } = useScanQuotes(allTickers, true);
   const clock = etClock();
@@ -1733,8 +1925,9 @@ export function WatchlistPortfolioTab({
         epsAcc: s.eps_accel,
         erDays: s.earnings_days ?? null,
         rslTip: rsLeads(s),
-        layer: L?.name,
-        layerSt: L?.st,
+        layer: L?.name || s.themes?.[0] || s.industry || null,
+        layerSt: L?.st || null,
+        flagColor: getFlagColor(flags, t),
       };
     });
     const { k, d } = sort;
@@ -1746,7 +1939,7 @@ export function WatchlistPortfolioTab({
       return ((x - y) * d) || a.t.localeCompare(b.t);
     });
     return out;
-  }, [visibleTickers, quotes, stockMap, tickerLayer, pfSet, wlSet, clock.session, snapOk, snap, profiles, rm, frac, sort]);
+  }, [visibleTickers, quotes, stockMap, tickerLayer, pfSet, wlSet, flags, clock.session, snapOk, snap, profiles, rm, frac, sort]);
 
   const col = (k, label, align = "right", title) => (
     <th
@@ -1860,9 +2053,48 @@ export function WatchlistPortfolioTab({
         </span>
       </div>
 
+      {flagCounts.total > 0 && (
+        <div style={{ display: "flex", gap: 5, alignItems: "center", marginBottom: 8, flexWrap: "wrap" }}>
+          <span style={{ fontSize: 10, fontFamily: MONO, color: A.textMuted, textTransform: "uppercase", letterSpacing: 0.4 }}>Flags:</span>
+          {[
+            [null, "All", scopeTickers.length, null],
+            ["flagged", "⚑ Flagged", flagCounts.total, A.gold || "#e3b341"],
+            ...FLAG_ORDER.map((c) => [c, c[0].toUpperCase() + c.slice(1), flagCounts[c], flagHex(c, A)]),
+          ].map(([k, label, n, hex]) => {
+            if (k && k !== "flagged" && n === 0 && flagFilter !== k) return null;
+            const on = flagFilter === k;
+            return (
+              <button
+                key={k || "all-flags"}
+                type="button"
+                onClick={() => setFlagFilter(on && k ? null : k)}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 4,
+                  background: on ? (hex ? `${hex}22` : A.bgHover) : "transparent",
+                  border: `1px solid ${on ? (hex || A.borderLight) : A.border}`,
+                  color: on && hex ? hex : A.textDim,
+                  borderRadius: 5,
+                  padding: "2px 7px",
+                  fontSize: 10.5,
+                  fontWeight: on ? 700 : 600,
+                  cursor: "pointer",
+                }}
+              >
+                {k && k !== "flagged" && <span style={{ width: 7, height: 7, borderRadius: "50%", background: hex }} />}
+                {label} <span style={{ fontFamily: MONO, fontSize: 9.5, opacity: 0.85 }}>{n}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {!rows.length ? (
         <div style={{ fontSize: 11, color: A.textMuted, padding: "8px 2px" }}>
-          {allTickers.length
+          {flagFilter
+            ? "No tickers in this list match that flag filter."
+            : allTickers.length
             ? `No tickers in ${only === "pf" ? "Portfolio" : "Watchlist"} yet.`
             : "No holdings or watched stocks yet. Add tickers above or use +PF / +WL in the chart header."}
         </div>
@@ -1888,6 +2120,8 @@ export function WatchlistPortfolioTab({
             <tbody>
               {rows.map((r) => {
                 const on = chartTicker === r.t;
+                const cHex = r.flagColor ? flagHex(r.flagColor, A) : null;
+                const hl = flagRowHighlight(cHex, { selected: on, selectedAccent: A.green, hoverBg: A.bgHover });
                 return (
                 <tr
                   key={r.t}
@@ -1896,8 +2130,8 @@ export function WatchlistPortfolioTab({
                   onClick={() => onTicker(r.t)}
                   style={{
                     cursor: "pointer",
-                    background: on ? A.bgHover : "transparent",
-                    boxShadow: on ? `inset 2px 0 0 ${A.green}` : "none",
+                    background: hl.background,
+                    boxShadow: hl.boxShadow,
                   }}
                 >
                   <td style={td(A)}>

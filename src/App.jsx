@@ -6,6 +6,8 @@ import { lazy, Suspense, useEffect, useState, useMemo, useCallback } from "react
 import { ARIA_DARK, ARIA_LIGHT, FONT_SANS, FONT_MONO } from "./styles.js";
 import { isPipelineStale } from "./utils.js";
 import LeadershipView, { LEAD_INDEXES } from "./LeadershipView.jsx";
+import { FLAG_ORDER, flagHex, useFlags } from "./lead/core.jsx";
+import { summarizeFlagCounts } from "./lead/cockpitFlagsMath.js";
 import { AriaThemeContext, useAriaTheme, useAriaThemeControls } from "./themeContext.js";
 import { useLiveQuotes } from "./hooks/useLiveQuotes.js";
 import { useLocalStorageList } from "./hooks/useUserData.js";
@@ -126,6 +128,8 @@ function AppMain() {
   const [portfolio, setPortfolio] = useLocalStorageList("themepulse-portfolio");
   const [watchlist, setWatchlist] = useLocalStorageList("themepulse-watchlist");
   const [focusList] = useLocalStorageList("themepulse-focus");
+  const flags = useFlags();
+  const flagCounts = useMemo(() => summarizeFlagCounts(flags), [flags]);
   const [cockpitOpen, setCockpitOpen] = useState(false);
   const [cockpitTab, setCockpitTab] = useState("focus");
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -346,10 +350,20 @@ function AppMain() {
       id: "view:cockpit",
       kind: "view",
       label: "⚡ COCKPIT",
-      subtitle: "Slide-over execution drawer (Focus, Lists, Alerts, Journal)",
+      subtitle: "Slide-over execution drawer (Focus, Flagged, Lists, Alerts, Journal)",
       keywords: ["cockpit", "drawer", "lists", "alerts", "execution"],
       active: cockpitOpen,
       run: () => openCockpit("focus"),
+    },
+    {
+      id: "action:flagged",
+      kind: "action",
+      label: "Open Flagged ⚑",
+      subtitle: flagCounts.total > 0
+        ? `Review ${flagCounts.total} flagged ticker${flagCounts.total === 1 ? "" : "s"} (Red ${flagCounts.red} · Blue ${flagCounts.blue} · Gold ${flagCounts.gold})`
+        : "Review flagged tickers by color (Red, Blue, Gold)",
+      keywords: ["flag", "flagged", "red", "blue", "gold", "color", "review", "cockpit"],
+      run: () => openCockpit("flagged"),
     },
     {
       id: "action:theme",
@@ -375,7 +389,7 @@ function AppMain() {
       keywords: ["schwab", "journal", "trades", "csv", "post-analysis", "minervini"],
       run: () => openCockpit("journal"),
     },
-  ], [mainView, cockpitOpen, themeMode, focusList.length, switchView, openCockpit, toggleTheme]);
+  ], [mainView, cockpitOpen, themeMode, focusList.length, flagCounts, switchView, openCockpit, toggleTheme]);
 
   // ── Now safe to do conditional early returns ───────────────────────────
   if (data.loading) {
@@ -517,8 +531,17 @@ function AppMain() {
               }}>{label}</button>
           ))}
           <button
-            onClick={() => setCockpitOpen((v) => !v)}
-            title="Execution Cockpit — Focus ⚡, Lists, Custom Alerts & Schwab Journal"
+            onClick={() => {
+              if (!cockpitOpen && focusList.length === 0 && flagCounts.total > 0) {
+                setCockpitTab("flagged");
+              }
+              setCockpitOpen((v) => !v);
+            }}
+            title={
+              flagCounts.total > 0
+                ? `Execution Cockpit — Focus ⚡ (${focusList.length}), Flagged ⚑ (Red ${flagCounts.red} · Blue ${flagCounts.blue} · Gold ${flagCounts.gold}), Lists, Alerts & Journal`
+                : "Execution Cockpit — Focus ⚡, Flagged ⚑, Lists, Custom Alerts & Schwab Journal"
+            }
             style={{
               background: cockpitOpen ? "rgba(56,189,248,0.16)" : "transparent",
               border: `1px solid ${cockpitOpen ? ARIA.cyan : ARIA.border}`,
@@ -532,12 +555,22 @@ function AppMain() {
               letterSpacing: 0.3,
               display: "inline-flex",
               alignItems: "center",
-              gap: 4,
+              gap: 5,
             }}
           >
             <span>⚡ COCKPIT</span>
             {focusList.length > 0 && (
               <span style={{ fontFamily: FONT_MONO, fontSize: 10, color: ARIA.cyan }}>{focusList.length}</span>
+            )}
+            {flagCounts.total > 0 && (
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}>
+                {FLAG_ORDER.map((c) => flagCounts[c] > 0 ? (
+                  <span
+                    key={c}
+                    style={{ width: 6, height: 6, borderRadius: "50%", background: flagHex(c, ARIA) }}
+                  />
+                ) : null)}
+              </span>
             )}
           </button>
         </div>

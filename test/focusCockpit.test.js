@@ -13,6 +13,13 @@ import {
 } from "../src/wheelTrades.js";
 import userdataHandler from "../api/userdata.js";
 import { createToken } from "../api/auth.js";
+import {
+  getFlagColor,
+  summarizeFlagCounts,
+  filterByFlag,
+  groupByFlagColor,
+  flagRowHighlight,
+} from "../src/lead/cockpitFlagsMath.js";
 
 test("parseSchwabAllRealized parses both stocks and options while parseSchwabRealized keeps skipping stocks", () => {
   const csv = [
@@ -297,4 +304,65 @@ test("api/userdata persists customAlerts and equityTrades while preserving backw
       else process.env[k] = v;
     }
   }
+});
+
+test("cockpitFlagsMath counts, filters, groups by color, and styles flagged rows accurately", () => {
+  const flags = {
+    NVDA: { c: "red", at: "2026-11-29T10:00:00Z" },
+    CLS: { c: "gold", at: "2026-11-29T10:01:00Z" },
+    PLTR: { c: "red", at: "2026-11-29T10:02:00Z" },
+    META: { c: "blue", at: "2026-11-29T10:03:00Z" },
+    SMCI: { c: null, at: "2026-11-29T10:04:00Z" }, // cleared tombstone
+    BAD: { c: "purple", at: "2026-11-29T10:05:00Z" }, // unknown color ignored
+  };
+
+  assert.equal(getFlagColor(flags, "NVDA"), "red");
+  assert.equal(getFlagColor(flags, "SMCI"), null);
+  assert.equal(getFlagColor(flags, "BAD"), null);
+
+  // Whole-map summary ignores tombstones & unknown colors
+  const allCounts = summarizeFlagCounts(flags);
+  assert.deepEqual(allCounts, { total: 4, red: 2, blue: 1, gold: 1, unflagged: 0 });
+
+  // Scoped ticker summary deduplicates and counts unflagged
+  const focusCounts = summarizeFlagCounts(flags, ["NVDA", "CLS", "AAPL", "NVDA"]);
+  assert.deepEqual(focusCounts, { total: 2, red: 1, blue: 0, gold: 1, unflagged: 1 });
+
+  // Filtering by all / flagged / unflagged / specific color
+  const items = [{ t: "NVDA" }, { t: "CLS" }, { t: "META" }, { t: "AAPL" }];
+  assert.equal(filterByFlag(items, flags, null, (x) => x.t).length, 4);
+  assert.deepEqual(filterByFlag(items, flags, "flagged", (x) => x.t).map((x) => x.t), ["NVDA", "CLS", "META"]);
+  assert.deepEqual(filterByFlag(items, flags, "unflagged", (x) => x.t).map((x) => x.t), ["AAPL"]);
+  assert.deepEqual(filterByFlag(items, flags, "gold", (x) => x.t).map((x) => x.t), ["CLS"]);
+  assert.deepEqual(filterByFlag(items, flags, "red", (x) => x.t).map((x) => x.t), ["NVDA"]);
+
+  // Grouping in canonical red -> blue -> gold order with avgChg and skipping empty colors
+  const rows = [
+    { t: "CLS", c: "gold", chg: 4.5 },
+    { t: "NVDA", c: "red", chg: 3.0 },
+    { t: "PLTR", c: "red", chg: 1.0 },
+  ];
+  const groups = groupByFlagColor(rows);
+  assert.deepEqual(groups.map((g) => g.color), ["red", "gold"]);
+  assert.equal(groups[0].count, 2);
+  assert.equal(groups[0].avgChg, 2);
+  assert.equal(groups[1].count, 1);
+  assert.equal(groups[1].avgChg, 4.5);
+
+  // Row highlight styling preserves flag color tint & left bar for both default and selected states
+  const hlFlagged = flagRowHighlight("#f87171", { selected: false, selectedAccent: "#22d3ee", hoverBg: "#222" });
+  assert.equal(hlFlagged.background, "#f8717115");
+  assert.equal(hlFlagged.boxShadow, "inset 3px 0 0 #f87171");
+
+  const hlFlaggedSel = flagRowHighlight("#f87171", { selected: true, selectedAccent: "#22d3ee", hoverBg: "#222" });
+  assert.equal(hlFlaggedSel.background, "#f8717129");
+  assert.equal(hlFlaggedSel.boxShadow, "inset 4px 0 0 #f87171");
+
+  const hlPlainSel = flagRowHighlight(null, { selected: true, selectedAccent: "#22d3ee", hoverBg: "#222" });
+  assert.equal(hlPlainSel.background, "#222");
+  assert.equal(hlPlainSel.boxShadow, "inset 2px 0 0 #22d3ee");
+
+  const hlPlain = flagRowHighlight(null);
+  assert.equal(hlPlain.background, "transparent");
+  assert.equal(hlPlain.boxShadow, "none");
 });
