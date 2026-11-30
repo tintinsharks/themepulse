@@ -361,11 +361,11 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, active, onI
           <table style={{ width: "100%", borderCollapse: "collapse" }}>
             <thead>
               <tr>
-                <th style={th(A, "left")} title="Setup Quality Grade (A+/A/B/C · 0–100) — click any badge for breakdown">Grade</th>
                 <th style={th(A, "left")}>Ticker</th>
                 <th style={th(A, "right")}>Price</th>
                 <th style={th(A, "right")}>Chg%</th>
                 <th style={th(A, "right")}>ZVR</th>
+                <th style={th(A, "left")} title="Setup Quality Grade (A+/A/B/C · 0–100) — click any badge for breakdown">Grade</th>
                 <th style={th(A, "right")}>RS</th>
                 <th style={th(A, "right")} title="Today's Low (LOD) stop and distance from current price">LOD Stop / Risk%</th>
                 <th style={th(A, "right")}>Actions</th>
@@ -388,9 +388,6 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, active, onI
                       boxShadow: hl.boxShadow,
                     }}
                   >
-                    <td style={td(A)}>
-                      <SetupGradePill A={A} evalObj={r.gradeEval} onInspect={onInspectGrade} />
-                    </td>
                     <td style={td(A)}>
                       <FlagButton t={r.t} A={A} />
                       <span style={{ color: A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span>
@@ -428,6 +425,9 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, active, onI
                     </td>
                     <td style={{ ...td(A, "right"), color: r.zvr == null ? A.textMuted : r.zvr >= 2 ? A.yellow : r.zvr >= 1.3 ? A.green : A.textDim, fontWeight: (r.zvr ?? 0) >= 1.3 ? 700 : 400 }}>
                       {r.zvr == null ? "—" : `${r.zvr.toFixed(2)}×`}
+                    </td>
+                    <td style={td(A)}>
+                      <SetupGradePill A={A} evalObj={r.gradeEval} onInspect={onInspectGrade} />
                     </td>
                     <td style={{ ...td(A, "right"), color: r.rs == null ? A.textMuted : r.rs >= 90 ? A.green : r.rs >= 70 ? A.yellow : A.red, fontWeight: 700 }}>
                       {r.rs ?? "—"}

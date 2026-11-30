@@ -1674,9 +1674,9 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
       <table style={{ width: "100%", borderCollapse: "collapse" }}>
         <thead style={fullHeight ? { background: A.bgCard || A.bg } : { position: "sticky", top: 0, background: A.bgCard || A.bg, zIndex: 1 }}>
           <tr>
-            {col("gradeScore", "Grade", "left", "Setup Quality Grade (A+/A/B/C · 0–100) — click any badge for breakdown")}
             {col("flag", "Ticker", "left", "Click to group by flag colour")}
             {col("zvr", "ZVR", "right", "Relative volume at time: today's volume ÷ the stock's average volume by this time of day. 1.00 = normal pace. After hours: the last value from the session")}
+            {col("gradeScore", "Grade", "left", "Setup Quality Grade (A+/A/B/C · 0–100) — click any badge for breakdown")}
             {col("chg", "Chg")}
             {col("thrust", "Thrust", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
             {col("fromOpen", "From open")}
@@ -1707,9 +1707,6 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
                   boxShadow: hl.boxShadow,
                 }}
               >
-                <td style={tdCompact("left")}>
-                  <SetupGradePill A={A} evalObj={r.gradeEval} onInspect={onInspectGrade} />
-                </td>
                 <td style={tdCompact()}>
                   <FlagButton t={r.t} A={A} />
                   <span style={{ color: A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span>
@@ -1717,6 +1714,9 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
                   <EarningsBadge s={stockMap?.[r.t]} />
                 </td>
                 <td style={{ ...tdCompact("right"), color: r.zvr >= 1.5 ? A.green : r.zvr >= 1 ? A.text : A.textMuted, fontWeight: r.zvr >= 1.5 ? 700 : 400 }}>{r.zvr == null ? "—" : r.zvr.toFixed(2)}</td>
+                <td style={tdCompact("left")}>
+                  <SetupGradePill A={A} evalObj={r.gradeEval} onInspect={onInspectGrade} />
+                </td>
                 <td style={{ ...tdCompact("right"), color: (r.chg ?? 0) >= 0 ? A.green : A.red, fontWeight: 600 }}>{pct(r.chg, 2)}</td>
                 <td style={{ ...tdCompact("right"), color: r.thrust == null ? A.textMuted : r.thrust > 0 ? A.green : r.thrust < 0 ? A.red : A.textMuted, fontWeight: r.thrust != null && Math.abs(r.thrust) >= 1.5 ? 700 : 500, fontFamily: MONO }}>{r.thrust != null ? `${r.thrust > 0 ? "+" : ""}${r.thrust.toFixed(1)}` : "—"}</td>
                 <td style={{ ...tdCompact("right"), color: (r.fromOpen ?? 0) >= 0 ? A.green : A.red, fontWeight: 700 }}>{pct(r.fromOpen, 2)}</td>
@@ -2221,10 +2221,10 @@ export function WatchlistPortfolioTab({
           <table style={{ width: "100%", borderCollapse: "collapse" }}>
             <thead style={fullHeight ? { background: A.bgCard || A.bg } : { position: "sticky", top: 0, background: A.bgCard || A.bg, zIndex: 1 }}>
               <tr>
-                {col("gradeScore", "Grade", "left", "Setup Quality Grade (A+/A/B/C · 0–100) — click any badge for breakdown")}
                 {col("group", "List", "left", "Grouped by Portfolio then Watchlist")}
                 <th style={thC("left")}>Ticker</th>
                 {col("zvr", "ZVR", "right", "Relative volume at time vs 10-day intraday volume profile")}
+                {col("gradeScore", "Grade", "left", "Setup Quality Grade (A+/A/B/C · 0–100) — click any badge for breakdown")}
                 {col("chg", "Chg")}
                 {col("fromOpen", "From open")}
                 {col("cr", "CR%", "right", "Closing Range — where price sits in today's low-to-high range")}
@@ -2253,9 +2253,6 @@ export function WatchlistPortfolioTab({
                     boxShadow: hl.boxShadow,
                   }}
                 >
-                  <td style={tdC("left")}>
-                    <SetupGradePill A={A} evalObj={r.gradeEval} onInspect={onInspectGrade} />
-                  </td>
                   <td style={tdC()}>
                     <span style={{ display: "inline-flex", gap: 3 }}>
                       {r.inPf && (
@@ -2286,6 +2283,9 @@ export function WatchlistPortfolioTab({
                   </td>
                   <td style={{ ...tdC("right"), color: r.zvr >= 1.5 ? A.green : r.zvr >= 1 ? A.text : A.textMuted, fontWeight: r.zvr >= 1.5 ? 700 : 400 }}>
                     {r.zvr == null ? "—" : r.zvr.toFixed(2)}
+                  </td>
+                  <td style={tdC("left")}>
+                    <SetupGradePill A={A} evalObj={r.gradeEval} onInspect={onInspectGrade} />
                   </td>
                   <td style={{ ...tdC("right"), color: (r.chg ?? 0) >= 0 ? A.green : A.red, fontWeight: 600 }}>
                     {pct(r.chg, 2)}
