@@ -1115,70 +1115,14 @@ export function ChartPanelInline({
         </ErrorBoundary>
       </div>
 
-      {/* Thin header bar — ticker · stage · layer · ADR · Next ER (left), controls & ticker input (right) */}
-      <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "5px 12px", borderTop: `1px solid ${ARIA.border}`, borderBottom: `1px solid ${ARIA.border}`, flexShrink: 0, overflowX: "auto", whiteSpace: "nowrap" }}>
-        <img key={ticker} src={`https://images.financialmodelingprep.com/symbol/${ticker}.png`} alt="" onError={(e) => { e.target.style.display = "none"; }}
-          style={{ width: 20, height: 20, borderRadius: 4, background: "#ffffff", objectFit: "contain", padding: 1.5, flexShrink: 0 }} />
-        <span style={{ fontSize: 13, fontWeight: 800, fontFamily: MONO, color: ARIA.text, flexShrink: 0 }}>{ticker}</span>
-        {(() => {
-          const oneilIx = getCachedOneilIndex(stockMap);
-          const opTop = extractOneilProfile(stockInfo, oneilIx, liveQuote);
-          if (!opTop || opTop.rankInGroup == null || opTop.groupRank == null) return null;
-          const peerColor = opTop.rankInGroup <= 3 ? ARIA.green : ARIA.textDim;
-          const indColor = opTop.groupRank >= 75 ? ARIA.green : opTop.groupRank >= 50 ? "#fbbf24" : ARIA.textMuted;
-          return (
-            <span style={{ fontSize: 10, fontFamily: MONO, display: "inline-flex", alignItems: "baseline", gap: 6, flexShrink: 0 }}>
-              <span
-                title={`Ranked #${opTop.rankInGroup} out of ${opTop.memberCount} stocks in ${opTop.group} (by EPS + RS). Green = top 3 leader.`}
-                style={{ color: peerColor, fontWeight: opTop.rankInGroup <= 3 ? 700 : 500 }}
-              >
-                #{opTop.rankInGroup} <span style={{ color: ARIA.textMuted, fontWeight: 400 }}>of {opTop.memberCount}</span>
-              </span>
-              <span style={{ color: ARIA.border }}>·</span>
-              <span
-                title={`${opTop.group} industry RS rank: ${opTop.groupRank}/99 (75+ = top-quartile leading group, 50–74 = mid-tier, <50 = lagging)`}
-                style={{ display: "inline-flex", alignItems: "baseline", gap: 3 }}
-              >
-                <span style={{ color: ARIA.textMuted }}>Ind RS</span>
-                <span style={{ color: indColor, fontWeight: 700 }}>{opTop.groupRank}</span>
-              </span>
-            </span>
-          );
-        })()}
-        {tickerLayers.length > 0 ? (
-          <span onClick={() => { try { window.dispatchEvent(new CustomEvent("tp-open-layer", { detail: { themeId: tickerLayers[0].themeId, layer: tickerLayers[0].layer } })); } catch {} }}
-            title={`${tickerLayers[0].theme} — click to view layer members${tickerLayers.length > 1 ? ` (+${tickerLayers.length - 1} more layer${tickerLayers.length - 1 > 1 ? "s" : ""})` : ""}`}
-            style={{ fontSize: 10, fontWeight: 600, padding: "1px 7px", borderRadius: 4, background: "rgba(251,191,36,0.12)", border: "1px solid #a07a1f", color: "#fbbf24", textTransform: "uppercase", letterSpacing: 0.4, cursor: "pointer", flexShrink: 0 }}>
-            {tickerLayers[0].theme} • {tickerLayers[0].layer}{tickerLayers.length > 1 ? ` +${tickerLayers.length - 1}` : ""}
-          </span>
-        ) : stockInfo.sector ? (
-          <span style={{ fontSize: 10, fontWeight: 600, padding: "1px 7px", borderRadius: 4, background: "rgba(108,213,232,0.12)", border: "1px solid #3a8a9e", color: "#6cd5e8", textTransform: "uppercase", letterSpacing: 0.4, flexShrink: 0 }}>{stockInfo.sector}</span>
-        ) : null}
-        <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 4, flexShrink: 0 }}>
-          {["30m", "D", "W"].map(tfOpt => (
-            <button key={tfOpt} onClick={() => { setTf(tfOpt); try { localStorage.setItem("themepulse-chart-tf", tfOpt); } catch {} }}
-              style={{ fontSize: 10.5, padding: "2px 7px", borderRadius: 4, cursor: "pointer", background: tf === tfOpt ? "#0d9163" : "transparent", border: "1px solid #0d9163", color: tf === tfOpt ? "#fff" : "#0d9163", fontWeight: 600, minWidth: tfOpt === "30m" ? 30 : 22 }}>
-              {tfOpt}
-            </button>
-          ))}
-          <button onClick={() => setShowTrade(prev => !prev)}
-            style={{ fontSize: 10.5, padding: "2px 7px", borderRadius: 4, cursor: "pointer", background: showTrade ? "#0d9163" : "transparent", border: "1px solid #0d9163", color: showTrade ? "#fff" : "#0d9163", fontWeight: 600 }}>
-            TRADE
-          </button>
-          <button onClick={togglePF} title={inPF ? "Remove from Portfolio" : "Add to Portfolio"} style={{ fontSize: 10.5, padding: "2px 7px", borderRadius: 4, border: `1px solid ${ARIA.yellow}80`, color: inPF ? ARIA.bg : ARIA.yellow, background: inPF ? ARIA.yellow : "transparent", cursor: "pointer", fontWeight: 600 }}>{inPF ? "✓PF" : "+PF"}</button>
-          <button onClick={toggleFC} title={inFC ? "Remove from Focus" : "Add to Focus (high-priority recent setups)"} style={{ fontSize: 10.5, padding: "2px 7px", borderRadius: 4, border: `1px solid ${ARIA.cyan}80`, color: inFC ? ARIA.bg : ARIA.cyan, background: inFC ? ARIA.cyan : "transparent", cursor: "pointer", fontWeight: 600 }}>{inFC ? "✓FC" : "⚡FC"}</button>
-          <button onClick={toggleWL} title={inWL ? "Remove from Watchlist" : "Add to Watchlist"} style={{ fontSize: 10.5, padding: "2px 7px", borderRadius: 4, border: `1px solid ${ARIA.green}80`, color: inWL ? ARIA.bg : ARIA.green, background: inWL ? ARIA.green : "transparent", cursor: "pointer", fontWeight: 600 }}>{inWL ? "✓WL" : "+WL"}</button>
-          <input ref={tickerInputRef} value={tickerInput} onChange={(e) => setTickerInput(e.target.value.toUpperCase())} onKeyDown={(e) => { if (e.key === "Enter") { submitTicker(); e.currentTarget.blur(); } else if (e.key === "Escape") { e.currentTarget.blur(); } }} placeholder="Ticker (/)" title="Jump to ticker (press /)" style={{ width: 78, fontSize: 10.5, padding: "2px 6px", background: ARIA.bg, border: `1px solid ${ARIA.border}`, borderRadius: 4, color: ARIA.textDim, fontFamily: MONO, textTransform: "uppercase", outline: "none" }} />
-        </div>
-      </div>
-
-      {/* Compact 1-Line Risk / Shares Calculator */}
+      {/* Compact 1-Line Risk / Shares Calculator — first row directly below the chart */}
       <div
         style={{
           display: "flex",
           alignItems: "center",
           gap: 8,
           padding: "4px 12px",
+          borderTop: `1px solid ${ARIA.border}`,
           borderBottom: `1px solid ${ARIA.border}`,
           background: ARIA.bgCard,
           flexShrink: 0,
@@ -1451,8 +1395,65 @@ export function ChartPanelInline({
         </div>
       </div>
 
+      {/* Thin header bar — ticker · industry rank · layer (left), controls & ticker input (right) */}
+      <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "5px 12px", borderBottom: `1px solid ${ARIA.border}`, flexShrink: 0, overflowX: "auto", whiteSpace: "nowrap" }}>
+        <img key={ticker} src={`https://images.financialmodelingprep.com/symbol/${ticker}.png`} alt="" onError={(e) => { e.target.style.display = "none"; }}
+          style={{ width: 20, height: 20, borderRadius: 4, background: "#ffffff", objectFit: "contain", padding: 1.5, flexShrink: 0 }} />
+        <span style={{ fontSize: 13, fontWeight: 800, fontFamily: MONO, color: ARIA.text, flexShrink: 0 }}>{ticker}</span>
+        {(() => {
+          const oneilIx = getCachedOneilIndex(stockMap);
+          const opTop = extractOneilProfile(stockInfo, oneilIx, liveQuote);
+          if (!opTop || opTop.rankInGroup == null || opTop.groupRank == null) return null;
+          const peerColor = opTop.rankInGroup <= 3 ? ARIA.green : ARIA.textDim;
+          const indColor = opTop.groupRank >= 75 ? ARIA.green : opTop.groupRank >= 50 ? "#fbbf24" : ARIA.textMuted;
+          return (
+            <span style={{ fontSize: 10, fontFamily: MONO, display: "inline-flex", alignItems: "baseline", gap: 6, flexShrink: 0 }}>
+              <span
+                title={`Ranked #${opTop.rankInGroup} out of ${opTop.memberCount} stocks in ${opTop.group} (by EPS + RS). Green = top 3 leader.`}
+                style={{ color: peerColor, fontWeight: opTop.rankInGroup <= 3 ? 700 : 500 }}
+              >
+                #{opTop.rankInGroup} <span style={{ color: ARIA.textMuted, fontWeight: 400 }}>of {opTop.memberCount}</span>
+              </span>
+              <span style={{ color: ARIA.border }}>·</span>
+              <span
+                title={`${opTop.group} industry RS rank: ${opTop.groupRank}/99 (75+ = top-quartile leading group, 50–74 = mid-tier, <50 = lagging)`}
+                style={{ display: "inline-flex", alignItems: "baseline", gap: 3 }}
+              >
+                <span style={{ color: ARIA.textMuted }}>Ind RS</span>
+                <span style={{ color: indColor, fontWeight: 700 }}>{opTop.groupRank}</span>
+              </span>
+            </span>
+          );
+        })()}
+        {tickerLayers.length > 0 ? (
+          <span onClick={() => { try { window.dispatchEvent(new CustomEvent("tp-open-layer", { detail: { themeId: tickerLayers[0].themeId, layer: tickerLayers[0].layer } })); } catch {} }}
+            title={`${tickerLayers[0].theme} — click to view layer members${tickerLayers.length > 1 ? ` (+${tickerLayers.length - 1} more layer${tickerLayers.length - 1 > 1 ? "s" : ""})` : ""}`}
+            style={{ fontSize: 10, fontWeight: 600, padding: "1px 7px", borderRadius: 4, background: "rgba(251,191,36,0.12)", border: "1px solid #a07a1f", color: "#fbbf24", textTransform: "uppercase", letterSpacing: 0.4, cursor: "pointer", flexShrink: 0 }}>
+            {tickerLayers[0].theme} • {tickerLayers[0].layer}{tickerLayers.length > 1 ? ` +${tickerLayers.length - 1}` : ""}
+          </span>
+        ) : stockInfo.sector ? (
+          <span style={{ fontSize: 10, fontWeight: 600, padding: "1px 7px", borderRadius: 4, background: "rgba(108,213,232,0.12)", border: "1px solid #3a8a9e", color: "#6cd5e8", textTransform: "uppercase", letterSpacing: 0.4, flexShrink: 0 }}>{stockInfo.sector}</span>
+        ) : null}
+        <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 4, flexShrink: 0 }}>
+          {["30m", "D", "W"].map(tfOpt => (
+            <button key={tfOpt} onClick={() => { setTf(tfOpt); try { localStorage.setItem("themepulse-chart-tf", tfOpt); } catch {} }}
+              style={{ fontSize: 10.5, padding: "2px 7px", borderRadius: 4, cursor: "pointer", background: tf === tfOpt ? "#0d9163" : "transparent", border: "1px solid #0d9163", color: tf === tfOpt ? "#fff" : "#0d9163", fontWeight: 600, minWidth: tfOpt === "30m" ? 30 : 22 }}>
+              {tfOpt}
+            </button>
+          ))}
+          <button onClick={() => setShowTrade(prev => !prev)}
+            style={{ fontSize: 10.5, padding: "2px 7px", borderRadius: 4, cursor: "pointer", background: showTrade ? "#0d9163" : "transparent", border: "1px solid #0d9163", color: showTrade ? "#fff" : "#0d9163", fontWeight: 600 }}>
+            TRADE
+          </button>
+          <button onClick={togglePF} title={inPF ? "Remove from Portfolio" : "Add to Portfolio"} style={{ fontSize: 10.5, padding: "2px 7px", borderRadius: 4, border: `1px solid ${ARIA.yellow}80`, color: inPF ? ARIA.bg : ARIA.yellow, background: inPF ? ARIA.yellow : "transparent", cursor: "pointer", fontWeight: 600 }}>{inPF ? "✓PF" : "+PF"}</button>
+          <button onClick={toggleFC} title={inFC ? "Remove from Focus" : "Add to Focus (high-priority recent setups)"} style={{ fontSize: 10.5, padding: "2px 7px", borderRadius: 4, border: `1px solid ${ARIA.cyan}80`, color: inFC ? ARIA.bg : ARIA.cyan, background: inFC ? ARIA.cyan : "transparent", cursor: "pointer", fontWeight: 600 }}>{inFC ? "✓FC" : "⚡FC"}</button>
+          <button onClick={toggleWL} title={inWL ? "Remove from Watchlist" : "Add to Watchlist"} style={{ fontSize: 10.5, padding: "2px 7px", borderRadius: 4, border: `1px solid ${ARIA.green}80`, color: inWL ? ARIA.bg : ARIA.green, background: inWL ? ARIA.green : "transparent", cursor: "pointer", fontWeight: 600 }}>{inWL ? "✓WL" : "+WL"}</button>
+          <input ref={tickerInputRef} value={tickerInput} onChange={(e) => setTickerInput(e.target.value.toUpperCase())} onKeyDown={(e) => { if (e.key === "Enter") { submitTicker(); e.currentTarget.blur(); } else if (e.key === "Escape") { e.currentTarget.blur(); } }} placeholder="Ticker (/)" title="Jump to ticker (press /)" style={{ width: 78, fontSize: 10.5, padding: "2px 6px", background: ARIA.bg, border: `1px solid ${ARIA.border}`, borderRadius: 4, color: ARIA.textDim, fontFamily: MONO, textTransform: "uppercase", outline: "none" }} />
+        </div>
+      </div>
+
       {/* Ticker details — unified stats + company description + news on left, quarterly/annual earnings grid on right */}
-      <div style={{ padding: "8px 14px", borderTop: `1px solid ${ARIA.border}`, flexShrink: 0 }}>
+      <div style={{ padding: "8px 14px", flexShrink: 0 }}>
       <div style={{ display: "flex", alignItems: "flex-start", gap: 14, flexWrap: "wrap" }}>
         {/* Left column — company header + unified tape/CANSLIM/structure/flow rows + description + news */}
         <div style={{ flex: earningsBox ? "1 1 280px" : "1 1 100%", minWidth: 0 }}>
@@ -1614,18 +1615,6 @@ export function ChartPanelInline({
                     stockInfo.eps_tip || `EPS Rating (1–99)${op?.epsYoy != null ? ` · Cur Q EPS YoY ${op.epsYoy > 0 ? "+" : ""}${Math.round(op.epsYoy)}%` : ""}${op?.roePct != null ? ` · ROE ${Math.round(op.roePct)}%` : ""}`
                   )}
                   {stat("Rev", <span style={{ color: pctColor(revPct), fontWeight: 700 }}>{revPct != null ? `${revPct}` : "—"}</span>, "Revenue growth (YoY) percentile vs the full universe")}
-                  {stockInfo.ipo_date && (
-                    <>
-                      {sep}
-                      {stat(
-                        "IPO",
-                        <span style={{ fontWeight: 700, color: op?.isNewAmerica ? (ARIA.cyan || "#38bdf8") : isRecentIpo ? ARIA.green : ARIA.textDim }}>
-                          {stockInfo.ipo_date}{op?.ipoAgeLabel ? ` (${op.ipoAgeLabel})` : ""}
-                        </span>,
-                        op?.isNewAmerica ? `O'Neil 'New America' young IPO (${op.ipoAgeLabel} old — 3m–3y sweet spot)` : "IPO Date"
-                      )}
-                    </>
-                  )}
                 </div>
 
                 {/* Line 3: Base Structure & EMA ATR Extension */}
@@ -1763,12 +1752,20 @@ export function ChartPanelInline({
                     })}
                   </div>
                 )}
+                <div style={{ fontSize: 10.5, color: "#6a6a7a", lineHeight: 1.4 }}>
+                  {stockInfo.ipo_date && (
+                    <span
+                      title={op?.isNewAmerica ? `O'Neil 'New America' young IPO (${op.ipoAgeLabel} old — 3m–3y sweet spot)` : "IPO Date"}
+                      style={{ fontFamily: MONO, fontSize: 10, fontWeight: 700, color: op?.isNewAmerica ? (ARIA.cyan || "#38bdf8") : isRecentIpo ? ARIA.green : ARIA.textDim, marginRight: 6 }}
+                    >
+                      IPO {stockInfo.ipo_date}{op?.ipoAgeLabel ? ` (${op.ipoAgeLabel})` : ""}{description ? " ·" : ""}
+                    </span>
+                  )}
+                  {description || (!stockInfo.ipo_date && <span style={{ fontSize: 10, color: "#4a4a5a", fontStyle: "italic" }}>No description available.</span>)}
+                </div>
               </>
             );
           })()}
-          {description
-            ? <div style={{ fontSize: 10.5, color: "#6a6a7a", lineHeight: 1.4 }}>{description}</div>
-            : <div style={{ fontSize: 10, color: "#4a4a5a", fontStyle: "italic" }}>No description available.</div>}
 
           {/* News — below company description */}
           <div style={{ marginTop: 8, paddingTop: 6, borderTop: `1px solid ${ARIA.border}` }}>
