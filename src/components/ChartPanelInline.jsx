@@ -29,6 +29,7 @@ import { ErrorBoundary } from "./ErrorBoundary.jsx";
 import { DailyChartSVG } from "./DailyChartSVG.jsx";
 import { EarningsBox } from "./EarningsBox.jsx";
 import WhyScoredPopover from "../lead/WhyScoredPopover.jsx";
+import IndustryRankPopover from "../lead/IndustryRankPopover.jsx";
 
 const MONO = "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace";
 
@@ -262,7 +263,8 @@ export function ChartPanelInline({
   const [tickerInput, setTickerInput] = useState("");
   const tickerInputRef = useRef(null);
   const [whyOpen, setWhyOpen] = useState(false);
-  useEffect(() => { setWhyOpen(false); }, [ticker]);
+  const [rankModal, setRankModal] = useState(null);
+  useEffect(() => { setWhyOpen(false); setRankModal(null); }, [ticker]);
   useEffect(() => {
     const onKey = (e) => {
       if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -1412,21 +1414,47 @@ export function ChartPanelInline({
           const peerColor = opTop.rankInGroup <= 3 ? ARIA.green : ARIA.textDim;
           const indColor = opTop.groupRank >= 75 ? ARIA.green : opTop.groupRank >= 50 ? "#fbbf24" : ARIA.textMuted;
           return (
-            <span style={{ fontSize: 10, fontFamily: MONO, display: "inline-flex", alignItems: "baseline", gap: 6, flexShrink: 0 }}>
-              <span
-                title={`Ranked #${opTop.rankInGroup} out of ${opTop.memberCount} stocks in ${opTop.group} (by EPS + RS). Green = top 3 leader.`}
-                style={{ color: peerColor, fontWeight: opTop.rankInGroup <= 3 ? 700 : 500 }}
+            <span style={{ fontSize: 10, fontFamily: MONO, display: "inline-flex", alignItems: "center", gap: 4, flexShrink: 0 }}>
+              <button
+                type="button"
+                onClick={() => setRankModal({ tab: "peers", group: opTop.group })}
+                title={`Click to view all ${opTop.memberCount} peers in ${opTop.group} (ranked by EPS + RS)`}
+                style={{
+                  background: opTop.rankInGroup <= 3 ? `${ARIA.green}14` : "transparent",
+                  border: `1px solid ${opTop.rankInGroup <= 3 ? `${ARIA.green}44` : ARIA.border}`,
+                  borderRadius: 4,
+                  padding: "1px 5px",
+                  color: peerColor,
+                  fontWeight: opTop.rankInGroup <= 3 ? 700 : 500,
+                  fontSize: 10,
+                  fontFamily: MONO,
+                  cursor: "pointer",
+                  lineHeight: "14px",
+                }}
               >
                 #{opTop.rankInGroup} <span style={{ color: ARIA.textMuted, fontWeight: 400 }}>of {opTop.memberCount}</span>
-              </span>
-              <span style={{ color: ARIA.border }}>·</span>
-              <span
-                title={`${opTop.group} industry RS rank: ${opTop.groupRank}/99 (75+ = top-quartile leading group, 50–74 = mid-tier, <50 = lagging)`}
-                style={{ display: "inline-flex", alignItems: "baseline", gap: 3 }}
+              </button>
+              <button
+                type="button"
+                onClick={() => setRankModal({ tab: "industries", group: opTop.group })}
+                title={`Click to view all industry groups ranked 99→1 · ${opTop.group}: ${opTop.groupRank}/99`}
+                style={{
+                  background: opTop.groupRank >= 75 ? `${ARIA.green}14` : "transparent",
+                  border: `1px solid ${opTop.groupRank >= 75 ? `${ARIA.green}44` : ARIA.border}`,
+                  borderRadius: 4,
+                  padding: "1px 5px",
+                  display: "inline-flex",
+                  alignItems: "baseline",
+                  gap: 3,
+                  fontSize: 10,
+                  fontFamily: MONO,
+                  cursor: "pointer",
+                  lineHeight: "14px",
+                }}
               >
                 <span style={{ color: ARIA.textMuted }}>Ind RS</span>
                 <span style={{ color: indColor, fontWeight: 700 }}>{opTop.groupRank}</span>
-              </span>
+              </button>
             </span>
           );
         })()}
@@ -2025,6 +2053,17 @@ export function ChartPanelInline({
           liveOn={Boolean(liveQuote)}
           asOf={null}
           onClose={() => setWhyOpen(false)}
+          onTicker={onTickerChange}
+        />
+      )}
+      {rankModal && (
+        <IndustryRankPopover
+          A={ARIA}
+          oneilIndex={getCachedOneilIndex(stockMap)}
+          activeTicker={ticker}
+          initialGroup={rankModal.group}
+          initialTab={rankModal.tab}
+          onClose={() => setRankModal(null)}
           onTicker={onTickerChange}
         />
       )}
