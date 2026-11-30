@@ -1162,10 +1162,6 @@ export function ChartPanelInline({
         ) : stockInfo.sector ? (
           <span style={{ fontSize: 10, fontWeight: 600, padding: "1px 7px", borderRadius: 4, background: "rgba(108,213,232,0.12)", border: "1px solid #3a8a9e", color: "#6cd5e8", textTransform: "uppercase", letterSpacing: 0.4, flexShrink: 0 }}>{stockInfo.sector}</span>
         ) : null}
-        <span style={{ fontSize: 10, display: "inline-flex", alignItems: "baseline", gap: 3, flexShrink: 0 }}>
-          <span style={{ color: ARIA.textMuted, fontWeight: 600 }}>ADR</span>
-          <span style={{ fontFamily: MONO, color: adr != null && adr >= 4 ? ARIA.cyan : ARIA.textDim, fontWeight: adr != null && adr >= 4 ? 700 : 400 }}>{adr != null ? `${adr.toFixed(1)}%` : "\u2014"}</span>
-        </span>
         {(nextErDisp) && (
           <span style={{ fontSize: 10, display: "inline-flex", alignItems: "baseline", gap: 3, flexShrink: 0 }} title="Next earnings date">
             <span style={{ color: ARIA.textMuted, fontWeight: 600 }}>ER</span>
@@ -1536,8 +1532,8 @@ export function ChartPanelInline({
 
             return (
               <>
-                {/* Company Name + Grade + Leadership Tier + Action Badges */}
-                <div style={{ display: "flex", alignItems: "center", gap: 7, flexWrap: "wrap", marginBottom: 5 }}>
+                {/* Company Name + Grade + RS + 52W + Leadership Tier + Action Badges */}
+                <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 5 }}>
                   <span style={{ fontSize: 12, color: ARIA.text, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                     {stockInfo.company || ticker}
                   </span>
@@ -1546,50 +1542,72 @@ export function ChartPanelInline({
                       {grade}{gradeScore != null ? ` ${gradeScore}` : ""}
                     </span>
                   )}
+                  <span style={{ fontSize: 10, fontFamily: MONO, display: "inline-flex", alignItems: "baseline", gap: 3, whiteSpace: "nowrap" }} title="Relative Strength rank (0–99)">
+                    <span style={{ color: ARIA.textMuted }}>RS</span>
+                    <span style={{ color: rsColor, fontWeight: 700 }}>{rsRank != null ? rsRank : "—"}</span>
+                  </span>
+                  {fromHi != null && (
+                    <span style={{ fontSize: 10, fontFamily: MONO, display: "inline-flex", alignItems: "baseline", gap: 3, whiteSpace: "nowrap" }} title="% off 52-week high">
+                      <span style={{ color: ARIA.textMuted }}>52W</span>
+                      <span style={{ color: fromHi >= -20 ? ARIA.green : ARIA.textDim, fontWeight: fromHi >= -20 ? 700 : 400 }}>
+                        {fromHi > 0 ? "+" : ""}{fromHi.toFixed(1)}%
+                      </span>
+                    </span>
+                  )}
                   <TierMark t={ticker} label />
                   {has9M && <span style={badgeStyle("#f59e0b")} title="Unusual institutional volume">9M</span>}
                   {!!stockInfo.two_day_tight && <span style={badgeStyle("#f472b6")} title="2-Days-Tight — last two closes within 1% + narrowing range, above the 50sma. Breakout candidate.">T2</span>}
                   {!!stockInfo.de_ready && <span style={badgeStyle("#fb923c")} title={`Delayed Entry ready (2-7d post-gap, tight + narrowing, holding 4-EMA). Entry = break of ${stockInfo.de_trigger ?? "recent highs"}${stockInfo.de_hold ? ` · gap ${stockInfo.de_hold} (${stockInfo.de_hold_score}/5)` : ""}${stockInfo._epq ? ` · EP quality ${stockInfo._epq}` : ""}${stockInfo._newsPipe ? `\nCatalyst: ${stockInfo._newsPipe[0]}` : ""}`}>DE{stockInfo.de_trigger ? ` ${stockInfo.de_trigger}` : ""}{stockInfo.de_hold === "HELD" ? " ✓" : ""}</span>}
                 </div>
 
-                {/* Line 1: Live Tape & Volume */}
-                {liveQuote && (
+                {/* Line 1: ADR% + Live Tape & Volume */}
+                {(adr != null || liveQuote) && (
                   <div style={rowStyle}>
-                    {[
-                      ["Day", chgPct, "Change vs yesterday's close"],
-                      ["Open", fromOpenPct, "Change since today's open"],
-                    ].map(([lbl, v, tip]) => (
-                      <span key={lbl} title={tip} style={{ whiteSpace: "nowrap" }}>
-                        <span style={{ color: ARIA.textMuted }}>{lbl} </span>
-                        <span style={{ color: v == null ? ARIA.textMuted : v >= 0 ? ARIA.green : ARIA.red, fontWeight: 700 }}>
-                          {v == null ? "\u2014" : `${v >= 0 ? "+" : ""}${v.toFixed(2)}%`}
-                        </span>
-                      </span>
-                    ))}
-                    <span title="ZVR — today's volume ÷ a normal day's volume by this time (1.00× = normal pace)" style={{ whiteSpace: "nowrap" }}>
-                      <span style={{ color: ARIA.textMuted }}>ZVR </span>
-                      <span style={{ color: zvr == null ? ARIA.textMuted : zvr >= 2 ? ARIA.purple : zvr >= 1.3 ? ARIA.green : zvr < 0.7 ? ARIA.textMuted : ARIA.textDim, fontWeight: 700 }}>
-                        {zvr == null ? "\u2014" : `${zvr.toFixed(2)}×`}
+                    <span title="20-day Average Daily Range %" style={{ whiteSpace: "nowrap" }}>
+                      <span style={{ color: ARIA.textMuted }}>ADR </span>
+                      <span style={{ color: adr != null && adr >= 4 ? ARIA.cyan : ARIA.textDim, fontWeight: adr != null && adr >= 4 ? 700 : 400 }}>
+                        {adr != null ? `${adr.toFixed(1)}%` : "\u2014"}
                       </span>
                     </span>
-                    {(liveVol > 0 || avg30Vol > 0) && (
+                    {liveQuote && (
                       <>
-                        {sep}
-                        <span title={`Today ${fmtVolShort(liveVol)} · Projected ${fmtVolShort(projectedVol)} · 30d Avg ${fmtVolShort(avg30Vol)}${projMult != null ? ` (${projMult.toFixed(2)}× 30d avg)` : ""}`} style={{ whiteSpace: "nowrap" }}>
-                          <span style={{ color: ARIA.textMuted }}>Vol </span>
-                          <span style={{ color: ARIA.text, fontWeight: 700 }}>{fmtVolShort(liveVol)}</span>
-                          {volDiffers && <span style={{ color: ARIA.textMuted }}> → </span>}
-                          {volDiffers && <span style={{ color: projColor, fontWeight: 700 }}>{fmtVolShort(projectedVol)}</span>}
-                          {projMult != null && (
-                            <span style={{ color: projColor, fontWeight: 700 }}> ({projMult.toFixed(1)}×)</span>
-                          )}
+                        {[
+                          ["Day", chgPct, "Change vs yesterday's close"],
+                          ["Open", fromOpenPct, "Change since today's open"],
+                        ].map(([lbl, v, tip]) => (
+                          <span key={lbl} title={tip} style={{ whiteSpace: "nowrap" }}>
+                            <span style={{ color: ARIA.textMuted }}>{lbl} </span>
+                            <span style={{ color: v == null ? ARIA.textMuted : v >= 0 ? ARIA.green : ARIA.red, fontWeight: 700 }}>
+                              {v == null ? "\u2014" : `${v >= 0 ? "+" : ""}${v.toFixed(2)}%`}
+                            </span>
+                          </span>
+                        ))}
+                        <span title="ZVR — today's volume ÷ a normal day's volume by this time (1.00× = normal pace)" style={{ whiteSpace: "nowrap" }}>
+                          <span style={{ color: ARIA.textMuted }}>ZVR </span>
+                          <span style={{ color: zvr == null ? ARIA.textMuted : zvr >= 2 ? ARIA.purple : zvr >= 1.3 ? ARIA.green : zvr < 0.7 ? ARIA.textMuted : ARIA.textDim, fontWeight: 700 }}>
+                            {zvr == null ? "\u2014" : `${zvr.toFixed(2)}×`}
+                          </span>
                         </span>
+                        {(liveVol > 0 || avg30Vol > 0) && (
+                          <>
+                            {sep}
+                            <span title={`Today ${fmtVolShort(liveVol)} · Projected ${fmtVolShort(projectedVol)} · 30d Avg ${fmtVolShort(avg30Vol)}${projMult != null ? ` (${projMult.toFixed(2)}× 30d avg)` : ""}`} style={{ whiteSpace: "nowrap" }}>
+                              <span style={{ color: ARIA.textMuted }}>Vol </span>
+                              <span style={{ color: ARIA.text, fontWeight: 700 }}>{fmtVolShort(liveVol)}</span>
+                              {volDiffers && <span style={{ color: ARIA.textMuted }}> → </span>}
+                              {volDiffers && <span style={{ color: projColor, fontWeight: 700 }}>{fmtVolShort(projectedVol)}</span>}
+                              {projMult != null && (
+                                <span style={{ color: projColor, fontWeight: 700 }}> ({projMult.toFixed(1)}×)</span>
+                              )}
+                            </span>
+                          </>
+                        )}
                       </>
                     )}
                   </div>
                 )}
 
-                {/* Line 2: CAN SLIM, RS, Trend Template & 52W High Distance */}
+                {/* Line 2: CAN SLIM, EPS, Rev & Trend Template */}
                 <div style={rowStyle}>
                   {stat("CANSLIM", <span style={{ color: csColor(canslimGrade), fontWeight: 700 }}>{canslimGrade}</span>, "CANSLIM composite — unweighted average of O'Neil/IBD's gradeable criteria")}
                   {stat(
@@ -1601,19 +1619,7 @@ export function ChartPanelInline({
                     stockInfo.eps_tip || `EPS Rating (1–99)${op?.epsYoy != null ? ` · Cur Q EPS YoY ${op.epsYoy > 0 ? "+" : ""}${Math.round(op.epsYoy)}%` : ""}${op?.roePct != null ? ` · ROE ${Math.round(op.roePct)}%` : ""}`
                   )}
                   {stat("Rev", <span style={{ color: pctColor(revPct), fontWeight: 700 }}>{revPct != null ? `${revPct}` : "—"}</span>, "Revenue growth (YoY) percentile vs the full universe")}
-                  {stat("RS", <span style={{ color: rsColor, fontWeight: 700 }}>{rsRank != null ? rsRank : "—"}</span>, "Relative Strength rank (0–99)")}
                   {stat("TT", <span style={{ color: ttColor, fontWeight: tt === 8 ? 700 : 400 }}>{tt == null ? "—" : `${tt}/8`}</span>, `Minervini Trend Template (stage-2 qualifier).${ttTipFails}`)}
-                  {fromHi != null && (
-                    <>
-                      {sep}
-                      <span style={{ display: "inline-flex", alignItems: "baseline", gap: 3, whiteSpace: "nowrap" }}>
-                        <span style={{ color: ARIA.textMuted }}>52W</span>
-                        <span style={{ color: fromHi >= -20 ? ARIA.green : ARIA.textDim, fontWeight: fromHi >= -20 ? 700 : 400 }}>
-                          {fromHi > 0 ? "+" : ""}{fromHi.toFixed(1)}%
-                        </span>
-                      </span>
-                    </>
-                  )}
                 </div>
 
                 {/* Line 3: Base Structure, EMA ATR Extension & IPO */}
