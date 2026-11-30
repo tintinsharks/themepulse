@@ -3143,6 +3143,21 @@ export default function ZangerBriefSection({
                     {(() => {
                       const ap = aPlusByTicker.get(m.ticker);
                       const apColor = !ap ? A.textMuted : ap.tone === "good" ? A.green : ap.tone === "cyan" ? A.cyan : ap.tone === "amber" ? "#f59e0b" : A.textMuted;
+                      const fo = typeof m.fromOpen === "number" && Number.isFinite(m.fromOpen) ? m.fromOpen : null;
+                      const chgV = typeof m.chg === "number" && Number.isFinite(m.chg) ? m.chg : null;
+                      const primaryMove = fo != null && Math.abs(fo) >= 0.25 ? fo : chgV;
+                      const moveDir = primaryMove == null || Math.abs(primaryMove) < 0.25 ? 0 : primaryMove > 0 ? 1 : -1;
+                      const moveLabel = moveDir > 0
+                        ? (fo != null && chgV != null && chgV < 0 ? "Rebounding intraday" : fo != null ? "Moving up intraday" : "Up on session")
+                        : moveDir < 0
+                          ? (fo != null && chgV != null && chgV > 0 ? "Fading intraday" : fo != null ? "Moving down intraday" : "Down on session")
+                          : "Flat intraday";
+                      const dirTip = [
+                        moveLabel,
+                        fo != null ? `Opn ${fmtPct(fo, 1)}` : null,
+                        chgV != null ? `Chg ${fmtPct(chgV, 1)}` : null,
+                        m.cr != null ? `CR ${m.cr}%` : null,
+                      ].filter(Boolean).join(" · ");
                       return (
                         <td
                           onClick={(e) => {
@@ -3155,31 +3170,49 @@ export default function ZangerBriefSection({
                           style={mtd("right", { whiteSpace: "nowrap" })}
                         >
                           {ap ? (
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setWhyTicker(m.ticker);
-                              }}
-                              aria-label={`Inspect why ${m.ticker} scored ${ap.grade} ${ap.score}`}
-                              style={{
-                                display: "inline-flex",
-                                alignItems: "center",
-                                gap: 3,
-                                fontFamily: MONO,
-                                fontSize: 10,
-                                fontWeight: ap.score >= 65 ? 800 : 600,
-                                padding: "1px 4px",
-                                borderRadius: 4,
-                                color: apColor,
-                                background: ap.score >= 50 ? `${apColor}18` : "transparent",
-                                border: `1px solid ${ap.score >= 50 ? `${apColor}55` : "transparent"}`,
-                                cursor: "pointer",
-                              }}
-                            >
-                              <span>{ap.grade}</span>
-                              <span style={{ opacity: 0.85 }}>{ap.score}</span>
-                            </button>
+                            <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "flex-end", gap: 4 }}>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setWhyTicker(m.ticker);
+                                }}
+                                aria-label={`Inspect why ${m.ticker} scored ${ap.grade} ${ap.score}`}
+                                style={{
+                                  display: "inline-flex",
+                                  alignItems: "center",
+                                  gap: 3,
+                                  fontFamily: MONO,
+                                  fontSize: 10,
+                                  fontWeight: ap.score >= 65 ? 800 : 600,
+                                  padding: "1px 4px",
+                                  borderRadius: 4,
+                                  color: apColor,
+                                  background: ap.score >= 50 ? `${apColor}18` : "transparent",
+                                  border: `1px solid ${ap.score >= 50 ? `${apColor}55` : "transparent"}`,
+                                  cursor: "pointer",
+                                }}
+                              >
+                                <span>{ap.grade}</span>
+                                <span style={{ opacity: 0.85 }}>{ap.score}</span>
+                              </button>
+                              <span
+                                title={dirTip}
+                                aria-label={moveLabel}
+                                style={{
+                                  display: "inline-block",
+                                  width: 9,
+                                  textAlign: "center",
+                                  fontSize: 9,
+                                  lineHeight: 1,
+                                  fontWeight: 800,
+                                  color: moveDir > 0 ? A.green : moveDir < 0 ? A.red : A.textMuted,
+                                  opacity: moveDir === 0 ? 0.35 : 1,
+                                }}
+                              >
+                                {moveDir > 0 ? "▲" : moveDir < 0 ? "▼" : "·"}
+                              </span>
+                            </span>
                           ) : "—"}
                         </td>
                       );
