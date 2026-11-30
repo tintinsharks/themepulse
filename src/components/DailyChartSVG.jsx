@@ -71,6 +71,8 @@ export function DailyChartSVG({
   rsRating = null,
   rsRatingColor = null,
   isIntraday = false,
+  logScale = !isIntraday,
+  onToggleLog = null,
   pivot30 = null,
   showCpr = false,
   stock = null,
@@ -328,8 +330,14 @@ export function DailyChartSVG({
     }
 
     const pRange = pMax - pMin || 1;
+    const effectiveLog = Boolean(!isIntraday && logScale && pMin > 0 && pMax > pMin);
+    const logMin = effectiveLog ? Math.log(pMin) : 0;
+    const logMax = effectiveLog ? Math.log(pMax) : 0;
+    const logRange = effectiveLog ? (logMax - logMin || 1e-6) : 1;
     const vMax = Math.max(...bars.map(b => b.volume)) || 1;
-    const py = (v) => pad.t + (1 - (v - pMin) / pRange) * priceH;
+    const py = effectiveLog
+      ? (v) => pad.t + (1 - (Math.log(Math.max(v, 1e-6)) - logMin) / logRange) * priceH
+      : (v) => pad.t + (1 - (v - pMin) / pRange) * priceH;
     const volTop = pad.t + priceH + volGap;
 
     // Sell-discipline violation marker (held names only, daily/weekly only): the most recent bar
@@ -515,7 +523,7 @@ export function DailyChartSVG({
       }
     }
 
-    // Y-axis price ticks — pick ~5-7 nice round values
+    // Y-axis price ticks — pick ~5-8 clean round values (log-spaced when log scale spans >35%)
     const niceStep = (range) => {
       const rough = range / 6;
       const mag = Math.pow(10, Math.floor(Math.log10(rough)));
@@ -523,13 +531,49 @@ export function DailyChartSVG({
       const nice = residual <= 1.5 ? 1 : residual <= 3 ? 2 : residual <= 7 ? 5 : 10;
       return nice * mag;
     };
-    const step = niceStep(pRange);
-    const tickStart = Math.ceil(pMin / step) * step;
     const yAxisElements = [];
     const fmtPrice = (v) => v >= 1000 ? v.toFixed(0) : v >= 100 ? v.toFixed(1) : v.toFixed(2);
-    for (let v = tickStart; v <= pMax; v += step) {
+    const tickVals = [];
+    if (effectiveLog && pMax / pMin > 1.35) {
+      const minTickGapPx = Math.max(32, priceH / 8);
+      const decades = Math.log10(pMax / pMin);
+      const mults = decades > 1.5
+        ? [1, 2, 3, 5, 7]
+        : decades > 0.7
+          ? [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8]
+          : [1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.8, 2, 2.2, 2.5, 2.8, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5];
+      const minExp = Math.floor(Math.log10(pMin));
+      const maxExp = Math.ceil(Math.log10(pMax));
+      const candidates = [];
+      for (let e = minExp; e <= maxExp; e++) {
+        const base = Math.pow(10, e);
+        for (const m of mults) {
+          const val = Number((m * base).toPrecision(6));
+          if (val >= pMin && val <= pMax) candidates.push(val);
+        }
+      }
+      let lastY = Infinity;
+      for (const v of candidates) {
+        const y = py(v);
+        if (y < pad.t + 10 || y > pad.t + priceH - 4) continue;
+        if (lastY - y < minTickGapPx) continue;
+        tickVals.push(v);
+        lastY = y;
+      }
+    } else {
+      const step = niceStep(pRange);
+      const tickStart = Math.ceil(pMin / step) * step;
+      let lastY = Infinity;
+      for (let v = tickStart; v <= pMax; v += step) {
+        const y = py(v);
+        if (y < pad.t + 10 || y > pad.t + priceH - 4) continue;
+        if (lastY - y < 24) continue;
+        tickVals.push(v);
+        lastY = y;
+      }
+    }
+    for (const v of tickVals) {
       const y = py(v);
-      if (y < pad.t + 8 || y > pad.t + priceH - 4) continue;
       yAxisElements.push(
         <line key={`yg${v}`} x1={pad.l} y1={y} x2={chartRight} y2={y} stroke={CH_ARIA.border} strokeWidth={0.5} />,
         <text key={`yl${v}`} x={chartRight + 4} y={y + 3} fontSize={8} fill={CH_ARIA.textMuted} fontFamily="ui-monospace,monospace">${fmtPrice(v)}</text>
@@ -1091,11 +1135,11 @@ export function DailyChartSVG({
       volMaPts: volMaPoints(),
       startDate: isIntraday ? fmtEtBarLabel(bars[0]) : bars[0]?.date,
       endDate: isIntraday ? fmtEtBarLabel(bars[bars.length - 1]) : bars[bars.length - 1]?.date,
-      pMin, pMax, pRange, padT: pad.t, padL: pad.l, priceH, violMarker,
+      pMin, pMax, pRange, py, effectiveLog, padT: pad.t, padL: pad.l, priceH, violMarker,
       volTop, volH, y60, y40, rsiPathD, lastRsiX, lastRsiY, lastRsi,
       rsiOverboughtPathD, rsiOversoldPathD, rvolPane, rvolSlice,
     };
-  }, [ohlc, precomputed, quarters, visibleCount, endIdx, containerW, containerH, benchMap, owned, CH_ARIA, isIntraday, pivot30, showCpr, rvolAtTime, volSubTab, showRS, stock, guiraoResistance, patternResult]);
+  }, [ohlc, precomputed, quarters, visibleCount, endIdx, containerW, containerH, benchMap, owned, CH_ARIA, isIntraday, logScale, pivot30, showCpr, rvolAtTime, volSubTab, showRS, stock, guiraoResistance, patternResult]);
 
   // Wheel zoom — LightweightCharts style: right edge stays pinned,
   // ~3 bars per wheel tick (deltaY normalized to ±1 for trackpad smoothness)
@@ -1213,8 +1257,7 @@ export function DailyChartSVG({
         {hoverI != null && chartData.barsVis[hoverI] && (() => {
           const b = chartData.barsVis[hoverI];
           const cx = chartData.padL + hoverI * (chartData.bwPx + chartData.gapPx) + chartData.bwPx / 2;
-          const pyv = (v) => chartData.padT + (1 - (v - chartData.pMin) / chartData.pRange) * chartData.priceH;
-          const cy = pyv(b.close);
+          const cy = chartData.py(b.close);
           const prev = hoverI > 0 ? chartData.barsVis[hoverI - 1] : null;
           const chg = prev && prev.close ? ((b.close / prev.close - 1) * 100) : null;
           const up = chg == null ? b.close >= b.open : chg >= 0;
@@ -1284,11 +1327,27 @@ export function DailyChartSVG({
           </>
         )}
         {!isIntraday && (
-          <text x={chartData.padL + 3} y={10} fontSize={8} fontFamily="ui-monospace,monospace" fontWeight={700}
-            fill={showRS ? "#3b82f6" : "#4a4a5a"} style={{ cursor: "pointer" }}
-            onClick={() => setShowRS((v) => { const n = !v; try { localStorage.setItem("tp-chart-rs", n ? "1" : "0"); } catch {} return n; })}>
-            <title>Toggle the IBD-style RS line (stock ÷ SPY)</title>RS
-          </text>
+          <>
+            <text x={chartData.padL + 3} y={10} fontSize={8} fontFamily="ui-monospace,monospace" fontWeight={700}
+              fill={showRS ? "#3b82f6" : "#4a4a5a"} style={{ cursor: "pointer" }}
+              onClick={() => setShowRS((v) => { const n = !v; try { localStorage.setItem("tp-chart-rs", n ? "1" : "0"); } catch {} return n; })}>
+              <title>Toggle the IBD-style RS line (stock ÷ SPY)</title>RS
+            </text>
+            <text
+              x={chartData.chartRight + 4}
+              y={10}
+              fontSize={7.5}
+              fontFamily="ui-monospace,monospace"
+              fontWeight={800}
+              fill={chartData.effectiveLog ? "#38bdf8" : CH_ARIA.textMuted}
+              style={{ cursor: onToggleLog ? "pointer" : "default", userSelect: "none" }}
+              onMouseDown={(e) => { if (onToggleLog) e.stopPropagation(); }}
+              onClick={() => onToggleLog?.()}
+            >
+              <title>{chartData.effectiveLog ? "Logarithmic price scale (equal % = equal height) — click to switch to Linear" : "Linear price scale — click to switch to Log"}</title>
+              {chartData.effectiveLog ? "LOG" : "LIN"}
+            </text>
+          </>
         )}
         {volSubTab === "rvol" && isIntraday && chartData.rvolPane && (() => {
           const { padL, chartRight } = chartData;
@@ -1372,10 +1431,9 @@ export function DailyChartSVG({
         {chartData.erMarkers}
         {stopLines.map((sl, i) => {
           if (!sl?.price || sl.price <= 0) return null;
-          const pMin = chartData.pMin, pMax = chartData.pMax, pRange = chartData.pRange;
-          const padT = chartData.padT, priceH = chartData.priceH;
+          const pMin = chartData.pMin, pMax = chartData.pMax;
           if (sl.price < pMin || sl.price > pMax) return null;
-          const y = padT + (1 - (sl.price - pMin) / pRange) * priceH;
+          const y = chartData.py(sl.price);
           const dash = sl.dotted ? "2,3" : sl.dashed ? "5,3" : undefined;
           return (
             <g key={i}>

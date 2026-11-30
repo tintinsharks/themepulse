@@ -250,6 +250,16 @@ export function ChartPanelInline({
     }
   });
   const [showCpr, setShowCpr] = useState(false);
+  const [logScale, setLogScale] = useState(() => {
+    try { return localStorage.getItem("themepulse-chart-log") !== "0"; } catch { return true; }
+  });
+  const toggleLogScale = useCallback(() => {
+    setLogScale((prev) => {
+      const next = !prev;
+      try { localStorage.setItem("themepulse-chart-log", next ? "1" : "0"); } catch {}
+      return next;
+    });
+  }, []);
   useEffect(() => {
     const onChartTf = (e) => {
       const next = e?.detail;
@@ -1101,6 +1111,8 @@ export function ChartPanelInline({
             rsRating={rsRating}
             rsRatingColor={rsRatingColor}
             isIntraday={tf === "30m"}
+            logScale={tf !== "30m" && logScale}
+            onToggleLog={tf !== "30m" ? toggleLogScale : null}
             pivot30={tf === "30m" ? pivot30 : null}
             showCpr={tf === "30m" && showCpr}
             stopLines={tf === "30m" ? [] : [
@@ -1522,6 +1534,26 @@ export function ChartPanelInline({
               {tfOpt}
             </button>
           ))}
+          {tf !== "30m" && (
+            <button
+              type="button"
+              onClick={toggleLogScale}
+              title={logScale ? "Logarithmic scale active on Daily & Weekly (click for Linear)" : "Linear scale active on Daily & Weekly (click for Log)"}
+              style={{
+                fontSize: 10,
+                fontFamily: MONO,
+                padding: "2px 6px",
+                borderRadius: 4,
+                cursor: "pointer",
+                background: logScale ? "rgba(56,189,248,0.16)" : "transparent",
+                border: `1px solid ${logScale ? "#38bdf8" : ARIA.border}`,
+                color: logScale ? "#38bdf8" : ARIA.textMuted,
+                fontWeight: 700,
+              }}
+            >
+              LOG
+            </button>
+          )}
           <button onClick={() => setShowTrade(prev => !prev)}
             style={{ fontSize: 10.5, padding: "2px 7px", borderRadius: 4, cursor: "pointer", background: showTrade ? "#0d9163" : "transparent", border: "1px solid #0d9163", color: showTrade ? "#fff" : "#0d9163", fontWeight: 600 }}>
             TRADE
