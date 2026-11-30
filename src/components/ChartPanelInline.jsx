@@ -1410,51 +1410,98 @@ export function ChartPanelInline({
         {(() => {
           const oneilIx = getCachedOneilIndex(stockMap);
           const opTop = extractOneilProfile(stockInfo, oneilIx, liveQuote);
-          if (!opTop || opTop.rankInGroup == null || opTop.groupRank == null) return null;
-          const peerColor = opTop.rankInGroup <= 3 ? ARIA.green : ARIA.textDim;
-          const indColor = opTop.groupRank >= 75 ? ARIA.green : opTop.groupRank >= 50 ? "#fbbf24" : ARIA.textMuted;
+          const hasInd = Boolean(opTop && opTop.rankInGroup != null && opTop.groupRank != null);
+          const rotLayers = Array.isArray(rsRotation?.layers) ? rsRotation.layers : [];
+          // Find best matching layer in rsRotation.layers for this ticker
+          const matchedLayer = (() => {
+            if (!rotLayers.length) return null;
+            const primary = tickerLayers[0];
+            if (primary) {
+              const exact = rotLayers.find((l) => l.name === primary.layer && (!primary.themeId || l.themeId === primary.themeId));
+              if (exact) return exact;
+            }
+            const byHold = rotLayers.filter((l) => Array.isArray(l.holds) && l.holds.some((h) => h.t === ticker));
+            if (byHold.length) {
+              byHold.sort((a, b) => (b.now ?? -1) - (a.now ?? -1));
+              return byHold[0];
+            }
+            return null;
+          })();
+          if (!hasInd && !matchedLayer) return null;
+          const peerColor = hasInd && opTop.rankInGroup <= 3 ? ARIA.green : ARIA.textDim;
+          const indColor = hasInd ? (opTop.groupRank >= 75 ? ARIA.green : opTop.groupRank >= 50 ? "#fbbf24" : ARIA.textMuted) : ARIA.textMuted;
+          const layerRs = typeof matchedLayer?.now === "number" ? matchedLayer.now : null;
+          const layerColor = layerRs != null ? (layerRs >= 75 ? ARIA.green : layerRs >= 50 ? "#fbbf24" : ARIA.textMuted) : ARIA.textMuted;
+          const layerKey = matchedLayer ? `${matchedLayer.themeId || matchedLayer.theme || ""}::${matchedLayer.name}` : null;
           return (
             <span style={{ fontSize: 10, fontFamily: MONO, display: "inline-flex", alignItems: "center", gap: 4, flexShrink: 0 }}>
-              <button
-                type="button"
-                onClick={() => setRankModal({ tab: "peers", group: opTop.group })}
-                title={`Click to view all ${opTop.memberCount} peers in ${opTop.group} (ranked by EPS + RS)`}
-                style={{
-                  background: opTop.rankInGroup <= 3 ? `${ARIA.green}14` : "transparent",
-                  border: `1px solid ${opTop.rankInGroup <= 3 ? `${ARIA.green}44` : ARIA.border}`,
-                  borderRadius: 4,
-                  padding: "1px 5px",
-                  color: peerColor,
-                  fontWeight: opTop.rankInGroup <= 3 ? 700 : 500,
-                  fontSize: 10,
-                  fontFamily: MONO,
-                  cursor: "pointer",
-                  lineHeight: "14px",
-                }}
-              >
-                #{opTop.rankInGroup} <span style={{ color: ARIA.textMuted, fontWeight: 400 }}>of {opTop.memberCount}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setRankModal({ tab: "industries", group: opTop.group })}
-                title={`Click to view all industry groups ranked 99→1 · ${opTop.group}: ${opTop.groupRank}/99`}
-                style={{
-                  background: opTop.groupRank >= 75 ? `${ARIA.green}14` : "transparent",
-                  border: `1px solid ${opTop.groupRank >= 75 ? `${ARIA.green}44` : ARIA.border}`,
-                  borderRadius: 4,
-                  padding: "1px 5px",
-                  display: "inline-flex",
-                  alignItems: "baseline",
-                  gap: 3,
-                  fontSize: 10,
-                  fontFamily: MONO,
-                  cursor: "pointer",
-                  lineHeight: "14px",
-                }}
-              >
-                <span style={{ color: ARIA.textMuted }}>Ind RS</span>
-                <span style={{ color: indColor, fontWeight: 700 }}>{opTop.groupRank}</span>
-              </button>
+              {hasInd && (
+                <button
+                  type="button"
+                  onClick={() => setRankModal({ tab: "peers", group: opTop.group, layerKey })}
+                  title={`Click to view all ${opTop.memberCount} peers in ${opTop.group} (ranked by EPS + RS)`}
+                  style={{
+                    background: opTop.rankInGroup <= 3 ? `${ARIA.green}14` : "transparent",
+                    border: `1px solid ${opTop.rankInGroup <= 3 ? `${ARIA.green}44` : ARIA.border}`,
+                    borderRadius: 4,
+                    padding: "1px 5px",
+                    color: peerColor,
+                    fontWeight: opTop.rankInGroup <= 3 ? 700 : 500,
+                    fontSize: 10,
+                    fontFamily: MONO,
+                    cursor: "pointer",
+                    lineHeight: "14px",
+                  }}
+                >
+                  #{opTop.rankInGroup} <span style={{ color: ARIA.textMuted, fontWeight: 400 }}>of {opTop.memberCount}</span>
+                </button>
+              )}
+              {hasInd && (
+                <button
+                  type="button"
+                  onClick={() => setRankModal({ tab: "industries", group: opTop.group, layerKey })}
+                  title={`Click to view all industry groups ranked 99→1 · ${opTop.group}: ${opTop.groupRank}/99`}
+                  style={{
+                    background: opTop.groupRank >= 75 ? `${ARIA.green}14` : "transparent",
+                    border: `1px solid ${opTop.groupRank >= 75 ? `${ARIA.green}44` : ARIA.border}`,
+                    borderRadius: 4,
+                    padding: "1px 5px",
+                    display: "inline-flex",
+                    alignItems: "baseline",
+                    gap: 3,
+                    fontSize: 10,
+                    fontFamily: MONO,
+                    cursor: "pointer",
+                    lineHeight: "14px",
+                  }}
+                >
+                  <span style={{ color: ARIA.textMuted }}>Ind RS</span>
+                  <span style={{ color: indColor, fontWeight: 700 }}>{opTop.groupRank}</span>
+                </button>
+              )}
+              {layerRs != null && (
+                <button
+                  type="button"
+                  onClick={() => setRankModal({ tab: "layers", group: opTop?.group || null, layerKey })}
+                  title={`Click to view all ${rotLayers.length} ThemePulse layers ranked 100→0 · ${matchedLayer.theme ? `${matchedLayer.theme} • ` : ""}${matchedLayer.name}: Layer RS ${layerRs}/100`}
+                  style={{
+                    background: layerRs >= 75 ? `${ARIA.green}14` : "transparent",
+                    border: `1px solid ${layerRs >= 75 ? `${ARIA.green}44` : ARIA.border}`,
+                    borderRadius: 4,
+                    padding: "1px 5px",
+                    display: "inline-flex",
+                    alignItems: "baseline",
+                    gap: 3,
+                    fontSize: 10,
+                    fontFamily: MONO,
+                    cursor: "pointer",
+                    lineHeight: "14px",
+                  }}
+                >
+                  <span style={{ color: ARIA.textMuted }}>Layer RS</span>
+                  <span style={{ color: layerColor, fontWeight: 700 }}>{layerRs}</span>
+                </button>
+              )}
             </span>
           );
         })()}
@@ -2060,8 +2107,11 @@ export function ChartPanelInline({
         <IndustryRankPopover
           A={ARIA}
           oneilIndex={getCachedOneilIndex(stockMap)}
+          stockMap={stockMap}
+          rsLayers={rsRotation?.layers}
           activeTicker={ticker}
           initialGroup={rankModal.group}
+          initialLayerKey={rankModal.layerKey || null}
           initialTab={rankModal.tab}
           onClose={() => setRankModal(null)}
           onTicker={onTickerChange}

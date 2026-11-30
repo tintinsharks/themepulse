@@ -1,7 +1,8 @@
 // IndustryRankPopover — Portal modal launched from ChartPanelInline's
-// "#1 of 47 · Ind RS 66" top-bar buttons:
-//   Tab 1 ("peers"):      All peer stocks in the selected industry ranked #1..#N by EPS + RS
+// "#1 of 47 · Ind RS 66 · Layer RS 94" top-bar buttons:
+//   Tab 1 ("peers"):      All peer stocks in the selected Industry (or Layer) ranked #1..#N
 //   Tab 2 ("industries"): All industry groups ranked 99..1 by Industry RS with Top-3 leaders
+//   Tab 3 ("layers"):     All ThemePulse layers ranked 100..0 by Layer RS with 1W Δ & Top-3 leaders
 
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
@@ -14,14 +15,19 @@ const fmtPct = (v, d = 1) =>
 export function IndustryRankPopover({
   A,
   oneilIndex,
+  stockMap = null,
+  rsLayers = null,
   activeTicker,
   initialGroup,
-  initialTab = "peers", // "peers" | "industries"
+  initialLayerKey = null, // `${themeId}::${name}` or layer name
+  initialTab = "peers", // "peers" | "industries" | "layers"
   onClose,
   onTicker,
 }) {
   const [tab, setTab] = useState(initialTab);
+  const [peerScope, setPeerScope] = useState(initialTab === "layers" ? "layer" : "industry"); // "industry" | "layer"
   const [selectedGroup, setSelectedGroup] = useState(initialGroup || null);
+  const [selectedLayerKey, setSelectedLayerKey] = useState(initialLayerKey || null);
   const [query, setQuery] = useState("");
 
   useEffect(() => {
@@ -42,12 +48,70 @@ export function IndustryRankPopover({
     );
   }, [oneilIndex]);
 
+  const allLayers = useMemo(() => {
+    if (!Array.isArray(rsLayers)) return [];
+    return rsLayers
+      .filter((l) => l && l.name && typeof l.now === "number")
+      .map((l) => {
+        const key = `${l.themeId || l.theme || ""}::${l.name}`;
+        const delta1w = typeof l.w1 === "number" ? Math.round(l.now - l.w1) : null;
+        const holds = Array.isArray(l.holds) ? l.holds : [];
+        return {
+          ...l,
+          key,
+          delta1w,
+          holds,
+          top3Tickers: holds.slice(0, 3).map((h) => h.t).filter(Boolean),
+        };
+      })
+      .sort((a, b) => (b.now - a.now) || ((b.rsWk ?? -99) - (a.rsWk ?? -99)) || a.name.localeCompare(b.name));
+  }, [rsLayers]);
+
   const activeGroupName = selectedGroup || initialGroup || allIndustries[0]?.group || null;
   const groupStats = activeGroupName ? oneilIndex?.groupStatsByName?.get(activeGroupName) || null : null;
+
+  const activeLayerObj = useMemo(() => {
+    if (!allLayers.length) return null;
+    if (selectedLayerKey) {
+      const hit = allLayers.find((l) => l.key === selectedLayerKey || l.name === selectedLayerKey);
+      if (hit) return hit;
+    }
+    if (initialLayerKey) {
+      const hit = allLayers.find((l) => l.key === initialLayerKey || l.name === initialLayerKey);
+      if (hit) return hit;
+    }
+    return allLayers[0];
+  }, [allLayers, selectedLayerKey, initialLayerKey]);
 
   const normQ = query.trim().toLowerCase();
 
   const peerRows = useMemo(() => {
+    if (peerScope === "layer" && activeLayerObj) {
+      const ranked = (activeLayerObj.holds || [])
+        .map((h) => {
+          const t = h.t;
+          const s = stockMap?.[t] || {};
+          const epsRank = oneilIndex?.epsRankByTicker?.get(t) ?? s.eps_rating ?? 50;
+          const rs = s.rs_rank ?? h.s ?? 0;
+          const chg = s.chg_live ?? s.change_pct ?? null;
+          const off52 = s.off_52w_high ?? null;
+          const stage = s.ticker ? classifyBaseStructure(s).stage : "—";
+          return {
+            t,
+            company: s.company || "",
+            epsRank: Math.round(epsRank),
+            rs: Math.round(rs),
+            combined: Math.round(epsRank + rs),
+            chg,
+            off52,
+            stage,
+          };
+        })
+        .sort((a, b) => (b.rs - a.rs) || (b.epsRank - a.epsRank) || a.t.localeCompare(b.t))
+        .map((r, idx) => ({ ...r, rank: idx + 1 }));
+      return ranked.filter((r) => !normQ || `${r.t} ${r.company}`.toLowerCase().includes(normQ));
+    }
+
     if (!groupStats?.ranked) return [];
     return groupStats.ranked
       .map((r, idx) => {
@@ -62,14 +126,13 @@ export function IndustryRankPopover({
           epsRank: r.epsRank,
           rs: r.rs,
           combined: r.combined,
-          epsYoy: r.epsYoy,
           chg,
           off52,
           stage,
         };
       })
       .filter((r) => !normQ || `${r.t} ${r.company}`.toLowerCase().includes(normQ));
-  }, [groupStats, normQ]);
+  }, [peerScope, activeLayerObj, groupStats, stockMap, oneilIndex, normQ]);
 
   const industryRows = useMemo(() => {
     return allIndustries.filter((g) => {
@@ -79,14 +142,24 @@ export function IndustryRankPopover({
     });
   }, [allIndustries, normQ]);
 
-  if (!oneilIndex) return null;
+  const layerRows = useMemo(() => {
+    return allLayers.filter((l) => {
+      if (!normQ) return true;
+      const hay = `${l.theme || ""} ${l.name} ${(l.top3Tickers || []).join(" ")}`.toLowerCase();
+      return hay.includes(normQ);
+    });
+  }, [allLayers, normQ]);
+
+  if (!oneilIndex && !allLayers.length) return null;
 
   const copyTickers = tab === "peers"
     ? peerRows.map((r) => r.t)
-    : industryRows.flatMap((g) => g.top3Tickers || []);
+    : tab === "industries"
+      ? industryRows.flatMap((g) => g.top3Tickers || [])
+      : layerRows.flatMap((l) => l.top3Tickers || []);
 
   const stageClr = (st) =>
-    st === "1B" ? A.green : st === "2B" ? (A.cyan || "#38bdf8") : st === "3B" ? "#fbbf24" : A.red;
+    st === "1B" ? A.green : st === "2B" ? (A.cyan || "#38bdf8") : st === "3B" ? "#fbbf24" : st === "4B+" ? A.red : A.textMuted;
 
   const thStyle = (align = "left") => ({
     textAlign: align,
@@ -113,10 +186,14 @@ export function IndustryRankPopover({
     ...extra,
   });
 
+  const peerTabCount = peerScope === "layer"
+    ? (activeLayerObj?.holds?.length ?? activeLayerObj?.n ?? 0)
+    : (groupStats?.memberCount ?? 0);
+
   const node = (
     <div
       role="dialog"
-      aria-label="Industry & Peer Ranking"
+      aria-label="Industry, Layer & Peer Ranking"
       onClick={() => onClose?.()}
       style={{
         position: "fixed",
@@ -133,7 +210,7 @@ export function IndustryRankPopover({
       <div
         onClick={(e) => e.stopPropagation()}
         style={{
-          width: "min(760px, 95vw)",
+          width: "min(780px, 95vw)",
           maxHeight: "84vh",
           background: A.bgCard,
           color: A.text,
@@ -156,7 +233,7 @@ export function IndustryRankPopover({
             flexWrap: "wrap",
           }}
         >
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 5, flexWrap: "wrap" }}>
             <button
               type="button"
               onClick={() => { setTab("peers"); setQuery(""); }}
@@ -165,14 +242,14 @@ export function IndustryRankPopover({
                 border: `1px solid ${tab === "peers" ? A.green : A.border}`,
                 color: tab === "peers" ? A.green : A.textDim,
                 borderRadius: 6,
-                padding: "4px 10px",
+                padding: "4px 9px",
                 fontSize: 11,
                 fontWeight: tab === "peers" ? 800 : 600,
                 cursor: "pointer",
                 fontFamily: MONO,
               }}
             >
-              Peers ({groupStats?.memberCount ?? 0})
+              {peerScope === "layer" ? "Layer Peers" : "Ind Peers"} ({peerTabCount})
             </button>
             <button
               type="button"
@@ -182,22 +259,47 @@ export function IndustryRankPopover({
                 border: `1px solid ${tab === "industries" ? (A.cyan || "#38bdf8") : A.border}`,
                 color: tab === "industries" ? (A.cyan || "#38bdf8") : A.textDim,
                 borderRadius: 6,
-                padding: "4px 10px",
+                padding: "4px 9px",
                 fontSize: 11,
                 fontWeight: tab === "industries" ? 800 : 600,
                 cursor: "pointer",
                 fontFamily: MONO,
               }}
             >
-              All Industries ({allIndustries.length})
+              Industries ({allIndustries.length})
             </button>
+            {allLayers.length > 0 && (
+              <button
+                type="button"
+                onClick={() => { setTab("layers"); setQuery(""); }}
+                style={{
+                  background: tab === "layers" ? "#fbbf241f" : "transparent",
+                  border: `1px solid ${tab === "layers" ? "#fbbf24" : A.border}`,
+                  color: tab === "layers" ? "#fbbf24" : A.textDim,
+                  borderRadius: 6,
+                  padding: "4px 9px",
+                  fontSize: 11,
+                  fontWeight: tab === "layers" ? 800 : 600,
+                  cursor: "pointer",
+                  fontFamily: MONO,
+                }}
+              >
+                Layers ({allLayers.length})
+              </button>
+            )}
           </div>
 
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={tab === "peers" ? "Filter peers…" : "Filter industries or tickers…"}
+            placeholder={
+              tab === "peers"
+                ? "Filter peers…"
+                : tab === "industries"
+                  ? "Filter industries or tickers…"
+                  : "Filter layers, themes, or tickers…"
+            }
             style={{
               background: A.bg,
               border: `1px solid ${A.border}`,
@@ -206,7 +308,7 @@ export function IndustryRankPopover({
               fontFamily: MONO,
               fontSize: 11,
               padding: "3px 8px",
-              width: 170,
+              width: 175,
               outline: "none",
             }}
           />
@@ -248,7 +350,19 @@ export function IndustryRankPopover({
             flexWrap: "wrap",
           }}
         >
-          {tab === "peers" && groupStats ? (
+          {tab === "peers" && peerScope === "layer" && activeLayerObj ? (
+            <>
+              <strong style={{ color: "#fbbf24" }}>{activeLayerObj.theme} • {activeLayerObj.name}</strong>
+              <span>
+                Layer RS{" "}
+                <strong style={{ color: activeLayerObj.now >= 75 ? A.green : activeLayerObj.now >= 50 ? "#fbbf24" : A.textMuted }}>
+                  {activeLayerObj.now}/100
+                </strong>
+              </span>
+              {activeLayerObj.b20 != null && <span>&gt;20d <strong style={{ color: A.text }}>{activeLayerObj.b20}%</strong></span>}
+              <span>Ranked by <strong>RS</strong> · click any peer to load chart</span>
+            </>
+          ) : tab === "peers" && groupStats ? (
             <>
               <strong style={{ color: A.text }}>{groupStats.group}</strong>
               <span>
@@ -275,10 +389,15 @@ export function IndustryRankPopover({
                 </span>
               )}
             </>
-          ) : (
+          ) : tab === "industries" ? (
             <>
               <span>All {allIndustries.length} operating-equity industry groups (≥3 peers) ranked 99→1 by group RS</span>
               <span style={{ color: A.textMuted }}>· click any row to inspect its peers</span>
+            </>
+          ) : (
+            <>
+              <span>All {allLayers.length} ThemePulse layers ranked 100→0 by live Layer RS</span>
+              <span style={{ color: A.textMuted }}>· click any row to inspect its layer members</span>
             </>
           )}
         </div>
@@ -354,7 +473,7 @@ export function IndustryRankPopover({
                 })}
               </tbody>
             </table>
-          ) : (
+          ) : tab === "industries" ? (
             <table style={{ width: "100%", borderCollapse: "collapse" }}>
               <thead>
                 <tr>
@@ -375,6 +494,7 @@ export function IndustryRankPopover({
                       className="tp-click-row"
                       onClick={() => {
                         setSelectedGroup(g.group);
+                        setPeerScope("industry");
                         setTab("peers");
                         setQuery("");
                       }}
@@ -405,6 +525,87 @@ export function IndustryRankPopover({
                       <td style={tdStyle("left")}>
                         <span style={{ display: "inline-flex", gap: 5, flexWrap: "wrap" }}>
                           {(g.top3Tickers || []).map((t) => (
+                            <button
+                              key={t}
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onTicker?.(t);
+                                onClose?.();
+                              }}
+                              title={`Open ${t} chart`}
+                              style={{
+                                background: t === activeTicker ? `${A.cyan || "#38bdf8"}28` : A.bgRow,
+                                border: `1px solid ${t === activeTicker ? (A.cyan || "#38bdf8") : A.border}`,
+                                color: t === activeTicker ? (A.cyan || "#38bdf8") : A.text,
+                                borderRadius: 4,
+                                padding: "1px 5px",
+                                fontSize: 10,
+                                fontFamily: MONO,
+                                fontWeight: 700,
+                                cursor: "pointer",
+                              }}
+                            >
+                              {t}
+                            </button>
+                          ))}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          ) : (
+            <table style={{ width: "100%", borderCollapse: "collapse" }}>
+              <thead>
+                <tr>
+                  <th style={thStyle("right")}>Layer RS</th>
+                  <th style={thStyle("right")} title="1-week Layer RS rank change">1W Δ</th>
+                  <th style={thStyle("left")}>Theme • Layer</th>
+                  <th style={thStyle("right")}>Peers</th>
+                  <th style={thStyle("right")} title="% of layer members above 20d SMA">&gt;20d</th>
+                  <th style={thStyle("left")}>Top 3 Leaders</th>
+                </tr>
+              </thead>
+              <tbody>
+                {layerRows.map((l) => {
+                  const isCurrent = l.key === initialLayerKey || l.name === initialLayerKey;
+                  const lClr = l.now >= 75 ? A.green : l.now >= 50 ? "#fbbf24" : A.textMuted;
+                  const dClr = l.delta1w == null ? A.textMuted : l.delta1w > 0 ? A.green : l.delta1w < 0 ? A.red : A.textDim;
+                  return (
+                    <tr
+                      key={l.key}
+                      className="tp-click-row"
+                      onClick={() => {
+                        setSelectedLayerKey(l.key);
+                        setPeerScope("layer");
+                        setTab("peers");
+                        setQuery("");
+                      }}
+                      style={{
+                        cursor: "pointer",
+                        background: isCurrent ? "#fbbf241a" : "transparent",
+                        boxShadow: isCurrent ? "inset 3px 0 0 #fbbf24" : "none",
+                      }}
+                    >
+                      <td style={tdStyle("right", { fontWeight: 800, color: lClr })}>
+                        {l.now}
+                      </td>
+                      <td style={tdStyle("right", { fontWeight: 700, color: dClr })}>
+                        {l.delta1w == null ? "—" : `${l.delta1w > 0 ? "+" : ""}${l.delta1w}`}
+                      </td>
+                      <td style={tdStyle("left", { color: isCurrent ? "#fbbf24" : A.text, fontWeight: isCurrent ? 700 : 600, fontFamily: "inherit", fontSize: 11.5 })}>
+                        {l.theme && <span style={{ color: A.textMuted, fontWeight: 500 }}>{l.theme} · </span>}
+                        <span>{l.name}</span>
+                      </td>
+                      <td style={tdStyle("right", { color: A.textDim })}>{l.n ?? l.holds.length}</td>
+                      <td style={tdStyle("right", { color: (l.b20 ?? 0) >= 70 ? A.green : (l.b20 ?? 100) <= 35 ? A.red : A.textDim, fontWeight: (l.b20 ?? 0) >= 70 ? 700 : 400 })}>
+                        {l.b20 != null ? `${l.b20}%` : "—"}
+                      </td>
+                      <td style={tdStyle("left")}>
+                        <span style={{ display: "inline-flex", gap: 5, flexWrap: "wrap" }}>
+                          {(l.top3Tickers || []).map((t) => (
                             <button
                               key={t}
                               type="button"
