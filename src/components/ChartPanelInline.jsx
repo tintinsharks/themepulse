@@ -499,7 +499,7 @@ export function ChartPanelInline({
     ? `Setup Grade ${setupGrade.tip}${rtsTipPart}`
     : `RTS Technical Grade ${grade}${rtsTipPart}`;
 
-  const adr = stockInfo.adr_pct ?? null;
+  const adr = stockInfo.adr20 ?? stockInfo.adr_pct ?? null;
   // Prefer live FMP earnings date over pipeline's stale earnings_days
   const { erDaysRaw, erTimingRaw } = useMemo(() => {
     if (liveEarningsDate?.date) {
