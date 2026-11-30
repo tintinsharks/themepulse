@@ -23,6 +23,72 @@ const REAL_BREADTH = JSON.parse(fs.readFileSync(path.join(ROOT, "public/data/bre
 const REAL_UNIVERSE = JSON.parse(fs.readFileSync(path.join(ROOT, "public/data/universe_health.json"), "utf8"));
 const REAL_RS_ROTATION = JSON.parse(fs.readFileSync(path.join(ROOT, "public/data/rs_rotation.json"), "utf8"));
 
+// Deterministic frozen fixtures mirroring the real public/*.json schema so daily
+// pipeline refreshes never cause false CI failures on snapshot counts.
+const FIXTURE_MONITOR = {
+  current: {
+    date: "2026-11-27",
+    up_4pct: 86,
+    down_4pct: 9,
+    up_25q: 197,
+    down_25q: 809,
+    up_25m: 136,
+    down_25m: 397,
+    up_50m: 28,
+    down_50m: 25,
+    up_13_34d: 737,
+    down_13_34d: 1064,
+    t2108: 45.9,
+    total_stocks: 4387,
+    ratio_5d: 0,
+    ratio_10d: 0,
+  },
+  gauges: REAL_MONITOR.gauges,
+  history: [
+    {
+      date: "2026-11-27",
+      up_4pct: 86,
+      down_4pct: 9,
+      t2108: 45.9,
+      total_stocks: 4387,
+      ratio_5d: 9.56,
+      ratio_10d: 9.56,
+    },
+  ],
+};
+
+const FIXTURE_BREADTH = {
+  current: {
+    pct_above_20ema: 50.3,
+    pct_above_50ema: 48,
+    pct_above_200ema: 53,
+    pct_10_over_20: 39,
+    n: 300,
+  },
+  conditions: {
+    sma_grid: { sma20: 50.3, sma50: 49, sma200: 53 },
+    qulla: { net_hl: { nh: 256, nl: 84 } },
+  },
+  ad_history: [{ date: "2026-11-27", adv: 2445, dec: 448, nh: 256, nl: 84 }],
+};
+
+const FIXTURE_UNIVERSE = { universe: 2893 };
+
+const FIXTURE_RS_ROTATION = {
+  layers: [
+    {
+      theme: "Cyber",
+      name: "Platform + Endpoint",
+      st: "lead",
+      now: 88,
+      holds: [
+        { t: "OKTA", s: 98 },
+        { t: "CRWD", s: 86 },
+      ],
+    },
+  ],
+};
+
 function mockRes() {
   const headers = {};
   return {
@@ -45,8 +111,8 @@ test("config.maxDuration aligns with vercel.json (30s) and Upstash key is tp_use
 });
 
 test("extractMonitorMetrics reads monitor.current, falls back to history.at(-1) on 0/null ratios, and ignores gauges descriptors", () => {
-  // Real market_monitor.json has current.ratio_5d=0, current.ratio_10d=0, history[-1]=9.56, gauges={label,type,...}
-  const m = extractMonitorMetrics(REAL_MONITOR);
+  // Fixture matches real market_monitor.json shape: current.ratio_5d=0, current.ratio_10d=0, history[-1]=9.56, gauges={label,type,...}
+  const m = extractMonitorMetrics(FIXTURE_MONITOR);
   assert.equal(m.up_4pct, 86);
   assert.equal(m.down_4pct, 9);
   assert.equal(m.t2108, 45.9);
@@ -55,6 +121,14 @@ test("extractMonitorMetrics reads monitor.current, falls back to history.at(-1) 
   assert.equal(Number.isNaN(m.t2108), false);
   assert.equal(Number.isNaN(m.ratio_5d), false);
   assert.equal(Number.isNaN(m.ratio_10d), false);
+
+  // Live public/market_monitor.json smoke check (invariants only — immune to daily market moves)
+  const mReal = extractMonitorMetrics(REAL_MONITOR);
+  assert.equal(typeof mReal.up_4pct, "number");
+  assert.equal(typeof mReal.down_4pct, "number");
+  assert.equal(Number.isNaN(mReal.t2108), false);
+  assert.equal(Number.isNaN(mReal.ratio_5d), false);
+  assert.equal(Number.isNaN(mReal.ratio_10d), false);
 
   // Null in current falls back to history.at(-1)
   const mNull = extractMonitorMetrics({
@@ -85,8 +159,8 @@ test("extractMonitorMetrics reads monitor.current, falls back to history.at(-1) 
   assert.equal(mDescOnly.ratio_10d, null);
 });
 
-test("scoreBreadth, scoreExecution, and buildQuadrant use real monitor metrics and avoid false DEFENSIVE", () => {
-  const breadth = scoreBreadth(REAL_MONITOR, REAL_BREADTH, REAL_UNIVERSE);
+test("scoreBreadth, scoreExecution, and buildQuadrant use monitor metrics and avoid false DEFENSIVE", () => {
+  const breadth = scoreBreadth(FIXTURE_MONITOR, FIXTURE_BREADTH, FIXTURE_UNIVERSE);
   assert.equal(Number.isFinite(breadth.score), true);
   assert.equal(breadth.details.nyse_ad.value, "45.9%");
   assert.equal(breadth.details.nas_highs_lows.value, "9.6:1");
@@ -97,7 +171,7 @@ test("scoreBreadth, scoreExecution, and buildQuadrant use real monitor metrics a
   assert.equal(breadth.breadthStats.newLow.count, 84);
   assert.equal(breadth.breadthStats.sma50Above.pct, 49);
 
-  const exec = scoreExecution(REAL_MONITOR);
+  const exec = scoreExecution(FIXTURE_MONITOR);
   assert.equal(exec.details.leaders_holding.value, "Yes");
   assert.equal(exec.details.leaders_holding.label, "Strong");
   assert.equal(exec.details.follow_through.value, "Strong");
@@ -106,7 +180,7 @@ test("scoreBreadth, scoreExecution, and buildQuadrant use real monitor metrics a
   assert.equal(exec.score, 65);
 
   // Quadrant must recover ratio_5d=9.56 from history and NOT emit false DEFENSIVE
-  const quad = buildQuadrant(REAL_MONITOR, REAL_BREADTH);
+  const quad = buildQuadrant(FIXTURE_MONITOR, FIXTURE_BREADTH);
   assert.equal(quad.regime, "BULLISH");
   assert.equal(quad.regimeScore, 3);
   const r5Gauge = quad.gauges.find((g) => g.label === "5d Ratio");
@@ -114,6 +188,15 @@ test("scoreBreadth, scoreExecution, and buildQuadrant use real monitor metrics a
   assert.equal(r5Gauge.color, "#00d26a");
   const t2108Gauge = quad.gauges.find((g) => g.label === "T2108");
   assert.equal(t2108Gauge.value, "45.9%");
+
+  // Live public/*.json schema smoke check (invariants only)
+  const realBreadth = scoreBreadth(REAL_MONITOR, REAL_BREADTH, REAL_UNIVERSE);
+  assert.ok(Number.isFinite(realBreadth.score) && realBreadth.score >= 0 && realBreadth.score <= 100);
+  const realExec = scoreExecution(REAL_MONITOR);
+  assert.ok(Number.isFinite(realExec.score) && realExec.score >= 0 && realExec.score <= 100);
+  const realQuad = buildQuadrant(REAL_MONITOR, REAL_BREADTH);
+  assert.ok(["AGGRESSIVE", "BULLISH", "SELECTIVE", "DEFENSIVE"].includes(realQuad.regime));
+  assert.ok(Array.isArray(REAL_RS_ROTATION.layers) && REAL_RS_ROTATION.layers.length > 0);
 
   // Genuine weak tape still classifies as DEFENSIVE
   const weakQuad = buildQuadrant({
@@ -191,16 +274,16 @@ test("handler never fetches dashboard_data.json, uses tp_user_state, caches ligh
       };
     }
     if (u.endsWith("/market_monitor.json")) {
-      return { ok: true, async json() { return REAL_MONITOR; } };
+      return { ok: true, async json() { return FIXTURE_MONITOR; } };
     }
     if (u.endsWith("/data/breadth.json")) {
-      return { ok: true, async json() { return REAL_BREADTH; } };
+      return { ok: true, async json() { return FIXTURE_BREADTH; } };
     }
     if (u.endsWith("/data/universe_health.json")) {
-      return { ok: true, async json() { return REAL_UNIVERSE; } };
+      return { ok: true, async json() { return FIXTURE_UNIVERSE; } };
     }
     if (u.endsWith("/data/rs_rotation.json")) {
-      return { ok: true, async json() { return REAL_RS_ROTATION; } };
+      return { ok: true, async json() { return FIXTURE_RS_ROTATION; } };
     }
     if (u.includes("financialmodelingprep.com/stable/quote?symbol=%5EVIX")) {
       return { ok: true, async json() { return [{ symbol: "^VIX", price: 18.5, changePercentage: -3.2 }]; } };
