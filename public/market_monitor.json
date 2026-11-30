@@ -1,10 +1,10 @@
 {
   "date": "2026-11-27",
-  "generated": "2026-11-28 10:28",
-  "total_stocks": 4384,
+  "generated": "2026-11-30 03:00",
+  "total_stocks": 4387,
   "current": {
     "date": "2026-11-27",
-    "up_4pct": 86,
+    "up_4pct": 87,
     "down_4pct": 9,
     "up_25q": 197,
     "down_25q": 809,
@@ -13,9 +13,9 @@
     "up_50m": 28,
     "down_50m": 25,
     "up_13_34d": 737,
-    "down_13_34d": 1063,
+    "down_13_34d": 1064,
     "t2108": 45.9,
-    "total_stocks": 4384,
+    "total_stocks": 4387,
     "ratio_5d": 0,
     "ratio_10d": 0
   },
@@ -253,7 +253,7 @@
   "history": [
     {
       "date": "2026-11-27",
-      "up_4pct": 86,
+      "up_4pct": 87,
       "down_4pct": 9,
       "up_25q": 197,
       "down_25q": 809,
@@ -262,11 +262,11 @@
       "up_50m": 28,
       "down_50m": 25,
       "up_13_34d": 737,
-      "down_13_34d": 1063,
+      "down_13_34d": 1064,
       "t2108": 45.9,
-      "total_stocks": 4384,
-      "ratio_5d": 9.56,
-      "ratio_10d": 9.56
+      "total_stocks": 4387,
+      "ratio_5d": 9.67,
+      "ratio_10d": 9.67
     }
   ],
   "theme_breadth": [
@@ -476,16 +476,16 @@
         "breadth": 28.0
       }
     ],
-    "SPACE": [
-      {
-        "date": "2026-11-27",
-        "breadth": 12.0
-      }
-    ],
     "SEMICONDUCTORS": [
       {
         "date": "2026-11-27",
         "breadth": 6.0
+      }
+    ],
+    "SPACE": [
+      {
+        "date": "2026-11-27",
+        "breadth": 12.0
       }
     ],
     "COMMODITIES": [
