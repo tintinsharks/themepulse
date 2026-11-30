@@ -271,6 +271,27 @@ function AppMain() {
     try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch {}
   }, []);
 
+  const jumpToBreakouts = useCallback(() => {
+    const scrollToTarget = () => {
+      let tries = 0;
+      const attempt = () => {
+        const el = document.getElementById("sec-breakouts");
+        if (el) {
+          try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { el.scrollIntoView(); }
+          return;
+        }
+        if (++tries < 25) setTimeout(attempt, 80);
+      };
+      attempt();
+    };
+    if (mainView !== "brief") {
+      switchView("brief");
+      setTimeout(scrollToTarget, 60);
+    } else {
+      scrollToTarget();
+    }
+  }, [mainView, switchView]);
+
   const handlePaletteTicker = useCallback((ticker) => {
     handleTickerClick(ticker);
     if (mainView === "ibd") {
@@ -559,6 +580,28 @@ function AppMain() {
                 ) : null)}
               </span>
             )}
+          </button>
+          <button
+            type="button"
+            onClick={jumpToBreakouts}
+            title="Jump to Breakouts & Intraday Volume Movers in Brief"
+            style={{
+              background: "transparent",
+              border: `1px solid ${ARIA.border}`,
+              color: ARIA.textDim,
+              padding: "4px 10px",
+              borderRadius: 6,
+              cursor: "pointer",
+              fontFamily: FONT_SANS,
+              fontSize: 11,
+              fontWeight: 600,
+              letterSpacing: 0.3,
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 4,
+            }}
+          >
+            <span>🔥 BREAKOUTS</span>
           </button>
         </div>
         <div
