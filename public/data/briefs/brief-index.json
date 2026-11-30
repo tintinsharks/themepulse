@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-11-30-intraday-0924.json",
+  "latest": "brief-2026-11-30-intraday-1016.json",
   "briefs": [
+    {
+      "id": "brief-2026-11-30-intraday-1016",
+      "date": "2026-11-30",
+      "session": "intraday",
+      "label": "Monday, Nov 30, 2026 — Intraday Brief (10:16 AM PT / 1:16 PM ET — Hour 4)",
+      "file": "brief-2026-11-30-intraday-1016.json",
+      "regime": "Confirmed Uptrend Under Pressure — 50%–65% Selective Exposure (21 Leading vs 8 Breaking Down, +13 Spread; All 3 Indexes Simultaneously Green)"
+    },
     {
       "id": "brief-2026-11-30-intraday-0924",
       "date": "2026-11-30",
