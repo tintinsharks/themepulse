@@ -1124,15 +1124,23 @@ export function ChartPanelInline({
           const oneilIx = getCachedOneilIndex(stockMap);
           const opTop = extractOneilProfile(stockInfo, oneilIx, liveQuote);
           if (!opTop || opTop.rankInGroup == null || opTop.groupRank == null) return null;
-          const isTopLeader = opTop.rankInGroup <= 3 && opTop.groupRank >= 75;
+          const peerColor = opTop.rankInGroup <= 3 ? ARIA.green : ARIA.textDim;
+          const indColor = opTop.groupRank >= 75 ? ARIA.green : opTop.groupRank >= 50 ? "#fbbf24" : ARIA.textMuted;
           return (
-            <span
-              title={`${opTop.group}: #${opTop.rankInGroup} of ${opTop.memberCount} peers by EPS+RS · Industry Group Rank ${opTop.groupRank}/99`}
-              style={{ fontSize: 10, fontFamily: MONO, display: "inline-flex", alignItems: "baseline", gap: 3, flexShrink: 0 }}
-            >
-              <span style={{ color: ARIA.textMuted }}>Grp</span>
-              <span style={{ color: isTopLeader ? ARIA.green : ARIA.textDim, fontWeight: 700 }}>
-                #{opTop.rankInGroup}/{opTop.memberCount} (R{opTop.groupRank})
+            <span style={{ fontSize: 10, fontFamily: MONO, display: "inline-flex", alignItems: "baseline", gap: 6, flexShrink: 0 }}>
+              <span
+                title={`Ranked #${opTop.rankInGroup} out of ${opTop.memberCount} stocks in ${opTop.group} (by EPS + RS). Green = top 3 leader.`}
+                style={{ color: peerColor, fontWeight: opTop.rankInGroup <= 3 ? 700 : 500 }}
+              >
+                #{opTop.rankInGroup} <span style={{ color: ARIA.textMuted, fontWeight: 400 }}>of {opTop.memberCount}</span>
+              </span>
+              <span style={{ color: ARIA.border }}>·</span>
+              <span
+                title={`${opTop.group} industry RS rank: ${opTop.groupRank}/99 (75+ = top-quartile leading group, 50–74 = mid-tier, <50 = lagging)`}
+                style={{ display: "inline-flex", alignItems: "baseline", gap: 3 }}
+              >
+                <span style={{ color: ARIA.textMuted }}>Ind RS</span>
+                <span style={{ color: indColor, fontWeight: 700 }}>{opTop.groupRank}</span>
               </span>
             </span>
           );
