@@ -457,6 +457,50 @@ export function scoreAPlusSetup(
     running -= 8;
   }
 
+  // Anti-chase penalties: trim Grade when a name has already run far intraday (>1.5x / >2.25x ADR)
+  // or is stretched well above its 20d SMA (>2.5x / >3.5x ADR), so fresh early pivots outrank chases.
+  const chgAdrMult = chg != null && chg > 0 && adr > 0 ? chg / adr : null;
+  if (chgAdrMult != null && chgAdrMult > 2.25) {
+    penalties.push({
+      id: "intradayext",
+      label: "Intraday Chase Risk",
+      tipLabel: "Extended -10",
+      detail: `Already up ${fmtP(chg)} (${chgAdrMult.toFixed(1)}× ADR intraday > 2.25× — chase risk, −10)`,
+      delta: -10,
+    });
+    running -= 10;
+  } else if (chgAdrMult != null && chgAdrMult > 1.5) {
+    penalties.push({
+      id: "intradayext",
+      label: "Intraday Extended",
+      tipLabel: "Extended -5",
+      detail: `Up ${fmtP(chg)} (${chgAdrMult.toFixed(1)}× ADR intraday > 1.5× — stretched intraday, −5)`,
+      delta: -5,
+    });
+    running -= 5;
+  }
+
+  const ext20Adr = num(row.ext20Adr ?? row.dist_20dma_atrx);
+  if (ext20Adr != null && ext20Adr > 3.5) {
+    penalties.push({
+      id: "ext20",
+      label: "Extended vs 20d",
+      tipLabel: "20d Ext -8",
+      detail: `+${ext20Adr.toFixed(1)}× ADR above 20d SMA (> 3.5× stretched — chase risk, −8)`,
+      delta: -8,
+    });
+    running -= 8;
+  } else if (ext20Adr != null && ext20Adr > 2.5) {
+    penalties.push({
+      id: "ext20",
+      label: "Stretched vs 20d",
+      tipLabel: "20d Ext -4",
+      detail: `+${ext20Adr.toFixed(1)}× ADR above 20d SMA (> 2.5× above buy zone, −4)`,
+      delta: -4,
+    });
+    running -= 4;
+  }
+
   const below50 = row.below50 === true || row.above_50ma === false;
   if (below50 && running > 64) {
     penalties.push({
@@ -540,6 +584,9 @@ export function scoreAPlusSetup(
     twoQDecel: effTwoQDecel,
     fundNote,
     alpha,
+    chgAdrMult: chgAdrMult != null ? +chgAdrMult.toFixed(2) : null,
+    ext20Adr: ext20Adr != null ? +ext20Adr.toFixed(2) : null,
+    isExtended: Boolean((chgAdrMult != null && chgAdrMult > 1.5) || (ext20Adr != null && ext20Adr > 2.5)),
     penalties,
     hasGapFade,
     rawSum,

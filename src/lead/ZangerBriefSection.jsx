@@ -107,6 +107,7 @@ const DEFAULT_GOTO_PRESET = {
   onlyNear52w: true,
   onlyFresh: true,
   onlyEmaStack: false,
+  onlyEarly: false,
   onlyPp: false,
   minDollarVol: 20e6,
   noHealth: true,
@@ -129,6 +130,7 @@ const ALL_PRESET = {
   onlyNear52w: false,
   onlyFresh: false,
   onlyEmaStack: false,
+  onlyEarly: false,
   onlyPp: false,
   minDollarVol: 20e6,
   noHealth: true,
@@ -141,6 +143,30 @@ const ALL_PRESET = {
   cleanOnly: false,
 };
 
+const EARLY_PRESET = {
+  catTab: "all",
+  baseFilter: "core",
+  boFilter: null,
+  only9M: false,
+  onlyOrh: false,
+  only30m: false,
+  onlyNear52w: true,
+  onlyFresh: true,
+  onlyEmaStack: true,
+  onlyEarly: true,
+  onlyPp: false,
+  minDollarVol: 20e6,
+  noHealth: true,
+  themeFilter: null,
+  excludedThemes: [],
+  minAdr: 3.0,
+  minZvr: 1.0,
+  minRs: 80,
+  epsOnly: false,
+  cleanOnly: false,
+  defaultSort: { k: "rs", d: -1 },
+};
+
 const BREAKOUTS_PRESET = {
   catTab: "bo",
   baseFilter: "all",
@@ -151,6 +177,7 @@ const BREAKOUTS_PRESET = {
   onlyNear52w: true,
   onlyFresh: false,
   onlyEmaStack: false,
+  onlyEarly: false,
   onlyPp: false,
   minDollarVol: 20e6,
   noHealth: true,
@@ -173,6 +200,7 @@ const TIGHT_BASES_PRESET = {
   onlyNear52w: true,
   onlyFresh: true,
   onlyEmaStack: true,
+  onlyEarly: false,
   onlyPp: false,
   minDollarVol: 20e6,
   noHealth: true,
@@ -184,6 +212,17 @@ const TIGHT_BASES_PRESET = {
   epsOnly: false,
   cleanOnly: true,
 };
+
+function isRowEarlyWakeup(r) {
+  if (!r) return false;
+  const adr = typeof r.adr === "number" && Number.isFinite(r.adr) && r.adr > 0 ? r.adr : 4.0;
+  const maxChg = Math.max(4.5, adr * 1.15);
+  const chg = typeof r.chg === "number" && Number.isFinite(r.chg) ? r.chg : null;
+  const fo = typeof r.fromOpen === "number" && Number.isFinite(r.fromOpen) ? r.fromOpen : null;
+  if (chg != null && chg > maxChg) return false;
+  const movingUp = fo != null ? fo >= 0 : (chg != null && chg >= 0);
+  return movingUp && (chg == null || chg >= -1.0);
+}
 
 function sanitizePresetConfig(raw, fallback = DEFAULT_GOTO_PRESET) {
   if (!raw || typeof raw !== "object") return fallback;
@@ -197,6 +236,7 @@ function sanitizePresetConfig(raw, fallback = DEFAULT_GOTO_PRESET) {
     onlyNear52w: raw.onlyNear52w == null ? fallback.onlyNear52w : Boolean(raw.onlyNear52w),
     onlyFresh: raw.onlyFresh == null ? fallback.onlyFresh : Boolean(raw.onlyFresh),
     onlyEmaStack: Boolean(raw.onlyEmaStack),
+    onlyEarly: Boolean(raw.onlyEarly),
     onlyPp: Boolean(raw.onlyPp),
     minDollarVol: typeof raw.minDollarVol === "number" && Number.isFinite(raw.minDollarVol) && raw.minDollarVol >= 0 ? raw.minDollarVol : fallback.minDollarVol,
     noHealth: raw.noHealth == null ? fallback.noHealth : Boolean(raw.noHealth),
@@ -257,6 +297,7 @@ function matchesPreset(cur, target) {
     cur.onlyNear52w === Boolean(target.onlyNear52w) &&
     cur.onlyFresh === Boolean(target.onlyFresh) &&
     cur.onlyEmaStack === Boolean(target.onlyEmaStack) &&
+    cur.onlyEarly === Boolean(target.onlyEarly) &&
     cur.onlyPp === Boolean(target.onlyPp) &&
     cur.minDollarVol === (target.minDollarVol ?? 0) &&
     cur.noHealth === Boolean(target.noHealth) &&
@@ -396,6 +437,7 @@ export default function ZangerBriefSection({
   };
   const [onlyFresh, setOnlyFresh] = useState(() => loadGotoPreset().onlyFresh); // buy-zone: near/above 20d SMA & <= 2x ADR above 20d
   const [onlyEmaStack, setOnlyEmaStack] = useState(() => loadGotoPreset().onlyEmaStack); // bullish 8 > 20 > 50 EMA stack
+  const [onlyEarly, setOnlyEarly] = useState(() => loadGotoPreset().onlyEarly); // early wake-up (green/above open, <= 1.15x ADR)
   const [onlyPp, setOnlyPp] = useState(() => loadGotoPreset().onlyPp); // >= 2 pocket pivots in last 30 sessions
   const [minDollarVol, setMinDollarVol] = useState(() => loadGotoPreset().minDollarVol); // 0 | 20e6 | 50e6 | 100e6
   const [bars30Map, setBars30Map] = useState({});
@@ -505,6 +547,7 @@ export default function ZangerBriefSection({
     setOnlyNear52w(preset.onlyNear52w);
     setOnlyFresh(Boolean(preset.onlyFresh));
     setOnlyEmaStack(Boolean(preset.onlyEmaStack));
+    setOnlyEarly(Boolean(preset.onlyEarly));
     setOnlyPp(Boolean(preset.onlyPp));
     setMinDollarVol(preset.minDollarVol ?? 0);
     setNoHealth(preset.noHealth);
@@ -515,7 +558,7 @@ export default function ZangerBriefSection({
     setMinRs(preset.minRs);
     setEpsOnly(preset.epsOnly);
     setCleanOnly(preset.cleanOnly);
-    setMoverSort({ k: "aplus", d: -1 });
+    setMoverSort(preset.defaultSort || { k: "aplus", d: -1 });
     setShowAllMovers(false);
     try {
       localStorage.setItem("tp-brief-cat", preset.catTab);
@@ -536,6 +579,7 @@ export default function ZangerBriefSection({
     onlyNear52w,
     onlyFresh,
     onlyEmaStack,
+    onlyEarly,
     onlyPp,
     minDollarVol,
     noHealth,
@@ -593,6 +637,7 @@ export default function ZangerBriefSection({
     onlyNear52w,
     onlyFresh,
     onlyEmaStack,
+    onlyEarly,
     onlyPp,
     minDollarVol,
     noHealth,
@@ -605,7 +650,7 @@ export default function ZangerBriefSection({
     cleanOnly,
   }), [
     catTab, baseFilter, boFilter, only9M, onlyOrh, only30m, onlyNear52w,
-    onlyFresh, onlyEmaStack, onlyPp, minDollarVol,
+    onlyFresh, onlyEmaStack, onlyEarly, onlyPp, minDollarVol,
     noHealth, themeFilter, excludedThemes, minAdr, minZvr, minRs, epsOnly, cleanOnly,
   ]);
 
@@ -615,6 +660,10 @@ export default function ZangerBriefSection({
   );
   const isAllPresetActive = useMemo(
     () => matchesPreset(currentFilterState, ALL_PRESET),
+    [currentFilterState]
+  );
+  const isEarlyPresetActive = useMemo(
+    () => matchesPreset(currentFilterState, EARLY_PRESET),
     [currentFilterState]
   );
   const isBreakoutsPresetActive = useMemo(
@@ -920,6 +969,7 @@ export default function ZangerBriefSection({
         if (!fresh) return false;
       }
       if (onlyEmaStack && !(r.emaStack ?? Boolean(stockMap?.[r.ticker]?.ema_stack))) return false;
+      if (onlyEarly && !isRowEarlyWakeup(r)) return false;
       if (onlyPp && (r.ppCount ?? stockMap?.[r.ticker]?.pp_count_30d ?? 0) < 2) return false;
       if (minDollarVol > 0 && (r.avgDollarVol ?? stockMap?.[r.ticker]?.avg_dollar_vol_raw ?? 0) < minDollarVol) return false;
       if ((catTab === "zanger" || catTab === "bo" || catTab === "all") && minZvr > 1.0 && (r.zvr ?? 0) < minZvr) return false;
@@ -957,6 +1007,7 @@ export default function ZangerBriefSection({
     onlyNear52w,
     onlyFresh,
     onlyEmaStack,
+    onlyEarly,
     onlyPp,
     minDollarVol,
     onlyOrh,
@@ -1404,6 +1455,7 @@ export default function ZangerBriefSection({
     if (onlyNear52w && !isRowNear52w(r)) return false;
     if (onlyFresh && !isRowFresh(r)) return false;
     if (onlyEmaStack && !isRowEmaStack(r)) return false;
+    if (onlyEarly && !isRowEarlyWakeup(r)) return false;
     if (onlyPp && getRowPpCount(r) < 2) return false;
     if (minDollarVol > 0 && getRowAvgDollarVol(r) < minDollarVol) return false;
     if ((catTab === "zanger" || catTab === "bo" || catTab === "all") && minZvr > 1.0 && (r.zvr ?? 0) < minZvr) return false;
@@ -1432,6 +1484,7 @@ export default function ZangerBriefSection({
   const countNear52w = tabBaseRows.filter(isRowNear52w).length;
   const countFresh = tabBaseRows.filter(isRowFresh).length;
   const countEmaStack = tabBaseRows.filter(isRowEmaStack).length;
+  const countEarly = tabBaseRows.filter(isRowEarlyWakeup).length;
 
   const filteredNoTheme = syncFilteredNoTheme.filter((r) => {
     if (onlyOrh && !isRowOrh(r)) return false;
@@ -2182,6 +2235,26 @@ export default function ZangerBriefSection({
             </button>
             <button
               type="button"
+              onClick={() => applyGotoPreset(EARLY_PRESET)}
+              title="Early Wake-Up preset: >50d Leaders · RS ≥ 80 · Fresh + EMA + ≤15% 52wH · Early (green/above open, ≤ 1.15× ADR — no chases) · sorted by RS"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                background: isEarlyPresetActive ? "rgba(52,211,153,0.18)" : "transparent",
+                border: `1px solid ${isEarlyPresetActive ? "#34d399" : A.border}`,
+                color: isEarlyPresetActive ? "#34d399" : A.textDim,
+                borderRadius: 6,
+                padding: "3px 7px",
+                fontSize: 10.5,
+                fontWeight: isEarlyPresetActive ? 800 : 600,
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+              }}
+            >
+              Early
+            </button>
+            <button
+              type="button"
               onClick={() => applyGotoPreset(BREAKOUTS_PRESET)}
               title="Breakouts preset: Breakouts tab · ≤15% 52wH · ZVR ≥ 1.5x · RS ≥ 75 · ADR ≥ 3.5% · ≥$20M · No Health"
               style={{
@@ -2602,6 +2675,13 @@ export default function ZangerBriefSection({
                 >
                   EMA <span style={{ opacity: 0.75 }}>{countEmaStack}</span>
                 </button>
+                <button
+                  onClick={() => setOnlyEarly((v) => !v)}
+                  title="Early Wake-Up (anti-chase): green/above open intraday and not already extended (> 1.15× ADR or > 4.5%)"
+                  style={{ ...chipStyle(onlyEarly, "#34d399"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  Early <span style={{ opacity: 0.75 }}>{countEarly}</span>
+                </button>
                 {bars30Loading ? (
                   <span style={{ fontSize: 9.5, fontFamily: MONO, color: A.textMuted }}>
                     30m… ({pivot30Scan.scanned})
@@ -2658,6 +2738,13 @@ export default function ZangerBriefSection({
                   style={{ ...chipStyle(onlyEmaStack, "#a78bfa"), fontFamily: MONO, fontSize: 10.5 }}
                 >
                   EMA <span style={{ opacity: 0.75 }}>{countEmaStack}</span>
+                </button>
+                <button
+                  onClick={() => setOnlyEarly((v) => !v)}
+                  title="Early Wake-Up (anti-chase): green/above open intraday and not already extended (> 1.15× ADR or > 4.5%)"
+                  style={{ ...chipStyle(onlyEarly, "#34d399"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  Early <span style={{ opacity: 0.75 }}>{countEarly}</span>
                 </button>
                 {bars30Loading ? (
                   <span style={{ fontSize: 9.5, fontFamily: MONO, color: A.textMuted }}>

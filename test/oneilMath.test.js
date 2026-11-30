@@ -340,3 +340,43 @@ test("scoreAPlusSetup incorporates Group Leadership, EPS Quality, Distribution p
   });
   assert.equal(opts.layerRs, 94);
 });
+
+test("scoreAPlusSetup applies anti-chase penalties for intraday >1.5x/2.25x ADR and 20d >2.5x/3.5x ADR extension", () => {
+  const freshPivot = scoreAPlusSetup({
+    ticker: "COIL",
+    chg: 4.0, // 1.0x ADR — clean fresh breakout
+    fromOpen: 3.2,
+    zvr: 2.2,
+    adr: 4.0,
+    cr: 88,
+    rs: 94,
+    emaStack: true,
+    isFresh: true,
+    ext20Adr: 1.2,
+    ppCount: 2,
+    breakoutTypes: ["SB4%"],
+    layerStatus: "lead",
+  });
+  assert.equal(freshPivot.breakdown.isExtended, false);
+  assert.equal(freshPivot.breakdown.penalties.length, 0);
+
+  const chasedIntraday = scoreAPlusSetup({
+    ticker: "CHASE",
+    chg: 10.0, // 2.5x ADR intraday -> -10 chase risk
+    fromOpen: 8.5,
+    zvr: 2.2,
+    adr: 4.0,
+    cr: 88,
+    rs: 94,
+    emaStack: true,
+    isFresh: false,
+    ext20Adr: 3.8, // >3.5x ADR above 20d -> -8 extended vs 20d
+    ppCount: 2,
+    breakoutTypes: ["SB4%"],
+    layerStatus: "lead",
+  });
+  assert.equal(chasedIntraday.breakdown.isExtended, true);
+  assert.ok(chasedIntraday.breakdown.penalties.some((p) => p.id === "intradayext" && p.delta === -10));
+  assert.ok(chasedIntraday.breakdown.penalties.some((p) => p.id === "ext20" && p.delta === -8));
+  assert.ok(freshPivot.score > chasedIntraday.score + 10, `fresh pivot (${freshPivot.score}) should decisively outrank chased extension (${chasedIntraday.score})`);
+});

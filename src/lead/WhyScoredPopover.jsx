@@ -310,7 +310,7 @@ export default function WhyScoredPopover({
       ptsTone: bd.penalties.length > 0 ? "bad" : "good",
       sub: bd.penalties.length > 0
         ? bd.penalties.map((p) => p.detail).join(" · ")
-        : "Above 50d SMA, within 25% of 52wH, RS ≥ 65, no squat or gap-fade",
+        : "Above 50d SMA, within 25% of 52wH, RS ≥ 65, not extended vs 20d or intraday ADR, no squat/gap-fade",
     },
   ];
 
