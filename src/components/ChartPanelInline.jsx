@@ -28,6 +28,7 @@ import { extractOneilProfile, getCachedOneilIndex } from "../lead/oneilMath.js";
 import { ErrorBoundary } from "./ErrorBoundary.jsx";
 import { DailyChartSVG } from "./DailyChartSVG.jsx";
 import { EarningsBox } from "./EarningsBox.jsx";
+import WhyScoredPopover from "../lead/WhyScoredPopover.jsx";
 
 const MONO = "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace";
 
@@ -260,6 +261,8 @@ export function ChartPanelInline({
   }, []);
   const [tickerInput, setTickerInput] = useState("");
   const tickerInputRef = useRef(null);
+  const [whyOpen, setWhyOpen] = useState(false);
+  useEffect(() => { setWhyOpen(false); }, [ticker]);
   useEffect(() => {
     const onKey = (e) => {
       if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -460,7 +463,7 @@ export function ChartPanelInline({
   const fromHi = stockInfo.off_52w_high;
 
   // Unified Setup Grade (A+/A/B/C + 0–100) — exact same scoreAPlusSetup formula as Brief/IBD/Go-To Grade columns
-  const setupGrade = useMemo(() => {
+  const setupEval = useMemo(() => {
     if (!stockInfo?.ticker) return null;
     const layer = tickerLayer?.[ticker] || null;
     const tier = tiers?.leaders?.has(ticker) ? "lead" : tiers?.emerging?.has(ticker) ? "emerg" : null;
@@ -482,9 +485,11 @@ export function ChartPanelInline({
         if (st && (st.chg_live ?? st.change_pct ?? 0) > 0) themeClusterCount++;
       }
     }
-    return scoreAPlusSetup(scored, { themeClusterCount });
+    const ap = scoreAPlusSetup(scored, { themeClusterCount });
+    return { scored, ap, themeClusterCount };
   }, [stockInfo, ticker, tickerLayer, tiers, liveQuote, rvolProfiles, stockMap]);
 
+  const setupGrade = setupEval?.ap || null;
   const grade = setupGrade?.grade || stockInfo.grade || "";
   const gradeScore = setupGrade?.score ?? null;
   const gradeColor = setupGrade
@@ -494,7 +499,7 @@ export function ChartPanelInline({
     ? ` · RTS ${stockInfo.grade}${stockInfo.rts_score != null ? ` (${stockInfo.rts_score}: RS ${stockInfo.rs_rank ?? "—"} / TS ${stockInfo.ts_rank ?? "—"})` : ""}`
     : "";
   const gradeTip = setupGrade?.tip
-    ? `Setup Grade ${setupGrade.tip}${rtsTipPart}`
+    ? `Click to inspect Grade breakdown · ${setupGrade.tip}${rtsTipPart}`
     : `RTS Technical Grade ${grade}${rtsTipPart}`;
 
   const adr = stockInfo.adr20 ?? stockInfo.adr_pct ?? null;
@@ -1522,9 +1527,21 @@ export function ChartPanelInline({
                     {stockInfo.company || ticker}
                   </span>
                   {grade && (
-                    <span title={gradeTip} style={{ fontSize: 10, fontFamily: MONO, fontWeight: 800, padding: "0.5px 5px", borderRadius: 3, background: gradeColor + "22", border: `1px solid ${gradeColor}55`, color: gradeColor }}>
-                      {grade}{gradeScore != null ? ` ${gradeScore}` : ""}
-                    </span>
+                    setupEval?.scored ? (
+                      <button
+                        type="button"
+                        onClick={() => setWhyOpen(true)}
+                        aria-label={`Inspect why ${ticker} scored ${grade} ${gradeScore ?? ""}`}
+                        title={gradeTip}
+                        style={{ fontSize: 10, fontFamily: MONO, fontWeight: 800, padding: "0.5px 6px", borderRadius: 3, background: gradeColor + "22", border: `1px solid ${gradeColor}66`, color: gradeColor, cursor: "pointer", lineHeight: "15px" }}
+                      >
+                        {grade}{gradeScore != null ? ` ${gradeScore}` : ""}
+                      </button>
+                    ) : (
+                      <span title={gradeTip} style={{ fontSize: 10, fontFamily: MONO, fontWeight: 800, padding: "0.5px 5px", borderRadius: 3, background: gradeColor + "22", border: `1px solid ${gradeColor}55`, color: gradeColor }}>
+                        {grade}{gradeScore != null ? ` ${gradeScore}` : ""}
+                      </span>
+                    )
                   )}
                   <span style={{ fontSize: 10, fontFamily: MONO, display: "inline-flex", alignItems: "baseline", gap: 3, whiteSpace: "nowrap" }} title="Relative Strength rank (0–99)">
                     <span style={{ color: ARIA.textMuted }}>RS</span>
@@ -1997,6 +2014,20 @@ export function ChartPanelInline({
           </div>
         );
       })()}
+      {whyOpen && setupEval?.scored && (
+        <WhyScoredPopover
+          A={ARIA}
+          row={setupEval.scored}
+          stock={stockInfo}
+          ap={setupEval.ap}
+          themeClusterCount={setupEval.themeClusterCount}
+          initialHeadlines={news}
+          liveOn={Boolean(liveQuote)}
+          asOf={null}
+          onClose={() => setWhyOpen(false)}
+          onTicker={onTickerChange}
+        />
+      )}
     </div>
   );
 }

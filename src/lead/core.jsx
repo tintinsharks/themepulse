@@ -31,12 +31,89 @@ import {
   rsLeads,
   fmtDollarVol,
   getEarningsBadge,
+  scoreAPlusSetup,
+  scoreZangerCandidate,
   stockThrust,
   zvrFor,
 } from "./math.js";
 export * from "./math.js";
 
 export const MONO = "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace";
+
+export function evalSetupGrade({ s, q, layer, tiers, profiles, stockMap, tickerLayer }) {
+  if (!s?.ticker) return null;
+  const tier = tiers?.leaders?.has(s.ticker) ? "lead" : tiers?.emerging?.has(s.ticker) ? "emerg" : null;
+  const scored = scoreZangerCandidate({
+    s,
+    q: q || null,
+    layer: layer || null,
+    tier,
+    profiles,
+    now: new Date(),
+    unfiltered: true,
+  });
+  if (!scored) return null;
+  let themeClusterCount = 0;
+  if (scored.theme && scored.theme !== "—" && tickerLayer && stockMap) {
+    for (const [t, lObj] of Object.entries(tickerLayer)) {
+      if (lObj?.theme !== scored.theme) continue;
+      const st = stockMap[t];
+      if (st && (st.chg_live ?? st.change_pct ?? 0) > 0) themeClusterCount++;
+    }
+  }
+  const ap = scoreAPlusSetup(scored, { themeClusterCount });
+  return { scored, ap, stock: s, themeClusterCount, grade: ap.grade, score: ap.score, tip: ap.tip };
+}
+
+export function SetupGradePill({ A, evalObj, onInspect }) {
+  if (!evalObj?.ap) return <span style={{ color: A.textMuted, fontFamily: MONO, fontSize: 10 }}>—</span>;
+  const { grade, score, tip } = evalObj;
+  const color = grade === "A+"
+    ? A.green
+    : grade === "A"
+      ? (A.cyan || A.blue || "#38bdf8")
+      : grade === "B"
+        ? "#fbbf24"
+        : A.textMuted;
+  const style = {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 3,
+    padding: "1px 5px",
+    borderRadius: 4,
+    fontSize: 10,
+    fontFamily: MONO,
+    fontWeight: 800,
+    color,
+    background: `${color}1f`,
+    border: `1px solid ${color}55`,
+    whiteSpace: "nowrap",
+    cursor: onInspect ? "pointer" : "default",
+    lineHeight: "14px",
+  };
+  if (onInspect) {
+    return (
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          onInspect(evalObj);
+        }}
+        title={`Click for full Grade breakdown · ${tip}`}
+        style={style}
+      >
+        <span>{grade}</span>
+        <span style={{ opacity: 0.85, fontWeight: 700 }}>{score}</span>
+      </button>
+    );
+  }
+  return (
+    <span title={tip} style={style}>
+      <span>{grade}</span>
+      <span style={{ opacity: 0.85, fontWeight: 700 }}>{score}</span>
+    </span>
+  );
+}
 
 const _jsonCache = new Map();
 const _jsonInflight = new Map();
@@ -1503,8 +1580,9 @@ export function FlagButton({ t, A }) {
   );
 }
 
-export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer, keep, focus = [], setFocus = null, fullHeight = false }) {
+export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer, keep, focus = [], setFocus = null, fullHeight = false, onInspectGrade = null }) {
   const flags = useFlags();
+  const tiers = useContext(TierCtx);
   const profiles = useJson("/data/rvol_profiles.json");
   const [only, setOnly] = useState(null);
   const [grouped, setGrouped] = useState(() => {
@@ -1541,9 +1619,12 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
       zvr = exp ? +(q.volume / exp).toFixed(2) : avg10 ? +(q.volume / (avg10 * frac)).toFixed(2) : null;
     }
     const chg = q?.change ?? (q?.previousClose && px ? (px / q.previousClose - 1) * 100 : s.change_pct ?? null);
+    const gradeEval = evalSetupGrade({ s, q, layer: L, tiers, profiles, stockMap, tickerLayer });
     return {
       t, c: flags[t].c, flag: FLAG_ORDER.indexOf(flags[t].c), px, zvr,
       chg,
+      gradeEval,
+      gradeScore: gradeEval?.score ?? null,
       thrust: stockThrust(chg, zvr, s.adr20 ?? s.adr_pct),
       fromOpen: q?.open && px ? (px / q.open - 1) * 100 : null,
       adr: s.adr20 ?? s.adr_pct ?? null,
@@ -1589,6 +1670,7 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
       <table style={{ width: "100%", borderCollapse: "collapse" }}>
         <thead style={fullHeight ? { background: A.bgCard || A.bg } : { position: "sticky", top: 0, background: A.bgCard || A.bg, zIndex: 1 }}>
           <tr>
+            {col("gradeScore", "Grade", "left", "Setup Quality Grade (A+/A/B/C · 0–100) — click any badge for breakdown")}
             {col("flag", "Ticker", "left", "Click to group by flag colour")}
             {col("zvr", "ZVR", "right", "Relative volume at time: today's volume ÷ the stock's average volume by this time of day. 1.00 = normal pace. After hours: the last value from the session")}
             {col("chg", "Chg")}
@@ -1620,6 +1702,9 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
                   boxShadow: hl.boxShadow,
                 }}
               >
+                <td style={tdCompact("left")}>
+                  <SetupGradePill A={A} evalObj={r.gradeEval} onInspect={onInspectGrade} />
+                </td>
                 <td style={tdCompact()}>
                   <FlagButton t={r.t} A={A} />
                   <span style={{ color: A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span>
@@ -1821,7 +1906,9 @@ export function WatchlistPortfolioTab({
   watchlist = [],
   setWatchlist,
   fullHeight = false,
+  onInspectGrade = null,
 }) {
+  const tiers = useContext(TierCtx);
   const profiles = useJson("/data/rvol_profiles.json");
   const flags = useFlags();
   const [only, setOnly] = useState(null); // null = all | "pf" | "wl"
@@ -1920,11 +2007,14 @@ export function WatchlistPortfolioTab({
         const exp = expectedVolAt(profiles?.p?.[t], rm);
         zvr = exp ? +(q.volume / exp).toFixed(2) : avg10 ? +(q.volume / (avg10 * frac)).toFixed(2) : null;
       }
+      const gradeEval = evalSetupGrade({ s, q, layer: L, tiers, profiles, stockMap, tickerLayer });
       return {
         t,
         inPf,
         inWl,
         group: inPf ? 0 : 1,
+        gradeEval,
+        gradeScore: gradeEval?.score ?? null,
         px,
         zvr,
         chg: q?.change ?? (q?.previousClose && px ? (px / q.previousClose - 1) * 100 : s.change_pct ?? null),
@@ -1952,7 +2042,7 @@ export function WatchlistPortfolioTab({
       return ((x - y) * d) || a.t.localeCompare(b.t);
     });
     return out;
-  }, [visibleTickers, quotes, stockMap, tickerLayer, pfSet, wlSet, flags, clock.session, snapOk, snap, profiles, rm, frac, sort]);
+  }, [visibleTickers, quotes, stockMap, tickerLayer, tiers, pfSet, wlSet, flags, clock.session, snapOk, snap, profiles, rm, frac, sort]);
 
   const thC = (align = "left") => ({ ...th(A, align), padding: fullHeight ? "5px 6px" : "6px 7px" });
   const tdC = (align = "left") => ({ ...td(A, align), padding: fullHeight ? "5px 6px" : "6px 7px", fontSize: fullHeight ? 11.5 : 12 });
@@ -2124,6 +2214,7 @@ export function WatchlistPortfolioTab({
           <table style={{ width: "100%", borderCollapse: "collapse" }}>
             <thead style={fullHeight ? { background: A.bgCard || A.bg } : { position: "sticky", top: 0, background: A.bgCard || A.bg, zIndex: 1 }}>
               <tr>
+                {col("gradeScore", "Grade", "left", "Setup Quality Grade (A+/A/B/C · 0–100) — click any badge for breakdown")}
                 {col("group", "List", "left", "Grouped by Portfolio then Watchlist")}
                 <th style={thC("left")}>Ticker</th>
                 {col("zvr", "ZVR", "right", "Relative volume at time vs 10-day intraday volume profile")}
@@ -2155,6 +2246,9 @@ export function WatchlistPortfolioTab({
                     boxShadow: hl.boxShadow,
                   }}
                 >
+                  <td style={tdC("left")}>
+                    <SetupGradePill A={A} evalObj={r.gradeEval} onInspect={onInspectGrade} />
+                  </td>
                   <td style={tdC()}>
                     <span style={{ display: "inline-flex", gap: 3 }}>
                       {r.inPf && (

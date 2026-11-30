@@ -7,7 +7,7 @@
 //   Journal    (Schwab Realized Gain/Loss CSV import + Minervini post-analysis)
 // ──────────────────────────────────────────────────────────────────────────
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useAriaTheme } from "../themeContext.js";
 import {
   useLocalStorageList,
@@ -28,9 +28,12 @@ import {
   FlagButton,
   FlaggedTab,
   MONO,
+  SetupGradePill,
+  TierCtx,
   TierMark,
   WatchlistPortfolioTab,
   computeRiskPosition,
+  evalSetupGrade,
   flagHex,
   td,
   th,
@@ -39,6 +42,7 @@ import {
   useScanQuotes,
   zvrFor,
 } from "./core.jsx";
+import WhyScoredPopover from "./WhyScoredPopover.jsx";
 import {
   filterByFlag,
   flagRowHighlight,
@@ -125,8 +129,9 @@ function FlagFilterBar({ A, totalCount, counts, value, onChange }) {
 }
 
 // ── Tab 1: Focus ⚡ ──────────────────────────────────────────────────────────
-function FocusTab({ A, stockMap, onTicker, chartTicker, active }) {
+function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, active, onInspectGrade }) {
   const [focus, setFocus] = useLocalStorageList("themepulse-focus");
+  const tiers = useContext(TierCtx);
   const flags = useFlags();
   const [flagFilter, setFlagFilter] = useState(null);
   const { alerts: customAlerts, addAlert, removeAlert } = useCustomAlerts();
@@ -220,14 +225,16 @@ function FocusTab({ A, stockMap, onTicker, chartTicker, active }) {
           })
         : "";
       const oneil = s.ticker ? evaluateOneilSellSignals(s, q, oneilIx) : { flags: [], severity: "ok", hold8w: false };
+      const gradeEval = evalSetupGrade({ s, q, layer: tickerLayer?.[t], tiers, profiles, stockMap, tickerLayer });
       return {
         t, s, q, px, chg, zvr, rs, adr, lod, pos, plan,
         armed: alertsByTicker.get(t) || [],
         flagColor: getFlagColor(flags, t),
         oneil,
+        gradeEval,
       };
     });
-  }, [focus, stockMap, quotes, profiles, riskUsd, alertsByTicker, flags]);
+  }, [focus, stockMap, tickerLayer, tiers, quotes, profiles, riskUsd, alertsByTicker, flags]);
 
   const visibleRows = useMemo(
     () => filterByFlag(rows, flags, flagFilter, (r) => r.t),
@@ -352,6 +359,7 @@ function FocusTab({ A, stockMap, onTicker, chartTicker, active }) {
           <table style={{ width: "100%", borderCollapse: "collapse" }}>
             <thead>
               <tr>
+                <th style={th(A, "left")} title="Setup Quality Grade (A+/A/B/C · 0–100) — click any badge for breakdown">Grade</th>
                 <th style={th(A, "left")}>Ticker</th>
                 <th style={th(A, "right")}>Price</th>
                 <th style={th(A, "right")}>Chg%</th>
@@ -378,6 +386,9 @@ function FocusTab({ A, stockMap, onTicker, chartTicker, active }) {
                       boxShadow: hl.boxShadow,
                     }}
                   >
+                    <td style={td(A)}>
+                      <SetupGradePill A={A} evalObj={r.gradeEval} onInspect={onInspectGrade} />
+                    </td>
                     <td style={td(A)}>
                       <FlagButton t={r.t} A={A} />
                       <span style={{ color: A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span>
@@ -500,7 +511,7 @@ function FocusTab({ A, stockMap, onTicker, chartTicker, active }) {
 }
 
 // ── Tab 2: Lists (Portfolio & Watchlist + O'Neil Sell-Rule & 8-Week Hold Monitor) ──
-function ListsTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer }) {
+function ListsTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer, onInspectGrade }) {
   const [portfolio, setPortfolio] = useLocalStorageList("themepulse-portfolio");
   const [watchlist, setWatchlist] = useLocalStorageList("themepulse-watchlist");
 
@@ -596,14 +607,17 @@ function ListsTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer }) 
         watchlist={watchlist}
         setWatchlist={setWatchlist}
         fullHeight
+        onInspectGrade={onInspectGrade}
       />
     </div>
   );
 }
 
 // ── Tab 3: Alerts (Custom Pivot / Stop / ORH + Audio Toggle) ─────────────────
-function AlertsTab({ A, stockMap, onTicker, chartTicker, active }) {
+function AlertsTab({ A, stockMap, tickerLayer, onTicker, chartTicker, active, onInspectGrade }) {
   const { alerts, addAlert, removeAlert, clearAlerts } = useCustomAlerts();
+  const tiers = useContext(TierCtx);
+  const profiles = useRvolProfiles();
   const flags = useFlags();
   const [flagFilter, setFlagFilter] = useState(null);
   const [ticker, setTicker] = useState(chartTicker || "");
@@ -804,6 +818,7 @@ function AlertsTab({ A, stockMap, onTicker, chartTicker, active }) {
           <table style={{ width: "100%", borderCollapse: "collapse" }}>
             <thead>
               <tr>
+                <th style={th(A, "left")} title="Setup Quality Grade (A+/A/B/C · 0–100) — click any badge for breakdown">Grade</th>
                 <th style={th(A, "left")}>Ticker</th>
                 <th style={th(A, "left")}>Trigger</th>
                 <th style={th(A, "right")}>Target</th>
@@ -825,6 +840,7 @@ function AlertsTab({ A, stockMap, onTicker, chartTicker, active }) {
                 const cHex = flagC ? flagHex(flagC, A) : null;
                 const isSel = chartTicker === a.ticker;
                 const hl = flagRowHighlight(cHex, { selected: isSel, selectedAccent: A.yellow, hoverBg: A.bgHover });
+                const gradeEval = evalSetupGrade({ s: st, q, layer: tickerLayer?.[a.ticker], tiers, profiles, stockMap, tickerLayer });
                 return (
                   <tr
                     key={a.id}
@@ -836,6 +852,9 @@ function AlertsTab({ A, stockMap, onTicker, chartTicker, active }) {
                       boxShadow: hl.boxShadow,
                     }}
                   >
+                    <td style={td(A)}>
+                      <SetupGradePill A={A} evalObj={gradeEval} onInspect={onInspectGrade} />
+                    </td>
                     <td style={{ ...td(A), fontFamily: MONO, fontWeight: 700, color: A.text }}>
                       <FlagButton t={a.ticker} A={A} />
                       {a.ticker}
@@ -1316,6 +1335,7 @@ export function FocusCockpitDrawer({
   const ctxAria = useAriaTheme();
   const A = AriaProp || ctxAria;
   const [tab, setTab] = useState(initialTab);
+  const [whyEval, setWhyEval] = useState(null);
   const [focus, setFocus] = useLocalStorageList("themepulse-focus");
   const [portfolio] = useLocalStorageList("themepulse-portfolio");
   const [watchlist] = useLocalStorageList("themepulse-watchlist");
@@ -1460,9 +1480,11 @@ export function FocusCockpitDrawer({
         <FocusTab
           A={A}
           stockMap={stockMap}
+          tickerLayer={tickerLayer}
           onTicker={onTicker}
           chartTicker={chartTicker}
           active={open && tab === "focus"}
+          onInspectGrade={setWhyEval}
         />
       )}
       {tab === "flagged" && (
@@ -1480,6 +1502,7 @@ export function FocusCockpitDrawer({
             focus={focus}
             setFocus={setFocus}
             fullHeight
+            onInspectGrade={setWhyEval}
           />
         </div>
       )}
@@ -1491,19 +1514,34 @@ export function FocusCockpitDrawer({
           onTicker={onTicker}
           chartTicker={chartTicker}
           onLayer={onLayer}
+          onInspectGrade={setWhyEval}
         />
       )}
       {tab === "alerts" && (
         <AlertsTab
           A={A}
           stockMap={stockMap}
+          tickerLayer={tickerLayer}
           onTicker={onTicker}
           chartTicker={chartTicker}
           active={open && tab === "alerts"}
+          onInspectGrade={setWhyEval}
         />
       )}
       {tab === "journal" && (
         <JournalTab A={A} onTicker={onTicker} chartTicker={chartTicker} />
+      )}
+      {whyEval?.scored && (
+        <WhyScoredPopover
+          A={A}
+          row={whyEval.scored}
+          stock={whyEval.stock}
+          ap={whyEval.ap}
+          themeClusterCount={whyEval.themeClusterCount}
+          liveOn
+          onClose={() => setWhyEval(null)}
+          onTicker={onTicker}
+        />
       )}
     </div>
   );
