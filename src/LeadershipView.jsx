@@ -858,6 +858,8 @@ export default function LeadershipView({
                 onTicker={onTickerClick}
                 chartTicker={chartTicker}
                 tickerLayer={tickerLayer}
+                layers={layers}
+                tiers={tiers}
                 onLayer={layerOfTicker}
                 indexQuotes={indexQuotes}
                 portfolio={portfolio}

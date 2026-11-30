@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { authFetch } from "../utils.js";
 import { quoteStore } from "../liveQuotes.js";
 import { useLocalStorageList } from "../hooks/useUserData.js";
@@ -12,7 +12,10 @@ import {
   LayerLink,
   MONO,
   RslDot,
+  SetupGradePill,
+  TierCtx,
   TierMark,
+  evalSetupGrade,
   fmtDollarVol,
   isHealthcareItem,
   rsLeads,
@@ -24,6 +27,7 @@ import {
   useScanQuotes,
   zvrFor,
 } from "./core.jsx";
+import WhyScoredPopover from "./WhyScoredPopover.jsx";
 import {
   ALL_SCANS,
   CLASSIC_SCANS,
@@ -96,7 +100,7 @@ function defaultSortFor(k) {
   if (k === PIVOT30_SCAN || k === EP_SCAN || k === ONEIL_SCAN) return { k: "score", d: -1 };
   if (k === INST13F_SCAN) return { k: "netPct", d: -1 };
   if (k === "s20") return { k: "ago", d: 1 };
-  return { k: "thrust", d: -1 };
+  return { k: "gradeScore", d: -1 };
 }
 
 function toneHex(tone, A) {
@@ -189,11 +193,16 @@ function ScannerPanel({
   onTicker,
   chartTicker,
   tickerLayer,
+  layers = null,
+  tiers = null,
   onLayer,
   indexQuotes,
   portfolio = [],
   watchlist = [],
 }) {
+  const ctxTiers = useContext(TierCtx);
+  const effectiveTiers = tiers || ctxTiers;
+  const [whyEval, setWhyEval] = useState(null);
   const [scan, setScan] = useState(() => {
     try {
       const saved = localStorage.getItem("tp-scan-tab");
@@ -702,6 +711,16 @@ function ScannerPanel({
       const rsImp = computeIntradayRsImpulse(chg, spyChg, adrVal);
       const rowLayer = L?.name || s.industry || "";
       if (!matchesSearchAndLayer(s.ticker, rowLayer)) return;
+      const gradeEval = evalSetupGrade({
+        s,
+        q,
+        layer: L,
+        tiers: effectiveTiers,
+        profiles,
+        stockMap,
+        tickerLayer,
+        rsLayers: layers,
+      });
       out.push({
         t: s.ticker,
         company: s.company || "",
@@ -714,6 +733,8 @@ function ScannerPanel({
         chg,
         zvr,
         thrust,
+        gradeEval,
+        gradeScore: gradeEval?.score ?? null,
         vsSpySpread: rsImp.spreadPct,
         vsSpyImpulse: rsImp.impulseAdr,
         r1w: s.return_1w,
@@ -749,7 +770,7 @@ function ScannerPanel({
       return (a - b) * d || x.t.localeCompare(y.t);
     });
     return out;
-  }, [stockMap, quotes, profiles, scan, sort, tickerLayer, passesFilters, spyChg, matchesSearchAndLayer]);
+  }, [stockMap, quotes, profiles, scan, sort, tickerLayer, effectiveTiers, layers, passesFilters, spyChg, matchesSearchAndLayer]);
 
   // Evaluated 30m Pivot rows
   const pivotAllRows = useMemo(() => {
@@ -2363,7 +2384,7 @@ function ScannerPanel({
             <thead style={{ position: "sticky", top: 0, background: A.bgCard, zIndex: 1 }}>
               <tr>
                 <th style={{ ...th(A), padding: "5px 5px", fontSize: 10 }}>Ticker</th>
-                {col("thrust", "Thr", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
+                {col("gradeScore", "Grade", "Setup Quality Grade (A+ / A / B / C, 0–100) — click any badge for full breakdown", "left")}
                 {col("chg", "Chg%")}
                 {col("zvr", "ZVR", "Zanger Volume Ratio vs 10d intraday profile (falls back to EOD RVol)")}
                 {extra.map(([k, l, tip]) => col(k, l, tip))}
@@ -2405,8 +2426,8 @@ function ScannerPanel({
                         <RslDot tip={r.rsl} A={A} />
                       </div>
                     </td>
-                    <td style={std("right", { fontFamily: MONO, fontWeight: r.thrust != null && Math.abs(r.thrust) >= 1.5 ? 800 : 500, color: r.thrust == null ? A.textMuted : r.thrust > 0 ? A.green : r.thrust < 0 ? A.red : A.textMuted, whiteSpace: "nowrap" })}>
-                      {r.thrust != null ? `${r.thrust > 0 ? "+" : ""}${r.thrust.toFixed(1)}` : "—"}
+                    <td style={std("left", { whiteSpace: "nowrap" })}>
+                      <SetupGradePill A={A} evalObj={r.gradeEval} onInspect={setWhyEval} />
                     </td>
                     <td style={std("right", { fontFamily: MONO, color: pc(r.chg), fontWeight: 700, whiteSpace: "nowrap" })}>{pct(r.chg, 1)}</td>
                     <td style={std("right", { fontFamily: MONO, color: r.zvr == null ? A.textMuted : r.zvr >= 2 ? "#fbbf24" : r.zvr >= 1.5 ? A.green : A.textDim, fontWeight: (r.zvr ?? 0) >= 1.5 ? 700 : 400, whiteSpace: "nowrap" })}>
@@ -2437,6 +2458,21 @@ function ScannerPanel({
             </tbody>
           </table>
         </div>
+      )}
+      {whyEval?.scored && (
+        <WhyScoredPopover
+          A={A}
+          row={whyEval.scored}
+          stock={whyEval.stock}
+          ap={whyEval.ap}
+          themeClusterCount={whyEval.themeClusterCount}
+          liveOn
+          onClose={() => setWhyEval(null)}
+          onTicker={(t) => {
+            setWhyEval(null);
+            onTicker?.(t);
+          }}
+        />
       )}
     </Card>
   );
