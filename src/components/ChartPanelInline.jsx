@@ -13,8 +13,6 @@ import { useLocalStorageList, useCustomAlerts, formatOrderPlan } from "../hooks/
 import { useLiveQuotes } from "../hooks/useLiveQuotes.js";
 import { zvrFor, useRvolProfiles, useJson, TierMark } from "../LeadershipView.jsx";
 import {
-  classifyWeinsteinStage,
-  classifyWeinsteinStageFromBars,
   computeEmaAtrExtensions,
   computeRiskPosition,
   etClock,
@@ -577,10 +575,6 @@ export function ChartPanelInline({
     }
     return last?.low ?? null;
   }, [dailyBarsForMetrics]);
-  const weinsteinStage = useMemo(
-    () => classifyWeinsteinStage(stockInfo) ?? classifyWeinsteinStageFromBars(dailyBarsForMetrics, riskEntry),
-    [stockInfo, dailyBarsForMetrics, riskEntry]
-  );
   const emaExt = useMemo(
     () => computeEmaAtrExtensions(dailyBarsForMetrics, riskEntry, dailyATR),
     [dailyBarsForMetrics, riskEntry, dailyATR]
@@ -1143,33 +1137,6 @@ export function ChartPanelInline({
             </span>
           );
         })()}
-        {weinsteinStage != null && (() => {
-          const stMeta = {
-            1: { tag: "S1 · Base", color: "#64748b", tip: "Weinstein Stage 1 — Basing / Accumulation near or stabilizing below the 200d MA" },
-            2: { tag: "S2 · Up", color: "#3b82f6", tip: "Weinstein Stage 2 — Advancing Uptrend above rising 50d & 200d MAs" },
-            3: { tag: "S3 · Top", color: "#eab308", tip: "Weinstein Stage 3 — Topping / Distribution (losing 50d momentum above 200d)" },
-            4: { tag: "S4 · Down", color: "#ec4899", tip: "Weinstein Stage 4 — Declining Downtrend below 50d & 200d MAs" },
-          }[weinsteinStage];
-          return (
-            <span
-              title={stMeta.tip}
-              style={{
-                fontSize: 10,
-                fontWeight: 800,
-                fontFamily: MONO,
-                padding: "1px 6px",
-                borderRadius: 4,
-                background: `${stMeta.color}22`,
-                border: `1px solid ${stMeta.color}88`,
-                color: stMeta.color,
-                letterSpacing: 0.3,
-                flexShrink: 0,
-              }}
-            >
-              {stMeta.tag}
-            </span>
-          );
-        })()}
         {tickerLayers.length > 0 ? (
           <span onClick={() => { try { window.dispatchEvent(new CustomEvent("tp-open-layer", { detail: { themeId: tickerLayers[0].themeId, layer: tickerLayers[0].layer } })); } catch {} }}
             title={`${tickerLayers[0].theme} — click to view layer members${tickerLayers.length > 1 ? ` (+${tickerLayers.length - 1} more layer${tickerLayers.length - 1 > 1 ? "s" : ""})` : ""}`}
@@ -1639,9 +1606,21 @@ export function ChartPanelInline({
                     stockInfo.eps_tip || `EPS Rating (1–99)${op?.epsYoy != null ? ` · Cur Q EPS YoY ${op.epsYoy > 0 ? "+" : ""}${Math.round(op.epsYoy)}%` : ""}${op?.roePct != null ? ` · ROE ${Math.round(op.roePct)}%` : ""}`
                   )}
                   {stat("Rev", <span style={{ color: pctColor(revPct), fontWeight: 700 }}>{revPct != null ? `${revPct}` : "—"}</span>, "Revenue growth (YoY) percentile vs the full universe")}
+                  {stockInfo.ipo_date && (
+                    <>
+                      {sep}
+                      {stat(
+                        "IPO",
+                        <span style={{ fontWeight: 700, color: op?.isNewAmerica ? (ARIA.cyan || "#38bdf8") : isRecentIpo ? ARIA.green : ARIA.textDim }}>
+                          {stockInfo.ipo_date}{op?.ipoAgeLabel ? ` (${op.ipoAgeLabel})` : ""}
+                        </span>,
+                        op?.isNewAmerica ? `O'Neil 'New America' young IPO (${op.ipoAgeLabel} old — 3m–3y sweet spot)` : "IPO Date"
+                      )}
+                    </>
+                  )}
                 </div>
 
-                {/* Line 3: Base Structure, EMA ATR Extension & IPO */}
+                {/* Line 3: Base Structure & EMA ATR Extension */}
                 <div style={rowStyle}>
                   {stat(
                     "Base",
@@ -1676,18 +1655,6 @@ export function ChartPanelInline({
                     </span>
                   ) : (
                     stat("Ext", <span style={{ color: extColor, fontWeight: 700 }}>{ext != null ? `${ext.toFixed(1)}×` : "—"}</span>, "Extension from the 20-day MA in ATR multiples.")
-                  )}
-                  {stockInfo.ipo_date && (
-                    <>
-                      {sep}
-                      {stat(
-                        "IPO",
-                        <span style={{ fontWeight: 700, color: op?.isNewAmerica ? (ARIA.cyan || "#38bdf8") : isRecentIpo ? ARIA.green : ARIA.textDim }}>
-                          {stockInfo.ipo_date}{op?.ipoAgeLabel ? ` (${op.ipoAgeLabel})` : ""}
-                        </span>,
-                        op?.isNewAmerica ? `O'Neil 'New America' young IPO (${op.ipoAgeLabel} old — 3m–3y sweet spot)` : "IPO Date"
-                      )}
-                    </>
                   )}
                 </div>
 
