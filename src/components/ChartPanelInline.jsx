@@ -20,6 +20,8 @@ import {
   etClock,
   expectedVolAt,
   rthMinute,
+  scoreAPlusSetup,
+  scoreZangerCandidate,
   sessionElapsedFrac,
 } from "../lead/math.js";
 import { analyze30mPivot } from "../lead/pivot30mMath.js";
@@ -228,6 +230,8 @@ export function ChartPanelInline({
   onTickerChange,
   height = 580,
   stockMap,
+  tickerLayer = null,
+  tiers = null,
 }) {
   const ARIA = useAriaTheme();
   // layer membership chips (chain_layers.json — same file the RS Rotation Layers tab uses)
@@ -456,9 +460,44 @@ export function ChartPanelInline({
   const todayVol = avgVol * (rvol || 0);
   const has9M = todayVol >= 8_900_000 && avgVol < 8_900_000;
   const fromHi = stockInfo.off_52w_high;
-  const grade = stockInfo.grade || "";
-  const gradeColor =
-    grade && grade[0] === "A" ? ARIA.green : grade && grade[0] === "B" ? ARIA.blue : ARIA.textMuted;
+
+  // Unified Setup Grade (A+/A/B/C + 0–100) — exact same scoreAPlusSetup formula as Brief/IBD/Go-To Grade columns
+  const setupGrade = useMemo(() => {
+    if (!stockInfo?.ticker) return null;
+    const layer = tickerLayer?.[ticker] || null;
+    const tier = tiers?.leaders?.has(ticker) ? "lead" : tiers?.emerging?.has(ticker) ? "emerg" : null;
+    const scored = scoreZangerCandidate({
+      s: stockInfo,
+      q: liveQuote || null,
+      layer,
+      tier,
+      profiles: rvolProfiles,
+      now: new Date(),
+      unfiltered: true,
+    });
+    if (!scored) return null;
+    let themeClusterCount = 0;
+    if (scored.theme && scored.theme !== "—" && tickerLayer && stockMap) {
+      for (const [t, lObj] of Object.entries(tickerLayer)) {
+        if (lObj?.theme !== scored.theme) continue;
+        const st = stockMap[t];
+        if (st && (st.chg_live ?? st.change_pct ?? 0) > 0) themeClusterCount++;
+      }
+    }
+    return scoreAPlusSetup(scored, { themeClusterCount });
+  }, [stockInfo, ticker, tickerLayer, tiers, liveQuote, rvolProfiles, stockMap]);
+
+  const grade = setupGrade?.grade || stockInfo.grade || "";
+  const gradeScore = setupGrade?.score ?? null;
+  const gradeColor = setupGrade
+    ? (setupGrade.grade === "A+" ? ARIA.green : setupGrade.grade === "A" ? (ARIA.cyan || ARIA.blue) : setupGrade.grade === "B" ? "#fbbf24" : ARIA.textMuted)
+    : (grade && grade[0] === "A" ? ARIA.green : grade && grade[0] === "B" ? ARIA.blue : ARIA.textMuted);
+  const rtsTipPart = stockInfo.grade
+    ? ` · RTS ${stockInfo.grade}${stockInfo.rts_score != null ? ` (${stockInfo.rts_score}: RS ${stockInfo.rs_rank ?? "—"} / TS ${stockInfo.ts_rank ?? "—"})` : ""}`
+    : "";
+  const gradeTip = setupGrade?.tip
+    ? `Setup Grade ${setupGrade.tip}${rtsTipPart}`
+    : `RTS Technical Grade ${grade}${rtsTipPart}`;
 
   const adr = stockInfo.adr_pct ?? null;
   // Prefer live FMP earnings date over pipeline's stale earnings_days
@@ -503,8 +542,10 @@ export function ChartPanelInline({
   const canslimGrade = useMemo(() => canslimComposite(stockInfo, annuals, stockMap), [stockInfo, annuals, stockMap]);
   const rankIndex = useMemo(() => getStockRankIndex(stockMap), [stockMap]);
   const epsPct = useMemo(
-    () => rankPctFromSorted(rankIndex?.epsVals, stockInfo.eps_yoy, 10),
-    [rankIndex, stockInfo.eps_yoy]
+    () => (typeof stockInfo.eps_rating === "number" && Number.isFinite(stockInfo.eps_rating)
+      ? Math.round(stockInfo.eps_rating)
+      : rankPctFromSorted(rankIndex?.epsVals, stockInfo.eps_yoy, 10)),
+    [stockInfo.eps_rating, rankIndex, stockInfo.eps_yoy]
   );
   const revPct = useMemo(
     () => rankPctFromSorted(rankIndex?.salesVals, stockInfo.sales_yoy, 10),
@@ -1452,11 +1493,6 @@ export function ChartPanelInline({
             const ttColor = tt == null ? ARIA.textMuted : tt === 8 ? ARIA.green : tt >= 6 ? ARIA.textDim : ARIA.red;
             const ttTipFails = tt != null && tt < 8 ? ` Failing: ${ttFails(stockInfo).join(" · ")}.` : tt === 8 ? " All eight pass — confirmed stage-2 uptrend." : "";
 
-            const perfs = [
-              { label: "1M", val: stockInfo?.return_1m },
-              { label: "3M", val: stockInfo?.return_3m },
-              { label: "6M", val: stockInfo?.return_6m },
-            ];
             const emaItems = [
               ["10E", emaExt?.ema10, 2.0, 3.5],
               ["21E", emaExt?.ema21, 2.0, 3.5],
@@ -1506,8 +1542,8 @@ export function ChartPanelInline({
                     {stockInfo.company || ticker}
                   </span>
                   {grade && (
-                    <span title="Overall grade" style={{ fontSize: 10, fontFamily: MONO, fontWeight: 700, padding: "0.5px 5px", borderRadius: 3, background: gradeColor + "22", border: `1px solid ${gradeColor}55`, color: gradeColor }}>
-                      {grade}
+                    <span title={gradeTip} style={{ fontSize: 10, fontFamily: MONO, fontWeight: 800, padding: "0.5px 5px", borderRadius: 3, background: gradeColor + "22", border: `1px solid ${gradeColor}55`, color: gradeColor }}>
+                      {grade}{gradeScore != null ? ` ${gradeScore}` : ""}
                     </span>
                   )}
                   <TierMark t={ticker} label />
@@ -1553,36 +1589,30 @@ export function ChartPanelInline({
                   </div>
                 )}
 
-                {/* Line 2: CAN SLIM, RS, Trend Template & Returns */}
+                {/* Line 2: CAN SLIM, RS, Trend Template & 52W High Distance */}
                 <div style={rowStyle}>
                   {stat("CANSLIM", <span style={{ color: csColor(canslimGrade), fontWeight: 700 }}>{canslimGrade}</span>, "CANSLIM composite — unweighted average of O'Neil/IBD's gradeable criteria")}
                   {stat(
                     "EPS",
                     <span style={{ color: pctColor(epsPct), fontWeight: 700 }}>
                       {epsPct != null ? `${epsPct}` : "—"}
-                      {op?.isAccelerating && <span style={{ color: ARIA.green, marginLeft: 1 }}>▲</span>}
+                      {(stockInfo.eps_accel || op?.isAccelerating) && <span style={{ color: ARIA.green, marginLeft: 1 }}>▲</span>}
                     </span>,
-                    `EPS growth (YoY) percentile vs the full universe${op?.epsYoy != null ? ` · Cur Q EPS YoY ${op.epsYoy > 0 ? "+" : ""}${Math.round(op.epsYoy)}%` : ""}${op?.isAccelerating ? " (accelerating vs prior Q)" : ""}${op?.roePct != null ? ` · ROE ${Math.round(op.roePct)}%` : ""}`
+                    stockInfo.eps_tip || `EPS Rating (1–99)${op?.epsYoy != null ? ` · Cur Q EPS YoY ${op.epsYoy > 0 ? "+" : ""}${Math.round(op.epsYoy)}%` : ""}${op?.roePct != null ? ` · ROE ${Math.round(op.roePct)}%` : ""}`
                   )}
                   {stat("Rev", <span style={{ color: pctColor(revPct), fontWeight: 700 }}>{revPct != null ? `${revPct}` : "—"}</span>, "Revenue growth (YoY) percentile vs the full universe")}
                   {stat("RS", <span style={{ color: rsColor, fontWeight: 700 }}>{rsRank != null ? rsRank : "—"}</span>, "Relative Strength rank (0–99)")}
                   {stat("TT", <span style={{ color: ttColor, fontWeight: tt === 8 ? 700 : 400 }}>{tt == null ? "—" : `${tt}/8`}</span>, `Minervini Trend Template (stage-2 qualifier).${ttTipFails}`)}
-                  {sep}
-                  {perfs.map(({ label, val }) => (
-                    <span key={label} style={{ display: "inline-flex", alignItems: "baseline", gap: 3, whiteSpace: "nowrap" }}>
-                      <span style={{ color: ARIA.textMuted }}>{label}</span>
-                      <span style={{ color: ARIA.textDim, fontWeight: val != null && Math.abs(val) >= 20 ? 700 : 400 }}>
-                        {val != null ? `${val >= 0 ? "+" : ""}${val.toFixed(1)}%` : "—"}
-                      </span>
-                    </span>
-                  ))}
                   {fromHi != null && (
-                    <span style={{ display: "inline-flex", alignItems: "baseline", gap: 3, whiteSpace: "nowrap" }}>
-                      <span style={{ color: ARIA.textMuted }}>52W</span>
-                      <span style={{ color: fromHi >= -20 ? ARIA.green : ARIA.textDim, fontWeight: fromHi >= -20 ? 700 : 400 }}>
-                        {fromHi > 0 ? "+" : ""}{fromHi.toFixed(1)}%
+                    <>
+                      {sep}
+                      <span style={{ display: "inline-flex", alignItems: "baseline", gap: 3, whiteSpace: "nowrap" }}>
+                        <span style={{ color: ARIA.textMuted }}>52W</span>
+                        <span style={{ color: fromHi >= -20 ? ARIA.green : ARIA.textDim, fontWeight: fromHi >= -20 ? 700 : 400 }}>
+                          {fromHi > 0 ? "+" : ""}{fromHi.toFixed(1)}%
+                        </span>
                       </span>
-                    </span>
+                    </>
                   )}
                 </div>
 

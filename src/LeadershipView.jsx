@@ -1008,7 +1008,9 @@ export default function LeadershipView({
                   ✕ Close
                 </button>
               </div>
-              {chartSlot}
+              {React.isValidElement(chartSlot)
+                ? React.cloneElement(chartSlot, { stockMap: stockMapX, tickerLayer, tiers })
+                : chartSlot}
             </div>
           )}
           {Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen) && !mobileChartOpen && (

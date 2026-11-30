@@ -376,7 +376,15 @@ export function buildOneilUniverseIndex(stocks, refDate = null) {
     }
   }
 
-  const epsRankByTicker = buildPercentileRanks(epsCompositeEntries, false);
+  const computedEpsRanks = buildPercentileRanks(epsCompositeEntries, false);
+  const epsRankByTicker = new Map();
+  for (const s of eqs) {
+    // Prefer the canonical IBD-style eps_rating from withEpsRating(stockMap) so
+    // Chart Panel EPS, Scanner/Table EPS columns, and O'Neil EPS Rk match 1-to-1.
+    const canonical = num(s.eps_rating);
+    if (canonical != null) epsRankByTicker.set(s.ticker, Math.round(canonical));
+    else if (computedEpsRanks.has(s.ticker)) epsRankByTicker.set(s.ticker, computedEpsRanks.get(s.ticker));
+  }
   const stabilityRankByTicker = buildPercentileRanks(stabilityEntries, true);
 
   // Industry group aggregation (O'Neil Ch. 16 p. 195 & Ch. 18)
