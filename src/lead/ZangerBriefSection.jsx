@@ -119,6 +119,28 @@ const DEFAULT_GOTO_PRESET = {
   cleanOnly: false,
 };
 
+const ALL_PRESET = {
+  catTab: "all",
+  baseFilter: "all",
+  boFilter: null,
+  only9M: false,
+  onlyOrh: false,
+  only30m: false,
+  onlyNear52w: false,
+  onlyFresh: false,
+  onlyEmaStack: false,
+  onlyPp: false,
+  minDollarVol: 20e6,
+  noHealth: true,
+  themeFilter: null,
+  excludedThemes: [],
+  minAdr: 3.0,
+  minZvr: 1.0,
+  minRs: 0,
+  epsOnly: false,
+  cleanOnly: false,
+};
+
 const BREAKOUTS_PRESET = {
   catTab: "bo",
   baseFilter: "all",
@@ -590,6 +612,10 @@ export default function ZangerBriefSection({
   const isGotoActive = useMemo(
     () => matchesPreset(currentFilterState, gotoPreset),
     [currentFilterState, gotoPreset]
+  );
+  const isAllPresetActive = useMemo(
+    () => matchesPreset(currentFilterState, ALL_PRESET),
+    [currentFilterState]
   );
   const isBreakoutsPresetActive = useMemo(
     () => matchesPreset(currentFilterState, BREAKOUTS_PRESET),
@@ -2136,6 +2162,26 @@ export default function ZangerBriefSection({
             </button>
             <button
               type="button"
+              onClick={() => applyGotoPreset(ALL_PRESET)}
+              title="All preset: All Stocks · All Universe · ≥$20M · No Health · ADR ≥ 3% · ZVR Any · RS Any"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                background: isAllPresetActive ? "rgba(56,189,248,0.18)" : "transparent",
+                border: `1px solid ${isAllPresetActive ? "#38bdf8" : A.border}`,
+                color: isAllPresetActive ? "#38bdf8" : A.textDim,
+                borderRadius: 6,
+                padding: "3px 7px",
+                fontSize: 10.5,
+                fontWeight: isAllPresetActive ? 800 : 600,
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+              }}
+            >
+              All
+            </button>
+            <button
+              type="button"
               onClick={() => applyGotoPreset(BREAKOUTS_PRESET)}
               title="Breakouts preset: Breakouts tab · ≤15% 52wH · ZVR ≥ 1.5x · RS ≥ 75 · ADR ≥ 3.5% · ≥$20M · No Health"
               style={{
@@ -2826,7 +2872,7 @@ export default function ZangerBriefSection({
               )}
               <div style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
                 <span style={{ fontSize: 10, fontWeight: 700, color: A.textMuted, letterSpacing: 0.4 }}>RS</span>
-                {[0, 70, 80, 90].map((v) => (
+                {[0, 70, 75, 80, 90].map((v) => (
                   <button key={v} onClick={() => setMinRs(v)} style={{ ...chipStyle(minRs === v, A.cyan), fontFamily: v === 0 ? undefined : MONO }}>{v === 0 ? "Any" : `≥${v}`}</button>
                 ))}
               </div>

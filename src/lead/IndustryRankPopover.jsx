@@ -4,10 +4,20 @@
 //   Tab 2 ("industries"): All industry groups ranked 99..1 by Industry RS with Top-3 leaders
 //   Tab 3 ("layers"):     All ThemePulse layers ranked 100..0 by Layer RS with 1W Δ & Top-3 leaders
 
-import { useEffect, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { CopyTickersBtn, FlagButton, MONO, TierMark } from "./core.jsx";
+import {
+  CopyTickersBtn,
+  FlagButton,
+  MONO,
+  SetupGradePill,
+  TierCtx,
+  TierMark,
+  evalSetupGrade,
+  useRvolProfiles,
+} from "./core.jsx";
 import { classifyBaseStructure } from "./oneilMath.js";
+import WhyScoredPopover from "./WhyScoredPopover.jsx";
 
 const fmtPct = (v, d = 1) =>
   typeof v === "number" && Number.isFinite(v) ? `${v > 0 ? "+" : ""}${v.toFixed(d)}%` : "—";
@@ -16,6 +26,7 @@ export function IndustryRankPopover({
   A,
   oneilIndex,
   stockMap = null,
+  tickerLayer = null,
   rsLayers = null,
   activeTicker,
   initialGroup,
@@ -24,22 +35,27 @@ export function IndustryRankPopover({
   onClose,
   onTicker,
 }) {
+  const tiers = useContext(TierCtx);
+  const profiles = useRvolProfiles();
   const [tab, setTab] = useState(initialTab);
   const [peerScope, setPeerScope] = useState(initialTab === "layers" ? "layer" : "industry"); // "industry" | "layer"
   const [selectedGroup, setSelectedGroup] = useState(initialGroup || null);
   const [selectedLayerKey, setSelectedLayerKey] = useState(initialLayerKey || null);
+  const [peerSortBy, setPeerSortBy] = useState("rank"); // "rank" | "grade"
+  const [whyEval, setWhyEval] = useState(null);
   const [query, setQuery] = useState("");
 
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === "Escape") {
         e.preventDefault();
-        onClose?.();
+        if (whyEval) setWhyEval(null);
+        else onClose?.();
       }
     };
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
-  }, [onClose]);
+  }, [onClose, whyEval]);
 
   const allIndustries = useMemo(() => {
     if (!oneilIndex?.groupStatsByName) return [];
@@ -86,8 +102,9 @@ export function IndustryRankPopover({
   const normQ = query.trim().toLowerCase();
 
   const peerRows = useMemo(() => {
+    let base = [];
     if (peerScope === "layer" && activeLayerObj) {
-      const ranked = (activeLayerObj.holds || [])
+      base = (activeLayerObj.holds || [])
         .map((h) => {
           const t = h.t;
           const s = stockMap?.[t] || {};
@@ -96,6 +113,9 @@ export function IndustryRankPopover({
           const chg = s.chg_live ?? s.change_pct ?? null;
           const off52 = s.off_52w_high ?? null;
           const stage = s.ticker ? classifyBaseStructure(s).stage : "—";
+          const gradeEval = s.ticker
+            ? evalSetupGrade({ s, q: null, layer: tickerLayer?.[t], tiers, profiles, stockMap, tickerLayer, rsLayers })
+            : null;
           return {
             t,
             company: s.company || "",
@@ -105,20 +125,21 @@ export function IndustryRankPopover({
             chg,
             off52,
             stage,
+            gradeEval,
+            gradeScore: gradeEval?.score ?? -1,
           };
         })
         .sort((a, b) => (b.rs - a.rs) || (b.epsRank - a.epsRank) || a.t.localeCompare(b.t))
         .map((r, idx) => ({ ...r, rank: idx + 1 }));
-      return ranked.filter((r) => !normQ || `${r.t} ${r.company}`.toLowerCase().includes(normQ));
-    }
-
-    if (!groupStats?.ranked) return [];
-    return groupStats.ranked
-      .map((r, idx) => {
-        const s = r.stock || {};
+    } else if (groupStats?.ranked) {
+      base = groupStats.ranked.map((r, idx) => {
+        const s = stockMap?.[r.ticker] || r.stock || {};
         const chg = s.chg_live ?? s.change_pct ?? null;
         const off52 = s.off_52w_high ?? null;
         const stage = classifyBaseStructure(s).stage;
+        const gradeEval = s.ticker
+          ? evalSetupGrade({ s, q: null, layer: tickerLayer?.[r.ticker], tiers, profiles, stockMap, tickerLayer, rsLayers })
+          : null;
         return {
           rank: idx + 1,
           t: r.ticker,
@@ -129,10 +150,18 @@ export function IndustryRankPopover({
           chg,
           off52,
           stage,
+          gradeEval,
+          gradeScore: gradeEval?.score ?? -1,
         };
-      })
-      .filter((r) => !normQ || `${r.t} ${r.company}`.toLowerCase().includes(normQ));
-  }, [peerScope, activeLayerObj, groupStats, stockMap, oneilIndex, normQ]);
+      });
+    }
+
+    const filtered = base.filter((r) => !normQ || `${r.t} ${r.company}`.toLowerCase().includes(normQ));
+    if (peerSortBy === "grade") {
+      return [...filtered].sort((a, b) => (b.gradeScore - a.gradeScore) || (a.rank - b.rank));
+    }
+    return filtered;
+  }, [peerScope, activeLayerObj, groupStats, stockMap, tickerLayer, tiers, profiles, rsLayers, oneilIndex, normQ, peerSortBy]);
 
   const industryRows = useMemo(() => {
     return allIndustries.filter((g) => {
@@ -408,7 +437,20 @@ export function IndustryRankPopover({
             <table style={{ width: "100%", borderCollapse: "collapse" }}>
               <thead>
                 <tr>
-                  <th style={thStyle("right")}>#</th>
+                  <th
+                    style={{ ...thStyle("right"), cursor: "pointer", color: peerSortBy === "rank" ? A.text : A.textMuted }}
+                    onClick={() => setPeerSortBy("rank")}
+                    title="Sort by peer rank"
+                  >
+                    #{peerSortBy === "rank" ? " ↑" : ""}
+                  </th>
+                  <th
+                    style={{ ...thStyle("left"), cursor: "pointer", color: peerSortBy === "grade" ? A.text : A.textMuted }}
+                    onClick={() => setPeerSortBy((p) => (p === "grade" ? "rank" : "grade"))}
+                    title="Sort by Setup Quality Grade (A+/A/B/C) — click any badge for breakdown"
+                  >
+                    Grade{peerSortBy === "grade" ? " ↓" : ""}
+                  </th>
                   <th style={thStyle("left")}>Ticker</th>
                   <th style={thStyle("left")}>Company</th>
                   <th style={thStyle("right")} title="Combined EPS Rating + RS Rank">EPS+RS</th>
@@ -439,6 +481,9 @@ export function IndustryRankPopover({
                     >
                       <td style={tdStyle("right", { color: isTop3 ? A.green : A.textMuted, fontWeight: isTop3 ? 800 : 500 })}>
                         #{r.rank}
+                      </td>
+                      <td style={tdStyle("left")}>
+                        <SetupGradePill A={A} evalObj={r.gradeEval} onInspect={setWhyEval} />
                       </td>
                       <td style={tdStyle("left")}>
                         <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}>
@@ -640,6 +685,22 @@ export function IndustryRankPopover({
           )}
         </div>
       </div>
+      {whyEval?.scored && (
+        <WhyScoredPopover
+          A={A}
+          row={whyEval.scored}
+          stock={whyEval.stock}
+          ap={whyEval.ap}
+          themeClusterCount={whyEval.themeClusterCount}
+          liveOn
+          onClose={() => setWhyEval(null)}
+          onTicker={(t) => {
+            setWhyEval(null);
+            onTicker?.(t);
+            onClose?.();
+          }}
+        />
+      )}
     </div>
   );
 

@@ -2109,6 +2109,7 @@ export function ChartPanelInline({
           A={ARIA}
           oneilIndex={getCachedOneilIndex(stockMap)}
           stockMap={stockMap}
+          tickerLayer={tickerLayer}
           rsLayers={rsRotation?.layers}
           activeTicker={ticker}
           initialGroup={rankModal.group}
