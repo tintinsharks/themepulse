@@ -236,6 +236,7 @@ export function ChartPanelInline({
   const ARIA = useAriaTheme();
   // layer membership chips (chain_layers.json — same file the RS Rotation Layers tab uses)
   const chainLayers = useChainLayers();
+  const rsRotation = useRsRotation();
   const tickerLayers = useMemo(
     () => (chainLayers || []).filter((e) => Array.isArray(e.tickers) && e.tickers.includes(ticker)),
     [chainLayers, ticker]
@@ -531,7 +532,6 @@ export function ChartPanelInline({
 
   // Layer-regime RS score (holds `s` from rs_rotation.json) — the exact value
   // the LAYER REGIME box shows, distinct from rs_rank. Map ticker -> max s.
-  const rsRotation = useRsRotation();
   const rsScoreMap = useMemo(() => {
     const m = new Map();
     (rsRotation?.layers || []).forEach((l) => (l.holds || []).forEach((h) => {
