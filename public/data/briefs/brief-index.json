@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-11-27-pm.json",
+  "latest": "brief-2026-11-30-am.json",
   "briefs": [
+    {
+      "id": "brief-2026-11-30-am",
+      "date": "2026-11-30",
+      "session": "am",
+      "label": "Premarket Brief — Mon Nov 30, 2026 (6:02 AM PT)",
+      "file": "brief-2026-11-30-am.json",
+      "regime": "65%–75% Net Long Exposure (Confirmed Stage 2 Follow-Through)"
+    },
     {
       "id": "brief-2026-11-27-pm",
       "date": "2026-11-27",
