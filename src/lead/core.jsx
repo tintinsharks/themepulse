@@ -1630,6 +1630,7 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
       gradeScore: gradeEval?.score ?? null,
       thrust: stockThrust(chg, zvr, s.adr20 ?? s.adr_pct),
       fromOpen: q?.open && px ? (px / q.open - 1) * 100 : null,
+      cr: closingRange(q, s),
       adr: s.adr20 ?? s.adr_pct ?? null,
       offHi: hi && px ? (px / hi - 1) * 100 : (s.off_52w_high ?? null),
       rs: s.rs_rank ?? null, eps: s.eps_rating ?? null, epsTip: s.eps_tip, epsAcc: s.eps_accel,
@@ -1679,6 +1680,7 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
             {col("chg", "Chg")}
             {col("thrust", "Thrust", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
             {col("fromOpen", "From open")}
+            {col("cr", "CR%", "right", "Closing Range — where price sits in today's low-to-high range")}
             {col("adr", "ADR")}
             {col("offHi", "Off high")}
             {col("rs", "RS")}
@@ -1718,6 +1720,7 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
                 <td style={{ ...tdCompact("right"), color: (r.chg ?? 0) >= 0 ? A.green : A.red, fontWeight: 600 }}>{pct(r.chg, 2)}</td>
                 <td style={{ ...tdCompact("right"), color: r.thrust == null ? A.textMuted : r.thrust > 0 ? A.green : r.thrust < 0 ? A.red : A.textMuted, fontWeight: r.thrust != null && Math.abs(r.thrust) >= 1.5 ? 700 : 500, fontFamily: MONO }}>{r.thrust != null ? `${r.thrust > 0 ? "+" : ""}${r.thrust.toFixed(1)}` : "—"}</td>
                 <td style={{ ...tdCompact("right"), color: (r.fromOpen ?? 0) >= 0 ? A.green : A.red, fontWeight: 700 }}>{pct(r.fromOpen, 2)}</td>
+                <td style={{ ...tdCompact("right"), color: r.cr == null ? A.textMuted : r.cr >= 75 ? A.green : r.cr >= 50 ? A.yellow : A.red, fontWeight: 600 }}>{r.cr == null ? "—" : `${r.cr}%`}</td>
                 <td style={tdCompact("right")}>{r.adr == null ? "—" : `${r.adr.toFixed(1)}%`}</td>
                 <td style={tdCompact("right")}>{pct(r.offHi)}</td>
                 <td style={{ ...tdCompact("right"), color: r.rs >= 90 ? A.green : r.rs >= 70 ? A.yellow : r.rs != null ? A.red : A.textMuted }}>{r.rs ?? "—"}</td>
