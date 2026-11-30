@@ -1126,6 +1126,23 @@ export function ChartPanelInline({
         <img key={ticker} src={`https://images.financialmodelingprep.com/symbol/${ticker}.png`} alt="" onError={(e) => { e.target.style.display = "none"; }}
           style={{ width: 20, height: 20, borderRadius: 4, background: "#ffffff", objectFit: "contain", padding: 1.5, flexShrink: 0 }} />
         <span style={{ fontSize: 13, fontWeight: 800, fontFamily: MONO, color: ARIA.text, flexShrink: 0 }}>{ticker}</span>
+        {(() => {
+          const oneilIx = getCachedOneilIndex(stockMap);
+          const opTop = extractOneilProfile(stockInfo, oneilIx, liveQuote);
+          if (!opTop || opTop.rankInGroup == null || opTop.groupRank == null) return null;
+          const isTopLeader = opTop.rankInGroup <= 3 && opTop.groupRank >= 75;
+          return (
+            <span
+              title={`${opTop.group}: #${opTop.rankInGroup} of ${opTop.memberCount} peers by EPS+RS · Industry Group Rank ${opTop.groupRank}/99`}
+              style={{ fontSize: 10, fontFamily: MONO, display: "inline-flex", alignItems: "baseline", gap: 3, flexShrink: 0 }}
+            >
+              <span style={{ color: ARIA.textMuted }}>Grp</span>
+              <span style={{ color: isTopLeader ? ARIA.green : ARIA.textDim, fontWeight: 700 }}>
+                #{opTop.rankInGroup}/{opTop.memberCount} (R{opTop.groupRank})
+              </span>
+            </span>
+          );
+        })()}
         {weinsteinStage != null && (() => {
           const stMeta = {
             1: { tag: "S1 · Base", color: "#64748b", tip: "Weinstein Stage 1 — Basing / Accumulation near or stabilizing below the 200d MA" },
@@ -1162,12 +1179,6 @@ export function ChartPanelInline({
         ) : stockInfo.sector ? (
           <span style={{ fontSize: 10, fontWeight: 600, padding: "1px 7px", borderRadius: 4, background: "rgba(108,213,232,0.12)", border: "1px solid #3a8a9e", color: "#6cd5e8", textTransform: "uppercase", letterSpacing: 0.4, flexShrink: 0 }}>{stockInfo.sector}</span>
         ) : null}
-        {(nextErDisp) && (
-          <span style={{ fontSize: 10, display: "inline-flex", alignItems: "baseline", gap: 3, flexShrink: 0 }} title="Next earnings date">
-            <span style={{ color: ARIA.textMuted, fontWeight: 600 }}>ER</span>
-            <span style={{ fontFamily: MONO, color: (erDaysRaw != null && erDaysRaw >= 0 && erDaysRaw <= 21) ? ARIA.red : ARIA.textDim, fontWeight: (erDaysRaw != null && erDaysRaw >= 0 && erDaysRaw <= 21) ? 700 : 400 }}>{nextErDisp}{erTimingRaw ? ` ${erTimingRaw}` : ""}</span>
-          </span>
-        )}
         <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 4, flexShrink: 0 }}>
           {["30m", "D", "W"].map(tfOpt => (
             <button key={tfOpt} onClick={() => { setTf(tfOpt); try { localStorage.setItem("themepulse-chart-tf", tfOpt); } catch {} }}
@@ -1485,9 +1496,6 @@ export function ChartPanelInline({
             const basePos = stockInfo?.base_pos_pct ?? null;
             const baseColor = !baseW ? ARIA.textMuted : (baseW >= 6 && (basePos == null || basePos >= 50)) ? ARIA.green : baseW >= 3 ? ARIA.blue : ARIA.textDim;
             const stageClr = !op?.stage ? ARIA.textMuted : op.stage === "1B" ? ARIA.green : op.stage === "2B" ? (ARIA.cyan || "#38bdf8") : op.stage === "3B" ? "#fbbf24" : ARIA.red;
-            const tt = ttCount(stockInfo);
-            const ttColor = tt == null ? ARIA.textMuted : tt === 8 ? ARIA.green : tt >= 6 ? ARIA.textDim : ARIA.red;
-            const ttTipFails = tt != null && tt < 8 ? ` Failing: ${ttFails(stockInfo).join(" · ")}.` : tt === 8 ? " All eight pass — confirmed stage-2 uptrend." : "";
 
             const emaItems = [
               ["10E", emaExt?.ema10, 2.0, 3.5],
@@ -1510,7 +1518,7 @@ export function ChartPanelInline({
               inst.filingDate ? `Latest Filing: ${inst.filingDate}` : null,
             ].filter(Boolean).join(" · ") : "";
             const hasFlowPart = Boolean(inst && (inst.netPct != null || inst.holders != null || inst.ownPct != null || inst.udv20 != null || inst.pp30 > 0));
-            const hasGroupPart = Boolean(op && ((op.rankInGroup != null && op.groupRank != null) || op.stabRank != null));
+            const hasStabPart = Boolean(op && op.stabRank != null);
             const isRecentIpo = stockInfo.ipo_date && (op?.isNewAmerica || (Date.now() - new Date(stockInfo.ipo_date).getTime()) < 157788000000);
 
             const rowStyle = {
@@ -1607,8 +1615,20 @@ export function ChartPanelInline({
                   </div>
                 )}
 
-                {/* Line 2: CAN SLIM, EPS, Rev & Trend Template */}
+                {/* Line 2: ER Date, CAN SLIM, EPS & Rev */}
                 <div style={rowStyle}>
+                  {nextErDisp && (
+                    <>
+                      {stat(
+                        "ER",
+                        <span style={{ color: (erDaysRaw != null && erDaysRaw >= 0 && erDaysRaw <= 21) ? ARIA.red : ARIA.textDim, fontWeight: (erDaysRaw != null && erDaysRaw >= 0 && erDaysRaw <= 21) ? 700 : 600 }}>
+                          {nextErDisp}{erTimingRaw ? ` ${erTimingRaw}` : ""}
+                        </span>,
+                        `Next earnings date${erCountdown ? ` (${erCountdown})` : ""}`
+                      )}
+                      {sep}
+                    </>
+                  )}
                   {stat("CANSLIM", <span style={{ color: csColor(canslimGrade), fontWeight: 700 }}>{canslimGrade}</span>, "CANSLIM composite — unweighted average of O'Neil/IBD's gradeable criteria")}
                   {stat(
                     "EPS",
@@ -1619,7 +1639,6 @@ export function ChartPanelInline({
                     stockInfo.eps_tip || `EPS Rating (1–99)${op?.epsYoy != null ? ` · Cur Q EPS YoY ${op.epsYoy > 0 ? "+" : ""}${Math.round(op.epsYoy)}%` : ""}${op?.roePct != null ? ` · ROE ${Math.round(op.roePct)}%` : ""}`
                   )}
                   {stat("Rev", <span style={{ color: pctColor(revPct), fontWeight: 700 }}>{revPct != null ? `${revPct}` : "—"}</span>, "Revenue growth (YoY) percentile vs the full universe")}
-                  {stat("TT", <span style={{ color: ttColor, fontWeight: tt === 8 ? 700 : 400 }}>{tt == null ? "—" : `${tt}/8`}</span>, `Minervini Trend Template (stage-2 qualifier).${ttTipFails}`)}
                 </div>
 
                 {/* Line 3: Base Structure, EMA ATR Extension & IPO */}
@@ -1722,15 +1741,7 @@ export function ChartPanelInline({
                         <span style={{ color: inst.pp30 >= 2 ? ARIA.green : ARIA.textDim, fontWeight: 700 }}>{inst.pp30}</span>
                       </span>
                     )}
-                    {hasFlowPart && hasGroupPart && sep}
-                    {op?.rankInGroup != null && op?.groupRank != null && (
-                      <span title={`${op.group}: #${op.rankInGroup} of ${op.memberCount} peers by EPS+RS · Industry Group Rank ${op.groupRank}/99`} style={{ whiteSpace: "nowrap" }}>
-                        <span style={{ color: ARIA.textMuted }}>Grp </span>
-                        <span style={{ color: op.rankInGroup <= 3 && op.groupRank >= 75 ? ARIA.green : ARIA.textDim, fontWeight: 700 }}>
-                          #{op.rankInGroup}/{op.memberCount} (R{op.groupRank})
-                        </span>
-                      </span>
-                    )}
+                    {hasFlowPart && hasStabPart && sep}
                     {op?.stabRank != null && (
                       <span title="5-Year Earnings Stability Rank (1–99; lower = steadier, <25 ideal per O'Neil Ch. 2)" style={{ whiteSpace: "nowrap" }}>
                         <span style={{ color: ARIA.textMuted }}>Stab </span>
