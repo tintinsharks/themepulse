@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-11-30-intraday-1318.json",
+  "latest": "brief-2026-11-30-pm.json",
   "briefs": [
+    {
+      "id": "brief-2026-11-30-pm",
+      "date": "2026-11-30",
+      "session": "pm",
+      "label": "Postmarket Brief — 2026-11-30",
+      "file": "brief-2026-11-30-pm.json",
+      "regime": "Constructive / Selective Offense (50%-65% Exposure)"
+    },
     {
       "id": "brief-2026-11-30-intraday-1318",
       "date": "2026-11-30",
