@@ -24,7 +24,7 @@ import {
 } from "../lead/math.js";
 import { analyze30mPivot } from "../lead/pivot30mMath.js";
 import { extract13fMetrics, format13fShares } from "../lead/inst13fMath.js";
-import { extractOneilProfile, getCachedOneilIndex } from "../lead/oneilMath.js";
+import { extractOneilProfile, getCachedOneilIndex, resolveGroupScoreOpts } from "../lead/oneilMath.js";
 import { ErrorBoundary } from "./ErrorBoundary.jsx";
 import { DailyChartSVG } from "./DailyChartSVG.jsx";
 import { EarningsBox } from "./EarningsBox.jsx";
@@ -487,9 +487,10 @@ export function ChartPanelInline({
         if (st && (st.chg_live ?? st.change_pct ?? 0) > 0) themeClusterCount++;
       }
     }
-    const ap = scoreAPlusSetup(scored, { themeClusterCount });
+    const grpOpts = resolveGroupScoreOpts(ticker, { stockMap, rsLayers: rsRotation?.layers, layerObj: layer });
+    const ap = scoreAPlusSetup(scored, { themeClusterCount, ...grpOpts });
     return { scored, ap, themeClusterCount };
-  }, [stockInfo, ticker, tickerLayer, tiers, liveQuote, rvolProfiles, stockMap]);
+  }, [stockInfo, ticker, tickerLayer, tiers, liveQuote, rvolProfiles, stockMap, rsRotation]);
 
   const setupGrade = setupEval?.ap || null;
   const grade = setupGrade?.grade || stockInfo.grade || "";

@@ -24,6 +24,7 @@ import {
   td,
   th,
   useFlags,
+  useJson,
   useRvolProfiles,
   useScanQuotes,
 } from "./core.jsx";
@@ -33,7 +34,7 @@ import { useMarketQuality } from "../marketQualityStore.js";
 import { computeLivePortfolioPulse, filterRecentHeadlines } from "./briefLive.js";
 import { evalScanHits } from "./scannerMath.js";
 import { analyze30mPivot } from "./pivot30mMath.js";
-import { computeMarketTopGauge } from "./oneilMath.js";
+import { computeMarketTopGauge, resolveGroupScoreOpts } from "./oneilMath.js";
 import BreakoutFollowThroughCard from "./BreakoutFollowThroughCard.jsx";
 import SignalAttributionCard from "./SignalAttributionCard.jsx";
 import MarketBreadthCard from "../components/MarketBreadthCard.jsx";
@@ -651,6 +652,7 @@ export default function ZangerBriefSection({
 
   const pfSet = useMemo(() => new Set(portfolio || []), [portfolio]);
   const wlSet = useMemo(() => new Set(watchlist || []), [watchlist]);
+  const rsRot = useJson("/data/rs_rotation.json");
   const oneilGauge = useMemo(
     () => computeMarketTopGauge(Object.values(stockMap || {})),
     [stockMap]
@@ -1501,7 +1503,8 @@ export default function ZangerBriefSection({
   const aPlusByTicker = new Map();
   for (const r of filteredRows) {
     const clusterN = r.theme ? (themeClusterCounts.get(r.theme) || 0) : 0;
-    aPlusByTicker.set(r.ticker, scoreAPlusSetup(r, { themeClusterCount: clusterN }));
+    const grpOpts = resolveGroupScoreOpts(r.ticker, { stockMap, rsLayers: rsRot?.layers, layerObj: tickerLayer?.[r.ticker] });
+    aPlusByTicker.set(r.ticker, scoreAPlusSetup(r, { themeClusterCount: clusterN, ...grpOpts }));
   }
 
   const allSortedMovers = [...filteredRows].sort((a, b) => {
@@ -1526,7 +1529,13 @@ export default function ZangerBriefSection({
     ? (allSortedMovers.find((r) => r.ticker === whyTicker) || universePool.find((r) => r.ticker === whyTicker) || null)
     : null;
   const whyClusterCount = whyRow?.theme ? (themeClusterCounts.get(whyRow.theme) || 0) : 0;
-  const whyAp = whyRow ? (aPlusByTicker.get(whyRow.ticker) || scoreAPlusSetup(whyRow, { themeClusterCount: whyClusterCount })) : null;
+  const whyAp = whyRow
+    ? (aPlusByTicker.get(whyRow.ticker)
+      || scoreAPlusSetup(whyRow, {
+        themeClusterCount: whyClusterCount,
+        ...resolveGroupScoreOpts(whyRow.ticker, { stockMap, rsLayers: rsRot?.layers, layerObj: tickerLayer?.[whyRow.ticker] }),
+      }))
+    : null;
   const whyHeadlines = (() => {
     if (!whyRow) return [];
     const now = new Date();

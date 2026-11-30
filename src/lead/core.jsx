@@ -12,6 +12,7 @@ import {
   resolveLayerName,
   summarizeFlagCounts,
 } from "./cockpitFlagsMath.js";
+import { resolveGroupScoreOpts } from "./oneilMath.js";
 
 import {
   LEAD,
@@ -40,7 +41,7 @@ export * from "./math.js";
 
 export const MONO = "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace";
 
-export function evalSetupGrade({ s, q, layer, tiers, profiles, stockMap, tickerLayer }) {
+export function evalSetupGrade({ s, q, layer, tiers, profiles, stockMap, tickerLayer, rsLayers = null }) {
   if (!s?.ticker) return null;
   const tier = tiers?.leaders?.has(s.ticker) ? "lead" : tiers?.emerging?.has(s.ticker) ? "emerg" : null;
   const scored = scoreZangerCandidate({
@@ -61,7 +62,8 @@ export function evalSetupGrade({ s, q, layer, tiers, profiles, stockMap, tickerL
       if (st && (st.chg_live ?? st.change_pct ?? 0) > 0) themeClusterCount++;
     }
   }
-  const ap = scoreAPlusSetup(scored, { themeClusterCount });
+  const grpOpts = resolveGroupScoreOpts(s.ticker, { stockMap, rsLayers, layerObj: layer });
+  const ap = scoreAPlusSetup(scored, { themeClusterCount, ...grpOpts });
   return { scored, ap, stock: s, themeClusterCount, grade: ap.grade, score: ap.score, tip: ap.tip };
 }
 
@@ -1584,6 +1586,7 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
   const flags = useFlags();
   const tiers = useContext(TierCtx);
   const profiles = useJson("/data/rvol_profiles.json");
+  const rsRot = useJson("/data/rs_rotation.json");
   const [only, setOnly] = useState(null);
   const [grouped, setGrouped] = useState(() => {
     try { return localStorage.getItem("tp-flagged-grouped") !== "0"; } catch { return true; }
@@ -1619,7 +1622,7 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
       zvr = exp ? +(q.volume / exp).toFixed(2) : avg10 ? +(q.volume / (avg10 * frac)).toFixed(2) : null;
     }
     const chg = q?.change ?? (q?.previousClose && px ? (px / q.previousClose - 1) * 100 : s.change_pct ?? null);
-    const gradeEval = evalSetupGrade({ s, q, layer: L, tiers, profiles, stockMap, tickerLayer });
+    const gradeEval = evalSetupGrade({ s, q, layer: L, tiers, profiles, stockMap, tickerLayer, rsLayers: rsRot?.layers });
     return {
       t, c: flags[t].c, flag: FLAG_ORDER.indexOf(flags[t].c), px, zvr,
       chg,
@@ -1910,6 +1913,7 @@ export function WatchlistPortfolioTab({
 }) {
   const tiers = useContext(TierCtx);
   const profiles = useJson("/data/rvol_profiles.json");
+  const rsRot = useJson("/data/rs_rotation.json");
   const flags = useFlags();
   const [only, setOnly] = useState(null); // null = all | "pf" | "wl"
   const [flagFilter, setFlagFilter] = useState(null); // null | "flagged" | "red" | "blue" | "gold"
@@ -2007,7 +2011,7 @@ export function WatchlistPortfolioTab({
         const exp = expectedVolAt(profiles?.p?.[t], rm);
         zvr = exp ? +(q.volume / exp).toFixed(2) : avg10 ? +(q.volume / (avg10 * frac)).toFixed(2) : null;
       }
-      const gradeEval = evalSetupGrade({ s, q, layer: L, tiers, profiles, stockMap, tickerLayer });
+      const gradeEval = evalSetupGrade({ s, q, layer: L, tiers, profiles, stockMap, tickerLayer, rsLayers: rsRot?.layers });
       return {
         t,
         inPf,
@@ -2042,7 +2046,7 @@ export function WatchlistPortfolioTab({
       return ((x - y) * d) || a.t.localeCompare(b.t);
     });
     return out;
-  }, [visibleTickers, quotes, stockMap, tickerLayer, tiers, pfSet, wlSet, flags, clock.session, snapOk, snap, profiles, rm, frac, sort]);
+  }, [visibleTickers, quotes, stockMap, tickerLayer, tiers, pfSet, wlSet, flags, clock.session, snapOk, snap, profiles, rsRot, rm, frac, sort]);
 
   const thC = (align = "left") => ({ ...th(A, align), padding: fullHeight ? "5px 6px" : "6px 7px" });
   const tdC = (align = "left") => ({ ...td(A, align), padding: fullHeight ? "5px 6px" : "6px 7px", fontSize: fullHeight ? 11.5 : 12 });

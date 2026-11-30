@@ -38,6 +38,7 @@ import {
   td,
   th,
   useFlags,
+  useJson,
   useRvolProfiles,
   useScanQuotes,
   zvrFor,
@@ -136,6 +137,7 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, active, onI
   const [flagFilter, setFlagFilter] = useState(null);
   const { alerts: customAlerts, addAlert, removeAlert } = useCustomAlerts();
   const profiles = useRvolProfiles();
+  const rsRot = useJson("/data/rs_rotation.json");
   const { quotes, at } = useScanQuotes(focus, active);
   const [input, setInput] = useState("");
   const [copiedTicker, setCopiedTicker] = useState(null);
@@ -225,7 +227,7 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, active, onI
           })
         : "";
       const oneil = s.ticker ? evaluateOneilSellSignals(s, q, oneilIx) : { flags: [], severity: "ok", hold8w: false };
-      const gradeEval = evalSetupGrade({ s, q, layer: tickerLayer?.[t], tiers, profiles, stockMap, tickerLayer });
+      const gradeEval = evalSetupGrade({ s, q, layer: tickerLayer?.[t], tiers, profiles, stockMap, tickerLayer, rsLayers: rsRot?.layers });
       return {
         t, s, q, px, chg, zvr, rs, adr, lod, pos, plan,
         armed: alertsByTicker.get(t) || [],
@@ -234,7 +236,7 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, active, onI
         gradeEval,
       };
     });
-  }, [focus, stockMap, tickerLayer, tiers, quotes, profiles, riskUsd, alertsByTicker, flags]);
+  }, [focus, stockMap, tickerLayer, tiers, quotes, profiles, rsRot, riskUsd, alertsByTicker, flags]);
 
   const visibleRows = useMemo(
     () => filterByFlag(rows, flags, flagFilter, (r) => r.t),
@@ -618,6 +620,7 @@ function AlertsTab({ A, stockMap, tickerLayer, onTicker, chartTicker, active, on
   const { alerts, addAlert, removeAlert, clearAlerts } = useCustomAlerts();
   const tiers = useContext(TierCtx);
   const profiles = useRvolProfiles();
+  const rsRot = useJson("/data/rs_rotation.json");
   const flags = useFlags();
   const [flagFilter, setFlagFilter] = useState(null);
   const [ticker, setTicker] = useState(chartTicker || "");
@@ -840,7 +843,7 @@ function AlertsTab({ A, stockMap, tickerLayer, onTicker, chartTicker, active, on
                 const cHex = flagC ? flagHex(flagC, A) : null;
                 const isSel = chartTicker === a.ticker;
                 const hl = flagRowHighlight(cHex, { selected: isSel, selectedAccent: A.yellow, hoverBg: A.bgHover });
-                const gradeEval = evalSetupGrade({ s: st, q, layer: tickerLayer?.[a.ticker], tiers, profiles, stockMap, tickerLayer });
+                const gradeEval = evalSetupGrade({ s: st, q, layer: tickerLayer?.[a.ticker], tiers, profiles, stockMap, tickerLayer, rsLayers: rsRot?.layers });
                 return (
                   <tr
                     key={a.id}

@@ -241,7 +241,17 @@ export function computePipelineAlpha(src, { px = null, zvr = null, chg = null, i
 
   const insiderCluster = (src.insider_cluster_buy ?? src.insiderClusterBuy) === true;
   const instNet = num(src.inst_net_change_pct ?? src.instNetChangePct);
-  const instPts = insiderCluster || (instNet != null && instNet >= 5) ? 3 : 0;
+  const udv20 = num(src.udv20);
+  let instPts = 0;
+  let instDist = false;
+  if (insiderCluster || (instNet != null && instNet >= 5)) {
+    instPts = 3;
+  } else if ((instNet != null && instNet <= -5) || (udv20 != null && udv20 <= 0.72)) {
+    instPts = -4;
+    instDist = true;
+  } else if (udv20 != null && udv20 >= 1.5) {
+    instPts = 2;
+  }
 
   const shortFloat = num(src.short_float ?? src.shortFloat);
   const breakoutFlag = isBreakout !== undefined
@@ -261,7 +271,8 @@ export function computePipelineAlpha(src, { px = null, zvr = null, chg = null, i
   if (pivotCleared) notes.push("Pivot +5");
   else if (overheadResistance) notes.push("Overhead -4");
   if (peadPts > 0) notes.push(`PEAD +${peadPts}`);
-  if (instPts > 0) notes.push(insiderCluster ? "Insider +3" : "Inst +3");
+  if (instPts > 0) notes.push(insiderCluster ? "Insider +3" : instPts === 3 ? "13F +3" : "UDV +2");
+  else if (instDist) notes.push("Distrib -4");
   if (squeezePts > 0) notes.push("Squeeze +3");
   if (frameworkPts > 0) notes.push("FW +3");
 
@@ -270,6 +281,7 @@ export function computePipelineAlpha(src, { px = null, zvr = null, chg = null, i
     pivotPts,
     peadPts,
     instPts,
+    instDist,
     squeezePts,
     frameworkPts,
     pivotGapPct: pivotGapPct != null ? Math.round(pivotGapPct * 100) / 100 : null,
@@ -283,15 +295,42 @@ export function computePipelineAlpha(src, { px = null, zvr = null, chg = null, i
 // Actionable-now composite A+ Setup Score (0–100):
 //   50 pts Today's Live Tape: ADR-adjusted Thrust (28) + Closing Range (14) + Green Follow-Through (8)
 //   50 pts Multi-Week Leadership & Structure: RS Rank (16) + EMA Stack & Fresh Buy-Zone (14) + PP/Breakouts (12) + Hot Theme Cluster (8)
-//   + Bounded Precomputed Pipeline Alpha (Pivot clearance/overhead, PEAD double-beat, Insider/Inst, Squeeze, Framework)
-// Penalizes red, squatting, or gap-and-fade rows so only actionable green leaders float to #1–#5.
-export function scoreAPlusSetup(row, { themeClusterCount = 0 } = {}) {
-  if (!row) return { score: 0, grade: "C", tone: "muted", tapePts: 0, structPts: 0, alphaPts: 0, tip: "" };
-  const chg = typeof row.chg === "number" && Number.isFinite(row.chg) ? row.chg : null;
-  const fromOpen = typeof row.fromOpen === "number" && Number.isFinite(row.fromOpen) ? row.fromOpen : null;
-  const cr = typeof row.cr === "number" && Number.isFinite(row.cr) ? row.cr : null;
-  const rs = typeof row.rs === "number" && Number.isFinite(row.rs) ? row.rs : 0;
-  const adr = typeof row.adr === "number" && Number.isFinite(row.adr) && row.adr > 0 ? row.adr : 4.0;
+//   + Bounded Symmetric Group Leadership (-6..+10): Layer RS + Industry RS + Peer Rank (#1-3 vs bottom half) + Wash-Over warning
+//   + O'Neil Fundamental Quality (-3..+4): EPS Rating >= 80 (+2 / +4 accel) vs 2Q EPS Deceleration (-3)
+//   + Bounded Precomputed Pipeline Alpha (Pivot clearance/overhead, PEAD double-beat, Insider/13F/UDV accum vs distrib, Squeeze, Framework)
+//   + True-Leader Quality Guardrails (Red-day, Squat CR, Gap-fade, Below-50d cap, Deep >25% Overhead cap, RS < 65 cap)
+export function scoreAPlusSetup(
+  row,
+  {
+    themeClusterCount = 0,
+    layerRs = null,
+    indRs = null,
+    rankInGroup = null,
+    memberCount = null,
+    washOverWarning = false,
+    twoQDecel = false,
+  } = {}
+) {
+  if (!row) {
+    return {
+      score: 0,
+      grade: "C",
+      tone: "muted",
+      tapePts: 0,
+      structPts: 0,
+      groupPts: 0,
+      fundPts: 0,
+      alphaPts: 0,
+      tip: "",
+      breakdown: null,
+    };
+  }
+  const num = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+  const chg = num(row.chg);
+  const fromOpen = num(row.fromOpen);
+  const cr = num(row.cr);
+  const rs = num(row.rs) ?? 0;
+  const adr = num(row.adr) > 0 ? row.adr : 4.0;
   const thr = stockThrust(chg, row.zvr, adr);
 
   // 1. Today's Live Tape (0..50)
@@ -321,7 +360,55 @@ export function scoreAPlusSetup(row, { themeClusterCount = 0 } = {}) {
   const themePts = Math.min(8, clusterPts + layerPts);
   const structPts = Math.min(50, rsPts + emaPts + freshPts + ppPts + boPts + themePts);
 
-  // 3. Precomputed Pipeline Alpha (bounded confluence bonus / overhead penalty)
+  // 3. Bounded Symmetric Group Leadership (-6..+10): Layer RS + Industry RS + Peer Rank + Wash-Over
+  const effLayerRs = num(layerRs) ?? num(row.layerRs) ?? num(row.layerRank);
+  const effIndRs = num(indRs) ?? num(row.indRs);
+  const effRankInGroup = num(rankInGroup) ?? num(row.rankInGroup);
+  const effMemberCount = num(memberCount) ?? num(row.memberCount);
+  const effWashOver = Boolean(washOverWarning || row.washOverWarning);
+
+  let layerRsPts = 0;
+  if (effLayerRs != null) {
+    if (effLayerRs >= 85) layerRsPts = 4;
+    else if (effLayerRs >= 75) layerRsPts = 2;
+    else if (effLayerRs < 40) layerRsPts = -2;
+  }
+  let indRsPts = 0;
+  if (effIndRs != null) {
+    if (effIndRs >= 80) indRsPts = 3;
+    else if (effIndRs >= 70) indRsPts = 1;
+    else if (effIndRs < 40) indRsPts = -2;
+  }
+  let peerRankPts = 0;
+  if (effRankInGroup != null && effMemberCount != null && effMemberCount >= 3) {
+    if (effRankInGroup <= 3 && (effIndRs == null || effIndRs >= 65)) peerRankPts = 3;
+    else if (effRankInGroup > effMemberCount / 2) peerRankPts = -2;
+  }
+  const washOverPts = effWashOver ? -2 : 0;
+  const groupPts = Math.max(-6, Math.min(10, layerRsPts + indRsPts + peerRankPts + washOverPts));
+  const groupNotes = [];
+  if (effLayerRs != null && layerRsPts !== 0) groupNotes.push(`Layer RS ${Math.round(effLayerRs)} (${layerRsPts > 0 ? "+" : ""}${layerRsPts})`);
+  if (effIndRs != null && indRsPts !== 0) groupNotes.push(`Ind RS ${Math.round(effIndRs)} (${indRsPts > 0 ? "+" : ""}${indRsPts})`);
+  if (effRankInGroup != null && effMemberCount != null && peerRankPts !== 0) {
+    groupNotes.push(`#${effRankInGroup}/${effMemberCount} (${peerRankPts > 0 ? "+" : ""}${peerRankPts})`);
+  }
+  if (washOverPts < 0) groupNotes.push("Wash-Over -2");
+
+  // 4. O'Neil Fundamental Leadership (-3..+4)
+  const eps = num(row.eps ?? row.eps_rating);
+  const epsAccel = Boolean(row.epsAccel ?? row.eps_accel);
+  const effTwoQDecel = Boolean(twoQDecel || row.twoQDecel);
+  let fundPts = 0;
+  let fundNote = "";
+  if (effTwoQDecel) {
+    fundPts = -3;
+    fundNote = "2Q EPS Decel -3";
+  } else if (eps != null && eps >= 80) {
+    fundPts = epsAccel ? 4 : 2;
+    fundNote = epsAccel ? `EPS ${Math.round(eps)}▲ +4` : `EPS ${Math.round(eps)} +2`;
+  }
+
+  // 5. Precomputed Pipeline Alpha (bounded confluence bonus / overhead & distribution penalties)
   const alpha = computePipelineAlpha(row, {
     px: row.price ?? row.close ?? null,
     zvr: row.zvr ?? null,
@@ -333,30 +420,132 @@ export function scoreAPlusSetup(row, { themeClusterCount = 0 } = {}) {
         : undefined,
   });
 
-  let total = Math.max(0, Math.min(100, tapePts + structPts + alpha.alphaPts));
-  let penaltyNote = "";
+  // 6. Penalties & True-Leader Quality Caps
+  const rawSum = Math.max(0, Math.min(100, tapePts + structPts + groupPts + fundPts + alpha.alphaPts));
+  let running = rawSum;
+  const penalties = [];
+  const fmtP = (v) => (v == null ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(1)}%`);
+
   if (chg != null && chg < 0) {
-    total = Math.min(49, Math.round(total * 0.45));
-    penaltyNote = " · Red penalty";
+    const after = Math.min(49, Math.round(running * 0.45));
+    penalties.push({
+      id: "red",
+      label: "Red-Day Penalty",
+      detail: `Down ${fmtP(chg)} on day (×0.45, capped at 49)`,
+      delta: after - running,
+    });
+    running = after;
   } else if (cr != null && cr < 40) {
-    total = Math.min(58, Math.round(total * 0.65));
-    penaltyNote = " · Squat CR penalty";
+    const after = Math.min(58, Math.round(running * 0.65));
+    penalties.push({
+      id: "squat",
+      label: "Squat Closing Range",
+      detail: `CR ${cr}% (< 40% intraday fade, ×0.65, capped at 58)`,
+      delta: after - running,
+    });
+    running = after;
   }
-  if (chg != null && chg > 0 && fromOpen != null && fromOpen < -1.0) {
-    total -= 8;
-    penaltyNote += " · Gap-fade -8";
+  const hasGapFade = chg != null && chg > 0 && fromOpen != null && fromOpen < -1.0;
+  if (hasGapFade) {
+    penalties.push({
+      id: "gapfade",
+      label: "Gap-Fade Penalty",
+      tipLabel: "Gap-fade -8",
+      detail: `Green on day (${fmtP(chg)}) but ${fmtP(fromOpen)} below open (< −1.0%)`,
+      delta: -8,
+    });
+    running -= 8;
   }
-  const score = Math.max(0, Math.min(100, Math.round(total)));
+
+  const below50 = row.below50 === true || row.above_50ma === false;
+  if (below50 && running > 64) {
+    penalties.push({
+      id: "below50",
+      label: "Below 50d SMA Cap",
+      detail: "Trading below 50-day MA — capped at 64 (max B until reclaimed)",
+      delta: 64 - running,
+    });
+    running = 64;
+  }
+
+  const off52 = num(row.off52 ?? row.off_52w_high);
+  if (off52 != null && off52 <= -25) {
+    const after = Math.min(64, Math.max(0, running - 8));
+    penalties.push({
+      id: "deepoff52",
+      label: "Deep Overhead Supply",
+      detail: `${off52.toFixed(1)}% off 52w high (≤ −25% overhead supply, −8 & capped at 64)`,
+      delta: after - running,
+    });
+    running = after;
+  }
+
+  if (rs > 0 && rs < 65 && running > 64) {
+    penalties.push({
+      id: "weakrs",
+      label: "Weak RS Cap (<65)",
+      detail: `RS ${rs} (< 65 laggard — capped at 64, max B)`,
+      delta: 64 - running,
+    });
+    running = 64;
+  }
+
+  const score = Math.max(0, Math.min(100, Math.round(running)));
   const grade = score >= 80 ? "A+" : score >= 65 ? "A" : score >= 50 ? "B" : "C";
   const tone = score >= 80 ? "good" : score >= 65 ? "cyan" : score >= 50 ? "amber" : "muted";
 
   const themeTag = row.theme && row.theme !== "—" && themeClusterCount >= 2
     ? `${row.theme}×${themeClusterCount}`
     : "Theme";
+  const groupTip = groupNotes.length ? ` · Group ${groupPts >= 0 ? "+" : ""}${groupPts} (${groupNotes.join(", ")})` : "";
+  const fundTip = fundNote ? ` · Fund ${fundNote}` : "";
   const alphaNote = alpha.notes.length ? ` · Alpha ${alpha.alphaPts >= 0 ? "+" : ""}${alpha.alphaPts} (${alpha.notes.join(", ")})` : "";
-  const tip = `${grade} (${score}/100) · Tape ${tapePts}/50 (Thr +${thrPts}, CR +${crPts}, Grn +${greenPts}) · Struct ${structPts}/50 (RS +${rsPts}, EMA/Fresh +${emaPts + freshPts}, PP/BO +${ppPts + boPts}, ${themeTag} +${themePts})${alphaNote}${penaltyNote}`;
+  const penaltyNote = penalties.length ? ` · ${penalties.map((p) => p.tipLabel || p.label).join(" · ")}` : "";
+  const tip = `${grade} (${score}/100) · Tape ${tapePts}/50 (Thr +${thrPts}, CR +${crPts}, Grn +${greenPts}) · Struct ${structPts}/50 (RS +${rsPts}, EMA/Fresh +${emaPts + freshPts}, PP/BO +${ppPts + boPts}, ${themeTag} +${themePts})${groupTip}${fundTip}${alphaNote}${penaltyNote}`;
 
-  return { score, grade, tone, tapePts, structPts, alphaPts: alpha.alphaPts, tip };
+  const breakdown = {
+    score,
+    grade,
+    tone,
+    tapePts,
+    structPts,
+    groupPts,
+    fundPts,
+    thr,
+    thrPts,
+    crPts,
+    greenPts,
+    rsPts,
+    emaPts,
+    freshPts,
+    pp,
+    ppPts,
+    boCount,
+    boPts,
+    themePts,
+    clusterPts,
+    layerPts,
+    layerRs: effLayerRs,
+    layerRsPts,
+    indRs: effIndRs,
+    indRsPts,
+    rankInGroup: effRankInGroup,
+    memberCount: effMemberCount,
+    peerRankPts,
+    washOverWarning: effWashOver,
+    washOverPts,
+    groupNotes,
+    eps,
+    epsAccel,
+    twoQDecel: effTwoQDecel,
+    fundNote,
+    alpha,
+    penalties,
+    hasGapFade,
+    rawSum,
+  };
+
+  return { score, grade, tone, tapePts, structPts, groupPts, fundPts, alphaPts: alpha.alphaPts, tip, breakdown };
 }
 
 // Compact flat-dollar Risk / Shares position sizing helper for Daily & 30m charts.
@@ -1147,6 +1336,7 @@ export function scoreZangerCandidate({ s, q, layer, tier, profiles, now = new Da
     lastRevenueSurprisePct: typeof s.last_revenue_surprise_pct === "number" && Number.isFinite(s.last_revenue_surprise_pct) ? s.last_revenue_surprise_pct : null,
     positiveSurpriseStreak: typeof s.positive_surprise_streak === "number" && Number.isFinite(s.positive_surprise_streak) ? s.positive_surprise_streak : null,
     instNetChangePct: typeof s.inst_net_change_pct === "number" && Number.isFinite(s.inst_net_change_pct) ? s.inst_net_change_pct : null,
+    udv20: typeof s.udv20 === "number" && Number.isFinite(s.udv20) ? s.udv20 : null,
     insiderClusterBuy: s.insider_cluster_buy === true,
     shortFloat: typeof s.short_float === "number" && Number.isFinite(s.short_float) ? s.short_float : null,
     frameworkScore: typeof s.framework_score === "number" && Number.isFinite(s.framework_score) ? s.framework_score : null,

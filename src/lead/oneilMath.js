@@ -504,6 +504,53 @@ export function getCachedOneilIndex(stockMap) {
   return cached;
 }
 
+const _layerRsMapCache = new WeakMap();
+
+/**
+ * WeakMap-cached lookup of ticker -> highest matching Layer RS object from rs_rotation.json layers.
+ */
+export function getCachedLayerRsMap(rsLayers) {
+  if (!Array.isArray(rsLayers) || !rsLayers.length) return null;
+  let cached = _layerRsMapCache.get(rsLayers);
+  if (!cached) {
+    cached = new Map();
+    for (const l of rsLayers) {
+      if (!l || typeof l.now !== "number") continue;
+      for (const h of Array.isArray(l.holds) ? l.holds : []) {
+        if (!h?.t) continue;
+        const prev = cached.get(h.t);
+        if (!prev || l.now > prev.now) cached.set(h.t, l);
+      }
+    }
+    _layerRsMapCache.set(rsLayers, cached);
+  }
+  return cached;
+}
+
+/**
+ * Resolves the unified Group Leadership & 2Q Decel context for scoreAPlusSetup()
+ * from stockMap (WeakMap-cached O'Neil index), optional rsRotation layers, and tickerLayer.
+ */
+export function resolveGroupScoreOpts(ticker, { stockMap = null, rsLayers = null, layerObj = null } = {}) {
+  if (!ticker) return {};
+  const ix = getCachedOneilIndex(stockMap);
+  const grp = ix?.groupByTicker?.get(ticker) || null;
+  const m = ix?.metricsByTicker?.get(ticker) || null;
+  const layerMap = getCachedLayerRsMap(rsLayers);
+  const matchedLayer = layerMap?.get(ticker) || null;
+  const layerRs = typeof matchedLayer?.now === "number"
+    ? matchedLayer.now
+    : (typeof layerObj?.now === "number" ? layerObj.now : null);
+  return {
+    layerRs,
+    indRs: grp?.groupRank ?? null,
+    rankInGroup: grp?.rankInGroup ?? null,
+    memberCount: grp?.memberCount ?? null,
+    washOverWarning: Boolean(grp?.washOverWarning),
+    twoQDecel: Boolean(m?.twoQDecel),
+  };
+}
+
 /**
  * Resolves live price, % change, and relative volume for a stock given optional live quotes + profiles.
  */

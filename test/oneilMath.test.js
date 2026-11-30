@@ -18,7 +18,9 @@ import {
   evaluateOneilSellSignals,
   extractOneilProfile,
   getCachedOneilIndex,
+  resolveGroupScoreOpts,
 } from "../src/lead/oneilMath.js";
+import { computePipelineAlpha, scoreAPlusSetup } from "../src/lead/math.js";
 
 test("computeEpsMetrics detects acceleration, ROE normalization, 5Y CAGR, and 2Q EPS deceleration", () => {
   const accelStock = {
@@ -264,4 +266,77 @@ test("full O'Neil suite smoke test against public/dashboard_data.json", () => {
 
   const prof = extractOneilProfile(ca.rows[0].stock, ix1);
   assert.ok(prof && prof.epsRank != null && prof.stage);
+});
+
+test("scoreAPlusSetup incorporates Group Leadership, EPS Quality, Distribution penalty, and True-Leader caps", () => {
+  const baseRow = {
+    ticker: "LEAD",
+    chg: 3.5,
+    fromOpen: 2.2,
+    zvr: 2.0,
+    adr: 4.0,
+    cr: 85,
+    rs: 92,
+    eps: 88,
+    epsAccel: true,
+    emaStack: true,
+    isFresh: true,
+    ppCount: 2,
+    breakoutTypes: ["SB4%"],
+    layerStatus: "lead",
+    off52: -3.0,
+    below50: false,
+  };
+
+  // True O'Neil group leader: Layer RS 95 (+4), Ind RS 92 (+3), #1 of 18 (+3) = +10; EPS 88▲ (+4)
+  const trueLeader = scoreAPlusSetup(baseRow, {
+    themeClusterCount: 4,
+    layerRs: 95,
+    indRs: 92,
+    rankInGroup: 1,
+    memberCount: 18,
+    washOverWarning: false,
+  });
+  assert.equal(trueLeader.groupPts, 10);
+  assert.equal(trueLeader.fundPts, 4);
+  assert.equal(trueLeader.grade, "A+");
+  assert.ok(trueLeader.breakdown && trueLeader.breakdown.score === trueLeader.score);
+
+  // Lone wolf in dead group + bottom half + wash-over -> clamped to -6
+  const loneWolf = scoreAPlusSetup(baseRow, {
+    themeClusterCount: 1,
+    layerRs: 25,
+    indRs: 20,
+    rankInGroup: 22,
+    memberCount: 30,
+    washOverWarning: true,
+    twoQDecel: true,
+  });
+  assert.equal(loneWolf.groupPts, -6);
+  assert.equal(loneWolf.fundPts, -3);
+  assert.ok(trueLeader.score > loneWolf.score + 15);
+
+  // Institutional distribution penalty (-4 on 13F <= -5% or UDV <= 0.72)
+  const distAlpha = computePipelineAlpha({ inst_net_change_pct: -8.2 });
+  assert.equal(distAlpha.instPts, -4);
+  assert.equal(distAlpha.instDist, true);
+  const udvDist = computePipelineAlpha({ udv20: 0.65 });
+  assert.equal(udvDist.instPts, -4);
+
+  // Below-50d, Deep >25% off 52wH, and RS < 65 laggards are capped at 64 (max B)
+  const below50Bounce = scoreAPlusSetup({ ...baseRow, below50: true });
+  assert.ok(below50Bounce.score <= 64 && below50Bounce.grade === "B");
+
+  const deepOverhead = scoreAPlusSetup({ ...baseRow, off52: -35 });
+  assert.ok(deepOverhead.score <= 64 && deepOverhead.grade === "B");
+
+  const weakRs = scoreAPlusSetup({ ...baseRow, rs: 52 });
+  assert.ok(weakRs.score <= 64 && weakRs.grade === "B");
+
+  // resolveGroupScoreOpts resolves layerRs + industry stats cleanly
+  const opts = resolveGroupScoreOpts("LEAD", {
+    stockMap: { LEAD: { ticker: "LEAD", close: 50, industry: "Semis", rs_rank: 92 } },
+    rsLayers: [{ name: "AI Semi", now: 94, holds: [{ t: "LEAD", s: 92 }] }],
+  });
+  assert.equal(opts.layerRs, 94);
 });

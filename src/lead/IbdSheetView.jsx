@@ -7,9 +7,11 @@ import {
   pinReason,
   scoreAPlusSetup,
   scoreZangerCandidate,
+  useJson,
   useRvolProfiles,
   useScanQuotes,
 } from "./core.jsx";
+import { resolveGroupScoreOpts } from "./oneilMath.js";
 import { ohlcStore } from "../ohlcStore.js";
 import { useMarketQuality } from "../marketQualityStore.js";
 import { DEFAULT_GOTO_PRESET, GOTO_STORAGE_KEY, buildGoToBriefingAnalysis, filterGoToCandidates } from "./gotoAnalysis.js";
@@ -177,6 +179,7 @@ export default function IbdSheetView({
   };
 
   const profiles = useRvolProfiles();
+  const rsRot = useJson("/data/rs_rotation.json");
   const goToPreset = useMemo(() => readSavedGoToPreset(), []);
 
   // Pre-filter candidate universe (liquid, non-pinned) before live quote overlay
@@ -240,7 +243,8 @@ export default function IbdSheetView({
 
     const enriched = matched.map((r) => {
       const clusterN = r.theme ? (themeClusterCounts.get(r.theme) || 0) : 0;
-      const ap = scoreAPlusSetup(r, { themeClusterCount: clusterN });
+      const grpOpts = resolveGroupScoreOpts(r.ticker, { stockMap, rsLayers: rsRot?.layers, layerObj: tickerLayer?.[r.ticker] });
+      const ap = scoreAPlusSetup(r, { themeClusterCount: clusterN, ...grpOpts });
       return { ...r, aPlusScore: ap.score, grade: ap.grade, aPlusTip: ap.tip };
     });
 
@@ -253,7 +257,7 @@ export default function IbdSheetView({
     );
 
     return enriched;
-  }, [poolTickers, stockMap, tickerLayer, tiers, profiles, quotes, screenMode, goToPreset]);
+  }, [poolTickers, stockMap, tickerLayer, tiers, profiles, rsRot, quotes, screenMode, goToPreset]);
 
   // Theme dropdown options from current ranked list
   const themeCounts = useMemo(() => {

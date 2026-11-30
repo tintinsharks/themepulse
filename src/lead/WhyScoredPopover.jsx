@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { MONO, computePipelineAlpha, stockThrust } from "./core.jsx";
+import { MONO, scoreAPlusSetup } from "./core.jsx";
 import { authFetch } from "../utils.js";
 import { filterRecentHeadlines } from "./briefLive.js";
 
@@ -24,115 +24,11 @@ const fmtSignedPts = (v) => {
   return v > 0 ? `+${v}` : String(v);
 };
 
-function computeScoreBreakdown(row, stock, themeClusterCount = 0) {
+function computeScoreBreakdown(row, stock, themeClusterCount = 0, ap = null) {
+  if (ap?.breakdown) return ap.breakdown;
   if (!row) return null;
-  const chg = typeof row.chg === "number" && Number.isFinite(row.chg) ? row.chg : null;
-  const fromOpen = typeof row.fromOpen === "number" && Number.isFinite(row.fromOpen) ? row.fromOpen : null;
-  const cr = typeof row.cr === "number" && Number.isFinite(row.cr) ? row.cr : null;
-  const rs = typeof row.rs === "number" && Number.isFinite(row.rs) ? row.rs : 0;
-  const adr = typeof row.adr === "number" && Number.isFinite(row.adr) && row.adr > 0 ? row.adr : 4.0;
-  const thr = stockThrust(chg, row.zvr, adr);
-
-  // 1. Live Tape (0..50)
-  let thrPts = 0;
-  if (thr != null && thr > 0) {
-    thrPts = Math.min(28, Math.round((Math.min(thr, 3.0) / 3.0) * 28));
-  } else if (chg != null && chg > 0) {
-    thrPts = Math.min(10, Math.round((Math.min(chg / Math.max(adr, 1.5), 1.5) / 1.5) * 10));
-  }
-  const crPts = cr != null && (chg == null || chg >= 0)
-    ? Math.max(0, Math.min(14, Math.round(((cr - 35) / 65) * 14)))
-    : 0;
-  const greenPts = (chg != null && chg > 0 ? 4 : 0)
-    + (fromOpen != null ? (fromOpen > 0 ? 4 : 0) : (chg != null && chg >= 1.5 ? 4 : 0));
-  const tapePts = Math.min(50, thrPts + crPts + greenPts);
-
-  // 2. Multi-Week Structure (0..50)
-  const rsPts = Math.max(0, Math.min(16, Math.round(((rs - 50) / 49) * 16)));
-  const emaPts = row.emaStack ? 8 : 0;
-  const freshPts = row.isFresh ? 6 : 0;
-  const pp = row.ppCount ?? 0;
-  const ppPts = pp >= 3 ? 6 : pp >= 2 ? 4 : pp >= 1 ? 2 : 0;
-  const boCount = Array.isArray(row.breakoutTypes) ? row.breakoutTypes.length : 0;
-  const boPts = boCount >= 2 ? 6 : boCount === 1 ? 4 : row.rsl ? 2 : 0;
-  const clusterPts = themeClusterCount >= 5 ? 5 : themeClusterCount >= 3 ? 3 : themeClusterCount >= 2 ? 1 : 0;
-  const layerPts = row.layerStatus === "lead" ? 3 : row.layerStatus === "emerg" ? 2 : 0;
-  const themePts = Math.min(8, clusterPts + layerPts);
-  const structPts = Math.min(50, rsPts + emaPts + freshPts + ppPts + boPts + themePts);
-
-  // 3. Pipeline Alpha (merge row with stock fallback)
-  const alphaSrc = stock ? { ...stock, ...row } : row;
-  const alpha = computePipelineAlpha(alphaSrc, {
-    px: row.price ?? row.close ?? stock?.close ?? null,
-    zvr: row.zvr ?? null,
-    chg,
-    isBreakout: row.isBreakout != null
-      ? Boolean(row.isBreakout)
-      : boCount > 0,
-  });
-
-  // 4. Penalties
-  const rawSum = Math.max(0, Math.min(100, tapePts + structPts + alpha.alphaPts));
-  let running = rawSum;
-  const penalties = [];
-  if (chg != null && chg < 0) {
-    const after = Math.min(49, Math.round(running * 0.45));
-    penalties.push({
-      id: "red",
-      label: "Red-Day Penalty",
-      detail: `Down ${fmtPct(chg, 1)} on day (×0.45, capped at 49)`,
-      delta: after - running,
-    });
-    running = after;
-  } else if (cr != null && cr < 40) {
-    const after = Math.min(58, Math.round(running * 0.65));
-    penalties.push({
-      id: "squat",
-      label: "Squat Closing Range",
-      detail: `CR ${cr}% (< 40% intraday fade, ×0.65, capped at 58)`,
-      delta: after - running,
-    });
-    running = after;
-  }
-  const hasGapFade = chg != null && chg > 0 && fromOpen != null && fromOpen < -1.0;
-  if (hasGapFade) {
-    penalties.push({
-      id: "gapfade",
-      label: "Gap-Fade Penalty",
-      detail: `Green on day (${fmtPct(chg, 1)}) but ${fmtPct(fromOpen, 1)} below open (< −1.0%)`,
-      delta: -8,
-    });
-    running -= 8;
-  }
-  const score = Math.max(0, Math.min(100, Math.round(running)));
-  const grade = score >= 80 ? "A+" : score >= 65 ? "A" : score >= 50 ? "B" : "C";
-  const tone = score >= 80 ? "good" : score >= 65 ? "cyan" : score >= 50 ? "amber" : "muted";
-
-  return {
-    score,
-    grade,
-    tone,
-    tapePts,
-    structPts,
-    thr,
-    thrPts,
-    crPts,
-    greenPts,
-    rsPts,
-    emaPts,
-    freshPts,
-    pp,
-    ppPts,
-    boCount,
-    boPts,
-    themePts,
-    clusterPts,
-    layerPts,
-    alpha,
-    penalties,
-    hasGapFade,
-    rawSum,
-  };
+  const merged = stock ? { ...stock, ...row } : row;
+  return scoreAPlusSetup(merged, { themeClusterCount }).breakdown;
 }
 
 export default function WhyScoredPopover({
@@ -212,8 +108,8 @@ export default function WhyScoredPopover({
   }, [ticker, liveOn, hasInitialNews]);
 
   const bd = useMemo(
-    () => computeScoreBreakdown(row, stock, themeClusterCount),
-    [row, stock, themeClusterCount]
+    () => computeScoreBreakdown(row, stock, themeClusterCount, ap),
+    [row, stock, themeClusterCount, ap]
   );
 
   const headlines = useMemo(() => {
@@ -266,6 +162,35 @@ export default function WhyScoredPopover({
       sub: row.theme && row.theme !== "—"
         ? `${row.theme}${themeClusterCount >= 2 ? ` (${themeClusterCount} green in theme)` : ""}${row.layer && row.layer !== "—" ? ` · ${row.layer}` : ""} · Theme ${fmtSignedPts(bd.themePts)}/8`
         : `Theme & layer alignment ${fmtSignedPts(bd.themePts)}/8`,
+    },
+    {
+      id: "group",
+      label: "Group Leadership (Layer · Ind · Peer)",
+      status: bd.groupPts >= 4 ? "pass" : bd.groupPts > 0 ? "partial" : bd.groupPts < 0 ? "fail" : "neutral",
+      value: [
+        bd.layerRs != null ? `Layer RS ${Math.round(bd.layerRs)}` : null,
+        bd.indRs != null ? `Ind RS ${Math.round(bd.indRs)}` : null,
+        bd.rankInGroup != null && bd.memberCount != null ? `#${bd.rankInGroup} of ${bd.memberCount}` : null,
+        bd.washOverWarning ? "⚠ Wash-Over" : null,
+      ].filter(Boolean).join(" · ") || "No group data",
+      pts: `${fmtSignedPts(bd.groupPts)}`,
+      ptsTone: bd.groupPts > 0 ? "good" : bd.groupPts < 0 ? "bad" : "muted",
+      sub: bd.groupNotes?.length
+        ? bd.groupNotes.join(" · ")
+        : "Layer RS ≥75 (+2/+4) · Ind RS ≥70 (+1/+3) · #1–3 leader (+3) · Weak group/laggard (−2..−6)",
+    },
+    {
+      id: "fund",
+      label: "O'Neil EPS Quality",
+      status: bd.fundPts >= 2 ? "pass" : bd.fundPts < 0 ? "fail" : "neutral",
+      value: bd.twoQDecel
+        ? "2Q EPS Deceleration"
+        : bd.eps != null
+          ? `EPS ${Math.round(bd.eps)}${bd.epsAccel ? " ▲ Accel" : ""}`
+          : "—",
+      pts: fmtSignedPts(bd.fundPts),
+      ptsTone: bd.fundPts > 0 ? "good" : bd.fundPts < 0 ? "bad" : "muted",
+      sub: bd.fundNote || "Awards +2 for EPS ≥ 80 (+4 if accelerating) · −3 for 2-quarter EPS deceleration",
     },
     {
       id: "zvr",
@@ -344,17 +269,22 @@ export default function WhyScoredPopover({
     },
     {
       id: "fuel",
-      label: "Insider / Inst / Short Fuel",
-      status: (bd.alpha.instPts + bd.alpha.squeezePts) > 0 ? "pass" : "neutral",
+      label: "Insider / Inst / UDV / Short Fuel",
+      status: (bd.alpha.instPts + bd.alpha.squeezePts) > 0 ? "pass" : bd.alpha.instDist ? "fail" : "neutral",
       value: [
         insiderCluster ? "Insider Cluster Buy" : null,
-        instNet != null ? `Inst ${fmtPct(instNet, 1)}` : null,
+        instNet != null ? `13F ${fmtPct(instNet, 1)}` : null,
+        (row.udv20 ?? stock?.udv20) != null ? `UDV ${(row.udv20 ?? stock?.udv20).toFixed(2)}×` : null,
         shortFloat != null ? `SI ${shortFloat.toFixed(1)}%` : null,
       ].filter(Boolean).join(" · ") || "No flow / squeeze trigger",
       pts: fmtSignedPts(bd.alpha.instPts + bd.alpha.squeezePts),
-      ptsTone: (bd.alpha.instPts + bd.alpha.squeezePts) > 0 ? "good" : "muted",
+      ptsTone: (bd.alpha.instPts + bd.alpha.squeezePts) > 0 ? "good" : (bd.alpha.instPts + bd.alpha.squeezePts) < 0 ? "bad" : "muted",
       sub: [
-        bd.alpha.instPts > 0 ? `Accumulation +${bd.alpha.instPts}` : "Inst ≥ +5% or insider cluster (+3)",
+        bd.alpha.instPts > 0
+          ? `Accumulation +${bd.alpha.instPts}`
+          : bd.alpha.instDist
+            ? "Distribution −4 (13F ≤ −5% or UDV ≤ 0.72×)"
+            : "13F ≥ +5% / Insider (+3) · UDV ≥ 1.5× (+2) · Distrib (−4)",
         bd.alpha.squeezePts > 0 ? `Squeeze +${bd.alpha.squeezePts}` : "SI ≥ 10% on ZVR ≥ 2.0x BO (+3)",
       ].join(" · "),
     },
@@ -369,18 +299,18 @@ export default function WhyScoredPopover({
     },
     {
       id: "penalties",
-      label: "Gap-Fade / Squat Penalty",
+      label: "Quality & Tape Penalties",
       status: bd.penalties.length > 0 ? "fail" : "pass",
       value: bd.penalties.length > 0
         ? bd.penalties.map((p) => p.label).join(" + ")
-        : "Clean Intraday Hold",
+        : "Clean Leadership Hold",
       pts: bd.penalties.length > 0
         ? fmtSignedPts(bd.penalties.reduce((sum, p) => sum + p.delta, 0))
         : "0",
       ptsTone: bd.penalties.length > 0 ? "bad" : "good",
       sub: bd.penalties.length > 0
         ? bd.penalties.map((p) => p.detail).join(" · ")
-        : "No gap-fade (Opn < −1%), no squat (CR < 40%), not red on day",
+        : "Above 50d SMA, within 25% of 52wH, RS ≥ 65, no squat or gap-fade",
     },
   ];
 

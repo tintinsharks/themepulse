@@ -8,6 +8,7 @@ import {
   stockThrust,
 } from "./math.js";
 import { filterRecentHeadlines } from "./briefLive.js";
+import { resolveGroupScoreOpts } from "./oneilMath.js";
 
 export const GOTO_STORAGE_KEY = "tp-brief-goto-preset-v2";
 
@@ -239,7 +240,8 @@ export function buildGoToBriefingAnalysis({
   const graded = matched
     .map((r) => {
       const clusterCount = r.theme ? (greenThemeCounts.get(r.theme) || 0) : 0;
-      const ap = scoreAPlusSetup(r, { themeClusterCount: clusterCount });
+      const grpOpts = resolveGroupScoreOpts(r.ticker, { stockMap, layerObj: tickerLayer?.[r.ticker] });
+      const ap = scoreAPlusSetup(r, { themeClusterCount: clusterCount, ...grpOpts });
       const thrust = stockThrust(r.chg, r.zvr, r.adr);
       const freshNews = getFreshHeadlinesFor(r.ticker, r, headlines, now);
       return {
