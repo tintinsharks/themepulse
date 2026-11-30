@@ -23,6 +23,8 @@ import {
   sessionElapsedFrac,
 } from "../lead/math.js";
 import { analyze30mPivot } from "../lead/pivot30mMath.js";
+import { extract13fMetrics, format13fShares } from "../lead/inst13fMath.js";
+import { extractOneilProfile, getCachedOneilIndex } from "../lead/oneilMath.js";
 import { ErrorBoundary } from "./ErrorBoundary.jsx";
 import { DailyChartSVG } from "./DailyChartSVG.jsx";
 import { EarningsBox } from "./EarningsBox.jsx";
@@ -1588,6 +1590,165 @@ export function ChartPanelInline({
               })()}
             </>
           )}
+          {(() => {
+                const inst = extract13fMetrics(stockInfo);
+                if (!inst) return null;
+                const netColor = inst.netPct == null
+                  ? ARIA.textMuted
+                  : inst.netPct > 0
+                    ? ARIA.green
+                    : inst.netPct < 0
+                      ? ARIA.red
+                      : ARIA.textDim;
+                const strongNet = inst.netPct != null && Math.abs(inst.netPct) >= 5;
+                const tip13f = [
+                  inst.netPct != null ? `13F ${inst.quarter || ""} Net % Change: ${inst.netPct > 0 ? "+" : ""}${inst.netPct.toFixed(2)}%` : null,
+                  inst.netShares != null ? `Net Shares: ${format13fShares(inst.netShares)}` : null,
+                  inst.top10Pct != null ? `Top-10 Concentration: ${inst.top10Pct.toFixed(1)}%` : null,
+                  inst.transPct != null ? `Inst Trans: ${inst.transPct > 0 ? "+" : ""}${inst.transPct.toFixed(1)}%` : null,
+                  inst.filingDate ? `Latest Filing: ${inst.filingDate}` : null,
+                ].filter(Boolean).join(" · ");
+                return (
+                  <div style={{ display: "flex", gap: 10, fontSize: 10, fontFamily: MONO, margin: "0 0 5px", flexWrap: "wrap", alignItems: "center" }}>
+                    {inst.netPct != null && (
+                      <span title={tip13f}>
+                        <span style={{ color: ARIA.textMuted }}>13F </span>
+                        <span
+                          style={{
+                            color: netColor,
+                            fontWeight: 800,
+                            padding: strongNet ? "0 4px" : 0,
+                            borderRadius: 3,
+                            background: strongNet ? `${netColor}1f` : "transparent",
+                            border: strongNet ? `1px solid ${netColor}55` : "none",
+                          }}
+                        >
+                          {inst.netPct > 0 ? "+" : ""}{inst.netPct.toFixed(1)}%
+                        </span>
+                        {inst.quarter && <span style={{ color: ARIA.textMuted, fontSize: 9 }}> ({inst.quarter})</span>}
+                      </span>
+                    )}
+                    {inst.holders != null && (
+                      <span title={`${inst.holders.toLocaleString()} institutional funds holding${inst.newHolders > 0 ? ` · ${inst.newHolders} brand-new positions this quarter` : ""}`}>
+                        <span style={{ color: ARIA.textMuted }}>Funds </span>
+                        <span style={{ color: ARIA.textDim, fontWeight: 600 }}>{inst.holders.toLocaleString()}</span>
+                        {inst.newHolders > 0 && (
+                          <span style={{ color: ARIA.green, fontWeight: 700 }}> (+{inst.newHolders})</span>
+                        )}
+                      </span>
+                    )}
+                    {inst.ownPct != null && (
+                      <span title={`Institutional ownership: ${inst.ownPct.toFixed(1)}%${inst.transPct != null ? ` · Inst Trans: ${inst.transPct > 0 ? "+" : ""}${inst.transPct.toFixed(1)}%` : ""}`}>
+                        <span style={{ color: ARIA.textMuted }}>Inst </span>
+                        <span style={{ color: ARIA.textDim, fontWeight: 600 }}>{inst.ownPct.toFixed(1)}%</span>
+                      </span>
+                    )}
+                    {inst.udv20 != null && (
+                      <span title="20-day Up/Down volume ratio (≥1.4 = tape accumulation, ≤0.7 = distribution)">
+                        <span style={{ color: ARIA.textMuted }}>UDV </span>
+                        <span style={{ color: inst.udv20 >= 1.4 ? ARIA.green : inst.udv20 <= 0.7 ? ARIA.red : ARIA.textDim, fontWeight: inst.udv20 >= 1.4 || inst.udv20 <= 0.7 ? 700 : 600 }}>
+                          {inst.udv20.toFixed(2)}×
+                        </span>
+                      </span>
+                    )}
+                    {inst.pp30 > 0 && (
+                      <span title={`${inst.pp30} Pocket Pivots in last 30 sessions`}>
+                        <span style={{ color: ARIA.textMuted }}>PP </span>
+                        <span style={{ color: inst.pp30 >= 2 ? ARIA.green : ARIA.textDim, fontWeight: 700 }}>{inst.pp30}</span>
+                      </span>
+                    )}
+                    {inst.insiderCluster && (
+                      <span
+                        title={`Form 4 Insider Cluster Buy (${inst.insiderBuyers ?? "multi"} buyers in 90d${inst.insiderBuyUsd ? ` · $${Math.round(inst.insiderBuyUsd / 1e3).toLocaleString()}K` : ""})`}
+                        style={{
+                          fontSize: 9,
+                          fontWeight: 800,
+                          padding: "0 4px",
+                          borderRadius: 3,
+                          color: ARIA.cyan || "#22d3ee",
+                          background: `${ARIA.cyan || "#22d3ee"}1a`,
+                          border: `1px solid ${ARIA.cyan || "#22d3ee"}55`,
+                        }}
+                      >
+                        INSIDER CLUSTER
+                      </span>
+                    )}
+                  </div>
+                );
+              })()}
+              {(() => {
+                const oneilIx = getCachedOneilIndex(stockMap);
+                const op = extractOneilProfile(stockInfo, oneilIx, liveQuote);
+                if (!op) return null;
+                const stageClr = op.stage === "1B" ? ARIA.green : op.stage === "2B" ? (ARIA.cyan || "#38bdf8") : op.stage === "3B" ? "#fbbf24" : ARIA.red;
+                return (
+                  <div style={{ display: "flex", gap: 9, fontSize: 10, fontFamily: MONO, margin: "0 0 5px", flexWrap: "wrap", alignItems: "center" }}>
+                    {op.epsRank != null && (
+                      <span title={`O'Neil cross-sectional EPS Rank (1–99)${op.epsYoy != null ? ` · Cur Q EPS YoY ${op.epsYoy > 0 ? "+" : ""}${Math.round(op.epsYoy)}%` : ""}${op.roePct != null ? ` · ROE ${Math.round(op.roePct)}%` : ""}`}>
+                        <span style={{ color: ARIA.textMuted }}>EPS Rk </span>
+                        <span style={{ color: op.epsRank >= 80 ? ARIA.green : ARIA.textDim, fontWeight: 700 }}>{op.epsRank}</span>
+                        {op.isAccelerating && <span style={{ color: ARIA.green, marginLeft: 1 }}>▲</span>}
+                      </span>
+                    )}
+                    {op.stabRank != null && (
+                      <span title="5-Year Earnings Stability Rank (1–99; lower = steadier, <25 ideal per O'Neil Ch. 2)">
+                        <span style={{ color: ARIA.textMuted }}>Stab </span>
+                        <span style={{ color: op.stabRank <= 25 ? ARIA.green : op.stabRank >= 70 ? "#fbbf24" : ARIA.textDim, fontWeight: op.stabRank <= 25 ? 700 : 600 }}>
+                          {op.stabRank}
+                        </span>
+                      </span>
+                    )}
+                    <span title={`Estimated O'Neil Base Stage (${op.isEarlyStage ? "Early-stage constructive" : "Late-stage caution"})`}>
+                      <span style={{ color: ARIA.textMuted }}>Stage </span>
+                      <span style={{ color: stageClr, fontWeight: 800 }}>{op.stage}</span>
+                    </span>
+                    {op.rankInGroup != null && op.groupRank != null && (
+                      <span title={`${op.group}: #${op.rankInGroup} of ${op.memberCount} peers by EPS+RS · Industry Group Rank ${op.groupRank}/99`}>
+                        <span style={{ color: ARIA.textMuted }}>Grp </span>
+                        <span style={{ color: op.rankInGroup <= 3 && op.groupRank >= 75 ? ARIA.green : ARIA.textDim, fontWeight: 700 }}>
+                          #{op.rankInGroup}/{op.memberCount} (R{op.groupRank})
+                        </span>
+                      </span>
+                    )}
+                    {op.ipoAgeLabel && (
+                      <span
+                        title="O'Neil 'New America' young IPO (3m–3y)"
+                        style={{ fontSize: 9, fontWeight: 800, padding: "0 4px", borderRadius: 3, color: ARIA.cyan || "#38bdf8", background: `${ARIA.cyan || "#38bdf8"}1a`, border: `1px solid ${ARIA.cyan || "#38bdf8"}55` }}
+                      >
+                        IPO {op.ipoAgeLabel}
+                      </span>
+                    )}
+                    {op.baseOnBase && (
+                      <span
+                        title="O'Neil Ch. 15: Base-on-Top-of-a-Base coiled spring"
+                        style={{ fontSize: 9, fontWeight: 800, padding: "0 4px", borderRadius: 3, color: ARIA.cyan || "#38bdf8", background: `${ARIA.cyan || "#38bdf8"}1a`, border: `1px solid ${ARIA.cyan || "#38bdf8"}55` }}
+                      >
+                        BASE-ON-BASE
+                      </span>
+                    )}
+                    {op.washOverWarning && (
+                      <span
+                        title="O'Neil Ch. 18 Wash-Over Warning: top leader in this industry group is cracking"
+                        style={{ fontSize: 9, fontWeight: 800, padding: "0 4px", borderRadius: 3, color: "#fbbf24", background: "#fbbf241f", border: "1px solid #fbbf2466" }}
+                      >
+                        ⚠ WASH-OVER
+                      </span>
+                    )}
+                    {op.sellFlags.slice(0, 2).map((f) => {
+                      const fc = f.tone === "red" ? ARIA.red : f.tone === "amber" ? "#fbbf24" : ARIA.green;
+                      return (
+                        <span
+                          key={f.code}
+                          title={f.tip}
+                          style={{ fontSize: 9, fontWeight: 800, padding: "0 4px", borderRadius: 3, color: fc, background: `${fc}1f`, border: `1px solid ${fc}55` }}
+                        >
+                          {f.code}
+                        </span>
+                      );
+                    })}
+                  </div>
+                );
+              })()}
           {description
             ? <div style={{ fontSize: 10.5, color: "#6a6a7a", lineHeight: 1.4 }}>{description}</div>
             : <div style={{ fontSize: 10, color: "#4a4a5a", fontStyle: "italic" }}>No description available.</div>}

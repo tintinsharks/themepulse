@@ -38,6 +38,18 @@ import {
   evaluatePegDeFlags,
 } from "./epBguMath.js";
 import { computeIntradayRsImpulse } from "./patternMath.js";
+import { build13fRows, format13fShares } from "./inst13fMath.js";
+import {
+  ONEIL_MODES,
+  buildBaseQualityRows,
+  buildCanslimRows,
+  buildGroupLeadersRows,
+  buildNewIpoRows,
+  buildOneilUniverseIndex,
+  buildSupplyDemandRows,
+  buildVolRiseRows,
+} from "./oneilMath.js";
+import OneilScannerView from "./OneilScannerView.jsx";
 
 // ── Scanner: Elite RS + 30m Pivot + EP/BGU + preset momentum & Stockbee scans
 const PIVOT30_SCAN = "pivot30";
@@ -62,7 +74,17 @@ const EP_ACCENT = "#f59e0b";
 const EP_NOTE =
   "Episodic Pivot (EP) / Buyable Gap-Up (BGU) & Post-Earnings Gap (PEG / DE) Flags · O'Neil / Morales-Kacher / Qullamaggie · click any Day-0 row to plot its LOD hard stop";
 
-const VALID_SCANS = new Set([...ALL_SCANS.map(([k]) => k), PIVOT30_SCAN, EP_SCAN]);
+const INST13F_SCAN = "inst13f";
+const INST13F_ACCENT = "#a78bfa";
+const INST13F_NOTE =
+  "SEC 13F Institutional Accumulation & Distribution — ranked by QoQ 13F Net % share change (up or down) with UDV20 & Pocket Pivot tape confirmation";
+
+const ONEIL_SCAN = "oneil";
+const ONEIL_ACCENT = "#f59e0b";
+const VALID_ONEIL_MODES = new Set(ONEIL_MODES.map(([k]) => k));
+const ONEIL_MODE_NOTES = Object.fromEntries(ONEIL_MODES.map(([k, , tip]) => [k, tip]));
+
+const VALID_SCANS = new Set([...ALL_SCANS.map(([k]) => k), PIVOT30_SCAN, EP_SCAN, INST13F_SCAN, ONEIL_SCAN]);
 const ELITE_IDS = new Set(ELITE_RS_SCANS.map(([k]) => k));
 
 function normTicker(x) {
@@ -71,7 +93,8 @@ function normTicker(x) {
 }
 
 function defaultSortFor(k) {
-  if (k === PIVOT30_SCAN || k === EP_SCAN) return { k: "score", d: -1 };
+  if (k === PIVOT30_SCAN || k === EP_SCAN || k === ONEIL_SCAN) return { k: "score", d: -1 };
+  if (k === INST13F_SCAN) return { k: "netPct", d: -1 };
   if (k === "s20") return { k: "ago", d: 1 };
   return { k: "thrust", d: -1 };
 }
@@ -212,6 +235,38 @@ function ScannerPanel({
   // EP / BGU tab state ("live" | "peg" | null = auto-pick live if active else peg)
   const [epModeChoice, setEpModeChoice] = useState(null);
   const [epDeOnly, setEpDeOnly] = useState(false);
+
+  // 13F Net % tab state ("up" | "down" | "all", plus RS 80+ leaders filter)
+  const [instDir, setInstDir] = useState("up");
+  const [instLeadersOnly, setInstLeadersOnly] = useState(true);
+  const switchInstDir = (nextDir) => {
+    setInstDir(nextDir);
+    setSort({ k: "netPct", d: nextDir === "down" ? 1 : -1 });
+  };
+
+  // O'Neil CAN SLIM 6-mode tab state
+  const [oneilMode, setOneilMode] = useState(() => {
+    try {
+      const saved = localStorage.getItem("tp-oneil-mode");
+      if (VALID_ONEIL_MODES.has(saved)) return saved;
+    } catch { /* ignore */ }
+    return "canslim";
+  });
+  const [oneilOpts, setOneilOpts] = useState({
+    hideDecel: true,
+    requireAccel: false,
+    requireRoe17: false,
+    excludeOverowned: true,
+    baseOnBaseOnly: false,
+    newHighOnly: false,
+  });
+  const switchOneilMode = (nextMode) => {
+    setOneilMode(nextMode);
+    try { localStorage.setItem("tp-oneil-mode", nextMode); } catch { /* ignore */ }
+    if (nextMode === "groups") setSort({ k: "groupRank", d: -1 });
+    else if (nextMode === "volrise") setSort({ k: "volPctRise", d: -1 });
+    else setSort({ k: "score", d: -1 });
+  };
 
   // Power filters (inside existing filter strip — zero extra rows)
   const [searchQuery, setSearchQuery] = useState("");
@@ -518,9 +573,68 @@ function ScannerPanel({
 
   // Quote all hits for active scan + widened live candidate nets for all 5 Elite RS scans
   // (plus antic/hot) so names crossing 50d/8w/20EMA or rallying into 52wH bands enter live every 60s.
+  const inst13f = useMemo(
+    () => build13fRows(Object.values(stockMap || {}), {
+      direction: instDir,
+      leadersOnly: instLeadersOnly,
+      predicate: passesFilters,
+    }),
+    [stockMap, instDir, instLeadersOnly, passesFilters]
+  );
+
+  // Cross-sectional O'Neil universe index (EPS Rank, 5Y Stability Rank, Leading Industries)
+  const oneilIndex = useMemo(
+    () => buildOneilUniverseIndex(Object.values(stockMap || {})),
+    [stockMap]
+  );
+
+  // Pre-pass across all 6 O'Neil screens (powers live pill counts & live-quote candidate net)
+  const oneilPre = useMemo(() => {
+    const stocks = Object.values(stockMap || {});
+    const common = { index: oneilIndex, predicate: passesFilters };
+    const canslim = buildCanslimRows(stocks, {
+      ...common,
+      hideDecel: oneilOpts.hideDecel,
+      requireAccel: oneilOpts.requireAccel,
+      requireRoe17: oneilOpts.requireRoe17,
+    });
+    const ipo = buildNewIpoRows(stocks, common);
+    const supply = buildSupplyDemandRows(stocks, {
+      ...common,
+      excludeOverowned: oneilOpts.excludeOverowned,
+    });
+    const groups = buildGroupLeadersRows(stocks, common);
+    const bases = buildBaseQualityRows(stocks, {
+      ...common,
+      baseOnBaseOnly: oneilOpts.baseOnBaseOnly,
+    });
+    const volrise = buildVolRiseRows(stocks, {
+      ...common,
+      newHighOnly: oneilOpts.newHighOnly,
+    });
+    return {
+      canslim,
+      ipo,
+      supply,
+      groups,
+      bases,
+      volrise,
+      counts: {
+        canslim: canslim.rows.length,
+        ipo: ipo.rows.length,
+        supply: supply.rows.length,
+        groups: groups.rows.length,
+        bases: bases.rows.length,
+        volrise: volrise.rows.length,
+      },
+    };
+  }, [stockMap, oneilIndex, passesFilters, oneilOpts]);
+
   const live = useMemo(() => {
     if (scan === PIVOT30_SCAN) return pivotCandidates;
     if (scan === EP_SCAN) return epCandidates;
+    if (scan === INST13F_SCAN) return inst13f.rows.slice(0, 80).map((r) => r.ticker);
+    if (scan === ONEIL_SCAN) return (oneilPre[oneilMode]?.rows || []).slice(0, 80).map((r) => r.t);
     const set = new Set();
     for (const [t, h] of Object.entries(pre)) {
       if (h[scan]) { set.add(t); continue; }
@@ -546,7 +660,7 @@ function ScannerPanel({
       ) set.add(t);
     }
     return [...set];
-  }, [pre, scan, stockMap, pivotCandidates, epCandidates]);
+  }, [pre, scan, stockMap, pivotCandidates, epCandidates, inst13f.rows, oneilPre, oneilMode]);
 
   const { quotes, at } = useScanQuotes(live, true);
 
@@ -565,7 +679,7 @@ function ScannerPanel({
   }, [pre, quotes, stockMap, profiles, passesFilters]);
 
   const rows = useMemo(() => {
-    if (scan === PIVOT30_SCAN || scan === EP_SCAN) return [];
+    if (scan === PIVOT30_SCAN || scan === EP_SCAN || scan === INST13F_SCAN || scan === ONEIL_SCAN) return [];
     const out = [];
     Object.values(stockMap || {}).forEach((s) => {
       if (!passesFilters(s)) return;
@@ -843,9 +957,119 @@ function ScannerPanel({
     return base.filter((r) => matchesSearchAndLayer(r.t, r.layer));
   }, [scan, epMode, epLiveRows, epPegRows, epDeOnly, normQuery, layerFilter, matchesSearchAndLayer]);
 
+  const instDisplayRows = useMemo(() => {
+    if (scan !== INST13F_SCAN) return [];
+    const out = [];
+    for (const r of inst13f.rows) {
+      const s = r.stock;
+      const q = quotes.get(r.ticker);
+      const L = tickerLayer?.[r.ticker];
+      const rowLayer = L?.name || s.industry || "";
+      if (!matchesSearchAndLayer(r.ticker, rowLayer)) continue;
+      const chg = q?.change ?? s.change_pct ?? null;
+      const px = q?.rthPrice ?? q?.price ?? s.close ?? s.price ?? null;
+      out.push({
+        t: r.ticker,
+        s,
+        px,
+        chg,
+        netPct: r.netPct,
+        netShares: r.netShares,
+        holders: r.holders,
+        newHolders: r.newHolders,
+        ownPct: r.ownPct,
+        transPct: r.transPct,
+        top10Pct: r.top10Pct,
+        quarter: r.quarter,
+        filingDate: r.filingDate,
+        udv20: r.udv20,
+        pp30: r.pp30,
+        insiderCluster: r.insiderCluster,
+        tone: r.tone,
+        rs: s.rs_rank ?? null,
+        eps: s.eps_rating ?? null,
+        layer: rowLayer,
+        layerSt: L?.st || null,
+      });
+    }
+    const { k, d } = sort;
+    out.sort((a, b) => {
+      if (k === "t" || k === "layer") {
+        const av = a[k] || "";
+        const bv = b[k] || "";
+        return av.localeCompare(bv) * d || a.t.localeCompare(b.t);
+      }
+      const x = a[k];
+      const y = b[k];
+      if (x == null && y == null) return a.t.localeCompare(b.t);
+      if (x == null) return 1;
+      if (y == null) return -1;
+      return (x - y) * d || (b.rs ?? 0) - (a.rs ?? 0) || a.t.localeCompare(b.t);
+    });
+    return out;
+  }, [scan, inst13f.rows, quotes, tickerLayer, matchesSearchAndLayer, sort]);
+
+  const oneilDisplayRows = useMemo(() => {
+    if (scan !== ONEIL_SCAN) return [];
+    const baseRows = oneilMode === "volrise"
+      ? buildVolRiseRows(Object.values(stockMap || {}), {
+          index: oneilIndex,
+          quotes,
+          rvolFn: (s, q) => zvrFor(s, q, profiles),
+          predicate: passesFilters,
+          newHighOnly: oneilOpts.newHighOnly,
+        }).rows
+      : (oneilPre[oneilMode]?.rows || []);
+
+    const out = [];
+    for (const r of baseRows) {
+      const s = r.stock;
+      const q = quotes.get(r.t);
+      const L = tickerLayer?.[r.t];
+      const rowLayer = L?.name || s?.industry || r.group || "";
+      if (!matchesSearchAndLayer(r.t, rowLayer)) continue;
+      const px = q?.rthPrice ?? q?.price ?? r.px;
+      const chg = q?.change ?? (q?.previousClose && px ? (px / q.previousClose - 1) * 100 : r.chg);
+      out.push({
+        ...r,
+        px,
+        chg,
+        rsl: s ? rsLeads(s) : null,
+        layer: rowLayer,
+        layerSt: L?.st || null,
+      });
+    }
+
+    const { k, d } = sort;
+    out.sort((a, b) => {
+      if (k === "t" || k === "layer" || k === "group" || k === "stage") {
+        const av = String(a[k] || "");
+        const bv = String(b[k] || "");
+        return av.localeCompare(bv) * d || (b.score ?? 0) - (a.score ?? 0) || a.t.localeCompare(b.t);
+      }
+      const x = a[k];
+      const y = b[k];
+      if (x == null && y == null) return (b.score ?? 0) - (a.score ?? 0) || a.t.localeCompare(b.t);
+      if (x == null) return 1;
+      if (y == null) return -1;
+      return (x - y) * d || (b.score ?? 0) - (a.score ?? 0) || a.t.localeCompare(b.t);
+    });
+    return out;
+  }, [scan, oneilMode, oneilPre, oneilIndex, oneilOpts.newHighOnly, stockMap, quotes, profiles, passesFilters, tickerLayer, matchesSearchAndLayer, sort]);
+
   const copyTickers = useMemo(
-    () => (scan === PIVOT30_SCAN ? pivotDisplayRows : scan === EP_SCAN ? epDisplayRows : rows).map((r) => r.t),
-    [scan, pivotDisplayRows, epDisplayRows, rows]
+    () => (
+      scan === PIVOT30_SCAN
+        ? pivotDisplayRows
+        : scan === EP_SCAN
+          ? epDisplayRows
+          : scan === INST13F_SCAN
+            ? instDisplayRows
+            : scan === ONEIL_SCAN
+              ? oneilDisplayRows
+              : rows
+    ).map((r) => r.t),
+    [scan, pivotDisplayRows, epDisplayRows, instDisplayRows, oneilDisplayRows, rows]
   );
 
   const exportCsv = useCallback(() => {
@@ -1097,6 +1321,54 @@ function ScannerPanel({
             {epPillCount}
           </span>
         </button>
+        <button
+          key={INST13F_SCAN}
+          type="button"
+          onClick={() => pick(INST13F_SCAN)}
+          title={INST13F_NOTE}
+          style={{
+            background: scan === INST13F_SCAN ? `${INST13F_ACCENT}20` : "transparent",
+            border: `1px solid ${scan === INST13F_SCAN ? INST13F_ACCENT : A.border}`,
+            color: scan === INST13F_SCAN ? INST13F_ACCENT : A.textDim,
+            borderRadius: 14,
+            padding: "3px 10px",
+            fontSize: 11,
+            fontWeight: scan === INST13F_SCAN ? 700 : 600,
+            cursor: "pointer",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 5,
+          }}
+        >
+          <span>13F Net %</span>
+          <span style={{ color: scan === INST13F_SCAN ? INST13F_ACCENT : A.textMuted, fontFamily: MONO, fontSize: 10.5, fontWeight: 500 }}>
+            {inst13f.counts.up}↑·{inst13f.counts.down}↓
+          </span>
+        </button>
+        <button
+          key={ONEIL_SCAN}
+          type="button"
+          onClick={() => pick(ONEIL_SCAN)}
+          title="O'Neil CAN SLIM Suite: C+A Leaders, New IPOs, S·Supply, Top-3 Groups, 1B/2B Bases & Vol % Rise"
+          style={{
+            background: scan === ONEIL_SCAN ? `${ONEIL_ACCENT}20` : "transparent",
+            border: `1px solid ${scan === ONEIL_SCAN ? ONEIL_ACCENT : A.border}`,
+            color: scan === ONEIL_SCAN ? ONEIL_ACCENT : A.textDim,
+            borderRadius: 14,
+            padding: "3px 10px",
+            fontSize: 11,
+            fontWeight: scan === ONEIL_SCAN ? 700 : 600,
+            cursor: "pointer",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 5,
+          }}
+        >
+          <span>O&apos;Neil CAN SLIM</span>
+          <span style={{ color: scan === ONEIL_SCAN ? ONEIL_ACCENT : A.textMuted, fontFamily: MONO, fontSize: 10.5, fontWeight: 500 }}>
+            {oneilPre.counts[oneilMode] ?? oneilPre.counts.canslim}
+          </span>
+        </button>
       </div>
 
       {/* Row 2: Classic Momentum & Stockbee Scans */}
@@ -1126,7 +1398,15 @@ function ScannerPanel({
       {/* Filter & Description Strip */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8, marginBottom: 8, paddingBottom: 7, borderBottom: `1px solid ${A.border}` }}>
         <div style={{ fontSize: 10.5, color: A.textMuted, flex: "1 1 260px" }}>
-          {scan === PIVOT30_SCAN ? PIVOT30_NOTE : scan === EP_SCAN ? EP_NOTE : SCAN_NOTES[scan]}
+          {scan === PIVOT30_SCAN
+            ? PIVOT30_NOTE
+            : scan === EP_SCAN
+              ? EP_NOTE
+              : scan === INST13F_SCAN
+                ? `${INST13F_NOTE}${inst13f.quarter ? ` · ${inst13f.quarter}` : ""}`
+                : scan === ONEIL_SCAN
+                  ? `O'Neil · ${ONEIL_MODE_NOTES[oneilMode] || "CAN SLIM Stock Surfacing"}`
+                  : SCAN_NOTES[scan]}
           {" "}· <span style={{ color: "#fbbf24" }}>●</span> Elite RS (≥95)
           {" "}· <span style={{ color: A.blue || "#3b82f6" }}>●</span> RS line new 52w high before price
         </div>
@@ -1884,6 +2164,197 @@ function ScannerPanel({
             </table>
           </div>
         )
+      ) : scan === INST13F_SCAN ? (
+        <div>
+          <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", marginBottom: 8 }}>
+            {[
+              ["up", "▲ Accumulating (Up)", inst13f.counts.up, A.green],
+              ["down", "▼ Distributing (Down)", inst13f.counts.down, A.red],
+              ["all", "All 13F", inst13f.counts.all, INST13F_ACCENT],
+            ].map(([k, label, cnt, accent]) => {
+              const active = instDir === k;
+              return (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => switchInstDir(k)}
+                  style={{
+                    background: active ? `${accent}1f` : "transparent",
+                    border: `1px solid ${active ? accent : A.border}`,
+                    color: active ? accent : A.textDim,
+                    borderRadius: 6,
+                    padding: "3px 9px",
+                    fontSize: 11,
+                    fontWeight: active ? 700 : 600,
+                    cursor: "pointer",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 5,
+                  }}
+                >
+                  <span>{label}</span>
+                  <span style={{ fontFamily: MONO, fontSize: 10, opacity: 0.85 }}>{cnt}</span>
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              onClick={() => setInstLeadersOnly((v) => !v)}
+              title="Filter to liquid leaders (RS ≥ 80, price ≥ $5, ADV ≥ $10M)"
+              style={{
+                background: instLeadersOnly ? `${A.cyan || "#38bdf8"}1f` : "transparent",
+                border: `1px solid ${instLeadersOnly ? (A.cyan || "#38bdf8") : A.border}`,
+                color: instLeadersOnly ? (A.cyan || "#38bdf8") : A.textMuted,
+                borderRadius: 6,
+                padding: "3px 9px",
+                fontSize: 10.5,
+                fontFamily: MONO,
+                fontWeight: instLeadersOnly ? 700 : 600,
+                cursor: "pointer",
+              }}
+            >
+              {instLeadersOnly ? "✓ RS 80+ Leaders" : "RS 80+ Leaders"}
+            </button>
+            {inst13f.quarter && (
+              <span style={{ marginLeft: "auto", fontSize: 10, fontFamily: MONO, color: A.textMuted }}>
+                13F Quarter: {inst13f.quarter}
+              </span>
+            )}
+          </div>
+          {!instDisplayRows.length ? (
+            <div style={{ fontSize: 11, color: A.textMuted, padding: "8px 2px" }}>
+              No 13F tickers match these filters{instLeadersOnly ? " — try turning off RS 80+ Leaders to see all 761 filings." : "."}
+            </div>
+          ) : (
+            <div style={{ overflowX: "auto", maxHeight: "calc(100vh - 290px)", overflowY: "auto" }}>
+              <table style={{ width: "100%", borderCollapse: "collapse" }}>
+                <thead style={{ position: "sticky", top: 0, background: A.bgCard, zIndex: 1 }}>
+                  <tr>
+                    {col("t", "Ticker", "Sort by ticker", "left")}
+                    {col("netPct", "13F Net %", "QoQ net % change in total institutional shares held (13F filings)")}
+                    {col("netShares", "Net Sh", "QoQ net institutional shares added or sold")}
+                    {col("holders", "Funds (+New)", "Total 13F funds holding (+ new funds initiating this quarter)")}
+                    {col("ownPct", "Inst%", "Total institutional ownership %")}
+                    {col("udv20", "UDV 20d", "20-day Up/Down volume ratio (≥1.4 confirms live tape accumulation)")}
+                    {col("pp30", "PP30", "Pocket Pivots in last 30 sessions")}
+                    {col("rs", "RS")}
+                    {col("chg", "Chg%")}
+                    {col("layer", "Layer", "Sort by layer", "left")}
+                  </tr>
+                </thead>
+                <tbody>
+                  {instDisplayRows.map((r) => {
+                    const on = chartTicker === r.t;
+                    const isStrongUp = r.netPct >= 5;
+                    const isStrongDn = r.netPct <= -5;
+                    const netColor = r.netPct > 0 ? A.green : r.netPct < 0 ? A.red : A.textMuted;
+                    const netTip = [
+                      `13F ${r.quarter || ""}: ${r.netPct > 0 ? "+" : ""}${r.netPct.toFixed(2)}% net share change`,
+                      r.netShares != null ? `Net shares: ${format13fShares(r.netShares)}` : null,
+                      r.top10Pct != null ? `Top-10 concentration: ${r.top10Pct.toFixed(1)}%` : null,
+                      r.transPct != null ? `Inst Trans: ${r.transPct > 0 ? "+" : ""}${r.transPct.toFixed(1)}%` : null,
+                      r.filingDate ? `Latest filing: ${r.filingDate}` : null,
+                    ].filter(Boolean).join(" · ");
+                    return (
+                      <tr
+                        key={r.t}
+                        data-nav={r.t}
+                        className={on ? "tp-click-row tp-row-active" : "tp-click-row"}
+                        onClick={() => onTicker(r.t)}
+                        style={{
+                          cursor: "pointer",
+                          background: on ? A.bgHover : "transparent",
+                          boxShadow: on ? `inset 2px 0 0 ${INST13F_ACCENT}` : "none",
+                        }}
+                      >
+                        <td style={std()}>
+                          <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
+                            <FlagButton t={r.t} A={A} />
+                            <WatchMiniBtn t={r.t} active={wlSet.has(r.t)} onToggle={toggleWatchlist} A={A} />
+                            <span style={{ color: on ? INST13F_ACCENT : A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span>
+                            <TierMark t={r.t} />
+                            <EarningsBadge s={stockMap?.[r.t]} />
+                            {r.insiderCluster && (
+                              <span
+                                title="Form 4 Insider Cluster Buy in last 90 days"
+                                style={{ marginLeft: 3, fontSize: 9, fontWeight: 800, fontFamily: MONO, color: A.cyan || "#22d3ee", border: `1px solid ${A.cyan || "#22d3ee"}66`, borderRadius: 3, padding: "0 3px" }}
+                              >
+                                INS
+                              </span>
+                            )}
+                          </div>
+                        </td>
+                        <td title={netTip} style={std("right", { fontFamily: MONO, whiteSpace: "nowrap" })}>
+                          <span
+                            style={{
+                              color: netColor,
+                              fontWeight: isStrongUp || isStrongDn ? 800 : 700,
+                              padding: isStrongUp || isStrongDn ? "1px 5px" : 0,
+                              borderRadius: 4,
+                              background: isStrongUp ? `${A.green}1c` : isStrongDn ? `${A.red}1c` : "transparent",
+                              border: isStrongUp ? `1px solid ${A.green}55` : isStrongDn ? `1px solid ${A.red}55` : "none",
+                            }}
+                          >
+                            {r.netPct > 0 ? "+" : ""}{r.netPct.toFixed(1)}%
+                          </span>
+                        </td>
+                        <td style={std("right", { fontFamily: MONO, color: netColor, whiteSpace: "nowrap" })}>
+                          {format13fShares(r.netShares)}
+                        </td>
+                        <td style={std("right", { fontFamily: MONO, color: A.textDim, whiteSpace: "nowrap" })}>
+                          {r.holders != null ? r.holders.toLocaleString() : "—"}
+                          {r.newHolders > 0 && (
+                            <span style={{ color: A.green, fontSize: 10, marginLeft: 3 }} title={`${r.newHolders} brand-new institutional funds initiated`}>
+                              (+{r.newHolders})
+                            </span>
+                          )}
+                        </td>
+                        <td style={std("right", { fontFamily: MONO, color: A.textDim, whiteSpace: "nowrap" })}>
+                          {r.ownPct != null ? `${r.ownPct.toFixed(1)}%` : "—"}
+                        </td>
+                        <td style={std("right", { fontFamily: MONO, fontWeight: (r.udv20 ?? 0) >= 1.4 || (r.udv20 ?? 9) <= 0.7 ? 700 : 400, color: r.udv20 == null ? A.textMuted : r.udv20 >= 1.4 ? A.green : r.udv20 <= 0.7 ? A.red : A.textDim, whiteSpace: "nowrap" })}>
+                          {r.udv20 != null ? `${r.udv20.toFixed(2)}×` : "—"}
+                        </td>
+                        <td style={std("right", { fontFamily: MONO, color: (r.pp30 ?? 0) >= 2 ? A.green : A.textMuted, fontWeight: (r.pp30 ?? 0) >= 2 ? 700 : 400 })}>
+                          {r.pp30 > 0 ? r.pp30 : "—"}
+                        </td>
+                        <td style={std("right", { fontFamily: MONO, fontWeight: 700, color: r.rs >= 90 ? A.green : r.rs >= 70 ? A.yellow : r.rs != null ? A.red : A.textMuted })}>
+                          {r.rs ?? "—"}
+                        </td>
+                        <td style={std("right", { fontFamily: MONO, color: pc(r.chg), fontWeight: 700, whiteSpace: "nowrap" })}>
+                          {pct(r.chg, 1)}
+                        </td>
+                        <td style={std("left", { fontSize: 10.5, maxWidth: 145, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" })}>
+                          <LayerLink r={r} A={A} onLayer={onLayer} />
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      ) : scan === ONEIL_SCAN ? (
+        <OneilScannerView
+          A={A}
+          mode={oneilMode}
+          onMode={switchOneilMode}
+          modeCounts={oneilPre.counts}
+          rows={oneilDisplayRows}
+          decelExcluded={oneilPre.canslim.decelExcluded}
+          washOverGroups={oneilPre.groups.washOverGroups}
+          opts={oneilOpts}
+          setOpts={setOneilOpts}
+          sort={sort}
+          onSort={(k) => setSort((p) => ({ k, d: p.k === k ? -p.d : (k === "t" || k === "layer" || k === "group" || k === "rankInGroup" || k === "stabRank" || k === "ageYears" ? 1 : -1) }))}
+          chartTicker={chartTicker}
+          onTicker={onTicker}
+          onLayer={onLayer}
+          stockMap={stockMap}
+          wlSet={wlSet}
+          onToggleWatch={toggleWatchlist}
+        />
       ) : !rows.length ? (
         <div style={{ fontSize: 11, color: A.textMuted, padding: "6px 2px" }}>No names pass right now.</div>
       ) : (

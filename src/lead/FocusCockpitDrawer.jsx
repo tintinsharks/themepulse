@@ -45,6 +45,10 @@ import {
   getFlagColor,
   summarizeFlagCounts,
 } from "./cockpitFlagsMath.js";
+import {
+  evaluateOneilSellSignals,
+  getCachedOneilIndex,
+} from "./oneilMath.js";
 
 function copyText(text, onDone) {
   if (!text) return;
@@ -191,6 +195,7 @@ function FocusTab({ A, stockMap, onTicker, chartTicker, active }) {
   );
 
   const rows = useMemo(() => {
+    const oneilIx = getCachedOneilIndex(stockMap);
     return (focus || []).map((t) => {
       const s = stockMap?.[t] || {};
       const q = quotes.get(t);
@@ -214,10 +219,12 @@ function FocusTab({ A, stockMap, onTicker, chartTicker, active }) {
             target2R: pos.target2R,
           })
         : "";
+      const oneil = s.ticker ? evaluateOneilSellSignals(s, q, oneilIx) : { flags: [], severity: "ok", hold8w: false };
       return {
         t, s, q, px, chg, zvr, rs, adr, lod, pos, plan,
         armed: alertsByTicker.get(t) || [],
         flagColor: getFlagColor(flags, t),
+        oneil,
       };
     });
   }, [focus, stockMap, quotes, profiles, riskUsd, alertsByTicker, flags]);
@@ -376,6 +383,29 @@ function FocusTab({ A, stockMap, onTicker, chartTicker, active }) {
                       <span style={{ color: A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span>
                       <TierMark t={r.t} />
                       <EarningsBadge s={r.s} />
+                      {r.oneil?.flags?.slice(0, 2).map((f) => {
+                        const fc = f.tone === "red" ? A.red : f.tone === "amber" ? "#fbbf24" : A.green;
+                        return (
+                          <span
+                            key={f.code}
+                            title={f.tip}
+                            style={{
+                              marginLeft: 4,
+                              padding: "0.5px 4px",
+                              borderRadius: 3,
+                              fontSize: 9,
+                              fontWeight: 800,
+                              fontFamily: MONO,
+                              color: fc,
+                              background: `${fc}1f`,
+                              border: `1px solid ${fc}55`,
+                              whiteSpace: "nowrap",
+                            }}
+                          >
+                            {f.code}
+                          </span>
+                        );
+                      })}
                     </td>
                     <td style={{ ...td(A, "right"), color: A.text, fontWeight: 600 }}>
                       {fmtPx(r.px)}
@@ -469,25 +499,105 @@ function FocusTab({ A, stockMap, onTicker, chartTicker, active }) {
   );
 }
 
-// ── Tab 2: Lists (Portfolio & Watchlist) ─────────────────────────────────────
+// ── Tab 2: Lists (Portfolio & Watchlist + O'Neil Sell-Rule & 8-Week Hold Monitor) ──
 function ListsTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer }) {
   const [portfolio, setPortfolio] = useLocalStorageList("themepulse-portfolio");
   const [watchlist, setWatchlist] = useLocalStorageList("themepulse-watchlist");
 
+  const oneilAlerts = useMemo(() => {
+    const oneilIx = getCachedOneilIndex(stockMap);
+    const out = [];
+    const seen = new Set();
+    const scanList = (list, bucket) => {
+      for (const raw of list || []) {
+        const t = String(raw || "").trim().toUpperCase();
+        if (!t || seen.has(t)) continue;
+        seen.add(t);
+        const s = stockMap?.[t];
+        if (!s) continue;
+        const res = evaluateOneilSellSignals(s, null, oneilIx);
+        if (res.flags.length > 0) {
+          out.push({ t, bucket, flags: res.flags, severity: res.severity });
+        }
+      }
+    };
+    scanList(portfolio, "PORT");
+    scanList(watchlist, "WATCH");
+    const ord = { danger: 3, warn: 2, hold: 1, ok: 0 };
+    out.sort((a, b) => (ord[b.severity] - ord[a.severity]) || (a.bucket === "PORT" ? -1 : 1) || a.t.localeCompare(b.t));
+    return out;
+  }, [portfolio, watchlist, stockMap]);
+
   return (
-    <WatchlistPortfolioTab
-      A={A}
-      stockMap={stockMap}
-      tickerLayer={tickerLayer}
-      onTicker={onTicker}
-      chartTicker={chartTicker}
-      onLayer={onLayer}
-      portfolio={portfolio}
-      setPortfolio={setPortfolio}
-      watchlist={watchlist}
-      setWatchlist={setWatchlist}
-      fullHeight
-    />
+    <div>
+      {oneilAlerts.length > 0 && (
+        <div
+          style={{
+            marginBottom: 10,
+            padding: "7px 9px",
+            borderRadius: 7,
+            background: A.bgRow,
+            border: `1px solid ${A.border}`,
+          }}
+        >
+          <div style={{ fontSize: 10, fontFamily: MONO, fontWeight: 800, color: "#fbbf24", letterSpacing: 0.4, marginBottom: 6 }}>
+            O&apos;NEIL SELL-RULE &amp; 8-WEEK HOLD MONITOR ({oneilAlerts.length})
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+            {oneilAlerts.map((item) => {
+              const f0 = item.flags[0];
+              const fc = f0.tone === "red" ? A.red : f0.tone === "amber" ? "#fbbf24" : A.green;
+              const isSel = chartTicker === item.t;
+              return (
+                <button
+                  key={item.t}
+                  type="button"
+                  onClick={() => onTicker?.(item.t)}
+                  title={item.flags.map((f) => `${f.code}: ${f.tip}`).join("\n")}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 5,
+                    padding: "2.5px 7px",
+                    borderRadius: 5,
+                    fontSize: 10.5,
+                    fontFamily: MONO,
+                    background: isSel ? `${fc}28` : `${fc}14`,
+                    border: `1px solid ${isSel ? fc : `${fc}55`}`,
+                    color: A.text,
+                    cursor: "pointer",
+                  }}
+                >
+                  <span style={{ fontSize: 8.5, color: A.textMuted, fontWeight: 700 }}>{item.bucket}</span>
+                  <span style={{ fontWeight: 800 }}>{item.t}</span>
+                  {item.flags.slice(0, 2).map((f) => {
+                    const c = f.tone === "red" ? A.red : f.tone === "amber" ? "#fbbf24" : A.green;
+                    return (
+                      <span key={f.code} style={{ color: c, fontWeight: 800, fontSize: 9.5 }}>
+                        {f.code}
+                      </span>
+                    );
+                  })}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+      <WatchlistPortfolioTab
+        A={A}
+        stockMap={stockMap}
+        tickerLayer={tickerLayer}
+        onTicker={onTicker}
+        chartTicker={chartTicker}
+        onLayer={onLayer}
+        portfolio={portfolio}
+        setPortfolio={setPortfolio}
+        watchlist={watchlist}
+        setWatchlist={setWatchlist}
+        fullHeight
+      />
+    </div>
   );
 }
 

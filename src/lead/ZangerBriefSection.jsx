@@ -33,6 +33,7 @@ import { useMarketQuality } from "../marketQualityStore.js";
 import { computeLivePortfolioPulse, filterRecentHeadlines } from "./briefLive.js";
 import { evalScanHits } from "./scannerMath.js";
 import { analyze30mPivot } from "./pivot30mMath.js";
+import { computeMarketTopGauge } from "./oneilMath.js";
 import BreakoutFollowThroughCard from "./BreakoutFollowThroughCard.jsx";
 import SignalAttributionCard from "./SignalAttributionCard.jsx";
 import MarketBreadthCard from "../components/MarketBreadthCard.jsx";
@@ -650,6 +651,10 @@ export default function ZangerBriefSection({
 
   const pfSet = useMemo(() => new Set(portfolio || []), [portfolio]);
   const wlSet = useMemo(() => new Set(watchlist || []), [watchlist]);
+  const oneilGauge = useMemo(
+    () => computeMarketTopGauge(Object.values(stockMap || {})),
+    [stockMap]
+  );
   const toggleList = (t, target) => {
     const setter = target === "pf" ? setPortfolio : setWatchlist;
     if (!setter) return;
@@ -1864,6 +1869,66 @@ export default function ZangerBriefSection({
             </span>
           </div>
         )}
+
+        {/* O'Neil Market-Top Defensive Rotation & "Turkeys Flying" Gauge */}
+        {oneilGauge && (() => {
+          const gauge = oneilGauge;
+          const gColor = gauge.status === "WARNING" ? A.red : gauge.status === "CAUTION" ? "#fbbf24" : A.green;
+          const gTip = gauge.signals.length
+            ? `O'Neil Market-Top Tape Signals: ${gauge.signals.join(" · ")}${gauge.churningLeaders.length ? ` · Churning RS90+: ${gauge.churningLeaders.join(", ")}` : ""}`
+            : "O'Neil Market-Top Tape Check: Growth outperforming Defensives, leaders acting constructively";
+          return (
+            <div
+              title={gTip}
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                gap: 8,
+                fontSize: 10.5,
+                fontFamily: MONO,
+                padding: "4px 8px",
+                marginBottom: 6,
+                borderRadius: 6,
+                background: `${gColor}12`,
+                border: `1px solid ${gColor}44`,
+                color: A.textDim,
+              }}
+            >
+              <span style={{ color: gColor, fontWeight: 800 }}>
+                O&apos;NEIL TAPE: {gauge.status}
+              </span>
+              {gauge.defensiveMedianRs != null && gauge.growthMedianRs != null && (
+                <span>
+                  Def RS <strong style={{ color: gauge.defensiveSpread >= 5 ? "#fbbf24" : A.text }}>{gauge.defensiveMedianRs}</strong>
+                  {" vs "}Gro <strong style={{ color: A.text }}>{gauge.growthMedianRs}</strong>
+                  {" ("}
+                  <span style={{ color: gauge.defensiveSpread > 0 ? "#fbbf24" : A.green, fontWeight: 700 }}>
+                    {gauge.defensiveSpread > 0 ? "+" : ""}{gauge.defensiveSpread}
+                  </span>
+                  {")"}
+                </span>
+              )}
+              {gauge.volGainersTotal >= 5 && (
+                <span title={gauge.topTurkeys.length ? `Low-RS / sub-$15 vol gainers: ${gauge.topTurkeys.join(", ")}` : undefined}>
+                  Turkeys{" "}
+                  <strong style={{ color: gauge.turkeySharePct >= 55 ? A.red : gauge.turkeySharePct >= 42 ? "#fbbf24" : A.green }}>
+                    {gauge.turkeySharePct}%
+                  </strong>
+                  <span style={{ color: A.textMuted }}> ({gauge.turkeyGainers}/{gauge.volGainersTotal})</span>
+                </span>
+              )}
+              {gauge.leadersTotal >= 10 && (
+                <span title={gauge.churningLeaders.length ? `RS 90+ leaders stalling on heavy vol: ${gauge.churningLeaders.join(", ")}` : undefined}>
+                  RS90+ Churn{" "}
+                  <strong style={{ color: gauge.leaderChurnPct >= 22 ? A.red : gauge.leaderChurnPct >= 14 ? "#fbbf24" : A.green }}>
+                    {gauge.leaderChurn}/{gauge.leadersTotal}
+                  </strong>
+                </span>
+              )}
+            </div>
+          );
+        })()}
 
         {/* Market Commentary Bullets */}
         {Array.isArray(baseMkt.commentary) && baseMkt.commentary.length > 0 && (
