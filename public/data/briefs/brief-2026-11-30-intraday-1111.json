@@ -1,0 +1,748 @@
+{
+  "id": "brief-2026-11-30-intraday-1111",
+  "date": "2026-11-30",
+  "session": "intraday",
+  "label": "Monday, Nov 30, 2026 — Intraday Brief (11:11 AM PT / 2:11 PM ET — Hour 5)",
+  "headline": "SPY ($733.43, +0.70%) Holds Above 200d SMA After $735.26 High & VIX Prints New Low 21.85; WDC Reclaims +10.17%, STX Surges to +9.28%, OKTA Hits +7.41% (95% CR), BLMN & ANF Print New Highs, and LFST & VERA Reclaim Pivots",
+  "regime": {
+    "posture": "Confirmed Uptrend Under Pressure — 50%–65% Selective Exposure (21 Leading vs 8 Breaking Down, +13 Spread Entering Final 2 Hours)",
+    "spy": {
+      "price": 733.43,
+      "chgPct": 0.7,
+      "vs21d": "+2.23% above 21d EMA ($717.40)",
+      "vs50d": "+3.52% above 50d SMA ($708.50)",
+      "note": "Printed new session high $735.26 in Hour 5 and holding above 200d SMA ($733.34) (+0.26% PM -> +0.33% Hr 1 -> +0.55% Hr 2 -> +0.59% Hr 3 -> +0.86% Hr 4 -> +0.70% Hr 5)"
+    },
+    "qqq": {
+      "price": 659.66,
+      "chgPct": 1.33,
+      "vs21d": "+1.94% above 21d EMA ($647.10)",
+      "vs50d": "+3.17% above 50d SMA ($639.40)",
+      "note": "Printed new session high $661.74 in Hour 5 (+0.41% PM -> +0.45% Hr 1 -> +1.18% Hr 2 -> +1.23% Hr 3 -> +1.50% Hr 4 -> +1.33% Hr 5)"
+    },
+    "iwm": {
+      "price": 273.95,
+      "chgPct": 0.06,
+      "vs21d": "+2.49% above 21d EMA ($267.30)",
+      "vs50d": "+4.72% above 50d SMA ($261.60)",
+      "note": "Holding green for 2nd straight hour (+0.19% PM -> -0.26% Hr 1 -> -0.12% Hr 2 -> -0.03% Hr 3 -> +0.19% Hr 4 -> +0.06% Hr 5)"
+    },
+    "breadth": {
+      "leading": 21,
+      "breakingDown": 8,
+      "exposurePct": "50%-65%",
+      "note": "Net positive layer breadth holds at +13 as AI Memory/Storage, Defense Drones/Rare-Earths, and Consumer Dining/Apparel advance"
+    }
+  },
+  "macroTape": {
+    "vix": "22.14 (-7.01% / -1.67; printed new multi-week low 21.85 in Hour 5)",
+    "us10y": "4.93% (+3 bps)",
+    "wti": "$84.25 (+1.40%)",
+    "dxy": "103.95 (+0.23%)",
+    "impact": "VIX printing a new multi-week low of 21.85 and SPY defending its 200d SMA ($733.34) supported a second-wind push in WDC (+10.17%), STX (+9.28%), OKTA (+7.41%), BLMN (+4.33%), and ANF (+3.12%) plus pivot reclaims in LFST and VERA."
+  },
+  "breakouts": [
+    {
+      "ticker": "WDC",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 321.82,
+      "chgPct": 10.17,
+      "zvr": 4.7,
+      "thrust": 47.8,
+      "cr": 93,
+      "rs": 85,
+      "layer": "Leading",
+      "note": "Re-accelerated above +10% in Hour 5 (93% CR, High $322.94); extended (+8.54% above $296.50 pivot)."
+    },
+    {
+      "ticker": "STX",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 556.94,
+      "chgPct": 9.28,
+      "zvr": 4.7,
+      "thrust": 43.6,
+      "cr": 68,
+      "rs": 86,
+      "layer": "Leading",
+      "note": "Jumped +$4.23 in Hour 5 ($552.71 -> $556.94, CR 68%); extended (+8.14% above $515.00 pivot)."
+    },
+    {
+      "ticker": "MU",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG",
+        "9M"
+      ],
+      "price": 700.22,
+      "chgPct": 8.23,
+      "zvr": 5.1,
+      "thrust": 42,
+      "cr": 90,
+      "rs": 80,
+      "layer": "Leading",
+      "note": "Holding $700 support (90% CR, 24.43M vol) on HBM3e Buy upgrade; Tracker Row 30 ($646.95 entry) +8.23%."
+    },
+    {
+      "ticker": "COHR",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 242.44,
+      "chgPct": 8.23,
+      "zvr": 4.5,
+      "thrust": 37,
+      "cr": 71,
+      "rs": 91,
+      "layer": "Leading",
+      "note": "Pulled back slightly from $247.36 high to +4.50% above $232.00 cup-with-handle pivot (actionable inside 5% buy zone!)."
+    },
+    {
+      "ticker": "OKTA",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 222.84,
+      "chgPct": 7.41,
+      "zvr": 4.4,
+      "thrust": 32.6,
+      "cr": 95,
+      "rs": 98,
+      "layer": "Leading",
+      "note": "#1 Tracker Winner (Row 7: +16.39% vs $191.46 entry); surged +$1.47 in Hr 5 (95% CR) ahead of Tue Dec 1 AMC earnings."
+    },
+    {
+      "ticker": "SNDK",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "QMAG",
+        "9M"
+      ],
+      "price": 89.55,
+      "chgPct": 4.9,
+      "zvr": 5.8,
+      "thrust": 28.4,
+      "cr": 32,
+      "rs": 88,
+      "layer": "Leading",
+      "note": "96.31M 9M NAND volume breakout; actionable +3.65% above $86.40 pivot ($90.72 max buy)."
+    },
+    {
+      "ticker": "AVGO",
+      "types": [
+        "ZANGER",
+        "SB4%, SB$",
+        "9M"
+      ],
+      "price": 328.77,
+      "chgPct": 5.26,
+      "zvr": 3.1,
+      "thrust": 16.3,
+      "cr": 91,
+      "rs": 82,
+      "layer": "Improving",
+      "note": "Printed new session high $329.82 in Hour 5 (91% CR); actionable +2.74% above $320.00 50d SMA pivot."
+    },
+    {
+      "ticker": "COGT",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "QMAG"
+      ],
+      "price": 37.43,
+      "chgPct": 5.01,
+      "zvr": 2.9,
+      "thrust": 14.5,
+      "cr": 72,
+      "rs": 95,
+      "layer": "Leading",
+      "note": "#2 Tracker Winner (Row 21: +13.39% vs $33.01 entry); holding 72% CR after $37.98 high."
+    },
+    {
+      "ticker": "DELL",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 327.19,
+      "chgPct": 3.25,
+      "zvr": 3.5,
+      "thrust": 11.4,
+      "cr": 23,
+      "rs": 84,
+      "layer": "Leading",
+      "note": "#4 Tracker Winner (Row 28: +10.14% vs $297.06 entry); digesting after $337.00 peak."
+    },
+    {
+      "ticker": "MP",
+      "types": [
+        "ZANGER",
+        "SB4%"
+      ],
+      "price": 37.35,
+      "chgPct": 4.39,
+      "zvr": 2.5,
+      "thrust": 11,
+      "cr": 79,
+      "rs": 84,
+      "layer": "Leading",
+      "note": "Printed new session high $37.85 in Hour 5 (79% CR); actionable +2.33% above $36.50 pivot."
+    },
+    {
+      "ticker": "BLMN",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "QMAG"
+      ],
+      "price": 11.33,
+      "chgPct": 4.33,
+      "zvr": 2.1,
+      "thrust": 9.1,
+      "cr": 87,
+      "rs": 88,
+      "layer": "Leading",
+      "note": "Printed new high $11.43 in Hour 5 (87% CR); Tracker Row 18 ($10.35 entry) now +9.47% (#5 Winner)."
+    },
+    {
+      "ticker": "ANF",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 189.98,
+      "chgPct": 3.12,
+      "zvr": 2.2,
+      "thrust": 6.9,
+      "cr": 94,
+      "rs": 88,
+      "layer": "Leading",
+      "note": "Printed new 52-week high $190.37 in Hour 5 (94% CR); Tracker Row 26 ($176.96 entry) now +7.36%."
+    },
+    {
+      "ticker": "DE",
+      "types": [
+        "ZANGER",
+        "SB$"
+      ],
+      "price": 664.03,
+      "chgPct": 1.43,
+      "zvr": 1.6,
+      "thrust": 2.3,
+      "cr": 98,
+      "rs": 76,
+      "layer": "Improving",
+      "note": "Surged +$4.80 in Hour 5 ($659.23 -> $664.03, 98% CR) to test $664.28 session high."
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "OKTA",
+      "price": 222.84,
+      "chgPct": 7.41,
+      "zvr": 4.4,
+      "cr": 95,
+      "rs": 98,
+      "alerts": [
+        "95% CR",
+        "EARNINGS TUE DEC 1 AMC"
+      ],
+      "note": "Row 7 up +16.39% vs $191.46 entry; jumped +$1.47 in Hr 5 — trim 1/3-1/2 before tomorrow's Q3 print (±19.1% implied)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "COGT",
+      "price": 37.43,
+      "chgPct": 5.01,
+      "zvr": 2.9,
+      "cr": 72,
+      "rs": 95,
+      "alerts": [
+        "EXTENDED LEADER"
+      ],
+      "note": "Row 21 up +13.39% vs $33.01 entry; holding 72% CR after $37.98 high — trail stop at breakeven."
+    },
+    {
+      "list": "PORT",
+      "ticker": "CDNA",
+      "price": 78.39,
+      "chgPct": 1.59,
+      "zvr": 1.7,
+      "cr": 35,
+      "rs": 99,
+      "alerts": [
+        "EXTENDED LEADER"
+      ],
+      "note": "Row 4 up +11.98% vs $70.00 entry; digesting tightly above $77.16 low — hold."
+    },
+    {
+      "list": "PORT",
+      "ticker": "DELL",
+      "price": 327.19,
+      "chgPct": 3.25,
+      "zvr": 3.5,
+      "cr": 23,
+      "rs": 84,
+      "alerts": [
+        "EXTENDED LEADER"
+      ],
+      "note": "Row 28 up +10.14% vs $297.06 entry; consolidating after $337.00 peak — hold."
+    },
+    {
+      "list": "PORT",
+      "ticker": "BLMN",
+      "price": 11.33,
+      "chgPct": 4.33,
+      "zvr": 2.1,
+      "cr": 87,
+      "rs": 88,
+      "alerts": [
+        "NEW HIGH $11.43",
+        "SB4%"
+      ],
+      "note": "Row 18 up +9.47% vs $10.35 entry; printed $11.43 high in Hour 5 — hold."
+    },
+    {
+      "list": "PORT",
+      "ticker": "MU",
+      "price": 700.22,
+      "chgPct": 8.23,
+      "zvr": 5.1,
+      "cr": 90,
+      "rs": 80,
+      "alerts": [
+        "HOLDING $700"
+      ],
+      "note": "Row 30 up +8.23% vs $646.95 entry; 90% CR on 24.43M vol — hold with $646.95 breakeven stop."
+    },
+    {
+      "list": "PORT",
+      "ticker": "TGTX",
+      "price": 68.27,
+      "chgPct": -1.71,
+      "zvr": 1.4,
+      "cr": 46,
+      "rs": 97,
+      "alerts": [
+        "BUY ZONE",
+        "10D EMA BOUNCE"
+      ],
+      "note": "Row 3 up +7.78% vs $63.34 entry; climbed +59c in Hr 5 (+3.25% above $66.12 pivot)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "ANF",
+      "price": 189.98,
+      "chgPct": 3.12,
+      "zvr": 2.2,
+      "cr": 94,
+      "rs": 88,
+      "alerts": [
+        "NEW 52-WK HIGH $190.37"
+      ],
+      "note": "Row 26 up +7.36% vs $176.96 entry; printed $190.37 52w high in Hour 5 — hold."
+    },
+    {
+      "list": "PORT",
+      "ticker": "CBRL",
+      "price": 75.7,
+      "chgPct": -1.17,
+      "zvr": 1.2,
+      "cr": 82,
+      "rs": 89,
+      "alerts": [
+        "BUY ZONE",
+        "82% CR"
+      ],
+      "note": "Row 9 up +7.00% vs $70.75 entry; climbed +36c in Hr 5 (+1.86% above $74.32 pivot)."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "VERA",
+      "price": 34.18,
+      "chgPct": -0.23,
+      "zvr": 1.3,
+      "cr": 41,
+      "rs": 86,
+      "alerts": [
+        "PIVOT RECLAIMED"
+      ],
+      "note": "Row 29 (-0.23% vs $34.26 entry); reclaimed $34.12 ORH pivot in Hour 5 (+66c off $33.52 low)."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "LTH",
+      "price": 48.34,
+      "chgPct": -0.1,
+      "zvr": 1.3,
+      "cr": 49,
+      "rs": 95,
+      "alerts": [
+        "14C BELOW PIVOT"
+      ],
+      "note": "Row 17 up +2.16% vs $47.32 entry; touched $48.45 twice in Hour 5 (just 14c below $48.48 pivot)."
+    },
+    {
+      "list": "FLG",
+      "ticker": "LFST",
+      "price": 14.04,
+      "chgPct": -3.94,
+      "zvr": 7.8,
+      "cr": 77,
+      "rs": 98,
+      "alerts": [
+        "RECLAIMED $14.00 PIVOT"
+      ],
+      "note": "Row 15 (-2.77% vs $14.44 entry); surged +21c in Hour 5 (77% CR) to reclaim $14.00 pivot on 21.36M vol."
+    },
+    {
+      "list": "FLG",
+      "ticker": "ETON",
+      "price": 63.67,
+      "chgPct": -4.8,
+      "zvr": 1.4,
+      "cr": 7,
+      "rs": 99,
+      "alerts": [
+        "21D EMA TEST"
+      ],
+      "note": "Row 5 (+4.64% vs $60.85 entry); pulled back from $64.93 in Hr 4 to test 21d EMA ($63.50)."
+    },
+    {
+      "list": "FLG",
+      "ticker": "GEN",
+      "price": 30.02,
+      "chgPct": -1.49,
+      "zvr": 1.9,
+      "cr": 9,
+      "rs": 85,
+      "alerts": [
+        "TESTING $30.00 SUPPORT"
+      ],
+      "note": "Row 6 (+2.83% vs $29.19 entry); slipped 18c below $30.20 pivot in Hr 5 to test $30.00/10d EMA."
+    },
+    {
+      "list": "FLG",
+      "ticker": "DKS",
+      "price": 151,
+      "chgPct": -8.12,
+      "zvr": 2.4,
+      "cr": 0,
+      "rs": 81,
+      "alerts": [
+        "RETESTING 21D EMA"
+      ],
+      "note": "Row 24 (-1.42% vs $153.17 entry); retesting $151.00 session low at 21d EMA ($151.50; $142.45 stop intact)."
+    },
+    {
+      "list": "FLG",
+      "ticker": "DLTR",
+      "price": 145.88,
+      "chgPct": -1.78,
+      "zvr": 1.3,
+      "cr": 13,
+      "rs": 83,
+      "alerts": [
+        "PRE-EARNINGS EXIT ALERT"
+      ],
+      "note": "Row 23 (-5.67% vs $154.65 entry); 1.4% above $143.82 stop ahead of Wed Dec 2 BMO Q3 earnings — exit before Tue close."
+    }
+  ],
+  "layerUpdates": {
+    "summary": "21 Leading vs 8 Breaking Down (+13 net positive spread) — AI Memory/Storage (+8.15% avg, Thrust 40.5) re-accelerated in Hour 5 via WDC (+10.17%) and STX (+9.28%), while Defense Drones & Rare-Earths (+4.88% avg) and Consumer Dining/Apparel (+0.68% avg) expanded gains.",
+    "rows": [
+      {
+        "layer": "Leading",
+        "theme": "AI Memory & High-Density Storage",
+        "status": "Accelerating",
+        "rank": 1,
+        "delta1w": "+4",
+        "todayPct": 8.15,
+        "thrust": 40.5,
+        "leaders": [
+          "WDC",
+          "STX",
+          "MU",
+          "SNDK"
+        ],
+        "note": "WDC reclaimed +10.17% (93% CR), STX jumped +$4.23 in Hr 5 to +9.28%, and MU held $700.22 (90% CR)."
+      },
+      {
+        "layer": "Leading",
+        "theme": "Optical Interconnects & AI Servers",
+        "status": "Holding",
+        "rank": 2,
+        "delta1w": "+3",
+        "todayPct": 5.96,
+        "thrust": 24.2,
+        "leaders": [
+          "COHR",
+          "DELL",
+          "AVGO"
+        ],
+        "note": "AVGO hit new session high $329.82 (+5.26%, 91% CR); COHR (+8.23%) pulled back into its 5% buy zone (+4.50% vs pivot)."
+      },
+      {
+        "layer": "Leading",
+        "theme": "Cybersecurity & Identity",
+        "status": "Accelerating",
+        "rank": 3,
+        "delta1w": "+2",
+        "todayPct": 2.96,
+        "thrust": 19.8,
+        "leaders": [
+          "OKTA",
+          "GEN"
+        ],
+        "note": "OKTA surged +$1.47 in Hr 5 to $222.84 (+7.41%, 95% CR); GEN ($30.02) testing $30.00 support."
+      },
+      {
+        "layer": "Leading",
+        "theme": "Critical Rare-Earth, Drones & SatCom",
+        "status": "Rotating In",
+        "rank": 4,
+        "delta1w": "+3",
+        "todayPct": 4.88,
+        "thrust": 16.4,
+        "leaders": [
+          "MP",
+          "GILT",
+          "AVAV",
+          "RCAT"
+        ],
+        "note": "MP printed new high $37.85 (+4.39%); GILT +7.20%; Defense Drones AVAV (+3.61%) and RCAT (+18.45%) rallied."
+      },
+      {
+        "layer": "Leading",
+        "theme": "Commercial-Stage Biotech & Healthcare",
+        "status": "Reclaiming",
+        "rank": 5,
+        "delta1w": "0",
+        "todayPct": 1.24,
+        "thrust": 14.1,
+        "leaders": [
+          "COGT",
+          "CDNA",
+          "LFST",
+          "VERA",
+          "TGTX"
+        ],
+        "note": "LFST ($14.04) and VERA ($34.18) reclaimed pivots in Hr 5; TGTX climbed to $68.27 (+7.78% vs entry)."
+      },
+      {
+        "layer": "Leading",
+        "theme": "Consumer Apparel, Dining & Fitness",
+        "status": "Advancing",
+        "rank": 6,
+        "delta1w": "+1",
+        "todayPct": 0.68,
+        "thrust": 10.4,
+        "leaders": [
+          "BLMN",
+          "ANF",
+          "CBRL",
+          "WWW",
+          "LTH"
+        ],
+        "note": "BLMN ($11.43 high, +4.33%) and ANF ($190.37 52w high, +3.12%) printed fresh Hr-5 highs; CBRL rose to $75.70 (82% CR)."
+      }
+    ]
+  },
+  "intradayMovers": {
+    "carryover": [
+      {
+        "ticker": "WDC",
+        "status": "Building / Accumulating",
+        "progression": "+5.27% PM ($307.51) -> +9.23% Hr 1 ($319.07) -> +9.07% Hr 2 ($318.59) -> +10.28% Hr 3 ($322.15) -> +9.74% Hr 4 ($320.55) -> +10.17% Hr 5 ($321.82)",
+        "cr": 93,
+        "zvr": 4.7,
+        "note": "Reclaimed +10% in Hour 5 (93% CR, High $322.94) on 4.7x ZVR."
+      },
+      {
+        "ticker": "STX",
+        "status": "Building / Accumulating",
+        "progression": "+6.90% PM ($544.84) -> +9.89% Hr 1 ($560.08) -> +9.67% Hr 2 ($558.95) -> +9.62% Hr 3 ($558.69) -> +8.45% Hr 4 ($552.71) -> +9.28% Hr 5 ($556.94)",
+        "cr": 68,
+        "zvr": 4.7,
+        "note": "Jumped +$4.23 in Hour 5 back into top third of daily range (CR 54% -> 68%)."
+      },
+      {
+        "ticker": "MU",
+        "status": "Building / Accumulating",
+        "progression": "+3.52% PM ($669.71) -> +6.16% Hr 1 ($686.79) -> +6.72% Hr 2 ($690.43) -> +7.86% Hr 3 ($697.81) -> +8.44% Hr 4 ($701.54) -> +8.23% Hr 5 ($700.22)",
+        "cr": 90,
+        "zvr": 5.1,
+        "note": "Holding $700 support (90% CR, 24.43M vol); Row 30 up +8.23%."
+      },
+      {
+        "ticker": "OKTA",
+        "status": "Building / Accumulating",
+        "progression": "+1.54% PM ($210.65) -> +3.99% Hr 1 ($215.74) -> +6.41% Hr 2 ($220.76) -> +7.40% Hr 3 ($222.82) -> +6.70% Hr 4 ($221.37) -> +7.41% Hr 5 ($222.84)",
+        "cr": 95,
+        "zvr": 4.4,
+        "note": "Surged +$1.47 in Hour 5 to 95% CR; #1 Tracker Winner (+16.39% vs Row 7 entry)."
+      },
+      {
+        "ticker": "AVGO",
+        "status": "Building / Accumulating",
+        "progression": "+3.43% Hr 1 ($323.07) -> +4.96% Hr 2 ($327.85) -> +4.94% Hr 3 ($327.76) -> +5.13% Hr 4 ($328.35) -> +5.26% Hr 5 ($328.77)",
+        "cr": 91,
+        "zvr": 3.1,
+        "note": "Printed new session high $329.82 in Hour 5 (91% CR); actionable inside 5% buy zone."
+      },
+      {
+        "ticker": "BLMN",
+        "status": "Building / Accumulating",
+        "progression": "+0.83% PM ($10.95) -> -0.37% Hr 1 ($10.82) -> 0.00% Hr 2 ($10.86) -> +0.83% Hr 3 ($10.95) -> +3.55% Hr 4 ($11.25) -> +4.33% Hr 5 ($11.33)",
+        "cr": 87,
+        "zvr": 2.1,
+        "note": "Printed new high $11.43 in Hour 5 (87% CR); Row 18 now up +9.47%."
+      },
+      {
+        "ticker": "ANF",
+        "status": "Building / Accumulating",
+        "progression": "-1.05% PM ($182.50) -> +2.64% Hr 1 ($189.29) -> +1.89% Hr 2 ($187.72) -> +1.77% Hr 3 ($187.70) -> +2.91% Hr 4 ($189.60) -> +3.12% Hr 5 ($189.98)",
+        "cr": 94,
+        "zvr": 2.2,
+        "note": "Printed new 52-week high $190.37 in Hour 5 (94% CR); Row 26 now up +7.36%."
+      },
+      {
+        "ticker": "COHR",
+        "status": "Holding Tight",
+        "progression": "Flat PM -> +5.85% Hr 1 ($237.10) -> +8.39% Hr 2 ($242.78) -> +9.79% Hr 3 ($245.71) -> +9.22% Hr 4 ($244.64) -> +8.23% Hr 5 ($242.44)",
+        "cr": 71,
+        "zvr": 4.5,
+        "note": "Pulled back into 5% buy zone (+4.50% above $232.00 cup-with-handle pivot)."
+      },
+      {
+        "ticker": "COGT",
+        "status": "Holding Tight",
+        "progression": "+0.03% PM ($35.65) -> +3.09% Hr 1 ($36.74) -> +3.76% Hr 2 ($36.98) -> +4.69% Hr 3 ($37.31) -> +5.51% Hr 4 ($37.61) -> +5.01% Hr 5 ($37.43)",
+        "cr": 72,
+        "zvr": 2.9,
+        "note": "Holding 72% CR after $37.98 high (+13.39% vs Row 21 entry)."
+      }
+    ],
+    "fresh": [
+      {
+        "ticker": "LFST",
+        "price": 14.04,
+        "chgPct": -3.94,
+        "cr": 77,
+        "zvr": 7.8,
+        "note": "Surged +21c in Hour 5 ($13.83 -> $14.04, 77% CR) to reclaim $14.00 flat-base pivot on 21.36M vol!"
+      },
+      {
+        "ticker": "VERA",
+        "price": 34.18,
+        "chgPct": -0.23,
+        "cr": 41,
+        "zvr": 1.3,
+        "note": "Climbed +15c in Hour 5 ($34.03 -> $34.18) to reclaim $34.12 ORH pivot!"
+      },
+      {
+        "ticker": "DE",
+        "price": 664.03,
+        "chgPct": 1.43,
+        "cr": 98,
+        "zvr": 1.6,
+        "note": "Surged +$4.80 in Hour 5 ($659.23 -> $664.03, 98% CR) to test $664.28 session high."
+      },
+      {
+        "ticker": "TGTX",
+        "price": 68.27,
+        "chgPct": -1.71,
+        "cr": 46,
+        "zvr": 1.4,
+        "note": "Climbed +59c in Hour 5 ($67.68 -> $68.27); actionable +3.25% above $66.12 pivot (+7.78% vs Row 3 entry)."
+      },
+      {
+        "ticker": "CBRL",
+        "price": 75.7,
+        "chgPct": -1.17,
+        "cr": 82,
+        "zvr": 1.2,
+        "note": "Climbed +36c in Hour 5 ($75.34 -> $75.70, 82% CR); actionable +1.86% above $74.32 pivot (+7.00% vs Row 9 entry)."
+      },
+      {
+        "ticker": "AVAV",
+        "price": 99.24,
+        "chgPct": 3.61,
+        "cr": 82,
+        "zvr": 1.7,
+        "note": "Rallied to $100.20 high (82% CR) on afternoon Defense Drone rebound alongside RCAT (+18.45%)."
+      }
+    ],
+    "faded": [
+      {
+        "ticker": "GEN",
+        "price": 30.02,
+        "chgPct": -1.49,
+        "cr": 9,
+        "zvr": 1.9,
+        "note": "Pulled back 25c in Hour 5 ($30.27 -> $30.02), slipping 18c below $30.20 pivot to test $30.00/10d EMA (+2.83% vs Row 6 entry)."
+      },
+      {
+        "ticker": "ETON",
+        "price": 63.67,
+        "chgPct": -4.8,
+        "cr": 7,
+        "zvr": 1.4,
+        "note": "Pulled back from $64.93 in Hour 4 to test 21d EMA ($63.50; still +4.64% vs Row 5 entry)."
+      },
+      {
+        "ticker": "DKS",
+        "price": 151,
+        "chgPct": -8.12,
+        "cr": 0,
+        "zvr": 2.4,
+        "note": "Retesting $151.00 session low at 21d EMA ($151.50; -1.42% vs Row 24 entry)."
+      },
+      {
+        "ticker": "DLTR",
+        "price": 145.88,
+        "chgPct": -1.78,
+        "cr": 13,
+        "zvr": 1.3,
+        "note": "Drifted to $145.36 low (-5.67% vs Row 23 entry) ahead of Wed Dec 2 BMO Q3 earnings."
+      }
+    ]
+  },
+  "leadingPulse": {
+    "breakouts": [
+      "Actionable Inside 5% Max Buy Zone (11): COHR ($242.44, +4.50% vs $232.00 pivot), SNDK ($89.55, +3.65% vs $86.40 pivot), TGTX ($68.27, +3.25% vs $66.12 pivot), AVGO ($328.77, +2.74% vs $320.00 pivot), MP ($37.35, +2.33% vs $36.50 pivot), VCEL ($60.70, +2.15% vs $59.42 pivot), CBRL ($75.70, +1.86% vs $74.32 pivot), WWW ($26.03, +0.62% vs $25.87 pivot), LFST ($14.04, +0.29% vs $14.00 pivot), VERA ($34.18, +0.18% vs $34.12 ORH pivot), and APPN ($55.01, +0.02% vs $55.00 handle pivot).",
+      "Extended Above 5% Buy Zone — Hold Only (8): OKTA (+16.39% vs entry), COGT (+13.39% vs entry), CDNA (+11.98% vs entry), DELL (+10.14% vs entry), BLMN (+9.47% vs entry), WDC (+8.54% vs pivot), MU (+8.23% vs entry), and STX (+8.14% vs pivot)."
+    ],
+    "supportTests": [
+      "Fresh Hour-5 Pivot Reclaims: LFST ($14.04, +21c in Hr 5 to reclaim $14.00 pivot), VERA ($34.18, +15c in Hr 5 to reclaim $34.12 ORH pivot), and APPN ($55.01, defended $55.00 handle pivot).",
+      "Imminent Pivot Test: LTH ($48.34) touched $48.45 twice in Hour 5 — just 14c below its $48.48 flat-base pivot.",
+      "Moving-Average Support Tests: GEN ($30.02) and COLM ($78.23) testing 10d EMA; ETON ($63.67) and DKS ($151.00) testing 21d EMA; BURL ($242.51) holding +$2.84 above its $239.67 50d SMA morning test."
+    ],
+    "stopAlerts": [
+      "OKTA ($222.84, +16.39% vs Row 7 entry): Trim 1/3–1/2 into strength before tomorrow's (Tue Dec 1 AMC) Q3 earnings print (±19.1% implied move).",
+      "DLTR ($145.88, -5.67% vs Row 23 entry): Only 1.4% above its $143.82 hard stop with zero cushion ahead of Wed Dec 2 BMO Q3 earnings — exit before Tuesday's close."
+    ]
+  }
+}
