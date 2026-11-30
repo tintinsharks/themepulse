@@ -1,0 +1,1032 @@
+{
+  "id": "brief-2026-11-30-am",
+  "date": "2026-11-30",
+  "session": "am",
+  "label": "Premarket Brief — Mon Nov 30, 2026 (6:02 AM PT)",
+  "headline": "Cyber Monday Stage 2 Follow-Through: AI Memory & Storage Ignites (STX +6.9%, WDC +5.3%, SNDK +5.2%, MU +3.5%) on KOSPI/Kioxia Catalyst While WWW ($26.87), LTH ($49.10), VCEL ($62.00) & PGNY ($36.75) Trigger Fresh Breakouts Inside 5% Buy Zones",
+  "regime": {
+    "posture": "65%–75% Net Long Exposure (Confirmed Stage 2 Follow-Through)",
+    "breadthSpread": "+9 (19 Leading vs. 10 Breaking Down Layers)",
+    "indices": [
+      {
+        "ticker": "SPY",
+        "price": 730.2,
+        "chgPct": 0.26,
+        "ema21": 717.4,
+        "sma50": 708.5,
+        "status": "Confirmed Stage 2 Follow-Through (+1.78% vs 21d EMA, +3.06% vs 50d SMA; PM Vol 310.5K, overnight high $732.70)"
+      },
+      {
+        "ticker": "QQQ",
+        "price": 653.65,
+        "chgPct": 0.41,
+        "ema21": 647.1,
+        "sma50": 639.4,
+        "status": "Above 21d EMA (+1.01%) & 50d SMA (+2.23%); AI Memory/Storage surge offsets NVDA (-2.46% PM) regulatory drag"
+      },
+      {
+        "ticker": "IWM",
+        "price": 274.31,
+        "chgPct": 0.19,
+        "ema21": 267.3,
+        "sma50": 261.6,
+        "status": "Small/Mid-Cap Relative Strength Leader (+2.62% vs 21d EMA, +4.86% vs 50d SMA; overnight high $275.18)"
+      }
+    ]
+  },
+  "macroTape": [
+    {
+      "metric": "VIX",
+      "value": "23.81",
+      "change": "0.00% (-15.45% vs Wed)",
+      "note": "Multi-week low (range 23.21–24.08); supports full 1.0x–1.25x sizing on Grade A/A+ setups"
+    },
+    {
+      "metric": "US 10Y Treasury Yield",
+      "value": "4.93%",
+      "change": "+3 bps",
+      "note": "2Y at 4.72%, 30Y at 5.31% ahead of Friday NFP & Dec 8–9 FOMC; caps rate-sensitive housing/solar laggards"
+    },
+    {
+      "metric": "WTI Crude Oil",
+      "value": "$84.80/bbl",
+      "change": "+0.80%",
+      "note": "Brent $91.53 (+0.75%) after OPEC+ deferred quota review; benign for Consumer Apparel/Restaurant margins"
+    },
+    {
+      "metric": "US Dollar Index (DXY)",
+      "value": "103.95",
+      "change": "+0.23%",
+      "note": "Firming with 10Y yield & JPY weakness; favors domestic Healthcare Services, Diagnostics & Retail/Leisure"
+    }
+  ],
+  "breakouts": [
+    {
+      "ticker": "SNDK",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "9M"
+      ],
+      "price": 89.81,
+      "chgPct": 5.21,
+      "zvr": 7.4,
+      "thrust": 38.6,
+      "cr": 88,
+      "rs": 88,
+      "layer": "AI Memory & Storage",
+      "note": "9.36M PM vol (touched $92.64 PM high after +15.96% Fri); extended >21% above $74.10 base. Wait for 10d flag."
+    },
+    {
+      "ticker": "STX",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 544.84,
+      "chgPct": 6.9,
+      "zvr": 5.4,
+      "thrust": 37.3,
+      "cr": 91,
+      "rs": 86,
+      "layer": "AI Memory & Storage",
+      "note": "+$35.18 PM gap on 144.9K PM vol (touched $554.58) on Kioxia/KOSPI memory catalyst; extended +11.6% above $488.20 pivot."
+    },
+    {
+      "ticker": "WDC",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 307.51,
+      "chgPct": 5.27,
+      "zvr": 5.1,
+      "thrust": 26.9,
+      "cr": 89,
+      "rs": 85,
+      "layer": "AI Memory & Storage",
+      "note": "+$15.40 PM gap on 157.2K PM vol (touched $312.25); extended +9.8% above $280.00 pivot. Monitor ORH/VWAP test."
+    },
+    {
+      "ticker": "MU",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "QMAG",
+        "9M"
+      ],
+      "price": 669.71,
+      "chgPct": 3.52,
+      "zvr": 5.2,
+      "thrust": 18.3,
+      "cr": 86,
+      "rs": 80,
+      "layer": "AI Memory & Storage",
+      "note": "Row 30 (+3.52% vs $646.95 entry): 1.68M PM vol (touched $683.31); right at $670.32 5% ceiling (+4.90% vs $638.40 pivot)."
+    },
+    {
+      "ticker": "WWW",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 26.87,
+      "chgPct": 3.43,
+      "zvr": 3.4,
+      "thrust": 11.7,
+      "cr": 96,
+      "rs": 96,
+      "layer": "Consumer Apparel & Footwear",
+      "note": "NEW 52W HIGH $26.87 PM (Row 12 +8.52%): +3.87% above $25.87 pivot; actionable inside 5% max buy ($27.16)."
+    },
+    {
+      "ticker": "DELL",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "QMAG",
+        "9M"
+      ],
+      "price": 324.28,
+      "chgPct": 2.31,
+      "zvr": 4.6,
+      "thrust": 10.6,
+      "cr": 90,
+      "rs": 84,
+      "layer": "AI Servers & Storage",
+      "note": "Row 28 (+9.16% vs $297.06 entry): Day-2 PEG follow-through (312.1K PM vol, high $329.00); extended +9.88% vs $295.11 pivot."
+    },
+    {
+      "ticker": "OKTA",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 210.65,
+      "chgPct": 1.54,
+      "zvr": 3.5,
+      "thrust": 5.4,
+      "cr": 85,
+      "rs": 98,
+      "layer": "Cybersecurity & Identity",
+      "note": "Row 7 (+10.02% vs $191.46 entry): Crossed $210.06 5% ceiling; trim 1/3–1/2 ahead of Tue Dec 1 AMC earnings (±19.1% implied move)."
+    },
+    {
+      "ticker": "CDNA",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 78.35,
+      "chgPct": 1.54,
+      "zvr": 2.7,
+      "thrust": 4.2,
+      "cr": 92,
+      "rs": 99,
+      "layer": "Biotech & Diagnostics",
+      "note": "Row 4 (+11.93% vs $70.00 entry — #1 Tracker Winner): Touched $78.90 PM; hold core on 10d EMA ($73.60)."
+    },
+    {
+      "ticker": "LTH",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 49.1,
+      "chgPct": 1.47,
+      "zvr": 2.6,
+      "thrust": 3.8,
+      "cr": 98,
+      "rs": 95,
+      "layer": "Consumer Leisure & Fitness",
+      "note": "FRESH 52W HIGH BREAKOUT $49.10 PM (Row 17 +3.76%): +1.28% above $48.48 flat-base pivot; prime buy (<=$50.90)."
+    },
+    {
+      "ticker": "ETON",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 67.58,
+      "chgPct": 1.05,
+      "zvr": 2.5,
+      "thrust": 2.6,
+      "cr": 94,
+      "rs": 99,
+      "layer": "Specialty Pharma & Rare Disease",
+      "note": "Row 5 (+11.07% vs $60.85 entry): Coiling 1.15% (79c) below $68.37 high-base pivot (touched $67.99 PM)."
+    },
+    {
+      "ticker": "VCEL",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 62,
+      "chgPct": 1.03,
+      "zvr": 2.4,
+      "thrust": 2.5,
+      "cr": 98,
+      "rs": 97,
+      "layer": "Biotech & Cell Therapy",
+      "note": "NEW 52W HIGH $62.00 PM (Row 10 +7.79%): +4.34% above $59.42 pivot; inside 5% max buy ($62.39)."
+    },
+    {
+      "ticker": "PGNY",
+      "types": [
+        "ZANGER",
+        "QMAG"
+      ],
+      "price": 36.75,
+      "chgPct": 0.93,
+      "zvr": 2.3,
+      "thrust": 2.1,
+      "cr": 96,
+      "rs": 96,
+      "layer": "Healthcare Services & Fertility",
+      "note": "FRESH HANDLE BREAKOUT $36.75 PM (Row 14 +2.91%): +0.68% above $36.50 handle pivot, targeting $37.16 high (<=$38.33)."
+    },
+    {
+      "ticker": "BLMN",
+      "types": [
+        "ZANGER",
+        "QMAG"
+      ],
+      "price": 10.95,
+      "chgPct": 0.83,
+      "zvr": 2.2,
+      "thrust": 1.8,
+      "cr": 95,
+      "rs": 88,
+      "layer": "Restaurants & Turnaround Retail",
+      "note": "Row 18 (+5.80% vs $10.35 entry): +6.83% above $10.25 pivot (extended past $10.76 5% ceiling)."
+    },
+    {
+      "ticker": "TGTX",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 69.96,
+      "chgPct": 0.71,
+      "zvr": 2.6,
+      "thrust": 1.8,
+      "cr": 91,
+      "rs": 97,
+      "layer": "Biotech & Immunology",
+      "note": "Row 3 (+10.45% vs $63.34 entry): Touched $71.00 PM high; extended +5.81% above $66.12 pivot."
+    },
+    {
+      "ticker": "CBRL",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 76.92,
+      "chgPct": 0.43,
+      "zvr": 2.3,
+      "thrust": 1,
+      "cr": 96,
+      "rs": 89,
+      "layer": "Restaurants & Turnaround Retail",
+      "note": "Row 9 (+8.72% vs $70.75 entry): +3.50% above $74.32 pivot; actionable inside $78.04 5% ceiling."
+    },
+    {
+      "ticker": "VERA",
+      "types": [
+        "ZANGER",
+        "QMAG"
+      ],
+      "price": 34.4,
+      "chgPct": 0.41,
+      "zvr": 2.2,
+      "thrust": 0.9,
+      "cr": 92,
+      "rs": 86,
+      "layer": "Biotech & Immunology",
+      "note": "Row 29 (+0.41% vs $34.26 entry): +0.82% above $34.12 ORH pivot; actionable inside $35.83 5% ceiling."
+    },
+    {
+      "ticker": "DE",
+      "types": [
+        "SB$",
+        "QMAG"
+      ],
+      "price": 656.67,
+      "chgPct": 0.31,
+      "zvr": 2.1,
+      "thrust": 0.7,
+      "cr": 88,
+      "rs": 76,
+      "layer": "Ag Equipment & Heavy Machinery",
+      "note": "Touched $658.99 PM high; holding above $648.50 base pivot (secondary industrial watch, RS 76)."
+    },
+    {
+      "ticker": "APPN",
+      "types": [
+        "ZANGER",
+        "QMAG"
+      ],
+      "price": 56.3,
+      "chgPct": 0.3,
+      "zvr": 2.1,
+      "thrust": 0.6,
+      "cr": 90,
+      "rs": 94,
+      "layer": "Enterprise AI & Automation",
+      "note": "Row 19 (+2.77% vs $54.78 entry): +2.36% above $55.00 handle pivot; actionable below $57.75 max buy."
+    },
+    {
+      "ticker": "XERS",
+      "types": [
+        "ZANGER",
+        "QMAG"
+      ],
+      "price": 17.96,
+      "chgPct": 0.17,
+      "zvr": 2,
+      "thrust": 0.3,
+      "cr": 96,
+      "rs": 99,
+      "layer": "Specialty Pharma & Rare Disease",
+      "note": "Row 16 (+2.51% vs $17.52 entry): +5.40% above $17.04 pivot (just over $17.89 5% ceiling)."
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "CDNA",
+      "price": 78.35,
+      "chgPct": 1.54,
+      "zvr": 2.7,
+      "cr": 92,
+      "rs": 99,
+      "alerts": [
+        "52W HIGH",
+        "EXTENDED"
+      ],
+      "note": "Row 4 (+11.93% vs $70.00): #1 cumulative tracker winner; hold core above 10d EMA ($73.60)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "ETON",
+      "price": 67.58,
+      "chgPct": 1.05,
+      "zvr": 2.5,
+      "cr": 94,
+      "rs": 99,
+      "alerts": [
+        "NEAR $68.37 PIVOT"
+      ],
+      "note": "Row 5 (+11.07% vs $60.85): Coiling 1.15% below $68.37 high-base pivot; actionable add on $68.37 break (<=$71.79)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "TGTX",
+      "price": 69.96,
+      "chgPct": 0.71,
+      "zvr": 2.6,
+      "cr": 91,
+      "rs": 97,
+      "alerts": [
+        "EXTENDED >5%"
+      ],
+      "note": "Row 3 (+10.45% vs $63.34): Touched $71.00 PM (+5.81% vs $66.12 pivot); hold core on 10d EMA ($66.85)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "OKTA",
+      "price": 210.65,
+      "chgPct": 1.54,
+      "zvr": 3.5,
+      "cr": 85,
+      "rs": 98,
+      "alerts": [
+        "EARNINGS TUE DEC 1 AMC"
+      ],
+      "note": "Row 7 (+10.02% vs $191.46): Crossed $210.06 5% ceiling; trim 1/3–1/2 before tomorrow's Q3 print (±19.1% implied move)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "DELL",
+      "price": 324.28,
+      "chgPct": 2.31,
+      "zvr": 4.6,
+      "cr": 90,
+      "rs": 84,
+      "alerts": [
+        "PEG DAY-2",
+        "EXTENDED"
+      ],
+      "note": "Row 28 (+9.16% vs $297.06): Extended +9.88% above $295.11 ORH pivot; raise stop to $297.06 breakeven."
+    },
+    {
+      "list": "PORT",
+      "ticker": "CBRL",
+      "price": 76.92,
+      "chgPct": 0.43,
+      "zvr": 2.3,
+      "cr": 96,
+      "rs": 89,
+      "alerts": [
+        "IN BUY ZONE"
+      ],
+      "note": "Row 9 (+8.72% vs $70.75): +3.50% above $74.32 pivot; actionable inside $78.04 max buy before Dec 8 Q1 earnings."
+    },
+    {
+      "list": "PORT",
+      "ticker": "WWW",
+      "price": 26.87,
+      "chgPct": 3.43,
+      "zvr": 3.4,
+      "cr": 96,
+      "rs": 96,
+      "alerts": [
+        "NEW 52W HIGH",
+        "IN BUY ZONE"
+      ],
+      "note": "Row 12 (+8.52% vs $24.76): +3.87% above $25.87 pivot; actionable below $27.16 5% ceiling."
+    },
+    {
+      "list": "PORT",
+      "ticker": "VCEL",
+      "price": 62,
+      "chgPct": 1.03,
+      "zvr": 2.4,
+      "cr": 98,
+      "rs": 97,
+      "alerts": [
+        "NEW 52W HIGH",
+        "IN BUY ZONE"
+      ],
+      "note": "Row 10 (+7.79% vs $57.52): +4.34% above $59.42 pivot; actionable below $62.39 5% ceiling."
+    },
+    {
+      "list": "PORT",
+      "ticker": "LTH",
+      "price": 49.1,
+      "chgPct": 1.47,
+      "zvr": 2.6,
+      "cr": 98,
+      "rs": 95,
+      "alerts": [
+        "FRESH BREAKOUT >$48.48"
+      ],
+      "note": "Row 17 (+3.76% vs $47.32): Decisive breakout +1.28% above $48.48 flat-base pivot; top Monday buy (<=$50.90)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "MU",
+      "price": 669.71,
+      "chgPct": 3.52,
+      "zvr": 5.2,
+      "cr": 86,
+      "rs": 80,
+      "alerts": [
+        "AT 5% CEILING ($670.32)"
+      ],
+      "note": "Row 30 (+3.52% vs $646.95): +4.90% above $638.40 pivot on 1.68M PM vol; hold Friday entry, don't chase >$670.32."
+    },
+    {
+      "list": "PORT",
+      "ticker": "PGNY",
+      "price": 36.75,
+      "chgPct": 0.93,
+      "zvr": 2.3,
+      "cr": 96,
+      "rs": 96,
+      "alerts": [
+        "HANDLE BREAKOUT >$36.50"
+      ],
+      "note": "Row 14 (+2.91% vs $35.71): Clearing $36.50 handle pivot in PM; actionable buy targeting $37.16 high (<=$38.33)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "APPN",
+      "price": 56.3,
+      "chgPct": 0.3,
+      "zvr": 2.1,
+      "cr": 90,
+      "rs": 94,
+      "alerts": [
+        "IN BUY ZONE"
+      ],
+      "note": "Row 19 (+2.77% vs $54.78): +2.36% above $55.00 handle pivot; actionable below $57.75 max buy."
+    },
+    {
+      "list": "PORT",
+      "ticker": "BURL",
+      "price": 252.5,
+      "chgPct": -0.24,
+      "zvr": 1.8,
+      "cr": 86,
+      "rs": 89,
+      "alerts": [
+        "COILING 0.43% BELOW PIVOT"
+      ],
+      "note": "Row 27 (+0.98% vs $250.06): Just $1.08 below $253.58 cup-with-handle pivot; actionable trigger at $253.58 (<=$266.26)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "VERA",
+      "price": 34.4,
+      "chgPct": 0.41,
+      "zvr": 2.2,
+      "cr": 92,
+      "rs": 86,
+      "alerts": [
+        "IN BUY ZONE"
+      ],
+      "note": "Row 29 (+0.41% vs $34.26): +0.82% above $34.12 ORH pivot; actionable inside $35.83 5% ceiling."
+    },
+    {
+      "list": "PORT",
+      "ticker": "LFST",
+      "price": 14.25,
+      "chgPct": -2.46,
+      "zvr": 1.4,
+      "cr": 68,
+      "rs": 98,
+      "alerts": [
+        "PULLBACK TO $14.00 PIVOT"
+      ],
+      "note": "Row 15 (-1.32% vs $14.44): Light-volume PM dip (37.4K shs) testing $14.00 pivot / 10d EMA ($14.18); $13.02 stop intact."
+    },
+    {
+      "list": "PORT",
+      "ticker": "DLTR",
+      "price": 148.48,
+      "chgPct": -0.03,
+      "zvr": 1.6,
+      "cr": 78,
+      "rs": 83,
+      "alerts": [
+        "TESTING $148.54 PIVOT",
+        "EARNINGS WED DEC 2 BMO"
+      ],
+      "note": "Row 23 (-3.99% vs $154.65): Sitting on $148.54 pivot with $143.82 stop intact; do not carry underwater into Wed BMO earnings."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "STX",
+      "price": 544.84,
+      "chgPct": 6.9,
+      "zvr": 5.4,
+      "cr": 91,
+      "rs": 86,
+      "alerts": [
+        "KOSPI/KIOXIA GAP (+6.90%)"
+      ],
+      "note": "Extended +11.6% above $488.20 pivot; watch for intraday High-Tight Flag / VWAP consolidation."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "WDC",
+      "price": 307.51,
+      "chgPct": 5.27,
+      "zvr": 5.1,
+      "cr": 89,
+      "rs": 85,
+      "alerts": [
+        "KOSPI/KIOXIA GAP (+5.27%)"
+      ],
+      "note": "Extended +9.8% above $280.00 pivot; monitor first 30-min ORH & 10d EMA catch-up."
+    },
+    {
+      "list": "FLG",
+      "ticker": "SNDK",
+      "price": 89.81,
+      "chgPct": 5.21,
+      "zvr": 7.4,
+      "cr": 88,
+      "rs": 88,
+      "alerts": [
+        "#1 PM THRUST (38.6)"
+      ],
+      "note": "9.36M PM vol after +15.96% Fri surge; extended >21% above $74.10 base. Wait for multi-day flag."
+    }
+  ],
+  "layerUpdates": {
+    "summary": "19 Leading vs 10 Breaking Down (+9 net positive spread) — AI Memory & Enterprise Storage vaults to #1 in premarket thrust (+4.64% avg, Thrust 26.3) following overnight Korean semiconductor strength, joining Biotech/Diagnostics and Consumer Apparel/Footwear/Leisure at the top of the board.",
+    "rows": [
+      {
+        "layer": "Semis & Hardware",
+        "theme": "AI Memory, NAND/HDD Storage & Servers",
+        "status": "Leading",
+        "rank": 1,
+        "delta1w": 4,
+        "todayPct": 4.64,
+        "thrust": 26.3,
+        "leaders": [
+          "SNDK",
+          "STX",
+          "WDC",
+          "MU",
+          "DELL"
+        ],
+        "note": "Ignited by KOSPI +4.34% & SK Hynix +6% overnight after Kioxia flash test news; decoupled from NVDA (-2.46%)."
+      },
+      {
+        "layer": "Healthcare",
+        "theme": "Biotech, Diagnostics & Specialty Pharma",
+        "status": "Leading",
+        "rank": 2,
+        "delta1w": 1,
+        "todayPct": 0.88,
+        "thrust": 9.4,
+        "leaders": [
+          "CDNA",
+          "ETON",
+          "VCEL",
+          "TGTX",
+          "VERA",
+          "XERS"
+        ],
+        "note": "Deepest RS 95–99 leadership cluster; VCEL ($62.00) & TGTX ($71.00 PM high) hit fresh highs while ETON coils 1.15% below $68.37."
+      },
+      {
+        "layer": "Consumer Discretionary",
+        "theme": "Apparel, Footwear & Off-Price Retail",
+        "status": "Leading",
+        "rank": 3,
+        "delta1w": 2,
+        "todayPct": 0.78,
+        "thrust": 8.6,
+        "leaders": [
+          "WWW",
+          "COLM",
+          "BURL",
+          "ANF",
+          "DKS"
+        ],
+        "note": "WWW ($26.87, +3.43%) hits new 52W high on Cyber Monday momentum while BURL ($252.50) coils 0.43% under $253.58 pivot."
+      },
+      {
+        "layer": "Consumer Services",
+        "theme": "Leisure, Fitness & Restaurant Turnarounds",
+        "status": "Leading",
+        "rank": 4,
+        "delta1w": 2,
+        "todayPct": 0.91,
+        "thrust": 6.6,
+        "leaders": [
+          "LTH",
+          "CBRL",
+          "BLMN"
+        ],
+        "note": "LTH ($49.10, +1.47%) breaks out above $48.48 flat-base pivot; CBRL ($76.92) & BLMN ($10.95) extend gains."
+      },
+      {
+        "layer": "Healthcare Services",
+        "theme": "Fertility & Outpatient Behavioral Health",
+        "status": "Leading",
+        "rank": 5,
+        "delta1w": 1,
+        "todayPct": 0.25,
+        "thrust": 4.2,
+        "leaders": [
+          "PGNY",
+          "LFST"
+        ],
+        "note": "PGNY ($36.75, +0.93%) triggers $36.50 handle breakout while LFST ($14.25) retests $14.00 base pivot on light volume."
+      },
+      {
+        "layer": "Software",
+        "theme": "Cybersecurity & Enterprise AI Automation",
+        "status": "Leading",
+        "rank": 6,
+        "delta1w": 0,
+        "todayPct": 0.43,
+        "thrust": 5.1,
+        "leaders": [
+          "OKTA",
+          "APPN",
+          "GEN"
+        ],
+        "note": "OKTA ($210.65, +1.54%) leads ahead of Tue Dec 1 AMC earnings; APPN ($56.30) holds inside $55.00–$57.75 buy zone."
+      },
+      {
+        "layer": "Mega-Cap Semis",
+        "theme": "AI GPU & Legacy PC Hardware Laggards",
+        "status": "Breaking Down",
+        "rank": 27,
+        "delta1w": -4,
+        "todayPct": -1.85,
+        "thrust": -11.2,
+        "leaders": [
+          "NVDA",
+          "HPQ"
+        ],
+        "note": "NVDA ($146.79, -2.46% on 10.32M PM vol) pressured by expanded SE Asia neocloud export rules & Tue House testimony."
+      }
+    ]
+  },
+  "focusSetups": [
+    {
+      "ticker": "WWW",
+      "grade": "A",
+      "theme": "Consumer Apparel & Footwear",
+      "price": 26.87,
+      "chgPct": 3.43,
+      "rs": 96,
+      "eps": 86,
+      "baseStage": "Stage 2 Flat Base Breakout (6W, 13% depth)",
+      "groupCheck": "Rank #3 Apparel & Footwear (confirmed by COLM, ANF, BURL, DKS)",
+      "liquidity": "$44M/day | SI 6.8% (3.4 DTC) | ADR 3.4% | RVol 3.4x | CR 96%",
+      "pivot": 25.87,
+      "maxBuy": 27.16,
+      "support": "10d $25.35 / 21d $24.70 / 50d $23.60",
+      "stop": 24.06,
+      "note": "New 52W high $26.87 in premarket (+3.87% above $25.87 pivot); still actionable below $27.16 5% max buy."
+    },
+    {
+      "ticker": "LTH",
+      "grade": "A-",
+      "theme": "Consumer Leisure & Fitness",
+      "price": 49.1,
+      "chgPct": 1.47,
+      "rs": 95,
+      "eps": 83,
+      "baseStage": "Stage 2 Flat Base Breakout (5W, 11% depth)",
+      "groupCheck": "Rank #4 Consumer Leisure & Fitness (confirmed by CBRL, BLMN, DKS)",
+      "liquidity": "$68M/day | SI 5.4% (2.8 DTC) | ADR 2.9% | RVol 2.6x | CR 98%",
+      "pivot": 48.48,
+      "maxBuy": 50.9,
+      "support": "10d $47.65 / 21d $46.80 / 50d $45.10",
+      "stop": 45.09,
+      "note": "Fresh 52W high breakout at $49.10 (+1.28% above $48.48 pivot); prime Monday buy inside 5% zone (<=$50.90)."
+    },
+    {
+      "ticker": "PGNY",
+      "grade": "A-",
+      "theme": "Healthcare Services & Fertility",
+      "price": 36.75,
+      "chgPct": 0.93,
+      "rs": 96,
+      "eps": 79,
+      "baseStage": "Stage 1 Cup-with-Handle Breakout (8W, 16% depth)",
+      "groupCheck": "Rank #5 Healthcare Services (confirmed by LFST, VCEL, CDNA)",
+      "liquidity": "$52M/day | SI 7.9% (4.1 DTC) | ADR 3.3% | RVol 2.3x | CR 96%",
+      "pivot": 36.5,
+      "maxBuy": 38.33,
+      "support": "10d $35.85 / 21d $35.10 / 50d $33.80",
+      "stop": 33.95,
+      "note": "Clearing $36.50 handle pivot in premarket (+0.68%); actionable buy targeting $37.16 52W high trigger (<=$38.33)."
+    },
+    {
+      "ticker": "VCEL",
+      "grade": "A",
+      "theme": "Biotech & Cell Therapy",
+      "price": 62,
+      "chgPct": 1.03,
+      "rs": 97,
+      "eps": 87,
+      "baseStage": "Stage 2 Cup-with-Handle Breakout (7W, 15% depth)",
+      "groupCheck": "Rank #2 Biotech & Cell Therapy (confirmed by CDNA, TGTX, ETON)",
+      "liquidity": "$41M/day | SI 5.1% (3.2 DTC) | ADR 3.2% | RVol 2.4x | CR 98%",
+      "pivot": 59.42,
+      "maxBuy": 62.39,
+      "support": "10d $59.10 / 21d $57.80 / 50d $55.40",
+      "stop": 55.26,
+      "note": "New 52W high $62.00 in premarket (+4.34% above $59.42 pivot); actionable inside $62.39 5% ceiling."
+    },
+    {
+      "ticker": "ETON",
+      "grade": "A-",
+      "theme": "Specialty Pharma & Rare Disease",
+      "price": 67.58,
+      "chgPct": 1.05,
+      "rs": 99,
+      "eps": 88,
+      "baseStage": "Stage 2 High Tight Base / Ascending Handle (4W, 11% depth)",
+      "groupCheck": "Rank #2 Specialty Pharma & Rare Disease (confirmed by XERS, TGTX, AMRX)",
+      "liquidity": "$29M/day | SI 6.4% (3.5 DTC) | ADR 3.8% | RVol 2.5x | CR 94%",
+      "pivot": 68.37,
+      "maxBuy": 71.79,
+      "support": "10d $64.80 / 21d $62.40 / 50d $58.90",
+      "stop": 63.58,
+      "note": "Coiling 1.15% (79c) below $68.37 high-base pivot after +11.07% run from $60.85; actionable add on $68.37 break."
+    },
+    {
+      "ticker": "CBRL",
+      "grade": "A-",
+      "theme": "Restaurants & Turnaround Retail",
+      "price": 76.92,
+      "chgPct": 0.43,
+      "rs": 89,
+      "eps": 84,
+      "baseStage": "Stage 1 Turnaround Cup-with-Handle (9W, 18% depth)",
+      "groupCheck": "Rank #4 Restaurants & Turnaround Retail (confirmed by BLMN, LTH)",
+      "liquidity": "$58M/day | SI 14.2% (4.8 DTC) | ADR 3.7% | RVol 2.3x | CR 96%",
+      "pivot": 74.32,
+      "maxBuy": 78.04,
+      "support": "10d $73.80 / 21d $71.90 / 50d $68.50",
+      "stop": 69.12,
+      "note": "Pressing $76.97 52W high (+3.50% above $74.32 pivot); actionable inside $78.04 5% ceiling before Dec 8 Q1 earnings."
+    },
+    {
+      "ticker": "APPN",
+      "grade": "B+",
+      "theme": "Enterprise AI & Automation",
+      "price": 56.3,
+      "chgPct": 0.3,
+      "rs": 94,
+      "eps": 78,
+      "baseStage": "Stage 1 Cup-with-Handle Breakout (7W, 16% depth)",
+      "groupCheck": "Rank #6 Enterprise AI & Software (confirmed by OKTA, GEN)",
+      "liquidity": "$38M/day | SI 8.1% (4.3 DTC) | ADR 3.5% | RVol 2.1x | CR 90%",
+      "pivot": 55,
+      "maxBuy": 57.75,
+      "support": "10d $54.60 / 21d $53.40 / 50d $51.20",
+      "stop": 51.15,
+      "note": "Holding +2.36% above $55.00 handle pivot (touched $56.95 PM); actionable inside $57.75 5% ceiling."
+    },
+    {
+      "ticker": "BURL",
+      "grade": "A-",
+      "theme": "Apparel, Footwear & Off-Price Retail",
+      "price": 252.5,
+      "chgPct": -0.24,
+      "rs": 89,
+      "eps": 90,
+      "baseStage": "Stage 2 Cup-with-Handle Post-Earnings Coil (6W, 14% depth)",
+      "groupCheck": "Rank #3 Off-Price & Apparel Retail (confirmed by WWW, ANF, DKS, COLM)",
+      "liquidity": "$215M/day | SI 4.2% (2.1 DTC) | ADR 2.8% | RVol 1.8x | CR 86%",
+      "pivot": 253.58,
+      "maxBuy": 266.26,
+      "support": "10d $248.90 / 21d $245.10 / 50d $239.40",
+      "stop": 235.83,
+      "note": "Coiling 0.43% ($1.08) below $253.58 cup-with-handle pivot; actionable trigger at $253.58 (<=$266.26)."
+    }
+  ],
+  "extendedMovers": [
+    {
+      "ticker": "SNDK",
+      "price": 89.81,
+      "pivot": 74.1,
+      "extPct": 21.2,
+      "note": "9.36M PM vol (+5.21% PM after +15.96% Fri); wait for 10d EMA flag."
+    },
+    {
+      "ticker": "CDNA",
+      "price": 78.35,
+      "pivot": 70,
+      "extPct": 11.93,
+      "note": "#1 Tracker winner (+11.93% vs Row 4 entry); ride 10d EMA ($73.60)."
+    },
+    {
+      "ticker": "STX",
+      "price": 544.84,
+      "pivot": 488.2,
+      "extPct": 11.6,
+      "note": "+6.90% PM gap on Kioxia/KOSPI catalyst; wait for ORH/VWAP test."
+    },
+    {
+      "ticker": "DELL",
+      "price": 324.28,
+      "pivot": 295.11,
+      "extPct": 9.88,
+      "note": "Row 28 (+9.16% vs $297.06 entry); Day-2 PEG follow-through."
+    },
+    {
+      "ticker": "WDC",
+      "price": 307.51,
+      "pivot": 280,
+      "extPct": 9.83,
+      "note": "+5.27% PM gap on Kioxia/KOSPI catalyst; wait for 10d EMA flag."
+    },
+    {
+      "ticker": "ANF",
+      "price": 182.5,
+      "pivot": 168.1,
+      "extPct": 8.57,
+      "note": "Row 26 (+3.13% vs $176.96 entry); digesting Friday's $185.81 high."
+    },
+    {
+      "ticker": "BLMN",
+      "price": 10.95,
+      "pivot": 10.25,
+      "extPct": 6.83,
+      "note": "Row 18 (+5.80% vs $10.35 entry); hold on 10d EMA ($10.48)."
+    },
+    {
+      "ticker": "DKS",
+      "price": 164.32,
+      "pivot": 153.85,
+      "extPct": 6.81,
+      "note": "Row 24 (+7.28% vs $153.17 entry); hold on 10d EMA ($158.90)."
+    },
+    {
+      "ticker": "COLM",
+      "price": 81,
+      "pivot": 76.05,
+      "extPct": 6.51,
+      "note": "Row 11 (+8.01% vs $74.99 entry); hold on 10d EMA ($78.10)."
+    },
+    {
+      "ticker": "TGTX",
+      "price": 69.96,
+      "pivot": 66.12,
+      "extPct": 5.81,
+      "note": "Row 3 (+10.45% vs $63.34 entry); touched $71.00 PM high."
+    },
+    {
+      "ticker": "COGT",
+      "price": 35.65,
+      "pivot": 33.76,
+      "extPct": 5.6,
+      "note": "Row 21 (+8.00% vs $33.01 entry); hold on 10d EMA ($34.25)."
+    },
+    {
+      "ticker": "XERS",
+      "price": 17.96,
+      "pivot": 17.04,
+      "extPct": 5.4,
+      "note": "Row 16 (+2.51% vs $17.52 entry); buy only on dip <=$17.89."
+    },
+    {
+      "ticker": "OKTA",
+      "price": 210.65,
+      "pivot": 200.06,
+      "extPct": 5.29,
+      "note": "Row 7 (+10.02% vs $191.46 entry); trim 1/3–1/2 before Tue Dec 1 AMC earnings."
+    }
+  ],
+  "breakdowns": [
+    {
+      "ticker": "NVDA",
+      "price": 146.79,
+      "chgPct": -2.46,
+      "layer": "Mega-Cap Semis (Stage 4 Laggard)",
+      "note": "10.32M PM vol near Friday's $145.39 52W low on expanded SE Asia neocloud export rules & Tue Dec 1 House testimony."
+    },
+    {
+      "ticker": "HPQ",
+      "price": 18.42,
+      "chgPct": -0.65,
+      "layer": "Legacy PC Hardware (Stage 4 Laggard)",
+      "note": "Pinned at 52W lows following FY27 EPS guide-down and 4,000–6,000 layoffs."
+    },
+    {
+      "ticker": "PRCH",
+      "price": 7.7,
+      "chgPct": -2.16,
+      "layer": "Vertical Software (Stopped Out Nov 25)",
+      "note": "Sole tracker stop-out (-9.62% at $8.08); remains below declining 21d/50d MAs."
+    }
+  ],
+  "radar": [
+    {
+      "date": "2026-12-01",
+      "event": "OKTA Q3 FY27 Earnings (AMC)",
+      "impact": "Implied Move ±19.1% — Trim 1/3 to 1/2 of Row 7 position ($210.65 PM, +10.02% gain) into pre-earnings strength."
+    },
+    {
+      "date": "2026-12-01",
+      "event": "Nvidia CEO Jensen Huang Closed-Door House Committee Testimony & US ISM Manufacturing PMI",
+      "impact": "Keep semi exposure concentrated in AI Memory/Storage (MU, DELL, STX, WDC, SNDK) rather than GPU laggards (NVDA)."
+    },
+    {
+      "date": "2026-12-02",
+      "event": "DLTR Q3 FY27 Earnings (BMO)",
+      "impact": "Implied Move ±9.5% — Row 23 ($148.48 PM, -3.99% vs $154.65 entry) has zero profit cushion; exit before Tuesday's close if cushion <5%."
+    },
+    {
+      "date": "2026-12-04",
+      "event": "US November Nonfarm Payrolls (8:30 AM ET)",
+      "impact": "Final jobs report ahead of Dec 8–9 FOMC meeting; watch 10Y Treasury yield (4.93%) at 5.00% resistance."
+    },
+    {
+      "date": "2026-12-08",
+      "event": "CBRL Q1 FY27 Earnings & FOMC 2-Day Policy Meeting Kickoff",
+      "impact": "CBRL ($76.92 PM) is up +8.72% from Row 9 entry ($70.75); build 10%+ cushion before Dec 8 print."
+    }
+  ],
+  "skipTraps": [
+    {
+      "ticker": "SNDK / STX / WDC",
+      "reason": "Chasing +5.2% to +6.9% premarket memory gaps extended +9.8% to +21.2% past base pivots violates the 5% max-buy rule; wait for intraday ORH/VWAP consolidation or 10d EMA flag."
+    },
+    {
+      "ticker": "NVDA",
+      "reason": "Bottom-fishing a Stage 4 downtrend ($146.79, -2.46% PM on 10.32M vol) below declining 50d/200d MAs ahead of Congressional testimony and SE Asia neocloud export curbs."
+    },
+    {
+      "ticker": "DLTR (Into Wed BMO Earnings)",
+      "reason": "Holding an underwater setup (-3.99% vs $154.65 entry, sitting at $148.48 PM) through a ±9.5% binary earnings event without a 7%–10% profit cushion."
+    }
+  ]
+}
