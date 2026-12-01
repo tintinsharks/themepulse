@@ -275,6 +275,22 @@ function isRowPullback50(r, stockMap) {
   return true;
 }
 
+// 2-Day Tight coil (O'Neil / Minervini tight closes signaling supply exhaustion)
+function isRow2dt(r, stockMap) {
+  if (!r) return false;
+  const s = stockMap?.[r.ticker];
+  return Boolean(s?.two_day_tight === 1 || s?.two_day_tight === true);
+}
+
+// 8-Week MA support touch / bounce (touch_8w / bounce_8w, or within -2.5%..+3.5% of rising 8w MA)
+function isRow8w(r, stockMap) {
+  if (!r) return false;
+  const s = stockMap?.[r.ticker];
+  if (!s) return false;
+  if (s.touch_8w === 1 || s.bounce_8w === 1) return true;
+  return typeof s.pct_from_8w === "number" && Number.isFinite(s.pct_from_8w) && s.pct_from_8w >= -2.5 && s.pct_from_8w <= 3.5;
+}
+
 function sanitizePresetConfig(raw, fallback = DEFAULT_GOTO_PRESET) {
   if (!raw || typeof raw !== "object") return fallback;
   return {
@@ -289,6 +305,8 @@ function sanitizePresetConfig(raw, fallback = DEFAULT_GOTO_PRESET) {
     onlyEmaStack: Boolean(raw.onlyEmaStack),
     onlyEarly: Boolean(raw.onlyEarly),
     onlyPullback: Boolean(raw.onlyPullback),
+    only2dt: Boolean(raw.only2dt),
+    only8w: Boolean(raw.only8w),
     onlyPp: Boolean(raw.onlyPp),
     minDollarVol: typeof raw.minDollarVol === "number" && Number.isFinite(raw.minDollarVol) && raw.minDollarVol >= 0 ? raw.minDollarVol : fallback.minDollarVol,
     noHealth: raw.noHealth == null ? fallback.noHealth : Boolean(raw.noHealth),
@@ -351,6 +369,8 @@ function matchesPreset(cur, target) {
     cur.onlyEmaStack === Boolean(target.onlyEmaStack) &&
     cur.onlyEarly === Boolean(target.onlyEarly) &&
     cur.onlyPullback === Boolean(target.onlyPullback) &&
+    cur.only2dt === Boolean(target.only2dt) &&
+    cur.only8w === Boolean(target.only8w) &&
     cur.onlyPp === Boolean(target.onlyPp) &&
     cur.minDollarVol === (target.minDollarVol ?? 0) &&
     cur.noHealth === Boolean(target.noHealth) &&
@@ -492,6 +512,8 @@ export default function ZangerBriefSection({
   const [onlyEmaStack, setOnlyEmaStack] = useState(() => loadGotoPreset().onlyEmaStack); // bullish 8 > 20 > 50 EMA stack
   const [onlyEarly, setOnlyEarly] = useState(() => loadGotoPreset().onlyEarly); // early wake-up (green/above open, <= 1.15x ADR)
   const [onlyPullback, setOnlyPullback] = useState(() => loadGotoPreset().onlyPullback); // 50d/8w pullback below 20d SMA with dry volume
+  const [only2dt, setOnly2dt] = useState(() => Boolean(loadGotoPreset().only2dt)); // 2-Day Tight coil
+  const [only8w, setOnly8w] = useState(() => Boolean(loadGotoPreset().only8w)); // 8-Week MA touch / support
   const [onlyPp, setOnlyPp] = useState(() => loadGotoPreset().onlyPp); // >= 2 pocket pivots in last 30 sessions
   const [minDollarVol, setMinDollarVol] = useState(() => loadGotoPreset().minDollarVol); // 0 | 20e6 | 50e6 | 100e6
   const [bars30Map, setBars30Map] = useState({});
@@ -603,6 +625,8 @@ export default function ZangerBriefSection({
     setOnlyEmaStack(Boolean(preset.onlyEmaStack));
     setOnlyEarly(Boolean(preset.onlyEarly));
     setOnlyPullback(Boolean(preset.onlyPullback));
+    setOnly2dt(Boolean(preset.only2dt));
+    setOnly8w(Boolean(preset.only8w));
     setOnlyPp(Boolean(preset.onlyPp));
     setMinDollarVol(preset.minDollarVol ?? 0);
     setNoHealth(preset.noHealth);
@@ -636,6 +660,8 @@ export default function ZangerBriefSection({
     onlyEmaStack,
     onlyEarly,
     onlyPullback,
+    only2dt,
+    only8w,
     onlyPp,
     minDollarVol,
     noHealth,
@@ -695,6 +721,8 @@ export default function ZangerBriefSection({
     onlyEmaStack,
     onlyEarly,
     onlyPullback,
+    only2dt,
+    only8w,
     onlyPp,
     minDollarVol,
     noHealth,
@@ -707,7 +735,7 @@ export default function ZangerBriefSection({
     cleanOnly,
   }), [
     catTab, baseFilter, boFilter, only9M, onlyOrh, only30m, onlyNear52w,
-    onlyFresh, onlyEmaStack, onlyEarly, onlyPullback, onlyPp, minDollarVol,
+    onlyFresh, onlyEmaStack, onlyEarly, onlyPullback, only2dt, only8w, onlyPp, minDollarVol,
     noHealth, themeFilter, excludedThemes, minAdr, minZvr, minRs, epsOnly, cleanOnly,
   ]);
 
@@ -1032,6 +1060,8 @@ export default function ZangerBriefSection({
       if (onlyEmaStack && !(r.emaStack ?? Boolean(stockMap?.[r.ticker]?.ema_stack))) return false;
       if (onlyEarly && !isRowEarlyWakeup(r)) return false;
       if (onlyPullback && !isRowPullback50(r, stockMap)) return false;
+      if (only2dt && !isRow2dt(r, stockMap)) return false;
+      if (only8w && !isRow8w(r, stockMap)) return false;
       if (onlyPp && (r.ppCount ?? stockMap?.[r.ticker]?.pp_count_30d ?? 0) < 2) return false;
       if (minDollarVol > 0 && (r.avgDollarVol ?? stockMap?.[r.ticker]?.avg_dollar_vol_raw ?? 0) < minDollarVol) return false;
       if ((catTab === "zanger" || catTab === "bo" || catTab === "all") && minZvr > 1.0 && (r.zvr ?? 0) < minZvr) return false;
@@ -1071,6 +1101,8 @@ export default function ZangerBriefSection({
     onlyEmaStack,
     onlyEarly,
     onlyPullback,
+    only2dt,
+    only8w,
     onlyPp,
     minDollarVol,
     onlyOrh,
@@ -1520,6 +1552,8 @@ export default function ZangerBriefSection({
     if (onlyEmaStack && !isRowEmaStack(r)) return false;
     if (onlyEarly && !isRowEarlyWakeup(r)) return false;
     if (onlyPullback && !isRowPullback50(r, stockMap)) return false;
+    if (only2dt && !isRow2dt(r, stockMap)) return false;
+    if (only8w && !isRow8w(r, stockMap)) return false;
     if (onlyPp && getRowPpCount(r) < 2) return false;
     if (minDollarVol > 0 && getRowAvgDollarVol(r) < minDollarVol) return false;
     if ((catTab === "zanger" || catTab === "bo" || catTab === "all") && minZvr > 1.0 && (r.zvr ?? 0) < minZvr) return false;
@@ -1550,6 +1584,8 @@ export default function ZangerBriefSection({
   const countEmaStack = tabBaseRows.filter(isRowEmaStack).length;
   const countEarly = tabBaseRows.filter(isRowEarlyWakeup).length;
   const countPullback = tabBaseRows.filter((r) => isRowPullback50(r, stockMap)).length;
+  const count2dt = tabBaseRows.filter((r) => isRow2dt(r, stockMap)).length;
+  const count8w = tabBaseRows.filter((r) => isRow8w(r, stockMap)).length;
 
   const filteredNoTheme = syncFilteredNoTheme.filter((r) => {
     if (onlyOrh && !isRowOrh(r)) return false;
@@ -2774,6 +2810,20 @@ export default function ZangerBriefSection({
                 >
                   PB 50d <span style={{ opacity: 0.75 }}>{countPullback}</span>
                 </button>
+                <button
+                  onClick={() => setOnly2dt((v) => !v)}
+                  title="2-Day Tight coil: two consecutive tight closes signaling supply exhaustion (stacks cleanly with Pullback or Early)"
+                  style={{ ...chipStyle(only2dt, "#38bdf8"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  2DT <span style={{ opacity: 0.75 }}>{count2dt}</span>
+                </button>
+                <button
+                  onClick={() => setOnly8w((v) => !v)}
+                  title="8-Week MA support: touching, bouncing off, or sitting within −2.5%..+3.5% of the 8-week moving average"
+                  style={{ ...chipStyle(only8w, "#c084fc"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  8W <span style={{ opacity: 0.75 }}>{count8w}</span>
+                </button>
                 {bars30Loading ? (
                   <span style={{ fontSize: 9.5, fontFamily: MONO, color: A.textMuted }}>
                     30m… ({pivot30Scan.scanned})
@@ -2844,6 +2894,20 @@ export default function ZangerBriefSection({
                   style={{ ...chipStyle(onlyPullback, "#fb923c"), fontFamily: MONO, fontSize: 10.5 }}
                 >
                   PB 50d <span style={{ opacity: 0.75 }}>{countPullback}</span>
+                </button>
+                <button
+                  onClick={() => setOnly2dt((v) => !v)}
+                  title="2-Day Tight coil: two consecutive tight closes signaling supply exhaustion (stacks cleanly with Pullback or Early)"
+                  style={{ ...chipStyle(only2dt, "#38bdf8"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  2DT <span style={{ opacity: 0.75 }}>{count2dt}</span>
+                </button>
+                <button
+                  onClick={() => setOnly8w((v) => !v)}
+                  title="8-Week MA support: touching, bouncing off, or sitting within −2.5%..+3.5% of the 8-week moving average"
+                  style={{ ...chipStyle(only8w, "#c084fc"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  8W <span style={{ opacity: 0.75 }}>{count8w}</span>
                 </button>
                 {bars30Loading ? (
                   <span style={{ fontSize: 9.5, fontFamily: MONO, color: A.textMuted }}>
