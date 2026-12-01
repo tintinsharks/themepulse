@@ -108,6 +108,7 @@ const DEFAULT_GOTO_PRESET = {
   onlyFresh: true,
   onlyEmaStack: false,
   onlyEarly: false,
+  onlyPullback: false,
   onlyPp: false,
   minDollarVol: 20e6,
   noHealth: true,
@@ -131,6 +132,7 @@ const ALL_PRESET = {
   onlyFresh: false,
   onlyEmaStack: false,
   onlyEarly: false,
+  onlyPullback: false,
   onlyPp: false,
   minDollarVol: 20e6,
   noHealth: true,
@@ -154,6 +156,7 @@ const EARLY_PRESET = {
   onlyFresh: true,
   onlyEmaStack: true,
   onlyEarly: true,
+  onlyPullback: false,
   onlyPp: false,
   minDollarVol: 20e6,
   noHealth: true,
@@ -162,6 +165,31 @@ const EARLY_PRESET = {
   minAdr: 3.0,
   minZvr: 1.0,
   minRs: 80,
+  epsOnly: false,
+  cleanOnly: false,
+  defaultSort: { k: "rs", d: -1 },
+};
+
+const PULLBACK_PRESET = {
+  catTab: "all",
+  baseFilter: "core",
+  boFilter: null,
+  only9M: false,
+  onlyOrh: false,
+  only30m: false,
+  onlyNear52w: false,
+  onlyFresh: false,
+  onlyEmaStack: false,
+  onlyEarly: false,
+  onlyPullback: true,
+  onlyPp: false,
+  minDollarVol: 20e6,
+  noHealth: true,
+  themeFilter: null,
+  excludedThemes: [],
+  minAdr: 4.0,
+  minZvr: 1.0,
+  minRs: 90,
   epsOnly: false,
   cleanOnly: false,
   defaultSort: { k: "rs", d: -1 },
@@ -178,6 +206,7 @@ const BREAKOUTS_PRESET = {
   onlyFresh: false,
   onlyEmaStack: false,
   onlyEarly: false,
+  onlyPullback: false,
   onlyPp: false,
   minDollarVol: 20e6,
   noHealth: true,
@@ -201,6 +230,7 @@ const TIGHT_BASES_PRESET = {
   onlyFresh: true,
   onlyEmaStack: true,
   onlyEarly: false,
+  onlyPullback: false,
   onlyPp: false,
   minDollarVol: 20e6,
   noHealth: true,
@@ -224,6 +254,27 @@ function isRowEarlyWakeup(r) {
   return movingUp && (chg == null || chg >= -1.0);
 }
 
+// Elite 50d/8w pullback leader: above 50d SMA, price >= $5, pulled back below 20d SMA
+// going into the session (-12%..0%), within 22% of 52wH, and dry pullback volume (<= 1.05x).
+function isRowPullback50(r, stockMap) {
+  if (!r) return false;
+  const s = stockMap?.[r.ticker] || null;
+  const px = r.price ?? s?.close ?? 0;
+  if (!(px >= 5)) return false;
+  if (r.below50 === true || s?.above_50ma === false || s?.above_50ma === 0) return false;
+  const eodSma20 = typeof s?.sma20_pct === "number" && Number.isFinite(s.sma20_pct)
+    ? s.sma20_pct
+    : (typeof r.sma20Pct === "number" && Number.isFinite(r.sma20Pct) ? r.sma20Pct : null);
+  if (eodSma20 == null || eodSma20 >= 0 || eodSma20 < -12) return false;
+  const off52 = typeof s?.off_52w_high === "number" && Number.isFinite(s.off_52w_high)
+    ? s.off_52w_high
+    : (typeof r.off52 === "number" && Number.isFinite(r.off52) ? r.off52 : null);
+  if (off52 != null && off52 < -22) return false;
+  const pbVol = s?.pullback_vol_ratio;
+  if (typeof pbVol === "number" && Number.isFinite(pbVol) && pbVol > 1.05) return false;
+  return true;
+}
+
 function sanitizePresetConfig(raw, fallback = DEFAULT_GOTO_PRESET) {
   if (!raw || typeof raw !== "object") return fallback;
   return {
@@ -237,6 +288,7 @@ function sanitizePresetConfig(raw, fallback = DEFAULT_GOTO_PRESET) {
     onlyFresh: raw.onlyFresh == null ? fallback.onlyFresh : Boolean(raw.onlyFresh),
     onlyEmaStack: Boolean(raw.onlyEmaStack),
     onlyEarly: Boolean(raw.onlyEarly),
+    onlyPullback: Boolean(raw.onlyPullback),
     onlyPp: Boolean(raw.onlyPp),
     minDollarVol: typeof raw.minDollarVol === "number" && Number.isFinite(raw.minDollarVol) && raw.minDollarVol >= 0 ? raw.minDollarVol : fallback.minDollarVol,
     noHealth: raw.noHealth == null ? fallback.noHealth : Boolean(raw.noHealth),
@@ -298,6 +350,7 @@ function matchesPreset(cur, target) {
     cur.onlyFresh === Boolean(target.onlyFresh) &&
     cur.onlyEmaStack === Boolean(target.onlyEmaStack) &&
     cur.onlyEarly === Boolean(target.onlyEarly) &&
+    cur.onlyPullback === Boolean(target.onlyPullback) &&
     cur.onlyPp === Boolean(target.onlyPp) &&
     cur.minDollarVol === (target.minDollarVol ?? 0) &&
     cur.noHealth === Boolean(target.noHealth) &&
@@ -438,6 +491,7 @@ export default function ZangerBriefSection({
   const [onlyFresh, setOnlyFresh] = useState(() => loadGotoPreset().onlyFresh); // buy-zone: near/above 20d SMA & <= 2x ADR above 20d
   const [onlyEmaStack, setOnlyEmaStack] = useState(() => loadGotoPreset().onlyEmaStack); // bullish 8 > 20 > 50 EMA stack
   const [onlyEarly, setOnlyEarly] = useState(() => loadGotoPreset().onlyEarly); // early wake-up (green/above open, <= 1.15x ADR)
+  const [onlyPullback, setOnlyPullback] = useState(() => loadGotoPreset().onlyPullback); // 50d/8w pullback below 20d SMA with dry volume
   const [onlyPp, setOnlyPp] = useState(() => loadGotoPreset().onlyPp); // >= 2 pocket pivots in last 30 sessions
   const [minDollarVol, setMinDollarVol] = useState(() => loadGotoPreset().minDollarVol); // 0 | 20e6 | 50e6 | 100e6
   const [bars30Map, setBars30Map] = useState({});
@@ -548,6 +602,7 @@ export default function ZangerBriefSection({
     setOnlyFresh(Boolean(preset.onlyFresh));
     setOnlyEmaStack(Boolean(preset.onlyEmaStack));
     setOnlyEarly(Boolean(preset.onlyEarly));
+    setOnlyPullback(Boolean(preset.onlyPullback));
     setOnlyPp(Boolean(preset.onlyPp));
     setMinDollarVol(preset.minDollarVol ?? 0);
     setNoHealth(preset.noHealth);
@@ -580,6 +635,7 @@ export default function ZangerBriefSection({
     onlyFresh,
     onlyEmaStack,
     onlyEarly,
+    onlyPullback,
     onlyPp,
     minDollarVol,
     noHealth,
@@ -638,6 +694,7 @@ export default function ZangerBriefSection({
     onlyFresh,
     onlyEmaStack,
     onlyEarly,
+    onlyPullback,
     onlyPp,
     minDollarVol,
     noHealth,
@@ -650,7 +707,7 @@ export default function ZangerBriefSection({
     cleanOnly,
   }), [
     catTab, baseFilter, boFilter, only9M, onlyOrh, only30m, onlyNear52w,
-    onlyFresh, onlyEmaStack, onlyEarly, onlyPp, minDollarVol,
+    onlyFresh, onlyEmaStack, onlyEarly, onlyPullback, onlyPp, minDollarVol,
     noHealth, themeFilter, excludedThemes, minAdr, minZvr, minRs, epsOnly, cleanOnly,
   ]);
 
@@ -664,6 +721,10 @@ export default function ZangerBriefSection({
   );
   const isEarlyPresetActive = useMemo(
     () => matchesPreset(currentFilterState, EARLY_PRESET),
+    [currentFilterState]
+  );
+  const isPullbackPresetActive = useMemo(
+    () => matchesPreset(currentFilterState, PULLBACK_PRESET),
     [currentFilterState]
   );
   const isBreakoutsPresetActive = useMemo(
@@ -970,6 +1031,7 @@ export default function ZangerBriefSection({
       }
       if (onlyEmaStack && !(r.emaStack ?? Boolean(stockMap?.[r.ticker]?.ema_stack))) return false;
       if (onlyEarly && !isRowEarlyWakeup(r)) return false;
+      if (onlyPullback && !isRowPullback50(r, stockMap)) return false;
       if (onlyPp && (r.ppCount ?? stockMap?.[r.ticker]?.pp_count_30d ?? 0) < 2) return false;
       if (minDollarVol > 0 && (r.avgDollarVol ?? stockMap?.[r.ticker]?.avg_dollar_vol_raw ?? 0) < minDollarVol) return false;
       if ((catTab === "zanger" || catTab === "bo" || catTab === "all") && minZvr > 1.0 && (r.zvr ?? 0) < minZvr) return false;
@@ -1008,6 +1070,7 @@ export default function ZangerBriefSection({
     onlyFresh,
     onlyEmaStack,
     onlyEarly,
+    onlyPullback,
     onlyPp,
     minDollarVol,
     onlyOrh,
@@ -1456,6 +1519,7 @@ export default function ZangerBriefSection({
     if (onlyFresh && !isRowFresh(r)) return false;
     if (onlyEmaStack && !isRowEmaStack(r)) return false;
     if (onlyEarly && !isRowEarlyWakeup(r)) return false;
+    if (onlyPullback && !isRowPullback50(r, stockMap)) return false;
     if (onlyPp && getRowPpCount(r) < 2) return false;
     if (minDollarVol > 0 && getRowAvgDollarVol(r) < minDollarVol) return false;
     if ((catTab === "zanger" || catTab === "bo" || catTab === "all") && minZvr > 1.0 && (r.zvr ?? 0) < minZvr) return false;
@@ -1485,6 +1549,7 @@ export default function ZangerBriefSection({
   const countFresh = tabBaseRows.filter(isRowFresh).length;
   const countEmaStack = tabBaseRows.filter(isRowEmaStack).length;
   const countEarly = tabBaseRows.filter(isRowEarlyWakeup).length;
+  const countPullback = tabBaseRows.filter((r) => isRowPullback50(r, stockMap)).length;
 
   const filteredNoTheme = syncFilteredNoTheme.filter((r) => {
     if (onlyOrh && !isRowOrh(r)) return false;
@@ -2255,6 +2320,26 @@ export default function ZangerBriefSection({
             </button>
             <button
               type="button"
+              onClick={() => applyGotoPreset(PULLBACK_PRESET)}
+              title="50d/8w Pullback Leaders preset: >50d Leaders · RS ≥ 90 · ADR ≥ 4% · ≥$20M · No Health · Pulled back below 20d SMA (−12%..0%, ≤22% off 52wH, dry vol) · sorted by RS"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                background: isPullbackPresetActive ? "rgba(251,146,60,0.18)" : "transparent",
+                border: `1px solid ${isPullbackPresetActive ? "#fb923c" : A.border}`,
+                color: isPullbackPresetActive ? "#fb923c" : A.textDim,
+                borderRadius: 6,
+                padding: "3px 7px",
+                fontSize: 10.5,
+                fontWeight: isPullbackPresetActive ? 800 : 600,
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+              }}
+            >
+              Pullback
+            </button>
+            <button
+              type="button"
               onClick={() => applyGotoPreset(BREAKOUTS_PRESET)}
               title="Breakouts preset: Breakouts tab · ≤15% 52wH · ZVR ≥ 1.5x · RS ≥ 75 · ADR ≥ 3.5% · ≥$20M · No Health"
               style={{
@@ -2682,6 +2767,13 @@ export default function ZangerBriefSection({
                 >
                   Early <span style={{ opacity: 0.75 }}>{countEarly}</span>
                 </button>
+                <button
+                  onClick={() => setOnlyPullback((v) => !v)}
+                  title="50d/8w Pullback: above 50d SMA, price ≥ $5, pulled back below 20d SMA (−12%..0%), within 22% of 52wH, dry pullback volume (≤ 1.05×)"
+                  style={{ ...chipStyle(onlyPullback, "#fb923c"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  PB 50d <span style={{ opacity: 0.75 }}>{countPullback}</span>
+                </button>
                 {bars30Loading ? (
                   <span style={{ fontSize: 9.5, fontFamily: MONO, color: A.textMuted }}>
                     30m… ({pivot30Scan.scanned})
@@ -2745,6 +2837,13 @@ export default function ZangerBriefSection({
                   style={{ ...chipStyle(onlyEarly, "#34d399"), fontFamily: MONO, fontSize: 10.5 }}
                 >
                   Early <span style={{ opacity: 0.75 }}>{countEarly}</span>
+                </button>
+                <button
+                  onClick={() => setOnlyPullback((v) => !v)}
+                  title="50d/8w Pullback: above 50d SMA, price ≥ $5, pulled back below 20d SMA (−12%..0%), within 22% of 52wH, dry pullback volume (≤ 1.05×)"
+                  style={{ ...chipStyle(onlyPullback, "#fb923c"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  PB 50d <span style={{ opacity: 0.75 }}>{countPullback}</span>
                 </button>
                 {bars30Loading ? (
                   <span style={{ fontSize: 9.5, fontFamily: MONO, color: A.textMuted }}>
