@@ -1,0 +1,994 @@
+{
+  "id": "brief-2026-12-01-intraday-1212",
+  "date": "2026-12-01",
+  "session": "intraday",
+  "label": "Tuesday, Dec 1, 2026 — 12:12 PM PT (3:12 PM ET • Hour 6 Power Hour Brief)",
+  "headline": "QQQ (+1.79% at $669.90, new high $670.39), SPY (+0.87% at $739.27, 93% CR), and IWM (+0.91% at $276.09) press session highs into Power Hour as VIX drops to 19.29 (-12.16%, low 19.25); DELL ($352.45, +7.32%) overtakes COGT as #1 Tracker Winner (+18.65% vs entry), MU ($733.46, +6.23%), COHR ($270.18, +11.35%), STX ($590.24, +4.73%), WDC ($332.96, +3.52%), SNDK ($92.00, high $92.86 on 107.1M vol), and VERA ($35.51, +1.69%) hit new highs, while ANET (+8.38%), VRT (+8.29%), and APH (+6.99%) trigger fresh actionable breakouts.",
+  "regime": {
+    "status": "Confirmed Uptrend (Day 7 Post-FTD — SPY, QQQ & IWM All Pressing Power Hour Highs Above Key Moving Averages)",
+    "exposurePct": "55%–70% Selective Exposure",
+    "leadingCount": 27,
+    "breakingDownCount": 7,
+    "netSpread": 20,
+    "indices": {
+      "SPY": {
+        "price": 739.27,
+        "chgPct": 0.87,
+        "vs21dPct": 3.05,
+        "vs50dPct": 4.34,
+        "vs200dPct": 0.81,
+        "note": "Open $735.47, High $739.68 (93% CR), Low $733.44, Vol 4.90M — holding +0.81% above its $733.34 200d SMA."
+      },
+      "QQQ": {
+        "price": 669.9,
+        "chgPct": 1.79,
+        "vs21dPct": 4.54,
+        "vs50dPct": 5.58,
+        "vs200dPct": 1.03,
+        "note": "Open $661.38, New Session High $670.39 (95% CR — testing $670 2-month downtrend line), Low $659.50, Vol 33.53M — extending +1.03% above its $663.10 200d SMA."
+      },
+      "IWM": {
+        "price": 276.09,
+        "chgPct": 0.91,
+        "vs21dPct": 3.29,
+        "vs50dPct": 4.34,
+        "note": "Open $274.22, High $276.62 (88% CR), Low $272.35, Vol 3.02M — small caps rebounding into Power Hour."
+      }
+    }
+  },
+  "macroTape": {
+    "VIX": {
+      "value": 19.29,
+      "chgPct": -12.16,
+      "note": "New session low 19.25 (-12.34%) — melting down inside the sub-20 green zone (-46.3% off its 35.9 November peak)."
+    },
+    "US10Y": {
+      "value": "5.03%",
+      "chgBps": 7,
+      "note": "Oct JOLTS Job Openings jumped to 7.739M (vs 7.45M est) and Nov ISM Mfg PMI beat at 55.4% (vs 55.2% est) alongside Fed Vice Chair Bowman's House testimony."
+    },
+    "WTI": {
+      "value": 82.35,
+      "chgPct": -0.87,
+      "note": "Moderating near $82/bbl, supporting transport and consumer margins."
+    },
+    "DXY": {
+      "value": 104.45,
+      "chgPct": 0.42,
+      "note": "Firm on above-consensus US JOLTS and ISM manufacturing data."
+    }
+  },
+  "breakouts": [
+    {
+      "ticker": "CBRS",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG",
+        "9M"
+      ],
+      "price": 117.45,
+      "chgPct": 17.97,
+      "zvr": 8.5,
+      "thrust": 152.7,
+      "cr": 33,
+      "rs": 89,
+      "layer": "LEADING",
+      "note": "28.71M vol; holding +1.70% above $115.49 open after $128.17 morning high (+23.0% extended vs $95.50 pivot — no chase)."
+    },
+    {
+      "ticker": "BE",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG",
+        "9M"
+      ],
+      "price": 230.05,
+      "chgPct": 19.56,
+      "zvr": 7.1,
+      "thrust": 138.9,
+      "cr": 91,
+      "rs": 94,
+      "layer": "LEADING",
+      "note": "New session high $232.25 on 34.18M vol (+8.99% from open) on SpaceX Starbase fuel-cell order (+15.95% above $198.40 pivot — extended)."
+    },
+    {
+      "ticker": "COHR",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 270.18,
+      "chgPct": 11.35,
+      "zvr": 5.8,
+      "thrust": 65.8,
+      "cr": 96,
+      "rs": 91,
+      "layer": "LEADING",
+      "note": "New session high $271.11 (96% CR) on 7.30M vol; Tracker Row 31 ($242.64 entry) is up +11.35% in 1 day (+16.46% above $232.00 pivot)."
+    },
+    {
+      "ticker": "DELL",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 352.45,
+      "chgPct": 7.32,
+      "zvr": 4.6,
+      "thrust": 33.7,
+      "cr": 98,
+      "rs": 84,
+      "layer": "LEADING",
+      "note": "New session high $352.91 (98% CR) on 6.58M vol on Dell AI Data Platform launch; Tracker Row 28 ($297.06 entry) is up +18.65% (#1 Tracker Winner)."
+    },
+    {
+      "ticker": "MU",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG",
+        "9M"
+      ],
+      "price": 733.46,
+      "chgPct": 6.23,
+      "zvr": 4.9,
+      "thrust": 30.5,
+      "cr": 97,
+      "rs": 80,
+      "layer": "LEADING",
+      "note": "New session high $734.81 (97% CR) on 26.29M vol; Tracker Row 30 ($646.95 entry) is up +13.37% (+14.89% above $638.40 pivot)."
+    },
+    {
+      "ticker": "MRVL",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "9M"
+      ],
+      "price": 154.73,
+      "chgPct": 6.76,
+      "zvr": 4.4,
+      "thrust": 29.7,
+      "cr": 90,
+      "rs": 83,
+      "layer": "LEADING",
+      "note": "New session high $155.57 on 29.77M vol ahead of tonight's AMC Q3 FY27 print (+5.98% above $146.00 pivot — avoid pre-EPS chase)."
+    },
+    {
+      "ticker": "MP",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 39.69,
+      "chgPct": 6.87,
+      "zvr": 4.3,
+      "thrust": 29.5,
+      "cr": 83,
+      "rs": 84,
+      "layer": "IMPROVING",
+      "note": "Holding near $40.10 high on 5.90M vol; Tracker Row 35 ($37.14 entry) up +6.87% (+8.74% above $36.50 pivot)."
+    },
+    {
+      "ticker": "ANET",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 197.39,
+      "chgPct": 8.38,
+      "zvr": 3.5,
+      "thrust": 29.3,
+      "cr": 100,
+      "rs": 94,
+      "layer": "LEADING",
+      "note": "FRESH HOUR-6 BREAKOUT: New high $197.45 (100% CR) on 4.12M vol — actionable +2.54% above $192.50 cup-with-handle pivot (max buy $202.13)."
+    },
+    {
+      "ticker": "VRT",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 203.3,
+      "chgPct": 8.29,
+      "zvr": 3.4,
+      "thrust": 28.2,
+      "cr": 95,
+      "rs": 92,
+      "layer": "LEADING",
+      "note": "FRESH HOUR-6 BREAKOUT: New high $203.79 (95% CR) on 3.93M vol — actionable +2.68% above $198.00 flat-base pivot (max buy $207.90)."
+    },
+    {
+      "ticker": "AVGO",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG",
+        "9M"
+      ],
+      "price": 344.73,
+      "chgPct": 6.3,
+      "zvr": 4.2,
+      "thrust": 26.5,
+      "cr": 92,
+      "rs": 82,
+      "layer": "LEADING",
+      "note": "Holding near $346.06 high on 14.09M vol; Tracker Row 33 ($324.30 entry) up +6.30% (+7.73% above $320.00 pivot)."
+    },
+    {
+      "ticker": "LITE",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 585.65,
+      "chgPct": 6.34,
+      "zvr": 3.6,
+      "thrust": 22.8,
+      "cr": 88,
+      "rs": 95,
+      "layer": "LEADING",
+      "note": "High $589.98 on 3.70M vol; rallying alongside COHR (+11.35%) in optical networking."
+    },
+    {
+      "ticker": "APH",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG",
+        "9M"
+      ],
+      "price": 84.82,
+      "chgPct": 6.99,
+      "zvr": 3.2,
+      "thrust": 22.4,
+      "cr": 99,
+      "rs": 93,
+      "layer": "LEADING",
+      "note": "FRESH HOUR-6 BREAKOUT: New high $84.85 (99% CR) on 9.98M vol — actionable +2.81% above $82.50 flat-base pivot (max buy $86.63)."
+    },
+    {
+      "ticker": "STX",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 590.24,
+      "chgPct": 4.73,
+      "zvr": 4.2,
+      "thrust": 19.9,
+      "cr": 95,
+      "rs": 86,
+      "layer": "LEADING",
+      "note": "New session high $592.00 (95% CR) on 3.19M vol (+6.22% V-bottom reversal off $557.32 morning low)."
+    },
+    {
+      "ticker": "SNDK",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "QMAG",
+        "9M"
+      ],
+      "price": 92,
+      "chgPct": 2.41,
+      "zvr": 6.4,
+      "thrust": 15.4,
+      "cr": 89,
+      "rs": 88,
+      "layer": "LEADING",
+      "note": "New session high $92.86 (+3.37%) in Power Hour on 107.06M vol; Tracker Row 32 ($89.83 entry) is up +2.41% (+6.48% above $86.40 pivot)."
+    },
+    {
+      "ticker": "WDC",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 332.96,
+      "chgPct": 3.52,
+      "zvr": 3.9,
+      "thrust": 13.7,
+      "cr": 94,
+      "rs": 85,
+      "layer": "LEADING",
+      "note": "New session high $333.98 (94% CR) on 3.99M vol (+5.21% off $317.44 morning low, +7.41% above $310.00 pivot)."
+    },
+    {
+      "ticker": "CLS",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 232.37,
+      "chgPct": 5.45,
+      "zvr": 2.5,
+      "thrust": 13.6,
+      "cr": 87,
+      "rs": 93,
+      "layer": "LEADING",
+      "note": "New session high $234.33 on 1.71M vol — actionable +1.69% above $228.50 flat-base pivot (max buy $239.93)."
+    },
+    {
+      "ticker": "VERA",
+      "types": [
+        "ZANGER",
+        "SB$"
+      ],
+      "price": 35.51,
+      "chgPct": 1.69,
+      "zvr": 2,
+      "thrust": 3.4,
+      "cr": 98,
+      "rs": 86,
+      "layer": "LEADING",
+      "note": "ACTIONABLE (Row 29, +3.65%): New session high $35.54 (98% CR) in Power Hour; +4.07% above $34.12 ORH pivot (max buy $35.83)."
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "DELL",
+      "price": 352.45,
+      "chgPct": 7.32,
+      "zvr": 4.6,
+      "cr": 98,
+      "rs": 84,
+      "alerts": [
+        "#1 WINNER (+18.7%)",
+        "NEW HIGH"
+      ],
+      "note": "#1 Tracker Winner (Row 28, $297.06 entry): Surged +$2.98 in Power Hour to a new high of $352.91 (+18.65% gain vs entry) on Dell AI Data Platform launch."
+    },
+    {
+      "list": "PORT",
+      "ticker": "COGT",
+      "price": 38.9,
+      "chgPct": 2.1,
+      "zvr": 2.9,
+      "cr": 84,
+      "rs": 95,
+      "alerts": [
+        "#2 WINNER (+17.8%)",
+        "PT $68"
+      ],
+      "note": "#2 Tracker Winner (Row 21, $33.01 entry): Holding +17.84% gain (touched $39.57 = +19.87% today) after HC Wainwright's $68 PT upgrade."
+    },
+    {
+      "list": "PORT",
+      "ticker": "CDNA",
+      "price": 80.07,
+      "chgPct": 1.57,
+      "zvr": 2.1,
+      "cr": 50,
+      "rs": 99,
+      "alerts": [
+        "#3 WINNER (+14.4%)",
+        "RS 99"
+      ],
+      "note": "#3 Tracker Winner (Row 4, $70.00 entry): Up +14.39% (hit $81.27 = +16.10% today). Trail stop at 10d EMA ($76.10)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "MU",
+      "price": 733.46,
+      "chgPct": 6.23,
+      "zvr": 4.9,
+      "cr": 97,
+      "rs": 80,
+      "alerts": [
+        "+13.4% GAIN",
+        "NEW HIGH $734.81"
+      ],
+      "note": "Row 30 ($646.95 entry): Ripped +$7.63 in Power Hour to $734.81 high (+13.37% vs Friday's entry, +14.89% above $638.40 pivot). Raise stop to $646.95."
+    },
+    {
+      "list": "PORT",
+      "ticker": "COHR",
+      "price": 270.18,
+      "chgPct": 11.35,
+      "zvr": 5.8,
+      "cr": 96,
+      "rs": 91,
+      "alerts": [
+        "+11.4% IN 1 DAY",
+        "NEW HIGH"
+      ],
+      "note": "Row 31 ($242.64 entry): New session high $271.11 (+11.35% vs yesterday's entry, +16.46% above $232.00 pivot). Hold core; raise stop to $242.64."
+    },
+    {
+      "list": "PORT",
+      "ticker": "SNDK",
+      "price": 92,
+      "chgPct": 2.41,
+      "zvr": 6.4,
+      "cr": 89,
+      "rs": 88,
+      "alerts": [
+        "NEW HIGH $92.86",
+        "107.1M VOL"
+      ],
+      "note": "Row 32 ($89.83 entry, +2.41%): Hit a new session high of $92.86 (+3.37%) in Power Hour on 107.06M vol (+6.48% above $86.40 pivot). Hold full core."
+    },
+    {
+      "list": "PORT",
+      "ticker": "MP",
+      "price": 39.69,
+      "chgPct": 6.87,
+      "zvr": 4.3,
+      "cr": 83,
+      "rs": 84,
+      "alerts": [
+        "ZANGER",
+        "+6.9% GAIN"
+      ],
+      "note": "Row 35 ($37.14 entry, +6.87%): Holding near $40.10 high (+8.74% above $36.50 pivot). Hold core."
+    },
+    {
+      "list": "PORT",
+      "ticker": "AVGO",
+      "price": 344.73,
+      "chgPct": 6.3,
+      "zvr": 4.2,
+      "cr": 92,
+      "rs": 82,
+      "alerts": [
+        "ZANGER",
+        "+6.3% GAIN"
+      ],
+      "note": "Row 33 ($324.30 entry, +6.30%): Holding near $346.06 high (+7.73% above $320.00 pivot). Hold core."
+    },
+    {
+      "list": "PORT",
+      "ticker": "VERA",
+      "price": 35.51,
+      "chgPct": 1.69,
+      "zvr": 2,
+      "cr": 98,
+      "rs": 86,
+      "alerts": [
+        "IN BUY ZONE",
+        "NEW HIGH $35.54"
+      ],
+      "note": "Actionable Power Hour Breakout (Row 29, $34.26 entry, +3.65%): Surged to $35.54 high (98% CR); +4.07% above $34.12 ORH pivot (max buy $35.83)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "AVAV",
+      "price": 102.68,
+      "chgPct": 2.41,
+      "zvr": 2.8,
+      "cr": 44,
+      "rs": 82,
+      "alerts": [
+        "IN BUY ZONE",
+        "ZANGER"
+      ],
+      "note": "Actionable (Row 34, $100.26 entry, +2.41%): Touched $103.74 in Power Hour; +3.93% above $98.80 pivot (inside $103.74 5% max buy)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "TGTX",
+      "price": 68.59,
+      "chgPct": -0.44,
+      "zvr": 1.6,
+      "cr": 78,
+      "rs": 97,
+      "alerts": [
+        "IN BUY ZONE",
+        "RS 97"
+      ],
+      "note": "Grade A+ Actionable (Row 3, $63.34 entry, +8.29%): Climbed +30c in Power Hour to 78% CR; +3.74% above $66.12 handle pivot (max buy $69.43)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "COLM",
+      "price": 78.1,
+      "chgPct": 0.09,
+      "zvr": 1.5,
+      "cr": 42,
+      "rs": 94,
+      "alerts": [
+        "IN BUY ZONE",
+        "RS 94"
+      ],
+      "note": "Grade A+ Actionable (Row 11, $74.99 entry, +4.15%): Flipped green in Power Hour; +2.70% above $76.05 pivot (max buy $79.85)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "WWW",
+      "price": 26.46,
+      "chgPct": 1.59,
+      "zvr": 1.8,
+      "cr": 81,
+      "rs": 96,
+      "alerts": [
+        "IN BUY ZONE",
+        "RS 96"
+      ],
+      "note": "Grade A Actionable (Row 12, $24.76 entry, +6.87%): Pushed to $26.46 (81% CR); +2.28% above $25.87 flat-base pivot (max buy $27.16)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "VCEL",
+      "price": 60.68,
+      "chgPct": -0.61,
+      "zvr": 1.5,
+      "cr": 23,
+      "rs": 97,
+      "alerts": [
+        "IN BUY ZONE",
+        "RS 97"
+      ],
+      "note": "Grade A Actionable (Row 10, $57.52 entry, +5.49%): +2.12% above $59.42 flat-base pivot (max buy $62.39)."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "ANET",
+      "price": 197.39,
+      "chgPct": 8.38,
+      "zvr": 3.5,
+      "cr": 100,
+      "rs": 94,
+      "alerts": [
+        "BO",
+        "IN BUY ZONE"
+      ],
+      "note": "Fresh Power Hour Breakout: Actionable at $197.39 (+2.54% above $192.50 cup-with-handle pivot, max buy $202.13)."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "VRT",
+      "price": 203.3,
+      "chgPct": 8.29,
+      "zvr": 3.4,
+      "cr": 95,
+      "rs": 92,
+      "alerts": [
+        "BO",
+        "IN BUY ZONE"
+      ],
+      "note": "Fresh Power Hour Breakout: Actionable at $203.30 (+2.68% above $198.00 flat-base pivot, max buy $207.90)."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "APH",
+      "price": 84.82,
+      "chgPct": 6.99,
+      "zvr": 3.2,
+      "cr": 99,
+      "rs": 93,
+      "alerts": [
+        "BO",
+        "IN BUY ZONE"
+      ],
+      "note": "Fresh Power Hour Breakout: Actionable at $84.82 (+2.81% above $82.50 flat-base pivot, max buy $86.63)."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "CLS",
+      "price": 232.37,
+      "chgPct": 5.45,
+      "zvr": 2.5,
+      "cr": 87,
+      "rs": 93,
+      "alerts": [
+        "BO",
+        "IN BUY ZONE"
+      ],
+      "note": "Fresh Breakout (New High $234.33): Actionable at $232.37 (+1.69% above $228.50 flat-base pivot, max buy $239.93)."
+    },
+    {
+      "list": "FLG",
+      "ticker": "CBRL",
+      "price": 76.52,
+      "chgPct": 1.04,
+      "zvr": 1.8,
+      "cr": 92,
+      "rs": 89,
+      "alerts": [
+        "FINAL 48M TRIM",
+        "WED BMO EPS"
+      ],
+      "note": "Row 9 ($70.75 entry, +8.16%): Pressing $76.67 52-week high at 92% CR — trim 1/2 before the 4:00 PM ET bell ahead of tomorrow's Wed BMO Q1 report."
+    },
+    {
+      "list": "FLG",
+      "ticker": "OKTA",
+      "price": 205.61,
+      "chgPct": -4.9,
+      "zvr": 2.8,
+      "cr": 23,
+      "rs": 98,
+      "alerts": [
+        "EARNINGS TONIGHT AMC"
+      ],
+      "note": "Row 7 ($191.46 entry, +7.39%): Holding +2.77% above $200.06 pivot heading into tonight's AMC Q3 print (5:00 PM ET call). Keep reduced by 1/3–1/2."
+    },
+    {
+      "list": "FLG",
+      "ticker": "DLTR",
+      "price": 142.07,
+      "chgPct": -3.56,
+      "zvr": 2,
+      "cr": 7,
+      "rs": 92,
+      "alerts": [
+        "7% STOP VIOLATED",
+        "EXIT NOW"
+      ],
+      "note": "Row 13 ($154.65 entry, -8.13%): Hit new low $141.61 below $143.82 (-7.0%) hard O'Neil stop ahead of Wed BMO Q3 earnings — confirm full exit before the bell."
+    }
+  ],
+  "layerUpdates": {
+    "summary": "ThemePulse layer breadth expanded to a session best of 27 Leading vs. 7 Breaking Down (+20 net spread) in Power Hour as Optical/Custom Silicon & AI Networking (COHR +11.35%, ANET +8.38%, DELL +7.32%, APH +6.99%, MRVL +6.76%, LITE +6.34%, AVGO +6.30%, CLS +5.45%), Memory/Storage (MU +6.23%, STX +4.73%, WDC +3.52%, SNDK +2.41%), and Data Center Power (BE +19.56%, VRT +8.29%) all pressed session highs into the final hour.",
+    "rows": [
+      {
+        "layer": "LEADING",
+        "theme": "Optical, AI Networking & Servers",
+        "status": "LEADING",
+        "rank": 1,
+        "delta1w": "+3",
+        "todayPct": 7.65,
+        "thrust": 97.4,
+        "leaders": [
+          "CBRS",
+          "COHR",
+          "ANET",
+          "DELL",
+          "APH",
+          "MRVL",
+          "LITE",
+          "AVGO",
+          "CLS"
+        ],
+        "note": "COHR ($271.11), DELL ($352.91), ANET ($197.45), APH ($84.85), MRVL ($155.57), and CLS ($234.33) all printed new session highs in Power Hour."
+      },
+      {
+        "layer": "LEADING",
+        "theme": "Memory & Mass-Capacity Storage",
+        "status": "LEADING",
+        "rank": 2,
+        "delta1w": "+2",
+        "todayPct": 4.22,
+        "thrust": 96.1,
+        "leaders": [
+          "MU",
+          "STX",
+          "WDC",
+          "SNDK"
+        ],
+        "note": "All 4 leaders hit new session highs in Hour 6: MU ($734.81, +6.23%), STX ($592.00, +4.73%), WDC ($333.98, +3.52%), and SNDK ($92.86, +2.41% on 107.06M vol)."
+      },
+      {
+        "layer": "LEADING",
+        "theme": "Data Center Power, Cooling & Fuel Cells",
+        "status": "LEADING",
+        "rank": 3,
+        "delta1w": "+4",
+        "todayPct": 7.48,
+        "thrust": 93.2,
+        "leaders": [
+          "BE",
+          "VRT",
+          "GEV",
+          "VST"
+        ],
+        "note": "BE hit $232.25 (+19.56% at $230.05) and VRT broke out to a new high of $203.79 (+8.29%, actionable +2.68% above $198.00 pivot)."
+      },
+      {
+        "layer": "LEADING",
+        "theme": "Biotech & Commercial MedTech",
+        "status": "LEADING",
+        "rank": 4,
+        "delta1w": "-2",
+        "todayPct": 1.45,
+        "thrust": 84.8,
+        "leaders": [
+          "COGT",
+          "ETON",
+          "VERA",
+          "CDNA",
+          "TGTX",
+          "VCEL"
+        ],
+        "note": "VERA surged to a new high of $35.54 (+1.69% at $35.51, 98% CR) while ETON (+1.89%), COGT (+2.10%), CDNA (+1.57%), TGTX (-0.44%), and VCEL (-0.61%) hold strong."
+      },
+      {
+        "layer": "LEADING",
+        "theme": "Footwear & Specialty Apparel",
+        "status": "LEADING",
+        "rank": 5,
+        "delta1w": "-1",
+        "todayPct": 0.95,
+        "thrust": 76.2,
+        "leaders": [
+          "WWW",
+          "COLM",
+          "DKS"
+        ],
+        "note": "WWW (+1.59% at $26.46, 81% CR) and COLM (+0.09% at $78.10) both remain actionable inside their 5% buy zones."
+      },
+      {
+        "layer": "IMPROVING",
+        "theme": "Rare Earths & Autonomous Defense",
+        "status": "IMPROVING",
+        "rank": 6,
+        "delta1w": "+3",
+        "todayPct": 4.64,
+        "thrust": 80.5,
+        "leaders": [
+          "MP",
+          "AVAV"
+        ],
+        "note": "MP holds +6.87% ($39.69) and AVAV ($102.68, +2.41%) remains actionable inside its $98.80–$103.74 buy zone."
+      },
+      {
+        "layer": "BREAKING DOWN",
+        "theme": "Enterprise Cyber, Discount Retail & Vaccines",
+        "status": "BREAKING DOWN",
+        "rank": 24,
+        "delta1w": "-6",
+        "todayPct": -9.86,
+        "thrust": 14.8,
+        "leaders": [
+          "PCVX",
+          "RBRK",
+          "OKTA",
+          "CPRT",
+          "DLTR"
+        ],
+        "note": "PCVX (-23.60%), RBRK (-14.81%), OKTA (-4.90%), CPRT (-4.43%), and DLTR (-3.56% at $142.07) remain under heavy closing-hour liquidation."
+      }
+    ]
+  },
+  "intradayMovers": [
+    {
+      "bucket": "Fresh This Hour",
+      "ticker": "ANET",
+      "pre603": "$186.40 (+2.34%)",
+      "hr1_712": "$186.60 (+2.45%)",
+      "hr2_800": "$190.07 (+4.36%)",
+      "hr3_922": "$191.05 (+4.90%)",
+      "hr4_1002": "$193.11 (+6.03%)",
+      "hr5_1117": "$196.13 (+7.69%)",
+      "hr6_1212": "$197.39 (+8.38%)",
+      "vsOpenPct": 5.27,
+      "trajectory": "Building / Accumulating",
+      "catalystUrl": "https://www.marketbeat.com/",
+      "verdict": "New session high $197.45 (100% CR, 3.5x ZVR) — actionable +2.54% above $192.50 cup-with-handle pivot (max buy $202.13)."
+    },
+    {
+      "bucket": "Fresh This Hour",
+      "ticker": "VRT",
+      "pre603": "$193.87 (+3.27%)",
+      "hr1_712": "$196.24 (+4.53%)",
+      "hr2_800": "$197.92 (+5.42%)",
+      "hr3_922": "$200.73 (+6.92%)",
+      "hr4_1002": "$202.07 (+7.63%)",
+      "hr5_1117": "$202.49 (+7.86%)",
+      "hr6_1212": "$203.30 (+8.29%)",
+      "vsOpenPct": 4.97,
+      "trajectory": "Building / Accumulating",
+      "catalystUrl": "https://www.marketbeat.com/",
+      "verdict": "New session high $203.79 (95% CR, 3.4x ZVR) — actionable +2.68% above $198.00 flat-base pivot (max buy $207.90)."
+    },
+    {
+      "bucket": "Fresh This Hour",
+      "ticker": "APH",
+      "pre603": "$80.78 (+1.89%)",
+      "hr1_712": "$82.47 (+4.02%)",
+      "hr2_800": "$83.18 (+4.92%)",
+      "hr3_922": "$83.41 (+5.21%)",
+      "hr4_1002": "$83.64 (+5.50%)",
+      "hr5_1117": "$84.54 (+6.63%)",
+      "hr6_1212": "$84.82 (+6.99%)",
+      "vsOpenPct": 4.79,
+      "trajectory": "Building / Accumulating",
+      "catalystUrl": "https://www.marketbeat.com/",
+      "verdict": "New session high $84.85 (99% CR, 3.2x ZVR) — actionable +2.81% above $82.50 flat-base pivot (max buy $86.63)."
+    },
+    {
+      "bucket": "Fresh This Hour",
+      "ticker": "VERA",
+      "pre603": "$34.95 (+0.09%)",
+      "hr1_712": "$34.18 (-2.12%)",
+      "hr2_800": "$34.58 (-0.99%)",
+      "hr3_922": "$34.79 (-0.37%)",
+      "hr4_1002": "$34.89 (-0.09%)",
+      "hr5_1117": "$35.14 (+0.63%)",
+      "hr6_1212": "$35.51 (+1.69%)",
+      "vsOpenPct": 1.84,
+      "trajectory": "Building / Accumulating",
+      "catalystUrl": "https://www.google.com/finance/quote/VERA:NASDAQ",
+      "verdict": "New session high $35.54 (98% CR); Row 29 ($34.26 entry, +3.65%) sits +4.07% above $34.12 ORH pivot (actionable up to $35.83)."
+    },
+    {
+      "bucket": "Carryover Mover",
+      "ticker": "DELL",
+      "pre603": "$335.00 (+2.03%)",
+      "hr1_712": "$340.26 (+3.63%)",
+      "hr2_800": "$348.64 (+6.16%)",
+      "hr3_922": "$350.42 (+6.73%)",
+      "hr4_1002": "$350.85 (+6.86%)",
+      "hr5_1117": "$349.47 (+6.42%)",
+      "hr6_1212": "$352.45 (+7.32%)",
+      "vsOpenPct": 5.59,
+      "trajectory": "Building / Accumulating",
+      "catalystUrl": "https://www.dell.com/en-us/blog/dell-ai-data-platform-accelerates-enterprise-ai",
+      "verdict": "New session high $352.91 (98% CR, 4.6x ZVR) on Dell AI Data Platform launch; Row 28 ($297.06 entry) is up +18.65% (#1 Tracker Winner)."
+    },
+    {
+      "bucket": "Carryover Mover",
+      "ticker": "MU",
+      "pre603": "$699.64 (+1.33%)",
+      "hr1_712": "$698.01 (+1.09%)",
+      "hr2_800": "$705.98 (+2.25%)",
+      "hr3_922": "$717.94 (+3.98%)",
+      "hr4_1002": "$718.93 (+4.12%)",
+      "hr5_1117": "$725.83 (+5.12%)",
+      "hr6_1212": "$733.46 (+6.23%)",
+      "vsOpenPct": 3.66,
+      "trajectory": "Building / Accumulating",
+      "catalystUrl": "https://www.google.com/finance/quote/MU:NASDAQ",
+      "verdict": "New session high $734.81 (97% CR, 4.9x ZVR); Row 30 ($646.95 entry) is up +13.37%."
+    },
+    {
+      "bucket": "Carryover Mover",
+      "ticker": "COHR",
+      "pre603": "$250.85 (+3.38%)",
+      "hr1_712": "$256.00 (+5.52%)",
+      "hr2_800": "$262.00 (+7.98%)",
+      "hr3_922": "$264.05 (+8.84%)",
+      "hr4_1002": "$267.01 (+10.04%)",
+      "hr5_1117": "$269.09 (+10.92%)",
+      "hr6_1212": "$270.18 (+11.35%)",
+      "vsOpenPct": 8.14,
+      "trajectory": "Building / Accumulating",
+      "catalystUrl": "https://www.trefis.com/stock/spy/articles/629560/sp-500-movers-winners-sndk-cohr-lite-losers-vrtx-podd-sjm/2026-11-28",
+      "verdict": "New session high $271.11 (96% CR, 5.8x ZVR); Row 31 ($242.64 entry) is up +11.35% in a single day."
+    },
+    {
+      "bucket": "Carryover Mover",
+      "ticker": "STX",
+      "pre603": "$580.00 (+2.91%)",
+      "hr1_712": "$561.31 (-0.40%)",
+      "hr2_800": "$570.53 (+1.23%)",
+      "hr3_922": "$576.76 (+2.34%)",
+      "hr4_1002": "$583.85 (+3.59%)",
+      "hr5_1117": "$588.33 (+4.39%)",
+      "hr6_1212": "$590.24 (+4.73%)",
+      "vsOpenPct": 1.35,
+      "trajectory": "Building / Accumulating",
+      "catalystUrl": "https://247wallst.com/investing/2026/12/01/seagate-had-a-negative-november-but-now-it-looks-super-cheap-is-450-the-permanent-floor-for-stx-stock/",
+      "verdict": "New session high $592.00 (95% CR, 4.2x ZVR) — +6.22% V-bottom reversal off $557.32 morning low."
+    },
+    {
+      "bucket": "Carryover Mover",
+      "ticker": "WDC",
+      "pre603": "$329.49 (+2.44%)",
+      "hr1_712": "$320.15 (-0.46%)",
+      "hr2_800": "$322.93 (+0.40%)",
+      "hr3_922": "$327.47 (+1.82%)",
+      "hr4_1002": "$328.78 (+2.22%)",
+      "hr5_1117": "$330.82 (+2.86%)",
+      "hr6_1212": "$332.96 (+3.52%)",
+      "vsOpenPct": 0.25,
+      "trajectory": "Building / Accumulating",
+      "catalystUrl": "https://www.zacks.com/commentary/3037864/memory-stocks-remember-how-to-rally",
+      "verdict": "New session high $333.98 (94% CR, 3.9x ZVR) — +5.21% V-bottom reversal off $317.44 morning low."
+    },
+    {
+      "bucket": "Carryover Mover",
+      "ticker": "SNDK",
+      "pre603": "$89.85 (+0.02%)",
+      "hr1_712": "$86.78 (-3.40%)",
+      "hr2_800": "$89.59 (-0.27%)",
+      "hr3_922": "$88.46 (-1.53%)",
+      "hr4_1002": "$89.23 (-0.67%)",
+      "hr5_1117": "$92.02 (+2.43%)",
+      "hr6_1212": "$92.00 (+2.41%)",
+      "vsOpenPct": 2.72,
+      "trajectory": "Building / Accumulating",
+      "catalystUrl": "https://www.zacks.com/commentary/3038239/best-value-stocks-to-buy-now-in-december",
+      "verdict": "New session high $92.86 (+3.37%) in Power Hour on 107.06M vol (6.4x ZVR); Row 32 ($89.83 entry) is up +2.41%."
+    },
+    {
+      "bucket": "Carryover Mover",
+      "ticker": "CLS",
+      "pre603": "$221.50 (+0.52%)",
+      "hr1_712": "$226.88 (+2.96%)",
+      "hr2_800": "$231.22 (+4.93%)",
+      "hr3_922": "$231.49 (+5.06%)",
+      "hr4_1002": "$230.35 (+4.54%)",
+      "hr5_1117": "$233.24 (+5.85%)",
+      "hr6_1212": "$232.37 (+5.45%)",
+      "vsOpenPct": 4.23,
+      "trajectory": "Building / Accumulating",
+      "catalystUrl": "https://www.fool.com/investing/2026/12/01/not-nvidia-not-broadcom-this-ai-infrastructure-stock-will-be-2027-s-biggest-winner/",
+      "verdict": "New session high $234.33 in Power Hour; actionable +1.69% above $228.50 flat-base pivot."
+    },
+    {
+      "bucket": "Faded / Stop Violated",
+      "ticker": "DLTR",
+      "pre603": "$146.50 (-0.55%)",
+      "hr1_712": "$144.70 (-1.77%)",
+      "hr2_800": "$145.36 (-1.32%)",
+      "hr3_922": "$144.95 (-1.60%)",
+      "hr4_1002": "$144.78 (-1.72%)",
+      "hr5_1117": "$142.46 (-3.29%)",
+      "hr6_1212": "$142.07 (-3.56%)",
+      "vsOpenPct": -2.89,
+      "trajectory": "Fading / Reversing",
+      "catalystUrl": "https://www.google.com/finance/quote/DLTR:NASDAQ",
+      "verdict": "Hit new low $141.61 (-8.13% vs $154.65 Row 13 entry, below $143.82 7% stop) ahead of Wed BMO Q3 earnings — confirm full exit before the bell."
+    }
+  ],
+  "leadingPulse": [
+    {
+      "category": "10 Actionable Leaders Inside 5% Buy Zones Entering the Final 48 Minutes",
+      "tickers": [
+        "ANET",
+        "VRT",
+        "APH",
+        "CLS",
+        "VERA",
+        "AVAV",
+        "TGTX",
+        "COLM",
+        "WWW",
+        "VCEL"
+      ],
+      "detail": "Fresh Power Hour breakouts ANET ($197.39, +2.54% above $192.50 pivot), VRT ($203.30, +2.68% above $198.00 pivot), APH ($84.82, +2.81% above $82.50 pivot), and CLS ($232.37, +1.69% above $228.50 pivot) join VERA ($35.51, new high $35.54, +4.07% above $34.12 ORH pivot), AVAV ($102.68, +3.93% above $98.80 pivot), TGTX ($68.59), COLM ($78.10), WWW ($26.46), and VCEL ($60.68) inside actionable 5% buy zones."
+    },
+    {
+      "category": "DELL Overtakes COGT as #1 Tracker Winner (+18.65%) & Yesterday's 4 Entries All Green",
+      "tickers": [
+        "DELL",
+        "COGT",
+        "CDNA",
+        "MU",
+        "COHR",
+        "MP",
+        "AVGO",
+        "SNDK"
+      ],
+      "detail": "DELL ($352.45, new high $352.91, +18.65% vs $297.06 Row 28 entry) overtook COGT ($38.90, +17.84% vs $33.01 Row 21 entry) as #1 Open Winner, followed by CDNA ($80.07, +14.39%) and MU ($733.46, new high $734.81, +13.37%), while yesterday's entries COHR (+11.35%), MP (+6.87%), AVGO (+6.30%), and SNDK (+2.41% at $92.00, high $92.86 on 107.06M vol) are all solidly profitable."
+    },
+    {
+      "category": "Final-Hour Execution Before 4:00 PM ET Bell (DLTR Stop Exit, CBRL Trim, OKTA/MRVL AMC Earnings)",
+      "tickers": [
+        "DLTR",
+        "CBRL",
+        "OKTA",
+        "MRVL",
+        "CRDO"
+      ],
+      "detail": "Confirm full exit in DLTR ($142.07, -3.56%, -8.13% vs $154.65 entry) after violating its $143.82 (-7.0%) stop; trim 1/2 of CBRL ($76.52, +1.04%, +8.16% vs $70.75 entry) into closing strength ahead of Wed BMO Q1 earnings; and keep OKTA ($205.61, -4.90%) reduced by 1/3–1/2 ahead of tonight's AMC Q3 release alongside MRVL ($154.73) and CRDO ($121.36)."
+    }
+  ]
+}
