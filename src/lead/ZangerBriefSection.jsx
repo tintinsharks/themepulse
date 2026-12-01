@@ -34,6 +34,7 @@ import { useMarketQuality } from "../marketQualityStore.js";
 import { computeLivePortfolioPulse, filterRecentHeadlines } from "./briefLive.js";
 import { evalScanHits } from "./scannerMath.js";
 import { analyze30mPivot } from "./pivot30mMath.js";
+import { computeIntradayRsImpulse } from "./patternMath.js";
 import { computeMarketTopGauge, resolveGroupScoreOpts } from "./oneilMath.js";
 import BreakoutFollowThroughCard from "./BreakoutFollowThroughCard.jsx";
 import SignalAttributionCard from "./SignalAttributionCard.jsx";
@@ -291,6 +292,17 @@ function isRow8w(r, stockMap) {
   return typeof s.pct_from_8w === "number" && Number.isFinite(s.pct_from_8w) && s.pct_from_8w >= -2.5 && s.pct_from_8w <= 3.5;
 }
 
+// Red-tape / Intraday Relative Strength vs SPY: green stock outperforming SPY by >= 0.4x ADR (red SPY) or >= 0.5x ADR (green SPY)
+function isRowVsSpy(r, spyChg) {
+  if (!r || typeof r.chg !== "number" || !Number.isFinite(r.chg) || r.chg <= 0) return false;
+  if (typeof spyChg !== "number" || !Number.isFinite(spyChg)) return false;
+  const { spreadPct, impulseAdr } = computeIntradayRsImpulse(r.chg, spyChg, r.adr);
+  if (spreadPct == null || impulseAdr == null) return false;
+  return spyChg < 0
+    ? (impulseAdr >= 0.4 || spreadPct >= 1.5)
+    : (impulseAdr >= 0.5 || spreadPct >= 2.0);
+}
+
 function sanitizePresetConfig(raw, fallback = DEFAULT_GOTO_PRESET) {
   if (!raw || typeof raw !== "object") return fallback;
   return {
@@ -307,6 +319,7 @@ function sanitizePresetConfig(raw, fallback = DEFAULT_GOTO_PRESET) {
     onlyPullback: Boolean(raw.onlyPullback),
     only2dt: Boolean(raw.only2dt),
     only8w: Boolean(raw.only8w),
+    onlyVsSpy: Boolean(raw.onlyVsSpy),
     onlyPp: Boolean(raw.onlyPp),
     minDollarVol: typeof raw.minDollarVol === "number" && Number.isFinite(raw.minDollarVol) && raw.minDollarVol >= 0 ? raw.minDollarVol : fallback.minDollarVol,
     noHealth: raw.noHealth == null ? fallback.noHealth : Boolean(raw.noHealth),
@@ -371,6 +384,7 @@ function matchesPreset(cur, target) {
     cur.onlyPullback === Boolean(target.onlyPullback) &&
     cur.only2dt === Boolean(target.only2dt) &&
     cur.only8w === Boolean(target.only8w) &&
+    cur.onlyVsSpy === Boolean(target.onlyVsSpy) &&
     cur.onlyPp === Boolean(target.onlyPp) &&
     cur.minDollarVol === (target.minDollarVol ?? 0) &&
     cur.noHealth === Boolean(target.noHealth) &&
@@ -514,6 +528,7 @@ export default function ZangerBriefSection({
   const [onlyPullback, setOnlyPullback] = useState(() => loadGotoPreset().onlyPullback); // 50d/8w pullback below 20d SMA with dry volume
   const [only2dt, setOnly2dt] = useState(() => Boolean(loadGotoPreset().only2dt)); // 2-Day Tight coil
   const [only8w, setOnly8w] = useState(() => Boolean(loadGotoPreset().only8w)); // 8-Week MA touch / support
+  const [onlyVsSpy, setOnlyVsSpy] = useState(() => Boolean(loadGotoPreset().onlyVsSpy)); // Red-tape / intraday outperformance vs SPY
   const [onlyPp, setOnlyPp] = useState(() => loadGotoPreset().onlyPp); // >= 2 pocket pivots in last 30 sessions
   const [minDollarVol, setMinDollarVol] = useState(() => loadGotoPreset().minDollarVol); // 0 | 20e6 | 50e6 | 100e6
   const [bars30Map, setBars30Map] = useState({});
@@ -627,6 +642,7 @@ export default function ZangerBriefSection({
     setOnlyPullback(Boolean(preset.onlyPullback));
     setOnly2dt(Boolean(preset.only2dt));
     setOnly8w(Boolean(preset.only8w));
+    setOnlyVsSpy(Boolean(preset.onlyVsSpy));
     setOnlyPp(Boolean(preset.onlyPp));
     setMinDollarVol(preset.minDollarVol ?? 0);
     setNoHealth(preset.noHealth);
@@ -662,6 +678,7 @@ export default function ZangerBriefSection({
     onlyPullback,
     only2dt,
     only8w,
+    onlyVsSpy,
     onlyPp,
     minDollarVol,
     noHealth,
@@ -723,6 +740,7 @@ export default function ZangerBriefSection({
     onlyPullback,
     only2dt,
     only8w,
+    onlyVsSpy,
     onlyPp,
     minDollarVol,
     noHealth,
@@ -735,7 +753,7 @@ export default function ZangerBriefSection({
     cleanOnly,
   }), [
     catTab, baseFilter, boFilter, only9M, onlyOrh, only30m, onlyNear52w,
-    onlyFresh, onlyEmaStack, onlyEarly, onlyPullback, only2dt, only8w, onlyPp, minDollarVol,
+    onlyFresh, onlyEmaStack, onlyEarly, onlyPullback, only2dt, only8w, onlyVsSpy, onlyPp, minDollarVol,
     noHealth, themeFilter, excludedThemes, minAdr, minZvr, minRs, epsOnly, cleanOnly,
   ]);
 
@@ -914,6 +932,11 @@ export default function ZangerBriefSection({
     [liveOn, livePoolTickers, snapMoverTickers, portfolio, watchlist, flaggedTickers]
   );
   const { quotes, at } = useScanQuotes(quoteTickers, liveOn && quoteTickers.length > 0);
+  const spyChg = useMemo(() => {
+    const qSpy = liveOn ? (quotes.get("SPY") || indexQuotes?.get?.("SPY") || null) : null;
+    const raw = qSpy?.change ?? stockMap?.SPY?.change_pct ?? snap?.market?.indices?.find((x) => x?.ticker === "SPY")?.change ?? null;
+    return typeof raw === "number" && Number.isFinite(raw) ? raw : null;
+  }, [liveOn, quotes, indexQuotes, stockMap, snap]);
 
   const livePortAlerts = useMemo(() => {
     if (!portfolio.length && !watchlist.length && !flaggedTickers.length) return null;
@@ -1062,6 +1085,7 @@ export default function ZangerBriefSection({
       if (onlyPullback && !isRowPullback50(r, stockMap)) return false;
       if (only2dt && !isRow2dt(r, stockMap)) return false;
       if (only8w && !isRow8w(r, stockMap)) return false;
+      if (onlyVsSpy && !isRowVsSpy(r, spyChg)) return false;
       if (onlyPp && (r.ppCount ?? stockMap?.[r.ticker]?.pp_count_30d ?? 0) < 2) return false;
       if (minDollarVol > 0 && (r.avgDollarVol ?? stockMap?.[r.ticker]?.avg_dollar_vol_raw ?? 0) < minDollarVol) return false;
       if ((catTab === "zanger" || catTab === "bo" || catTab === "all") && minZvr > 1.0 && (r.zvr ?? 0) < minZvr) return false;
@@ -1103,6 +1127,7 @@ export default function ZangerBriefSection({
     onlyPullback,
     only2dt,
     only8w,
+    onlyVsSpy,
     onlyPp,
     minDollarVol,
     onlyOrh,
@@ -1119,6 +1144,7 @@ export default function ZangerBriefSection({
     snap,
     stockMap,
     tickerLayer,
+    spyChg,
   ]);
   const pivot30ScanKey = pivot30Scan.key;
 
@@ -1554,6 +1580,7 @@ export default function ZangerBriefSection({
     if (onlyPullback && !isRowPullback50(r, stockMap)) return false;
     if (only2dt && !isRow2dt(r, stockMap)) return false;
     if (only8w && !isRow8w(r, stockMap)) return false;
+    if (onlyVsSpy && !isRowVsSpy(r, spyChg)) return false;
     if (onlyPp && getRowPpCount(r) < 2) return false;
     if (minDollarVol > 0 && getRowAvgDollarVol(r) < minDollarVol) return false;
     if ((catTab === "zanger" || catTab === "bo" || catTab === "all") && minZvr > 1.0 && (r.zvr ?? 0) < minZvr) return false;
@@ -1586,6 +1613,8 @@ export default function ZangerBriefSection({
   const countPullback = tabBaseRows.filter((r) => isRowPullback50(r, stockMap)).length;
   const count2dt = tabBaseRows.filter((r) => isRow2dt(r, stockMap)).length;
   const count8w = tabBaseRows.filter((r) => isRow8w(r, stockMap)).length;
+  const countVsSpy = tabBaseRows.filter((r) => isRowVsSpy(r, spyChg)).length;
+  const isRedSpyTape = spyChg != null && spyChg <= -0.25;
 
   const filteredNoTheme = syncFilteredNoTheme.filter((r) => {
     if (onlyOrh && !isRowOrh(r)) return false;
@@ -1700,6 +1729,7 @@ export default function ZangerBriefSection({
       }
       if (k === "theme") return `${r.theme || ""} ${r.layer || ""}`;
       if (k === "thrust") return stockThrust(r.chg, r.zvr, r.adr);
+      if (k === "vsSpy") return computeIntradayRsImpulse(r.chg, spyChg, r.adr).impulseAdr;
       return r[k];
     });
   });
@@ -1763,6 +1793,7 @@ export default function ZangerBriefSection({
     (onlyPullback ? 1 : 0) +
     (only2dt ? 1 : 0) +
     (only8w ? 1 : 0) +
+    (onlyVsSpy ? 1 : 0) +
     (onlyPp ? 1 : 0) +
     (epsOnly ? 1 : 0) +
     (cleanOnly ? 1 : 0);
@@ -1778,6 +1809,7 @@ export default function ZangerBriefSection({
     setOnlyPullback(false);
     setOnly2dt(false);
     setOnly8w(false);
+    setOnlyVsSpy(false);
     setOnlyPp(false);
     setEpsOnly(false);
     setCleanOnly(false);
@@ -2792,6 +2824,17 @@ export default function ZangerBriefSection({
                 >
                   30m{(only30m || count30m > 0) && <> <span style={{ opacity: 0.75 }}>{count30m}</span></>}
                 </button>
+                {(isRedSpyTape || onlyVsSpy) && (
+                  <button
+                    onClick={() => setOnlyVsSpy((v) => !v)}
+                    title={isRedSpyTape
+                      ? `Red-Tape RS Filter (SPY ${fmtPct(spyChg, 1)}): green stocks outperforming SPY by ≥ 0.4× ADR or +1.5%`
+                      : `Intraday RS vs SPY (SPY ${fmtPct(spyChg, 1)}): green stocks outperforming SPY by ≥ 0.5× ADR or +2.0%`}
+                    style={{ ...chipStyle(onlyVsSpy, "#22c55e"), fontFamily: MONO, fontSize: 10.5 }}
+                  >
+                    vs SPY+ <span style={{ opacity: 0.75 }}>{countVsSpy}</span>
+                  </button>
+                )}
                 {bars30Loading ? (
                   <span style={{ fontSize: 9.5, fontFamily: MONO, color: A.textMuted }}>
                     30m… ({pivot30Scan.scanned})
@@ -3081,6 +3124,13 @@ export default function ZangerBriefSection({
                 >
                   8W <span style={{ opacity: 0.75 }}>{count8w}</span>
                 </button>
+                <button
+                  onClick={() => setOnlyVsSpy((v) => !v)}
+                  title={`Intraday RS vs SPY${spyChg != null ? ` (SPY ${fmtPct(spyChg, 1)})` : ""}: green stocks outperforming SPY by ≥ ${isRedSpyTape ? "0.4× ADR / +1.5%" : "0.5× ADR / +2.0%"}`}
+                  style={{ ...chipStyle(onlyVsSpy, "#22c55e"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  vs SPY+ <span style={{ opacity: 0.75 }}>{countVsSpy}</span>
+                </button>
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
                 {showZvrFilter && (
@@ -3141,6 +3191,7 @@ export default function ZangerBriefSection({
                   {moverTh("adr", "ADR")}
                   {moverTh("chg", "Chg%")}
                   {moverTh("fromOpen", "Opn%", "right", "Intraday gain/loss from today's open")}
+                  {moverTh("vsSpy", "vsSPY", "right", `Intraday RS Impulse vs SPY${spyChg != null ? ` (SPY ${fmtPct(spyChg, 1)})` : ""}: (Chg% − SPY%) ÷ max(ADR, 2) · sorts by ADR-normalized outperformance`)}
                   {moverTh("zvr", "ZVR", "right", "Zanger Volume Ratio vs 10-day intraday volume profile")}
                   {moverTh("cr", "CR", "right", "Closing Range — where price sits in today's low-to-high range")}
                   {moverTh("rs", "RS")}
@@ -3471,6 +3522,40 @@ export default function ZangerBriefSection({
                     <td style={mtd("right", { fontFamily: MONO, color: pc(m.fromOpen), whiteSpace: "nowrap" })}>
                       {fmtPct(m.fromOpen, 1)}
                     </td>
+                    {(() => {
+                      const imp = computeIntradayRsImpulse(m.chg, spyChg, m.adr);
+                      const sp = imp.spreadPct;
+                      const ix = imp.impulseAdr;
+                      const redDayStar = isRedSpyTape && (m.chg ?? 0) > 0 && ix != null && ix >= 0.4;
+                      const colr = sp == null
+                        ? A.textMuted
+                        : redDayStar
+                          ? "#fbbf24"
+                          : ix >= 0.5
+                            ? A.green
+                            : sp > 0
+                              ? A.text
+                              : ix <= -0.5
+                                ? A.red
+                                : A.textMuted;
+                      const tip = sp != null
+                        ? `Stock ${fmtPct(m.chg, 1)} vs SPY ${fmtPct(spyChg, 1)} = ${fmtPct(sp, 1)} (${ix >= 0 ? "+" : ""}${ix.toFixed(1)}× ADR impulse)${redDayStar ? " · Holding green on red tape" : ""}`
+                        : undefined;
+                      return (
+                        <td title={tip} style={mtd("right", { fontFamily: MONO, whiteSpace: "nowrap" })}>
+                          {sp != null ? (
+                            <span style={{ display: "inline-flex", alignItems: "baseline", gap: 3 }}>
+                              <span style={{ color: colr, fontWeight: redDayStar || Math.abs(ix ?? 0) >= 0.5 ? 700 : 500 }}>
+                                {sp > 0 ? "+" : ""}{sp.toFixed(1)}%
+                              </span>
+                              <span style={{ fontSize: 9, color: ix >= 0.75 ? "#fbbf24" : A.textMuted, fontWeight: ix >= 0.75 ? 700 : 400 }}>
+                                {ix > 0 ? "+" : ""}{ix.toFixed(1)}×
+                              </span>
+                            </span>
+                          ) : "—"}
+                        </td>
+                      );
+                    })()}
                     <td style={mtd("right")}><ZvrMeter zvr={m.zvr} A={A} /></td>
                     <td style={mtd("right")}><CrMeter cr={m.cr} A={A} /></td>
                     <td style={mtd("right", { fontFamily: MONO, fontWeight: 700, color: rsC(m.rs) })}>{m.rs}</td>
