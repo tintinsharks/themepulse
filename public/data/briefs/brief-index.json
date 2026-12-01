@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-01-intraday-1117.json",
+  "latest": "brief-2026-12-01-intraday-1212.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-01-intraday-1212",
+      "date": "2026-12-01",
+      "session": "intraday",
+      "label": "Tuesday, Dec 1, 2026 — 12:12 PM PT (3:12 PM ET • Hour 6 Power Hour Brief)",
+      "file": "brief-2026-12-01-intraday-1212.json",
+      "regime": "Market Update"
+    },
     {
       "id": "brief-2026-12-01-intraday-1117",
       "date": "2026-12-01",
