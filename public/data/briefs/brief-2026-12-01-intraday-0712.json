@@ -1,0 +1,851 @@
+{
+  "id": "brief-2026-12-01-intraday-0712",
+  "date": "2026-12-01",
+  "session": "intraday",
+  "label": "Tue Dec 1 — 7:12 AM PT Intraday (Hour 1)",
+  "headline": "SPY ($736.30, +0.46%) & QQQ ($663.34, +0.79%) Hold Above Their 200d SMAs After Nov ISM Mfg PMI Beats at 55.4% and VIX Drops -8.38% to 20.12 (Low 20.07); COHR (+5.52%), MP (+5.47%), DELL (+3.63%), AVGO (+3.43%), and AVAV (+2.98%) Accelerate Higher While SNDK ($86.78), TGTX ($66.75), and VERA ($34.18) Retest Exact Pivots",
+  "regime": {
+    "posture": "50%–65% Selective Exposure (Day-7 FTD Uptrend; SPY & QQQ Above 200d SMAs; VIX 20.12 [-8.38%])",
+    "spy": "$736.30 (+0.46% / +$3.38; +0.40% ABOVE $733.34 200d SMA, High $738.60, +2.63% vs 21d EMA $717.40)",
+    "qqq": "$663.34 (+0.79% / +$5.19; +0.04% ABOVE $663.10 200d SMA, High $666.66, +2.51% vs 21d EMA $647.10)",
+    "iwm": "$272.80 (-0.29% / -$0.80; +2.06% vs 21d EMA $267.30, +4.28% vs 50d SMA $261.60)",
+    "breadth": "22 Leading vs 8 Breaking Down (+14 net spread)",
+    "macro": "VIX 20.12 (-8.38%, low 20.07) | Nov ISM Mfg PMI 55.4% (vs 55.2% est) | US 10Y 4.98% (+4.0 bps) | WTI $82.65 (-0.51%) | DXY 104.42 (+0.40%)"
+  },
+  "macroTape": [
+    {
+      "name": "CBOE VIX",
+      "value": "20.12",
+      "change": "-8.38% (-1.84, intraday low 20.07)",
+      "impact": "Plunging -44.1% from its 35.9 November peak to the doorstep of the sub-20 green zone, supporting institutional breakout follow-through."
+    },
+    {
+      "name": "Nov ISM Manufacturing PMI",
+      "value": "55.4%",
+      "change": "Beat 55.2% est (vs 55.5% Oct)",
+      "impact": "11th consecutive month of US manufacturing expansion pushed QQQ (+0.79%) and SPY (+0.46%) above their 200d SMAs while nudging 10Y yield +4 bps to 4.98%."
+    },
+    {
+      "name": "US 10Y Treasury Yield",
+      "value": "4.98%",
+      "change": "+4.0 bps",
+      "impact": "Holding below the 5.00% threshold post-ISM/JOLTS; slightly pressuring rate-sensitive small caps (IWM -0.29%) while AI hardware and optical surge."
+    },
+    {
+      "name": "WTI Crude Oil & DXY",
+      "value": "$82.65 / 104.42",
+      "change": "-0.51% / +0.40%",
+      "impact": "Soft crude oil supports footwear and athletic retail leaders (DKS +2.44%, WWW +0.81%, COLM +0.44%)."
+    }
+  ],
+  "breakouts": [
+    {
+      "ticker": "CBRS",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG",
+        "9M"
+      ],
+      "price": 124.26,
+      "chgPct": 24.81,
+      "zvr": 7.8,
+      "thrust": 193.5,
+      "cr": 87,
+      "rs": 89,
+      "layer": "AI Wafer-Scale Silicon (Leading #5)",
+      "note": "Exploding +7.60% from $115.49 open on 11.49M vol via Cerebras & NVIDIA Agentic Inference partnership."
+    },
+    {
+      "ticker": "BE",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG",
+        "9M"
+      ],
+      "price": 223.42,
+      "chgPct": 15.46,
+      "zvr": 6.4,
+      "thrust": 98.9,
+      "cr": 70,
+      "rs": 94,
+      "layer": "AI Data Center Fuel-Cell Power (Leading #5)",
+      "note": "Surging +5.85% from $211.07 open (High $229.82, 14.71M vol) on SpaceX Texas AI data center fuel-cell report."
+    },
+    {
+      "ticker": "COHR",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 256,
+      "chgPct": 5.52,
+      "zvr": 4.9,
+      "thrust": 27,
+      "cr": 78,
+      "rs": 91,
+      "layer": "Optical Interconnects & AI Networking (Leading #2)",
+      "note": "Tracker Row 31 accelerating +2.47% from $249.84 open (High $258.90, 1.38M vol; +5.51% vs $242.64 entry)."
+    },
+    {
+      "ticker": "MP",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "QMAG"
+      ],
+      "price": 39.15,
+      "chgPct": 5.47,
+      "zvr": 3.8,
+      "thrust": 20.8,
+      "cr": 81,
+      "rs": 84,
+      "layer": "Rare Earths & Critical Minerals (Leading #11)",
+      "note": "Tracker Row 35 accelerating +2.54% from $38.18 open (High $39.49, 1.42M vol) on Thailand-Myanmar chemical blockade."
+    },
+    {
+      "ticker": "CRDO",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 125.21,
+      "chgPct": 3.97,
+      "zvr": 3.4,
+      "thrust": 13.5,
+      "cr": 68,
+      "rs": 92,
+      "layer": "Optical & AI AEC Interconnects (Leading #2)",
+      "note": "Advancing +1.59% from $123.25 open (High $127.35, 1.09M vol) on 1.6T/800G AEC interconnect demand."
+    },
+    {
+      "ticker": "DELL",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 340.26,
+      "chgPct": 3.63,
+      "zvr": 3.7,
+      "thrust": 13.4,
+      "cr": 87,
+      "rs": 84,
+      "layer": "AI Enterprise Servers (Leading #6)",
+      "note": "Tracker Row 28 climbing +1.94% from $333.78 open (High $341.28, 1.30M vol; now +14.54% vs $297.06 entry)."
+    },
+    {
+      "ticker": "AVGO",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "QMAG",
+        "9M"
+      ],
+      "price": 335.41,
+      "chgPct": 3.43,
+      "zvr": 3.5,
+      "thrust": 12,
+      "cr": 69,
+      "rs": 82,
+      "layer": "Custom AI ASICs & Networking (Leading #5)",
+      "note": "Tracker Row 33 up +3.43% (2.86M vol, High $337.81) and ACTIONABLE right inside the $336.00 5% max buy ceiling."
+    },
+    {
+      "ticker": "MRVL",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "9M",
+        "ER 0d"
+      ],
+      "price": 150.12,
+      "chgPct": 3.58,
+      "zvr": 3.2,
+      "thrust": 11.5,
+      "cr": 53,
+      "rs": 83,
+      "layer": "Custom AI Silicon (Leading #5)",
+      "note": "5.28M vol (High $153.06) ahead of tonight's AMC Q3 FY27 earnings ($3.15B rev guide, ±11.4% implied move)."
+    },
+    {
+      "ticker": "AVAV",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 103.25,
+      "chgPct": 2.98,
+      "zvr": 2.9,
+      "thrust": 8.6,
+      "cr": 79,
+      "rs": 82,
+      "layer": "Defense Drones & Autonomous Systems (Leading #11)",
+      "note": "Tracker Row 34 advancing +1.00% from $102.23 open (High $103.90) and ACTIONABLE below $103.74 5% max buy."
+    },
+    {
+      "ticker": "DKS",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "ER 2d"
+      ],
+      "price": 154.23,
+      "chgPct": 2.44,
+      "zvr": 1.9,
+      "thrust": 4.6,
+      "cr": 95,
+      "rs": 85,
+      "layer": "Specialty Athletic Retail (Leading #7)",
+      "note": "Fresh Hour-1 accumulation (+2.69% from $150.19 open, 95% CR) ahead of Thu Dec 3 BMO Q3 earnings."
+    },
+    {
+      "ticker": "GEN",
+      "types": [
+        "ZANGER",
+        "RECLAIM"
+      ],
+      "price": 30.61,
+      "chgPct": 2.02,
+      "zvr": 1.8,
+      "thrust": 3.6,
+      "cr": 82,
+      "rs": 88,
+      "layer": "Consumer Cyber & Identity Protection (Leading #8)",
+      "note": "Strong +2.89% intraday reversal from $29.75 open to $30.61 (High $30.83, 647.7K vol)."
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "COGT",
+      "price": 38.34,
+      "chgPct": 0.63,
+      "zvr": 2.4,
+      "cr": 85,
+      "rs": 95,
+      "alerts": [
+        "BO",
+        "LEADER"
+      ],
+      "note": "#1 Tracker Winner (+16.15% vs $33.01 entry, High $38.85); hold core and trail stop at 10d EMA ($35.60)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "DELL",
+      "price": 340.26,
+      "chgPct": 3.63,
+      "zvr": 3.7,
+      "cr": 87,
+      "rs": 84,
+      "alerts": [
+        "BO",
+        "VOL SURGE"
+      ],
+      "note": "Now #2 Tracker Winner (+14.54% vs $297.06 entry, High $341.28); raise trailing stop to 10d EMA ($311.50)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "CDNA",
+      "price": 79.64,
+      "chgPct": 1.02,
+      "zvr": 1.7,
+      "cr": 32,
+      "rs": 99,
+      "alerts": [
+        "BO",
+        "+15% TARGET TEST"
+      ],
+      "note": "Touched $81.25 intraday high (+16.07% vs $70.00 entry); holding +13.77% gain with stop trailed at 10d EMA ($75.20)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "OKTA",
+      "price": 211.54,
+      "chgPct": -2.16,
+      "zvr": 2.2,
+      "cr": 51,
+      "rs": 98,
+      "alerts": [
+        "ER 0d"
+      ],
+      "note": "Bounced off $208.00 open low to $211.54 (+10.49% vs $191.46 entry); trim 1/3–1/2 into morning bounce before tonight's AMC Q3 earnings (±19.1% implied move)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "MU",
+      "price": 698.01,
+      "chgPct": 1.09,
+      "zvr": 3.9,
+      "cr": 34,
+      "rs": 80,
+      "alerts": [
+        "BO",
+        "9M"
+      ],
+      "note": "Touched $711.11 intraday high on 4.86M vol (+7.89% vs $646.95 entry); hold with breakeven stop ($646.95)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "CBRL",
+      "price": 75.15,
+      "chgPct": -0.77,
+      "zvr": 1.2,
+      "cr": 22,
+      "rs": 89,
+      "alerts": [
+        "ER 1d"
+      ],
+      "note": "Holding above $74.32 pivot (+6.22% vs $70.75 entry); trim 1/2 today ahead of tomorrow's Wed Dec 2 BMO Q1 earnings (±12.8% implied move)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "COHR",
+      "price": 256,
+      "chgPct": 5.52,
+      "zvr": 4.9,
+      "cr": 78,
+      "rs": 91,
+      "alerts": [
+        "BO",
+        "VOL SURGE"
+      ],
+      "note": "Row 31 accelerating to $256.00 (+5.51% vs $242.64 entry, +10.34% above $232.00 pivot); hold position."
+    },
+    {
+      "list": "PORT",
+      "ticker": "MP",
+      "price": 39.15,
+      "chgPct": 5.47,
+      "zvr": 3.8,
+      "cr": 81,
+      "rs": 84,
+      "alerts": [
+        "BO",
+        "VOL SURGE"
+      ],
+      "note": "Row 35 accelerating to $39.15 (+5.41% vs $37.14 entry, +7.26% above $36.50 pivot); hold position."
+    },
+    {
+      "list": "PORT",
+      "ticker": "BLMN",
+      "price": 10.98,
+      "chgPct": -5.91,
+      "zvr": 1.8,
+      "cr": 8,
+      "rs": 88,
+      "alerts": [
+        "DOWN ≥3%",
+        "10d EMA TEST"
+      ],
+      "note": "Pulling back to test 10d EMA ($10.85) after Monday's +7.06% surge; still +6.09% vs $10.35 entry (+7.12% above $10.25 pivot)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "TGTX",
+      "price": 66.75,
+      "chgPct": -3.11,
+      "zvr": 1.3,
+      "cr": 10,
+      "rs": 97,
+      "alerts": [
+        "DOWN ≥3%",
+        "PIVOT RETEST"
+      ],
+      "note": "Actionable pullback testing exact $66.12 cup-with-handle pivot and $66.95 10d EMA (+5.38% vs $63.34 entry)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "AVGO",
+      "price": 335.41,
+      "chgPct": 3.43,
+      "zvr": 3.5,
+      "cr": 69,
+      "rs": 82,
+      "alerts": [
+        "BO",
+        "VOL SURGE"
+      ],
+      "note": "Row 33 up +3.43% and actionable right inside $336.00 5% max buy ceiling (+4.82% above $320.00 pivot)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "AVAV",
+      "price": 103.25,
+      "chgPct": 2.98,
+      "zvr": 2.9,
+      "cr": 79,
+      "rs": 82,
+      "alerts": [
+        "BO",
+        "ER 2d"
+      ],
+      "note": "Row 34 up +2.98% and actionable inside $103.74 5% max buy ceiling (+4.50% above $98.80 pivot)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "SNDK",
+      "price": 86.78,
+      "chgPct": -3.4,
+      "zvr": 4.8,
+      "cr": 21,
+      "rs": 88,
+      "alerts": [
+        "DOWN ≥3%",
+        "PIVOT RETEST"
+      ],
+      "note": "Textbook retest of exact $86.40 flat-base pivot and $86.10 10d EMA (+0.43% above pivot, stop $80.35)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "VERA",
+      "price": 34.18,
+      "chgPct": -2.12,
+      "zvr": 1.2,
+      "cr": 6,
+      "rs": 86,
+      "alerts": [
+        "PIVOT RETEST"
+      ],
+      "note": "Bounced off exact $34.12 ORH pivot (+0.18% above pivot, stop $31.86)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "APPN",
+      "price": 53.24,
+      "chgPct": -3.07,
+      "zvr": 1.2,
+      "cr": 14,
+      "rs": 94,
+      "alerts": [
+        "SQUATTING",
+        "DOWN ≥3%"
+      ],
+      "note": "Faded $55.58 early print back to 21d EMA ($52.85) on light 76.6K vol; hold above $50.95 stop."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "COLM",
+      "price": 78.37,
+      "chgPct": 0.44,
+      "zvr": 1.5,
+      "cr": 58,
+      "rs": 94,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Grade A+ setup actionable +3.05% above $76.05 pivot (max buy $79.85)."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "WWW",
+      "price": 26.25,
+      "chgPct": 0.81,
+      "zvr": 1.6,
+      "cr": 68,
+      "rs": 96,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Grade A setup actionable +1.47% above $25.87 flat-base pivot (max buy $27.16)."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "VCEL",
+      "price": 60.51,
+      "chgPct": -0.88,
+      "zvr": 1.2,
+      "cr": 10,
+      "rs": 97,
+      "alerts": [
+        "10d EMA TEST"
+      ],
+      "note": "Grade A setup actionable +1.83% above $59.42 pivot at 10d EMA ($59.65)."
+    },
+    {
+      "list": "FLG",
+      "ticker": "DLTR",
+      "price": 144.26,
+      "chgPct": -2.07,
+      "zvr": 1.5,
+      "cr": 4,
+      "rs": 83,
+      "alerts": [
+        "SQUATTING",
+        "ER 1d",
+        "STOP WARNING"
+      ],
+      "note": "EXIT NOW: Down -6.72% vs $154.65 entry (just above $143.82 7% stop) with Wed Dec 2 BMO Q3 earnings tomorrow (±10.5% implied move)."
+    }
+  ],
+  "layerUpdates": {
+    "summary": "22 Leading vs 8 Breaking Down (+14 net spread) — Optical/AEC Networking (COHR +5.52%, CRDO +3.97%), Custom AI Silicon/Servers/Power (CBRS +24.81%, BE +15.46%, DELL +3.63%, MRVL +3.58%, AVGO +3.43%), and Rare Earths/Defense Drones (MP +5.47%, AVAV +2.98%) lead Hour-1 accumulation.",
+    "rows": [
+      {
+        "layer": "AI Networking & Optical Interconnects",
+        "theme": "1.6T Optical Transceivers & AEC Interconnects",
+        "status": "Leading",
+        "rank": 2,
+        "delta1w": 5,
+        "todayPct": 4.75,
+        "thrust": 40.5,
+        "leaders": [
+          "COHR",
+          "CRDO"
+        ],
+        "note": "COHR (+5.52% to $256.00) and CRDO (+3.97% to $125.21) expanding above opening prints on 3.4x–4.9x ZVR."
+      },
+      {
+        "layer": "AI Custom Silicon, Servers & Data Center Power",
+        "theme": "Custom AI ASICs, Enterprise Servers & Fuel-Cell Microgrids",
+        "status": "Leading",
+        "rank": 5,
+        "delta1w": 3,
+        "todayPct": 8.5,
+        "thrust": 64.8,
+        "leaders": [
+          "CBRS",
+          "BE",
+          "DELL",
+          "MRVL",
+          "AVGO"
+        ],
+        "note": "CBRS (+24.81% on NVIDIA agentic inference deal), BE (+15.46% on SpaceX Texas AI data center report), DELL (+3.63%), MRVL (+3.58%), and AVGO (+3.43%)."
+      },
+      {
+        "layer": "Defense Drones & Critical Minerals",
+        "theme": "Tactical Autonomous Drones & Domestic Rare Earths",
+        "status": "Leading",
+        "rank": 11,
+        "delta1w": 3,
+        "todayPct": 4.23,
+        "thrust": 29.4,
+        "leaders": [
+          "MP",
+          "AVAV"
+        ],
+        "note": "MP (+5.47% to $39.15) and AVAV (+2.98% to $103.25) both accelerating from their 9:30 AM ET opening prints."
+      },
+      {
+        "layer": "AI Hardware & Semiconductor Infrastructure",
+        "theme": "AI Data Storage, Enterprise HDD & NAND Flash",
+        "status": "Leading",
+        "rank": 1,
+        "delta1w": 4,
+        "todayPct": -1.15,
+        "thrust": 18.2,
+        "leaders": [
+          "STX",
+          "WDC",
+          "SNDK"
+        ],
+        "note": "Digesting Monday's +8.64% surge; SNDK ($86.78) is constructively retesting its exact $86.40 flat-base pivot and $86.10 10d EMA."
+      },
+      {
+        "layer": "Consumer Discretionary & Specialty Retail",
+        "theme": "Specialty Footwear, Activewear & Athletic Retail",
+        "status": "Leading",
+        "rank": 7,
+        "delta1w": 0,
+        "todayPct": 1.12,
+        "thrust": 14.6,
+        "leaders": [
+          "DKS",
+          "WWW",
+          "COLM",
+          "ANF"
+        ],
+        "note": "DKS (+2.44%), WWW (+0.81%), and COLM (+0.44%) advancing on Cyber Week demand."
+      },
+      {
+        "layer": "Lagging Vaccines, Auto Salvage & Backup Software",
+        "theme": "Clinical Vaccines & Earnings Breakdowns",
+        "status": "Breaking Down",
+        "rank": 29,
+        "delta1w": -3,
+        "todayPct": -10.26,
+        "thrust": -38.4,
+        "leaders": [
+          "PCVX",
+          "RBRK",
+          "CPRT",
+          "DLTR"
+        ],
+        "note": "PCVX (-20.06%), RBRK (-13.30%), and CPRT (-5.68%) breaking down on heavy volume."
+      }
+    ]
+  },
+  "intradayMovers": [
+    {
+      "ticker": "CBRS",
+      "category": "Carryover — Building / Accumulating",
+      "pmChgPct": 18.99,
+      "price": 124.26,
+      "chgPct": 24.81,
+      "fromOpenPct": 7.6,
+      "offHighPct": -1.47,
+      "zvr": 7.8,
+      "rs": 89,
+      "eps": 74,
+      "layer": "AI Wafer-Scale Silicon",
+      "catalyst": "Cerebras & NVIDIA collaborate to accelerate Agentic Inference (11.49M vol)."
+    },
+    {
+      "ticker": "BE",
+      "category": "Carryover — Building / Accumulating",
+      "pmChgPct": 5.89,
+      "price": 223.42,
+      "chgPct": 15.46,
+      "fromOpenPct": 5.85,
+      "offHighPct": -2.78,
+      "zvr": 6.4,
+      "rs": 94,
+      "eps": 81,
+      "layer": "AI Data Center Fuel-Cell Power",
+      "catalyst": "SpaceX Texas AI data center fuel-cell deployment report (14.71M vol)."
+    },
+    {
+      "ticker": "COHR",
+      "category": "Carryover — Building / Accumulating",
+      "pmChgPct": 3.38,
+      "price": 256,
+      "chgPct": 5.52,
+      "fromOpenPct": 2.47,
+      "offHighPct": -1.12,
+      "zvr": 4.9,
+      "rs": 91,
+      "eps": 87,
+      "layer": "Optical Interconnects",
+      "catalyst": "Tracker Row 31 expanding to +5.51% vs entry on 1.6T optical demand (1.38M vol)."
+    },
+    {
+      "ticker": "MP",
+      "category": "Carryover — Building / Accumulating",
+      "pmChgPct": 3.66,
+      "price": 39.15,
+      "chgPct": 5.47,
+      "fromOpenPct": 2.54,
+      "offHighPct": -0.86,
+      "zvr": 3.8,
+      "rs": 84,
+      "eps": 76,
+      "layer": "Rare Earths & Critical Minerals",
+      "catalyst": "Tracker Row 35 expanding on Thailand-Myanmar rare-earth chemical blockade (1.42M vol)."
+    },
+    {
+      "ticker": "CRDO",
+      "category": "Carryover — Building / Accumulating",
+      "pmChgPct": 3.96,
+      "price": 125.21,
+      "chgPct": 3.97,
+      "fromOpenPct": 1.59,
+      "offHighPct": -1.68,
+      "zvr": 3.4,
+      "rs": 92,
+      "eps": 89,
+      "layer": "Optical & AEC Interconnects",
+      "catalyst": "AI AEC cable demand ahead of earnings (1.09M vol)."
+    },
+    {
+      "ticker": "DELL",
+      "category": "Carryover — Building / Accumulating",
+      "pmChgPct": 2.03,
+      "price": 340.26,
+      "chgPct": 3.63,
+      "fromOpenPct": 1.94,
+      "offHighPct": -0.3,
+      "zvr": 3.7,
+      "rs": 84,
+      "eps": 89,
+      "layer": "AI Enterprise Servers",
+      "catalyst": "Tracker Row 28 climbing to +14.54% vs entry (1.30M vol)."
+    },
+    {
+      "ticker": "AVGO",
+      "category": "Carryover — Building / Accumulating",
+      "pmChgPct": 2.03,
+      "price": 335.41,
+      "chgPct": 3.43,
+      "fromOpenPct": 0.87,
+      "offHighPct": -0.71,
+      "zvr": 3.5,
+      "rs": 82,
+      "eps": 92,
+      "layer": "Custom AI ASICs",
+      "catalyst": "Tracker Row 33 actionable right inside $336.00 5% max buy ceiling (2.86M vol)."
+    },
+    {
+      "ticker": "AVAV",
+      "category": "Carryover — Building / Accumulating",
+      "pmChgPct": 1.54,
+      "price": 103.25,
+      "chgPct": 2.98,
+      "fromOpenPct": 1,
+      "offHighPct": -0.63,
+      "zvr": 2.9,
+      "rs": 82,
+      "eps": 79,
+      "layer": "Defense Drones",
+      "catalyst": "Tracker Row 34 actionable inside $103.74 5% max buy ceiling."
+    },
+    {
+      "ticker": "DKS",
+      "category": "Fresh This Hour — Accumulating",
+      "pmChgPct": 0,
+      "price": 154.23,
+      "chgPct": 2.44,
+      "fromOpenPct": 2.69,
+      "offHighPct": -0.14,
+      "zvr": 1.9,
+      "rs": 85,
+      "eps": 88,
+      "layer": "Specialty Athletic Retail",
+      "catalyst": "Climbing +2.69% from open with 95% CR ahead of Thu Dec 3 BMO earnings."
+    },
+    {
+      "ticker": "PCVX",
+      "category": "Fresh Breakdown — Heavy Selling",
+      "pmChgPct": -17.36,
+      "price": 51.99,
+      "chgPct": -20.06,
+      "fromOpenPct": -4.88,
+      "offHighPct": -10.18,
+      "zvr": 5.6,
+      "rs": 35,
+      "eps": 28,
+      "layer": "Clinical Biotech",
+      "catalyst": "Plunging -20.06% on 2.17M vol following 8:00 AM ET VAX-31 infant Phase 2 data call."
+    },
+    {
+      "ticker": "RBRK",
+      "category": "Carryover Decliner — Earnings Breakdown",
+      "pmChgPct": -15.62,
+      "price": 101.33,
+      "chgPct": -13.3,
+      "fromOpenPct": 2.59,
+      "offHighPct": -2.78,
+      "zvr": 5.2,
+      "rs": 64,
+      "eps": 52,
+      "layer": "Enterprise Cyber & Backup",
+      "catalyst": "4.06M vol sell-off on softer Q4 growth guidance despite Q3 beat."
+    },
+    {
+      "ticker": "CPRT",
+      "category": "Carryover Decliner — Worsening",
+      "pmChgPct": -3.6,
+      "price": 30.14,
+      "chgPct": -5.68,
+      "fromOpenPct": -0.77,
+      "offHighPct": -3.64,
+      "zvr": 3.9,
+      "rs": 41,
+      "eps": 72,
+      "layer": "Auto Salvage",
+      "catalyst": "2.86M vol breakdown after Q1 EPS missed by -7.50% on ACV margin compression."
+    },
+    {
+      "ticker": "SNDK",
+      "category": "Faded Premarket — Constructive Pivot Retest",
+      "pmChgPct": 0.02,
+      "price": 86.78,
+      "chgPct": -3.4,
+      "fromOpenPct": -3.11,
+      "offHighPct": -3.97,
+      "zvr": 4.8,
+      "rs": 88,
+      "eps": 95,
+      "layer": "AI Data Storage & NAND Flash",
+      "catalyst": "Testing exact $86.40 flat-base pivot and $86.10 10d EMA (+0.43% above pivot)."
+    }
+  ],
+  "leadingPulse": [
+    {
+      "ticker": "AVGO",
+      "status": "Actionable Breakout Inside 5% Buy Zone",
+      "price": 335.41,
+      "chgPct": 3.43,
+      "zvr": 3.5,
+      "rs": 82,
+      "eps": 92,
+      "trigger": "+4.82% above $320.00 pivot (max buy $336.00; 7% stop $297.60)"
+    },
+    {
+      "ticker": "AVAV",
+      "status": "Actionable Breakout Inside 5% Buy Zone",
+      "price": 103.25,
+      "chgPct": 2.98,
+      "zvr": 2.9,
+      "rs": 82,
+      "eps": 79,
+      "trigger": "+4.50% above $98.80 flat-base pivot (max buy $103.74; 7% stop $91.88; ER Dec 3 AMC)"
+    },
+    {
+      "ticker": "COLM",
+      "status": "Actionable Breakout Inside 5% Buy Zone",
+      "price": 78.37,
+      "chgPct": 0.44,
+      "zvr": 1.5,
+      "rs": 94,
+      "eps": 80,
+      "trigger": "+3.05% above $76.05 flat-base pivot (max buy $79.85; 7% stop $70.73)"
+    },
+    {
+      "ticker": "WWW",
+      "status": "Actionable Breakout Inside 5% Buy Zone",
+      "price": 26.25,
+      "chgPct": 0.81,
+      "zvr": 1.6,
+      "rs": 96,
+      "eps": 86,
+      "trigger": "+1.47% above $25.87 flat-base pivot (max buy $27.16; 7% stop $24.06)"
+    },
+    {
+      "ticker": "SNDK",
+      "status": "Exact Pivot & 10d EMA Retest (Actionable Pullback)",
+      "price": 86.78,
+      "chgPct": -3.4,
+      "zvr": 4.8,
+      "rs": 88,
+      "eps": 95,
+      "trigger": "+0.43% above $86.40 flat-base pivot & $86.10 10d EMA (max buy $90.72; 7% stop $80.35)"
+    },
+    {
+      "ticker": "TGTX",
+      "status": "Exact Pivot & 10d EMA Retest (Actionable Pullback)",
+      "price": 66.75,
+      "chgPct": -3.11,
+      "zvr": 1.3,
+      "rs": 97,
+      "eps": 86,
+      "trigger": "+0.95% above $66.12 cup-with-handle pivot & $66.95 10d EMA (max buy $69.43; 7% stop $61.49)"
+    },
+    {
+      "ticker": "VERA",
+      "status": "Exact ORH Pivot Retest (Actionable Pullback)",
+      "price": 34.18,
+      "chgPct": -2.12,
+      "zvr": 1.2,
+      "rs": 86,
+      "eps": 78,
+      "trigger": "+0.18% above $34.12 ORH pivot (max buy $35.83; 7% stop $31.86)"
+    },
+    {
+      "ticker": "DLTR",
+      "status": "7% Stop-Loss & Pre-Earnings Exit Alert",
+      "price": 144.26,
+      "chgPct": -2.07,
+      "zvr": 1.5,
+      "rs": 83,
+      "eps": 85,
+      "trigger": "Down -6.72% vs $154.65 entry (approaching $143.82 7% stop) ahead of tomorrow's Wed BMO Q3 print — EXIT NOW"
+    }
+  ]
+}
