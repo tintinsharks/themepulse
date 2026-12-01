@@ -1756,6 +1756,13 @@ export default function ZangerBriefSection({
     (showZvrFilter && minZvr > 1.0 ? 1 : 0) +
     (minRs > 0 ? 1 : 0) +
     (minDollarVol > 0 ? 1 : 0) +
+    (onlyNear52w ? 1 : 0) +
+    (onlyFresh ? 1 : 0) +
+    (onlyEmaStack ? 1 : 0) +
+    (onlyEarly ? 1 : 0) +
+    (onlyPullback ? 1 : 0) +
+    (only2dt ? 1 : 0) +
+    (only8w ? 1 : 0) +
     (onlyPp ? 1 : 0) +
     (epsOnly ? 1 : 0) +
     (cleanOnly ? 1 : 0);
@@ -1763,6 +1770,14 @@ export default function ZangerBriefSection({
     setMinZvr(1.0);
     setMinRs(0);
     setMinDollarVol(0);
+    setOnlyNear52w(false);
+    try { localStorage.setItem("tp-brief-near52w", "0"); } catch { /* ignore */ }
+    setOnlyFresh(false);
+    setOnlyEmaStack(false);
+    setOnlyEarly(false);
+    setOnlyPullback(false);
+    setOnly2dt(false);
+    setOnly8w(false);
     setOnlyPp(false);
     setEpsOnly(false);
     setCleanOnly(false);
@@ -2775,55 +2790,6 @@ export default function ZangerBriefSection({
                 >
                   30m{(only30m || count30m > 0) && <> <span style={{ opacity: 0.75 }}>{count30m}</span></>}
                 </button>
-                <button
-                  onClick={toggleNear52w}
-                  title="Within 15% of 52-week high (off 52wH ≥ −15%) · combines with TYPE filters"
-                  style={{ ...chipStyle(onlyNear52w, "#fbbf24"), fontFamily: MONO, fontSize: 10.5 }}
-                >
-                  ≤15% 52wH <span style={{ opacity: 0.75 }}>{countNear52w}</span>
-                </button>
-                <button
-                  onClick={() => setOnlyFresh((v) => !v)}
-                  title="Fresh / Not Extended: above/near 20d SMA (≥ −1%) and within 2.0× ADR of 20d SMA — filters out stretched chases"
-                  style={{ ...chipStyle(onlyFresh, "#34d399"), fontFamily: MONO, fontSize: 10.5 }}
-                >
-                  Fresh <span style={{ opacity: 0.75 }}>{countFresh}</span>
-                </button>
-                <button
-                  onClick={() => setOnlyEmaStack((v) => !v)}
-                  title="Bullish EMA Stack: 8 EMA > 20 EMA > 50 EMA with price above — filters out downtrends & sloppy bases"
-                  style={{ ...chipStyle(onlyEmaStack, "#a78bfa"), fontFamily: MONO, fontSize: 10.5 }}
-                >
-                  EMA <span style={{ opacity: 0.75 }}>{countEmaStack}</span>
-                </button>
-                <button
-                  onClick={() => setOnlyEarly((v) => !v)}
-                  title="Early Wake-Up (anti-chase): green/above open intraday and not already extended (> 1.15× ADR or > 4.5%)"
-                  style={{ ...chipStyle(onlyEarly, "#34d399"), fontFamily: MONO, fontSize: 10.5 }}
-                >
-                  Early <span style={{ opacity: 0.75 }}>{countEarly}</span>
-                </button>
-                <button
-                  onClick={() => setOnlyPullback((v) => !v)}
-                  title="50d/8w Pullback: above 50d SMA, price ≥ $5, pulled back below 20d SMA (−12%..0%), within 22% of 52wH, dry pullback volume (≤ 1.05×)"
-                  style={{ ...chipStyle(onlyPullback, "#fb923c"), fontFamily: MONO, fontSize: 10.5 }}
-                >
-                  PB 50d <span style={{ opacity: 0.75 }}>{countPullback}</span>
-                </button>
-                <button
-                  onClick={() => setOnly2dt((v) => !v)}
-                  title="2-Day Tight coil: two consecutive tight closes signaling supply exhaustion (stacks cleanly with Pullback or Early)"
-                  style={{ ...chipStyle(only2dt, "#38bdf8"), fontFamily: MONO, fontSize: 10.5 }}
-                >
-                  2DT <span style={{ opacity: 0.75 }}>{count2dt}</span>
-                </button>
-                <button
-                  onClick={() => setOnly8w((v) => !v)}
-                  title="8-Week MA support: touching, bouncing off, or sitting within −2.5%..+3.5% of the 8-week moving average"
-                  style={{ ...chipStyle(only8w, "#c084fc"), fontFamily: MONO, fontSize: 10.5 }}
-                >
-                  8W <span style={{ opacity: 0.75 }}>{count8w}</span>
-                </button>
                 {bars30Loading ? (
                   <span style={{ fontSize: 9.5, fontFamily: MONO, color: A.textMuted }}>
                     30m… ({pivot30Scan.scanned})
@@ -2859,55 +2825,6 @@ export default function ZangerBriefSection({
                   style={{ ...chipStyle(only30m, "#10b981"), fontFamily: MONO, fontSize: 10.5 }}
                 >
                   30m{(only30m || count30m > 0) && <> <span style={{ opacity: 0.75 }}>{count30m}</span></>}
-                </button>
-                <button
-                  onClick={toggleNear52w}
-                  title="Within 15% of 52-week high (off 52wH ≥ −15%)"
-                  style={{ ...chipStyle(onlyNear52w, "#fbbf24"), fontFamily: MONO, fontSize: 10.5 }}
-                >
-                  ≤15% 52wH <span style={{ opacity: 0.75 }}>{countNear52w}</span>
-                </button>
-                <button
-                  onClick={() => setOnlyFresh((v) => !v)}
-                  title="Fresh / Not Extended: above/near 20d SMA (≥ −1%) and within 2.0× ADR of 20d SMA — filters out stretched chases"
-                  style={{ ...chipStyle(onlyFresh, "#34d399"), fontFamily: MONO, fontSize: 10.5 }}
-                >
-                  Fresh <span style={{ opacity: 0.75 }}>{countFresh}</span>
-                </button>
-                <button
-                  onClick={() => setOnlyEmaStack((v) => !v)}
-                  title="Bullish EMA Stack: 8 EMA > 20 EMA > 50 EMA with price above — filters out downtrends & sloppy bases"
-                  style={{ ...chipStyle(onlyEmaStack, "#a78bfa"), fontFamily: MONO, fontSize: 10.5 }}
-                >
-                  EMA <span style={{ opacity: 0.75 }}>{countEmaStack}</span>
-                </button>
-                <button
-                  onClick={() => setOnlyEarly((v) => !v)}
-                  title="Early Wake-Up (anti-chase): green/above open intraday and not already extended (> 1.15× ADR or > 4.5%)"
-                  style={{ ...chipStyle(onlyEarly, "#34d399"), fontFamily: MONO, fontSize: 10.5 }}
-                >
-                  Early <span style={{ opacity: 0.75 }}>{countEarly}</span>
-                </button>
-                <button
-                  onClick={() => setOnlyPullback((v) => !v)}
-                  title="50d/8w Pullback: above 50d SMA, price ≥ $5, pulled back below 20d SMA (−12%..0%), within 22% of 52wH, dry pullback volume (≤ 1.05×)"
-                  style={{ ...chipStyle(onlyPullback, "#fb923c"), fontFamily: MONO, fontSize: 10.5 }}
-                >
-                  PB 50d <span style={{ opacity: 0.75 }}>{countPullback}</span>
-                </button>
-                <button
-                  onClick={() => setOnly2dt((v) => !v)}
-                  title="2-Day Tight coil: two consecutive tight closes signaling supply exhaustion (stacks cleanly with Pullback or Early)"
-                  style={{ ...chipStyle(only2dt, "#38bdf8"), fontFamily: MONO, fontSize: 10.5 }}
-                >
-                  2DT <span style={{ opacity: 0.75 }}>{count2dt}</span>
-                </button>
-                <button
-                  onClick={() => setOnly8w((v) => !v)}
-                  title="8-Week MA support: touching, bouncing off, or sitting within −2.5%..+3.5% of the 8-week moving average"
-                  style={{ ...chipStyle(only8w, "#c084fc"), fontFamily: MONO, fontSize: 10.5 }}
-                >
-                  8W <span style={{ opacity: 0.75 }}>{count8w}</span>
                 </button>
                 {bars30Loading ? (
                   <span style={{ fontSize: 9.5, fontFamily: MONO, color: A.textMuted }}>
@@ -3090,7 +3007,7 @@ export default function ZangerBriefSection({
                 type="button"
                 onClick={() => setFiltersOpen((v) => !v)}
                 aria-expanded={filtersOpen}
-                title="Toggle ZVR, RS, EPS and Clean layers filters"
+                title="Toggle setup structure (52wH, Fresh, EMA, Early, PB 50d, 2DT, 8W), ZVR, RS, $Vol, EPS & Clean layers"
                 style={chipStyle(filtersOpen || activeFilterCount > 0, activeFilterCount > 0 ? A.cyan : A.text)}
               >
                 Filters{activeFilterCount > 0 ? <> · <span style={{ fontFamily: MONO }}>{activeFilterCount}</span></> : ""} {filtersOpen ? "▴" : "▾"}
@@ -3102,44 +3019,97 @@ export default function ZangerBriefSection({
             <div
               style={{
                 display: "flex",
-                flexWrap: "wrap",
-                alignItems: "center",
-                gap: 8,
+                flexDirection: "column",
+                gap: 7,
                 marginTop: 7,
-                padding: "6px 8px",
+                padding: "7px 8px",
                 background: A.bg,
                 border: `1px solid ${A.border}`,
                 borderRadius: 6,
               }}
             >
-              {showZvrFilter && (
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 4 }}>
+                <span style={{ fontSize: 10, fontWeight: 700, color: A.textMuted, letterSpacing: 0.4, marginRight: 2 }}>SETUP</span>
+                <button
+                  onClick={toggleNear52w}
+                  title="Within 15% of 52-week high (off 52wH ≥ −15%)"
+                  style={{ ...chipStyle(onlyNear52w, "#fbbf24"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  ≤15% 52wH <span style={{ opacity: 0.75 }}>{countNear52w}</span>
+                </button>
+                <button
+                  onClick={() => setOnlyFresh((v) => !v)}
+                  title="Fresh / Not Extended: above/near 20d SMA (≥ −1%) and within 2.0× ADR of 20d SMA"
+                  style={{ ...chipStyle(onlyFresh, "#34d399"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  Fresh <span style={{ opacity: 0.75 }}>{countFresh}</span>
+                </button>
+                <button
+                  onClick={() => setOnlyEmaStack((v) => !v)}
+                  title="Bullish EMA Stack: 8 EMA > 20 EMA > 50 EMA with price above"
+                  style={{ ...chipStyle(onlyEmaStack, "#a78bfa"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  EMA <span style={{ opacity: 0.75 }}>{countEmaStack}</span>
+                </button>
+                <button
+                  onClick={() => setOnlyEarly((v) => !v)}
+                  title="Early Wake-Up (anti-chase): green/above open intraday and not already extended (≤ 1.15× ADR)"
+                  style={{ ...chipStyle(onlyEarly, "#34d399"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  Early <span style={{ opacity: 0.75 }}>{countEarly}</span>
+                </button>
+                <button
+                  onClick={() => setOnlyPullback((v) => !v)}
+                  title="50d/8w Pullback: above 50d SMA, price ≥ $5, pulled back below 20d SMA (−12%..0%), within 22% of 52wH, dry pullback volume (≤ 1.05×)"
+                  style={{ ...chipStyle(onlyPullback, "#fb923c"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  PB 50d <span style={{ opacity: 0.75 }}>{countPullback}</span>
+                </button>
+                <button
+                  onClick={() => setOnly2dt((v) => !v)}
+                  title="2-Day Tight coil: two consecutive tight closes signaling supply exhaustion"
+                  style={{ ...chipStyle(only2dt, "#38bdf8"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  2DT <span style={{ opacity: 0.75 }}>{count2dt}</span>
+                </button>
+                <button
+                  onClick={() => setOnly8w((v) => !v)}
+                  title="8-Week MA support: touching, bouncing off, or within −2.5%..+3.5% of the 8-week MA"
+                  style={{ ...chipStyle(only8w, "#c084fc"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  8W <span style={{ opacity: 0.75 }}>{count8w}</span>
+                </button>
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
+                {showZvrFilter && (
+                  <div style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+                    <span style={{ fontSize: 10, fontWeight: 700, color: A.textMuted, letterSpacing: 0.4 }}>ZVR</span>
+                    {[1.0, 1.5, 2.0, 2.5].map((v) => (
+                      <button key={v} onClick={() => setMinZvr(v)} style={{ ...chipStyle(minZvr === v, "#fbbf24"), fontFamily: v === 1.0 ? undefined : MONO }}>{v === 1.0 ? "Any" : `≥${v.toFixed(1)}x`}</button>
+                    ))}
+                  </div>
+                )}
                 <div style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-                  <span style={{ fontSize: 10, fontWeight: 700, color: A.textMuted, letterSpacing: 0.4 }}>ZVR</span>
-                  {[1.0, 1.5, 2.0, 2.5].map((v) => (
-                    <button key={v} onClick={() => setMinZvr(v)} style={{ ...chipStyle(minZvr === v, "#fbbf24"), fontFamily: v === 1.0 ? undefined : MONO }}>{v === 1.0 ? "Any" : `≥${v.toFixed(1)}x`}</button>
+                  <span style={{ fontSize: 10, fontWeight: 700, color: A.textMuted, letterSpacing: 0.4 }}>RS</span>
+                  {[0, 70, 75, 80, 90].map((v) => (
+                    <button key={v} onClick={() => setMinRs(v)} style={{ ...chipStyle(minRs === v, A.cyan), fontFamily: v === 0 ? undefined : MONO }}>{v === 0 ? "Any" : `≥${v}`}</button>
                   ))}
                 </div>
-              )}
-              <div style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-                <span style={{ fontSize: 10, fontWeight: 700, color: A.textMuted, letterSpacing: 0.4 }}>RS</span>
-                {[0, 70, 75, 80, 90].map((v) => (
-                  <button key={v} onClick={() => setMinRs(v)} style={{ ...chipStyle(minRs === v, A.cyan), fontFamily: v === 0 ? undefined : MONO }}>{v === 0 ? "Any" : `≥${v}`}</button>
-                ))}
+                <div style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+                  <span style={{ fontSize: 10, fontWeight: 700, color: A.textMuted, letterSpacing: 0.4 }}>$VOL</span>
+                  {[
+                    [0, "Any"],
+                    [20e6, "≥$20M"],
+                    [50e6, "≥$50M"],
+                    [100e6, "≥$100M"],
+                  ].map(([v, lbl]) => (
+                    <button key={v} onClick={() => setMinDollarVol(v)} style={{ ...chipStyle(minDollarVol === v, "#38bdf8"), fontFamily: v === 0 ? undefined : MONO }}>{lbl}</button>
+                  ))}
+                </div>
+                <button onClick={() => setOnlyPp((v) => !v)} style={{ ...chipStyle(onlyPp, "#818cf8"), fontFamily: MONO }} title="Require ≥ 2 institutional Pocket Pivots in the last 30 sessions">PP ≥ 2</button>
+                <button onClick={() => setEpsOnly((v) => !v)} style={chipStyle(epsOnly, A.green)} title="Require O'Neil EPS Rating ≥ 50">EPS ≥ 50</button>
+                <button onClick={() => setCleanOnly((v) => !v)} style={chipStyle(cleanOnly, A.green)} title="Hide layers with distribution or exiting-leader warnings">Clean layers</button>
               </div>
-              <div style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-                <span style={{ fontSize: 10, fontWeight: 700, color: A.textMuted, letterSpacing: 0.4 }}>$VOL</span>
-                {[
-                  [0, "Any"],
-                  [20e6, "≥$20M"],
-                  [50e6, "≥$50M"],
-                  [100e6, "≥$100M"],
-                ].map(([v, lbl]) => (
-                  <button key={v} onClick={() => setMinDollarVol(v)} style={{ ...chipStyle(minDollarVol === v, "#38bdf8"), fontFamily: v === 0 ? undefined : MONO }}>{lbl}</button>
-                ))}
-              </div>
-              <button onClick={() => setOnlyPp((v) => !v)} style={{ ...chipStyle(onlyPp, "#818cf8"), fontFamily: MONO }} title="Require ≥ 2 institutional Pocket Pivots in the last 30 sessions">PP ≥ 2</button>
-              <button onClick={() => setEpsOnly((v) => !v)} style={chipStyle(epsOnly, A.green)} title="Require O'Neil EPS Rating ≥ 50">EPS ≥ 50</button>
-              <button onClick={() => setCleanOnly((v) => !v)} style={chipStyle(cleanOnly, A.green)} title="Hide layers with distribution or exiting-leader warnings">Clean layers</button>
             </div>
           )}
         </div>
