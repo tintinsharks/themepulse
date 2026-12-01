@@ -24,7 +24,9 @@ export class ErrorBoundary extends React.Component {
       const m = firstLine.match(/at\s+(\w+)/);
       const culprit = m ? m[1] : "unknown";
       const errStr = String(this.state.err);
-      const isChunkErr = /dynamically imported module|Importing a module script failed|ChunkLoadError/i.test(errStr);
+      const isChunkErr =
+        /dynamically imported module|Importing a module script failed|ChunkLoadError|stale lazy module/i.test(errStr) ||
+        (culprit === "Lazy" && /reading 'default'|undefined is not an object/i.test(errStr));
       return (
         <div style={{ padding: 16, color: ARIA.red, fontFamily: "monospace" }}>
           <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>

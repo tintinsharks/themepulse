@@ -32,24 +32,31 @@ export { LEAD_INDEXES, zvrFor, useRvolProfiles, useJson, TierMark, computeTiers 
 
 function lazyWithReload(load) {
   return React.lazy(() =>
-    load().catch((err) => {
-      const msg = String(err?.message || err || "");
-      const isChunkErr = /dynamically imported module|Importing a module script failed|ChunkLoadError/i.test(msg);
-      if (isChunkErr && typeof window !== "undefined") {
-        try {
-          const last = Number(sessionStorage.getItem("tp_chunk_reload_at") || 0);
-          if (Date.now() - last > 15000) {
-            sessionStorage.setItem("tp_chunk_reload_at", String(Date.now()));
+    load()
+      .then((mod) => {
+        if (!mod || !mod.default) {
+          throw new Error("ChunkLoadError: stale lazy module resolved empty");
+        }
+        return mod;
+      })
+      .catch((err) => {
+        const msg = String(err?.message || err || "");
+        const isChunkErr = /dynamically imported module|Importing a module script failed|ChunkLoadError|Failed to fetch|Load failed/i.test(msg);
+        if (isChunkErr && typeof window !== "undefined") {
+          try {
+            const last = Number(sessionStorage.getItem("tp_chunk_reload_at") || 0);
+            if (Date.now() - last > 15000) {
+              sessionStorage.setItem("tp_chunk_reload_at", String(Date.now()));
+              window.location.reload();
+              return new Promise(() => {});
+            }
+          } catch {
             window.location.reload();
             return new Promise(() => {});
           }
-        } catch {
-          window.location.reload();
-          return new Promise(() => {});
         }
-      }
-      throw err;
-    })
+        throw err;
+      })
   );
 }
 const BriefPanel = lazyWithReload(() => import("./lead/Brief.jsx"));
