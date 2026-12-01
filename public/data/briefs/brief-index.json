@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-01-intraday-0800.json",
+  "latest": "brief-2026-12-01-intraday-0922.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-01-intraday-0922",
+      "date": "2026-12-01",
+      "session": "intraday",
+      "label": "Tue Dec 1 — 9:22 AM PT Intraday (Hour 3 Midday)",
+      "file": "brief-2026-12-01-intraday-0922.json",
+      "regime": "55%–70% Selective Exposure (Day-7 FTD Uptrend; SPY & QQQ Above 200d SMAs; IWM +0.88%; VIX Sub-20 at 19.82 [Low 19.45])"
+    },
     {
       "id": "brief-2026-12-01-intraday-0800",
       "date": "2026-12-01",
