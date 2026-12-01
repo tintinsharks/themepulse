@@ -2310,8 +2310,69 @@ export default function ZangerBriefSection({
           <div style={{ display: "inline-flex", alignItems: "center", gap: 4, flexWrap: "wrap" }}>
             <button
               type="button"
+              onClick={() => applyGotoPreset(PULLBACK_PRESET)}
+              title="[First Hour] 50d/8w Pullback Leaders: >50d Leaders · RS ≥ 90 · ADR ≥ 4% · ≥$20M · No Health · Below 20d SMA (−12%..0%, ≤22% off 52wH, dry vol) · sorted by RS"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                background: isPullbackPresetActive ? "rgba(251,146,60,0.18)" : "transparent",
+                border: `1px solid ${isPullbackPresetActive ? "#fb923c" : A.border}`,
+                color: isPullbackPresetActive ? "#fb923c" : A.textDim,
+                borderRadius: 6,
+                padding: "3px 7px",
+                fontSize: 10.5,
+                fontWeight: isPullbackPresetActive ? 800 : 600,
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+              }}
+            >
+              Pullback
+            </button>
+            <button
+              type="button"
+              onClick={() => applyGotoPreset(EARLY_PRESET)}
+              title="[First Hour] Early Wake-Up: >50d Leaders · RS ≥ 80 · Fresh + EMA + ≤15% 52wH · Early (green/above open, ≤ 1.15× ADR — no chases) · sorted by RS"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                background: isEarlyPresetActive ? "rgba(52,211,153,0.18)" : "transparent",
+                border: `1px solid ${isEarlyPresetActive ? "#34d399" : A.border}`,
+                color: isEarlyPresetActive ? "#34d399" : A.textDim,
+                borderRadius: 6,
+                padding: "3px 7px",
+                fontSize: 10.5,
+                fontWeight: isEarlyPresetActive ? 800 : 600,
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+              }}
+            >
+              Early
+            </button>
+            <button
+              type="button"
+              onClick={() => applyGotoPreset(TIGHT_BASES_PRESET)}
+              title="[First Hour] Tight Bases: RS Leading · >50d Leaders · Fresh + EMA Stack · ≤15% 52wH · RS ≥ 80 · Clean layers"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                background: isTightBasesPresetActive ? `${A.cyan}22` : "transparent",
+                border: `1px solid ${isTightBasesPresetActive ? A.cyan : A.border}`,
+                color: isTightBasesPresetActive ? A.cyan : A.textDim,
+                borderRadius: 6,
+                padding: "3px 7px",
+                fontSize: 10.5,
+                fontWeight: isTightBasesPresetActive ? 800 : 600,
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+              }}
+            >
+              Tight Bases
+            </button>
+            <span aria-hidden="true" style={{ width: 1, height: 14, background: A.border, margin: "0 2px" }} />
+            <button
+              type="button"
               onClick={() => applyGotoPreset(gotoPreset)}
-              title={`1-click Go-To screen (${gotoPreset.catTab === "all" ? "All Stocks" : gotoPreset.catTab} · ${gotoPreset.baseFilter === "all" ? "All Universe" : gotoPreset.baseFilter}${gotoPreset.onlyNear52w ? " · ≤15% 52wH" : ""}${gotoPreset.onlyFresh ? " · Fresh" : ""}${gotoPreset.onlyEmaStack ? " · EMA Stack" : ""}${gotoPreset.minDollarVol ? ` · ≥$${Math.round(gotoPreset.minDollarVol / 1e6)}M` : ""}${gotoPreset.onlyPp ? " · PP≥2" : ""}${gotoPreset.noHealth ? " · No Health" : ""}${gotoPreset.excludedThemes?.length ? ` · ${gotoPreset.excludedThemes.length} themes excluded` : ""}) · bookmark ?preset=goto`}
+              title={`[Mid-Day / Power Hour] 1-click Go-To screen (${gotoPreset.catTab === "all" ? "All Stocks" : gotoPreset.catTab} · ${gotoPreset.baseFilter === "all" ? "All Universe" : gotoPreset.baseFilter}${gotoPreset.onlyNear52w ? " · ≤15% 52wH" : ""}${gotoPreset.onlyFresh ? " · Fresh" : ""}${gotoPreset.onlyEmaStack ? " · EMA Stack" : ""}${gotoPreset.minDollarVol ? ` · ≥$${Math.round(gotoPreset.minDollarVol / 1e6)}M` : ""}${gotoPreset.onlyPp ? " · PP≥2" : ""}${gotoPreset.noHealth ? " · No Health" : ""}${gotoPreset.excludedThemes?.length ? ` · ${gotoPreset.excludedThemes.length} themes excluded` : ""}) · bookmark ?preset=goto`}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -2331,68 +2392,8 @@ export default function ZangerBriefSection({
             </button>
             <button
               type="button"
-              onClick={() => applyGotoPreset(ALL_PRESET)}
-              title="All preset: All Stocks · All Universe · ≥$20M · No Health · ADR ≥ 3% · ZVR Any · RS Any"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                background: isAllPresetActive ? "rgba(56,189,248,0.18)" : "transparent",
-                border: `1px solid ${isAllPresetActive ? "#38bdf8" : A.border}`,
-                color: isAllPresetActive ? "#38bdf8" : A.textDim,
-                borderRadius: 6,
-                padding: "3px 7px",
-                fontSize: 10.5,
-                fontWeight: isAllPresetActive ? 800 : 600,
-                cursor: "pointer",
-                whiteSpace: "nowrap",
-              }}
-            >
-              All
-            </button>
-            <button
-              type="button"
-              onClick={() => applyGotoPreset(EARLY_PRESET)}
-              title="Early Wake-Up preset: >50d Leaders · RS ≥ 80 · Fresh + EMA + ≤15% 52wH · Early (green/above open, ≤ 1.15× ADR — no chases) · sorted by RS"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                background: isEarlyPresetActive ? "rgba(52,211,153,0.18)" : "transparent",
-                border: `1px solid ${isEarlyPresetActive ? "#34d399" : A.border}`,
-                color: isEarlyPresetActive ? "#34d399" : A.textDim,
-                borderRadius: 6,
-                padding: "3px 7px",
-                fontSize: 10.5,
-                fontWeight: isEarlyPresetActive ? 800 : 600,
-                cursor: "pointer",
-                whiteSpace: "nowrap",
-              }}
-            >
-              Early
-            </button>
-            <button
-              type="button"
-              onClick={() => applyGotoPreset(PULLBACK_PRESET)}
-              title="50d/8w Pullback Leaders preset: >50d Leaders · RS ≥ 90 · ADR ≥ 4% · ≥$20M · No Health · Pulled back below 20d SMA (−12%..0%, ≤22% off 52wH, dry vol) · sorted by RS"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                background: isPullbackPresetActive ? "rgba(251,146,60,0.18)" : "transparent",
-                border: `1px solid ${isPullbackPresetActive ? "#fb923c" : A.border}`,
-                color: isPullbackPresetActive ? "#fb923c" : A.textDim,
-                borderRadius: 6,
-                padding: "3px 7px",
-                fontSize: 10.5,
-                fontWeight: isPullbackPresetActive ? 800 : 600,
-                cursor: "pointer",
-                whiteSpace: "nowrap",
-              }}
-            >
-              Pullback
-            </button>
-            <button
-              type="button"
               onClick={() => applyGotoPreset(BREAKOUTS_PRESET)}
-              title="Breakouts preset: Breakouts tab · ≤15% 52wH · ZVR ≥ 1.5x · RS ≥ 75 · ADR ≥ 3.5% · ≥$20M · No Health"
+              title="[Mid-Day / Power Hour] Breakouts: Breakouts tab · ≤15% 52wH · ZVR ≥ 1.5x · RS ≥ 75 · ADR ≥ 3.5% · ≥$20M · No Health"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -2409,25 +2410,26 @@ export default function ZangerBriefSection({
             >
               Breakouts
             </button>
+            <span aria-hidden="true" style={{ width: 1, height: 14, background: A.border, margin: "0 2px" }} />
             <button
               type="button"
-              onClick={() => applyGotoPreset(TIGHT_BASES_PRESET)}
-              title="Tight Bases preset: RS Leading · >50d Leaders · Fresh + EMA Stack · ≤15% 52wH · RS ≥ 80 · Clean layers"
+              onClick={() => applyGotoPreset(ALL_PRESET)}
+              title="[Theme Squeeze / Full Tape] All Stocks · All Universe · ≥$20M · No Health · ADR ≥ 3% · ZVR Any · RS Any (sort by ZVR or click 9M for beaten-down theme squeezes)"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                background: isTightBasesPresetActive ? `${A.cyan}22` : "transparent",
-                border: `1px solid ${isTightBasesPresetActive ? A.cyan : A.border}`,
-                color: isTightBasesPresetActive ? A.cyan : A.textDim,
+                background: isAllPresetActive ? "rgba(56,189,248,0.18)" : "transparent",
+                border: `1px solid ${isAllPresetActive ? "#38bdf8" : A.border}`,
+                color: isAllPresetActive ? "#38bdf8" : A.textDim,
                 borderRadius: 6,
                 padding: "3px 7px",
                 fontSize: 10.5,
-                fontWeight: isTightBasesPresetActive ? 800 : 600,
+                fontWeight: isAllPresetActive ? 800 : 600,
                 cursor: "pointer",
                 whiteSpace: "nowrap",
               }}
             >
-              Tight Bases
+              All
             </button>
             {customPresets.slice(0, 2).map((cp) => {
               const active = activeCustomPresetId === cp.id;
