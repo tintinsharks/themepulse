@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-01-intraday-1304.json",
+  "latest": "brief-2026-12-01-pm.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-01-pm",
+      "date": "2026-12-01",
+      "session": "pm",
+      "label": "Postmarket Brief — Tue, Dec 1, 2026 (3:12 PM PT / 6:12 PM ET)",
+      "file": "brief-2026-12-01-pm.json",
+      "regime": "Confirmed Uptrend (75%–90% Target Equity Exposure — QQQ & SPY Close Firmly Above 200d SMAs; 19 Leading vs. 9 Breaking Down Layers)"
+    },
     {
       "id": "brief-2026-12-01-intraday-1304",
       "date": "2026-12-01",
