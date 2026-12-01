@@ -1275,7 +1275,6 @@ function BriefPanel(props) {
   const liveJumpSections = useMemo(() => [
     { id: "sec-breadth", scrollId: "sec-breadth", label: "Breadth", cardTab: "breadth" },
     { id: "sec-layers", scrollId: "sec-layers", label: "Layers", cardTab: "layers" },
-    { id: "sec-portfolio", scrollId: "sec-portfolio", label: "Portfolio" },
     { id: "sec-breakouts", scrollId: "sec-breakouts", label: "Breakouts" },
     { id: "sec-followthrough", scrollId: "sec-followthrough", label: "Follow-Through" },
   ], []);
@@ -1283,7 +1282,7 @@ function BriefPanel(props) {
   useEffect(() => {
     if (subtab !== "live") return undefined;
     let raf = 0;
-    const scrollTargets = ["sec-breadth", "sec-layers", "sec-portfolio", "sec-breakouts", "sec-followthrough"];
+    const scrollTargets = ["sec-breadth", "sec-layers", "sec-breakouts", "sec-followthrough"];
     const updateActive = () => {
       raf = 0;
       const threshold = 116;

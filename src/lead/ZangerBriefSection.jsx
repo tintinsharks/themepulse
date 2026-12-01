@@ -7,7 +7,6 @@ import {
   EPS_TIP,
   ExtHoursMovers,
   FlagButton,
-  flagHex,
   IndexSpark,
   LEAD_INDEXES,
   RslDot,
@@ -31,7 +30,7 @@ import {
 import { ohlcStore } from "../ohlcStore.js";
 import { getCachedNews, fetchBatchNews } from "../newsStore.js";
 import { useMarketQuality } from "../marketQualityStore.js";
-import { computeLivePortfolioPulse, filterRecentHeadlines } from "./briefLive.js";
+import { filterRecentHeadlines } from "./briefLive.js";
 import { evalScanHits } from "./scannerMath.js";
 import { analyze30mPivot } from "./pivot30mMath.js";
 import { computeIntradayRsImpulse } from "./patternMath.js";
@@ -815,8 +814,6 @@ export default function ZangerBriefSection({
   };
   const [moverSort, setMoverSort] = useState({ k: "aplus", d: -1 });
   const [flowSort, setFlowSort] = useState({ k: "avgChg", d: -1 });
-  const [portSort, setPortSort] = useState({ k: "thrust", d: -1 });
-  const [portFilter, setPortFilter] = useState("all"); // "all" | "pf" | "wl" | "alerts"
   const [liveNews, setLiveNews] = useState({});
   const [breadthChartFocus, setBreadthChartFocus] = useState(null);
   const flags = useFlags();
@@ -937,21 +934,6 @@ export default function ZangerBriefSection({
     const raw = qSpy?.change ?? stockMap?.SPY?.change_pct ?? snap?.market?.indices?.find((x) => x?.ticker === "SPY")?.change ?? null;
     return typeof raw === "number" && Number.isFinite(raw) ? raw : null;
   }, [liveOn, quotes, indexQuotes, stockMap, snap]);
-
-  const livePortAlerts = useMemo(() => {
-    if (!portfolio.length && !watchlist.length && !flaggedTickers.length) return null;
-    const res = computeLivePortfolioPulse({
-      portfolio,
-      watchlist,
-      flagged: flaggedTickers,
-      stockMap,
-      quotes: liveOn ? quotes : new Map(),
-      profiles,
-      tickerLayer,
-      tiers,
-    });
-    return { ...res, isLive: liveOn };
-  }, [liveOn, portfolio, watchlist, flaggedTickers, stockMap, quotes, profiles, tickerLayer, tiers]);
 
   const extMeta = useMemo(() => {
     const pmSnap = pipeline?.last_pm || (pipeline?.pm_sip_movers?.length || pipeline?.pm_earnings_movers?.length
@@ -1479,17 +1461,6 @@ export default function ZangerBriefSection({
     setShowAllMovers(false);
   };
   const ph = snap?.phase || { id: "midday", label: "INTRADAY UPDATE", subtitle: "", accent: A.green };
-  const portAlerts = livePortAlerts || snap?.portfolioAlerts || {};
-  const portItems = Array.isArray(portAlerts.items) ? portAlerts.items : (portAlerts.alerts || []);
-  const showPortPulse = Boolean(
-    portItems.length > 0 ||
-    portAlerts.portfolioCount > 0 ||
-    portAlerts.watchlistCount > 0 ||
-    portAlerts.flaggedCount > 0
-  );
-  const portEarnings = livePortAlerts
-    ? (livePortAlerts.upcomingEarnings || [])
-    : (snap?.portfolioEarnings || []);
   const epMovers = liveOn && Array.isArray(mq?.epCandidates) && mq.epCandidates.length
     ? mq.epCandidates.filter((e) => (e.chg ?? 0) >= 3).slice(0, 6).map((e) => ({
         ticker: e.ticker,
@@ -1539,7 +1510,6 @@ export default function ZangerBriefSection({
   const moverTh = makeSortTh(moverSort, setMoverSort, { padding: "5px 4px", fontSize: 10, letterSpacing: 0.25 });
   const mtd = (align = "left", extra) => ({ ...td(A, align), padding: "5px 4px", fontSize: 11, ...extra });
   const flowTh = makeSortTh(flowSort, setFlowSort);
-  const portTh = makeSortTh(portSort, setPortSort);
 
   const getRowVol = (r) => {
     const v = r?.volume ?? stockMap?.[r?.ticker]?.volume ?? null;
@@ -1760,22 +1730,6 @@ export default function ZangerBriefSection({
       14
     );
   })();
-
-  const filteredPortRows = portItems.filter((r) => {
-    if (portFilter === "pf") return r.inPf ?? r.list === "PORT";
-    if (portFilter === "wl") return r.inWl ?? r.list === "WATCH";
-    if (portFilter === "flag") return r.inFlag ?? r.list === "FLAG";
-    if (portFilter === "alerts") return (r.tags || []).length > 0;
-    return true;
-  });
-
-  const sortedPortAlerts = [...filteredPortRows].sort((a, b) =>
-    cmpSort(a, b, portSort, (r, k) => {
-      if (k === "list") return r.list === "PORT" ? 0 : r.list === "WATCH" ? 1 : 2;
-      if (k === "thrust") return stockThrust(r.chg, r.zvr, r.adr ?? stockMap?.[r.ticker]?.adr20 ?? stockMap?.[r.ticker]?.adr_pct);
-      return r[k];
-    })
-  );
 
   const sortedFlow = [...(themeFlow.hottest || []), ...(themeFlow.coldest || [])].sort((a, b) =>
     cmpSort(a, b, flowSort, (r, k) => r[k], (r) => r.theme)
@@ -2177,154 +2131,6 @@ export default function ZangerBriefSection({
         {breadthEmbedded}
       </Card>
       </div>
-
-      {/* Portfolio & Watchlist Pulse + Upcoming 10d Earnings */}
-      {(showPortPulse || portEarnings.length > 0) && (
-        <div id="sec-portfolio" style={{ scrollMarginTop: 96, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 10 }}>
-          {showPortPulse && (
-            <Card
-              A={A}
-              title="Portfolio, Watchlist &amp; Flagged"
-              sub={
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-                  {portAlerts.isLive && (
-                    <span
-                      style={{
-                        fontSize: 10,
-                        fontWeight: 800,
-                        fontFamily: MONO,
-                        padding: "1px 5px",
-                        borderRadius: 4,
-                        background: "rgba(34,197,94,0.14)",
-                        border: `1px solid ${A.green}66`,
-                        color: A.green,
-                      }}
-                    >
-                      LIVE 60s
-                    </span>
-                  )}
-                  <span>
-                    {portAlerts.portfolioCount || 0} holdings / {portAlerts.watchlistCount || 0} watchlist / {portAlerts.flaggedCount || 0} flagged · {portAlerts.alerts?.length || 0} alerts
-                  </span>
-                </span>
-              }
-              right={sortedPortAlerts.length > 0 ? <CopyTickersBtn A={A} tickers={sortedPortAlerts.map((a) => a.ticker)} label="Copy" /> : null}
-            >
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginBottom: 8 }}>
-                {[
-                  ["all", "All", portItems.length, A.text],
-                  ["pf", "PF", portAlerts.portfolioCount || 0, A.green],
-                  ["wl", "WL", portAlerts.watchlistCount || 0, A.cyan],
-                  ["flag", "Flagged", portAlerts.flaggedCount || 0, "#e3b341"],
-                  ["alerts", "Alerts", portAlerts.alerts?.length || 0, "#f59e0b"],
-                ].map(([k, lbl, cnt, accent]) => (
-                  <button
-                    key={k}
-                    onClick={() => setPortFilter(k)}
-                    style={chipStyle(portFilter === k, accent)}
-                  >
-                    {lbl} <span style={{ opacity: 0.75, fontFamily: MONO }}>{cnt}</span>
-                  </button>
-                ))}
-              </div>
-              {sortedPortAlerts.length === 0 ? (
-                <div style={{ fontSize: 11, color: portFilter === "alerts" ? A.green : A.textMuted }}>
-                  {portFilter === "alerts"
-                    ? `✅ All ${portAlerts.portfolioCount || 0} holdings / ${portAlerts.watchlistCount || 0} watchlist / ${portAlerts.flaggedCount || 0} flagged quiet — no breakdowns or volume alerts.`
-                    : "No tickers in this filter."}
-                </div>
-              ) : (
-                <div style={{ overflowX: "auto", maxHeight: 340, overflowY: "auto" }}>
-                  <table style={{ width: "100%", borderCollapse: "collapse" }}>
-                    <thead style={{ position: "sticky", top: 0, background: A.bgCard, zIndex: 1 }}>
-                      <tr>
-                        {portTh("list", "List", "left", undefined, true)}
-                        {portTh("ticker", "Ticker", "left", undefined, true)}
-                        {portTh("chg", "Chg")}
-                        {portTh("zvr", "ZVR")}
-                        {portTh("thrust", "Thrust", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
-                        {portTh("cr", "CR%")}
-                        {portTh("rs", "RS")}
-                        <th style={th(A)}>Alert</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {sortedPortAlerts.map((a) => {
-                        const aAdr = a.adr ?? stockMap?.[a.ticker]?.adr20 ?? stockMap?.[a.ticker]?.adr_pct;
-                        const thr = stockThrust(a.chg, a.zvr, aAdr);
-                        const flagCol = flags?.[a.ticker]?.c ? flagHex(flags[a.ticker].c, A) : "#e3b341";
-                        const listParts = [];
-                        if (a.inPf || a.list === "PORT") listParts.push("PF");
-                        if (a.inWl || a.list === "WATCH") listParts.push("WL");
-                        if (a.inFlag || a.list === "FLAG") listParts.push("FLG");
-                        const listLabel = listParts.join("·") || "—";
-                        const listColor = (a.inPf || a.list === "PORT")
-                          ? A.green
-                          : (a.inWl || a.list === "WATCH")
-                            ? A.cyan
-                            : flagCol;
-                        return (
-                        <tr
-                          key={a.ticker}
-                          data-nav={a.ticker}
-                          className="tp-click-row"
-                          onClick={() => onTicker && onTicker(a.ticker)}
-                          style={{
-                            cursor: "pointer",
-                            background: chartTicker === a.ticker ? A.bgHover : "transparent",
-                            boxShadow: chartTicker === a.ticker ? `inset 2px 0 0 ${A.green}` : "none",
-                          }}
-                        >
-                          <td style={{ ...td(A), fontSize: 10, fontFamily: MONO, fontWeight: 700, color: listColor, whiteSpace: "nowrap" }}>
-                            {listLabel}
-                          </td>
-                          <td style={td(A)}>
-                            <FlagButton t={a.ticker} A={A} />
-                            <Tk t={a.ticker} />
-                            <TierMark t={a.ticker} />
-                          </td>
-                          <td style={{ ...td(A, "right"), color: pc(a.chg), fontFamily: MONO, fontWeight: 700 }}>{fmtPct(a.chg, 2)}</td>
-                          <td style={{ ...td(A, "right"), fontFamily: MONO, color: (a.zvr ?? 0) >= 1.5 ? A.green : A.textDim }}>{a.zvr != null ? `${a.zvr.toFixed(1)}x` : "—"}</td>
-                          <td style={{ ...td(A, "right"), fontFamily: MONO, color: thr == null ? A.textMuted : thr > 0 ? A.green : thr < 0 ? A.red : A.textMuted, fontWeight: thr != null && Math.abs(thr) >= 1.5 ? 700 : 500 }}>{thr != null ? `${thr > 0 ? "+" : ""}${thr.toFixed(1)}` : "—"}</td>
-                          <td style={{ ...td(A, "right"), fontFamily: MONO, color: a.cr == null ? A.textMuted : a.cr >= 70 ? A.green : a.cr <= 30 ? A.red : A.textDim }}>{a.cr != null ? `${a.cr}%` : "—"}</td>
-                          <td style={{ ...td(A, "right"), fontFamily: MONO, fontWeight: 700, color: rsC(a.rs) }}>{a.rs ?? "—"}</td>
-                          <td style={{ ...td(A), fontSize: 10 }}>
-                            {(a.tags || []).length > 0 ? (
-                              a.tags.map((t, i) => (
-                                <span key={i} style={{ marginRight: 4, padding: "1px 5px", borderRadius: 4, fontWeight: 700, color: t.tone === "bad" ? A.red : t.tone === "warn" ? "#f59e0b" : A.green, background: A.bg, border: `1px solid ${A.border}` }}>
-                                  {t.label}
-                                </span>
-                              ))
-                            ) : (
-                              <span style={{ color: A.textMuted }}>—</span>
-                            )}
-                          </td>
-                        </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-            </Card>
-          )}
-          {portEarnings.length > 0 && (
-            <Card A={A} title="Upcoming Earnings (PF / WL / Flagged · 10d)">
-              <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                {portEarnings.map((e) => (
-                  <div key={e.ticker} style={{ fontSize: 11, display: "flex", gap: 8, alignItems: "center", borderBottom: `1px solid ${A.border}`, paddingBottom: 4 }}>
-                    <span style={{ fontSize: 10, fontWeight: 700, fontFamily: MONO, color: e.list === "PORT" ? A.green : e.list === "WATCH" ? A.cyan : "#e3b341" }}>{e.list}</span>
-                    <Tk t={e.ticker} />
-                    <span style={{ color: A.textDim, fontFamily: MONO, marginLeft: "auto" }}>
-                      {e.display || "—"} {e.timing ? `(${e.timing})` : ""} · <strong style={{ color: e.days <= 2 ? "#f59e0b" : A.text }}>{e.days === 0 ? "Today" : `${e.days}d`}</strong>
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </Card>
-          )}
-        </div>
-      )}
 
       {(ph.id === "premarket" || ph.id === "open") && EpCard}
 
