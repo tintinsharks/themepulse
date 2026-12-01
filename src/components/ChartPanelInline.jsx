@@ -628,6 +628,75 @@ export function ChartPanelInline({
       stopAboveEntry: entryPx > 0 && stopPx > 0 && stopPx >= entryPx,
     };
   }, [tf, pivot30, riskEntry, riskDayLow, riskPDL, dailyATR, quickStopMode, quickRiskUsd, stockInfo.adr20, stockInfo.adr_pct]);
+
+  // Pre-buy risk guardrails (earnings runway, 50d/20d extension, intraday fade)
+  const preBuyGuardrails = useMemo(() => {
+    const px = quickCalc.entryPx ?? liveQuote?.rthPrice ?? liveQuote?.price ?? stockInfo.close ?? null;
+    const adrVal = quickCalc.adrVal ?? stockInfo.adr20 ?? stockInfo.adr_pct ?? null;
+    const sma50Lvl = stockInfo.sma50_lvl;
+    const sma50Pct = (px > 0 && sma50Lvl > 0)
+      ? ((px / sma50Lvl - 1) * 100)
+      : (typeof stockInfo.sma50_pct === "number" && Number.isFinite(stockInfo.sma50_pct) ? stockInfo.sma50_pct : null);
+    const sma20Lvl = stockInfo.sma20_lvl;
+    const sma20Pct = (px > 0 && sma20Lvl > 0)
+      ? ((px / sma20Lvl - 1) * 100)
+      : (typeof stockInfo.sma20_pct === "number" && Number.isFinite(stockInfo.sma20_pct) ? stockInfo.sma20_pct : null);
+    const ext20Adr = (sma20Pct != null && adrVal > 0)
+      ? (sma20Pct / Math.max(adrVal, 1.5))
+      : (typeof stockInfo.dist_20dma_atrx === "number" && Number.isFinite(stockInfo.dist_20dma_atrx) ? stockInfo.dist_20dma_atrx : null);
+    const liveOpen = liveQuote?.open > 0 ? liveQuote.open : null;
+    const fromOpen = (px > 0 && liveOpen > 0) ? ((px / liveOpen - 1) * 100) : null;
+
+    const flags = [];
+    if (erDaysRaw != null && erDaysRaw >= 0 && erDaysRaw <= 10) {
+      const severe = erDaysRaw <= 3;
+      flags.push({
+        id: "er",
+        label: `⚠ ER ${erDaysRaw === 0 ? "TODAY" : `${erDaysRaw}d`}`,
+        tone: severe ? "red" : "amber",
+        tip: `Earnings in ${erDaysRaw === 0 ? "today" : `${erDaysRaw} calendar days`}${erTimingRaw ? ` (${erTimingRaw})` : ""} — binary gap risk`,
+      });
+    }
+    if (sma50Pct != null && sma50Pct < 0) {
+      flags.push({
+        id: "below50",
+        label: `⚠ <50d (${sma50Pct.toFixed(0)}%)`,
+        tone: "red",
+        tip: `Trading ${sma50Pct.toFixed(1)}% below 50-day SMA — wait for 50d reclaim`,
+      });
+    } else if (sma50Pct != null && sma50Pct >= 15) {
+      flags.push({
+        id: "ext50",
+        label: `⚠ 50d +${Math.round(sma50Pct)}%`,
+        tone: sma50Pct >= 25 ? "red" : "amber",
+        tip: `Extended +${sma50Pct.toFixed(1)}% above 50-day SMA — wait for confirmation or pullback rather than chasing first poke`,
+      });
+    }
+    if (ext20Adr != null && ext20Adr > 2.5) {
+      flags.push({
+        id: "ext20",
+        label: `⚠ 20d ${ext20Adr.toFixed(1)}×`,
+        tone: ext20Adr > 3.5 ? "red" : "amber",
+        tip: `Stretched +${ext20Adr.toFixed(1)}× ADR above 20-day SMA (> 2.5× buy zone)`,
+      });
+    }
+    if (fromOpen != null && fromOpen <= -0.5) {
+      flags.push({
+        id: "fade",
+        label: `⚠ Opn ${fromOpen.toFixed(1)}%`,
+        tone: "amber",
+        tip: `Trading ${fromOpen.toFixed(1)}% below today's open — intraday fade, wait for open reclaim`,
+      });
+    }
+    const cleanTip = [
+      "Pre-buy guardrails clear",
+      erDaysRaw != null && erDaysRaw > 10 ? `ER ${erDaysRaw}d` : null,
+      sma50Pct != null ? `50d ${sma50Pct >= 0 ? "+" : ""}${sma50Pct.toFixed(1)}%` : null,
+      ext20Adr != null ? `20d ${ext20Adr >= 0 ? "+" : ""}${ext20Adr.toFixed(1)}× ADR` : null,
+      fromOpen != null ? `Opn ${fromOpen >= 0 ? "+" : ""}${fromOpen.toFixed(1)}%` : null,
+    ].filter(Boolean).join(" · ");
+    return { flags, cleanTip, hasData: px != null };
+  }, [quickCalc.entryPx, quickCalc.adrVal, liveQuote, stockInfo.close, stockInfo.adr20, stockInfo.adr_pct, stockInfo.sma50_lvl, stockInfo.sma50_pct, stockInfo.sma20_lvl, stockInfo.sma20_pct, stockInfo.dist_20dma_atrx, erDaysRaw, erTimingRaw]);
   const riskScenarios = useMemo(() => {
     if (!riskEntry || !dailyATR) return null;
     const { accountSize, riskPct, maxAllocPct } = tradeSettings;
@@ -1278,6 +1347,48 @@ export function ChartPanelInline({
             {quickCalc.stopAboveEntry
               ? `Price ($${quickCalc.entryPx?.toFixed(2)}) ≤ ${quickCalc.stopLabel} ($${quickCalc.stopPx?.toFixed(2)})`
               : "Waiting for live price & stop…"}
+          </span>
+        )}
+        {preBuyGuardrails.hasData && (
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 4, flexShrink: 0 }}>
+            <span style={{ color: ARIA.border }}>|</span>
+            {preBuyGuardrails.flags.length === 0 ? (
+              <span
+                title={preBuyGuardrails.cleanTip}
+                style={{
+                  fontSize: 9.5,
+                  fontWeight: 800,
+                  padding: "0.5px 5px",
+                  borderRadius: 4,
+                  background: `${ARIA.green}1a`,
+                  border: `1px solid ${ARIA.green}55`,
+                  color: ARIA.green,
+                }}
+              >
+                ✓ Clean
+              </span>
+            ) : (
+              preBuyGuardrails.flags.map((f) => {
+                const c = f.tone === "red" ? (ARIA.red || "#f87171") : "#f59e0b";
+                return (
+                  <span
+                    key={f.id}
+                    title={f.tip}
+                    style={{
+                      fontSize: 9.5,
+                      fontWeight: 800,
+                      padding: "0.5px 5px",
+                      borderRadius: 4,
+                      background: `${c}1f`,
+                      border: `1px solid ${c}66`,
+                      color: c,
+                    }}
+                  >
+                    {f.label}
+                  </span>
+                );
+              })
+            )}
           </span>
         )}
         <div style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 5, flexShrink: 0, position: "relative" }}>
