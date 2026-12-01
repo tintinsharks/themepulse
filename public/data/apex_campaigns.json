@@ -4,15 +4,15 @@
   "px": 22.91,
   "layer": "Threat Operations",
   "peak": 24.17,
-  "last_seen": "2026-11-30",
+  "last_seen": "2026-12-01",
   "ondeck": false
  },
  "TENB": {
   "entered": "2026-11-24",
   "px": 45.81,
   "layer": "Threat Operations",
-  "peak": 47.21,
-  "last_seen": "2026-11-30",
+  "peak": 48.89,
+  "last_seen": "2026-12-01",
   "ondeck": false
  },
  "CDNA": {
@@ -21,7 +21,9 @@
   "layer": "Diagnostics",
   "peak": 77.83,
   "last_seen": "2026-11-25",
-  "ondeck": false
+  "ondeck": false,
+  "exited": "2026-12-01",
+  "exit_px": 78.83
  },
  "TWST": {
   "entered": "2026-11-24",
@@ -29,14 +31,16 @@
   "layer": "Diagnostics",
   "peak": 111.35,
   "last_seen": "2026-11-25",
-  "ondeck": false
+  "ondeck": false,
+  "exited": "2026-12-01",
+  "exit_px": 116.55
  },
  "MRNA": {
   "entered": "2026-11-24",
   "px": 212.08,
   "layer": "Oncology",
-  "peak": 228.64,
-  "last_seen": "2026-11-30",
+  "peak": 243.8,
+  "last_seen": "2026-12-01",
   "ondeck": false
  },
  "TGTX": {
@@ -44,26 +48,24 @@
   "px": 63.99,
   "layer": "Oncology",
   "peak": 70.13,
-  "last_seen": "2026-11-30",
+  "last_seen": "2026-12-01",
   "ondeck": false
  },
  "OKTA": {
   "entered": "2026-11-24",
   "px": 206.28,
   "layer": "Platform + Endpoint",
-  "peak": 207.46,
-  "last_seen": "2026-11-30",
+  "peak": 216.2,
+  "last_seen": "2026-12-01",
   "ondeck": false
  },
  "AMRX": {
-  "entered": "2026-11-24",
-  "px": 21.9,
+  "entered": "2026-12-01",
+  "px": 21.74,
   "layer": "Specialty Pharma",
-  "peak": 21.9,
-  "last_seen": "2026-11-24",
-  "ondeck": false,
-  "exited": "2026-11-30",
-  "exit_px": 21.8
+  "peak": 21.74,
+  "last_seen": "2026-12-01",
+  "ondeck": true
  },
  "BHC": {
   "entered": "2026-11-24",
@@ -87,14 +89,16 @@
   "layer": "Providers + Facilities",
   "peak": 35.8,
   "last_seen": "2026-11-25",
-  "ondeck": false
+  "ondeck": false,
+  "exited": "2026-12-01",
+  "exit_px": 35.25
  },
  "IRWD": {
   "entered": "2026-11-25",
   "px": 5.17,
   "layer": "Specialty Pharma",
-  "peak": 5.17,
-  "last_seen": "2026-11-27",
+  "peak": 5.38,
+  "last_seen": "2026-12-01",
   "ondeck": true
  },
  "MGNI": {
@@ -136,5 +140,21 @@
   "peak": 16.45,
   "last_seen": "2026-11-30",
   "ondeck": true
+ },
+ "RDWR": {
+  "entered": "2026-12-01",
+  "px": 37.85,
+  "layer": "Cloud + Network Sec",
+  "peak": 37.85,
+  "last_seen": "2026-12-01",
+  "ondeck": false
+ },
+ "ZS": {
+  "entered": "2026-12-01",
+  "px": 260.46,
+  "layer": "Cloud + Network Sec",
+  "peak": 260.46,
+  "last_seen": "2026-12-01",
+  "ondeck": false
  }
 }

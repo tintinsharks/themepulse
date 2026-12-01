@@ -1,7 +1,7 @@
 {
- "generated": "2026-11-30T03:02",
- "universe": 2942,
- "in_layer": 2440,
+ "generated": "2026-12-01T03:28",
+ "universe": 2937,
+ "in_layer": 2430,
  "layers": 161,
  "checks": [
   {
@@ -84,7 +84,7 @@
   {
    "id": "untagged",
    "label": "Liquid (\u2265$25M/day) non-REITs with no theme tag",
-   "count": 11,
+   "count": 10,
    "items": [
     "SKHY",
     "CBRS",
@@ -92,11 +92,10 @@
     "VYLR",
     "SUNB",
     "MMED",
-    "FDXF",
     "JCPB",
+    "FDXF",
     "JMUB",
-    "BSP",
-    "MBGL"
+    "BSP"
    ],
    "status": "warn",
    "note": ""
@@ -124,10 +123,12 @@
   },
   {
    "id": "stale_prices",
-   "label": "Liquid names whose price history is behind 2026-11-27",
-   "count": 2,
+   "label": "Liquid names whose price history is behind 2026-11-30",
+   "count": 4,
    "items": [
-    "BIPC",
+    "ADEA",
+    "DV",
+    "SNDK",
     "WYFI"
    ],
    "status": "ok",
