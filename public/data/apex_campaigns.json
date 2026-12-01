@@ -39,7 +39,7 @@
   "entered": "2026-11-24",
   "px": 212.08,
   "layer": "Oncology",
-  "peak": 243.8,
+  "peak": 244.58,
   "last_seen": "2026-12-01",
   "ondeck": false
  },
@@ -105,16 +105,16 @@
   "entered": "2026-11-25",
   "px": 26.44,
   "layer": "Adtech",
-  "peak": 27.08,
-  "last_seen": "2026-11-30",
+  "peak": 27.97,
+  "last_seen": "2026-12-01",
   "ondeck": false
  },
  "PUBM": {
   "entered": "2026-11-25",
   "px": 19.51,
   "layer": "Adtech",
-  "peak": 20.13,
-  "last_seen": "2026-11-30",
+  "peak": 20.67,
+  "last_seen": "2026-12-01",
   "ondeck": false
  },
  "INTA": {
@@ -156,5 +156,13 @@
   "peak": 260.46,
   "last_seen": "2026-12-01",
   "ondeck": false
+ },
+ "NET": {
+  "entered": "2026-12-01",
+  "px": 336.09,
+  "layer": "Cloud + Network Sec",
+  "peak": 336.09,
+  "last_seen": "2026-12-01",
+  "ondeck": true
  }
 }
