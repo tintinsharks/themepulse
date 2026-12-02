@@ -1523,7 +1523,11 @@ export default function ZangerBriefSection({
       if (k === "layerRs") return r.layerRank ?? tickerLayer?.[r.ticker]?.now ?? null;
       if (k === "roc2") return computeDruckenmillerRoc2(tickerLayer?.[r.ticker])?.roc2 ?? null;
       if (k === "thrust") return stockThrust(r.chg, r.zvr, r.adr);
-      if (k === "vsSpy") return computeIntradayRsImpulse(r.chg, spyChg, r.adr).impulseAdr;
+      if (k === "vsSpy") {
+        const imp = computeIntradayRsImpulse(r.chg, spyChg, r.adr).impulseAdr;
+        if (imp == null) return null;
+        return (r.chg != null && r.chg > 0 ? 1000 : 0) + imp;
+      }
       return r[k];
     });
   });
@@ -3194,29 +3198,30 @@ export default function ZangerBriefSection({
                       const imp = computeIntradayRsImpulse(m.chg, spyChg, m.adr);
                       const sp = imp.spreadPct;
                       const ix = imp.impulseAdr;
-                      const redDayStar = isRedSpyTape && (m.chg ?? 0) > 0 && ix != null && ix >= 0.4;
+                      const isGreenDay = (m.chg ?? 0) > 0;
+                      const redDayStar = isRedSpyTape && isGreenDay && ix != null && ix >= 0.4;
                       const colr = sp == null
                         ? A.textMuted
                         : redDayStar
                           ? "#fbbf24"
-                          : ix >= 0.5
+                          : isGreenDay && ix >= 0.5
                             ? A.green
-                            : sp > 0
+                            : isGreenDay && sp > 0
                               ? A.text
                               : ix <= -0.5
                                 ? A.red
                                 : A.textMuted;
                       const tip = sp != null
-                        ? `Stock ${fmtPct(m.chg, 1)} vs SPY ${fmtPct(spyChg, 1)} = ${fmtPct(sp, 1)} (${ix >= 0 ? "+" : ""}${ix.toFixed(1)}× ADR impulse)${redDayStar ? " · Holding green on red tape" : ""}`
+                        ? `Stock ${fmtPct(m.chg, 1)} vs SPY ${fmtPct(spyChg, 1)} = ${fmtPct(sp, 1)} (${ix >= 0 ? "+" : ""}${ix.toFixed(1)}× ADR impulse)${redDayStar ? " · Holding green on red tape" : !isGreenDay && sp > 0 ? " · Negative on day (falling less than SPY)" : ""}`
                         : undefined;
                       return (
                         <td title={tip} style={mtd("right", { fontFamily: MONO, whiteSpace: "nowrap" })}>
                           {sp != null ? (
                             <span style={{ display: "inline-flex", alignItems: "baseline", gap: 3 }}>
-                              <span style={{ color: colr, fontWeight: redDayStar || Math.abs(ix ?? 0) >= 0.5 ? 700 : 500 }}>
+                              <span style={{ color: colr, fontWeight: redDayStar || (isGreenDay && (ix ?? 0) >= 0.5) || (ix ?? 0) <= -0.5 ? 700 : 500 }}>
                                 {sp > 0 ? "+" : ""}{sp.toFixed(1)}%
                               </span>
-                              <span style={{ fontSize: 9, color: ix >= 0.75 ? "#fbbf24" : A.textMuted, fontWeight: ix >= 0.75 ? 700 : 400 }}>
+                              <span style={{ fontSize: 9, color: isGreenDay && ix >= 0.75 ? "#fbbf24" : A.textMuted, fontWeight: isGreenDay && ix >= 0.75 ? 700 : 400 }}>
                                 {ix > 0 ? "+" : ""}{ix.toFixed(1)}×
                               </span>
                             </span>
