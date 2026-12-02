@@ -1400,6 +1400,7 @@ function BriefPanel(props) {
   const [briefIndex, setBriefIndex] = useState(null);
   const [briefIndexErr, setBriefIndexErr] = useState(null);
   const [activeDeskMeta, setActiveDeskMeta] = useState(null);
+  const [changesOpen, setChangesOpen] = useState(false);
 
   const pickSubtab = (next) => {
     if (!VALID_SUBTABS.has(next)) return;
@@ -1718,17 +1719,55 @@ function BriefPanel(props) {
               onTheme={(id) => props.onTheme(id)}
             />
           </Card>
-          <ChangesPanel
-            A={A}
-            layers={props.layers}
-            themes={props.themes}
-            bars={props.idxBars || {}}
-            liveQuotes={props.indexQuotes}
-            date={rotDate}
-            onTicker={props.onTicker}
-            onLayer={props.onLayer}
-            onTheme={props.onTheme}
-          />
+          <div style={{ marginTop: 10 }}>
+            <button
+              type="button"
+              onClick={() => setChangesOpen((v) => !v)}
+              aria-expanded={changesOpen}
+              style={{
+                width: "100%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 8,
+                padding: "9px 14px",
+                background: A.bgCard,
+                border: `1px solid ${A.border}`,
+                borderRadius: changesOpen ? "8px 8px 0 0" : 8,
+                color: A.textDim,
+                fontSize: 12,
+                fontWeight: 700,
+                cursor: "pointer",
+                textAlign: "left",
+              }}
+            >
+              <span>
+                <span style={{ fontFamily: MONO, marginRight: 6, color: A.textMuted }}>{changesOpen ? "▾" : "▸"}</span>
+                What Changed Today
+                <span style={{ fontWeight: 400, fontSize: 11, color: A.textMuted, marginLeft: 8 }}>
+                  Layer status flips, emerging movers &amp; index moves
+                </span>
+              </span>
+              <span style={{ fontFamily: MONO, fontSize: 10.5, color: A.textMuted }}>
+                {changesOpen ? "Hide" : "Show"}
+              </span>
+            </button>
+            {changesOpen && (
+              <div style={{ marginTop: -1 }}>
+                <ChangesPanel
+                  A={A}
+                  layers={props.layers}
+                  themes={props.themes}
+                  bars={props.idxBars || {}}
+                  liveQuotes={props.indexQuotes}
+                  date={rotDate}
+                  onTicker={props.onTicker}
+                  onLayer={props.onLayer}
+                  onTheme={props.onTheme}
+                />
+              </div>
+            )}
+          </div>
         </div>
       )}
     </>
