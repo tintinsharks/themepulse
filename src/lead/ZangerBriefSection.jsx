@@ -35,6 +35,19 @@ import { evalScanHits } from "./scannerMath.js";
 import { analyze30mPivot } from "./pivot30mMath.js";
 import { computeIntradayRsImpulse } from "./patternMath.js";
 import { computeMarketTopGauge, resolveGroupScoreOpts } from "./oneilMath.js";
+import {
+  ALL_PRESET,
+  BREAKOUTS_PRESET,
+  DEFAULT_GOTO_PRESET,
+  EARLY_PRESET,
+  GOTO_STORAGE_KEY,
+  PULLBACK_PRESET,
+  TIGHT_BASES_PRESET,
+  isRow2dt,
+  isRow8w,
+  isRowEarlyWakeup,
+  isRowPullback50,
+} from "./gotoAnalysis.js";
 import BreakoutFollowThroughCard from "./BreakoutFollowThroughCard.jsx";
 import SignalAttributionCard from "./SignalAttributionCard.jsx";
 import MarketBreadthCard from "../components/MarketBreadthCard.jsx";
@@ -82,214 +95,8 @@ const BASE_FILTERS = [
 ];
 const VALID_BASE_FILTERS = new Set(BASE_FILTERS.map(([k]) => k));
 
-const GOTO_STORAGE_KEY = "tp-brief-goto-preset-v2";
 const PRESETS_STORAGE_KEY = "tp-brief-presets-v1";
 const MOVERS_PAGE_CAP = 60;
-const DEFAULT_GOTO_EXCLUDED = [
-  "Financial Services",
-  "Utilities",
-  "Shipping",
-  "Financials",
-  "Basic Materials",
-  "Communication Services",
-  "Industrials",
-  "Agriculture",
-  "Energy",
-  "Materials",
-];
-const DEFAULT_GOTO_PRESET = {
-  catTab: "all",
-  baseFilter: "all",
-  boFilter: null,
-  only9M: false,
-  onlyOrh: false,
-  only30m: false,
-  onlyNear52w: true,
-  onlyFresh: true,
-  onlyEmaStack: false,
-  onlyEarly: false,
-  onlyPullback: false,
-  onlyPp: false,
-  minDollarVol: 20e6,
-  noHealth: true,
-  themeFilter: null,
-  excludedThemes: DEFAULT_GOTO_EXCLUDED,
-  minAdr: 3.5,
-  minZvr: 1.0,
-  minRs: 0,
-  epsOnly: false,
-  cleanOnly: false,
-};
-
-const ALL_PRESET = {
-  catTab: "all",
-  baseFilter: "all",
-  boFilter: null,
-  only9M: false,
-  onlyOrh: false,
-  only30m: false,
-  onlyNear52w: false,
-  onlyFresh: false,
-  onlyEmaStack: false,
-  onlyEarly: false,
-  onlyPullback: false,
-  onlyPp: false,
-  minDollarVol: 20e6,
-  noHealth: true,
-  themeFilter: null,
-  excludedThemes: [],
-  minAdr: 3.0,
-  minZvr: 1.0,
-  minRs: 0,
-  epsOnly: false,
-  cleanOnly: false,
-};
-
-const EARLY_PRESET = {
-  catTab: "all",
-  baseFilter: "core",
-  boFilter: null,
-  only9M: false,
-  onlyOrh: false,
-  only30m: false,
-  onlyNear52w: true,
-  onlyFresh: true,
-  onlyEmaStack: true,
-  onlyEarly: true,
-  onlyPullback: false,
-  onlyPp: false,
-  minDollarVol: 20e6,
-  noHealth: true,
-  themeFilter: null,
-  excludedThemes: [],
-  minAdr: 3.0,
-  minZvr: 1.0,
-  minRs: 80,
-  epsOnly: false,
-  cleanOnly: false,
-  defaultSort: { k: "rs", d: -1 },
-};
-
-const PULLBACK_PRESET = {
-  catTab: "all",
-  baseFilter: "core",
-  boFilter: null,
-  only9M: false,
-  onlyOrh: false,
-  only30m: false,
-  onlyNear52w: false,
-  onlyFresh: false,
-  onlyEmaStack: false,
-  onlyEarly: false,
-  onlyPullback: true,
-  onlyPp: false,
-  minDollarVol: 20e6,
-  noHealth: true,
-  themeFilter: null,
-  excludedThemes: [],
-  minAdr: 4.0,
-  minZvr: 1.0,
-  minRs: 90,
-  epsOnly: false,
-  cleanOnly: false,
-  defaultSort: { k: "rs", d: -1 },
-};
-
-const BREAKOUTS_PRESET = {
-  catTab: "bo",
-  baseFilter: "all",
-  boFilter: null,
-  only9M: false,
-  onlyOrh: false,
-  only30m: false,
-  onlyNear52w: true,
-  onlyFresh: false,
-  onlyEmaStack: false,
-  onlyEarly: false,
-  onlyPullback: false,
-  onlyPp: false,
-  minDollarVol: 20e6,
-  noHealth: true,
-  themeFilter: null,
-  excludedThemes: [],
-  minAdr: 3.5,
-  minZvr: 1.5,
-  minRs: 75,
-  epsOnly: false,
-  cleanOnly: false,
-};
-
-const TIGHT_BASES_PRESET = {
-  catTab: "rsl",
-  baseFilter: "core",
-  boFilter: null,
-  only9M: false,
-  onlyOrh: false,
-  only30m: false,
-  onlyNear52w: true,
-  onlyFresh: true,
-  onlyEmaStack: true,
-  onlyEarly: false,
-  onlyPullback: false,
-  onlyPp: false,
-  minDollarVol: 20e6,
-  noHealth: true,
-  themeFilter: null,
-  excludedThemes: [],
-  minAdr: 3.0,
-  minZvr: 1.0,
-  minRs: 80,
-  epsOnly: false,
-  cleanOnly: true,
-};
-
-function isRowEarlyWakeup(r) {
-  if (!r) return false;
-  const adr = typeof r.adr === "number" && Number.isFinite(r.adr) && r.adr > 0 ? r.adr : 4.0;
-  const maxChg = Math.max(4.5, adr * 1.15);
-  const chg = typeof r.chg === "number" && Number.isFinite(r.chg) ? r.chg : null;
-  const fo = typeof r.fromOpen === "number" && Number.isFinite(r.fromOpen) ? r.fromOpen : null;
-  if (chg != null && chg > maxChg) return false;
-  const movingUp = fo != null ? fo >= 0 : (chg != null && chg >= 0);
-  return movingUp && (chg == null || chg >= -1.0);
-}
-
-// Elite 50d/8w pullback leader: above 50d SMA, price >= $5, pulled back below 20d SMA
-// going into the session (-12%..0%), within 22% of 52wH, and dry pullback volume (<= 1.05x).
-function isRowPullback50(r, stockMap) {
-  if (!r) return false;
-  const s = stockMap?.[r.ticker] || null;
-  const px = r.price ?? s?.close ?? 0;
-  if (!(px >= 5)) return false;
-  if (r.below50 === true || s?.above_50ma === false || s?.above_50ma === 0) return false;
-  const eodSma20 = typeof s?.sma20_pct === "number" && Number.isFinite(s.sma20_pct)
-    ? s.sma20_pct
-    : (typeof r.sma20Pct === "number" && Number.isFinite(r.sma20Pct) ? r.sma20Pct : null);
-  if (eodSma20 == null || eodSma20 >= 0 || eodSma20 < -12) return false;
-  const off52 = typeof s?.off_52w_high === "number" && Number.isFinite(s.off_52w_high)
-    ? s.off_52w_high
-    : (typeof r.off52 === "number" && Number.isFinite(r.off52) ? r.off52 : null);
-  if (off52 != null && off52 < -22) return false;
-  const pbVol = s?.pullback_vol_ratio;
-  if (typeof pbVol === "number" && Number.isFinite(pbVol) && pbVol > 1.05) return false;
-  return true;
-}
-
-// 2-Day Tight coil (O'Neil / Minervini tight closes signaling supply exhaustion)
-function isRow2dt(r, stockMap) {
-  if (!r) return false;
-  const s = stockMap?.[r.ticker];
-  return Boolean(s?.two_day_tight === 1 || s?.two_day_tight === true);
-}
-
-// 8-Week MA support touch / bounce (touch_8w / bounce_8w, or within -2.5%..+3.5% of rising 8w MA)
-function isRow8w(r, stockMap) {
-  if (!r) return false;
-  const s = stockMap?.[r.ticker];
-  if (!s) return false;
-  if (s.touch_8w === 1 || s.bounce_8w === 1) return true;
-  return typeof s.pct_from_8w === "number" && Number.isFinite(s.pct_from_8w) && s.pct_from_8w >= -2.5 && s.pct_from_8w <= 3.5;
-}
 
 // Red-tape / Intraday Relative Strength vs SPY: green stock outperforming SPY by >= 0.4x ADR (red SPY) or >= 0.5x ADR (green SPY)
 function isRowVsSpy(r, spyChg) {
@@ -785,12 +592,26 @@ export default function ZangerBriefSection({
     [currentFilterState, customPresets]
   );
 
-  // Support bookmarkable URL hotlink (?preset=goto or #goto)
+  // Support bookmarkable URL hotlinks (?preset=goto|pullback|early|tight|breakouts|all or #goto)
   useEffect(() => {
     try {
       const qs = new URLSearchParams(window.location.search);
-      if (qs.get("preset") === "goto" || window.location.hash === "#goto") {
-        applyGotoPreset(loadGotoPreset());
+      const pKey = (qs.get("preset") || "").trim().toLowerCase();
+      const targetPreset = pKey === "goto" || window.location.hash === "#goto"
+        ? loadGotoPreset()
+        : pKey === "pullback"
+          ? PULLBACK_PRESET
+          : pKey === "early"
+            ? EARLY_PRESET
+            : pKey === "tight" || pKey === "tight-bases"
+              ? TIGHT_BASES_PRESET
+              : pKey === "breakouts" || pKey === "bo"
+                ? BREAKOUTS_PRESET
+                : pKey === "all"
+                  ? ALL_PRESET
+                  : null;
+      if (targetPreset) {
+        applyGotoPreset(targetPreset);
         setTimeout(() => {
           document.getElementById("sec-breakouts")?.scrollIntoView({ behavior: "smooth", block: "start" });
         }, 120);
@@ -2149,7 +1970,7 @@ export default function ZangerBriefSection({
             <button
               type="button"
               onClick={() => applyGotoPreset(PULLBACK_PRESET)}
-              title="[First Hour] 50d/8w Pullback Leaders: >50d Leaders · RS ≥ 90 · ADR ≥ 4% · ≥$20M · No Health · Below 20d SMA (−12%..0%, ≤22% off 52wH, dry vol) · sorted by RS"
+              title="[First Hour] 50d/8w Pullback Leaders: >50d Leaders · RS ≥ 85 · ADR ≥ 3.5% · ≥$20M · No Health · Near/below 20d SMA (−12%..+1%, ≤22% off 52wH, dry vol) · sorted by RS"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -2169,7 +1990,7 @@ export default function ZangerBriefSection({
             <button
               type="button"
               onClick={() => applyGotoPreset(EARLY_PRESET)}
-              title="[First Hour] Early Wake-Up: >50d Leaders · RS ≥ 80 · Fresh + EMA + ≤15% 52wH · Early (green/above open, ≤ 1.15× ADR — no chases) · sorted by RS"
+              title="[First Hour] Early Wake-Up: >50d Leaders · RS ≥ 85 · ADR ≥ 3.5% · Fresh + EMA + ≤15% 52wH · Early (green/above open, ≤ 1.15× ADR — no chases) · sorted by RS"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -2189,7 +2010,7 @@ export default function ZangerBriefSection({
             <button
               type="button"
               onClick={() => applyGotoPreset(TIGHT_BASES_PRESET)}
-              title="[First Hour] Tight Bases: RS Leading · >50d Leaders · Fresh + EMA Stack · ≤15% 52wH · RS ≥ 80 · Clean layers"
+              title="[First Hour] Tight Bases: >50d Leaders · 2DT (2-Day Tight coil) · Fresh + EMA Stack · ≤15% 52wH · RS ≥ 80 · ADR ≥ 3.5% · sorted by RS"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -2911,7 +2732,7 @@ export default function ZangerBriefSection({
                 </button>
                 <button
                   onClick={() => setOnlyPullback((v) => !v)}
-                  title="50d/8w Pullback: above 50d SMA, price ≥ $5, pulled back below 20d SMA (−12%..0%), within 22% of 52wH, dry pullback volume (≤ 1.05×)"
+                  title="50d/8w Pullback: above 50d SMA, price ≥ $5, resting near/below 20d SMA (−12%..+1%), within 22% of 52wH, dry pullback volume (≤ 1.05×)"
                   style={{ ...chipStyle(onlyPullback, "#fb923c"), fontFamily: MONO, fontSize: 10.5 }}
                 >
                   PB 50d <span style={{ opacity: 0.75 }}>{countPullback}</span>

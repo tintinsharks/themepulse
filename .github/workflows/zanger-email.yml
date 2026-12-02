@@ -1,14 +1,17 @@
 name: ThemePulse Hourly Zanger Brief
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "public/dashboard_data.json"
   schedule:
     # Pre-market brief Mon-Fri 12:30 & 13:30 UTC covers 8:30 AM America/New_York
-    # across both EDT and EST; the ET window gate (08:20-09:10 ET) filters out
-    # the out-of-DST hour automatically.
+    # across both EDT and EST.
     - cron: "30 12-13 * * 1-5"
     # Hourly Mon-Fri 14:00-21:00 UTC covers 10:00 AM-4:00 PM America/New_York
-    # across both EDT and EST. The scan script enforces the exact ET windows
-    # (08:20-09:10 ET & 09:55-16:25 ET) and skips NYSE holidays automatically.
+    # across both EDT and EST. Uses --trading-days-only so GitHub Actions cron
+    # drift never skips publishing presets-latest.json / zanger-latest.json.
     - cron: "0 14-21 * * 1-5"
   workflow_dispatch:
     inputs:
@@ -68,8 +71,8 @@ jobs:
           mkdir -p reports/email reports/state public/data/briefs
           ARGS="--no-write --brief-out public/data/briefs --email-out reports/email --state-file reports/state/zanger-state.json"
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            ARGS="$ARGS --market-hours-only"
-          elif [ "${{ inputs.force_publish }}" = "true" ]; then
+            ARGS="$ARGS --trading-days-only"
+          elif [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.force_publish }}" = "true" ]; then
             ARGS="$ARGS --force-send"
           fi
           node scripts/zanger-scan.mjs $ARGS > reports/email/stdout.md
@@ -94,7 +97,7 @@ jobs:
           node scripts/sync-qqq-breadth-history.mjs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- 'public/data/briefs/zanger-*.json' 'public/data/stockbee_4pct_history.json' 'public/data/qqq_breadth_history.json'
+          git add -A -- 'public/data/briefs/zanger-*.json' 'public/data/briefs/presets-latest.json' 'public/data/stockbee_4pct_history.json' 'public/data/qqq_breadth_history.json'
           if git diff --cached --quiet; then
             echo "No changes to brief snapshots or Stockbee history"
             exit 0

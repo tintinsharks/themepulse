@@ -627,7 +627,7 @@ export function buildMarketSummary({
   };
 }
 
-function buildTradingViewLists({ zangerMovers = [], onDeckRsl = [] } = {}) {
+function buildTradingViewLists({ zangerMovers = [], onDeckRsl = [], presetScreens = null, isPremarket = false } = {}) {
   const movers = zangerMovers || [];
   const boTickers = [...new Set(movers.filter((m) => m.isBreakout).map((m) => m.ticker).filter(Boolean))];
   const allMoverTickers = [...new Set(movers.map((m) => m.ticker).filter(Boolean))];
@@ -642,6 +642,17 @@ function buildTradingViewLists({ zangerMovers = [], onDeckRsl = [] } = {}) {
   }
   if (onDeckTickers.length) {
     rows.push({ label: "On Deck (RSL)", tickers: onDeckTickers.join(",") });
+  }
+  if (presetScreens) {
+    const presetDefs = [
+      ["Pullback", presetScreens.pullback],
+      ...(!isPremarket ? [["Early", presetScreens.early]] : []),
+      ["Tight Bases (2DT)", presetScreens.tightBases],
+    ];
+    for (const [label, grp] of presetDefs) {
+      const tks = [...new Set((grp?.picks || []).map((p) => p.ticker).filter(Boolean))];
+      if (tks.length) rows.push({ label, tickers: tks.join(",") });
+    }
   }
   return rows;
 }
@@ -718,6 +729,7 @@ export function buildEmailHtml(
     leaderDamage,
     onDeckRsl,
     goToAnalysis = null,
+    presetScreens = null,
   },
   { baseUrl = "https://themepulse.vercel.app" } = {}
 ) {
@@ -1093,7 +1105,7 @@ export function buildEmailHtml(
 
   // Quick Copy (TradingView) monospace strip
   const quickCopyHtml = (() => {
-    const tvLists = buildTradingViewLists({ zangerMovers: movers, onDeckRsl });
+    const tvLists = buildTradingViewLists({ zangerMovers: movers, onDeckRsl, presetScreens, isPremarket });
     if (!tvLists.length) return "";
     const rows = tvLists.map((item) => `
       <div style="margin-top:6px;">
@@ -1120,19 +1132,101 @@ export function buildEmailHtml(
     </tr>`;
   }).join("");
 
+  const gradeBadgeHtml = (grade, score) => {
+    const style = grade === "A+"
+      ? "background:#dcfce7;color:#166534;border:1px solid #22c55e;"
+      : grade === "A"
+        ? "background:#cffafe;color:#155e75;border:1px solid #06b6d4;"
+        : grade === "B"
+          ? "background:#fef3c7;color:#92400e;border:1px solid #f59e0b;"
+          : "background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;";
+    return `<span style="${style}font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;font-weight:800;padding:1px 5px;border-radius:4px;white-space:nowrap;">${escHtml(grade)} ${score}</span>`;
+  };
+
+  const presetScreensHtml = (() => {
+    if (!presetScreens) return "";
+    const sections = [
+      presetScreens.pullback,
+      ...(!isPremarket ? [presetScreens.early] : []),
+      presetScreens.tightBases,
+    ].filter(Boolean);
+    if (!sections.length) return "";
+    const anyMatches = sections.some((s) => (s.picks?.length || 0) > 0);
+    if (!anyMatches) return "";
+
+    const cards = sections.map((sec) => {
+      const picks = sec.picks || [];
+      const isPb = sec.id === "pullback";
+      const openHref = `${url}/?view=brief&preset=${encodeURIComponent(sec.presetParam || sec.id)}`;
+      const rowsHtml = picks.map((m) => {
+        const chgCol = m.chg == null ? "#64748b" : m.chg >= 0 ? "#15803d" : "#dc2626";
+        const midVal = isPb
+          ? fmtPct(m.sma20Pct, 1)
+          : fmtPct(m.fromOpen, 1);
+        const midCol = isPb
+          ? (m.sma20Pct != null && m.sma20Pct <= 0 ? "#ea580c" : "#475569")
+          : (m.fromOpen == null ? "#64748b" : m.fromOpen >= 0 ? "#15803d" : "#dc2626");
+        const tagsStr = (m.tags || []).length
+          ? m.tags.map((tg) => `<span style="background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:3px;padding:0 4px;font-size:9.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-right:3px;">${escHtml(tg)}</span>`).join("")
+          : `<span style="color:#94a3b8;">—</span>`;
+        return `<tr style="border-bottom:1px solid #e2e8f0;">
+          <td style="padding:5px 6px;">${gradeBadgeHtml(m.grade, m.aPlusScore)}</td>
+          <td style="padding:5px 6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;"><a href="${tLink(m.ticker)}" style="color:#0f172a;text-decoration:none;">${escHtml(m.ticker)}</a>${m.tier === "lead" ? ` <span style="font-size:10px;">⭐</span>` : m.tier === "emerg" ? ` <span style="font-size:10px;">🌱</span>` : ""}</td>
+          <td style="padding:5px 6px;font-size:11px;color:#334155;"><strong>${escHtml(m.theme)}</strong> · <span style="color:#64748b;">${escHtml(m.layer)}</span></td>
+          <td style="padding:5px 6px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;color:#0f172a;">${m.rs ?? "—"}</td>
+          <td style="padding:5px 6px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:${chgCol};font-weight:700;">${escHtml(fmtPct(m.chg, 1))}</td>
+          <td style="padding:5px 6px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:${midCol};">${escHtml(midVal)}</td>
+          <td style="padding:5px 6px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">${m.zvr != null ? `${m.zvr.toFixed(1)}x` : "—"}</td>
+          <td style="padding:5px 6px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#0e7490;">${m.adr != null ? `${m.adr.toFixed(1)}%` : "—"}</td>
+          <td style="padding:5px 6px;">${tagsStr}</td>
+        </tr>`;
+      }).join("");
+
+      return `<div style="margin-bottom:12px;padding:11px 13px;background:#f8fafc;border:1px solid #e2e8f0;border-left:3px solid ${sec.accent || "#0ea5e9"};border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+          <div>
+            <strong style="font-size:13px;color:#0f172a;">${escHtml(sec.title)}</strong>
+            <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#475569;margin-left:6px;">(${sec.totalMatched} matched${sec.totalMatched > picks.length ? `, top ${picks.length}` : ""})</span>
+            <div style="font-size:11px;color:#64748b;margin-top:1px;">${escHtml(sec.subtitle || "")}</div>
+          </div>
+          <a href="${openHref}" style="font-size:11px;color:${sec.accent || "#0284c7"};text-decoration:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;white-space:nowrap;">Open ${escHtml(sec.title.split(" ")[0])} →</a>
+        </div>
+        ${picks.length === 0
+          ? `<div style="font-size:11.5px;color:#64748b;padding:4px 0;">No stocks currently match this screen.</div>`
+          : `<div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:11.5px;background:#ffffff;border-radius:6px;overflow:hidden;">
+              <thead>
+                <tr style="background:#f1f5f9;border-bottom:1px solid #cbd5e1;color:#475569;font-size:9.5px;text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
+                  <th style="padding:5px 6px;text-align:left;">Grade</th>
+                  <th style="padding:5px 6px;text-align:left;">Ticker</th>
+                  <th style="padding:5px 6px;text-align:left;">Theme · Layer</th>
+                  <th style="padding:5px 6px;text-align:right;">RS</th>
+                  <th style="padding:5px 6px;text-align:right;">Chg%</th>
+                  <th style="padding:5px 6px;text-align:right;">${isPb ? "vs 20d" : "Opn%"}</th>
+                  <th style="padding:5px 6px;text-align:right;">ZVR</th>
+                  <th style="padding:5px 6px;text-align:right;">ADR</th>
+                  <th style="padding:5px 6px;text-align:left;">Tags</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>`}
+      </div>`;
+    }).join("");
+
+    const marginStyle = isPremarket || ph.id === "open" ? "margin:16px 0 18px;" : "margin-top:22px;padding-top:16px;border-top:2px solid #cbd5e1;";
+    return `<div style="${marginStyle}">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+        <h2 style="margin:0;font-size:15px;color:#0f172a;">🎯 Screen Presets <span style="font-weight:400;font-size:12px;color:#64748b;">(${isPremarket ? "Pullback · Tight Bases" : "Pullback · Early · Tight Bases"})</span></h2>
+      </div>
+      ${cards}
+    </div>`;
+  })();
+
   const goToHtml = (() => {
     if (isPremarket || !goToAnalysis || !goToAnalysis.totalMatched) return "";
     const gc = goToAnalysis.gradeCounts || {};
-    const gradeBadge = (grade, score) => {
-      const style = grade === "A+"
-        ? "background:#dcfce7;color:#166534;border:1px solid #22c55e;"
-        : grade === "A"
-          ? "background:#cffafe;color:#155e75;border:1px solid #06b6d4;"
-          : grade === "B"
-            ? "background:#fef3c7;color:#92400e;border:1px solid #f59e0b;"
-            : "background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;";
-      return `<span style="${style}font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;font-weight:800;padding:1px 5px;border-radius:4px;white-space:nowrap;">${escHtml(grade)} ${score}</span>`;
-    };
+    const gradeBadge = gradeBadgeHtml;
     const clusterCards = (goToAnalysis.themeClusters || []).slice(0, 6).map((c) => {
       const chgCol = c.avgChg == null ? "#64748b" : c.avgChg >= 0 ? "#15803d" : "#dc2626";
       const topTks = (c.topTickers || []).slice(0, 5).map((t) =>
@@ -1171,7 +1265,7 @@ export function buildEmailHtml(
     return `<div style="margin-top:22px;padding-top:16px;border-top:2px solid #cbd5e1;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
         <h2 style="margin:0;font-size:15px;color:#0f172a;">★ Go-To Screen: Theme Clusters &amp; Leading Tickers <span style="font-weight:400;font-size:12px;color:#64748b;">(${goToAnalysis.totalMatched} matched · ${gc["A+"] || 0} A+ · ${gc.A || 0} A · ${gc.B || 0} B)</span></h2>
-        <a href="${url}/?preset=goto" style="font-size:11px;color:#0284c7;text-decoration:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;">Open Go-To Screen →</a>
+        <a href="${url}/?view=brief&amp;preset=goto" style="font-size:11px;color:#0284c7;text-decoration:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;">Open Go-To Screen →</a>
       </div>
       ${clusterCards}
       ${leaderRows ? `<div style="overflow-x:auto;margin-top:10px;">
@@ -1225,11 +1319,13 @@ export function buildEmailHtml(
       ${futuresHtml}
       ${isPremarket ? epHtml : ""}
       ${isPremarket ? onDeckHtml : ""}
+      ${isPremarket ? presetScreensHtml : ""}
       ${marketSectionHtml}
       ${portfolioHtml}
       ${portfolioEarningsHtml}
       ${closeWrapHtml}
       ${ph.id === "open" ? epHtml : ""}
+      ${ph.id === "open" ? presetScreensHtml : ""}
 
       <h2 style="margin:0 0 10px;font-size:15px;color:#0f172a;">1. Breakouts &amp; Volume Movers <span style="font-weight:400;font-size:12px;color:#64748b;">(Zanger · SB 4% · SB $ · QMAG)</span></h2>
       ${movers.length === 0
@@ -1283,6 +1379,7 @@ export function buildEmailHtml(
 
       ${damageHtml}
       ${!isPremarket ? onDeckHtml : ""}
+      ${!isPremarket && ph.id !== "open" ? presetScreensHtml : ""}
       ${goToHtml}
       ${quickCopyHtml}
     </div>
@@ -1315,6 +1412,7 @@ export function buildMarkdown({
   leaderDamage,
   onDeckRsl,
   goToAnalysis = null,
+  presetScreens = null,
 }) {
   const ph = phase || getBriefingPhase(stamp);
   const isPremarket = ph.id === "premarket";
@@ -1499,6 +1597,33 @@ export function buildMarkdown({
     lines.push("");
   }
 
+  if (presetScreens) {
+    const pSections = [
+      presetScreens.pullback,
+      ...(!isPremarket ? [presetScreens.early] : []),
+      presetScreens.tightBases,
+    ].filter((s) => s && (s.picks?.length || 0) > 0);
+    if (pSections.length) {
+      lines.push("## Screen Presets — Pullback · Early · Tight Bases");
+      lines.push("");
+      for (const sec of pSections) {
+        const isPb = sec.id === "pullback";
+        lines.push(`### ${sec.title} (${sec.totalMatched} matched)`);
+        lines.push("");
+        lines.push(`| Grade | Ticker | Theme · Layer | RS | Chg% | ${isPb ? "vs 20d" : "Opn%"} | ZVR | ADR | Tags |`);
+        lines.push("|-------|--------|---------------|---:|-----:|------:|----:|----:|------|");
+        for (const m of sec.picks) {
+          const midVal = isPb ? fmtPct(m.sma20Pct, 1) : fmtPct(m.fromOpen, 1);
+          const tagsStr = (m.tags || []).join(" ") || "—";
+          lines.push(
+            `| **${m.grade} ${m.aPlusScore}** | **${m.ticker}** | ${m.theme} · ${m.layer} | ${m.rs ?? "—"} | ${fmtPct(m.chg, 1)} | ${midVal} | ${m.zvr != null ? `${m.zvr.toFixed(1)}x` : "—"} | ${m.adr != null ? `${m.adr.toFixed(1)}%` : "—"} | ${tagsStr} |`
+          );
+        }
+        lines.push("");
+      }
+    }
+  }
+
   if (!isPremarket && goToAnalysis && goToAnalysis.totalMatched > 0) {
     const gc = goToAnalysis.gradeCounts || {};
     lines.push(`## 7. ★ Go-To Screen — Leading Tickers by Grade & Theme Clusters`);
@@ -1534,7 +1659,7 @@ export function buildMarkdown({
     }
   }
 
-  const tvLists = buildTradingViewLists({ zangerMovers, onDeckRsl });
+  const tvLists = buildTradingViewLists({ zangerMovers, onDeckRsl, presetScreens, isPremarket });
   if (tvLists.length) {
     lines.push("## Quick Copy (TradingView)");
     lines.push("");

@@ -989,6 +989,115 @@ function WrittenBrief({
         </div>
       )}
 
+      {brief?.presetScreens && (() => {
+        const ps = brief.presetScreens;
+        const cards = [
+          ps.pullback && { ...ps.pullback, id: ps.pullback.id || "pullback", presetParam: ps.pullback.presetParam || "pullback", title: ps.pullback.title || "Pullback (50d/8w Leaders)", accent: "#fb923c" },
+          ps.early && { ...ps.early, id: ps.early.id || "early", presetParam: ps.early.presetParam || "early", title: ps.early.title || "Early (Coiled Wake-Ups)", accent: "#34d399" },
+          ps.tightBases && { ...ps.tightBases, id: ps.tightBases.id || "tight", presetParam: ps.tightBases.presetParam || "tight", title: ps.tightBases.title || "Tight Bases (2-Day Tight Coils)", accent: A.cyan },
+        ].filter((c) => c && Array.isArray(c.picks) && c.picks.length > 0);
+        if (!cards.length) return null;
+        const gradeCol = (g) => (g === "A+" ? A.green : g === "A" ? A.cyan : g === "B" ? "#f59e0b" : A.textMuted);
+        return (
+          <Card
+            A={A}
+            title="🎯 Screen Presets — Pullback · Early · Tight Bases"
+            sub="Tuned pre-breakout & early-entry watchlists included in this brief · click any ticker to inspect"
+          >
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: 10 }}>
+              {cards.map((sec) => {
+                const isPb = sec.id === "pullback";
+                return (
+                  <div
+                    key={sec.id}
+                    style={{
+                      border: `1px solid ${A.border}`,
+                      borderLeft: `3px solid ${sec.accent}`,
+                      borderRadius: 8,
+                      padding: "10px 12px",
+                      background: A.surface2,
+                    }}
+                  >
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 6, marginBottom: 6 }}>
+                      <div>
+                        <span style={{ fontSize: 12.5, fontWeight: 800, color: A.text }}>{sec.title}</span>
+                        {sec.totalMatched != null && (
+                          <span style={{ fontFamily: MONO, fontSize: 10.5, color: A.textMuted, marginLeft: 6 }}>
+                            ({sec.totalMatched})
+                          </span>
+                        )}
+                      </div>
+                      <a
+                        href={`/?view=brief&preset=${encodeURIComponent(sec.presetParam)}`}
+                        style={{ fontFamily: MONO, fontSize: 10.5, fontWeight: 700, color: sec.accent, textDecoration: "none", whiteSpace: "nowrap" }}
+                      >
+                        Open →
+                      </a>
+                    </div>
+                    <div style={{ overflowX: "auto" }}>
+                      <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 11 }}>
+                        <thead>
+                          <tr style={{ borderBottom: `1px solid ${A.border}`, color: A.textMuted, fontFamily: MONO, fontSize: 9.5, textTransform: "uppercase" }}>
+                            <th style={{ padding: "3px 4px", textAlign: "left" }}>Grd</th>
+                            <th style={{ padding: "3px 4px", textAlign: "left" }}>Ticker</th>
+                            <th style={{ padding: "3px 4px", textAlign: "right" }}>RS</th>
+                            <th style={{ padding: "3px 4px", textAlign: "right" }}>Chg%</th>
+                            <th style={{ padding: "3px 4px", textAlign: "right" }}>{isPb ? "20d" : "Opn"}</th>
+                            <th style={{ padding: "3px 4px", textAlign: "left" }}>Tags</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {sec.picks.slice(0, 8).map((p) => {
+                            const mid = isPb ? p.sma20Pct : p.fromOpen;
+                            return (
+                              <tr key={p.ticker} style={{ borderBottom: `1px solid ${A.border}66` }}>
+                                <td style={{ padding: "4px 4px", fontFamily: MONO, fontWeight: 800, color: gradeCol(p.grade) }}>
+                                  {p.grade || "—"}
+                                </td>
+                                <td style={{ padding: "4px 4px" }}>
+                                  <button
+                                    type="button"
+                                    onClick={() => onTicker?.(p.ticker)}
+                                    style={{
+                                      background: "none",
+                                      border: "none",
+                                      padding: 0,
+                                      cursor: "pointer",
+                                      fontFamily: MONO,
+                                      fontWeight: 800,
+                                      fontSize: 11.5,
+                                      color: A.text,
+                                    }}
+                                  >
+                                    {p.ticker}
+                                  </button>
+                                </td>
+                                <td style={{ padding: "4px 4px", textAlign: "right", fontFamily: MONO, fontWeight: 700, color: A.text }}>
+                                  {p.rs ?? "—"}
+                                </td>
+                                <td style={{ padding: "4px 4px", textAlign: "right", fontFamily: MONO, fontWeight: 700, color: p.chg == null ? A.textMuted : p.chg >= 0 ? A.green : A.red }}>
+                                  {p.chg != null ? `${p.chg >= 0 ? "+" : ""}${p.chg.toFixed(1)}%` : "—"}
+                                </td>
+                                <td style={{ padding: "4px 4px", textAlign: "right", fontFamily: MONO, color: mid == null ? A.textMuted : isPb ? (mid <= 0 ? "#fb923c" : A.textDim) : (mid >= 0 ? A.green : A.red) }}>
+                                  {mid != null ? `${mid >= 0 ? "+" : ""}${mid.toFixed(1)}%` : "—"}
+                                </td>
+                                <td style={{ padding: "4px 4px", fontFamily: MONO, fontSize: 9.5, color: A.textDim }}>
+                                  {Array.isArray(p.tags) && p.tags.length ? p.tags.join(" ") : "—"}
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </Card>
+        );
+      })()}
+
       {showGoToBrief && goToAnalysis && goToAnalysis.totalMatched > 0 && (() => {
         const gc = goToAnalysis.gradeCounts || {};
         const gradeCol = (g) => (g === "A+" ? A.green : g === "A" ? A.cyan : g === "B" ? "#f59e0b" : A.textMuted);
@@ -1230,7 +1339,7 @@ function WrittenBrief({
 function readInitialSubtab() {
   try {
     const qs = new URLSearchParams(window.location.search);
-    if (qs.get("preset") === "goto" || window.location.hash === "#goto") return "live";
+    if (qs.get("preset") || window.location.hash === "#goto") return "live";
     const saved = localStorage.getItem(SUBTAB_STORAGE_KEY);
     if (VALID_SUBTABS.has(saved)) return saved;
   } catch { /* ignore */ }

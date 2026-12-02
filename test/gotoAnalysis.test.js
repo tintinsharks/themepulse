@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   DEFAULT_GOTO_PRESET,
   buildGoToBriefingAnalysis,
+  buildPresetScreensDigest,
   detectCatalystDrivers,
   filterGoToCandidates,
 } from "../src/lead/gotoAnalysis.js";
@@ -109,4 +110,67 @@ test("buildGoToBriefingAnalysis ranks descending by grade, groups theme clusters
   assert.doesNotMatch(preMd, /Go-To Screen — Leading Tickers by Grade/);
 
   assert.ok(detectCatalystDrivers(["Company beats by $0.10 and raises guidance"]).includes("earnings beats"));
+});
+
+test("buildPresetScreensDigest evaluates tuned Pullback, Early, and Tight Bases presets and renders in email/markdown", () => {
+  const now = new Date("2026-12-01T15:30:00-05:00");
+  const stockMap = {
+    PBK: { close: 42, above_50ma: true, sma20_pct: 0.7, off_52w_high: -14, pullback_vol_ratio: 0.85, avg_dollar_vol_raw: 90e6, touch_8w: 1 },
+    PBHI: { close: 50, above_50ma: true, sma20_pct: 2.5, off_52w_high: -8, pullback_vol_ratio: 0.9, avg_dollar_vol_raw: 90e6 },
+    ERLY: { close: 88, above_50ma: true, sma20_pct: 3.1, off_52w_high: -6, ema_stack: true, avg_dollar_vol_raw: 180e6 },
+    CHASE: { close: 110, above_50ma: true, sma20_pct: 3.0, off_52w_high: -4, ema_stack: true, avg_dollar_vol_raw: 180e6 },
+    COIL: { close: 64, above_50ma: true, sma20_pct: 2.2, off_52w_high: -5, ema_stack: true, two_day_tight: 1, avg_dollar_vol_raw: 120e6 },
+  };
+  const allScored = [
+    // Valid Pullback (+0.7% vs 20d SMA now qualifies under <= 1.0% tune; RS 87, ADR 4.2%)
+    { ticker: "PBK", inCoreBase: true, theme: "Retail", layer: "Specialty", price: 42, off52: -14, sma20Pct: 0.7, isFresh: false, emaStack: false, avgDollarVol: 90e6, adr: 4.2, chg: 0.4, fromOpen: 0.2, zvr: 0.9, cr: 62, rs: 87 },
+    // Too far above 20d (+2.5%) for Pullback
+    { ticker: "PBHI", inCoreBase: true, theme: "Retail", layer: "Specialty", price: 50, off52: -8, sma20Pct: 2.5, isFresh: true, emaStack: false, avgDollarVol: 90e6, adr: 4.5, chg: -0.5, fromOpen: -0.4, zvr: 0.9, cr: 45, rs: 89 },
+    // Valid Early wake-up (RS 90, ADR 4.8%, green +2.1%, <= 1.15x ADR)
+    { ticker: "ERLY", inCoreBase: true, theme: "Software", layer: "Cloud", price: 88, off52: -6, sma20Pct: 3.1, isFresh: true, emaStack: true, avgDollarVol: 180e6, adr: 4.8, chg: 2.1, fromOpen: 1.6, zvr: 1.4, cr: 82, rs: 90 },
+    // Chased (+8.5% > 1.15x 4.5% ADR) -> excluded from Early
+    { ticker: "CHASE", inCoreBase: true, theme: "Software", layer: "Cloud", price: 110, off52: -4, sma20Pct: 3.0, isFresh: true, emaStack: true, avgDollarVol: 180e6, adr: 4.5, chg: 8.5, fromOpen: 6.0, zvr: 2.8, cr: 94, rs: 95 },
+    // Valid Tight Base (2DT, RS 84, ADR 4.0%, Fresh + EMA + <=15% 52wH)
+    { ticker: "COIL", inCoreBase: true, theme: "AI Infra", layer: "Networking", price: 64, off52: -5, sma20Pct: 2.2, isFresh: true, emaStack: true, avgDollarVol: 120e6, adr: 4.0, chg: -0.3, fromOpen: -0.2, zvr: 0.8, cr: 55, rs: 84 },
+  ];
+
+  const digest = buildPresetScreensDigest({ allScored, stockMap, now });
+  assert.deepEqual(digest.pullback.picks.map((p) => p.ticker), ["PBK"]);
+  assert.ok(digest.pullback.picks[0].tags.includes("8W"));
+  assert.deepEqual(digest.early.picks.map((p) => p.ticker), ["ERLY"]);
+  assert.deepEqual(digest.tightBases.picks.map((p) => p.ticker), ["COIL"]);
+  assert.ok(digest.tightBases.picks[0].tags.includes("2DT"));
+
+  const baseCtx = {
+    stamp: { date: "2026-12-01", hhmm: "1005", hours: 10, minutes: 5, pretty: "Tue Dec 1 · 10:05 AM ET" },
+    mode: "Test",
+    clock: { session: "2026-12-01", rth: true },
+    pipelineDate: "2026-12-01",
+    leadingLayers: [],
+    emergingLayers: [],
+    zangerMovers: [],
+    themeLeaders: [],
+    headlines: new Map(),
+    market: {},
+    presetScreens: digest,
+  };
+
+  const openHtml = buildEmailHtml({ ...baseCtx, phase: { id: "open", label: "OPENING BELL BRIEF", subtitle: "", accent: "#22c55e" } });
+  assert.match(openHtml, /Screen Presets/);
+  assert.match(openHtml, /\?view=brief&preset=pullback/);
+  assert.match(openHtml, /\?view=brief&preset=early/);
+  assert.match(openHtml, /\?view=brief&preset=tight/);
+  assert.match(openHtml, /PBK/);
+  assert.match(openHtml, /ERLY/);
+  assert.match(openHtml, /COIL/);
+
+  const preHtml = buildEmailHtml({ ...baseCtx, phase: { id: "premarket", label: "PRE-MARKET BRIEF", subtitle: "", accent: "#fbbf24" } });
+  assert.match(preHtml, /Pullback \(50d\/8w Leaders\)/);
+  assert.match(preHtml, /Tight Bases \(2-Day Tight Coils\)/);
+  assert.doesNotMatch(preHtml, /Early \(Coiled Wake-Ups\)/);
+
+  const openMd = buildMarkdown({ ...baseCtx, phase: { id: "open", label: "OPENING BELL BRIEF", subtitle: "", accent: "#22c55e" } });
+  assert.match(openMd, /## Screen Presets — Pullback · Early · Tight Bases/);
+  assert.match(openMd, /\*\*Pullback\*\*: `PBK`/);
+  assert.match(openMd, /\*\*Tight Bases \(2DT\)\*\*: `COIL`/);
 });

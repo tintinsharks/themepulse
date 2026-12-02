@@ -35,6 +35,11 @@ export const DEFAULT_GOTO_PRESET = {
   onlyNear52w: true,
   onlyFresh: true,
   onlyEmaStack: false,
+  onlyEarly: false,
+  onlyPullback: false,
+  only2dt: false,
+  only8w: false,
+  onlyVsSpy: false,
   onlyPp: false,
   minDollarVol: 20e6,
   noHealth: true,
@@ -47,6 +52,195 @@ export const DEFAULT_GOTO_PRESET = {
   epsOnly: false,
   cleanOnly: false,
 };
+
+export const ALL_PRESET = {
+  catTab: "all",
+  baseFilter: "all",
+  boFilter: null,
+  only9M: false,
+  onlyOrh: false,
+  only30m: false,
+  onlyNear52w: false,
+  onlyFresh: false,
+  onlyEmaStack: false,
+  onlyEarly: false,
+  onlyPullback: false,
+  only2dt: false,
+  only8w: false,
+  onlyVsSpy: false,
+  onlyPp: false,
+  minDollarVol: 20e6,
+  noHealth: true,
+  themeFilter: null,
+  excludedThemes: [],
+  minAdr: 3.0,
+  minZvr: 1.0,
+  minRs: 0,
+  epsOnly: false,
+  cleanOnly: false,
+};
+
+export const EARLY_PRESET = {
+  catTab: "all",
+  baseFilter: "core",
+  boFilter: null,
+  only9M: false,
+  onlyOrh: false,
+  only30m: false,
+  onlyNear52w: true,
+  onlyFresh: true,
+  onlyEmaStack: true,
+  onlyEarly: true,
+  onlyPullback: false,
+  only2dt: false,
+  only8w: false,
+  onlyVsSpy: false,
+  onlyPp: false,
+  minDollarVol: 20e6,
+  noHealth: true,
+  themeFilter: null,
+  excludedThemes: [],
+  minAdr: 3.5,
+  minZvr: 1.0,
+  minRs: 85,
+  epsOnly: false,
+  cleanOnly: false,
+  defaultSort: { k: "rs", d: -1 },
+};
+
+export const PULLBACK_PRESET = {
+  catTab: "all",
+  baseFilter: "core",
+  boFilter: null,
+  only9M: false,
+  onlyOrh: false,
+  only30m: false,
+  onlyNear52w: false,
+  onlyFresh: false,
+  onlyEmaStack: false,
+  onlyEarly: false,
+  onlyPullback: true,
+  only2dt: false,
+  only8w: false,
+  onlyVsSpy: false,
+  onlyPp: false,
+  minDollarVol: 20e6,
+  noHealth: true,
+  themeFilter: null,
+  excludedThemes: [],
+  minAdr: 3.5,
+  minZvr: 1.0,
+  minRs: 85,
+  epsOnly: false,
+  cleanOnly: false,
+  defaultSort: { k: "rs", d: -1 },
+};
+
+export const BREAKOUTS_PRESET = {
+  catTab: "bo",
+  baseFilter: "all",
+  boFilter: null,
+  only9M: false,
+  onlyOrh: false,
+  only30m: false,
+  onlyNear52w: true,
+  onlyFresh: false,
+  onlyEmaStack: false,
+  onlyEarly: false,
+  onlyPullback: false,
+  only2dt: false,
+  only8w: false,
+  onlyVsSpy: false,
+  onlyPp: false,
+  minDollarVol: 20e6,
+  noHealth: true,
+  themeFilter: null,
+  excludedThemes: [],
+  minAdr: 3.5,
+  minZvr: 1.5,
+  minRs: 75,
+  epsOnly: false,
+  cleanOnly: false,
+};
+
+export const TIGHT_BASES_PRESET = {
+  catTab: "all",
+  baseFilter: "core",
+  boFilter: null,
+  only9M: false,
+  onlyOrh: false,
+  only30m: false,
+  onlyNear52w: true,
+  onlyFresh: true,
+  onlyEmaStack: true,
+  onlyEarly: false,
+  onlyPullback: false,
+  only2dt: true,
+  only8w: false,
+  onlyVsSpy: false,
+  onlyPp: false,
+  minDollarVol: 20e6,
+  noHealth: true,
+  themeFilter: null,
+  excludedThemes: [],
+  minAdr: 3.5,
+  minZvr: 1.0,
+  minRs: 80,
+  epsOnly: false,
+  cleanOnly: false,
+  defaultSort: { k: "rs", d: -1 },
+};
+
+// Early wake-up: green / above open, not yet extended (> 1.15x ADR or > +4.5%)
+export function isRowEarlyWakeup(r) {
+  if (!r) return false;
+  const adr = typeof r.adr === "number" && Number.isFinite(r.adr) && r.adr > 0 ? r.adr : 4.0;
+  const maxChg = Math.max(4.5, adr * 1.15);
+  const chg = typeof r.chg === "number" && Number.isFinite(r.chg) ? r.chg : null;
+  const fo = typeof r.fromOpen === "number" && Number.isFinite(r.fromOpen) ? r.fromOpen : null;
+  if (chg != null && chg > maxChg) return false;
+  const movingUp = fo != null ? fo >= 0 : (chg != null && chg >= 0);
+  return movingUp && (chg == null || chg >= -1.0);
+}
+
+// Elite 50d/8w pullback leader: above 50d SMA, price >= $5, resting near/below 20d SMA
+// going into the session (-12%..+1.0%), within 22% of 52wH, and dry pullback volume (<= 1.05x).
+export function isRowPullback50(r, stockMap) {
+  if (!r) return false;
+  const s = stockMap?.[r.ticker] || null;
+  const px = r.price ?? s?.close ?? 0;
+  if (!(px >= 5)) return false;
+  if (r.below50 === true || s?.above_50ma === false || s?.above_50ma === 0) return false;
+  const eodSma20 = typeof s?.sma20_pct === "number" && Number.isFinite(s.sma20_pct)
+    ? s.sma20_pct
+    : (typeof r.sma20Pct === "number" && Number.isFinite(r.sma20Pct) ? r.sma20Pct : null);
+  if (eodSma20 == null || eodSma20 > 1.0 || eodSma20 < -12) return false;
+  const off52 = typeof s?.off_52w_high === "number" && Number.isFinite(s.off_52w_high)
+    ? s.off_52w_high
+    : (typeof r.off52 === "number" && Number.isFinite(r.off52) ? r.off52 : null);
+  if (off52 != null && off52 < -22) return false;
+  const pbVol = s?.pullback_vol_ratio;
+  if (typeof pbVol === "number" && Number.isFinite(pbVol) && pbVol > 1.05) return false;
+  return true;
+}
+
+// 2-Day Tight coil (O'Neil / Minervini tight closes signaling supply exhaustion)
+export function isRow2dt(r, stockMap) {
+  if (!r) return false;
+  if (r.twoDayTight === true) return true;
+  const s = stockMap?.[r.ticker];
+  return Boolean(s?.two_day_tight === 1 || s?.two_day_tight === true);
+}
+
+// 8-Week MA support touch / bounce (touch_8w / bounce_8w, or within -2.5%..+3.5% of rising 8w MA)
+export function isRow8w(r, stockMap) {
+  if (!r) return false;
+  if (r.near8w === true) return true;
+  const s = stockMap?.[r.ticker];
+  if (!s) return false;
+  if (s.touch_8w === 1 || s.bounce_8w === 1) return true;
+  return typeof s.pct_from_8w === "number" && Number.isFinite(s.pct_from_8w) && s.pct_from_8w >= -2.5 && s.pct_from_8w <= 3.5;
+}
 
 const CATALYST_PATTERNS = [
   { re: /\b(beats?\s+by|earnings?\s+beat|eps\s+beat|top(?:s|ped)\s+estimates?|blowout|strong\s+q[1-4]|q[1-4]\s+results?)\b/i, label: "earnings beats" },
@@ -175,6 +369,10 @@ export function filterGoToCandidates(allScored = [], { preset = DEFAULT_GOTO_PRE
       if (!fresh) return false;
     }
     if (p.onlyEmaStack && !(r.emaStack ?? Boolean(s?.ema_stack))) return false;
+    if (p.onlyEarly && !isRowEarlyWakeup(r)) return false;
+    if (p.onlyPullback && !isRowPullback50(r, stockMap)) return false;
+    if (p.only2dt && !isRow2dt(r, stockMap)) return false;
+    if (p.only8w && !isRow8w(r, stockMap)) return false;
     if (p.onlyPp && (r.ppCount ?? s?.pp_count_30d ?? 0) < 2) return false;
     if (p.minDollarVol > 0 && (r.avgDollarVol ?? s?.avg_dollar_vol_raw ?? 0) < p.minDollarVol) return false;
     if (p.minZvr > 1.0 && (r.zvr ?? 0) < p.minZvr) return false;
@@ -468,6 +666,151 @@ export function buildGoToBriefingAnalysis({
     allGradedCount: graded.length,
     themeClusters: finalClusters,
     unexcludedThemes,
+    newsTargets,
+  };
+}
+
+// Build compact hourly / pre-market digest for the 3 actionable pre-breakout & early-entry
+// screen presets (Pullback, Early, Tight Bases) using the exact same filter criteria as the UI.
+export function buildPresetScreensDigest({
+  allScored = [],
+  stockMap = {},
+  tickerLayer = {},
+  layers = [],
+  themes = [],
+  headlines = null,
+  maxPicks = 8,
+  now = new Date(),
+} = {}) {
+  const greenThemeCounts = new Map();
+  for (const r of Array.isArray(allScored) ? allScored : []) {
+    if ((r?.chg ?? 0) > 0 && r.theme && r.theme !== "—") {
+      greenThemeCounts.set(r.theme, (greenThemeCounts.get(r.theme) || 0) + 1);
+    }
+  }
+
+  const runPreset = ({ id, key, presetParam, title, subtitle, accent, preset, sortBy }) => {
+    const matched = filterGoToCandidates(allScored, {
+      preset,
+      stockMap,
+      tickerLayer,
+      layers,
+      themes,
+    });
+
+    const scored = matched.map((r) => {
+      const s = stockMap?.[r.ticker] || null;
+      const clusterCount = r.theme ? (greenThemeCounts.get(r.theme) || 0) : 0;
+      const grpOpts = resolveGroupScoreOpts(r.ticker, { stockMap, layerObj: tickerLayer?.[r.ticker] });
+      const ap = scoreAPlusSetup(r, { themeClusterCount: clusterCount, ...grpOpts });
+      const freshNews = getFreshHeadlinesFor(r.ticker, r, headlines, now);
+      const eodSma20 = typeof s?.sma20_pct === "number" && Number.isFinite(s.sma20_pct)
+        ? s.sma20_pct
+        : (typeof r.sma20Pct === "number" && Number.isFinite(r.sma20Pct) ? r.sma20Pct : null);
+      const is2dt = isRow2dt(r, stockMap);
+      const is8w = isRow8w(r, stockMap);
+      const tags = [];
+      if (is2dt) tags.push("2DT");
+      if (is8w) tags.push("8W");
+      if ((r.ppCount ?? s?.pp_count_30d ?? 0) >= 2) tags.push(`PP${r.ppCount ?? s.pp_count_30d}`);
+      if (r.isBreakout) tags.push("BO");
+
+      return {
+        ticker: r.ticker,
+        theme: r.theme || "—",
+        layer: r.layer || "—",
+        tier: r.tier || null,
+        grade: ap.grade,
+        aPlusScore: ap.score,
+        price: r.price ?? s?.close ?? null,
+        chg: r.chg ?? null,
+        fromOpen: r.fromOpen ?? null,
+        zvr: r.zvr ?? null,
+        cr: r.cr ?? null,
+        rs: r.rs ?? null,
+        adr: r.adr ?? null,
+        off52: r.off52 ?? null,
+        sma20Pct: eodSma20,
+        isBreakout: Boolean(r.isBreakout),
+        is2dt,
+        is8w,
+        tags,
+        topHeadline: freshNews[0]?.title || null,
+      };
+    });
+
+    scored.sort(sortBy);
+
+    return {
+      id,
+      key,
+      presetParam,
+      title,
+      subtitle,
+      accent,
+      totalMatched: scored.length,
+      picks: scored.slice(0, maxPicks),
+    };
+  };
+
+  const byRsThenGrade = (a, b) =>
+    (b.rs ?? 0) - (a.rs ?? 0) ||
+    b.aPlusScore - a.aPlusScore ||
+    (b.adr ?? 0) - (a.adr ?? 0) ||
+    a.ticker.localeCompare(b.ticker);
+
+  const byGradeThenRs = (a, b) =>
+    b.aPlusScore - a.aPlusScore ||
+    (b.rs ?? 0) - (a.rs ?? 0) ||
+    (b.zvr ?? 0) - (a.zvr ?? 0) ||
+    a.ticker.localeCompare(b.ticker);
+
+  const pullback = runPreset({
+    id: "pullback",
+    key: "pullback",
+    presetParam: "pullback",
+    title: "Pullback (50d/8w Leaders)",
+    subtitle: ">50d · RS ≥ 85 · ADR ≥ 3.5% · 20d −12%..+1% · dry vol",
+    accent: "#ea580c",
+    preset: PULLBACK_PRESET,
+    sortBy: byRsThenGrade,
+  });
+
+  const early = runPreset({
+    id: "early",
+    key: "early",
+    presetParam: "early",
+    title: "Early (Coiled Wake-Ups)",
+    subtitle: ">50d · RS ≥ 85 · ADR ≥ 3.5% · Fresh + EMA + ≤15% 52wH · no chases",
+    accent: "#059669",
+    preset: EARLY_PRESET,
+    sortBy: byGradeThenRs,
+  });
+
+  const tightBases = runPreset({
+    id: "tight",
+    key: "tightBases",
+    presetParam: "tight",
+    title: "Tight Bases (2-Day Tight Coils)",
+    subtitle: ">50d · 2DT · RS ≥ 80 · ADR ≥ 3.5% · Fresh + EMA + ≤15% 52wH",
+    accent: "#0891b2",
+    preset: TIGHT_BASES_PRESET,
+    sortBy: byRsThenGrade,
+  });
+
+  const newsTargets = [
+    ...new Set([
+      ...pullback.picks.slice(0, 3).map((p) => p.ticker),
+      ...tightBases.picks.slice(0, 3).map((p) => p.ticker),
+      ...early.picks.slice(0, 4).map((p) => p.ticker),
+    ]),
+  ];
+
+  return {
+    pullback,
+    early,
+    tightBases,
+    totalCount: pullback.totalMatched + early.totalMatched + tightBases.totalMatched,
     newsTargets,
   };
 }

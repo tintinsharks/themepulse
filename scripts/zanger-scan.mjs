@@ -36,7 +36,11 @@ import {
   etClock,
   scoreZangerCandidate,
 } from "../src/lead/math.js";
-import { buildGoToBriefingAnalysis, DEFAULT_GOTO_PRESET } from "../src/lead/gotoAnalysis.js";
+import {
+  buildGoToBriefingAnalysis,
+  buildPresetScreensDigest,
+  DEFAULT_GOTO_PRESET,
+} from "../src/lead/gotoAnalysis.js";
 import { evalScanHits } from "../src/lead/scannerMath.js";
 import {
   INDEX_META,
@@ -444,7 +448,7 @@ export async function runZangerScan({ offline = false, write = true, now = new D
     leaderDamage,
   });
 
-  // Preliminary Go-To analysis (intraday & closing-bell post-market phases) to identify cluster leaders for news enrichment
+  // Preliminary Go-To & Preset Screens analysis to identify leaders for news enrichment
   const goToPrelim = phase.id !== "premarket"
     ? buildGoToBriefingAnalysis({
         allScored: allUnfilteredScored,
@@ -456,10 +460,19 @@ export async function runZangerScan({ offline = false, write = true, now = new D
       })
     : null;
 
+  const presetScreensPrelim = buildPresetScreensDigest({
+    allScored: allUnfilteredScored,
+    stockMap,
+    tickerLayer,
+    layers,
+    now,
+  });
+
   const newsTickers = [
     ...new Set([
       ...zangerMovers.slice(0, 8).map((m) => m.ticker),
       ...(goToPrelim?.newsTargets || []),
+      ...(presetScreensPrelim?.newsTargets || []),
     ]),
   ].slice(0, 18);
 
@@ -478,6 +491,15 @@ export async function runZangerScan({ offline = false, write = true, now = new D
         now,
       })
     : null;
+
+  const presetScreens = buildPresetScreensDigest({
+    allScored: allUnfilteredScored,
+    stockMap,
+    tickerLayer,
+    layers,
+    headlines,
+    now,
+  });
 
   const scanCtx = {
     stamp,
@@ -499,6 +521,7 @@ export async function runZangerScan({ offline = false, write = true, now = new D
     leaderDamage,
     onDeckRsl,
     goToAnalysis,
+    presetScreens,
   };
   const markdown = buildMarkdown(scanCtx);
   const emailSubject = buildEmailSubject(scanCtx);
@@ -540,6 +563,7 @@ export async function runZangerScan({ offline = false, write = true, now = new D
     leaderDamage,
     onDeckRsl,
     goToAnalysis,
+    presetScreens,
     headlines: Object.fromEntries(headlines),
     leadingLayers: leadingLayers.map((l) => ({ theme: l.theme, layer: l.name, st: l.st, rank: l.now, w1: l.w1, m1: l.m1, flags: l.flags.map(([k]) => k) })),
     emergingLayers: emergingLayers.map((l) => ({ theme: l.theme, layer: l.name, st: l.st, rank: l.now, w1: l.w1, m1: l.m1, flags: l.flags.map(([k]) => k) })),
@@ -577,6 +601,7 @@ export function buildZangerBriefSnapshot(res) {
     leaderDamage: res.leaderDamage,
     onDeckRsl: res.onDeckRsl,
     goToAnalysis: res.goToAnalysis || null,
+    presetScreens: res.presetScreens || null,
     headlines: res.headlines || {},
     leadingLayers: res.leadingLayers,
     emergingLayers: res.emergingLayers,
@@ -584,9 +609,99 @@ export function buildZangerBriefSnapshot(res) {
   };
 }
 
+export function buildCompactPresetSnapshot(res, { limit = 10, baseUrl = BASE_URL } = {}) {
+  const url = String(baseUrl || "https://themepulse.vercel.app").replace(/\/$/, "");
+  const trim = (sec) => {
+    if (!sec) return null;
+    const picks = (sec.picks || []).slice(0, limit).map((p) => ({
+      ticker: p.ticker,
+      grade: p.grade,
+      aPlusScore: p.aPlusScore,
+      rs: p.rs,
+      chg: p.chg,
+      fromOpen: p.fromOpen,
+      sma20Pct: p.sma20Pct,
+      zvr: p.zvr,
+      cr: p.cr,
+      adr: p.adr,
+      off52: p.off52,
+      theme: p.theme,
+      layer: p.layer,
+      tags: p.tags || [],
+      topHeadline: p.topHeadline || null,
+    }));
+    return {
+      id: sec.id,
+      presetParam: sec.presetParam,
+      title: sec.title,
+      subtitle: sec.subtitle,
+      url: `${url}/?view=brief&preset=${encodeURIComponent(sec.presetParam || sec.id)}`,
+      totalMatched: sec.totalMatched,
+      quickCopy: picks.map((p) => p.ticker).join(","),
+      picks,
+    };
+  };
+
+  const ps = res.presetScreens || {};
+  const goTo = res.goToAnalysis || null;
+  const goToPicks = (goTo?.leaders || []).slice(0, limit).map((m) => ({
+    ticker: m.ticker,
+    grade: m.grade,
+    aPlusScore: m.aPlusScore,
+    rs: m.rs,
+    chg: m.chg,
+    fromOpen: m.fromOpen,
+    zvr: m.zvr,
+    cr: m.cr,
+    adr: m.adr,
+    theme: m.theme,
+    layer: m.layer,
+    isBreakout: Boolean(m.isBreakout),
+    topHeadline: m.topHeadline || null,
+  }));
+
+  return {
+    generatedAt: new Date().toISOString(),
+    et: res.stamp?.pretty || "",
+    date: res.stamp?.date || "",
+    phase: res.phase?.id || "midday",
+    mode: res.mode || "",
+    pipelineDate: res.pipelineDate || "",
+    links: {
+      pullback: `${url}/?view=brief&preset=pullback`,
+      early: `${url}/?view=brief&preset=early`,
+      tight: `${url}/?view=brief&preset=tight`,
+      goto: `${url}/?view=brief&preset=goto`,
+      breakouts: `${url}/?view=brief&preset=breakouts`,
+    },
+    presetScreens: {
+      pullback: trim(ps.pullback),
+      early: trim(ps.early),
+      tightBases: trim(ps.tightBases),
+    },
+    goTo: goTo
+      ? {
+          totalMatched: goTo.totalMatched,
+          gradeCounts: goTo.gradeCounts,
+          url: `${url}/?view=brief&preset=goto`,
+          quickCopy: goToPicks.map((m) => m.ticker).join(","),
+          topClusters: (goTo.themeClusters || []).slice(0, 5).map((c) => ({
+            theme: c.theme,
+            count: c.count,
+            aPlusACount: c.aPlusACount,
+            avgChg: c.avgChg,
+            why: c.aiWhy || c.why,
+          })),
+          topPicks: goToPicks,
+        }
+      : null,
+  };
+}
+
 function writeZangerBriefOut(dir, res) {
   fs.mkdirSync(dir, { recursive: true });
   const snap = buildZangerBriefSnapshot(res);
+  const presetSnap = buildCompactPresetSnapshot(res);
   const file = `${snap.id}.json`;
   const idxPath = path.join(dir, "zanger-index.json");
   const prevIdx = readJson(idxPath) || { latest: null, briefs: [] };
@@ -610,6 +725,7 @@ function writeZangerBriefOut(dir, res) {
 
   fs.writeFileSync(path.join(dir, file), JSON.stringify(snap, null, 2), "utf8");
   fs.writeFileSync(path.join(dir, "zanger-latest.json"), JSON.stringify(snap, null, 2), "utf8");
+  fs.writeFileSync(path.join(dir, "presets-latest.json"), JSON.stringify(presetSnap, null, 2), "utf8");
   fs.writeFileSync(idxPath, JSON.stringify({ latest: file, briefs: kept }, null, 2), "utf8");
 
   for (const old of dropped) {
@@ -643,9 +759,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const { flags, emailOut, briefOut, stateFile } = parseCliArgs(process.argv.slice(2));
   const forceSend = flags.has("--force-send");
 
-  if (flags.has("--market-hours-only") && !forceSend) {
+  if ((flags.has("--market-hours-only") || flags.has("--trading-days-only")) && !forceSend) {
     const win = isMarketScanWindow(new Date());
-    if (!win.open) {
+    const tradingDayBlocked = win.reason === "weekend" || win.reason === "us_market_holiday";
+    const blocked = flags.has("--market-hours-only") ? !win.open : tradingDayBlocked;
+    if (blocked) {
       console.error(`Skipping scan (${win.reason} at ${win.et}).`);
       if (emailOut) {
         fs.mkdirSync(emailOut, { recursive: true });
