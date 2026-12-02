@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-02-0700",
-  "generatedAt": "2026-12-02T12:00:14.873Z",
+  "id": "zanger-2026-12-02-0705",
+  "generatedAt": "2026-12-02T12:06:03.373Z",
   "stamp": {
     "date": "2026-12-02",
-    "hhmm": "0700",
-    "pretty": "2026-12-02 07:00 ET",
+    "hhmm": "0705",
+    "pretty": "2026-12-02 07:05 ET",
     "hours": 7,
-    "minutes": 0,
+    "minutes": 5,
     "day": 3
   },
   "clock": {
@@ -22,13 +22,13 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-02",
-  "subject": "🔥 Zanger: 65 BO (AMPL, VSTS, PCOR +62) · 70 Movers | SPY +0.8% QQQ +1.8% — 07:00 ET",
+  "subject": "🔥 Zanger: 65 BO (AMPL, VSTS, PCOR +62) · 70 Movers | SPY +0.8% QQQ +1.8% — 07:05 ET",
   "breakoutCount": 65,
   "moverCount": 70,
   "market": {
-    "decision": "NO",
-    "score": 59,
-    "positionSize": "MINIMAL",
+    "decision": "CAUTION",
+    "score": 61,
+    "positionSize": "REDUCED",
     "regime": "Chop",
     "indices": [
       {
@@ -67,50 +67,50 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 738.489,
-        "change": -0.56,
-        "changePct": -0.08
+        "price": 738.53,
+        "change": -0.52,
+        "changePct": -0.07
       },
       {
         "name": "Nasdaq 100",
-        "price": 664.849,
-        "change": -5.16,
-        "changePct": -0.77
+        "price": 664.765,
+        "change": -5.25,
+        "changePct": -0.78
       },
       {
         "name": "Russell 2000",
-        "price": 275.18,
-        "change": -0.34,
-        "changePct": -0.12
+        "price": 275.14,
+        "change": -0.38,
+        "changePct": -0.14
       },
       {
         "name": "Dow",
-        "price": 511.29999,
-        "change": 2.14,
-        "changePct": 0.42
+        "price": 511.2077,
+        "change": 2.05,
+        "changePct": 0.4
       },
       {
         "name": "Crude Oil",
-        "price": 87.74,
-        "change": 1.33,
-        "changePct": 1.53917
+        "price": 87.84,
+        "change": 1.43,
+        "changePct": 1.6549
       },
       {
         "name": "Gold",
-        "price": 3659.6,
-        "change": 31.9,
-        "changePct": 0.87935
+        "price": 3660.6,
+        "change": 32.9,
+        "changePct": 0.90691
       },
       {
         "name": "BTC/USD",
-        "price": 59952,
-        "change": 319.55,
-        "changePct": 0.53587
+        "price": 59940.82,
+        "change": 308.37,
+        "changePct": 0.51712
       }
     ],
     "vix": {
-      "price": 19.56,
-      "change": 1.56,
+      "price": 19.44,
+      "change": 0.93,
       "label": "Normal"
     },
     "tnx": {
@@ -171,10 +171,10 @@
       "label": "Clear"
     },
     "commentary": [
-      "Market Quality 59/100 (NO · MINIMAL size · Chop). Defensive tape — capital preservation mode; avoid forcing breakouts.",
+      "Market Quality 61/100 (CAUTION · REDUCED size · Chop). Mixed/selective tape — stick to A+ leaders and reduced sizing.",
       "Index action: SPY +0.84% (CR 82%) · QQQ +1.80% (CR 91%) · IWM +0.70% (CR 74%) · DIA +0.34% (CR 67%). QQQ leading vs DIA lagging. Buyers are in control near session highs.",
       "Breadth & rotation: 56% of liquid leaders green intraday (378↑ / 297↓); 6/11 sectors positive (leaders: XLK +2.3%, XLI +1.8%; laggards: XLV -1.4%, XLP -0.8%); 51% of stocks >50MA; Stockbee 4% movers 287↑ vs 85↓ (T2108 45.2%).",
-      "Tape & risk: VIX 19.56 (+1.6%) — normal volatility · 10Y yield 5.05% (+2.7%) · Breakout hold rate 57/65 (88%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 65 breakouts firing against a weak tape — demand top RS/CR and tight risk."
+      "Tape & risk: VIX 19.44 (+0.9%) — normal volatility · 10Y yield 5.05% (+2.7%) · Breakout hold rate 57/65 (88%) · ⚠️ 8 RS 90+ leaders hit hard on volume."
     ]
   },
   "delta": {
@@ -3352,42 +3352,6 @@
         "url": "/news/427957/amplitude-to-present-at-upcoming-investor-conferences"
       }
     ],
-    "KNTK": [
-      {
-        "title": "Targa Resources to buy Kinetik in $13.3bn cash-and-stock deal",
-        "source": "",
-        "date": "Dec-01-26 05:27AM",
-        "url": "https://finance.yahoo.com/news/targa-resources-buy-kinetik-13-102729882.html"
-      },
-      {
-        "title": "Targa to Buy Kinetik for $13.3 Billion in Permian Gas Megadeal",
-        "source": "",
-        "date": "Nov-30-26 08:41PM",
-        "url": "https://finance.yahoo.com/energy/articles/targa-buy-kinetik-13-3-014100954.html"
-      },
-      {
-        "title": "Are ASH, KNTK, LIND Obtaining Fair Deals for their Shareholders?",
-        "source": "",
-        "date": "11:20AM",
-        "url": "/news/428015/are-ash-kntk-lind-obtaining-fair-deals-for-their-shareholders"
-      }
-    ],
-    "PRAX": [
-      {
-        "title": "Praxis Precision Medicines to Present Clinical and Preclinical Data from Epilepsy Portfolio at 2026 American Epilepsy Society (AES) Annual Meeting",
-        "source": "",
-        "date": "Nov-30-26 04:01PM",
-        "url": "/news/428058/praxis-precision-medicines-to-present-clinical-and-preclinical-data-from-epilepsy-portfolio-at-2026-american-epilepsy-society-aes-annual-meeting"
-      }
-    ],
-    "STGW": [
-      {
-        "title": "U.S. News Unveils 2026 Best Leaders",
-        "source": "",
-        "date": "Dec-01-26 12:01AM",
-        "url": "/news/428190/us-news-unveils-2026-best-leaders"
-      }
-    ],
     "ATEX": [
       {
         "title": "ATEX Stock Jumps After SpaceX Reportedly Eyes 900 MHz Spectrum For Direct-To-Device Expansion; Alternative Target NN Climbs Double Digits",
@@ -3416,44 +3380,20 @@
         "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-rally-ai-caution-nvidia-ceo-jensen-huang-congress/card/marvell-headlines-tuesday-s-earnings-slate-JFXDVXUZnGw4lpTYypqt?mod=mw_FV"
       }
     ],
-    "NCLH": [
+    "PRAX": [
       {
-        "title": "Norwegian Cruise Line Holdings Ltd. stock outperforms competitors on strong trading day",
+        "title": "Praxis Precision Medicines to Present Clinical and Preclinical Data from Epilepsy Portfolio at 2026 American Epilepsy Society (AES) Annual Meeting",
         "source": "",
-        "date": "Dec-01-26 04:30PM",
-        "url": "https://www.marketwatch.com/data-news/norwegian-cruise-line-holdings-ltd-stock-outperforms-competitors-on-strong-trading-day-afd335eb-b973b99b3243?mod=mw_FV"
-      },
-      {
-        "title": "Norwegian Cruise Line Holdings Ltd. stock underperforms Thursday when compared to competitors",
-        "source": "",
-        "date": "Nov-19-26 04:30PM",
-        "url": "https://www.marketwatch.com/data-news/norwegian-cruise-line-holdings-ltd-stock-underperforms-thursday-when-compared-to-competitors-ba5532c1-2113ba991796?mod=mw_FV"
-      },
-      {
-        "title": "Oceania Cruises Unveils New Chef's Studio Aboard Oceania Marina",
-        "source": "",
-        "date": "09:00AM",
-        "url": "/news/425270/oceania-cruises-unveils-new-chefs-studio-aboard-oceania-marina"
+        "date": "Nov-30-26 04:01PM",
+        "url": "/news/428058/praxis-precision-medicines-to-present-clinical-and-preclinical-data-from-epilepsy-portfolio-at-2026-american-epilepsy-society-aes-annual-meeting"
       }
     ],
-    "SN": [
+    "STGW": [
       {
-        "title": "Shark Beauty Launches Shark Jet",
+        "title": "U.S. News Unveils 2026 Best Leaders",
         "source": "",
-        "date": "Dec-01-26 07:30AM",
-        "url": "/news/428523/shark-beauty-launches-shark-jet"
-      },
-      {
-        "title": "Home-builder stocks rally as Treasury rates fall and new-home sales are stronger than expected",
-        "source": "",
-        "date": "Nov-25-26 02:02PM",
-        "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-investors-inflation-data-pce-nvidia/card/home-builder-stocks-rally-as-treasury-rates-fall-and-new-home-sales-are-stronger-than-expected-hPnjGBWo9qUoAKdRsuEV?mod=mw_FV"
-      },
-      {
-        "title": "SharkNinja Set to Join the S&P 500 Index",
-        "source": "",
-        "date": "07:30AM",
-        "url": "/news/427327/sharkninja-set-to-join-the-sp-500-index"
+        "date": "Dec-01-26 12:01AM",
+        "url": "/news/428190/us-news-unveils-2026-best-leaders"
       }
     ],
     "SG": [
@@ -3468,6 +3408,26 @@
         "source": "",
         "date": "Nov-20-26 08:30AM",
         "url": "/news/425805/sweetgreen-to-participate-in-the-morgan-stanley-global-consumer-retail-conference"
+      }
+    ],
+    "CCL": [
+      {
+        "title": "New Holland America Line Shore Excursions Go Beyond Sightseeing With Local-Led Tours and Extended Stays",
+        "source": "",
+        "date": "Today 05:32AM",
+        "url": "/news/428956/new-holland-america-line-shore-excursions-go-beyond-sightseeing-with-local-led-tours-and-extended-stays"
+      },
+      {
+        "title": "New Roundtrip Buenos Aires Voyage Highlights Holland America's 2028-2029 South America and Antarctica Season",
+        "source": "",
+        "date": "Nov-24-26 12:30PM",
+        "url": "/news/426976/new-roundtrip-buenos-aires-voyage-highlights-holland-americas-2028-2029-south-america-and-antarctica-season"
+      },
+      {
+        "title": "Holland America Line's 2028-2029 Asia Cruise Season Blooms with Cherry Blossoms and Five New Ports",
+        "source": "",
+        "date": "Nov-20-26 05:32AM",
+        "url": "/news/425660/holland-america-lines-2028-2029-asia-cruise-season-blooms-with-cherry-blossoms-and-five-new-ports"
       }
     ],
     "ABNB": [
@@ -3498,6 +3458,46 @@
         "url": "https://finance.yahoo.com/small-business/articles/magnite-mcleggon-small-businesses-next-192312668.html"
       }
     ],
+    "KNTK": [
+      {
+        "title": "Targa Resources to buy Kinetik in $13.3bn cash-and-stock deal",
+        "source": "",
+        "date": "Dec-01-26 05:27AM",
+        "url": "https://finance.yahoo.com/news/targa-resources-buy-kinetik-13-102729882.html"
+      },
+      {
+        "title": "Targa to Buy Kinetik for $13.3 Billion in Permian Gas Megadeal",
+        "source": "",
+        "date": "Nov-30-26 08:41PM",
+        "url": "https://finance.yahoo.com/energy/articles/targa-buy-kinetik-13-3-014100954.html"
+      },
+      {
+        "title": "Are ASH, KNTK, LIND Obtaining Fair Deals for their Shareholders?",
+        "source": "",
+        "date": "11:20AM",
+        "url": "/news/428015/are-ash-kntk-lind-obtaining-fair-deals-for-their-shareholders"
+      }
+    ],
+    "NCLH": [
+      {
+        "title": "Norwegian Cruise Line Holdings Ltd. stock outperforms competitors on strong trading day",
+        "source": "",
+        "date": "Dec-01-26 04:30PM",
+        "url": "https://www.marketwatch.com/data-news/norwegian-cruise-line-holdings-ltd-stock-outperforms-competitors-on-strong-trading-day-afd335eb-b973b99b3243?mod=mw_FV"
+      },
+      {
+        "title": "Norwegian Cruise Line Holdings Ltd. stock underperforms Thursday when compared to competitors",
+        "source": "",
+        "date": "Nov-19-26 04:30PM",
+        "url": "https://www.marketwatch.com/data-news/norwegian-cruise-line-holdings-ltd-stock-underperforms-thursday-when-compared-to-competitors-ba5532c1-2113ba991796?mod=mw_FV"
+      },
+      {
+        "title": "Oceania Cruises Unveils New Chef's Studio Aboard Oceania Marina",
+        "source": "",
+        "date": "09:00AM",
+        "url": "/news/425270/oceania-cruises-unveils-new-chefs-studio-aboard-oceania-marina"
+      }
+    ],
     "ZETA": [
       {
         "title": "Exclusive: Zeta Global CEO on AI, sustaining growth and expanding beyond marketing",
@@ -3512,24 +3512,24 @@
         "url": "/news/427024/did-zeta-global-holdings-corp-insiders-breach-their-fiduciary-duties-to-shareholders"
       }
     ],
-    "CCL": [
+    "SN": [
       {
-        "title": "New Holland America Line Shore Excursions Go Beyond Sightseeing With Local-Led Tours and Extended Stays",
+        "title": "Shark Beauty Launches Shark Jet",
         "source": "",
-        "date": "Today 05:32AM",
-        "url": "/news/428956/new-holland-america-line-shore-excursions-go-beyond-sightseeing-with-local-led-tours-and-extended-stays"
+        "date": "Dec-01-26 07:30AM",
+        "url": "/news/428523/shark-beauty-launches-shark-jet"
       },
       {
-        "title": "New Roundtrip Buenos Aires Voyage Highlights Holland America's 2028-2029 South America and Antarctica Season",
+        "title": "Home-builder stocks rally as Treasury rates fall and new-home sales are stronger than expected",
         "source": "",
-        "date": "Nov-24-26 12:30PM",
-        "url": "/news/426976/new-roundtrip-buenos-aires-voyage-highlights-holland-americas-2028-2029-south-america-and-antarctica-season"
+        "date": "Nov-25-26 02:02PM",
+        "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-investors-inflation-data-pce-nvidia/card/home-builder-stocks-rally-as-treasury-rates-fall-and-new-home-sales-are-stronger-than-expected-hPnjGBWo9qUoAKdRsuEV?mod=mw_FV"
       },
       {
-        "title": "Holland America Line's 2028-2029 Asia Cruise Season Blooms with Cherry Blossoms and Five New Ports",
+        "title": "SharkNinja Set to Join the S&P 500 Index",
         "source": "",
-        "date": "Nov-20-26 05:32AM",
-        "url": "/news/425660/holland-america-lines-2028-2029-asia-cruise-season-blooms-with-cherry-blossoms-and-five-new-ports"
+        "date": "07:30AM",
+        "url": "/news/427327/sharkninja-set-to-join-the-sp-500-index"
       }
     ]
   },
