@@ -260,6 +260,21 @@ export function ChartPanelInline({
       return next;
     });
   }, []);
+  const [dailyLookback, setDailyLookback] = useState(() => {
+    try {
+      const saved = localStorage.getItem("themepulse-chart-lookback");
+      return saved === "8m" || saved === "15m" ? saved : "15m";
+    } catch {
+      return "15m";
+    }
+  });
+  const toggleDailyLookback = useCallback(() => {
+    setDailyLookback((prev) => {
+      const next = prev === "8m" ? "15m" : "8m";
+      try { localStorage.setItem("themepulse-chart-lookback", next); } catch {}
+      return next;
+    });
+  }, []);
   useEffect(() => {
     const onChartTf = (e) => {
       const next = e?.detail;
@@ -1180,6 +1195,7 @@ export function ChartPanelInline({
             rsRating={rsRating}
             rsRatingColor={rsRatingColor}
             isIntraday={tf === "30m"}
+            defaultDailyBars={tf === "D" ? (dailyLookback === "8m" ? 168 : 315) : 315}
             logScale={tf !== "30m" && logScale}
             onToggleLog={tf !== "30m" ? toggleLogScale : null}
             pivot30={tf === "30m" ? pivot30 : null}
@@ -1645,6 +1661,26 @@ export function ChartPanelInline({
               {tfOpt}
             </button>
           ))}
+          {tf === "D" && (
+            <button
+              type="button"
+              onClick={toggleDailyLookback}
+              title={dailyLookback === "8m" ? "Daily lookback: 8 months (~168 sessions) — click for 15M" : "Daily lookback: 15 months (~315 sessions) — click for 8M"}
+              style={{
+                fontSize: 10,
+                fontFamily: MONO,
+                padding: "2px 6px",
+                borderRadius: 4,
+                cursor: "pointer",
+                background: dailyLookback === "8m" ? "rgba(251,191,36,0.16)" : "transparent",
+                border: `1px solid ${dailyLookback === "8m" ? "#fbbf24" : ARIA.border}`,
+                color: dailyLookback === "8m" ? "#fbbf24" : ARIA.textMuted,
+                fontWeight: 700,
+              }}
+            >
+              {dailyLookback === "8m" ? "8M" : "15M"}
+            </button>
+          )}
           {tf !== "30m" && (
             <button
               type="button"

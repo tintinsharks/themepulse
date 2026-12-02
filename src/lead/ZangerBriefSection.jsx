@@ -34,6 +34,7 @@ import { filterRecentHeadlines } from "./briefLive.js";
 import { evalScanHits } from "./scannerMath.js";
 import { analyze30mPivot } from "./pivot30mMath.js";
 import { computeIntradayRsImpulse } from "./patternMath.js";
+import { computeDruckenmillerRoc2 } from "./math.js";
 import { computeMarketTopGauge, resolveGroupScoreOpts } from "./oneilMath.js";
 import {
   ALL_PRESET,
@@ -1519,6 +1520,8 @@ export default function ZangerBriefSection({
           + (r.rsl ? 1 : 0);
       }
       if (k === "theme") return `${r.theme || ""} ${r.layer || ""}`;
+      if (k === "layerRs") return r.layerRank ?? tickerLayer?.[r.ticker]?.now ?? null;
+      if (k === "roc2") return computeDruckenmillerRoc2(tickerLayer?.[r.ticker])?.roc2 ?? null;
       if (k === "thrust") return stockThrust(r.chg, r.zvr, r.adr);
       if (k === "vsSpy") return computeIntradayRsImpulse(r.chg, spyChg, r.adr).impulseAdr;
       return r[k];
@@ -2813,6 +2816,8 @@ export default function ZangerBriefSection({
                   {moverTh("sig", "Sig", "left")}
                   {moverTh("ticker", "Ticker", "left", undefined, true)}
                   {moverTh("theme", "Theme", "left", "Theme & Layer", true)}
+                  {moverTh("layerRs", "Lyr RS", "right", "Live Layer RS rank (0–100) of this stock's ThemePulse layer")}
+                  {moverTh("roc2", "ROC²", "right", "Druckenmiller 2nd Derivative on the stock's layer: (now − w1) − (w1 − w2). ↗ Inflecting Up · ▲ Accelerating · ↘ Rolling Over")}
                   {moverTh("aplus", "A+", "right", "Actionable-Now A+ Setup Score (0–100): 50% Live Tape (ADR-Thrust, CR%, Green) + 50% Leadership (RS, EMA Stack, Fresh, PP/BO, Hot Theme Cluster)")}
                   {moverTh("thrust", "Thr", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
                   {moverTh("adr", "ADR")}
@@ -3040,6 +3045,42 @@ export default function ZangerBriefSection({
                         )}
                       </button>
                     </td>
+                    <td
+                      title={layerRank != null ? `${m.theme || ""} · ${m.layer || ""}: Live Layer RS ${Math.round(layerRank)}/100` : undefined}
+                      style={mtd("right", {
+                        fontWeight: layerRank != null && layerRank >= 75 ? 800 : 600,
+                        color: layerRank == null ? A.textMuted : dotColor,
+                      })}
+                    >
+                      {layerRank != null ? Math.round(layerRank) : "—"}
+                    </td>
+                    {(() => {
+                      const d2 = computeDruckenmillerRoc2(tl);
+                      if (!d2) return <td style={mtd("right", { color: A.textMuted })}>—</td>;
+                      const d2Col = d2.regime === "inflect"
+                        ? A.cyan
+                        : d2.regime === "accel"
+                          ? A.green
+                          : d2.regime === "rollover" || d2.regime === "falling"
+                            ? A.red
+                            : d2.regime === "decel"
+                              ? A.yellow
+                              : A.textDim;
+                      const d2Val = `${d2.roc2 > 0 ? "+" : ""}${Number.isInteger(d2.roc2) ? d2.roc2 : d2.roc2.toFixed(1)}`;
+                      const d2Bold = Math.abs(d2.roc2) >= 12 || d2.regime === "inflect" || d2.regime === "rollover";
+                      return (
+                        <td
+                          title={d2.tip}
+                          style={mtd("right", {
+                            color: d2Col,
+                            fontWeight: d2Bold ? 700 : 500,
+                            whiteSpace: "nowrap",
+                          })}
+                        >
+                          {d2Val}{d2.mark ? <span style={{ fontSize: 9.5, marginLeft: 1 }}>{d2.mark}</span> : null}
+                        </td>
+                      );
+                    })()}
                     {(() => {
                       const ap = aPlusByTicker.get(m.ticker);
                       const apColor = !ap ? A.textMuted : ap.tone === "good" ? A.green : ap.tone === "cyan" ? A.cyan : ap.tone === "amber" ? "#f59e0b" : A.textMuted;
