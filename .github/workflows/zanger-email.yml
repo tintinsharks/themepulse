@@ -20,9 +20,9 @@ on:
         type: boolean
         default: true
       send_email:
-        description: "Also send via Gmail (optional; off by default)"
+        description: "Send via Gmail on manual run"
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: write
@@ -82,12 +82,16 @@ jobs:
             const meta = JSON.parse(fs.readFileSync("reports/email/meta.json", "utf8"));
             const out = process.env.GITHUB_OUTPUT;
             const skipped = meta.reason === "weekend" || meta.reason === "us_market_holiday" || meta.reason === "outside_market_hours";
+            const etNow = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
+            const etMins = etNow.getHours() * 60 + etNow.getMinutes();
+            const inEmailWindow = !skipped && etMins >= 8 * 60 && etMins <= 17 * 60 + 30;
             fs.appendFileSync(out, `published=${skipped ? "false" : "true"}\n`);
             fs.appendFileSync(out, `should_send=${meta.shouldSend ? "true" : "false"}\n`);
+            fs.appendFileSync(out, `in_email_window=${inEmailWindow ? "true" : "false"}\n`);
             fs.appendFileSync(out, `reason=${meta.reason || ""}\n`);
             fs.appendFileSync(out, `et=${meta.et || ""}\n`);
             fs.appendFileSync(out, `subject<<__TP_EOF__\n${meta.subject || "ThemePulse Zanger Scan"}\n__TP_EOF__\n`);
-            console.log("Scan meta:", JSON.stringify(meta));
+            console.log("Scan meta:", JSON.stringify({ ...meta, inEmailWindow }));
           '
 
       - name: Commit & push Zanger brief snapshot to Brief page
@@ -106,8 +110,12 @@ jobs:
           git pull --rebase --autostash origin main
           git push origin main
 
-      - name: Optional manual email via Gmail
-        if: github.event_name == 'workflow_dispatch' && inputs.send_email == true && steps.scan.outputs.should_send == 'true'
+      - name: Send Zanger & Preset Screens email via Gmail
+        if: >-
+          steps.scan.outputs.should_send == 'true' && (
+            (github.event_name == 'schedule' && steps.scan.outputs.in_email_window == 'true') ||
+            (github.event_name == 'workflow_dispatch' && inputs.send_email == true)
+          )
         uses: dawidd6/action-send-mail@v3
         with:
           server_address: smtp.gmail.com
