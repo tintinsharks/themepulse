@@ -1214,8 +1214,7 @@ export function buildEmailHtml(
       </div>`;
     }).join("");
 
-    const marginStyle = isPremarket || ph.id === "open" ? "margin:16px 0 18px;" : "margin-top:22px;padding-top:16px;border-top:2px solid #cbd5e1;";
-    return `<div style="${marginStyle}">
+    return `<div style="margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid #e2e8f0;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
         <h2 style="margin:0;font-size:15px;color:#0f172a;">🎯 Screen Presets <span style="font-weight:400;font-size:12px;color:#64748b;">(${isPremarket ? "Pullback · Tight Bases" : "Pullback · Early · Tight Bases"})</span></h2>
       </div>
@@ -1262,7 +1261,7 @@ export function buildEmailHtml(
       </tr>`;
     }).join("");
 
-    return `<div style="margin-top:22px;padding-top:16px;border-top:2px solid #cbd5e1;">
+    return `<div style="margin:0 0 18px;padding-bottom:16px;border-bottom:2px solid #cbd5e1;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
         <h2 style="margin:0;font-size:15px;color:#0f172a;">★ Go-To Screen: Theme Clusters &amp; Leading Tickers <span style="font-weight:400;font-size:12px;color:#64748b;">(${goToAnalysis.totalMatched} matched · ${gc["A+"] || 0} A+ · ${gc.A || 0} A · ${gc.B || 0} B)</span></h2>
         <a href="${url}/?view=brief&amp;preset=goto" style="font-size:11px;color:#0284c7;text-decoration:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;">Open Go-To Screen →</a>
@@ -1317,15 +1316,15 @@ export function buildEmailHtml(
 
     <div style="padding:18px 20px;">
       ${futuresHtml}
+      ${goToHtml}
+      ${presetScreensHtml}
       ${isPremarket ? epHtml : ""}
       ${isPremarket ? onDeckHtml : ""}
-      ${isPremarket ? presetScreensHtml : ""}
       ${marketSectionHtml}
       ${portfolioHtml}
       ${portfolioEarningsHtml}
       ${closeWrapHtml}
       ${ph.id === "open" ? epHtml : ""}
-      ${ph.id === "open" ? presetScreensHtml : ""}
 
       <h2 style="margin:0 0 10px;font-size:15px;color:#0f172a;">1. Breakouts &amp; Volume Movers <span style="font-weight:400;font-size:12px;color:#64748b;">(Zanger · SB 4% · SB $ · QMAG)</span></h2>
       ${movers.length === 0
@@ -1379,8 +1378,6 @@ export function buildEmailHtml(
 
       ${damageHtml}
       ${!isPremarket ? onDeckHtml : ""}
-      ${!isPremarket && ph.id !== "open" ? presetScreensHtml : ""}
-      ${goToHtml}
       ${quickCopyHtml}
     </div>
 
@@ -1434,6 +1431,68 @@ export function buildMarkdown({
       lines.push(`| **${f.name}** | ${fmtPrice(f.price)} | ${f.changePct != null ? fmtPct(f.changePct, 2) : "—"} |`);
     }
     lines.push("");
+  }
+
+  if (!isPremarket && goToAnalysis && goToAnalysis.totalMatched > 0) {
+    const gc = goToAnalysis.gradeCounts || {};
+    lines.push(`## ★ Go-To Screen — Leading Tickers by Grade & Theme Clusters`);
+    lines.push("");
+    lines.push(`- **Pool**: ${goToAnalysis.totalMatched} fresh liquid growth leaders · **Grades**: ${gc["A+"] || 0} A+ · ${gc.A || 0} A · ${gc.B || 0} B · ${gc.C || 0} C`);
+    lines.push("");
+    if (goToAnalysis.themeClusters?.length) {
+      lines.push("### Theme Cluster Breakdown (Why They're Leading)");
+      lines.push("");
+      for (const c of goToAnalysis.themeClusters.slice(0, 8)) {
+        const topStr = (c.topTickers || []).slice(0, 5).map((t) => `${t.ticker} (${t.grade} ${t.aPlusScore})`).join(", ");
+        lines.push(`- **${c.theme} (${c.count} ${c.count === 1 ? "name" : "names"} · ${c.aPlusACount} A+/A · avg ${fmtPct(c.avgChg, 1)})** — **Why:** ${c.aiWhy || c.why}`);
+        lines.push(`  - Leaders: ${topStr}`);
+        for (const h of (c.catalysts || []).slice(0, 2)) {
+          lines.push(`  - Catalyst (${h.ticker}): ${h.title}${h.source ? ` _(${h.source})_` : ""}`);
+        }
+      }
+      lines.push("");
+    }
+    if (goToAnalysis.leaders?.length) {
+      lines.push("### Leading Go-To Tickers (Descending Grade)");
+      lines.push("");
+      lines.push("| Grade | Ticker | Theme · Layer | Chg% | Thr | ZVR | CR% | RS | PP | Catalyst / Notes |");
+      lines.push("|-------|--------|---------------|-----:|----:|----:|----:|---:|---:|------------------|");
+      for (const m of goToAnalysis.leaders.slice(0, 20)) {
+        const logos = `${m.isBreakout ? "🔥" : m.qualifiesZanger ? "⚡" : ""}${m.tier === "lead" ? "⭐" : m.tier === "emerg" ? "🌱" : ""}${m.inAdr5Liq ? "💧" : ""}`;
+        const note = m.topHeadline || (m.emaStack ? "EMA Stack" : "—");
+        lines.push(
+          `| **${m.grade} ${m.aPlusScore}** | **${m.ticker}**${logos ? ` ${logos}` : ""} | ${m.theme} · ${m.layer} | ${fmtPct(m.chg, 1)} | ${m.thrust != null ? `${m.thrust > 0 ? "+" : ""}${m.thrust.toFixed(1)}` : "—"} | ${m.zvr != null ? `${m.zvr.toFixed(1)}x` : "—"} | ${m.cr != null ? `${m.cr}%` : "—"} | ${m.rs ?? "—"} | ${m.ppCount >= 2 ? `PP${m.ppCount}` : "—"} | ${note} |`
+        );
+      }
+      lines.push("");
+    }
+  }
+
+  if (presetScreens) {
+    const pSections = [
+      presetScreens.pullback,
+      ...(!isPremarket ? [presetScreens.early] : []),
+      presetScreens.tightBases,
+    ].filter((s) => s && (s.picks?.length || 0) > 0);
+    if (pSections.length) {
+      lines.push("## Screen Presets — Pullback · Early · Tight Bases");
+      lines.push("");
+      for (const sec of pSections) {
+        const isPb = sec.id === "pullback";
+        lines.push(`### ${sec.title} (${sec.totalMatched} matched)`);
+        lines.push("");
+        lines.push(`| Grade | Ticker | Theme · Layer | RS | Chg% | ${isPb ? "vs 20d" : "Opn%"} | ZVR | ADR | Tags |`);
+        lines.push("|-------|--------|---------------|---:|-----:|------:|----:|----:|------|");
+        for (const m of sec.picks) {
+          const midVal = isPb ? fmtPct(m.sma20Pct, 1) : fmtPct(m.fromOpen, 1);
+          const tagsStr = (m.tags || []).join(" ") || "—";
+          lines.push(
+            `| **${m.grade} ${m.aPlusScore}** | **${m.ticker}** | ${m.theme} · ${m.layer} | ${m.rs ?? "—"} | ${fmtPct(m.chg, 1)} | ${midVal} | ${m.zvr != null ? `${m.zvr.toFixed(1)}x` : "—"} | ${m.adr != null ? `${m.adr.toFixed(1)}%` : "—"} | ${tagsStr} |`
+          );
+        }
+        lines.push("");
+      }
+    }
   }
 
   const appendEpMd = () => {
@@ -1595,68 +1654,6 @@ export function buildMarkdown({
       );
     }
     lines.push("");
-  }
-
-  if (presetScreens) {
-    const pSections = [
-      presetScreens.pullback,
-      ...(!isPremarket ? [presetScreens.early] : []),
-      presetScreens.tightBases,
-    ].filter((s) => s && (s.picks?.length || 0) > 0);
-    if (pSections.length) {
-      lines.push("## Screen Presets — Pullback · Early · Tight Bases");
-      lines.push("");
-      for (const sec of pSections) {
-        const isPb = sec.id === "pullback";
-        lines.push(`### ${sec.title} (${sec.totalMatched} matched)`);
-        lines.push("");
-        lines.push(`| Grade | Ticker | Theme · Layer | RS | Chg% | ${isPb ? "vs 20d" : "Opn%"} | ZVR | ADR | Tags |`);
-        lines.push("|-------|--------|---------------|---:|-----:|------:|----:|----:|------|");
-        for (const m of sec.picks) {
-          const midVal = isPb ? fmtPct(m.sma20Pct, 1) : fmtPct(m.fromOpen, 1);
-          const tagsStr = (m.tags || []).join(" ") || "—";
-          lines.push(
-            `| **${m.grade} ${m.aPlusScore}** | **${m.ticker}** | ${m.theme} · ${m.layer} | ${m.rs ?? "—"} | ${fmtPct(m.chg, 1)} | ${midVal} | ${m.zvr != null ? `${m.zvr.toFixed(1)}x` : "—"} | ${m.adr != null ? `${m.adr.toFixed(1)}%` : "—"} | ${tagsStr} |`
-          );
-        }
-        lines.push("");
-      }
-    }
-  }
-
-  if (!isPremarket && goToAnalysis && goToAnalysis.totalMatched > 0) {
-    const gc = goToAnalysis.gradeCounts || {};
-    lines.push(`## 7. ★ Go-To Screen — Leading Tickers by Grade & Theme Clusters`);
-    lines.push("");
-    lines.push(`- **Pool**: ${goToAnalysis.totalMatched} fresh liquid growth leaders · **Grades**: ${gc["A+"] || 0} A+ · ${gc.A || 0} A · ${gc.B || 0} B · ${gc.C || 0} C`);
-    lines.push("");
-    if (goToAnalysis.themeClusters?.length) {
-      lines.push("### Theme Cluster Breakdown (Why They're Leading)");
-      lines.push("");
-      for (const c of goToAnalysis.themeClusters.slice(0, 8)) {
-        const topStr = (c.topTickers || []).slice(0, 5).map((t) => `${t.ticker} (${t.grade} ${t.aPlusScore})`).join(", ");
-        lines.push(`- **${c.theme} (${c.count} ${c.count === 1 ? "name" : "names"} · ${c.aPlusACount} A+/A · avg ${fmtPct(c.avgChg, 1)})** — **Why:** ${c.aiWhy || c.why}`);
-        lines.push(`  - Leaders: ${topStr}`);
-        for (const h of (c.catalysts || []).slice(0, 2)) {
-          lines.push(`  - Catalyst (${h.ticker}): ${h.title}${h.source ? ` _(${h.source})_` : ""}`);
-        }
-      }
-      lines.push("");
-    }
-    if (goToAnalysis.leaders?.length) {
-      lines.push("### Leading Go-To Tickers (Descending Grade)");
-      lines.push("");
-      lines.push("| Grade | Ticker | Theme · Layer | Chg% | Thr | ZVR | CR% | RS | PP | Catalyst / Notes |");
-      lines.push("|-------|--------|---------------|-----:|----:|----:|----:|---:|---:|------------------|");
-      for (const m of goToAnalysis.leaders.slice(0, 20)) {
-        const logos = `${m.isBreakout ? "🔥" : m.qualifiesZanger ? "⚡" : ""}${m.tier === "lead" ? "⭐" : m.tier === "emerg" ? "🌱" : ""}${m.inAdr5Liq ? "💧" : ""}`;
-        const note = m.topHeadline || (m.emaStack ? "EMA Stack" : "—");
-        lines.push(
-          `| **${m.grade} ${m.aPlusScore}** | **${m.ticker}**${logos ? ` ${logos}` : ""} | ${m.theme} · ${m.layer} | ${fmtPct(m.chg, 1)} | ${m.thrust != null ? `${m.thrust > 0 ? "+" : ""}${m.thrust.toFixed(1)}` : "—"} | ${m.zvr != null ? `${m.zvr.toFixed(1)}x` : "—"} | ${m.cr != null ? `${m.cr}%` : "—"} | ${m.rs ?? "—"} | ${m.ppCount >= 2 ? `PP${m.ppCount}` : "—"} | ${note} |`
-        );
-      }
-      lines.push("");
-    }
   }
 
   const tvLists = buildTradingViewLists({ zangerMovers, onDeckRsl, presetScreens, isPremarket });

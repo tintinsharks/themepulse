@@ -105,6 +105,10 @@ test("buildGoToBriefingAnalysis ranks descending by grade, groups theme clusters
   const closeHtml = buildEmailHtml({ ...baseCtx, phase: { id: "close", label: "CLOSING BELL WRAP", subtitle: "", accent: "#38bdf8" } });
   assert.match(closeHtml, /Go-To Screen: Theme Clusters &amp; Leading Tickers/);
   assert.match(closeHtml, /Open Go-To Screen/);
+  assert.ok(
+    closeHtml.indexOf("Go-To Screen: Theme Clusters") < closeHtml.indexOf("Breakouts &amp; Volume Movers"),
+    "Go-To Screen should appear above Breakouts & Volume Movers"
+  );
 
   const preMd = buildMarkdown({ ...baseCtx, phase: { id: "premarket", label: "PRE-MARKET BRIEF", subtitle: "", accent: "#fbbf24" } });
   assert.doesNotMatch(preMd, /Go-To Screen — Leading Tickers by Grade/);
