@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-02-0636",
-  "generatedAt": "2026-12-02T11:36:31.726Z",
+  "id": "zanger-2026-12-02-0700",
+  "generatedAt": "2026-12-02T12:00:14.873Z",
   "stamp": {
     "date": "2026-12-02",
-    "hhmm": "0636",
-    "pretty": "2026-12-02 06:36 ET",
-    "hours": 6,
-    "minutes": 36,
+    "hhmm": "0700",
+    "pretty": "2026-12-02 07:00 ET",
+    "hours": 7,
+    "minutes": 0,
     "day": 3
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-02",
-  "subject": "🔥 Zanger: 65 BO (3 NEW) (VSTS, SEPN, AME +62) · 70 Movers | SPY +0.8% QQQ +1.8% — 06:36 ET",
+  "subject": "🔥 Zanger: 65 BO (AMPL, VSTS, PCOR +62) · 70 Movers | SPY +0.8% QQQ +1.8% — 07:00 ET",
   "breakoutCount": 65,
   "moverCount": 70,
   "market": {
@@ -67,50 +67,50 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 738.15,
-        "change": -0.9,
-        "changePct": -0.12
+        "price": 738.489,
+        "change": -0.56,
+        "changePct": -0.08
       },
       {
         "name": "Nasdaq 100",
-        "price": 664.029,
-        "change": -5.98,
-        "changePct": -0.89
+        "price": 664.849,
+        "change": -5.16,
+        "changePct": -0.77
       },
       {
         "name": "Russell 2000",
-        "price": 275.17,
-        "change": -0.35,
-        "changePct": -0.13
+        "price": 275.18,
+        "change": -0.34,
+        "changePct": -0.12
       },
       {
         "name": "Dow",
-        "price": 510.98999,
-        "change": 1.83,
-        "changePct": 0.36
+        "price": 511.29999,
+        "change": 2.14,
+        "changePct": 0.42
       },
       {
         "name": "Crude Oil",
-        "price": 87.48,
-        "change": 1.07,
-        "changePct": 1.23828
+        "price": 87.74,
+        "change": 1.33,
+        "changePct": 1.53917
       },
       {
         "name": "Gold",
-        "price": 3659.7,
-        "change": 32,
-        "changePct": 0.8821
+        "price": 3659.6,
+        "change": 31.9,
+        "changePct": 0.87935
       },
       {
         "name": "BTC/USD",
-        "price": 59771.5,
-        "change": 139.05,
-        "changePct": 0.23318
+        "price": 59952,
+        "change": 319.55,
+        "changePct": 0.53587
       }
     ],
     "vix": {
-      "price": 19.69,
-      "change": 2.23,
+      "price": 19.56,
+      "change": 1.56,
       "label": "Normal"
     },
     "tnx": {
@@ -174,12 +174,12 @@
       "Market Quality 59/100 (NO · MINIMAL size · Chop). Defensive tape — capital preservation mode; avoid forcing breakouts.",
       "Index action: SPY +0.84% (CR 82%) · QQQ +1.80% (CR 91%) · IWM +0.70% (CR 74%) · DIA +0.34% (CR 67%). QQQ leading vs DIA lagging. Buyers are in control near session highs.",
       "Breadth & rotation: 56% of liquid leaders green intraday (378↑ / 297↓); 6/11 sectors positive (leaders: XLK +2.3%, XLI +1.8%; laggards: XLV -1.4%, XLP -0.8%); 51% of stocks >50MA; Stockbee 4% movers 287↑ vs 85↓ (T2108 45.2%).",
-      "Tape & risk: VIX 19.69 (+2.2%) — normal volatility · 10Y yield 5.05% (+2.7%) · Breakout hold rate 57/65 (88%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 65 breakouts firing against a weak tape — demand top RS/CR and tight risk."
+      "Tape & risk: VIX 19.56 (+1.6%) — normal volatility · 10Y yield 5.05% (+2.7%) · Breakout hold rate 57/65 (88%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 65 breakouts firing against a weak tape — demand top RS/CR and tight risk."
     ]
   },
   "delta": {
     "hasPriorState": true,
-    "newBreakoutCount": 3,
+    "newBreakoutCount": 0,
     "fadedCount": 0,
     "fadedBreakouts": [],
     "holdRate": {
@@ -248,48 +248,48 @@
     {
       "ticker": "VGAS",
       "company": "Verde Clean Fuels, Inc. Class A Common Stock",
-      "chg": 151.3,
-      "volume": 10083966,
+      "chg": 147.29,
+      "volume": 10767604,
       "category": "DOG",
       "headline": "Verde Clean Fuels declares $0.54 dividend [12/1/2026 4:22 PM]"
     },
     {
-      "ticker": "JEM",
-      "company": "707 Cayman Holdings Limited Ordinary Shares",
-      "chg": 85.41,
-      "volume": 4346899,
-      "category": "DOG",
-      "headline": "707 Cayman Stock Explodes More Than 400% as It Explores $50 Million AI Infrastructure Deal - Benzinga [12/1/2026 6:06 PM]"
-    },
-    {
       "ticker": "TWG",
       "company": "Top Wealth Group Holding Limited Class A Ordinary Shares",
-      "chg": 77.24,
-      "volume": 8716005,
+      "chg": 98.12,
+      "volume": 10249332,
       "category": "UNCLASSIFIED",
       "headline": ""
+    },
+    {
+      "ticker": "JEM",
+      "company": "707 Cayman Holdings Limited Ordinary Shares",
+      "chg": 95.08,
+      "volume": 5530092,
+      "category": "DOG",
+      "headline": "707 Cayman Stock Explodes More Than 400% as It Explores $50 Million AI Infrastructure Deal - Benzinga [12/1/2026 6:06 PM]"
     },
     {
       "ticker": "BYAH",
       "company": "Park Ha Biological Technology Co., Ltd. Ordinary Shares",
       "chg": 70.83,
-      "volume": 12420847,
+      "volume": 13741076,
       "category": "DOG",
       "headline": "12 Consumer Discretionary Stocks Moving In Tuesday's After-Market Session - Benzinga [12/1/2026 9:05 PM]"
     },
     {
       "ticker": "WHLR",
       "company": "Wheeler Real Estate Investment Trust, Inc.",
-      "chg": 68.57,
-      "volume": 10312766,
+      "chg": 48.56,
+      "volume": 10852007,
       "category": "DOG",
       "headline": "Small-Cap Top Movers: Today's US Session Gainers and Losers - ChartMill [12/1/2026 8:00 PM]"
     },
     {
       "ticker": "GTLB",
       "company": "",
-      "chg": 24.55,
-      "volume": 166241,
+      "chg": 26.13,
+      "volume": 188143,
       "category": "DOG",
       "headline": "GitLab Q3 non-GAAP EPS of $0.24 beats by $0.04, revenue of $293.61M beats by $10.8M [12/1/2026 4:14 PM]"
     }
@@ -3344,92 +3344,12 @@
     ]
   },
   "headlines": {
-    "VSTS": [
-      {
-        "title": "Vestis Beats On Margin Repair And Returns To Growth, But Shrinking Volume And A Lower Cash Guide Temper The Turnaround",
-        "source": "",
-        "date": "Dec-01-26 10:11AM",
-        "url": "/news/428658/vestis-beats-on-margin-repair-and-returns-to-growth-but-shrinking-volume-and-a-lower-cash-guide-temper-the-turnaround"
-      },
-      {
-        "title": "Vestis Reports Fourth Quarter 2026 Results and Provides Full Year 2027 Outlook",
-        "source": "",
-        "date": "07:00AM",
-        "url": "https://www.businesswire.com/news/home/20261201020685/en/"
-      },
-      {
-        "title": "Marvell headlines Tuesday's earnings slate",
-        "source": "",
-        "date": "04:43AM",
-        "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-rally-ai-caution-nvidia-ceo-jensen-huang-congress/card/marvell-headlines-tuesday-s-earnings-slate-JFXDVXUZnGw4lpTYypqt?mod=mw_FV"
-      }
-    ],
-    "SG": [
-      {
-        "title": "Robbins LLP Reminds Investors it is Investigating the Officers and Directors of Sweetgreen, Inc. (SG) on Behalf of Shareholders",
-        "source": "",
-        "date": "Nov-23-26 07:54AM",
-        "url": "/news/426093/robbins-llp-reminds-investors-it-is-investigating-the-officers-and-directors-of-sweetgreen-inc-sg-on-behalf-of-shareholders"
-      },
-      {
-        "title": "Sweetgreen to Participate in the Morgan Stanley Global Consumer & Retail Conference",
-        "source": "",
-        "date": "Nov-20-26 08:30AM",
-        "url": "/news/425805/sweetgreen-to-participate-in-the-morgan-stanley-global-consumer-retail-conference"
-      },
-      {
-        "title": "In a First for the Fast Casual Industry, sweetgreen Launches Agentic Ordering",
-        "source": "",
-        "date": "Nov-18-26 08:00AM",
-        "url": "/news/424683/in-a-first-for-the-fast-casual-industry-sweetgreen-launches-agentic-ordering"
-      }
-    ],
-    "CCL": [
-      {
-        "title": "New Holland America Line Shore Excursions Go Beyond Sightseeing With Local-Led Tours and Extended Stays",
-        "source": "",
-        "date": "Today 05:32AM",
-        "url": "/news/428956/new-holland-america-line-shore-excursions-go-beyond-sightseeing-with-local-led-tours-and-extended-stays"
-      },
-      {
-        "title": "New Roundtrip Buenos Aires Voyage Highlights Holland America's 2028-2029 South America and Antarctica Season",
-        "source": "",
-        "date": "Nov-24-26 12:30PM",
-        "url": "/news/426976/new-roundtrip-buenos-aires-voyage-highlights-holland-americas-2028-2029-south-america-and-antarctica-season"
-      },
-      {
-        "title": "Holland America Line's 2028-2029 Asia Cruise Season Blooms with Cherry Blossoms and Five New Ports",
-        "source": "",
-        "date": "Nov-20-26 05:32AM",
-        "url": "/news/425660/holland-america-lines-2028-2029-asia-cruise-season-blooms-with-cherry-blossoms-and-five-new-ports"
-      }
-    ],
     "AMPL": [
       {
         "title": "Amplitude to Present at Upcoming Investor Conferences",
         "source": "",
         "date": "Nov-30-26 08:00AM",
         "url": "/news/427957/amplitude-to-present-at-upcoming-investor-conferences"
-      }
-    ],
-    "SN": [
-      {
-        "title": "Shark Beauty Launches Shark Jet",
-        "source": "",
-        "date": "Dec-01-26 07:30AM",
-        "url": "/news/428523/shark-beauty-launches-shark-jet"
-      },
-      {
-        "title": "Home-builder stocks rally as Treasury rates fall and new-home sales are stronger than expected",
-        "source": "",
-        "date": "Nov-25-26 02:02PM",
-        "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-investors-inflation-data-pce-nvidia/card/home-builder-stocks-rally-as-treasury-rates-fall-and-new-home-sales-are-stronger-than-expected-hPnjGBWo9qUoAKdRsuEV?mod=mw_FV"
-      },
-      {
-        "title": "SharkNinja Set to Join the S&P 500 Index",
-        "source": "",
-        "date": "07:30AM",
-        "url": "/news/427327/sharkninja-set-to-join-the-sp-500-index"
       }
     ],
     "KNTK": [
@@ -3452,6 +3372,104 @@
         "url": "/news/428015/are-ash-kntk-lind-obtaining-fair-deals-for-their-shareholders"
       }
     ],
+    "PRAX": [
+      {
+        "title": "Praxis Precision Medicines to Present Clinical and Preclinical Data from Epilepsy Portfolio at 2026 American Epilepsy Society (AES) Annual Meeting",
+        "source": "",
+        "date": "Nov-30-26 04:01PM",
+        "url": "/news/428058/praxis-precision-medicines-to-present-clinical-and-preclinical-data-from-epilepsy-portfolio-at-2026-american-epilepsy-society-aes-annual-meeting"
+      }
+    ],
+    "STGW": [
+      {
+        "title": "U.S. News Unveils 2026 Best Leaders",
+        "source": "",
+        "date": "Dec-01-26 12:01AM",
+        "url": "/news/428190/us-news-unveils-2026-best-leaders"
+      }
+    ],
+    "ATEX": [
+      {
+        "title": "ATEX Stock Jumps After SpaceX Reportedly Eyes 900 MHz Spectrum For Direct-To-Device Expansion; Alternative Target NN Climbs Double Digits",
+        "source": "",
+        "date": "Nov-27-26 12:52PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/atex-stock-jumps-spacex-reportedly-175256922.html"
+      }
+    ],
+    "VSTS": [
+      {
+        "title": "Vestis Beats On Margin Repair And Returns To Growth, But Shrinking Volume And A Lower Cash Guide Temper The Turnaround",
+        "source": "",
+        "date": "Dec-01-26 10:11AM",
+        "url": "/news/428658/vestis-beats-on-margin-repair-and-returns-to-growth-but-shrinking-volume-and-a-lower-cash-guide-temper-the-turnaround"
+      },
+      {
+        "title": "Vestis Reports Fourth Quarter 2026 Results and Provides Full Year 2027 Outlook",
+        "source": "",
+        "date": "07:00AM",
+        "url": "https://www.businesswire.com/news/home/20261201020685/en/"
+      },
+      {
+        "title": "Marvell headlines Tuesday's earnings slate",
+        "source": "",
+        "date": "04:43AM",
+        "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-rally-ai-caution-nvidia-ceo-jensen-huang-congress/card/marvell-headlines-tuesday-s-earnings-slate-JFXDVXUZnGw4lpTYypqt?mod=mw_FV"
+      }
+    ],
+    "NCLH": [
+      {
+        "title": "Norwegian Cruise Line Holdings Ltd. stock outperforms competitors on strong trading day",
+        "source": "",
+        "date": "Dec-01-26 04:30PM",
+        "url": "https://www.marketwatch.com/data-news/norwegian-cruise-line-holdings-ltd-stock-outperforms-competitors-on-strong-trading-day-afd335eb-b973b99b3243?mod=mw_FV"
+      },
+      {
+        "title": "Norwegian Cruise Line Holdings Ltd. stock underperforms Thursday when compared to competitors",
+        "source": "",
+        "date": "Nov-19-26 04:30PM",
+        "url": "https://www.marketwatch.com/data-news/norwegian-cruise-line-holdings-ltd-stock-underperforms-thursday-when-compared-to-competitors-ba5532c1-2113ba991796?mod=mw_FV"
+      },
+      {
+        "title": "Oceania Cruises Unveils New Chef's Studio Aboard Oceania Marina",
+        "source": "",
+        "date": "09:00AM",
+        "url": "/news/425270/oceania-cruises-unveils-new-chefs-studio-aboard-oceania-marina"
+      }
+    ],
+    "SN": [
+      {
+        "title": "Shark Beauty Launches Shark Jet",
+        "source": "",
+        "date": "Dec-01-26 07:30AM",
+        "url": "/news/428523/shark-beauty-launches-shark-jet"
+      },
+      {
+        "title": "Home-builder stocks rally as Treasury rates fall and new-home sales are stronger than expected",
+        "source": "",
+        "date": "Nov-25-26 02:02PM",
+        "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-investors-inflation-data-pce-nvidia/card/home-builder-stocks-rally-as-treasury-rates-fall-and-new-home-sales-are-stronger-than-expected-hPnjGBWo9qUoAKdRsuEV?mod=mw_FV"
+      },
+      {
+        "title": "SharkNinja Set to Join the S&P 500 Index",
+        "source": "",
+        "date": "07:30AM",
+        "url": "/news/427327/sharkninja-set-to-join-the-sp-500-index"
+      }
+    ],
+    "SG": [
+      {
+        "title": "Robbins LLP Reminds Investors it is Investigating the Officers and Directors of Sweetgreen, Inc. (SG) on Behalf of Shareholders",
+        "source": "",
+        "date": "Nov-23-26 07:54AM",
+        "url": "/news/426093/robbins-llp-reminds-investors-it-is-investigating-the-officers-and-directors-of-sweetgreen-inc-sg-on-behalf-of-shareholders"
+      },
+      {
+        "title": "Sweetgreen to Participate in the Morgan Stanley Global Consumer & Retail Conference",
+        "source": "",
+        "date": "Nov-20-26 08:30AM",
+        "url": "/news/425805/sweetgreen-to-participate-in-the-morgan-stanley-global-consumer-retail-conference"
+      }
+    ],
     "ABNB": [
       {
         "title": "Brian Chesky Reveals How Berkshire Shareholders Sparked Warren Buffetts Interest In Airbnb",
@@ -3472,20 +3490,12 @@
         "url": "https://finance.yahoo.com/small-business/articles/airbnb-ceo-brian-chesky-says-080100881.html"
       }
     ],
-    "PRAX": [
+    "MGNI": [
       {
-        "title": "Praxis Precision Medicines to Present Clinical and Preclinical Data from Epilepsy Portfolio at 2026 American Epilepsy Society (AES) Annual Meeting",
+        "title": "Magnite's McLeggon: Small Businesses Are the Next CTV Wave",
         "source": "",
-        "date": "Nov-30-26 04:01PM",
-        "url": "/news/428058/praxis-precision-medicines-to-present-clinical-and-preclinical-data-from-epilepsy-portfolio-at-2026-american-epilepsy-society-aes-annual-meeting"
-      }
-    ],
-    "STGW": [
-      {
-        "title": "U.S. News Unveils 2026 Best Leaders",
-        "source": "",
-        "date": "Dec-01-26 12:01AM",
-        "url": "/news/428190/us-news-unveils-2026-best-leaders"
+        "date": "Nov-29-26 02:23PM",
+        "url": "https://finance.yahoo.com/small-business/articles/magnite-mcleggon-small-businesses-next-192312668.html"
       }
     ],
     "ZETA": [
@@ -3502,12 +3512,24 @@
         "url": "/news/427024/did-zeta-global-holdings-corp-insiders-breach-their-fiduciary-duties-to-shareholders"
       }
     ],
-    "MGNI": [
+    "CCL": [
       {
-        "title": "Magnite's McLeggon: Small Businesses Are the Next CTV Wave",
+        "title": "New Holland America Line Shore Excursions Go Beyond Sightseeing With Local-Led Tours and Extended Stays",
         "source": "",
-        "date": "Nov-29-26 02:23PM",
-        "url": "https://finance.yahoo.com/small-business/articles/magnite-mcleggon-small-businesses-next-192312668.html"
+        "date": "Today 05:32AM",
+        "url": "/news/428956/new-holland-america-line-shore-excursions-go-beyond-sightseeing-with-local-led-tours-and-extended-stays"
+      },
+      {
+        "title": "New Roundtrip Buenos Aires Voyage Highlights Holland America's 2028-2029 South America and Antarctica Season",
+        "source": "",
+        "date": "Nov-24-26 12:30PM",
+        "url": "/news/426976/new-roundtrip-buenos-aires-voyage-highlights-holland-americas-2028-2029-south-america-and-antarctica-season"
+      },
+      {
+        "title": "Holland America Line's 2028-2029 Asia Cruise Season Blooms with Cherry Blossoms and Five New Ports",
+        "source": "",
+        "date": "Nov-20-26 05:32AM",
+        "url": "/news/425660/holland-america-lines-2028-2029-asia-cruise-season-blooms-with-cherry-blossoms-and-five-new-ports"
       }
     ]
   },
@@ -3713,219 +3735,6 @@
   "emergingLayers": [],
   "zangerMovers": [
     {
-      "ticker": "VSTS",
-      "company": "Vestis Corporation",
-      "theme": "Industrials",
-      "themeId": "industrials",
-      "layer": "Rental + Leasing",
-      "layerStatus": "lead",
-      "layerRank": 94,
-      "layerFlags": [],
-      "tier": "lead",
-      "price": 15.78,
-      "chg": 8.00821,
-      "volume": 3248666,
-      "is9M": false,
-      "dollarMove": 1.17,
-      "fromOpen": 4.227212681638037,
-      "zvr": 2.58,
-      "cr": 93,
-      "rs": 96,
-      "eps": 80,
-      "epsTip": "EPS Rating 80 — last qtr +200% · prior qtr +110% · 3-yr median -120%/yr (incl. −20 for 2 down yr) · accelerating",
-      "epsAccel": true,
-      "earningsDays": -2,
-      "earningsDisplay": "12/1/2026",
-      "adr": 4.4,
-      "off52": -6.6,
-      "sma20Pct": 9.9,
-      "ext20Adr": 2.26,
-      "isFresh": false,
-      "emaStack": true,
-      "ppCount": 2,
-      "avgDollarVol": 20241416,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "ZANGER",
-        "SB4%",
-        "QMAG"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 84.2,
-      "alphaPts": -4,
-      "guiraoResistance": 15.87,
-      "pivotGapPct": -0.57,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": true,
-      "peadDoubleBeat": false,
-      "lastEpsSurprisePct": 81.82,
-      "lastRevenueSurprisePct": -1.09,
-      "positiveSurpriseStreak": 3,
-      "instNetChangePct": 2.125,
-      "udv20": 0.91,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "SEPN",
-      "company": "Septerna Inc",
-      "theme": "Healthcare",
-      "themeId": "health",
-      "layer": "Biotech",
-      "layerStatus": "lag",
-      "layerRank": 86,
-      "layerFlags": [
-        [
-          "spiky",
-          "Only 5 of the last 20 sessions at 80+ — a fresh spike, not established"
-        ],
-        [
-          "exiting",
-          "3 leaders cracked this week (were RS 90+, now below the 50-day or under RS 80): ABCL, IOVA, MRVI"
-        ],
-        [
-          "confirmed",
-          "Rank rising with 2 of 3 confirmations: money flowing in, new RS 90+ leaders"
-        ]
-      ],
-      "tier": "lead",
-      "price": 48.15,
-      "chg": 5.08512,
-      "volume": 459684,
-      "is9M": false,
-      "dollarMove": 2.33,
-      "fromOpen": 3.548387096774186,
-      "zvr": 1.23,
-      "cr": 97,
-      "rs": 94,
-      "eps": 12,
-      "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
-      "epsAccel": false,
-      "earningsDays": 65,
-      "earningsDisplay": "~2/6/2027",
-      "adr": 7.4,
-      "off52": -9.7,
-      "sma20Pct": 7.8,
-      "ext20Adr": 1.05,
-      "isFresh": true,
-      "emaStack": true,
-      "ppCount": 2,
-      "avgDollarVol": 20036275,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%",
-        "SB$"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 46.7,
-      "alphaPts": -4,
-      "guiraoResistance": 53.34,
-      "pivotGapPct": -9.73,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": false,
-      "peadDoubleBeat": false,
-      "lastEpsSurprisePct": -37.35,
-      "lastRevenueSurprisePct": -9.14,
-      "positiveSurpriseStreak": 0,
-      "instNetChangePct": -14.454,
-      "udv20": 1.46,
-      "insiderClusterBuy": false,
-      "shortFloat": 6.84,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "AME",
-      "company": "AMETEK, Inc.",
-      "theme": "Industrials",
-      "themeId": "industrials",
-      "layer": "Machinery",
-      "layerStatus": "emerg",
-      "layerRank": 78,
-      "layerFlags": [
-        [
-          "unconfirmed",
-          "Rank rising without volume/participation confirmation"
-        ]
-      ],
-      "tier": null,
-      "price": 242.89,
-      "chg": 2.88026,
-      "volume": 1921624,
-      "is9M": false,
-      "dollarMove": 6.8,
-      "fromOpen": 1.8385358797509355,
-      "zvr": 1.25,
-      "cr": 83,
-      "rs": 70,
-      "eps": 58,
-      "epsTip": "EPS Rating 58 — last qtr +15% · prior qtr +15% · 3-yr median +8%/yr",
-      "epsAccel": false,
-      "earningsDays": 59,
-      "earningsDisplay": "~1/31/2027",
-      "adr": 3,
-      "off52": -7,
-      "sma20Pct": 3.5,
-      "ext20Adr": 1.16,
-      "isFresh": true,
-      "emaStack": false,
-      "ppCount": 0,
-      "avgDollarVol": 373874261,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB$"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 53.8,
-      "alphaPts": 8,
-      "guiraoResistance": 254.48,
-      "pivotGapPct": -4.55,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": false,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 4.74,
-      "lastRevenueSurprisePct": 4.63,
-      "positiveSurpriseStreak": 19,
-      "instNetChangePct": null,
-      "udv20": 1.78,
-      "insiderClusterBuy": false,
-      "shortFloat": 1.19,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
       "ticker": "AMPL",
       "company": "Amplitude, Inc.",
       "theme": "Software",
@@ -3989,6 +3798,72 @@
       "positiveSurpriseStreak": 1,
       "instNetChangePct": null,
       "udv20": 1.26,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "VSTS",
+      "company": "Vestis Corporation",
+      "theme": "Industrials",
+      "themeId": "industrials",
+      "layer": "Rental + Leasing",
+      "layerStatus": "lead",
+      "layerRank": 94,
+      "layerFlags": [],
+      "tier": "lead",
+      "price": 15.78,
+      "chg": 8.00821,
+      "volume": 3248666,
+      "is9M": false,
+      "dollarMove": 1.17,
+      "fromOpen": 4.227212681638037,
+      "zvr": 2.58,
+      "cr": 93,
+      "rs": 96,
+      "eps": 80,
+      "epsTip": "EPS Rating 80 — last qtr +200% · prior qtr +110% · 3-yr median -120%/yr (incl. −20 for 2 down yr) · accelerating",
+      "epsAccel": true,
+      "earningsDays": -2,
+      "earningsDisplay": "12/1/2026",
+      "adr": 4.4,
+      "off52": -6.6,
+      "sma20Pct": 9.9,
+      "ext20Adr": 2.26,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 2,
+      "avgDollarVol": 20241416,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "ZANGER",
+        "SB4%",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 84.2,
+      "alphaPts": -4,
+      "guiraoResistance": 15.87,
+      "pivotGapPct": -0.57,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": true,
+      "peadDoubleBeat": false,
+      "lastEpsSurprisePct": 81.82,
+      "lastRevenueSurprisePct": -1.09,
+      "positiveSurpriseStreak": 3,
+      "instNetChangePct": 2.125,
+      "udv20": 0.91,
       "insiderClusterBuy": false,
       "shortFloat": null,
       "frameworkScore": null,
@@ -5418,6 +5293,149 @@
       "positiveSurpriseStreak": 1,
       "instNetChangePct": null,
       "udv20": 1.75,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": true,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "MANE",
+      "company": "Veradermics, Incorporated",
+      "theme": "Healthcare",
+      "themeId": "health",
+      "layer": "Biotech",
+      "layerStatus": "lag",
+      "layerRank": 86,
+      "layerFlags": [
+        [
+          "spiky",
+          "Only 5 of the last 20 sessions at 80+ — a fresh spike, not established"
+        ],
+        [
+          "exiting",
+          "3 leaders cracked this week (were RS 90+, now below the 50-day or under RS 80): ABCL, IOVA, MRVI"
+        ],
+        [
+          "confirmed",
+          "Rank rising with 2 of 3 confirmations: money flowing in, new RS 90+ leaders"
+        ]
+      ],
+      "tier": null,
+      "price": 136.49,
+      "chg": 4.01616,
+      "volume": 562624,
+      "is9M": false,
+      "dollarMove": 5.27,
+      "fromOpen": 3.700045585777234,
+      "zvr": 1.4,
+      "cr": 95,
+      "rs": 86,
+      "eps": 6,
+      "epsTip": "EPS Rating 6 — last qtr -100% · prior qtr -100% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
+      "epsAccel": false,
+      "earningsDays": 66,
+      "earningsDisplay": "~2/7/2027",
+      "adr": 6.2,
+      "off52": -12.9,
+      "sma20Pct": 2.6,
+      "ext20Adr": 0.42,
+      "isFresh": true,
+      "emaStack": false,
+      "ppCount": 0,
+      "avgDollarVol": 100206867,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB4%",
+        "SB$"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 48.6,
+      "alphaPts": 0,
+      "guiraoResistance": 156.63,
+      "pivotGapPct": -12.86,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": false,
+      "peadDoubleBeat": false,
+      "lastEpsSurprisePct": 11.07,
+      "lastRevenueSurprisePct": null,
+      "positiveSurpriseStreak": 2,
+      "instNetChangePct": null,
+      "udv20": 0.92,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "COMP",
+      "company": "Compass, Inc.",
+      "theme": "Real Estate",
+      "themeId": "realestate",
+      "layer": "RE Services",
+      "layerStatus": "lag",
+      "layerRank": 49,
+      "layerFlags": [],
+      "tier": null,
+      "price": 11.12,
+      "chg": 5.60304,
+      "volume": 17453028,
+      "is9M": true,
+      "dollarMove": 0.59,
+      "fromOpen": 4.60959548447788,
+      "zvr": 1.36,
+      "cr": 84,
+      "rs": 86,
+      "eps": 76,
+      "epsTip": "EPS Rating 76 — last qtr +129% · prior qtr +133% · 3-yr median -100%/yr",
+      "epsAccel": false,
+      "earningsDays": 61,
+      "earningsDisplay": "~2/2/2027",
+      "adr": 6.1,
+      "off52": -20.3,
+      "sma20Pct": 9.6,
+      "ext20Adr": 1.59,
+      "isFresh": true,
+      "emaStack": true,
+      "ppCount": 2,
+      "avgDollarVol": 169624033,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB4%",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 48.4,
+      "alphaPts": -4,
+      "guiraoResistance": 11.23,
+      "pivotGapPct": -0.98,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": true,
+      "peadDoubleBeat": false,
+      "lastEpsSurprisePct": 55.76,
+      "lastRevenueSurprisePct": -0.02,
+      "positiveSurpriseStreak": 3,
+      "instNetChangePct": null,
+      "udv20": 1.08,
       "insiderClusterBuy": false,
       "shortFloat": null,
       "frameworkScore": null,
