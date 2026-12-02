@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from "react";
 import {
+  CopyTickersBtn,
   Delta,
+  FlagButton,
   LAYER_SORT,
   LayerMembers,
   LayerTable,
@@ -12,8 +14,19 @@ import {
   statusColor,
   td,
   th,
+  useRvolProfiles,
+  useScanQuotes,
 } from "./core.jsx";
-import { computeDruckenmillerRoc2, smoothEmaSeries } from "./math.js";
+import {
+  computeDruckenmillerRoc2,
+  isOperatingEquity,
+  pinReason,
+  scoreAPlusSetup,
+  scoreZangerCandidate,
+  smoothEmaSeries,
+  stockThrust,
+} from "./math.js";
+import { resolveGroupScoreOpts } from "./oneilMath.js";
 import { getQuad } from "../utils.js";
 
 // ── Theme & Layer Rotation ───────────────────────────────────────────────
@@ -93,7 +106,7 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
   const [viewMode, setViewMode] = useState(() => {
     try {
       const saved = localStorage.getItem("tp-rot-view-mode");
-      if (saved === "strongest" || saved === "flow") return saved;
+      if (saved === "strongest" || saved === "stocks" || saved === "flow") return saved;
     } catch { /* ignore */ }
     return "strongest";
   });
@@ -125,6 +138,13 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
   const [themePick, setThemePick] = useState("");
   const [fullMetrics, setFullMetrics] = useState(false);
   const [layerSort, setLayerSort] = useState({ k: "rank", d: "desc" });
+
+  // Top Stocks in Top Layers state
+  const [stockPool, setStockPool] = useState("rs80"); // "rs80" | "lead" | "roc2"
+  const [perLayerCap, setPerLayerCap] = useState(3);  // 2 | 3 | 5
+  const [onlyFreshStocks, setOnlyFreshStocks] = useState(false);
+  const [stockSort, setStockSort] = useState({ k: "aplus", d: -1 });
+  const profiles = useRvolProfiles();
 
   // Rotating In / Out state
   const [measure, setMeasure] = useState(() => {
@@ -207,6 +227,157 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
       !cur || cur.k !== k ? { k, d: first } : cur.d === first ? { k, d: first === "asc" ? "desc" : "asc" } : { k: "rank", d: "desc" }
     );
   };
+
+  // ── Top Stocks in Top Layers (flat deduped list from strongest / leading / ROC² layers) ──
+  const topLayerSources = useMemo(() => {
+    const pool = (layers || []).filter((l) => {
+      if (theme && l.themeId !== theme) return false;
+      if (noHealth && isHealthcareItem({ theme: l.theme, themeId: l.themeId, layer: l.name })) return false;
+      return true;
+    });
+    if (stockPool === "lead") {
+      return [...pool]
+        .filter((l) => l.st === "lead")
+        .sort((a, b) => (b.now ?? 0) - (a.now ?? 0));
+    }
+    if (stockPool === "roc2") {
+      return pool
+        .map((l) => ({ l, d2: computeDruckenmillerRoc2(l) }))
+        .filter(({ d2 }) => d2 && d2.roc2 > 0 && d2.v1 > 0)
+        .sort((a, b) => b.d2.roc2 - a.d2.roc2 || (b.l.now ?? 0) - (a.l.now ?? 0))
+        .slice(0, 18)
+        .map(({ l }) => l);
+    }
+    // Default: rs80 — Layer RS >= 80 or Leading
+    return [...pool]
+      .filter((l) => (l.now ?? 0) >= 80 || l.st === "lead")
+      .sort((a, b) => (b.now ?? 0) - (a.now ?? 0));
+  }, [layers, theme, noHealth, stockPool]);
+
+  const topStockSeeds = useMemo(() => {
+    const seen = new Set();
+    const out = [];
+    for (const l of topLayerSources) {
+      const rawTks = members?.[l.key] || (l.holds || []).map((h) => h.t);
+      const eligible = rawTks
+        .map((t) => stockMap?.[t])
+        .filter((s) =>
+          s &&
+          s.ticker &&
+          isOperatingEquity(s) &&
+          !pinReason(s) &&
+          (s.avg_dollar_vol_raw ?? 0) >= 20e6 &&
+          s.above_50ma !== false &&
+          s.above_50ma !== 0 &&
+          (s.rs_rank ?? 0) >= 75
+        )
+        .sort((a, b) => (b.rs_rank ?? 0) - (a.rs_rank ?? 0) || (b.eps_rating ?? 0) - (a.eps_rating ?? 0));
+
+      let pickedCount = 0;
+      const d2 = computeDruckenmillerRoc2(l);
+      for (const s of eligible) {
+        if (pickedCount >= perLayerCap) break;
+        if (seen.has(s.ticker)) continue;
+        seen.add(s.ticker);
+        out.push({ ticker: s.ticker, s, layer: l, d2 });
+        pickedCount++;
+      }
+    }
+    return out;
+  }, [topLayerSources, members, stockMap, perLayerCap]);
+
+  const topStockTickers = useMemo(() => topStockSeeds.map((x) => x.ticker), [topStockSeeds]);
+  const { quotes: topQuotes, at: topQuotesAt } = useScanQuotes(topStockTickers, viewMode === "stocks");
+
+  const topStockRows = useMemo(() => {
+    if (viewMode !== "stocks") return [];
+    const scored = [];
+    const greenThemeCounts = new Map();
+    for (const { ticker, s, layer, d2 } of topStockSeeds) {
+      const q = topQuotes.get(ticker) || null;
+      const cand = scoreZangerCandidate({ s, q, layer, tier: null, profiles, unfiltered: true });
+      if (!cand) continue;
+      if ((cand.chg ?? 0) > 0 && cand.theme && cand.theme !== "—") {
+        greenThemeCounts.set(cand.theme, (greenThemeCounts.get(cand.theme) || 0) + 1);
+      }
+      scored.push({ cand, s, layer, d2 });
+    }
+
+    const rows = scored
+      .map(({ cand, s, layer, d2 }) => {
+        const clusterCount = cand.theme ? (greenThemeCounts.get(cand.theme) || 0) : 0;
+        const grpOpts = resolveGroupScoreOpts(cand.ticker, { stockMap, layerObj: layer });
+        const ap = scoreAPlusSetup(cand, { themeClusterCount: clusterCount, ...grpOpts });
+        const thrust = stockThrust(cand.chg, cand.zvr, cand.adr);
+        return {
+          ...cand,
+          grade: ap.grade,
+          aPlusScore: ap.score,
+          aPlusTip: ap.tip,
+          thrust,
+          layerRs: layer?.now ?? null,
+          layerSt: layer?.st || "lag",
+          roc2Obj: d2,
+          roc2Val: d2?.roc2 ?? null,
+          company: cand.company || s?.company || "",
+        };
+      })
+      .filter((r) => {
+        if (onlyFreshStocks && !r.isFresh) return false;
+        if (!normQuery) return true;
+        const hay = `${r.ticker} ${r.company} ${r.theme} ${r.layer}`.toLowerCase();
+        return hay.includes(normQuery);
+      });
+
+    const { k, d } = stockSort;
+    const getVal = (r) => {
+      if (k === "ticker") return r.ticker;
+      if (k === "layer") return `${r.theme} ${r.layer}`;
+      if (k === "layerRs") return r.layerRs;
+      if (k === "roc2") return r.roc2Val;
+      if (k === "aplus") return r.aPlusScore;
+      if (k === "thrust") return r.thrust;
+      if (k === "adr") return r.adr;
+      if (k === "chg") return r.chg;
+      if (k === "fromOpen") return r.fromOpen;
+      if (k === "zvr") return r.zvr;
+      if (k === "cr") return r.cr;
+      if (k === "rs") return r.rs;
+      if (k === "eps") return r.eps;
+      if (k === "off52") return r.off52;
+      return r.aPlusScore;
+    };
+    rows.sort((a, b) => {
+      const x = getVal(a), y = getVal(b);
+      if (x == null && y == null) return a.ticker.localeCompare(b.ticker);
+      if (x == null) return 1;
+      if (y == null) return -1;
+      if (typeof x === "string") return x.localeCompare(String(y)) * d;
+      return (x - y) * d || (b.layerRs ?? 0) - (a.layerRs ?? 0) || (b.rs ?? 0) - (a.rs ?? 0);
+    });
+    return rows;
+  }, [viewMode, topStockSeeds, topQuotes, profiles, stockMap, onlyFreshStocks, normQuery, stockSort]);
+
+  const clickStockSort = (k) => {
+    const firstDir = k === "ticker" || k === "layer" ? 1 : -1;
+    setStockSort((cur) => (cur.k === k ? { k, d: -cur.d } : { k, d: firstDir }));
+  };
+
+  const shStock = (k, label, align = "right", title) => (
+    <th
+      title={title}
+      onClick={() => clickStockSort(k)}
+      style={{
+        ...th(A, align),
+        cursor: "pointer",
+        userSelect: "none",
+        color: stockSort.k === k ? A.text : th(A).color,
+        whiteSpace: "nowrap",
+      }}
+    >
+      {label}{stockSort.k === k ? (stockSort.d > 0 ? " ▲" : " ▼") : ""}
+    </th>
+  );
 
   // ── Rotating In / Out items ──
   const allItems = useMemo(() => {
@@ -583,6 +754,23 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
           </button>
           <button
             type="button"
+            onClick={() => setMode("stocks")}
+            title="Top liquid leaders (>50d, $20M+, RS ≥ 75) pulled automatically from the strongest layers"
+            style={{
+              background: viewMode === "stocks" ? `${A.green}1e` : "transparent",
+              border: `1px solid ${viewMode === "stocks" ? A.green : "transparent"}`,
+              color: viewMode === "stocks" ? A.green : A.textDim,
+              borderRadius: 5,
+              padding: "3px 10px",
+              fontSize: 11.5,
+              fontWeight: viewMode === "stocks" ? 800 : 600,
+              cursor: "pointer",
+            }}
+          >
+            Top Stocks ({topStockSeeds.length})
+          </button>
+          <button
+            type="button"
             onClick={() => setMode("flow")}
             title="Side-by-side Rotating In / Out bars + Druckenmiller ROC² inflections"
             style={{
@@ -854,6 +1042,173 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
               )}
             </div>
           )}
+        </div>
+      ) : viewMode === "stocks" ? (
+        <div>
+          {/* Row 2 (Top Stocks): Layer pool + per-layer cap + Fresh + Copy Tickers */}
+          <div style={{ display: "flex", gap: 5, alignItems: "center", flexWrap: "wrap", marginBottom: 8 }}>
+            {[
+              ["rs80", "Layer RS ≥ 80", A.green, "Top liquid stocks from every layer with Layer RS ≥ 80 or Leading status"],
+              ["lead", "Leading Only", "#fbbf24", "Top liquid stocks strictly inside confirmed Leading layers"],
+              ["roc2", "Top ROC² Inflecting", "#c084fc", "Top liquid stocks inside the fastest accelerating / inflecting layers (Druckenmiller ROC² > 0)"],
+            ].map(([k, lbl, acc, tip]) => (
+              <Pill key={k} on={stockPool === k} accent={acc} onClick={() => setStockPool(k)} title={tip}>
+                {lbl}
+              </Pill>
+            ))}
+
+            <span aria-hidden="true" style={{ width: 1, height: 14, background: A.border, margin: "0 2px" }} />
+            {[2, 3, 5].map((cap) => (
+              <Pill
+                key={cap}
+                on={perLayerCap === cap}
+                onClick={() => setPerLayerCap(cap)}
+                title={`Take up to top ${cap} highest-RS liquid stocks per layer`}
+              >
+                Top {cap}/layer
+              </Pill>
+            ))}
+
+            <span aria-hidden="true" style={{ width: 1, height: 14, background: A.border, margin: "0 2px" }} />
+            <Pill
+              on={onlyFreshStocks}
+              accent={A.cyan || A.blue}
+              onClick={() => setOnlyFreshStocks((v) => !v)}
+              title="Only fresh setups near 20d SMA (not extended > 2× ADR)"
+            >
+              Fresh
+            </Pill>
+
+            <div style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 8 }}>
+              <span style={{ fontSize: 10.5, fontFamily: MONO, color: A.textMuted }}>
+                {topStockRows.length} stocks · {topLayerSources.length} layers{topQuotesAt ? " · live" : ""}
+              </span>
+              <CopyTickersBtn
+                tickers={topStockRows.map((r) => r.ticker)}
+                A={A}
+                label="Copy Tickers"
+                title="Copy visible Top Stocks in Top Layers for TradingView"
+              />
+            </div>
+          </div>
+
+          <div style={{ overflowX: "auto", maxHeight: 620, overflowY: "auto" }}>
+            {topStockRows.length === 0 ? (
+              <div style={{ fontSize: 11.5, color: A.textMuted, padding: "12px 4px" }}>No liquid leaders match the current layer pool &amp; filters.</div>
+            ) : (
+              <table style={{ width: "100%", borderCollapse: "collapse" }}>
+                <thead style={{ position: "sticky", top: 0, background: A.bgCard || A.bg, zIndex: 2 }}>
+                  <tr>
+                    {shStock("ticker", "Ticker", "left")}
+                    {shStock("layer", "Theme · Layer", "left")}
+                    {shStock("layerRs", "Lyr RS", "right", "Live Layer RS rank (0–100)")}
+                    {shStock("roc2", "ROC²", "right", "Druckenmiller 2nd Derivative on the stock's layer")}
+                    {shStock("aplus", "A+", "right", "Actionable-Now A+ Setup Grade (0–100)")}
+                    {shStock("thrust", "Thr", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
+                    {shStock("adr", "ADR")}
+                    {shStock("chg", "Chg%")}
+                    {shStock("fromOpen", "Opn%", "right", "Intraday gain/loss from today's open")}
+                    {shStock("zvr", "ZVR", "right", "Zanger Volume Ratio vs 10d intraday volume profile")}
+                    {shStock("cr", "CR", "right", "Closing Range")}
+                    {shStock("rs", "RS")}
+                    {shStock("eps", "EPS")}
+                    {shStock("off52", "52wH")}
+                  </tr>
+                </thead>
+                <tbody>
+                  {topStockRows.map((m) => {
+                    const isCharted = chartTicker === m.ticker;
+                    const gc = m.grade === "A+" ? A.green : m.grade === "A" ? (A.cyan || A.blue) : m.grade === "B" ? "#f59e0b" : A.textMuted;
+                    const lCol = statusColor(m.layerSt, A);
+                    const d2 = m.roc2Obj;
+                    const fmtP = (v) => (v == null ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(1)}%`);
+                    const pCol = (v) => (v == null ? A.textMuted : v >= 0 ? A.green : A.red);
+                    return (
+                      <tr
+                        key={m.ticker}
+                        data-nav={m.ticker}
+                        className={isCharted ? "tp-click-row tp-row-active" : "tp-click-row"}
+                        onClick={() => onTicker?.(m.ticker)}
+                        style={{
+                          cursor: "pointer",
+                          background: isCharted ? A.bgHover : "transparent",
+                          boxShadow: isCharted ? `inset 2px 0 0 ${A.green}` : "none",
+                        }}
+                      >
+                        <td style={{ ...td(A), whiteSpace: "nowrap" }}>
+                          <FlagButton t={m.ticker} A={A} />
+                          <span style={{ fontFamily: MONO, fontWeight: 800, color: A.text, marginLeft: 3 }}>{m.ticker}</span>
+                          {m.isBreakout && <span title={m.breakoutTypes?.join(" + ")} style={{ marginLeft: 3, fontSize: 10 }}>🔥</span>}
+                        </td>
+                        <td style={{ ...td(A), fontSize: 11, maxWidth: 210, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={`${m.theme} · ${m.layer}`}>
+                          <strong style={{ color: A.text }}>{m.layer}</strong>
+                          <span style={{ color: A.textMuted }}> · {m.theme}</span>
+                        </td>
+                        <td style={{ ...td(A, "right"), fontFamily: MONO, fontWeight: 800, color: lCol }}>
+                          {m.layerRs ?? "—"}
+                        </td>
+                        <td
+                          title={d2?.tip}
+                          style={{
+                            ...td(A, "right"),
+                            fontFamily: MONO,
+                            color: roc2Color(d2, A),
+                            fontWeight: d2 && (Math.abs(d2.roc2) >= 12 || d2.regime === "inflect" || d2.regime === "rollover") ? 700 : 500,
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          {d2 ? `${fmtRoc2(d2.roc2)}${d2.mark ? d2.mark : ""}` : "—"}
+                        </td>
+                        <td style={{ ...td(A, "right"), whiteSpace: "nowrap" }} title={m.aPlusTip}>
+                          <span
+                            style={{
+                              fontFamily: MONO,
+                              fontSize: 10,
+                              fontWeight: 800,
+                              padding: "1px 5px",
+                              borderRadius: 4,
+                              color: gc,
+                              background: `${gc}1a`,
+                              border: `1px solid ${gc}66`,
+                            }}
+                          >
+                            {m.grade} {m.aPlusScore}
+                          </span>
+                        </td>
+                        <td style={{ ...td(A, "right"), fontFamily: MONO, fontWeight: m.thrust != null && Math.abs(m.thrust) >= 1.5 ? 700 : 500, color: m.thrust == null ? A.textMuted : m.thrust > 0 ? A.green : A.red }}>
+                          {m.thrust != null ? `${m.thrust > 0 ? "+" : ""}${m.thrust.toFixed(1)}` : "—"}
+                        </td>
+                        <td style={{ ...td(A, "right"), fontFamily: MONO, color: (m.adr ?? 0) >= 4 ? (A.cyan || A.blue) : A.textDim }}>
+                          {m.adr != null ? `${m.adr.toFixed(1)}%` : "—"}
+                        </td>
+                        <td style={{ ...td(A, "right"), fontFamily: MONO, fontWeight: 700, color: pCol(m.chg) }}>
+                          {fmtP(m.chg)}
+                        </td>
+                        <td style={{ ...td(A, "right"), fontFamily: MONO, color: pCol(m.fromOpen) }}>
+                          {fmtP(m.fromOpen)}
+                        </td>
+                        <td style={{ ...td(A, "right"), fontFamily: MONO, color: (m.zvr ?? 0) >= 1.5 ? A.green : A.textDim, fontWeight: (m.zvr ?? 0) >= 1.8 ? 700 : 400 }}>
+                          {m.zvr != null ? `${m.zvr.toFixed(1)}x` : "—"}
+                        </td>
+                        <td style={{ ...td(A, "right"), fontFamily: MONO, color: (m.cr ?? 0) >= 75 ? A.green : (m.cr ?? 100) <= 35 ? A.red : A.textDim }}>
+                          {m.cr != null ? `${m.cr}%` : "—"}
+                        </td>
+                        <td style={{ ...td(A, "right"), fontFamily: MONO, fontWeight: 700, color: (m.rs ?? 0) >= 90 ? A.green : A.text }}>
+                          {m.rs ?? "—"}
+                        </td>
+                        <td style={{ ...td(A, "right"), fontFamily: MONO, color: A.textDim }}>
+                          {m.eps != null ? `${m.eps}${m.epsAccel ? "▲" : ""}` : "—"}
+                        </td>
+                        <td style={{ ...td(A, "right"), fontFamily: MONO, color: m.off52 != null && m.off52 >= -5 ? A.green : A.textMuted }}>
+                          {fmtP(m.off52)}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            )}
+          </div>
         </div>
       ) : (
         <div>
