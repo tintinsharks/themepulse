@@ -1599,3 +1599,56 @@ export function getEarningsBadge(s, now = new Date()) {
 
   return null;
 }
+
+// Druckenmiller 2nd Derivative (Rate of Change of Rate of Change) on Layer RS:
+//   v1   = now - w1           (this week's 1W RS velocity)
+//   v0   = w1 - w2            (prior week's 1W RS velocity; falls back to hist[-11] if w2 missing)
+//   roc2 = v1 - v0            (acceleration: positive = inflecting up / speeding up; negative = slowing / rolling over)
+export function computeDruckenmillerRoc2(layer) {
+  if (!layer) return null;
+  const now = typeof layer.now === "number" && Number.isFinite(layer.now) ? layer.now : null;
+  let w1 = typeof layer.w1 === "number" && Number.isFinite(layer.w1) ? layer.w1 : null;
+  let w2 = typeof layer.w2 === "number" && Number.isFinite(layer.w2) ? layer.w2 : null;
+  if ((w1 == null || w2 == null) && Array.isArray(layer.hist) && layer.hist.length >= 11) {
+    const clean = layer.hist.filter((v) => typeof v === "number" && Number.isFinite(v));
+    if (clean.length >= 11) {
+      if (w1 == null) w1 = clean[clean.length - 6];
+      if (w2 == null) w2 = clean[clean.length - 11];
+    }
+  }
+  if (now == null || w1 == null || w2 == null) return null;
+  const v1 = Math.round((now - w1) * 10) / 10;
+  const v0 = Math.round((w1 - w2) * 10) / 10;
+  const roc2 = Math.round((v1 - v0) * 10) / 10;
+  let regime = "flat";
+  let label = "Steady";
+  let mark = "";
+  if (v1 > 0 && v0 < 0) {
+    regime = "inflect";
+    label = "Inflecting Up";
+    mark = "↗";
+  } else if (v1 > 0 && roc2 > 0) {
+    regime = "accel";
+    label = "Accelerating";
+    mark = "▲";
+  } else if (v1 < 0 && v0 >= 0) {
+    regime = "rollover";
+    label = "Rolling Over";
+    mark = "↘";
+  } else if (v1 > 0 && roc2 < 0) {
+    regime = "decel";
+    label = "Decelerating";
+    mark = "·";
+  } else if (v1 <= 0 && roc2 > 0) {
+    regime = "bottoming";
+    label = "Falling Slower";
+    mark = "↗";
+  } else if (v1 < 0 && roc2 < 0) {
+    regime = "falling";
+    label = "Accelerating Down";
+    mark = "▼";
+  }
+  const s = (n) => `${n > 0 ? "+" : ""}${Number.isInteger(n) ? n : n.toFixed(1)}`;
+  const tip = `Druckenmiller 2nd Derivative (${label}): ROC² ${s(roc2)} · Prior wk ${s(v0)} (${Math.round(w2)}→${Math.round(w1)}) → This wk ${s(v1)} (${Math.round(w1)}→${Math.round(now)})`;
+  return { roc2, v1, v0, now, w1, w2, regime, label, mark, tip };
+}

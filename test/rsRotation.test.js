@@ -4,6 +4,7 @@ import {
   RS_W,
   rsScore,
   computeLayerDayFlow,
+  computeDruckenmillerRoc2,
   computeTiers,
   scoreZangerCandidate,
   scoreAPlusSetup,
@@ -217,4 +218,34 @@ test("smoothEmaSeries dampens single-day small-layer breadth whipsaw", () => {
   // Single-day EMA step should be far smaller than the raw 25-point swing
   assert.ok(Math.abs(sm[5] - sm[4]) < 10, `expected smoothed swing < 10 pts, got ${Math.abs(sm[5] - sm[4])}`);
   assert.ok(Math.abs(sm[6] - sm[5]) < 10, `expected smoothed swing < 10 pts, got ${Math.abs(sm[6] - sm[5])}`);
+});
+
+test("computeDruckenmillerRoc2 computes 2nd derivative (acceleration) and regime classifications", () => {
+  // Inflecting up: w2 62 -> w1 51 (-11) -> now 82 (+31) => ROC² = +42
+  const inflect = computeDruckenmillerRoc2({ now: 82, w1: 51, w2: 62 });
+  assert.equal(inflect.v0, -11);
+  assert.equal(inflect.v1, 31);
+  assert.equal(inflect.roc2, 42);
+  assert.equal(inflect.regime, "inflect");
+  assert.equal(inflect.mark, "↗");
+
+  // Accelerating: w2 38 -> w1 51 (+13) -> now 85 (+34) => ROC² = +21
+  const accel = computeDruckenmillerRoc2({ now: 85, w1: 51, w2: 38 });
+  assert.equal(accel.roc2, 21);
+  assert.equal(accel.regime, "accel");
+  assert.equal(accel.mark, "▲");
+
+  // Rolling over: w2 76 -> w1 83 (+7) -> now 52 (-31) => ROC² = -38
+  const rollover = computeDruckenmillerRoc2({ now: 52, w1: 83, w2: 76 });
+  assert.equal(rollover.roc2, -38);
+  assert.equal(rollover.regime, "rollover");
+  assert.equal(rollover.mark, "↘");
+
+  // Falling back to hist when w2 is omitted
+  const hist = [40, 41, 42, 43, 44, 50, 52, 55, 58, 60, 75];
+  const fromHist = computeDruckenmillerRoc2({ now: 75, hist });
+  assert.equal(fromHist.w2, 40);
+  assert.equal(fromHist.w1, 50);
+  assert.equal(fromHist.roc2, 15);
+  assert.equal(fromHist.regime, "accel");
 });

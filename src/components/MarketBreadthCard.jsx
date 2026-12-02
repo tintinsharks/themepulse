@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { STATUS, computeStageDistribution, estimateStageHistory, etClock, isHealthcareItem } from "../lead/math.js";
+import { STATUS, computeDruckenmillerRoc2, computeStageDistribution, estimateStageHistory, etClock, isHealthcareItem } from "../lead/math.js";
 import { LayerTable, MarketGate, Tabs, ThemeBoard } from "../lead/core.jsx";
 import { authFetch } from "../utils.js";
 import {
@@ -2269,6 +2269,7 @@ export default function MarketBreadthCard({
       if (themeSort === "hold") return (t.heldAvg ?? 0) * 1000 + (t.now ?? 0);
       if (themeSort === "today") return t.dayFlow?.today ?? null;
       if (themeSort === "thrust") return t.dayFlow?.thrust ?? null;
+      if (themeSort === "roc2") return computeDruckenmillerRoc2(t)?.roc2 ?? null;
       if (themeSort === "rvol") return t.dayFlow?.rvol ?? null;
       return t.now ?? 0;
     };
@@ -2463,7 +2464,7 @@ export default function MarketBreadthCard({
                   ["hold", "Holding Up", A.cyan, "Consistent RS ≥ 80 over last 20 sessions"],
                   ["today", "Today %", COLORS.blue, "Strongest median % move today"],
                   ["thrust", "Day Thrust", "#fbbf24", "Today's strength: median % × $Vol× × dollar-flow alignment (no mega-cap bias)"],
-                  ["rvol", "$Vol×", "#c084fc", "Biggest volume surge vs 20d avg $Vol today"],
+                  ["roc2", "ROC²", "#c084fc", "Druckenmiller 2nd Derivative: (now − w1) − (w1 − w2) — layers inflecting or accelerating fastest"],
                 ].map(([k, lbl, acc, tip]) => (
                   <button key={k} type="button" onClick={() => setThemeSort(k)} title={tip} style={sortPillStyle(themeSort === k, acc)}>
                     {lbl}
@@ -2542,7 +2543,7 @@ export default function MarketBreadthCard({
                   ["mbr", "Mbr RS", A.green, "Highest median member stock RS"],
                   ["today", "Today %", COLORS.blue, "Strongest median % move today"],
                   ["thrust", "Day Thrust", "#fbbf24", "Today's strength: median % × $Vol× × dollar-flow alignment (no mega-cap bias)"],
-                  ["rvol", "$Vol×", "#c084fc", "Biggest volume surge vs 20d avg $Vol today"],
+                  ["roc2", "ROC²", "#c084fc", "Druckenmiller 2nd Derivative: (now − w1) − (w1 − w2) — layers inflecting or accelerating fastest"],
                 ].map(([k, lbl, acc, tip]) => {
                   const active = k === "rank" ? (!layerSort || (layerSort.k === "rank" && layerSort.d === "desc")) : (layerSort?.k === k && layerSort?.d === "desc");
                   return (

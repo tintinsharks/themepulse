@@ -33,6 +33,7 @@ import {
   fmtDollarVol,
   getEarningsBadge,
   scoreAPlusSetup,
+  computeDruckenmillerRoc2,
   scoreZangerCandidate,
   stockThrust,
   zvrFor,
@@ -407,6 +408,7 @@ export const LAYER_SORT = {
   dvol: (l) => l.dayFlow?.dv,
   thrust: (l) => l.dayFlow?.thrust,
   rvol: (l) => l.dayFlow?.rvol,
+  roc2: (l) => computeDruckenmillerRoc2(l)?.roc2 ?? null,
   vol: (l) => (l.conf?.acc != null ? l.conf.acc - l.conf.dist : null),
   rs90: (l) => l.conf?.l90,
   held20: (l) => (l.held?.held == null ? null : l.held.held * 1000 + (l.now ?? 0)),
@@ -458,7 +460,7 @@ export function LayerTable({ rows: rowsIn, A, onTicker, chartTicker, stockMap, s
             {sh("today", "Today", "right", "Median move of the layer's members today + green/total breadth — live during the session (hourly), otherwise the last close")}
             {sh("dvol", "$Vol", "right", "Total daily dollar volume traded across the layer's members today")}
             {sh("thrust", "Day Thrust", "right", "Today's strength: median % move × pace-adjusted $Vol× × dollar-flow alignment — removes mega-cap bias while requiring broad move + real volume")}
-            {sh("rvol", "$Vol×", "right", "Today's layer $Vol ÷ 20-day average $Vol (pace-adjusted intraday) — spots thematic volume surges regardless of market cap", "tp-hide-sm")}
+            {sh("roc2", "ROC²", "right", "Druckenmiller 2nd Derivative (Rate of Change of Rate of Change): (now − w1) − (w1 − w2). Catches layers inflecting upward (↗) or accelerating (▲) early, and leaders rolling over (↘) before they break down.")}
             {showPeak && sh("peak", "Peak", "right")}
             {!compact && sh("spark", `${SPARK_N}d`, "left", `Rank change over ${SPARK_N} sessions`, "tp-hide-sm")}
             {!compact && sh("trend", "Trend", "right", "Rank change per session, least-squares over the last 5 sessions · sessions out of the last 10 the rank rose", "tp-hide-sm")}
@@ -525,9 +527,40 @@ export function LayerTable({ rows: rowsIn, A, onTicker, chartTicker, stockMap, s
                 <td style={{ ...td(A, "right"), color: df?.thrust == null ? A.textMuted : df.thrust > 0 ? A.green : df.thrust < 0 ? A.red : A.textMuted, fontWeight: df?.thrust != null && Math.abs(df.thrust) >= 5 ? 700 : 500, fontFamily: MONO, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
                   {df?.thrust != null ? `${df.thrust > 0 ? "+" : ""}${df.thrust.toFixed(1)}` : "—"}
                 </td>
-                <td className="tp-hide-sm" style={{ ...td(A, "right"), color: df?.rvol == null ? A.textMuted : df.rvol >= 2.0 ? "#fbbf24" : df.rvol >= 1.35 ? A.green : A.textDim, fontWeight: (df?.rvol ?? 0) >= 1.35 ? 700 : 400, fontFamily: MONO, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
-                  {df?.rvol != null ? `${df.rvol.toFixed(2)}×` : "—"}
-                </td>
+                {(() => {
+                  const d2 = computeDruckenmillerRoc2(l);
+                  if (!d2) {
+                    return <td style={{ ...td(A, "right"), color: A.textMuted, fontFamily: MONO }}>—</td>;
+                  }
+                  const valStr = `${d2.roc2 > 0 ? "+" : ""}${Number.isInteger(d2.roc2) ? d2.roc2 : d2.roc2.toFixed(1)}`;
+                  const col = d2.regime === "inflect"
+                    ? (A.cyan || "#38bdf8")
+                    : d2.regime === "accel"
+                      ? A.green
+                      : d2.regime === "rollover" || d2.regime === "falling"
+                        ? A.red
+                        : d2.regime === "decel"
+                          ? A.yellow
+                          : d2.regime === "bottoming"
+                            ? A.textDim
+                            : A.textMuted;
+                  const bold = Math.abs(d2.roc2) >= 12 || d2.regime === "inflect" || d2.regime === "rollover";
+                  return (
+                    <td
+                      title={d2.tip}
+                      style={{
+                        ...td(A, "right"),
+                        color: col,
+                        fontWeight: bold ? 700 : 500,
+                        fontFamily: MONO,
+                        fontVariantNumeric: "tabular-nums",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {valStr}{d2.mark ? <span style={{ fontSize: 9.5, marginLeft: 2, opacity: 0.9 }}>{d2.mark}</span> : null}
+                    </td>
+                  );
+                })()}
                 {showPeak && <td style={td(A, "right")}>{l.peak}</td>}
                 {!compact && <td className="tp-hide-sm" style={td(A)}><Spark vals={l.hist} color={c} A={A} /></td>}
                 {!compact && <td className="tp-hide-sm" style={{ ...td(A, "right"), whiteSpace: "nowrap" }}>
