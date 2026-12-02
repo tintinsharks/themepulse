@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-01-2225.json",
+  "latest": "zanger-2026-12-02-0602.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-02-0602",
+      "file": "zanger-2026-12-02-0602.json",
+      "date": "2026-12-02",
+      "et": "2026-12-02 06:02 ET",
+      "phase": "midday",
+      "label": "2026-12-02 06:02 ET · INTRADAY UPDATE",
+      "subject": "🔥 Zanger: 62 BO (AMPL, PCOR, KNTK +59) · 67 Movers | SPY +0.8% QQQ +1.8% — 06:02 ET",
+      "breakoutCount": 62,
+      "moverCount": 67,
+      "decision": "NO",
+      "score": 59
+    },
     {
       "id": "zanger-2026-12-01-2225",
       "file": "zanger-2026-12-01-2225.json",

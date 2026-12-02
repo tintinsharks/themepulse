@@ -1,17 +1,17 @@
 {
-  "id": "zanger-2026-12-01-2225",
-  "generatedAt": "2026-12-02T03:25:46.716Z",
+  "id": "zanger-2026-12-02-0602",
+  "generatedAt": "2026-12-02T11:02:04.919Z",
   "stamp": {
-    "date": "2026-12-01",
-    "hhmm": "2225",
-    "pretty": "2026-12-01 22:25 ET",
-    "hours": 22,
-    "minutes": 25,
-    "day": 2
+    "date": "2026-12-02",
+    "hhmm": "0602",
+    "pretty": "2026-12-02 06:02 ET",
+    "hours": 6,
+    "minutes": 2,
+    "day": 3
   },
   "clock": {
     "rth": false,
-    "today": "2026-12-01",
+    "today": "2026-12-02",
     "session": "2026-12-01"
   },
   "mode": "Live Intraday (688 quotes from https://themepulse.vercel.app)",
@@ -22,13 +22,13 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-01",
-  "subject": "🔥 Zanger: 62 BO (AMPL, PCOR, KNTK +59) · 67 Movers | SPY +0.8% QQQ +1.8% — 22:25 ET",
+  "subject": "🔥 Zanger: 62 BO (AMPL, PCOR, KNTK +59) · 67 Movers | SPY +0.8% QQQ +1.8% — 06:02 ET",
   "breakoutCount": 62,
   "moverCount": 67,
   "market": {
-    "decision": "CAUTION",
-    "score": 64,
-    "positionSize": "REDUCED",
+    "decision": "NO",
+    "score": 59,
+    "positionSize": "MINIMAL",
     "regime": "Chop",
     "indices": [
       {
@@ -67,55 +67,55 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 738.898,
-        "change": -0.15,
-        "changePct": -0.02
+        "price": 737.12,
+        "change": -1.93,
+        "changePct": -0.26
       },
       {
         "name": "Nasdaq 100",
-        "price": 669.21,
-        "change": -0.8,
-        "changePct": -0.12
+        "price": 662.75,
+        "change": -7.26,
+        "changePct": -1.08
       },
       {
         "name": "Russell 2000",
-        "price": 275.65,
-        "change": 0.13,
-        "changePct": 0.05
+        "price": 275.01,
+        "change": -0.51,
+        "changePct": -0.19
       },
       {
         "name": "Dow",
-        "price": 509.39,
-        "change": 0.23,
-        "changePct": 0.05
+        "price": 510.94,
+        "change": 1.78,
+        "changePct": 0.35
       },
       {
         "name": "Crude Oil",
-        "price": 86.61,
-        "change": 0.2,
-        "changePct": 0.23145
+        "price": 87.58,
+        "change": 1.17,
+        "changePct": 1.35401
       },
       {
         "name": "Gold",
-        "price": 3596.9,
-        "change": -30.8,
-        "changePct": -0.84902
+        "price": 3654.1,
+        "change": 26.4,
+        "changePct": 0.72773
       },
       {
         "name": "BTC/USD",
-        "price": 59676.58,
-        "change": 44.13,
-        "changePct": 0.07400333
+        "price": 59621.24,
+        "change": -11.21,
+        "changePct": -0.01879849
       }
     ],
     "vix": {
-      "price": 19.26,
-      "change": -12.3,
+      "price": 19.74,
+      "change": 2.49,
       "label": "Normal"
     },
     "tnx": {
       "price": 5.05,
-      "change": 2.64
+      "change": 2.66
     },
     "sectors": {
       "positive": 6,
@@ -171,14 +171,14 @@
       "label": "Clear"
     },
     "commentary": [
-      "Market Quality 64/100 (CAUTION · REDUCED size · Chop). Mixed/selective tape — stick to A+ leaders and reduced sizing.",
+      "Market Quality 59/100 (NO · MINIMAL size · Chop). Defensive tape — capital preservation mode; avoid forcing breakouts.",
       "Index action: SPY +0.84% (CR 82%) · QQQ +1.80% (CR 91%) · IWM +0.70% (CR 74%) · DIA +0.34% (CR 67%). QQQ leading vs DIA lagging. Buyers are in control near session highs.",
       "Breadth & rotation: 54% of liquid leaders green intraday (370↑ / 314↓); 6/11 sectors positive (leaders: XLK +2.3%, XLI +1.8%; laggards: XLV -1.4%, XLP -0.8%); 52% of stocks >50MA; Stockbee 4% movers 313↑ vs 132↓ (T2108 44.8%).",
-      "Tape & risk: VIX 19.26 (-12.3%) — normal volatility · 10Y yield 5.05% (+2.6%) · Breakout hold rate 54/62 (87%) · ⚠️ 8 RS 90+ leaders hit hard on volume."
+      "Tape & risk: VIX 19.74 (+2.5%) — normal volatility · 10Y yield 5.05% (+2.7%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 62 breakouts firing against a weak tape — demand top RS/CR and tight risk."
     ]
   },
   "delta": {
-    "hasPriorState": true,
+    "hasPriorState": false,
     "newBreakoutCount": 0,
     "fadedCount": 0,
     "fadedBreakouts": [],
@@ -1001,7 +1001,7 @@
           {
             "title": "Shark Beauty Launches Shark Jet",
             "source": "",
-            "date": "Today 07:30AM",
+            "date": "Dec-01-26 07:30AM",
             "url": "/news/428523/shark-beauty-launches-shark-jet"
           },
           {
@@ -1143,21 +1143,21 @@
         "rsl": false,
         "earningsDays": 21,
         "earningsDisplay": "~12/23/2026",
-        "topHeadline": "New Roundtrip Buenos Aires Voyage Highlights Holland America's 2028-2029 South America and Antarctica Season",
+        "topHeadline": "New Holland America Line Shore Excursions Go Beyond Sightseeing With Local-Led Tours and Extended Stays",
         "topHeadlineSource": null,
-        "topHeadlineUrl": "/news/426976/new-roundtrip-buenos-aires-voyage-highlights-holland-americas-2028-2029-south-america-and-antarctica-season",
+        "topHeadlineUrl": "/news/428956/new-holland-america-line-shore-excursions-go-beyond-sightseeing-with-local-led-tours-and-extended-stays",
         "headlines": [
+          {
+            "title": "New Holland America Line Shore Excursions Go Beyond Sightseeing With Local-Led Tours and Extended Stays",
+            "source": "",
+            "date": "Today 05:32AM",
+            "url": "/news/428956/new-holland-america-line-shore-excursions-go-beyond-sightseeing-with-local-led-tours-and-extended-stays"
+          },
           {
             "title": "New Roundtrip Buenos Aires Voyage Highlights Holland America's 2028-2029 South America and Antarctica Season",
             "source": "",
             "date": "Nov-24-26 12:30PM",
             "url": "/news/426976/new-roundtrip-buenos-aires-voyage-highlights-holland-americas-2028-2029-south-america-and-antarctica-season"
-          },
-          {
-            "title": "Holland America Line's 2028-2029 Asia Cruise Season Blooms with Cherry Blossoms and Five New Ports",
-            "source": "",
-            "date": "Nov-20-26 05:32AM",
-            "url": "/news/425660/holland-america-lines-2028-2029-asia-cruise-season-blooms-with-cherry-blossoms-and-five-new-ports"
           }
         ]
       },
@@ -1204,7 +1204,7 @@
           {
             "title": "U.S. News Unveils 2026 Best Leaders",
             "source": "",
-            "date": "Today 12:01AM",
+            "date": "Dec-01-26 12:01AM",
             "url": "/news/428190/us-news-unveils-2026-best-leaders"
           }
         ]
@@ -1367,7 +1367,7 @@
           {
             "title": "Exclusive: Zeta Global CEO on AI, sustaining growth and expanding beyond marketing",
             "source": "",
-            "date": "Today 10:28AM",
+            "date": "Dec-01-26 10:28AM",
             "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-zeta-global-ceo-ai-152819023.html"
           },
           {
@@ -1853,7 +1853,7 @@
             "ticker": "SN",
             "title": "Shark Beauty Launches Shark Jet",
             "source": "",
-            "date": "Today 07:30AM",
+            "date": "Dec-01-26 07:30AM",
             "url": "/news/428523/shark-beauty-launches-shark-jet"
           },
           {
@@ -1958,7 +1958,7 @@
             "ticker": "STGW",
             "title": "U.S. News Unveils 2026 Best Leaders",
             "source": "",
-            "date": "Today 12:01AM",
+            "date": "Dec-01-26 12:01AM",
             "url": "/news/428190/us-news-unveils-2026-best-leaders"
           },
           {
@@ -2058,7 +2058,7 @@
             "ticker": "ZETA",
             "title": "Exclusive: Zeta Global CEO on AI, sustaining growth and expanding beyond marketing",
             "source": "",
-            "date": "Today 10:28AM",
+            "date": "Dec-01-26 10:28AM",
             "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-zeta-global-ceo-ai-152819023.html"
           },
           {
@@ -2239,7 +2239,7 @@
             "ticker": "APG",
             "title": "APi Group to acquire G&N Holding, Expanding its Presence in Germany",
             "source": "",
-            "date": "Today 06:30AM",
+            "date": "Dec-01-26 06:30AM",
             "url": "/news/428364/api-group-to-acquire-gn-holding-expanding-its-presence-in-germany"
           },
           {
@@ -3355,60 +3355,32 @@
     ]
   },
   "headlines": {
+    "KNTK": [
+      {
+        "title": "Targa Resources to buy Kinetik in $13.3bn cash-and-stock deal",
+        "source": "",
+        "date": "Dec-01-26 05:27AM",
+        "url": "https://finance.yahoo.com/news/targa-resources-buy-kinetik-13-102729882.html"
+      },
+      {
+        "title": "Targa to Buy Kinetik for $13.3 Billion in Permian Gas Megadeal",
+        "source": "",
+        "date": "Nov-30-26 08:41PM",
+        "url": "https://finance.yahoo.com/energy/articles/targa-buy-kinetik-13-3-014100954.html"
+      },
+      {
+        "title": "Are ASH, KNTK, LIND Obtaining Fair Deals for their Shareholders?",
+        "source": "",
+        "date": "11:20AM",
+        "url": "/news/428015/are-ash-kntk-lind-obtaining-fair-deals-for-their-shareholders"
+      }
+    ],
     "AMPL": [
       {
         "title": "Amplitude to Present at Upcoming Investor Conferences",
         "source": "",
         "date": "Nov-30-26 08:00AM",
         "url": "/news/427957/amplitude-to-present-at-upcoming-investor-conferences"
-      }
-    ],
-    "BE": [
-      {
-        "title": "BE Stock Hits Over 1-Month High On SpaceX Deal Buzz  Ross Gerber Calls Bloom Critical To The AI Buildout",
-        "source": "",
-        "date": "Today 08:14PM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/stock-hits-over-1-month-011422486.html"
-      },
-      {
-        "title": "SpaceX Seeks Texas Air Permit for Fuel Cells to Power Planned Starbase Supercomputing Center",
-        "source": "",
-        "date": "04:08PM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/spacex-seeks-texas-air-permit-210840761.html"
-      },
-      {
-        "title": "SpaceX Order For Bloom Energy Systems Could Represent $14B In Revenues, Says Citi",
-        "source": "",
-        "date": "12:58PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-order-bloom-energy-systems-175850135.html"
-      }
-    ],
-    "CCL": [
-      {
-        "title": "New Roundtrip Buenos Aires Voyage Highlights Holland America's 2028-2029 South America and Antarctica Season",
-        "source": "",
-        "date": "Nov-24-26 12:30PM",
-        "url": "/news/426976/new-roundtrip-buenos-aires-voyage-highlights-holland-americas-2028-2029-south-america-and-antarctica-season"
-      },
-      {
-        "title": "Holland America Line's 2028-2029 Asia Cruise Season Blooms with Cherry Blossoms and Five New Ports",
-        "source": "",
-        "date": "Nov-20-26 05:32AM",
-        "url": "/news/425660/holland-america-lines-2028-2029-asia-cruise-season-blooms-with-cherry-blossoms-and-five-new-ports"
-      },
-      {
-        "title": "CARNIVAL CRUISE LINE UNVEILS THE NEXT WAVE OF VACATIONS FROM SEA TO SHORE, INCLUDING A NEW SHIP CLASS AND EXPANSION OF CELEBRATION KEY",
-        "source": "",
-        "date": "Nov-19-26 04:54PM",
-        "url": "/news/425595/carnival-cruise-line-unveils-the-next-wave-of-vacations-from-sea-to-shore-including-a-new-ship-class-and-expansion-of-celebration-key"
-      }
-    ],
-    "PRAX": [
-      {
-        "title": "Praxis Precision Medicines to Present Clinical and Preclinical Data from Epilepsy Portfolio at 2026 American Epilepsy Society (AES) Annual Meeting",
-        "source": "",
-        "date": "Nov-30-26 04:01PM",
-        "url": "/news/428058/praxis-precision-medicines-to-present-clinical-and-preclinical-data-from-epilepsy-portfolio-at-2026-american-epilepsy-society-aes-annual-meeting"
       }
     ],
     "SG": [
@@ -3435,7 +3407,7 @@
       {
         "title": "Exclusive: Zeta Global CEO on AI, sustaining growth and expanding beyond marketing",
         "source": "",
-        "date": "Today 10:28AM",
+        "date": "Dec-01-26 10:28AM",
         "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-zeta-global-ceo-ai-152819023.html"
       },
       {
@@ -3445,58 +3417,52 @@
         "url": "/news/427024/did-zeta-global-holdings-corp-insiders-breach-their-fiduciary-duties-to-shareholders"
       }
     ],
-    "KNTK": [
+    "PRAX": [
       {
-        "title": "Targa Resources to buy Kinetik in $13.3bn cash-and-stock deal",
+        "title": "Praxis Precision Medicines to Present Clinical and Preclinical Data from Epilepsy Portfolio at 2026 American Epilepsy Society (AES) Annual Meeting",
         "source": "",
-        "date": "Today 05:27AM",
-        "url": "https://finance.yahoo.com/news/targa-resources-buy-kinetik-13-102729882.html"
-      },
-      {
-        "title": "Targa to Buy Kinetik for $13.3 Billion in Permian Gas Megadeal",
-        "source": "",
-        "date": "Nov-30-26 08:41PM",
-        "url": "https://finance.yahoo.com/energy/articles/targa-buy-kinetik-13-3-014100954.html"
-      },
-      {
-        "title": "Are ASH, KNTK, LIND Obtaining Fair Deals for their Shareholders?",
-        "source": "",
-        "date": "11:20AM",
-        "url": "/news/428015/are-ash-kntk-lind-obtaining-fair-deals-for-their-shareholders"
+        "date": "Nov-30-26 04:01PM",
+        "url": "/news/428058/praxis-precision-medicines-to-present-clinical-and-preclinical-data-from-epilepsy-portfolio-at-2026-american-epilepsy-society-aes-annual-meeting"
       }
     ],
-    "APG": [
+    "CCL": [
       {
-        "title": "APi Group to acquire G&N Holding, Expanding its Presence in Germany",
+        "title": "New Holland America Line Shore Excursions Go Beyond Sightseeing With Local-Led Tours and Extended Stays",
         "source": "",
-        "date": "Today 06:30AM",
-        "url": "/news/428364/api-group-to-acquire-gn-holding-expanding-its-presence-in-germany"
+        "date": "Today 05:32AM",
+        "url": "/news/428956/new-holland-america-line-shore-excursions-go-beyond-sightseeing-with-local-led-tours-and-extended-stays"
       },
       {
-        "title": "APi Group Announces Closing of Previously Announced Financing Transaction",
+        "title": "New Roundtrip Buenos Aires Voyage Highlights Holland America's 2028-2029 South America and Antarctica Season",
         "source": "",
-        "date": "Nov-30-26 06:30AM",
-        "url": "/news/427799/api-group-announces-closing-of-previously-announced-financing-transaction"
+        "date": "Nov-24-26 12:30PM",
+        "url": "/news/426976/new-roundtrip-buenos-aires-voyage-highlights-holland-americas-2028-2029-south-america-and-antarctica-season"
+      },
+      {
+        "title": "Holland America Line's 2028-2029 Asia Cruise Season Blooms with Cherry Blossoms and Five New Ports",
+        "source": "",
+        "date": "Nov-20-26 05:32AM",
+        "url": "/news/425660/holland-america-lines-2028-2029-asia-cruise-season-blooms-with-cherry-blossoms-and-five-new-ports"
       }
     ],
-    "NCLH": [
+    "SN": [
       {
-        "title": "Norwegian Cruise Line Holdings Ltd. stock outperforms competitors on strong trading day",
+        "title": "Shark Beauty Launches Shark Jet",
         "source": "",
-        "date": "Today 04:30PM",
-        "url": "https://www.marketwatch.com/data-news/norwegian-cruise-line-holdings-ltd-stock-outperforms-competitors-on-strong-trading-day-afd335eb-b973b99b3243?mod=mw_FV"
+        "date": "Dec-01-26 07:30AM",
+        "url": "/news/428523/shark-beauty-launches-shark-jet"
       },
       {
-        "title": "Norwegian Cruise Line Holdings Ltd. stock underperforms Thursday when compared to competitors",
+        "title": "Home-builder stocks rally as Treasury rates fall and new-home sales are stronger than expected",
         "source": "",
-        "date": "Nov-19-26 04:30PM",
-        "url": "https://www.marketwatch.com/data-news/norwegian-cruise-line-holdings-ltd-stock-underperforms-thursday-when-compared-to-competitors-ba5532c1-2113ba991796?mod=mw_FV"
+        "date": "Nov-25-26 02:02PM",
+        "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-investors-inflation-data-pce-nvidia/card/home-builder-stocks-rally-as-treasury-rates-fall-and-new-home-sales-are-stronger-than-expected-hPnjGBWo9qUoAKdRsuEV?mod=mw_FV"
       },
       {
-        "title": "Oceania Cruises Unveils New Chef's Studio Aboard Oceania Marina",
+        "title": "SharkNinja Set to Join the S&P 500 Index",
         "source": "",
-        "date": "09:00AM",
-        "url": "/news/425270/oceania-cruises-unveils-new-chefs-studio-aboard-oceania-marina"
+        "date": "07:30AM",
+        "url": "/news/427327/sharkninja-set-to-join-the-sp-500-index"
       }
     ],
     "U": [
@@ -3511,28 +3477,62 @@
       {
         "title": "U.S. News Unveils 2026 Best Leaders",
         "source": "",
-        "date": "Today 12:01AM",
+        "date": "Dec-01-26 12:01AM",
         "url": "/news/428190/us-news-unveils-2026-best-leaders"
       }
     ],
-    "SN": [
+    "APG": [
       {
-        "title": "Shark Beauty Launches Shark Jet",
+        "title": "APi Group to acquire G&N Holding, Expanding its Presence in Germany",
         "source": "",
-        "date": "Today 07:30AM",
-        "url": "/news/428523/shark-beauty-launches-shark-jet"
+        "date": "Dec-01-26 06:30AM",
+        "url": "/news/428364/api-group-to-acquire-gn-holding-expanding-its-presence-in-germany"
       },
       {
-        "title": "Home-builder stocks rally as Treasury rates fall and new-home sales are stronger than expected",
+        "title": "APi Group Announces Closing of Previously Announced Financing Transaction",
         "source": "",
-        "date": "Nov-25-26 02:02PM",
-        "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-investors-inflation-data-pce-nvidia/card/home-builder-stocks-rally-as-treasury-rates-fall-and-new-home-sales-are-stronger-than-expected-hPnjGBWo9qUoAKdRsuEV?mod=mw_FV"
+        "date": "Nov-30-26 06:30AM",
+        "url": "/news/427799/api-group-announces-closing-of-previously-announced-financing-transaction"
+      }
+    ],
+    "BE": [
+      {
+        "title": "BE Stock Hits Over 1-Month High On SpaceX Deal Buzz  Ross Gerber Calls Bloom Critical To The AI Buildout",
+        "source": "",
+        "date": "Dec-01-26 08:14PM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/stock-hits-over-1-month-011422486.html"
       },
       {
-        "title": "SharkNinja Set to Join the S&P 500 Index",
+        "title": "SpaceX Seeks Texas Air Permit for Fuel Cells to Power Planned Starbase Supercomputing Center",
         "source": "",
-        "date": "07:30AM",
-        "url": "/news/427327/sharkninja-set-to-join-the-sp-500-index"
+        "date": "04:08PM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/spacex-seeks-texas-air-permit-210840761.html"
+      },
+      {
+        "title": "SpaceX Order For Bloom Energy Systems Could Represent $14B In Revenues, Says Citi",
+        "source": "",
+        "date": "12:58PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-order-bloom-energy-systems-175850135.html"
+      }
+    ],
+    "NCLH": [
+      {
+        "title": "Norwegian Cruise Line Holdings Ltd. stock outperforms competitors on strong trading day",
+        "source": "",
+        "date": "Dec-01-26 04:30PM",
+        "url": "https://www.marketwatch.com/data-news/norwegian-cruise-line-holdings-ltd-stock-outperforms-competitors-on-strong-trading-day-afd335eb-b973b99b3243?mod=mw_FV"
+      },
+      {
+        "title": "Norwegian Cruise Line Holdings Ltd. stock underperforms Thursday when compared to competitors",
+        "source": "",
+        "date": "Nov-19-26 04:30PM",
+        "url": "https://www.marketwatch.com/data-news/norwegian-cruise-line-holdings-ltd-stock-underperforms-thursday-when-compared-to-competitors-ba5532c1-2113ba991796?mod=mw_FV"
+      },
+      {
+        "title": "Oceania Cruises Unveils New Chef's Studio Aboard Oceania Marina",
+        "source": "",
+        "date": "09:00AM",
+        "url": "/news/425270/oceania-cruises-unveils-new-chefs-studio-aboard-oceania-marina"
       }
     ]
   },
