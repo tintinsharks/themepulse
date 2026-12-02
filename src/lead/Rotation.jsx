@@ -140,7 +140,7 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
   const [layerSort, setLayerSort] = useState({ k: "rank", d: "desc" });
 
   // Top Stocks in Top Layers state
-  const [stockPool, setStockPool] = useState("rs80"); // "rs80" | "lead" | "roc2"
+  const [stockPool, setStockPool] = useState("all"); // "all" | "rs80" | "lead" | "roc2" | "rs1d"
   const [perLayerCap, setPerLayerCap] = useState(3);  // 2 | 3 | 5
   const [onlyFreshStocks, setOnlyFreshStocks] = useState(false);
   const [stockSort, setStockSort] = useState({ k: "aplus", d: -1 });
@@ -266,10 +266,13 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
         .slice(0, 18)
         .map(({ l }) => l);
     }
-    // Default: rs80 — Layer RS >= 80 or Leading
-    return [...pool]
-      .filter((l) => (l.now ?? 0) >= 80 || l.st === "lead")
-      .sort((a, b) => (b.now ?? 0) - (a.now ?? 0));
+    if (stockPool === "rs80") {
+      return [...pool]
+        .filter((l) => (l.now ?? 0) >= 80 || l.st === "lead")
+        .sort((a, b) => (b.now ?? 0) - (a.now ?? 0));
+    }
+    // "all" — every ThemePulse layer ordered by live Layer RS 100→0
+    return [...pool].sort((a, b) => (b.now ?? 0) - (a.now ?? 0));
   }, [layers, theme, noHealth, stockPool]);
 
   const topStockSeeds = useMemo(() => {
@@ -1067,12 +1070,19 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
           {/* Row 2 (Top Stocks): Layer pool + per-layer cap + Fresh + Copy Tickers */}
           <div style={{ display: "flex", gap: 5, alignItems: "center", flexWrap: "wrap", marginBottom: 8 }}>
             {[
+              ["all", "All Layers", A.text, "No layer filter — top liquid leaders across all ThemePulse layers"],
               ["rs80", "Layer RS ≥ 80", A.green, "Top liquid stocks from every layer with Layer RS ≥ 80 or Leading status"],
               ["lead", "Leading Only", "#fbbf24", "Top liquid stocks strictly inside confirmed Leading layers"],
               ["roc2", "Top ROC² Inflecting", "#c084fc", "Top liquid stocks inside the fastest accelerating / inflecting layers (Druckenmiller ROC² > 0)"],
               ["rs1d", "RS Rank (1D)", "#38bdf8", "Top liquid stocks inside today's top 18 fastest-rising layers by 1-Day Layer RS gain (now − d1)"],
             ].map(([k, lbl, acc, tip]) => (
-              <Pill key={k} on={stockPool === k} accent={acc} onClick={() => setStockPool(k)} title={tip}>
+              <Pill
+                key={k}
+                on={stockPool === k}
+                accent={acc}
+                onClick={() => setStockPool(stockPool === k && k !== "all" ? "all" : k)}
+                title={tip}
+              >
                 {lbl}
               </Pill>
             ))}
