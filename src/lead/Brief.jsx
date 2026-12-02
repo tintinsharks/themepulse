@@ -1696,6 +1696,28 @@ function BriefPanel(props) {
 
       {subtab === "rotation" && (
         <div role="tabpanel" aria-label="Theme Rotation">
+          <Card
+            A={A}
+            title="Theme & Layer Rotation"
+            sub={rotDate
+              ? `All ${(props.layers || []).length} ThemePulse layers ranked 100→0 by live Layer RS & rotation flow · as of ${rotDate}`
+              : `All ${(props.layers || []).length} ThemePulse layers ranked 100→0 by live Layer RS & rotation flow`}
+          >
+            <RotationView
+              A={A}
+              layers={props.layers}
+              themes={props.themes}
+              dates={props.dates}
+              theme={props.theme}
+              lb={props.lb}
+              stockMap={props.stockMap}
+              members={props.members}
+              onTicker={props.onTicker}
+              chartTicker={props.chartTicker}
+              onLayer={props.onLayer}
+              onTheme={(id) => props.onTheme(id)}
+            />
+          </Card>
           <ChangesPanel
             A={A}
             layers={props.layers}
@@ -1707,24 +1729,6 @@ function BriefPanel(props) {
             onLayer={props.onLayer}
             onTheme={props.onTheme}
           />
-          <Card
-            A={A}
-            title="Theme & Layer Rotation"
-            sub={rotDate
-              ? `RS rank change by layer or theme · layers as of ${rotDate} · click bars to compare, double-click to open`
-              : "RS rank change by layer or theme · click bars to compare, double-click to open"}
-          >
-            <RotationView
-              A={A}
-              layers={props.layers}
-              themes={props.themes}
-              dates={props.dates}
-              theme={props.theme}
-              lb={props.lb}
-              onLayer={props.onLayer}
-              onTheme={(id) => props.onTheme(id)}
-            />
-          </Card>
         </div>
       )}
     </>

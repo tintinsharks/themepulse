@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { MONO, STATUS } from "./core.jsx";
+import { LayerMembers, LayerTable, MONO, STATUS, isHealthcareItem, statusColor } from "./core.jsx";
 import { smoothEmaSeries } from "./math.js";
 import { getQuad } from "../utils.js";
 
@@ -51,7 +51,86 @@ function computeQuad(rsWk, rsMth, now, m1) {
   return getQuad(now ?? 50, m1 ?? 50);
 }
 
-function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb }) {
+const LAYER_STATUS_TABS = [
+  ["all", "All"],
+  ["lead", "Leading"],
+  ["emerg", "Emerging"],
+  ["weak", "Weakening"],
+  ["brk", "Breaking Down"],
+];
+
+function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, stockMap = {}, members = null, onTicker, chartTicker }) {
+  const [viewMode, setViewMode] = useState(() => {
+    try {
+      const saved = localStorage.getItem("tp-rot-view-mode");
+      if (saved === "strongest" || saved === "flow") return saved;
+    } catch { /* ignore */ }
+    return "strongest";
+  });
+  const setMode = (m) => {
+    setViewMode(m);
+    try { localStorage.setItem("tp-rot-view-mode", m); } catch { /* ignore */ }
+  };
+
+  // Strongest Layers (All 161 ranked 100->0 by live Layer RS) state
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [themePick, setThemePick] = useState("");
+  const [layerQuery, setLayerQuery] = useState("");
+  const [noHealth, setNoHealth] = useState(() => {
+    try { return localStorage.getItem("tp-no-health") === "1"; } catch { return false; }
+  });
+  const toggleNoHealth = () => {
+    setNoHealth((prev) => {
+      const next = !prev;
+      try { localStorage.setItem("tp-no-health", next ? "1" : "0"); } catch { /* ignore */ }
+      return next;
+    });
+  };
+  const [layerSort, setLayerSort] = useState({ k: "rank", d: "desc" });
+  const [expandedLayerKey, setExpandedLayerKey] = useState(null);
+  const toggleInlineLayer = (l) => {
+    if (!l?.key) return;
+    setExpandedLayerKey((cur) => (cur === l.key ? null : l.key));
+  };
+
+  const baseLayers = useMemo(() => {
+    const list = (layers || []).filter((l) => {
+      if (theme && l.themeId !== theme) return false;
+      if (themePick && l.theme !== themePick) return false;
+      if (noHealth && isHealthcareItem({ theme: l.theme, themeId: l.themeId, layer: l.name })) return false;
+      return true;
+    });
+    return [...list].sort((a, b) => (b.now ?? -1) - (a.now ?? -1) || (b.stats?.rsMed ?? -1) - (a.stats?.rsMed ?? -1) || (a.name || "").localeCompare(b.name || ""));
+  }, [layers, theme, themePick, noHealth]);
+
+  const themeChoices = useMemo(() => {
+    const counts = new Map();
+    for (const l of layers || []) {
+      if (!l?.theme) continue;
+      counts.set(l.theme, (counts.get(l.theme) || 0) + 1);
+    }
+    return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  }, [layers]);
+
+  const statusCounts = useMemo(() => {
+    const c = { all: baseLayers.length, lead: 0, emerg: 0, weak: 0, brk: 0 };
+    for (const l of baseLayers) {
+      if (c[l.st] != null) c[l.st]++;
+    }
+    return c;
+  }, [baseLayers]);
+
+  const strongestRows = useMemo(() => {
+    const q = layerQuery.trim().toLowerCase();
+    return baseLayers.filter((l) => {
+      if (statusFilter !== "all" && l.st !== statusFilter) return false;
+      if (!q) return true;
+      const tks = members?.[l.key] || (l.holds || []).map((h) => h.t);
+      const hay = `${l.name || ""} ${l.theme || ""} ${tks.join(" ")}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }, [baseLayers, statusFilter, layerQuery, members]);
+
   // Default to smoothed 5-session EMA % above 50-day breadth so small layers
   // don't whipsaw daily bars while still showing real participation thrusts.
   const [measure, setMeasure] = useState(() => {
@@ -220,6 +299,8 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb })
     const w = (Math.abs(x.d) / maxAbs) * 50;
     const up = x.d > 0;
     const onLine = lineKeys.includes(x.key);
+    const isLayerRow = group === "layers" && Boolean(x.ref?.key);
+    const isExpanded = isLayerRow && expandedLayerKey === x.ref.key;
     const qm = QUAD_META[x.quad] || QUAD_META.WEAK;
     const qc = quadColor(x.quad, A);
     const velTip = `RS Vel: 1D ${fmtSigned(x.rsDay)}% · 1W ${fmtSigned(x.rsWk)}% · 1M ${fmtSigned(x.rsMth)}%`;
@@ -229,10 +310,10 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb })
       x.streak > 0 ? `Streak ${x.streak}d` : null,
     ].filter(Boolean).join(" · ");
     return (
+      <div key={x.key}>
       <div
-        key={x.key}
-        title={`${x.name} · ${x.sub} — ${qm.label} quadrant · ${what} ${Math.round(x.base)}${unit} → ${Math.round(x.now)}${unit} (${up ? "+" : ""}${Math.round(x.d)}) over ${periodLabel} · ${STATUS[x.st]?.label || ""}\n${velTip}${metaTip ? `\n${metaTip}` : ""}\nClick: add to / remove from the line chart · double-click: open`}
-        onClick={() => toggle(x.key)}
+        title={`${x.name} · ${x.sub} — ${qm.label} quadrant · ${what} ${Math.round(x.base)}${unit} → ${Math.round(x.now)}${unit} (${up ? "+" : ""}${Math.round(x.d)}) over ${periodLabel} · ${STATUS[x.st]?.label || ""}\n${velTip}${metaTip ? `\n${metaTip}` : ""}\n${isLayerRow ? "Click: expand tickers below · click bar: toggle on line chart" : "Click: add to / remove from the line chart · double-click: open"}`}
+        onClick={() => (isLayerRow ? toggleInlineLayer(x.ref) : toggle(x.key))}
         onDoubleClick={() => open(x)}
         style={{
           display: "grid",
@@ -241,11 +322,16 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb })
           gap: 8,
           padding: "2px 0",
           cursor: "pointer",
-          background: onLine ? A.bgHover : "transparent",
+          background: isExpanded || onLine ? A.bgHover : "transparent",
           borderRadius: 3,
         }}
       >
         <div style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: 11, color: A.text, display: "flex", alignItems: "center", gap: 4 }}>
+          {isLayerRow && (
+            <span style={{ color: isExpanded ? statusColor(x.st, A) : A.textMuted, fontSize: 10, fontFamily: MONO, flexShrink: 0 }}>
+              {isExpanded ? "▾" : "▸"}
+            </span>
+          )}
           {onLine && <span style={{ display: "inline-block", width: 7, height: 7, borderRadius: 2, flexShrink: 0, background: hues[lineKeys.indexOf(x.key)] }} />}
           <span
             title={qm.hint}
@@ -276,7 +362,11 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb })
             </span>
           )}
         </div>
-        <div style={{ position: "relative", height: 14 }}>
+        <div
+          onClick={isLayerRow ? (e) => { e.stopPropagation(); toggle(x.key); } : undefined}
+          title={isLayerRow ? "Click bar to toggle on history line chart" : undefined}
+          style={{ position: "relative", height: 14 }}
+        >
           <div style={{ position: "absolute", left: "50%", top: -2, bottom: -2, width: 1, background: A.border }} />
           <div
             style={{
@@ -323,6 +413,31 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb })
           <span style={{ color: A.textMuted }}>→{Math.round(x.now)}{unit}</span>
         </div>
       </div>
+      {isExpanded && (
+        <div
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            margin: "4px 0 8px",
+            padding: "8px 10px 10px 12px",
+            background: A.bg,
+            border: `1px solid ${A.border}`,
+            borderLeft: `3px solid ${statusColor(x.st, A)}`,
+            borderRadius: 6,
+          }}
+        >
+          <LayerMembers
+            A={A}
+            layer={x.ref}
+            tickers={members?.[x.ref.key] || (x.ref.holds || []).map((h) => h.t)}
+            stockMap={stockMap}
+            onTicker={onTicker}
+            chartTicker={chartTicker}
+            maxHeight={320}
+            onClose={() => setExpandedLayerKey(null)}
+          />
+        </div>
+      )}
+      </div>
     );
   };
 
@@ -341,6 +456,118 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb })
 
   return (
     <div>
+      {/* Top view switcher: Strongest Layers (100->0 live Layer RS) vs Rotating In / Out */}
+      <div style={{ display: "flex", gap: 6, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", marginBottom: 10, paddingBottom: 8, borderBottom: `1px solid ${A.border}` }}>
+        <div style={{ display: "inline-flex", gap: 5, alignItems: "center", flexWrap: "wrap" }}>
+          <Pill
+            on={viewMode === "strongest"}
+            accent="#fbbf24"
+            onClick={() => setMode("strongest")}
+            title={`All ${(layers || []).length} ThemePulse layers ranked 100→0 by live Layer RS`}
+          >
+            Strongest Layers ({(layers || []).length})
+          </Pill>
+          <Pill
+            on={viewMode === "flow"}
+            accent={A.cyan || A.blue}
+            onClick={() => setMode("flow")}
+            title="Diverging 1D / 1W / 1M breadth & RS rank rotation bars + 20-session history chart"
+          >
+            Rotating In / Out
+          </Pill>
+        </div>
+        <span style={{ fontSize: 10.5, color: A.textMuted }}>
+          {viewMode === "strongest"
+            ? `All ${(layers || []).length} ThemePulse layers ranked 100→0 by live Layer RS · click any layer to expand its tickers`
+            : "Click a layer row to expand its tickers · click a bar to compare on the chart"}
+        </span>
+      </div>
+
+      {viewMode === "strongest" ? (
+        <div>
+          <div style={{ display: "flex", gap: 5, alignItems: "center", flexWrap: "wrap", marginBottom: 8 }}>
+            {LAYER_STATUS_TABS.map(([k, lbl]) => {
+              const acc = k === "all" ? A.text : statusColor(k, A);
+              return (
+                <Pill
+                  key={k}
+                  on={statusFilter === k}
+                  accent={acc}
+                  onClick={() => setStatusFilter(k)}
+                  title={k === "all" ? "Show all layers ranked 100→0 by live Layer RS" : STATUS[k]?.hint}
+                >
+                  {lbl} {statusCounts[k] ?? 0}
+                </Pill>
+              );
+            })}
+            <Pill
+              on={noHealth}
+              accent="#f472b6"
+              onClick={toggleNoHealth}
+              title="Hide Healthcare layers (Biotech, Pharma, MedTech, Providers)"
+            >
+              No Health
+            </Pill>
+            {!theme && themeChoices.length > 0 && (
+              <select
+                aria-label="Filter by theme"
+                value={themePick}
+                onChange={(e) => setThemePick(e.target.value)}
+                style={{
+                  background: A.bg,
+                  color: themePick ? A.text : A.textDim,
+                  border: `1px solid ${themePick ? (A.cyan || A.border) : A.border}`,
+                  borderRadius: 4,
+                  padding: "2px 6px",
+                  fontSize: 11,
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                <option value="">All Themes ({themeChoices.length})</option>
+                {themeChoices.map(([tName, cnt]) => (
+                  <option key={tName} value={tName}>{tName} ({cnt})</option>
+                ))}
+              </select>
+            )}
+            <input
+              type="search"
+              value={layerQuery}
+              onChange={(e) => setLayerQuery(e.target.value)}
+              placeholder="Search layer, theme, or ticker…"
+              aria-label="Search layer, theme, or ticker"
+              style={{
+                marginLeft: "auto",
+                minWidth: 185,
+                background: A.bg,
+                color: A.text,
+                border: `1px solid ${A.border}`,
+                borderRadius: 4,
+                padding: "3px 8px",
+                fontSize: 11,
+                fontFamily: MONO,
+                outline: "none",
+              }}
+            />
+          </div>
+          <LayerTable
+            rows={strongestRows}
+            A={A}
+            onTicker={onTicker}
+            chartTicker={chartTicker}
+            stockMap={stockMap}
+            showPeak={statusFilter === "weak" || statusFilter === "brk"}
+            members={members}
+            expanded={expandedLayerKey}
+            onToggle={toggleInlineLayer}
+            sort={layerSort}
+            onSort={setLayerSort}
+            inlineExpand
+            maxHeight={expandedLayerKey ? 720 : 620}
+          />
+        </div>
+      ) : (
+      <>
       <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap", marginBottom: 6 }}>
         <span style={{ fontSize: 10, color: A.textMuted }}>Measure</span>
         {[
@@ -492,6 +719,8 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb })
             </div>
           )}
         </div>
+      )}
+      </>
       )}
     </div>
   );
