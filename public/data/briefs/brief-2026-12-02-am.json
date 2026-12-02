@@ -1,0 +1,1113 @@
+{
+  "id": "brief-2026-12-02-am",
+  "date": "2026-12-02",
+  "session": "am",
+  "label": "Premarket Brief — Wed, Dec 2, 2026 (6:29 AM PT / 9:29 AM ET)",
+  "headline": "SPY ($738.84, -0.03%) & QQQ ($666.05, -0.61%) Hold Above 200d SMAs as VIX Stays Sub-20 (19.26) & Nov ADP Payrolls Print +76K; GTLB Soars +24.22% PM ($59.09, $65 Cantor PT), ASAN Jumps +7.01% PM ($10.30) & BOX Tests $47.58 52W High ($47.50, +4.01%); OKTA Rebounds From $187 to $203.56 (-1.32% PM) on Baird $245 & BTIG $228 PT Hikes; CBRL Crushes Q1 EPS ($0.60 vs -$0.03 Est) & Lifts FY27 EBITDA Guide, Boosting BLMN (+2.85% PM to $11.56); ANET ($192.50), VRT ($198.75) & APH ($82.88) Offer Exact Pivot Retests While XERS ($18.80), TGTX ($68.95), COGT ($38.96) & VERA ($35.61) Lead Biotech",
+  "regime": {
+    "posture": "Confirmed Uptrend (75%–90% Target Equity Exposure — SPY & QQQ Hold Above 200d SMAs; 19 Leading vs. 9 Breaking Down Layers; Buy Pivot Retests, Do Not Chase Extended Hardware)",
+    "spy": {
+      "price": 738.84,
+      "chgPct": -0.03,
+      "priorClose": 739.05,
+      "pmHigh": 740.71,
+      "pmLow": 736.62,
+      "volume": "240.1K PM",
+      "vs21d": "+2.99% above 21d EMA ($717.40)",
+      "vs50d": "+4.28% above 50d SMA ($708.50)",
+      "vs200d": "+0.75% ABOVE 200d SMA ($733.34)",
+      "status": "Confirmed Uptrend — Consolidating tightly after Tuesday's 89% CR breakout above 200d SMA"
+    },
+    "qqq": {
+      "price": 666.05,
+      "chgPct": -0.61,
+      "priorClose": 670.12,
+      "pmHigh": 667.96,
+      "pmLow": 662.17,
+      "volume": "1.63M PM",
+      "vs21d": "+3.94% above 21d EMA ($640.80)",
+      "vs50d": "+4.97% above 50d SMA ($634.50)",
+      "vs200d": "+0.44% ABOVE 200d SMA ($663.10)",
+      "status": "Confirmed Uptrend — Reclaimed $663.10 200d SMA (+$3.88 off $662.17 PM low) despite NVDA DOJ witness subpoena & CRDO/MRVL/MDB earnings dips"
+    },
+    "iwm": {
+      "price": 275.38,
+      "chgPct": -0.05,
+      "priorClose": 275.52,
+      "pmHigh": 275.94,
+      "pmLow": 274.9,
+      "volume": "72.7K PM",
+      "vs21d": "+3.02% above 21d EMA ($267.30)",
+      "vs50d": "+4.07% above 50d SMA ($264.60)",
+      "status": "Constructive — Holding near flat on cooling ADP payrolls (+76K vs +80K est)"
+    },
+    "breadthGate": "19 Leading vs. 9 Breaking Down (+10 net spread) — Zero distribution days added; leadership rotating toward DevSecOps/Cloud Content Software (GTLB, BOX, ASAN, APPN), Commercial Biotech (COGT, VERA, XERS, TGTX, CDNA), and Stage 2 AI Networking/Cooling pivot retests (ANET, VRT, APH)"
+  },
+  "macroTape": {
+    "vix": {
+      "value": 19.26,
+      "chgPct": 0,
+      "open": 19.86,
+      "high": 19.93,
+      "low": 19.01,
+      "note": "Holding sub-20 (19.26, Low 19.01) after Tuesday's -12.16% collapse, supporting growth breakout follow-through"
+    },
+    "us10y": {
+      "value": "5.06%",
+      "chgBps": "+3 bps",
+      "note": "Holding near 5.06% after Nov ADP Private Payrolls printed +76,000 (vs +80,000 est; base pay +3.3% YoY, gross pay +4.8% YoY; Services +73K, Mfg -5K)"
+    },
+    "wti": {
+      "value": 86,
+      "chgPct": 4.43,
+      "note": "Surged to ~$86.00/bbl (Brent ~$95-$96) on Strait of Hormuz tanker attacks and Russian refinery strikes ahead of weekly EIA inventory data"
+    },
+    "dxy": {
+      "value": 104.6,
+      "chgPct": 0.14,
+      "note": "Hovering near 20-month highs (104.60) on elevated 5.06% 10Y yields and Dec Fed rate-hike pricing"
+    }
+  },
+  "breakouts": [
+    {
+      "ticker": "GTLB",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 59.09,
+      "chgPct": 24.22,
+      "zvr": 5.4,
+      "thrust": 130.8,
+      "cr": 88,
+      "rs": 84,
+      "layer": "DevSecOps & AI Coding",
+      "note": "Tracker Row 40 (Grade A-): Gapping +24.22% PM to $59.09 (PM High $61.29, 550K vol) above $58.01 52W high pivot on Q3 beat (+56% Net ARR) & Cantor $65 PT."
+    },
+    {
+      "ticker": "CBRS",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 114.25,
+      "chgPct": -2.16,
+      "zvr": 8.7,
+      "thrust": 150.4,
+      "cr": 28,
+      "rs": 86,
+      "layer": "AI Accelerators & Custom Silicon",
+      "note": "Digesting -2.16% PM at $114.25 (312.7K PM vol) after Tuesday's +17.29% (8.7x ZVR) spike to $128.17."
+    },
+    {
+      "ticker": "BE",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "9M"
+      ],
+      "price": 218.98,
+      "chgPct": -3.62,
+      "zvr": 7.4,
+      "thrust": 138,
+      "cr": 83,
+      "rs": 94,
+      "layer": "Data Center Fuel Cells",
+      "note": "Pulling back -3.62% PM to $218.98 (1.30M PM vol) after Tuesday's +18.65% climax surge to $228.31 (+21.4% above $188 pivot)."
+    },
+    {
+      "ticker": "COHR",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 257,
+      "chgPct": -3.33,
+      "zvr": 6,
+      "thrust": 57.4,
+      "cr": 79,
+      "rs": 91,
+      "layer": "Optical Interconnects",
+      "note": "Tracker Row 31 ($242.64 entry): Digesting -3.33% PM at $257.00 (+5.92% vs entry, +10.78% above $232.00 pivot) on sympathy with MRVL/CRDO."
+    },
+    {
+      "ticker": "DELL",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 341,
+      "chgPct": -3.4,
+      "zvr": 4.8,
+      "thrust": 33.9,
+      "cr": 90,
+      "rs": 84,
+      "layer": "AI Enterprise Servers",
+      "note": "Tracker Row 28 ($297.06 entry): Digesting -3.40% PM at $341.00 (+14.79% vs entry) after Tuesday's +7.06% surge to $353.50 on Dell AI Data Platform."
+    },
+    {
+      "ticker": "MU",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "9M"
+      ],
+      "price": 716.65,
+      "chgPct": -2.04,
+      "zvr": 5.2,
+      "thrust": 30.9,
+      "cr": 87,
+      "rs": 80,
+      "layer": "HBM3e & AI Memory",
+      "note": "Tracker Row 30 ($646.95 entry): Trading at $716.65 (-2.04% PM, +10.77% vs entry) ahead of Dec 9 activation of its $35.16B share buyback authorization."
+    },
+    {
+      "ticker": "SNDK",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "9M"
+      ],
+      "price": 89.02,
+      "chgPct": -5.17,
+      "zvr": 6.8,
+      "thrust": 30.6,
+      "cr": 96,
+      "rs": 88,
+      "layer": "NAND Flash & Enterprise SSD",
+      "note": "Tracker Row 32 ($89.83 entry): Pulling back -5.17% PM to $89.02 (+3.03% above $86.40 pivot, inside 5% buy zone!) ahead of today's 12:15 PM ET UBS AI Conference presentation."
+    },
+    {
+      "ticker": "VRT",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 198.75,
+      "chgPct": -1.92,
+      "zvr": 3.6,
+      "thrust": 29.3,
+      "cr": 89,
+      "rs": 92,
+      "layer": "AI Power & Liquid Cooling",
+      "note": "Tracker Row 37 (Grade A): Retesting $198.75 (-1.92% PM, +0.38% above $198.00 flat-base pivot); named Zacks Rank #1 Strong Buy Top Growth Stock today."
+    },
+    {
+      "ticker": "ANET",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 192.5,
+      "chgPct": -1.64,
+      "zvr": 3.8,
+      "thrust": 28,
+      "cr": 89,
+      "rs": 94,
+      "layer": "AI Ethernet & Cloud Switching",
+      "note": "Tracker Row 36 (Grade A+): Retesting its exact $192.50 Stage 2 cup-with-handle pivot (-1.64% PM from $195.71) on light 57.1K premarket volume."
+    },
+    {
+      "ticker": "APH",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "QMAG",
+        "9M"
+      ],
+      "price": 82.88,
+      "chgPct": -1.12,
+      "zvr": 3.5,
+      "thrust": 20,
+      "cr": 77,
+      "rs": 93,
+      "layer": "High-Speed Interconnects",
+      "note": "Tracker Row 38 (Grade A): Retesting $82.88 (-1.12% PM, +0.46% above $82.50 flat-base pivot) on light 25.1K premarket volume."
+    },
+    {
+      "ticker": "BOX",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "QMAG"
+      ],
+      "price": 47.5,
+      "chgPct": 4.01,
+      "zvr": 2.8,
+      "thrust": 11.2,
+      "cr": 97,
+      "rs": 88,
+      "layer": "Enterprise Cloud Content",
+      "note": "Grade A- Setup: Up +4.01% PM to $47.50 (PM High $47.75, clearing $47.58 52W high pivot) on Q3 beat ($333M rev, $0.44 EPS vs $0.39 est) & full-year raise."
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "COGT",
+      "price": 38.96,
+      "chgPct": 0.46,
+      "zvr": 3.1,
+      "cr": 81,
+      "rs": 95,
+      "alerts": [
+        "VOL SURGE"
+      ],
+      "note": "#1 Live Tracker Winner (Row 21, $33.01 entry): Up +0.46% PM to $38.96 (+18.02% vs entry, 65c from +20% O'Neil target $39.61) on HC Wainwright $68 PT."
+    },
+    {
+      "list": "PORT",
+      "ticker": "DELL",
+      "price": 341,
+      "chgPct": -3.4,
+      "zvr": 4.8,
+      "cr": 90,
+      "rs": 84,
+      "alerts": [
+        "DOWN ≥3%"
+      ],
+      "note": "#2 Live Tracker Winner (Row 28, $297.06 entry): Digesting -3.40% PM at $341.00 (+14.79% vs entry) on NVDA DOJ headline; hold core above 10d EMA ($328)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "CDNA",
+      "price": 78.4,
+      "chgPct": -0.82,
+      "zvr": 2.2,
+      "cr": 8,
+      "rs": 99,
+      "alerts": [
+        "VOL SURGE"
+      ],
+      "note": "#3 Live Tracker Winner (Row 4, $70.00 entry): Trading at $78.40 (-0.82% PM, +12.00% vs entry) ahead of Friday's 10D target window."
+    },
+    {
+      "list": "PORT",
+      "ticker": "BLMN",
+      "price": 11.56,
+      "chgPct": 2.85,
+      "zvr": 1.4,
+      "cr": 35,
+      "rs": 88,
+      "alerts": [
+        "BO"
+      ],
+      "note": "#4 Live Tracker Winner (Row 18, $10.35 entry): Surging +2.85% PM to $11.56 (PM High $11.72, +11.69% vs entry) in sympathy with CBRL's Q1 earnings beat!"
+    },
+    {
+      "list": "PORT",
+      "ticker": "MU",
+      "price": 716.65,
+      "chgPct": -2.04,
+      "zvr": 5.2,
+      "cr": 87,
+      "rs": 80,
+      "alerts": [
+        "BO",
+        "VOL SURGE"
+      ],
+      "note": "#5 Live Tracker Winner (Row 30, $646.95 entry): Digesting -2.04% PM at $716.65 (+10.77% vs entry) ahead of Dec 9 $35.16B buyback activation."
+    },
+    {
+      "list": "PORT",
+      "ticker": "TGTX",
+      "price": 68.95,
+      "chgPct": 0.72,
+      "zvr": 1.1,
+      "cr": 69,
+      "rs": 99,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Tracker Row 3 ($63.34 entry): Up +0.72% PM to $68.95 (+8.86% vs entry, +4.28% above $66.12 pivot — actionable in 5% buy zone to $69.43)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "ANF",
+      "price": 190.59,
+      "chgPct": -0.41,
+      "zvr": 1.8,
+      "cr": 86,
+      "rs": 88,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Tracker Row 26 ($176.96 entry): Holding firm at $190.59 (-0.41% PM, +7.70% vs entry, +13.38% above $168.10 pivot)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "XERS",
+      "price": 18.8,
+      "chgPct": 0.73,
+      "zvr": 1.9,
+      "cr": 91,
+      "rs": 99,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Tracker Row 16 ($17.52 entry): Hitting new 52W highs in premarket ($18.80, PM High $18.87, +0.73% PM, +7.28% vs entry)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "OKTA",
+      "price": 203.56,
+      "chgPct": -1.32,
+      "zvr": 3.6,
+      "cr": 28,
+      "rs": 86,
+      "alerts": [
+        "ER 0d",
+        "VOL SURGE"
+      ],
+      "note": "Tracker Row 7 ($191.46 entry): Staged a +$16.56 PM reversal from $187.00 low to $203.56 (-1.32% PM, +6.32% vs entry, reclaiming $200.06 pivot!) on Baird $245 & BTIG $228 PT hikes."
+    },
+    {
+      "list": "PORT",
+      "ticker": "COHR",
+      "price": 257,
+      "chgPct": -3.33,
+      "zvr": 6,
+      "cr": 79,
+      "rs": 91,
+      "alerts": [
+        "DOWN ≥3%"
+      ],
+      "note": "Tracker Row 31 ($242.64 entry): Digesting -3.33% PM at $257.00 (+5.92% vs entry, +10.78% above $232.00 pivot)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "GEN",
+      "price": 30.56,
+      "chgPct": 0.36,
+      "zvr": 1.2,
+      "cr": 75,
+      "rs": 85,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Tracker Row 6 ($29.19 entry): Up +0.36% PM to $30.56 (+4.69% vs entry), coiling 2.7% below $31.42 flat-base pivot."
+    },
+    {
+      "list": "PORT",
+      "ticker": "MP",
+      "price": 38.87,
+      "chgPct": -0.92,
+      "zvr": 4.5,
+      "cr": 64,
+      "rs": 84,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Tracker Row 35 ($37.14 entry): Holding $38.87 (-0.92% PM, +4.66% vs entry, +6.49% above $36.50 pivot)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "CBRL",
+      "price": 74,
+      "chgPct": -3.52,
+      "zvr": 3.4,
+      "cr": 92,
+      "rs": 90,
+      "alerts": [
+        "ER 0d",
+        "DOWN ≥3%"
+      ],
+      "note": "Tracker Row 9 ($70.75 entry): Crushed Q1 BMO ($0.60 adj EPS vs -$0.03 est, comps +5.8%, FY27 EBITDA raised to $195M-$210M); digesting at $74.00 (+4.59% vs entry, testing $74.32 pivot)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "AVGO",
+      "price": 338,
+      "chgPct": -1.13,
+      "zvr": 4.4,
+      "cr": 74,
+      "rs": 82,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Tracker Row 33 ($324.30 entry): Consolidating at $338.00 (-1.13% PM, +4.22% vs entry, +5.63% above $320.00 pivot)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "VERA",
+      "price": 35.61,
+      "chgPct": 0.39,
+      "zvr": 1.7,
+      "cr": 90,
+      "rs": 96,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Tracker Row 29 ($34.26 entry): Advancing to $35.61 (+3.93% vs entry, +4.35% above $34.12 pivot — actionable in 5% buy zone to $35.83) ahead of 1:00 PM ET Citi Healthcare chat."
+    },
+    {
+      "list": "PORT",
+      "ticker": "AVAV",
+      "price": 102.05,
+      "chgPct": -0.85,
+      "zvr": 1.7,
+      "cr": 50,
+      "rs": 83,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Tracker Row 34 ($100.26 entry): Holding $102.05 (-0.85% PM, +1.79% vs entry, +3.29% above $98.80 pivot — actionable in 5% buy zone to $103.74)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "APPN",
+      "price": 55.15,
+      "chgPct": -0.23,
+      "zvr": 1.3,
+      "cr": 89,
+      "rs": 94,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Tracker Row 19 ($54.78 entry): Holding $55.15 (-0.23% PM, +0.67% vs entry, +0.27% above $55.00 handle pivot — actionable in 5% buy zone to $57.75)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "SNDK",
+      "price": 89.02,
+      "chgPct": -5.17,
+      "zvr": 6.8,
+      "cr": 96,
+      "rs": 88,
+      "alerts": [
+        "DOWN ≥3%"
+      ],
+      "note": "Tracker Row 32 ($89.83 entry): Pulling back -5.17% PM to $89.02 (-0.90% vs entry, +3.03% above $86.40 pivot — back inside 5% buy zone!) ahead of 12:15 PM ET UBS conference."
+    },
+    {
+      "list": "PORT",
+      "ticker": "ANET",
+      "price": 192.5,
+      "chgPct": -1.64,
+      "zvr": 3.8,
+      "cr": 89,
+      "rs": 94,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Tracker Row 36 (Grade A+, $195.53 entry): Retesting its exact $192.50 Stage 2 cup-with-handle pivot (-1.55% vs entry) — textbook low-risk add/entry point."
+    },
+    {
+      "list": "PORT",
+      "ticker": "VRT",
+      "price": 198.75,
+      "chgPct": -1.92,
+      "zvr": 3.6,
+      "cr": 89,
+      "rs": 92,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Tracker Row 37 (Grade A, $202.79 entry): Retesting $198.75 (+0.38% above $198.00 flat-base pivot) — named Zacks Rank #1 Strong Buy Top Growth Stock today."
+    },
+    {
+      "list": "PORT",
+      "ticker": "APH",
+      "price": 82.88,
+      "chgPct": -1.12,
+      "zvr": 3.5,
+      "cr": 77,
+      "rs": 93,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Tracker Row 38 (Grade A, $83.81 entry): Retesting $82.88 (+0.46% above $82.50 flat-base pivot) — actionable inside 5% buy zone ($82.50-$86.63)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "CLS",
+      "price": 224.6,
+      "chgPct": -2.47,
+      "zvr": 2.7,
+      "cr": 72,
+      "rs": 93,
+      "alerts": [
+        "SQUATTING"
+      ],
+      "note": "Tracker Row 39 (Grade A, $230.29 entry): Pulling back -2.47% PM to $224.60 (-1.71% below $228.50 pivot, above 10d EMA $221.40 & $212.51 stop); watch for $228.50 reclaim."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "GTLB",
+      "price": 59.09,
+      "chgPct": 24.22,
+      "zvr": 5.4,
+      "cr": 88,
+      "rs": 84,
+      "alerts": [
+        "BO",
+        "VOL SURGE",
+        "ER 0d"
+      ],
+      "note": "Tracker Row 40 (Grade A-, $47.57 close): Gapping +24.22% PM to $59.09 (PM High $61.29) above $58.01 52W high pivot on Q3 beat (+56% Net ARR) & Cantor $65 PT."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "BOX",
+      "price": 47.5,
+      "chgPct": 4.01,
+      "zvr": 2.8,
+      "cr": 97,
+      "rs": 88,
+      "alerts": [
+        "BO",
+        "ER 0d"
+      ],
+      "note": "Grade A- Setup: Up +4.01% PM to $47.50 (PM High $47.75 — testing $47.58 52W high flat-base pivot) on Q3 beat ($333M rev, $0.44 EPS vs $0.39 est) & FY27 raise."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "ASAN",
+      "price": 10.3,
+      "chgPct": 7.01,
+      "zvr": 2.5,
+      "cr": 95,
+      "rs": 78,
+      "alerts": [
+        "ER 0d",
+        "VOL SURGE"
+      ],
+      "note": "Extending post-earnings rally to +7.01% PM ($10.30) after beating Q3 ($219M rev, $0.09 EPS) and raising FY27 revenue guide."
+    },
+    {
+      "list": "FLG",
+      "ticker": "CRDO",
+      "price": 108.42,
+      "chgPct": -7.35,
+      "zvr": 4.5,
+      "cr": 11,
+      "rs": 89,
+      "alerts": [
+        "ER 0d",
+        "DOWN ≥3%",
+        "HEAVY SELL"
+      ],
+      "note": "Down -7.35% PM to $108.42 (1.01M PM vol) after JPMorgan, Jefferies & Rosenblatt cut PTs on 51% SpaceX revenue concentration and gross-margin guidance."
+    },
+    {
+      "list": "FLG",
+      "ticker": "MRVL",
+      "price": 143.4,
+      "chgPct": -6.68,
+      "zvr": 3.8,
+      "cr": 78,
+      "rs": 79,
+      "alerts": [
+        "ER 0d",
+        "DOWN ≥3%",
+        "HEAVY SELL"
+      ],
+      "note": "Down -6.68% PM to $143.40 (2.50M PM vol) after Q3 print ($3.155B rev) & Q4 guide ($3.90B rev, $1.47 EPS) failed to clear $154 falling trendline."
+    },
+    {
+      "list": "FLG",
+      "ticker": "MDB",
+      "price": 301.82,
+      "chgPct": -10.17,
+      "zvr": 3.4,
+      "cr": 12,
+      "rs": 76,
+      "alerts": [
+        "ER 0d",
+        "DOWN ≥3%",
+        "HEAVY SELL"
+      ],
+      "note": "Down -10.17% PM to $301.82 (Low $292.67, 198.2K PM vol), breaking below 21d/50d moving averages post-Q3 earnings."
+    },
+    {
+      "list": "FLG",
+      "ticker": "NTAP",
+      "price": 164,
+      "chgPct": -8.76,
+      "zvr": 2.6,
+      "cr": 15,
+      "rs": 81,
+      "alerts": [
+        "ER 0d",
+        "DOWN ≥3%",
+        "HEAVY SELL"
+      ],
+      "note": "Down -8.76% PM to $164.00 (Low $163.00) as post-earnings profit-taking accelerates below its $170 support zone."
+    }
+  ],
+  "layerUpdates": {
+    "summary": "19 Leading vs. 9 Breaking Down (+10 net spread) — Premarket rotation favors DevSecOps & Cloud Content Software (GTLB +24.22%, ASAN +7.01%, BOX +4.01%), Commercial Biotech (XERS +0.73% new 52W high, TGTX +0.72%, COGT +0.46%, VERA +0.39%), and Casual Dining (BLMN +2.85% on CBRL Q1 beat), while AI Semis/Hardware digest -1% to -5% premarket pullbacks on NVDA DOJ witness-subpoena headlines and MRVL/CRDO/NTAP earnings reactions.",
+    "rows": [
+      {
+        "layer": "DevSecOps & Enterprise Cloud Content",
+        "theme": "Software",
+        "status": "Leading",
+        "rank": 96,
+        "delta1w": 14,
+        "todayPct": 11.4,
+        "thrust": 42.8,
+        "leaders": [
+          "GTLB",
+          "BOX",
+          "ASAN",
+          "APPN"
+        ],
+        "note": "STATUS FLIP (Emerging -> Leading): GTLB (+24.22% PM to $59.09), ASAN (+7.01% PM to $10.30), BOX (+4.01% PM to $47.50 testing 52W high), APPN ($55.15 holding $55 pivot)."
+      },
+      {
+        "layer": "Biotech & Commercial MedTech",
+        "theme": "Healthcare",
+        "status": "Leading",
+        "rank": 95,
+        "delta1w": 4,
+        "todayPct": 0.55,
+        "thrust": 16.4,
+        "leaders": [
+          "COGT",
+          "XERS",
+          "TGTX",
+          "VERA",
+          "CDNA",
+          "VCEL"
+        ],
+        "note": "Zero China/tariff sensitivity: XERS ($18.80, new 52W high), TGTX ($68.95, +0.72%), COGT ($38.96, +18.02% tracker gain), VERA ($35.61 ahead of 1 PM ET Citi chat)."
+      },
+      {
+        "layer": "Optical & High-Speed Interconnects",
+        "theme": "AI Infrastructure",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": 5,
+        "todayPct": -1.85,
+        "thrust": 28.4,
+        "leaders": [
+          "ANET",
+          "APH",
+          "COHR",
+          "CLS"
+        ],
+        "note": "Constructive pivot retests in ANET ($192.50 exact pivot) and APH ($82.88 vs $82.50 pivot), while CRDO (-7.35% PM) and LITE (-5.57% PM on MRVL arb) lag."
+      },
+      {
+        "layer": "AI Power, Liquid Cooling & Servers",
+        "theme": "Data Center Infrastructure",
+        "status": "Leading",
+        "rank": 97,
+        "delta1w": 7,
+        "todayPct": -2.95,
+        "thrust": 25.1,
+        "leaders": [
+          "VRT",
+          "DELL",
+          "BE"
+        ],
+        "note": "VRT ($198.75, +0.38% above $198.00 pivot) named Zacks Rank #1 Strong Buy today; DELL ($341.00, +14.79% vs entry) and BE ($218.98) digest Tuesday's big gains."
+      },
+      {
+        "layer": "HBM3e, NAND & Enterprise Storage",
+        "theme": "Semiconductors & Storage",
+        "status": "Leading",
+        "rank": 94,
+        "delta1w": 5,
+        "todayPct": -3.35,
+        "thrust": 21,
+        "leaders": [
+          "MU",
+          "SNDK",
+          "STX",
+          "WDC"
+        ],
+        "note": "SNDK ($89.02, +3.03% above $86.40 pivot) presents at UBS AI Conference at 12:15 PM ET; MU ($716.65) awaits Dec 9 $35.16B buyback activation; NTAP (-8.76% PM) lags."
+      },
+      {
+        "layer": "Restaurants & Casual Dining",
+        "theme": "Consumer Discretionary",
+        "status": "Emerging",
+        "rank": 86,
+        "delta1w": 8,
+        "todayPct": 1.15,
+        "thrust": 12.8,
+        "leaders": [
+          "BLMN",
+          "CBRL"
+        ],
+        "note": "CBRL Q1 FY27 turnaround beat ($0.60 adj EPS vs -$0.03 est, comps +5.8%, FY27 EBITDA raised to $195M-$210M) lifts BLMN +2.85% PM to $11.56 (+11.69% vs entry)."
+      },
+      {
+        "layer": "Identity & Cloud Database Software",
+        "theme": "Cyber & Cloud Software",
+        "status": "Weakening",
+        "rank": 52,
+        "delta1w": -5,
+        "todayPct": -3.7,
+        "thrust": -8.4,
+        "leaders": [
+          "GEN",
+          "OKTA",
+          "MDB"
+        ],
+        "note": "OKTA staged a +$16.56 PM comeback from $187.00 to $203.56 (-1.32% PM, back above $200.06 pivot) on 5 analyst PT hikes ($228-$250), while MDB (-10.17% PM) breaks down."
+      }
+    ]
+  },
+  "focusSetups": [
+    {
+      "ticker": "ANET",
+      "company": "Arista Networks Inc",
+      "theme": "AI Optical & Networking",
+      "layer": "AI Cloud Switching (Rank 99)",
+      "grade": "A+",
+      "rs": 94,
+      "eps": 96,
+      "price": 192.5,
+      "chgPct": -1.64,
+      "baseStage": "Early Stage 2 Cup-With-Handle Exact Pivot Retest / W+D Aligned / RS Line New High",
+      "groupConfirmation": "Confirmed with APH ($82.88 holding above $82.50 pivot) and COHR ($257.00, +10.8% above $232 pivot)",
+      "dollarVol": "$972M/day",
+      "shortInterest": "1.4% SI / 1.6 DTC",
+      "pivot": 192.5,
+      "buyZoneMax": 202.13,
+      "support": "10d EMA $184.20 | 21d EMA $180.50 | 50d SMA $176.80",
+      "stop": 179.03,
+      "adrPct": 3.6,
+      "zvr": 3.8,
+      "cr": 89,
+      "note": "Active Tracker Row 36: Pulling back -1.64% PM on light 57.1K volume to test its exact $192.50 cup-with-handle pivot after Tuesday's 3.8x ZVR (89% CR) breakout."
+    },
+    {
+      "ticker": "VRT",
+      "company": "Vertiv Holdings Co",
+      "theme": "Data Center Infrastructure",
+      "layer": "AI Power & Liquid Cooling (Rank 97)",
+      "grade": "A",
+      "rs": 92,
+      "eps": 95,
+      "price": 198.75,
+      "chgPct": -1.92,
+      "baseStage": "Stage 2 Flat-Base Pivot Retest / W+D Aligned / Zacks Rank #1 Strong Buy",
+      "groupConfirmation": "Confirmed with DELL ($341.00, +14.8% vs entry) and BE ($218.98)",
+      "dollarVol": "$924M/day",
+      "shortInterest": "2.8% SI / 1.9 DTC",
+      "pivot": 198,
+      "buyZoneMax": 207.9,
+      "support": "10d EMA $190.40 | 21d EMA $186.10 | 50d SMA $181.50",
+      "stop": 184.14,
+      "adrPct": 4.1,
+      "zvr": 3.6,
+      "cr": 89,
+      "note": "Active Tracker Row 37: Retesting $198.75 (+0.38% above $198.00 flat-base pivot) after being named a Zacks Rank #1 (Strong Buy) Top Growth Stock for Dec 2."
+    },
+    {
+      "ticker": "APH",
+      "company": "Amphenol Corp",
+      "theme": "AI Optical & Networking",
+      "layer": "High-Speed Interconnects (Rank 99)",
+      "grade": "A",
+      "rs": 93,
+      "eps": 94,
+      "price": 82.88,
+      "chgPct": -1.12,
+      "baseStage": "Stage 2 Flat-Base / 9M Institutional Breakout Retest / W+D Aligned",
+      "groupConfirmation": "Confirmed with ANET ($192.50 pivot retest) and COHR ($257.00)",
+      "dollarVol": "$1,028M/day",
+      "shortInterest": "1.2% SI / 1.4 DTC",
+      "pivot": 82.5,
+      "buyZoneMax": 86.63,
+      "support": "10d EMA $80.10 | 21d EMA $78.60 | 50d SMA $76.40",
+      "stop": 76.73,
+      "adrPct": 2.8,
+      "zvr": 3.5,
+      "cr": 77,
+      "note": "Active Tracker Row 38: Retesting $82.88 (+0.46% above $82.50 flat-base pivot) on light 25.1K PM volume following Tuesday's 12.27M-share (9M) breakout."
+    },
+    {
+      "ticker": "GTLB",
+      "company": "GitLab Inc",
+      "theme": "Software",
+      "layer": "DevSecOps & AI Coding (Leading Flip, Rank 96)",
+      "grade": "A-",
+      "rs": 84,
+      "eps": 89,
+      "price": 59.09,
+      "chgPct": 24.22,
+      "baseStage": "Stage 1/2 Earnings Episodic Pivot Gap Above $58.01 52W High / W+D Aligned",
+      "groupConfirmation": "Confirmed with BOX (+4.01% PM to $47.50), ASAN (+7.01% PM to $10.30), and APPN ($55.15)",
+      "dollarVol": "$388M/day",
+      "shortInterest": "5.4% SI / 3.2 DTC",
+      "pivot": 58.01,
+      "buyZoneMax": 60.91,
+      "support": "52W High Pivot $58.01 | Regular Close $47.57 | 50d SMA $45.90",
+      "stop": 54,
+      "adrPct": 4.5,
+      "zvr": 5.4,
+      "cr": 88,
+      "note": "Active Tracker Row 40: Trading at $59.09 (+24.22% PM, +1.86% above $58.01 52W high pivot — inside 5% buy zone to $60.91) on Q3 beat (+56% Net ARR) & Cantor $65 PT."
+    },
+    {
+      "ticker": "BOX",
+      "company": "Box Inc",
+      "theme": "Software",
+      "layer": "Enterprise Cloud Content (Leading Flip, Rank 96)",
+      "grade": "A-",
+      "rs": 88,
+      "eps": 86,
+      "price": 47.5,
+      "chgPct": 4.01,
+      "baseStage": "Stage 2 Flat-Base Earnings Breakout Testing $47.58 52W High / W+D Aligned",
+      "groupConfirmation": "Confirmed with GTLB (+24.22% PM), ASAN (+7.01% PM), and APPN ($55.15)",
+      "dollarVol": "$216M/day",
+      "shortInterest": "3.8% SI / 2.7 DTC",
+      "pivot": 47.58,
+      "buyZoneMax": 49.96,
+      "support": "10d EMA $44.80 | 21d EMA $44.10 | 50d SMA $42.90",
+      "stop": 44.25,
+      "adrPct": 2.6,
+      "zvr": 2.8,
+      "cr": 97,
+      "note": "Trading at $47.50 (+4.01% PM, PM High $47.75 — 8c below $47.58 52W high flat-base pivot) after Q3 beat ($333M rev, $0.44 EPS vs $0.39 est) and full-year raise."
+    },
+    {
+      "ticker": "SNDK",
+      "company": "SanDisk Corp",
+      "theme": "Semiconductors & Storage",
+      "layer": "AI Memory & NAND Storage (Rank 94)",
+      "grade": "A",
+      "rs": 88,
+      "eps": 95,
+      "price": 89.02,
+      "chgPct": -5.17,
+      "baseStage": "Stage 2 Flat-Base / 9M Institutional Breakout Pullback Into Buy Zone",
+      "groupConfirmation": "Confirmed with MU ($716.65, +12.3% above pivot), STX ($575.22), and WDC ($327.30)",
+      "dollarVol": "$1,420M/day",
+      "shortInterest": "4.2% SI / 1.5 DTC",
+      "pivot": 86.4,
+      "buyZoneMax": 90.72,
+      "support": "Pivot $86.40 | Tue Shakeout Low $85.26 | 21d EMA $82.90",
+      "stop": 80.35,
+      "adrPct": 4.9,
+      "zvr": 6.8,
+      "cr": 96,
+      "note": "Active Tracker Row 32 ($89.83 entry): Pulling back -5.17% PM to $89.02 (+3.03% above $86.40 pivot — back inside 5% buy zone to $90.72) ahead of 12:15 PM ET UBS AI Conference presentation."
+    },
+    {
+      "ticker": "TGTX",
+      "company": "TG Therapeutics Inc",
+      "theme": "Healthcare",
+      "layer": "Biotech Oncology / MS (Rank 95)",
+      "grade": "A+",
+      "rs": 99,
+      "eps": 86,
+      "price": 68.95,
+      "chgPct": 0.72,
+      "baseStage": "Stage 2 Cup-With-Handle Breakout Holding 5% Buy Zone / W+D Aligned",
+      "groupConfirmation": "Confirmed with COGT ($38.96, +0.46%), XERS ($18.80, +0.73% new 52W high), and VERA ($35.61)",
+      "dollarVol": "$185M/day",
+      "shortInterest": "16.4% SI / 18.9 DTC",
+      "pivot": 66.12,
+      "buyZoneMax": 69.43,
+      "support": "Pivot $66.12 | 10d EMA $66.40 | 21d EMA $64.80",
+      "stop": 61.49,
+      "adrPct": 3.8,
+      "zvr": 1.1,
+      "cr": 69,
+      "note": "Active Tracker Row 3 ($63.34 entry): Advancing +0.72% PM to $68.95 (+8.86% vs entry, +4.28% above $66.12 pivot — still inside 5% buy zone to $69.43 with 18.9 DTC squeeze fuel)."
+    },
+    {
+      "ticker": "VERA",
+      "company": "Vera Therapeutics Inc",
+      "theme": "Healthcare",
+      "layer": "Biotech Nephrology (Rank 95)",
+      "grade": "A-",
+      "rs": 96,
+      "eps": 78,
+      "price": 35.61,
+      "chgPct": 0.39,
+      "baseStage": "Stage 1 Cup-With-Handle / Post-EP Flag ($34.12 Pivot)",
+      "groupConfirmation": "Confirmed with COGT (+0.46% PM), XERS (+0.73% PM), and TGTX (+0.72% PM)",
+      "dollarVol": "$31.5M/day",
+      "shortInterest": "11.2% SI / 5.8 DTC",
+      "pivot": 34.12,
+      "buyZoneMax": 35.83,
+      "support": "10d EMA $33.40 | 21d EMA $32.10 | 50d SMA $30.50",
+      "stop": 31.86,
+      "adrPct": 4.8,
+      "zvr": 1.7,
+      "cr": 90,
+      "note": "Active Tracker Row 29 ($34.26 entry): Trading at $35.61 (+3.93% vs entry, +4.35% above $34.12 ORH pivot — inside 5% buy zone to $35.83) ahead of 1:00 PM ET Citi Global Healthcare Fireside Chat."
+    }
+  ],
+  "extendedMovers": [
+    {
+      "ticker": "COGT",
+      "price": 38.96,
+      "chgPct": 0.46,
+      "vsPivot": "+15.40% above $33.76 pivot (+18.02% vs $33.01 Row 21 entry)",
+      "note": "Up +0.46% PM to $38.96 (65c shy of +20% O'Neil profit-taking rule at $39.61) on HC Wainwright $68 PT hike."
+    },
+    {
+      "ticker": "DELL",
+      "price": 341,
+      "chgPct": -3.4,
+      "vsPivot": "+15.55% above $295.11 pivot (+14.79% vs $297.06 Row 28 entry)",
+      "note": "Pulling back -3.40% PM from $353.01 to $341.00 after 3-day surge; hold core above 10d EMA ($328)."
+    },
+    {
+      "ticker": "MU",
+      "price": 716.65,
+      "chgPct": -2.04,
+      "vsPivot": "+12.26% above $638.40 pivot (+10.77% vs $646.95 Row 30 entry)",
+      "note": "Digesting -2.04% PM at $716.65 ahead of Dec 9 $35.16B share buyback activation and Dec 17 Q1 FY27 earnings."
+    },
+    {
+      "ticker": "COHR",
+      "price": 257,
+      "chgPct": -3.33,
+      "vsPivot": "+10.78% above $232.00 pivot (+5.92% vs $242.64 Row 31 entry)",
+      "note": "Digesting -3.33% PM at $257.00 after Tuesday's +9.57% surge to $265.86; extended above $243.60 max buy."
+    },
+    {
+      "ticker": "BE",
+      "price": 218.98,
+      "chgPct": -3.62,
+      "vsPivot": "+16.48% above $188.00 pivot (+21.6% above 50d SMA)",
+      "note": "Pulling back -3.62% PM after Tuesday's +18.65% climax breakout; wait for 10d/21d EMA handle."
+    }
+  ],
+  "breakdowns": [
+    {
+      "ticker": "MDB",
+      "price": 301.82,
+      "chgPct": -10.17,
+      "zvr": 3.4,
+      "note": "Gapping down -10.17% PM to $301.82 (Low $292.67) below 21d/50d moving averages after Q3 earnings valuation/deceleration reset."
+    },
+    {
+      "ticker": "NTAP",
+      "price": 164,
+      "chgPct": -8.76,
+      "zvr": 2.6,
+      "note": "Sliding -8.76% PM to $164.00 (Low $163.00) as post-Q2 profit-taking accelerates from Tuesday's $179.74 close."
+    },
+    {
+      "ticker": "CRDO",
+      "price": 108.42,
+      "chgPct": -7.35,
+      "zvr": 4.5,
+      "note": "Down -7.35% PM to $108.42 (1.01M PM vol) on JPMorgan, Jefferies & Rosenblatt PT cuts citing 51% SpaceX Q2 revenue concentration and gross-margin mix."
+    },
+    {
+      "ticker": "MRVL",
+      "price": 143.4,
+      "chgPct": -6.68,
+      "zvr": 3.8,
+      "note": "Down -6.68% PM to $143.40 (2.50M PM vol), rejected at its $154 falling trendline despite Q4 guide ($3.90B rev, $1.47 EPS) and >$22B FY28 target."
+    },
+    {
+      "ticker": "LITE",
+      "price": 548,
+      "chgPct": -5.57,
+      "zvr": 3.1,
+      "note": "Down -5.57% PM to $548.00 (217.5K PM vol) via automatic 4.5x MRVL merger-arbitrage linkage."
+    }
+  ],
+  "radar": [
+    {
+      "date": "Wed, Dec 2, 2026 (Intraday & AMC)",
+      "event": "SNDK at UBS AI Conference (12:15 PM ET) + VERA at Citi Healthcare (1:00 PM ET) + NVDA GC House Testimony + PSTG, CRM & SNPS Earnings (AMC)",
+      "tickers": [
+        "SNDK",
+        "VERA",
+        "NVDA",
+        "PSTG",
+        "CRM",
+        "SNPS"
+      ],
+      "impliedMove": "PSTG ±11.2% | CRM ±9.9% | SNPS ±7.5%",
+      "note": "Watch SNDK (12:15 PM ET) and VERA (1:00 PM ET) conference webcasts for intraday volume thrusts; PSTG AMC print is a key enterprise storage read-through for SNDK, STX, WDC, and DELL."
+    },
+    {
+      "date": "Thu, Dec 3, 2026",
+      "event": "NVIDIA CEO Jensen Huang & Commerce Sec. Lutnick Senate Banking Testimony (10:00 AM ET) + ISM Services PMI & Jobless Claims + HPE, DOCU, ULTA, LULU Earnings (AMC)",
+      "tickers": [
+        "NVDA",
+        "DELL",
+        "VRT",
+        "ANET",
+        "APH",
+        "HPE"
+      ],
+      "impliedMove": "HPE ±8.4% | LULU ±10.5% | ULTA ±8.9%",
+      "note": "Huang's 10:00 AM ET Senate testimony on China chip controls and HPE's AMC AI server/liquid-cooling backlog report are direct catalysts for DELL, VRT, ANET, and APH."
+    },
+    {
+      "date": "Fri, Dec 4, 2026 (5:30 AM PT / 8:30 AM ET)",
+      "event": "U.S. November Nonfarm Payrolls (NFP) + First 10D Tracker Target Date Window (13 Setups from Nov 22) + Weekly Post-Mortem Scorecard",
+      "tickers": [
+        "SPY",
+        "QQQ",
+        "IWM",
+        "AMRX",
+        "TGTX",
+        "CDNA",
+        "ETON",
+        "GEN",
+        "OKTA",
+        "CBRL",
+        "VCEL",
+        "COLM",
+        "WWW"
+      ],
+      "impliedMove": "SPY ±1.1% | QQQ ±1.5%",
+      "note": "Lock in 10D Close & 10D Return % across all 13 Nov 22 setups (including OKTA at $203.56 and CBRL post-Q1 beat) and publish our Friday Weekly Post-Mortem."
+    },
+    {
+      "date": "Wed, Dec 9, 2026",
+      "event": "Micron (MU) $35.16 Billion Share Buyback Authorization Takes Effect (CHIPS Act Restrictions Ease) Ahead of Dec 17 Q1 FY27 Earnings",
+      "tickers": [
+        "MU",
+        "SNDK",
+        "STX",
+        "WDC"
+      ],
+      "impliedMove": "MU ±9.8% (for Dec 17 ER)",
+      "note": "MU's $35.16B repurchase authorization ($33.03B new) activates Dec 9 as CHIPS Act Year-1/2 buyback caps expire."
+    }
+  ],
+  "skipTraps": [
+    {
+      "ticker": "LITE",
+      "reason": "Buyout-Ratio Pegged / Arbitrage Trap (4.5x MRVL All-Stock Deal)",
+      "note": "Gapping down -5.57% PM to $548.00 in lockstep with MRVL (-6.68% PM to $143.40), proving why buyout-pegged targets carry asymmetric downside risk without independent CAN SLIM upside."
+    },
+    {
+      "ticker": "ZS",
+      "reason": "Buyout-Spread Capped (Pending CrowdStrike Acquisition)",
+      "note": "Pinned to its pending acquisition spread by CrowdStrike (CRWD); skip in favor of GEN ($30.56) or OKTA ($203.56)."
+    },
+    {
+      "ticker": "BE",
+      "reason": "Climax-Extension Risk (+16.5% Above Pivot / +21.6% Above 50d SMA)",
+      "note": "Pulling back -3.62% PM to $218.98 after Tuesday's +18.65% climax run to $228.31; still far above its $188.00 pivot and $197.40 5% max buy ceiling."
+    },
+    {
+      "ticker": "CRDO",
+      "reason": "Customer Concentration & Post-Earnings Margin Reset (-7.35% PM)",
+      "note": "Despite Q2 beat ($540.2M rev), Rosenblatt highlighted 51% SpaceX single-customer concentration and JPMorgan cut its PT calling execution a 'show-me story.'"
+    }
+  ]
+}
