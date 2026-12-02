@@ -703,6 +703,7 @@ export function buildPresetScreensDigest({
       const clusterCount = r.theme ? (greenThemeCounts.get(r.theme) || 0) : 0;
       const grpOpts = resolveGroupScoreOpts(r.ticker, { stockMap, layerObj: tickerLayer?.[r.ticker] });
       const ap = scoreAPlusSetup(r, { themeClusterCount: clusterCount, ...grpOpts });
+      const thrust = stockThrust(r.chg, r.zvr, r.adr);
       const freshNews = getFreshHeadlinesFor(r.ticker, r, headlines, now);
       const eodSma20 = typeof s?.sma20_pct === "number" && Number.isFinite(s.sma20_pct)
         ? s.sma20_pct
@@ -717,21 +718,29 @@ export function buildPresetScreensDigest({
 
       return {
         ticker: r.ticker,
+        company: r.company || s?.company || "",
         theme: r.theme || "—",
         layer: r.layer || "—",
         tier: r.tier || null,
         grade: ap.grade,
         aPlusScore: ap.score,
+        thrust,
         price: r.price ?? s?.close ?? null,
         chg: r.chg ?? null,
         fromOpen: r.fromOpen ?? null,
         zvr: r.zvr ?? null,
         cr: r.cr ?? null,
         rs: r.rs ?? null,
+        eps: r.eps ?? null,
+        epsAccel: Boolean(r.epsAccel),
         adr: r.adr ?? null,
         off52: r.off52 ?? null,
         sma20Pct: eodSma20,
+        breakoutTypes: r.breakoutTypes || [],
         isBreakout: Boolean(r.isBreakout),
+        qualifiesZanger: Boolean(r.qualifiesZanger),
+        inAdr5Liq: Boolean(r.inAdr5Liq),
+        earningsDays: r.earningsDays ?? null,
         is2dt,
         is8w,
         tags,

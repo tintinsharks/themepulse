@@ -27,19 +27,18 @@ function formatMarkdown(payload) {
   ].filter(Boolean);
 
   for (const sec of secs) {
-    const isPb = sec.id === "pullback";
     lines.push(`### ${sec.title} (${sec.totalMatched} matched)`);
     if (!sec.picks.length) {
       lines.push("_No stocks currently match._");
       lines.push("");
       continue;
     }
-    lines.push(`| Grade | Ticker | Theme · Layer | RS | Chg% | ${isPb ? "vs 20d" : "Opn%"} | ZVR | ADR | Tags |`);
-    lines.push("|-------|--------|---------------|---:|-----:|------:|----:|----:|------|");
+    lines.push("| Sig | Ticker | Theme · Layer | A+ | Thr | ADR | Chg% | Opn% | ZVR | CR | RS | EPS | 52wH |");
+    lines.push("|-----|--------|---------------|---:|----:|----:|-----:|-----:|----:|---:|---:|----:|-----:|");
     for (const p of sec.picks) {
-      const mid = isPb ? fmtPct(p.sma20Pct) : fmtPct(p.fromOpen);
+      const sig = p.breakoutTypes?.length ? p.breakoutTypes.join("+") : (p.tags?.length ? p.tags.join(" ") : "—");
       lines.push(
-        `| **${p.grade} ${p.aPlusScore}** | **${p.ticker}** | ${p.theme} · ${p.layer} | ${p.rs ?? "—"} | ${fmtPct(p.chg)} | ${mid} | ${p.zvr != null ? `${p.zvr.toFixed(1)}x` : "—"} | ${p.adr != null ? `${p.adr.toFixed(1)}%` : "—"} | ${p.tags.join(" ") || "—"} |`
+        `| ${sig} | **${p.ticker}** | ${p.theme} · ${p.layer} | **${p.grade} ${p.aPlusScore}** | ${p.thrust != null ? `${p.thrust > 0 ? "+" : ""}${p.thrust.toFixed(1)}` : "—"} | ${p.adr != null ? `${p.adr.toFixed(1)}%` : "—"} | ${fmtPct(p.chg)} | ${fmtPct(p.fromOpen)} | ${p.zvr != null ? `${p.zvr.toFixed(1)}x` : "—"} | ${p.cr != null ? `${p.cr}%` : "—"} | ${p.rs ?? "—"} | ${p.eps ?? "—"} | ${fmtPct(p.off52)} |`
       );
     }
     lines.push(`- **Quick Copy**: \`${sec.picks.map((p) => p.ticker).join(",")}\``);
@@ -49,11 +48,12 @@ function formatMarkdown(payload) {
   if (!isPremarket && payload.goTo?.topPicks?.length) {
     const gc = payload.goTo.gradeCounts || {};
     lines.push(`### ★ Go-To Top Leaders (${payload.goTo.totalMatched} matched · ${gc["A+"] || 0} A+ · ${gc.A || 0} A)`);
-    lines.push("| Grade | Ticker | Theme · Layer | RS | Chg% | ZVR | CR% | ADR |");
-    lines.push("|-------|--------|---------------|---:|-----:|----:|----:|----:|");
+    lines.push("| Sig | Ticker | Theme · Layer | A+ | Thr | ADR | Chg% | Opn% | ZVR | CR | RS | EPS | 52wH |");
+    lines.push("|-----|--------|---------------|---:|----:|----:|-----:|-----:|----:|---:|---:|----:|-----:|");
     for (const m of payload.goTo.topPicks) {
+      const sig = m.breakoutTypes?.length ? m.breakoutTypes.join("+") : m.qualifiesZanger ? "VOL" : "—";
       lines.push(
-        `| **${m.grade} ${m.aPlusScore}** | **${m.ticker}**${m.isBreakout ? " 🔥" : ""} | ${m.theme} · ${m.layer} | ${m.rs ?? "—"} | ${fmtPct(m.chg)} | ${m.zvr != null ? `${m.zvr.toFixed(1)}x` : "—"} | ${m.cr != null ? `${m.cr}%` : "—"} | ${m.adr != null ? `${m.adr.toFixed(1)}%` : "—"} |`
+        `| ${sig} | **${m.ticker}**${m.isBreakout ? " 🔥" : ""} | ${m.theme} · ${m.layer} | **${m.grade} ${m.aPlusScore}** | ${m.thrust != null ? `${m.thrust > 0 ? "+" : ""}${m.thrust.toFixed(1)}` : "—"} | ${m.adr != null ? `${m.adr.toFixed(1)}%` : "—"} | ${fmtPct(m.chg)} | ${fmtPct(m.fromOpen)} | ${m.zvr != null ? `${m.zvr.toFixed(1)}x` : "—"} | ${m.cr != null ? `${m.cr}%` : "—"} | ${m.rs ?? "—"} | ${m.eps ?? "—"} | ${fmtPct(m.off52)} |`
       );
     }
     lines.push(`- **Quick Copy**: \`${payload.goTo.topPicks.map((m) => m.ticker).join(",")}\``);

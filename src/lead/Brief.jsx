@@ -1002,9 +1002,9 @@ function WrittenBrief({
           <Card
             A={A}
             title="🎯 Screen Presets — Pullback · Early · Tight Bases"
-            sub="Tuned pre-breakout & early-entry watchlists included in this brief · click any ticker to inspect"
+            sub="Tuned pre-breakout & early-entry watchlists · same columns as Breakouts in Brief · click any row to chart"
           >
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: 10 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {cards.map((sec) => {
                 const isPb = sec.id === "pullback";
                 return (
@@ -1023,7 +1023,7 @@ function WrittenBrief({
                         <span style={{ fontSize: 12.5, fontWeight: 800, color: A.text }}>{sec.title}</span>
                         {sec.totalMatched != null && (
                           <span style={{ fontFamily: MONO, fontSize: 10.5, color: A.textMuted, marginLeft: 6 }}>
-                            ({sec.totalMatched})
+                            ({sec.totalMatched} matched)
                           </span>
                         )}
                       </div>
@@ -1038,51 +1038,82 @@ function WrittenBrief({
                       <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 11 }}>
                         <thead>
                           <tr style={{ borderBottom: `1px solid ${A.border}`, color: A.textMuted, fontFamily: MONO, fontSize: 9.5, textTransform: "uppercase" }}>
-                            <th style={{ padding: "3px 4px", textAlign: "left" }}>Grd</th>
-                            <th style={{ padding: "3px 4px", textAlign: "left" }}>Ticker</th>
-                            <th style={{ padding: "3px 4px", textAlign: "right" }}>RS</th>
-                            <th style={{ padding: "3px 4px", textAlign: "right" }}>Chg%</th>
-                            <th style={{ padding: "3px 4px", textAlign: "right" }}>{isPb ? "20d" : "Opn"}</th>
-                            <th style={{ padding: "3px 4px", textAlign: "left" }}>Tags</th>
+                            <th style={{ padding: "4px 5px", textAlign: "left" }}>Sig</th>
+                            <th style={{ padding: "4px 5px", textAlign: "left" }}>Ticker</th>
+                            <th style={{ padding: "4px 5px", textAlign: "left" }}>Theme</th>
+                            <th style={{ padding: "4px 5px", textAlign: "right" }}>A+</th>
+                            <th style={{ padding: "4px 5px", textAlign: "right" }}>Thr</th>
+                            <th style={{ padding: "4px 5px", textAlign: "right" }}>ADR</th>
+                            <th style={{ padding: "4px 5px", textAlign: "right" }}>Chg%</th>
+                            <th style={{ padding: "4px 5px", textAlign: "right" }}>Opn%</th>
+                            <th style={{ padding: "4px 5px", textAlign: "right" }}>ZVR</th>
+                            <th style={{ padding: "4px 5px", textAlign: "right" }}>CR</th>
+                            <th style={{ padding: "4px 5px", textAlign: "right" }}>RS</th>
+                            <th style={{ padding: "4px 5px", textAlign: "right" }}>EPS</th>
+                            <th style={{ padding: "4px 5px", textAlign: "right" }}>52wH</th>
                           </tr>
                         </thead>
                         <tbody>
                           {sec.picks.slice(0, 8).map((p) => {
-                            const mid = isPb ? p.sma20Pct : p.fromOpen;
+                            const gcCol = gradeCol(p.grade);
+                            const sigTxt = p.breakoutTypes?.length ? p.breakoutTypes.join("+") : (Array.isArray(p.tags) && p.tags.length ? p.tags.join(" ") : "—");
+                            const isCharted = chartTicker === p.ticker;
                             return (
-                              <tr key={p.ticker} style={{ borderBottom: `1px solid ${A.border}66` }}>
-                                <td style={{ padding: "4px 4px", fontFamily: MONO, fontWeight: 800, color: gradeCol(p.grade) }}>
-                                  {p.grade || "—"}
+                              <tr
+                                key={p.ticker}
+                                onClick={() => onTicker?.(p.ticker)}
+                                className={isCharted ? "tp-click-row tp-row-active" : "tp-click-row"}
+                                style={{
+                                  cursor: "pointer",
+                                  borderBottom: `1px solid ${A.border}66`,
+                                  background: isCharted ? A.bgHover : "transparent",
+                                }}
+                              >
+                                <td style={{ padding: "4px 5px", fontFamily: MONO, fontSize: 9.5, color: A.textDim, whiteSpace: "nowrap" }}>{sigTxt}</td>
+                                <td style={{ padding: "4px 5px", whiteSpace: "nowrap" }}>
+                                  <FlagButton t={p.ticker} A={A} />
+                                  <Tk t={p.ticker} />
                                 </td>
-                                <td style={{ padding: "4px 4px" }}>
-                                  <button
-                                    type="button"
-                                    onClick={() => onTicker?.(p.ticker)}
-                                    style={{
-                                      background: "none",
-                                      border: "none",
-                                      padding: 0,
-                                      cursor: "pointer",
-                                      fontFamily: MONO,
-                                      fontWeight: 800,
-                                      fontSize: 11.5,
-                                      color: A.text,
-                                    }}
-                                  >
-                                    {p.ticker}
-                                  </button>
+                                <td style={{ padding: "4px 5px", fontSize: 10.5, color: A.textDim }}>
+                                  <strong style={{ color: A.text }}>{p.theme || "—"}</strong>
+                                  {p.layer && p.layer !== "—" && <span style={{ color: A.textMuted }}> · {p.layer}</span>}
+                                  {isPb && p.sma20Pct != null && (
+                                    <span style={{ fontFamily: MONO, fontSize: 9.5, color: "#fb923c", marginLeft: 5 }}>
+                                      20d {p.sma20Pct >= 0 ? "+" : ""}{p.sma20Pct.toFixed(1)}%
+                                    </span>
+                                  )}
                                 </td>
-                                <td style={{ padding: "4px 4px", textAlign: "right", fontFamily: MONO, fontWeight: 700, color: A.text }}>
+                                <td style={{ padding: "4px 5px", textAlign: "right", whiteSpace: "nowrap" }}>
+                                  <span style={{ fontFamily: MONO, fontSize: 9.5, fontWeight: 800, padding: "1px 4px", borderRadius: 4, color: gcCol, background: `${gcCol}1a`, border: `1px solid ${gcCol}66` }}>
+                                    {p.grade || "—"} {p.aPlusScore ?? ""}
+                                  </span>
+                                </td>
+                                <td style={{ padding: "4px 5px", textAlign: "right", fontFamily: MONO, fontWeight: 700, color: p.thrust == null ? A.textMuted : p.thrust > 0 ? A.green : A.red }}>
+                                  {p.thrust != null ? `${p.thrust > 0 ? "+" : ""}${p.thrust.toFixed(1)}` : "—"}
+                                </td>
+                                <td style={{ padding: "4px 5px", textAlign: "right", fontFamily: MONO, color: (p.adr ?? 0) >= 4 ? A.cyan : A.textDim }}>
+                                  {p.adr != null ? `${p.adr.toFixed(1)}%` : "—"}
+                                </td>
+                                <td style={{ padding: "4px 5px", textAlign: "right", fontFamily: MONO, fontWeight: 700, color: pc(p.chg) }}>
+                                  {pct(p.chg, 1)}
+                                </td>
+                                <td style={{ padding: "4px 5px", textAlign: "right", fontFamily: MONO, color: pc(p.fromOpen) }}>
+                                  {pct(p.fromOpen, 1)}
+                                </td>
+                                <td style={{ padding: "4px 5px", textAlign: "right", fontFamily: MONO, color: (p.zvr ?? 0) >= 1.5 ? A.green : A.textDim }}>
+                                  {p.zvr != null ? `${p.zvr.toFixed(1)}x` : "—"}
+                                </td>
+                                <td style={{ padding: "4px 5px", textAlign: "right", fontFamily: MONO, color: (p.cr ?? 0) >= 75 ? A.green : A.textDim }}>
+                                  {p.cr != null ? `${p.cr}%` : "—"}
+                                </td>
+                                <td style={{ padding: "4px 5px", textAlign: "right", fontFamily: MONO, fontWeight: 700, color: rsC(p.rs) }}>
                                   {p.rs ?? "—"}
                                 </td>
-                                <td style={{ padding: "4px 4px", textAlign: "right", fontFamily: MONO, fontWeight: 700, color: p.chg == null ? A.textMuted : p.chg >= 0 ? A.green : A.red }}>
-                                  {p.chg != null ? `${p.chg >= 0 ? "+" : ""}${p.chg.toFixed(1)}%` : "—"}
+                                <td style={{ padding: "4px 5px", textAlign: "right", fontFamily: MONO, color: A.textDim }}>
+                                  {p.eps ?? "—"}
                                 </td>
-                                <td style={{ padding: "4px 4px", textAlign: "right", fontFamily: MONO, color: mid == null ? A.textMuted : isPb ? (mid <= 0 ? "#fb923c" : A.textDim) : (mid >= 0 ? A.green : A.red) }}>
-                                  {mid != null ? `${mid >= 0 ? "+" : ""}${mid.toFixed(1)}%` : "—"}
-                                </td>
-                                <td style={{ padding: "4px 4px", fontFamily: MONO, fontSize: 9.5, color: A.textDim }}>
-                                  {Array.isArray(p.tags) && p.tags.length ? p.tags.join(" ") : "—"}
+                                <td style={{ padding: "4px 5px", textAlign: "right", fontFamily: MONO, color: p.off52 != null && p.off52 >= -5 ? A.green : A.textMuted }}>
+                                  {pct(p.off52, 1)}
                                 </td>
                               </tr>
                             );
@@ -1237,26 +1268,37 @@ function WrittenBrief({
               </div>
             )}
 
-            {/* Leading Tickers by Descending Grade Table */}
+            {/* Leading Tickers by Descending Grade Table (Breakouts-in-Brief column layout) */}
             <div style={{ overflowX: "auto", maxHeight: 380, overflowY: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse" }}>
                 <thead style={{ position: "sticky", top: 0, background: A.bgCard, zIndex: 1 }}>
                   <tr>
-                    <th style={th(A, "left")}>Grade</th>
+                    <th style={th(A, "left")}>Sig</th>
                     <th style={th(A, "left")}>Ticker</th>
-                    <th style={th(A, "left")}>Theme · Layer</th>
-                    <th style={th(A, "right")}>Chg%</th>
+                    <th style={th(A, "left")}>Theme</th>
+                    <th style={th(A, "right")}>A+</th>
                     <th style={th(A, "right")}>Thr</th>
+                    <th style={th(A, "right")}>ADR</th>
+                    <th style={th(A, "right")}>Chg%</th>
+                    <th style={th(A, "right")}>Opn%</th>
                     <th style={th(A, "right")}>ZVR</th>
-                    <th style={th(A, "right")}>CR%</th>
+                    <th style={th(A, "right")}>CR</th>
                     <th style={th(A, "right")}>RS</th>
-                    <th style={th(A, "left")}>Catalyst / Footprint</th>
+                    <th style={th(A, "right")}>EPS</th>
+                    <th style={th(A, "right")}>52wH</th>
                   </tr>
                 </thead>
                 <tbody>
                   {visibleLeaders.slice(0, 20).map((m) => {
                     const gcCol = gradeCol(m.grade);
                     const isCharted = chartTicker === m.ticker;
+                    const sigTxt = m.breakoutTypes?.length
+                      ? m.breakoutTypes.join("+")
+                      : m.qualifiesZanger
+                        ? "VOL"
+                        : m.ppCount >= 2
+                          ? `PP${m.ppCount}`
+                          : "—";
                     return (
                       <tr
                         key={m.ticker}
@@ -1269,7 +1311,28 @@ function WrittenBrief({
                           boxShadow: isCharted ? `inset 2px 0 0 ${A.green}` : "none",
                         }}
                       >
-                        <td style={td()} title={m.aPlusTip}>
+                        <td style={{ ...td(), fontFamily: MONO, fontSize: 10, color: A.textDim, whiteSpace: "nowrap" }}>
+                          {sigTxt}
+                        </td>
+                        <td style={{ ...td(), whiteSpace: "nowrap" }}>
+                          <FlagButton t={m.ticker} A={A} />
+                          <Tk t={m.ticker} />
+                          {m.isBreakout ? <span title="Breakout" style={{ marginLeft: 3, fontSize: 10 }}>🔥</span> : m.qualifiesZanger ? <span title="Volume Mover" style={{ marginLeft: 3, fontSize: 10 }}>⚡</span> : null}
+                          {m.inAdr5Liq && <span title="ADR 5%+ Liquid" style={{ marginLeft: 2, fontSize: 10 }}>💧</span>}
+                        </td>
+                        <td style={{ ...td(), fontSize: 11, maxWidth: 240 }}>
+                          <div>
+                            <strong style={{ color: A.text }}>{m.theme}</strong>
+                            {m.layer && m.layer !== "—" && <span style={{ color: A.textMuted }}> · {m.layer}</span>}
+                          </div>
+                          {m.topHeadline && (
+                            <div style={{ fontSize: 10, color: A.textMuted, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                              {m.topHeadline}
+                              <Src u={m.topHeadlineUrl} />
+                            </div>
+                          )}
+                        </td>
+                        <td style={{ ...td("right"), whiteSpace: "nowrap" }} title={m.aPlusTip}>
                           <span
                             style={{
                               fontFamily: MONO,
@@ -1286,20 +1349,14 @@ function WrittenBrief({
                             {m.grade} {m.aPlusScore}
                           </span>
                         </td>
-                        <td style={{ ...td(), whiteSpace: "nowrap" }}>
-                          <FlagButton t={m.ticker} A={A} />
-                          <Tk t={m.ticker} />
-                          {m.isBreakout ? <span title="Breakout" style={{ marginLeft: 3, fontSize: 10 }}>🔥</span> : m.qualifiesZanger ? <span title="Volume Mover" style={{ marginLeft: 3, fontSize: 10 }}>⚡</span> : null}
-                          {m.inAdr5Liq && <span title="ADR 5%+ Liquid" style={{ marginLeft: 2, fontSize: 10 }}>💧</span>}
-                        </td>
-                        <td style={{ ...td(), fontSize: 11 }}>
-                          <strong style={{ color: A.text }}>{m.theme}</strong>
-                          {m.layer && m.layer !== "—" && <span style={{ color: A.textMuted }}> · {m.layer}</span>}
-                        </td>
-                        <td style={{ ...td("right"), color: pc(m.chg), fontWeight: 700 }}>{pct(m.chg, 1)}</td>
                         <td style={{ ...td("right"), color: m.thrust == null ? A.textMuted : m.thrust > 0 ? A.green : A.red, fontWeight: m.thrust != null && Math.abs(m.thrust) >= 1.5 ? 800 : 500 }}>
                           {m.thrust != null ? `${m.thrust > 0 ? "+" : ""}${m.thrust.toFixed(1)}` : "—"}
                         </td>
+                        <td style={{ ...td("right"), color: (m.adr ?? 0) >= 4 ? A.cyan : A.textDim }}>
+                          {m.adr != null ? `${m.adr.toFixed(1)}%` : "—"}
+                        </td>
+                        <td style={{ ...td("right"), color: pc(m.chg), fontWeight: 700 }}>{pct(m.chg, 1)}</td>
+                        <td style={{ ...td("right"), color: pc(m.fromOpen) }}>{pct(m.fromOpen, 1)}</td>
                         <td style={{ ...td("right"), color: (m.zvr ?? 0) >= 1.5 ? A.green : A.textDim }}>
                           {m.zvr != null ? `${m.zvr.toFixed(1)}x` : "—"}
                         </td>
@@ -1307,21 +1364,9 @@ function WrittenBrief({
                           {m.cr != null ? `${m.cr}%` : "—"}
                         </td>
                         <td style={{ ...td("right"), color: rsC(m.rs), fontWeight: 700 }}>{m.rs ?? "—"}</td>
-                        <td style={{ ...td(), fontSize: 10.5, color: A.textDim, maxWidth: 260 }}>
-                          {m.topHeadline ? (
-                            <>
-                              {m.topHeadline}
-                              <Src u={m.topHeadlineUrl} />
-                            </>
-                          ) : (
-                            <span style={{ fontFamily: MONO, color: A.textMuted }}>
-                              {[
-                                m.ppCount >= 2 ? `PP${m.ppCount}` : null,
-                                m.emaStack ? "EMA Stack" : null,
-                                m.breakoutTypes?.length ? m.breakoutTypes.join("+") : null,
-                              ].filter(Boolean).join(" · ") || "—"}
-                            </span>
-                          )}
+                        <td style={{ ...td("right"), color: A.textDim }}>{m.eps ?? "—"}</td>
+                        <td style={{ ...td("right"), color: m.off52 != null && m.off52 >= -5 ? A.green : A.textMuted }}>
+                          {pct(m.off52, 1)}
                         </td>
                       </tr>
                     );
