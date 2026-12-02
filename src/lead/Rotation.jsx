@@ -228,7 +228,17 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
     );
   };
 
-  // ── Top Stocks in Top Layers (flat deduped list from strongest / leading / ROC² layers) ──
+  // ── Top Stocks in Top Layers (flat deduped list from strongest / leading / ROC² / 1D RS layers) ──
+  const layerDelta1d = (l) => {
+    if (!l || typeof l.now !== "number" || !Number.isFinite(l.now)) return null;
+    let base = typeof l.d1 === "number" && Number.isFinite(l.d1) ? l.d1 : null;
+    if (base == null && Array.isArray(l.hist)) {
+      const clean = l.hist.filter((v) => typeof v === "number" && Number.isFinite(v));
+      if (clean.length >= 2) base = clean[clean.length - 2];
+    }
+    return base != null ? Math.round((l.now - base) * 10) / 10 : null;
+  };
+
   const topLayerSources = useMemo(() => {
     const pool = (layers || []).filter((l) => {
       if (theme && l.themeId !== theme) return false;
@@ -245,6 +255,14 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
         .map((l) => ({ l, d2: computeDruckenmillerRoc2(l) }))
         .filter(({ d2 }) => d2 && d2.roc2 > 0 && d2.v1 > 0)
         .sort((a, b) => b.d2.roc2 - a.d2.roc2 || (b.l.now ?? 0) - (a.l.now ?? 0))
+        .slice(0, 18)
+        .map(({ l }) => l);
+    }
+    if (stockPool === "rs1d") {
+      return pool
+        .map((l) => ({ l, d1: layerDelta1d(l) }))
+        .filter(({ d1 }) => d1 != null && d1 > 0)
+        .sort((a, b) => b.d1 - a.d1 || (b.l.now ?? 0) - (a.l.now ?? 0))
         .slice(0, 18)
         .map(({ l }) => l);
     }
@@ -316,6 +334,7 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
           aPlusTip: ap.tip,
           thrust,
           layerRs: layer?.now ?? null,
+          layer1d: layerDelta1d(layer),
           layerSt: layer?.st || "lag",
           roc2Obj: d2,
           roc2Val: d2?.roc2 ?? null,
@@ -1051,6 +1070,7 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
               ["rs80", "Layer RS ≥ 80", A.green, "Top liquid stocks from every layer with Layer RS ≥ 80 or Leading status"],
               ["lead", "Leading Only", "#fbbf24", "Top liquid stocks strictly inside confirmed Leading layers"],
               ["roc2", "Top ROC² Inflecting", "#c084fc", "Top liquid stocks inside the fastest accelerating / inflecting layers (Druckenmiller ROC² > 0)"],
+              ["rs1d", "RS Rank (1D)", "#38bdf8", "Top liquid stocks inside today's top 18 fastest-rising layers by 1-Day Layer RS gain (now − d1)"],
             ].map(([k, lbl, acc, tip]) => (
               <Pill key={k} on={stockPool === k} accent={acc} onClick={() => setStockPool(k)} title={tip}>
                 {lbl}
@@ -1144,8 +1164,16 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
                           <strong style={{ color: A.text }}>{m.layer}</strong>
                           <span style={{ color: A.textMuted }}> · {m.theme}</span>
                         </td>
-                        <td style={{ ...td(A, "right"), fontFamily: MONO, fontWeight: 800, color: lCol }}>
+                        <td
+                          title={m.layer1d != null ? `Layer RS ${m.layerRs} (${m.layer1d > 0 ? "+" : ""}${m.layer1d} 1D)` : undefined}
+                          style={{ ...td(A, "right"), fontFamily: MONO, fontWeight: 800, color: lCol, whiteSpace: "nowrap" }}
+                        >
                           {m.layerRs ?? "—"}
+                          {stockPool === "rs1d" && m.layer1d != null && (
+                            <span style={{ fontSize: 9.5, fontWeight: 700, color: m.layer1d >= 0 ? A.green : A.red, marginLeft: 4 }}>
+                              {m.layer1d > 0 ? "+" : ""}{Math.round(m.layer1d)}
+                            </span>
+                          )}
                         </td>
                         <td
                           title={d2?.tip}
