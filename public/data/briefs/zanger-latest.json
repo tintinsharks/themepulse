@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-01-2123",
-  "generatedAt": "2026-12-02T02:23:32.770Z",
+  "id": "zanger-2026-12-01-2225",
+  "generatedAt": "2026-12-02T03:25:46.716Z",
   "stamp": {
     "date": "2026-12-01",
-    "hhmm": "2123",
-    "pretty": "2026-12-01 21:23 ET",
-    "hours": 21,
-    "minutes": 23,
+    "hhmm": "2225",
+    "pretty": "2026-12-01 22:25 ET",
+    "hours": 22,
+    "minutes": 25,
     "day": 2
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-01",
-  "subject": "🔥 Zanger: 62 BO (AMPL, PCOR, KNTK +59) · 67 Movers | SPY +0.8% QQQ +1.8% — 21:23 ET",
+  "subject": "🔥 Zanger: 62 BO (AMPL, PCOR, KNTK +59) · 67 Movers | SPY +0.8% QQQ +1.8% — 22:25 ET",
   "breakoutCount": 62,
   "moverCount": 67,
   "market": {
@@ -91,9 +91,9 @@
       },
       {
         "name": "Crude Oil",
-        "price": 86.58,
-        "change": 0.17,
-        "changePct": 0.19674
+        "price": 86.61,
+        "change": 0.2,
+        "changePct": 0.23145
       },
       {
         "name": "Gold",
@@ -103,9 +103,9 @@
       },
       {
         "name": "BTC/USD",
-        "price": 59699.7,
-        "change": 67.25,
-        "changePct": 0.11277
+        "price": 59676.58,
+        "change": 44.13,
+        "changePct": 0.07400333
       }
     ],
     "vix": {
@@ -2518,21 +2518,29 @@
       "picks": [
         {
           "ticker": "IBTA",
+          "company": "Ibotta, Inc.",
           "theme": "Software",
           "layer": "Application Software",
           "tier": "lead",
           "grade": "C",
           "aPlusScore": 33,
+          "thrust": 0,
           "price": 58.18,
           "chg": 0.13769,
           "fromOpen": 0.5096311652414309,
           "zvr": 0.96,
           "cr": 39,
           "rs": 98,
+          "eps": 31,
+          "epsAccel": false,
           "adr": 6.2,
           "off52": -12.4,
           "sma20Pct": 0.33,
+          "breakoutTypes": [],
           "isBreakout": false,
+          "qualifiesZanger": false,
+          "inAdr5Liq": false,
+          "earningsDays": 60,
           "is2dt": true,
           "is8w": true,
           "tags": [
@@ -2544,21 +2552,29 @@
         },
         {
           "ticker": "CAKE",
+          "company": "The Cheesecake Factory Incorporated",
           "theme": "Consumer",
           "layer": "Restaurants + QSR",
           "tier": "lead",
           "grade": "C",
           "aPlusScore": 25,
+          "thrust": -0.2,
           "price": 110.41,
           "chg": -1.06631,
           "fromOpen": -0.27998554913295504,
           "zvr": 0.75,
           "cr": 6,
           "rs": 96,
+          "eps": 77,
+          "epsAccel": false,
           "adr": 4.2,
           "off52": -8.6,
           "sma20Pct": 0.72,
+          "breakoutTypes": [],
           "isBreakout": false,
+          "qualifiesZanger": false,
+          "inAdr5Liq": false,
+          "earningsDays": 59,
           "is2dt": true,
           "is8w": true,
           "tags": [
@@ -2569,21 +2585,29 @@
         },
         {
           "ticker": "VSXY",
+          "company": "Victoria's Secret & Company",
           "theme": "Consumer",
           "layer": "Luxury + Apparel",
           "tier": "lead",
           "grade": "C",
           "aPlusScore": 9,
+          "thrust": -1.1,
           "price": 99.06,
           "chg": -3.89988,
           "fromOpen": -4.52048192771084,
           "zvr": 1.61,
           "cr": 1,
           "rs": 96,
+          "eps": 96,
+          "epsAccel": false,
           "adr": 5.7,
           "off52": -14.8,
           "sma20Pct": 0.29,
+          "breakoutTypes": [],
           "isBreakout": false,
+          "qualifiesZanger": false,
+          "inAdr5Liq": true,
+          "earningsDays": 1,
           "is2dt": true,
           "is8w": false,
           "tags": [
@@ -2594,21 +2618,29 @@
         },
         {
           "ticker": "ECPG",
+          "company": "Encore Capital Group, Inc.",
           "theme": "Fintech",
           "layer": "Credit + Lending",
           "tier": "lead",
           "grade": "C",
           "aPlusScore": 34,
+          "thrust": 0.3,
           "price": 103.22,
           "chg": 1.22585,
           "fromOpen": 1.534526854219953,
           "zvr": 1.03,
           "cr": 59,
           "rs": 94,
+          "eps": 37,
+          "epsAccel": false,
           "adr": 4.9,
           "off52": -18.6,
           "sma20Pct": -1.51,
+          "breakoutTypes": [],
           "isBreakout": false,
+          "qualifiesZanger": false,
+          "inAdr5Liq": false,
+          "earningsDays": 61,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2618,21 +2650,29 @@
         },
         {
           "ticker": "ASO",
+          "company": "Academy Sports and Outdoors, Inc.",
           "theme": "Consumer",
           "layer": "Retail",
           "tier": "lead",
           "grade": "C",
           "aPlusScore": 18,
+          "thrust": -0.3,
           "price": 69.04,
           "chg": -1.14548,
           "fromOpen": 0.634064572553017,
           "zvr": 1.2,
           "cr": 61,
           "rs": 94,
+          "eps": 40,
+          "epsAccel": false,
           "adr": 4,
           "off52": -6.7,
           "sma20Pct": -0.86,
+          "breakoutTypes": [],
           "isBreakout": false,
+          "qualifiesZanger": false,
+          "inAdr5Liq": false,
+          "earningsDays": 6,
           "is2dt": false,
           "is8w": false,
           "tags": [
@@ -2642,21 +2682,29 @@
         },
         {
           "ticker": "ARHS",
+          "company": "Arhaus, Inc.",
           "theme": "Consumer",
           "layer": "Retail",
           "tier": "lead",
           "grade": "C",
           "aPlusScore": 13,
+          "thrust": -0.5,
           "price": 12.66,
           "chg": -2.61538,
           "fromOpen": -2.5404157043879882,
           "zvr": 1.26,
           "cr": 19,
           "rs": 94,
+          "eps": 33,
+          "epsAccel": false,
           "adr": 6.1,
           "off52": -16.5,
           "sma20Pct": -5.72,
+          "breakoutTypes": [],
           "isBreakout": false,
+          "qualifiesZanger": false,
+          "inAdr5Liq": false,
+          "earningsDays": 62,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2667,21 +2715,29 @@
         },
         {
           "ticker": "VAC",
+          "company": "Marriott Vacations Worldwide Corporation",
           "theme": "Internet",
           "layer": "Sports Betting",
           "tier": "lead",
           "grade": "C",
           "aPlusScore": 43,
+          "thrust": 0.8,
           "price": 112.34,
           "chg": 3.13992,
           "fromOpen": 1.784905318474217,
           "zvr": 1.16,
           "cr": 60,
           "rs": 93,
+          "eps": 20,
+          "epsAccel": false,
           "adr": 4.3,
           "off52": -14.5,
           "sma20Pct": 0.54,
+          "breakoutTypes": [],
           "isBreakout": false,
+          "qualifiesZanger": false,
+          "inAdr5Liq": false,
+          "earningsDays": 62,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2691,21 +2747,29 @@
         },
         {
           "ticker": "FTDR",
+          "company": "Frontdoor, Inc.",
           "theme": "Consumer",
           "layer": "Staples + Personal Care",
           "tier": "lead",
           "grade": "C",
           "aPlusScore": 17,
+          "thrust": -0.1,
           "price": 93.16,
           "chg": -0.57631,
           "fromOpen": -0.5338458253256406,
           "zvr": 1.05,
           "cr": 58,
           "rs": 93,
+          "eps": 71,
+          "epsAccel": false,
           "adr": 4.5,
           "off52": -9.6,
           "sma20Pct": -0.9,
+          "breakoutTypes": [],
           "isBreakout": false,
+          "qualifiesZanger": false,
+          "inAdr5Liq": false,
+          "earningsDays": 62,
           "is2dt": true,
           "is8w": true,
           "tags": [
@@ -2728,21 +2792,31 @@
       "picks": [
         {
           "ticker": "SN",
+          "company": "SharkNinja, Inc.",
           "theme": "Consumer",
           "layer": "Home + Furnishings",
           "tier": "lead",
           "grade": "A+",
           "aPlusScore": 99,
+          "thrust": 6,
           "price": 240.42,
           "chg": 2.00255,
           "fromOpen": 1.9311894515930739,
           "zvr": 12.82,
           "cr": 98,
           "rs": 98,
+          "eps": 63,
+          "epsAccel": false,
           "adr": 4.3,
           "off52": -0.1,
           "sma20Pct": 6.12,
+          "breakoutTypes": [
+            "SB$"
+          ],
           "isBreakout": true,
+          "qualifiesZanger": true,
+          "inAdr5Liq": false,
+          "earningsDays": 61,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2753,21 +2827,32 @@
         },
         {
           "ticker": "SG",
+          "company": "Sweetgreen, Inc.",
           "theme": "Consumer",
           "layer": "Restaurants + QSR",
           "tier": "lead",
           "grade": "A+",
           "aPlusScore": 95,
+          "thrust": 1.4,
           "price": 13.38,
           "chg": 6.69856,
           "fromOpen": 6.022187004754365,
           "zvr": 1.38,
           "cr": 99,
           "rs": 97,
+          "eps": 29,
+          "epsAccel": false,
           "adr": 6.8,
           "off52": -3.7,
           "sma20Pct": 5.69,
+          "breakoutTypes": [
+            "SB4%",
+            "QMAG"
+          ],
           "isBreakout": true,
+          "qualifiesZanger": true,
+          "inAdr5Liq": false,
+          "earningsDays": 62,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2779,21 +2864,32 @@
         },
         {
           "ticker": "STGW",
+          "company": "Stagwell Inc.",
           "theme": "Internet",
           "layer": "Adtech",
           "tier": "lead",
           "grade": "A+",
           "aPlusScore": 84,
+          "thrust": 1.4,
           "price": 11.95,
           "chg": 4.64098,
           "fromOpen": 4.824561403508754,
           "zvr": 1.45,
           "cr": 97,
           "rs": 97,
+          "eps": 31,
+          "epsAccel": false,
           "adr": 4.9,
           "off52": -2.5,
           "sma20Pct": 6.31,
+          "breakoutTypes": [
+            "SB4%",
+            "QMAG"
+          ],
           "isBreakout": true,
+          "qualifiesZanger": true,
+          "inAdr5Liq": false,
+          "earningsDays": 56,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2805,21 +2901,31 @@
         },
         {
           "ticker": "ELF",
+          "company": "e.l.f. Beauty, Inc.",
           "theme": "Consumer",
           "layer": "Staples + Personal Care",
           "tier": "lead",
           "grade": "A",
           "aPlusScore": 77,
+          "thrust": 0.8,
           "price": 119.88,
           "chg": 3.59488,
           "fromOpen": 2.927792564608911,
           "zvr": 1.22,
           "cr": 100,
           "rs": 96,
+          "eps": 40,
+          "epsAccel": false,
           "adr": 5.5,
           "off52": -2.6,
           "sma20Pct": 4.65,
+          "breakoutTypes": [
+            "SB$"
+          ],
           "isBreakout": true,
+          "qualifiesZanger": true,
+          "inAdr5Liq": true,
+          "earningsDays": 62,
           "is2dt": false,
           "is8w": false,
           "tags": [
@@ -2829,21 +2935,29 @@
         },
         {
           "ticker": "OSW",
+          "company": "OneSpaWorld Holdings Ltd",
           "theme": "Consumer",
           "layer": "Travel + Leisure",
           "tier": "lead",
           "grade": "A",
           "aPlusScore": 77,
+          "thrust": 0.7,
           "price": 32.81,
           "chg": 2.46721,
           "fromOpen": 1.799565622091226,
           "zvr": 1.04,
           "cr": 92,
           "rs": 94,
+          "eps": 54,
+          "epsAccel": false,
           "adr": 3.5,
           "off52": -0.7,
           "sma20Pct": 4.8,
+          "breakoutTypes": [],
           "isBreakout": false,
+          "qualifiesZanger": false,
+          "inAdr5Liq": false,
+          "earningsDays": 55,
           "is2dt": false,
           "is8w": false,
           "tags": [
@@ -2853,21 +2967,32 @@
         },
         {
           "ticker": "TRGP",
+          "company": "Targa Resources Corp.",
           "theme": "Energy",
           "layer": "Midstream + Pipelines",
           "tier": null,
           "grade": "A",
           "aPlusScore": 77,
+          "thrust": 1.7,
           "price": 300.56,
           "chg": 3.70217,
           "fromOpen": 1.927935565917771,
           "zvr": 1.61,
           "cr": 69,
           "rs": 85,
+          "eps": 85,
+          "epsAccel": false,
           "adr": 3.6,
           "off52": -5.1,
           "sma20Pct": 5.92,
+          "breakoutTypes": [
+            "SB$",
+            "QMAG"
+          ],
           "isBreakout": true,
+          "qualifiesZanger": true,
+          "inAdr5Liq": false,
+          "earningsDays": 62,
           "is2dt": false,
           "is8w": false,
           "tags": [
@@ -2877,21 +3002,32 @@
         },
         {
           "ticker": "VCTR",
+          "company": "Victory Capital Holdings, Inc.",
           "theme": "Financials",
           "layer": "Asset Management",
           "tier": "lead",
           "grade": "A",
           "aPlusScore": 75,
+          "thrust": 1.4,
           "price": 125.7,
           "chg": 3.36321,
           "fromOpen": 2.763243950294325,
           "zvr": 1.73,
           "cr": 89,
           "rs": 95,
+          "eps": 81,
+          "epsAccel": true,
           "adr": 4.3,
           "off52": -2.8,
           "sma20Pct": 4.34,
+          "breakoutTypes": [
+            "SB$",
+            "QMAG"
+          ],
           "isBreakout": true,
+          "qualifiesZanger": true,
+          "inAdr5Liq": false,
+          "earningsDays": 62,
           "is2dt": false,
           "is8w": false,
           "tags": [
@@ -2901,21 +3037,29 @@
         },
         {
           "ticker": "ABNB",
+          "company": "Airbnb, Inc.",
           "theme": "Consumer",
           "layer": "Travel + Leisure",
           "tier": "lead",
           "grade": "A",
           "aPlusScore": 75,
+          "thrust": 1.1,
           "price": 184.54,
           "chg": 3.61013,
           "fromOpen": 3.1947077342906693,
           "zvr": 1.14,
           "cr": 87,
           "rs": 90,
+          "eps": 49,
+          "epsAccel": true,
           "adr": 3.7,
           "off52": -6.7,
           "sma20Pct": 2.91,
+          "breakoutTypes": [],
           "isBreakout": false,
+          "qualifiesZanger": false,
+          "inAdr5Liq": false,
+          "earningsDays": 62,
           "is2dt": false,
           "is8w": false,
           "tags": [],
@@ -2934,21 +3078,29 @@
       "picks": [
         {
           "ticker": "IBTA",
+          "company": "Ibotta, Inc.",
           "theme": "Software",
           "layer": "Application Software",
           "tier": "lead",
           "grade": "C",
           "aPlusScore": 33,
+          "thrust": 0,
           "price": 58.18,
           "chg": 0.13769,
           "fromOpen": 0.5096311652414309,
           "zvr": 0.96,
           "cr": 39,
           "rs": 98,
+          "eps": 31,
+          "epsAccel": false,
           "adr": 6.2,
           "off52": -12.4,
           "sma20Pct": 0.33,
+          "breakoutTypes": [],
           "isBreakout": false,
+          "qualifiesZanger": false,
+          "inAdr5Liq": false,
+          "earningsDays": 60,
           "is2dt": true,
           "is8w": true,
           "tags": [
@@ -2960,21 +3112,29 @@
         },
         {
           "ticker": "RSKD",
+          "company": "Riskified Ltd.",
           "theme": "Software",
           "layer": "Application Software",
           "tier": "lead",
           "grade": "C",
           "aPlusScore": 18,
+          "thrust": -0.1,
           "price": 10.42,
           "chg": -0.7619,
           "fromOpen": -0.47755491881567025,
           "zvr": 0.93,
           "cr": 45,
           "rs": 98,
+          "eps": 16,
+          "epsAccel": false,
           "adr": 5.6,
           "off52": -6.4,
           "sma20Pct": 10.01,
+          "breakoutTypes": [],
           "isBreakout": false,
+          "qualifiesZanger": false,
+          "inAdr5Liq": false,
+          "earningsDays": 68,
           "is2dt": true,
           "is8w": false,
           "tags": [
@@ -2984,21 +3144,29 @@
         },
         {
           "ticker": "CAKE",
+          "company": "The Cheesecake Factory Incorporated",
           "theme": "Consumer",
           "layer": "Restaurants + QSR",
           "tier": "lead",
           "grade": "C",
           "aPlusScore": 25,
+          "thrust": -0.2,
           "price": 110.41,
           "chg": -1.06631,
           "fromOpen": -0.27998554913295504,
           "zvr": 0.75,
           "cr": 6,
           "rs": 96,
+          "eps": 77,
+          "epsAccel": false,
           "adr": 4.2,
           "off52": -8.6,
           "sma20Pct": 0.72,
+          "breakoutTypes": [],
           "isBreakout": false,
+          "qualifiesZanger": false,
+          "inAdr5Liq": false,
+          "earningsDays": 59,
           "is2dt": true,
           "is8w": true,
           "tags": [
@@ -3009,21 +3177,29 @@
         },
         {
           "ticker": "FLYW",
+          "company": "Flywire Corp",
           "theme": "Fintech",
           "layer": "Payments",
           "tier": "lead",
           "grade": "A",
           "aPlusScore": 66,
+          "thrust": 0.3,
           "price": 23.59,
           "chg": 0.8982,
           "fromOpen": 1.87864392139927,
           "zvr": 1.63,
           "cr": 86,
           "rs": 95,
+          "eps": 83,
+          "epsAccel": false,
           "adr": 4.6,
           "off52": -1.9,
           "sma20Pct": 6.9,
+          "breakoutTypes": [],
           "isBreakout": false,
+          "qualifiesZanger": false,
+          "inAdr5Liq": false,
+          "earningsDays": 61,
           "is2dt": true,
           "is8w": true,
           "tags": [
@@ -3035,21 +3211,29 @@
         },
         {
           "ticker": "GEO",
+          "company": "The GEO Group, Inc.",
           "theme": "Industrials",
           "layer": "Security + Services",
           "tier": "lead",
           "grade": "C",
           "aPlusScore": 48,
+          "thrust": 0.2,
           "price": 32.05,
           "chg": 1.39196,
           "fromOpen": -0.5893300248139055,
           "zvr": 0.59,
           "cr": 44,
           "rs": 94,
+          "eps": 71,
+          "epsAccel": false,
           "adr": 5.4,
           "off52": -4.6,
           "sma20Pct": 4.02,
+          "breakoutTypes": [],
           "isBreakout": false,
+          "qualifiesZanger": false,
+          "inAdr5Liq": true,
+          "earningsDays": 62,
           "is2dt": true,
           "is8w": false,
           "tags": [
@@ -3059,21 +3243,29 @@
         },
         {
           "ticker": "LION",
+          "company": "Lionsgate Studios Corp.",
           "theme": "Internet",
           "layer": "Streaming / Media",
           "tier": "lead",
           "grade": "C",
           "aPlusScore": 22,
+          "thrust": 0,
           "price": 14.37,
           "chg": -0.13899,
           "fromOpen": -0.2775850104094424,
           "zvr": 0.89,
           "cr": 16,
           "rs": 94,
+          "eps": 23,
+          "epsAccel": false,
           "adr": 3.9,
           "off52": -14,
           "sma20Pct": 4.91,
+          "breakoutTypes": [],
           "isBreakout": false,
+          "qualifiesZanger": false,
+          "inAdr5Liq": false,
+          "earningsDays": 62,
           "is2dt": true,
           "is8w": true,
           "tags": [
@@ -3085,21 +3277,29 @@
         },
         {
           "ticker": "KSS",
+          "company": "Kohl's Corporation",
           "theme": "Consumer",
           "layer": "Retail",
           "tier": "lead",
           "grade": "C",
           "aPlusScore": 21,
+          "thrust": -0.4,
           "price": 27.07,
           "chg": -2.38009,
           "fromOpen": -2.2037572254335225,
           "zvr": 0.98,
           "cr": 3,
           "rs": 94,
+          "eps": 56,
+          "epsAccel": false,
           "adr": 5.9,
           "off52": -5.9,
           "sma20Pct": 13.51,
+          "breakoutTypes": [],
           "isBreakout": false,
+          "qualifiesZanger": false,
+          "inAdr5Liq": true,
+          "earningsDays": 0,
           "is2dt": true,
           "is8w": false,
           "tags": [
@@ -3110,21 +3310,29 @@
         },
         {
           "ticker": "S",
+          "company": "SentinelOne, Inc.",
           "theme": "Cyber",
           "layer": "Platform + Endpoint",
           "tier": "lead",
           "grade": "B",
           "aPlusScore": 54,
+          "thrust": 0.1,
           "price": 25.97,
           "chg": 0.309,
           "fromOpen": 1.7832647462276974,
           "zvr": 1.15,
           "cr": 61,
           "rs": 92,
+          "eps": 12,
+          "epsAccel": false,
           "adr": 5.8,
           "off52": -2.4,
           "sma20Pct": 9.97,
+          "breakoutTypes": [],
           "isBreakout": false,
+          "qualifiesZanger": false,
+          "inAdr5Liq": true,
+          "earningsDays": 1,
           "is2dt": true,
           "is8w": false,
           "tags": [
@@ -3155,64 +3363,24 @@
         "url": "/news/427957/amplitude-to-present-at-upcoming-investor-conferences"
       }
     ],
-    "NCLH": [
+    "BE": [
       {
-        "title": "Norwegian Cruise Line Holdings Ltd. stock outperforms competitors on strong trading day",
+        "title": "BE Stock Hits Over 1-Month High On SpaceX Deal Buzz  Ross Gerber Calls Bloom Critical To The AI Buildout",
         "source": "",
-        "date": "Today 04:30PM",
-        "url": "https://www.marketwatch.com/data-news/norwegian-cruise-line-holdings-ltd-stock-outperforms-competitors-on-strong-trading-day-afd335eb-b973b99b3243?mod=mw_FV"
+        "date": "Today 08:14PM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/stock-hits-over-1-month-011422486.html"
       },
       {
-        "title": "Norwegian Cruise Line Holdings Ltd. stock underperforms Thursday when compared to competitors",
+        "title": "SpaceX Seeks Texas Air Permit for Fuel Cells to Power Planned Starbase Supercomputing Center",
         "source": "",
-        "date": "Nov-19-26 04:30PM",
-        "url": "https://www.marketwatch.com/data-news/norwegian-cruise-line-holdings-ltd-stock-underperforms-thursday-when-compared-to-competitors-ba5532c1-2113ba991796?mod=mw_FV"
+        "date": "04:08PM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/spacex-seeks-texas-air-permit-210840761.html"
       },
       {
-        "title": "Oceania Cruises Unveils New Chef's Studio Aboard Oceania Marina",
+        "title": "SpaceX Order For Bloom Energy Systems Could Represent $14B In Revenues, Says Citi",
         "source": "",
-        "date": "09:00AM",
-        "url": "/news/425270/oceania-cruises-unveils-new-chefs-studio-aboard-oceania-marina"
-      }
-    ],
-    "SG": [
-      {
-        "title": "Robbins LLP Reminds Investors it is Investigating the Officers and Directors of Sweetgreen, Inc. (SG) on Behalf of Shareholders",
-        "source": "",
-        "date": "Nov-23-26 07:54AM",
-        "url": "/news/426093/robbins-llp-reminds-investors-it-is-investigating-the-officers-and-directors-of-sweetgreen-inc-sg-on-behalf-of-shareholders"
-      },
-      {
-        "title": "Sweetgreen to Participate in the Morgan Stanley Global Consumer & Retail Conference",
-        "source": "",
-        "date": "Nov-20-26 08:30AM",
-        "url": "/news/425805/sweetgreen-to-participate-in-the-morgan-stanley-global-consumer-retail-conference"
-      },
-      {
-        "title": "In a First for the Fast Casual Industry, sweetgreen Launches Agentic Ordering",
-        "source": "",
-        "date": "Nov-18-26 08:00AM",
-        "url": "/news/424683/in-a-first-for-the-fast-casual-industry-sweetgreen-launches-agentic-ordering"
-      }
-    ],
-    "SN": [
-      {
-        "title": "Shark Beauty Launches Shark Jet",
-        "source": "",
-        "date": "Today 07:30AM",
-        "url": "/news/428523/shark-beauty-launches-shark-jet"
-      },
-      {
-        "title": "Home-builder stocks rally as Treasury rates fall and new-home sales are stronger than expected",
-        "source": "",
-        "date": "Nov-25-26 02:02PM",
-        "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-investors-inflation-data-pce-nvidia/card/home-builder-stocks-rally-as-treasury-rates-fall-and-new-home-sales-are-stronger-than-expected-hPnjGBWo9qUoAKdRsuEV?mod=mw_FV"
-      },
-      {
-        "title": "SharkNinja Set to Join the S&P 500 Index",
-        "source": "",
-        "date": "07:30AM",
-        "url": "/news/427327/sharkninja-set-to-join-the-sp-500-index"
+        "date": "12:58PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-order-bloom-energy-systems-175850135.html"
       }
     ],
     "CCL": [
@@ -3243,6 +3411,40 @@
         "url": "/news/428058/praxis-precision-medicines-to-present-clinical-and-preclinical-data-from-epilepsy-portfolio-at-2026-american-epilepsy-society-aes-annual-meeting"
       }
     ],
+    "SG": [
+      {
+        "title": "Robbins LLP Reminds Investors it is Investigating the Officers and Directors of Sweetgreen, Inc. (SG) on Behalf of Shareholders",
+        "source": "",
+        "date": "Nov-23-26 07:54AM",
+        "url": "/news/426093/robbins-llp-reminds-investors-it-is-investigating-the-officers-and-directors-of-sweetgreen-inc-sg-on-behalf-of-shareholders"
+      },
+      {
+        "title": "Sweetgreen to Participate in the Morgan Stanley Global Consumer & Retail Conference",
+        "source": "",
+        "date": "Nov-20-26 08:30AM",
+        "url": "/news/425805/sweetgreen-to-participate-in-the-morgan-stanley-global-consumer-retail-conference"
+      },
+      {
+        "title": "In a First for the Fast Casual Industry, sweetgreen Launches Agentic Ordering",
+        "source": "",
+        "date": "Nov-18-26 08:00AM",
+        "url": "/news/424683/in-a-first-for-the-fast-casual-industry-sweetgreen-launches-agentic-ordering"
+      }
+    ],
+    "ZETA": [
+      {
+        "title": "Exclusive: Zeta Global CEO on AI, sustaining growth and expanding beyond marketing",
+        "source": "",
+        "date": "Today 10:28AM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-zeta-global-ceo-ai-152819023.html"
+      },
+      {
+        "title": "Did Zeta Global Holdings Corp. Insiders Breach their Fiduciary Duties to Shareholders?",
+        "source": "",
+        "date": "Nov-24-26 03:01PM",
+        "url": "/news/427024/did-zeta-global-holdings-corp-insiders-breach-their-fiduciary-duties-to-shareholders"
+      }
+    ],
     "KNTK": [
       {
         "title": "Targa Resources to buy Kinetik in $13.3bn cash-and-stock deal",
@@ -3263,56 +3465,6 @@
         "url": "/news/428015/are-ash-kntk-lind-obtaining-fair-deals-for-their-shareholders"
       }
     ],
-    "STGW": [
-      {
-        "title": "U.S. News Unveils 2026 Best Leaders",
-        "source": "",
-        "date": "Today 12:01AM",
-        "url": "/news/428190/us-news-unveils-2026-best-leaders"
-      }
-    ],
-    "ZETA": [
-      {
-        "title": "Exclusive: Zeta Global CEO on AI, sustaining growth and expanding beyond marketing",
-        "source": "",
-        "date": "Today 10:28AM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-zeta-global-ceo-ai-152819023.html"
-      },
-      {
-        "title": "Did Zeta Global Holdings Corp. Insiders Breach their Fiduciary Duties to Shareholders?",
-        "source": "",
-        "date": "Nov-24-26 03:01PM",
-        "url": "/news/427024/did-zeta-global-holdings-corp-insiders-breach-their-fiduciary-duties-to-shareholders"
-      }
-    ],
-    "U": [
-      {
-        "title": "Where Are Short Sellers Putting Their Money Right Now?",
-        "source": "",
-        "date": "Nov-18-26 01:58PM",
-        "url": "/news/424802/where-are-short-sellers-putting-their-money-right-now"
-      }
-    ],
-    "BE": [
-      {
-        "title": "BE Stock Hits Over 1-Month High On SpaceX Deal Buzz  Ross Gerber Calls Bloom Critical To The AI Buildout",
-        "source": "",
-        "date": "Today 08:14PM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/stock-hits-over-1-month-011422486.html"
-      },
-      {
-        "title": "SpaceX Seeks Texas Air Permit for Fuel Cells to Power Planned Starbase Supercomputing Center",
-        "source": "",
-        "date": "04:08PM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/spacex-seeks-texas-air-permit-210840761.html"
-      },
-      {
-        "title": "SpaceX Order For Bloom Energy Systems Could Represent $14B In Revenues, Says Citi",
-        "source": "",
-        "date": "12:58PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-order-bloom-energy-systems-175850135.html"
-      }
-    ],
     "APG": [
       {
         "title": "APi Group to acquire G&N Holding, Expanding its Presence in Germany",
@@ -3325,6 +3477,62 @@
         "source": "",
         "date": "Nov-30-26 06:30AM",
         "url": "/news/427799/api-group-announces-closing-of-previously-announced-financing-transaction"
+      }
+    ],
+    "NCLH": [
+      {
+        "title": "Norwegian Cruise Line Holdings Ltd. stock outperforms competitors on strong trading day",
+        "source": "",
+        "date": "Today 04:30PM",
+        "url": "https://www.marketwatch.com/data-news/norwegian-cruise-line-holdings-ltd-stock-outperforms-competitors-on-strong-trading-day-afd335eb-b973b99b3243?mod=mw_FV"
+      },
+      {
+        "title": "Norwegian Cruise Line Holdings Ltd. stock underperforms Thursday when compared to competitors",
+        "source": "",
+        "date": "Nov-19-26 04:30PM",
+        "url": "https://www.marketwatch.com/data-news/norwegian-cruise-line-holdings-ltd-stock-underperforms-thursday-when-compared-to-competitors-ba5532c1-2113ba991796?mod=mw_FV"
+      },
+      {
+        "title": "Oceania Cruises Unveils New Chef's Studio Aboard Oceania Marina",
+        "source": "",
+        "date": "09:00AM",
+        "url": "/news/425270/oceania-cruises-unveils-new-chefs-studio-aboard-oceania-marina"
+      }
+    ],
+    "U": [
+      {
+        "title": "Where Are Short Sellers Putting Their Money Right Now?",
+        "source": "",
+        "date": "Nov-18-26 01:58PM",
+        "url": "/news/424802/where-are-short-sellers-putting-their-money-right-now"
+      }
+    ],
+    "STGW": [
+      {
+        "title": "U.S. News Unveils 2026 Best Leaders",
+        "source": "",
+        "date": "Today 12:01AM",
+        "url": "/news/428190/us-news-unveils-2026-best-leaders"
+      }
+    ],
+    "SN": [
+      {
+        "title": "Shark Beauty Launches Shark Jet",
+        "source": "",
+        "date": "Today 07:30AM",
+        "url": "/news/428523/shark-beauty-launches-shark-jet"
+      },
+      {
+        "title": "Home-builder stocks rally as Treasury rates fall and new-home sales are stronger than expected",
+        "source": "",
+        "date": "Nov-25-26 02:02PM",
+        "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-investors-inflation-data-pce-nvidia/card/home-builder-stocks-rally-as-treasury-rates-fall-and-new-home-sales-are-stronger-than-expected-hPnjGBWo9qUoAKdRsuEV?mod=mw_FV"
+      },
+      {
+        "title": "SharkNinja Set to Join the S&P 500 Index",
+        "source": "",
+        "date": "07:30AM",
+        "url": "/news/427327/sharkninja-set-to-join-the-sp-500-index"
       }
     ]
   },
