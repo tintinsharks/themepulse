@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-02-am.json",
+  "latest": "brief-2026-12-02-pm.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-02-pm",
+      "date": "2026-12-02",
+      "session": "pm",
+      "label": "Postmarket Brief — Wed, Dec 2, 2026 (3:12 PM PT / 6:12 PM ET)",
+      "file": "brief-2026-12-02-pm.json",
+      "regime": "Confirmed Uptrend (75%–90% Target Equity Exposure — IWM Leads at +0.53% with 74% CR, SPY & QQQ Hold Above 200d SMAs, VIX Hits Multi-Week Low 18.19; 22 Leading vs. 8 Breaking Down Layers)"
+    },
     {
       "id": "brief-2026-12-02-am",
       "date": "2026-12-02",
