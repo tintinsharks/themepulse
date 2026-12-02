@@ -4,7 +4,7 @@
   "px": 22.91,
   "layer": "Threat Operations",
   "peak": 24.17,
-  "last_seen": "2026-12-01",
+  "last_seen": "2026-12-02",
   "ondeck": false
  },
  "TENB": {
@@ -40,7 +40,7 @@
   "px": 212.08,
   "layer": "Oncology",
   "peak": 244.58,
-  "last_seen": "2026-12-01",
+  "last_seen": "2026-12-02",
   "ondeck": false
  },
  "TGTX": {
@@ -48,7 +48,7 @@
   "px": 63.99,
   "layer": "Oncology",
   "peak": 70.13,
-  "last_seen": "2026-12-01",
+  "last_seen": "2026-12-02",
   "ondeck": false
  },
  "OKTA": {
@@ -56,7 +56,7 @@
   "px": 206.28,
   "layer": "Platform + Endpoint",
   "peak": 216.2,
-  "last_seen": "2026-12-01",
+  "last_seen": "2026-12-02",
   "ondeck": false
  },
  "AMRX": {
@@ -105,8 +105,8 @@
   "entered": "2026-11-25",
   "px": 26.44,
   "layer": "Adtech",
-  "peak": 27.97,
-  "last_seen": "2026-12-01",
+  "peak": 28.02,
+  "last_seen": "2026-12-02",
   "ondeck": false
  },
  "PUBM": {
@@ -114,7 +114,7 @@
   "px": 19.51,
   "layer": "Adtech",
   "peak": 20.67,
-  "last_seen": "2026-12-01",
+  "last_seen": "2026-12-02",
   "ondeck": false
  },
  "INTA": {
@@ -154,7 +154,7 @@
   "px": 260.46,
   "layer": "Cloud + Network Sec",
   "peak": 260.46,
-  "last_seen": "2026-12-01",
+  "last_seen": "2026-12-02",
   "ondeck": false
  },
  "NET": {
@@ -162,7 +162,15 @@
   "px": 336.09,
   "layer": "Cloud + Network Sec",
   "peak": 336.09,
-  "last_seen": "2026-12-01",
+  "last_seen": "2026-12-02",
+  "ondeck": true
+ },
+ "RPD": {
+  "entered": "2026-12-02",
+  "px": 17.19,
+  "layer": "Threat Operations",
+  "peak": 17.19,
+  "last_seen": "2026-12-02",
   "ondeck": true
  }
 }

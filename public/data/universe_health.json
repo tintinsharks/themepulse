@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-01T19:17",
- "universe": 2941,
- "in_layer": 2432,
+ "generated": "2026-12-02T11:34",
+ "universe": 2952,
+ "in_layer": 2440,
  "layers": 161,
  "checks": [
   {
    "id": "dead_curated",
    "label": "Curated layer tickers missing from the universe",
-   "count": 36,
+   "count": 34,
    "items": [
     "Airlines:SNCY",
     "Airlines:UP",
@@ -36,8 +36,6 @@
     "Machine Vision + LiDAR:MVIS",
     "Machinery:THR",
     "Neobanks + Digital:LC",
-    "Platform + Endpoint:LAES",
-    "Pure-Play Hardware:LAES",
     "Rare Earths:AREC",
     "Rare Earths:IDR",
     "Service + Delivery:RR",
@@ -120,13 +118,12 @@
   {
    "id": "stale_prices",
    "label": "Liquid names whose price history is behind 2026-12-01",
-   "count": 6,
+   "count": 5,
    "items": [
     "DSGR",
     "DV",
     "HZO",
     "PSNL",
-    "TCBI",
     "VAL"
    ],
    "status": "ok",
