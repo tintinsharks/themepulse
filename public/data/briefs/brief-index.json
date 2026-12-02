@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-01-pm.json",
+  "latest": "brief-2026-12-02-am.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-02-am",
+      "date": "2026-12-02",
+      "session": "am",
+      "label": "Premarket Brief — Wed, Dec 2, 2026 (6:29 AM PT / 9:29 AM ET)",
+      "file": "brief-2026-12-02-am.json",
+      "regime": "Confirmed Uptrend (75%–90% Target Equity Exposure — SPY & QQQ Hold Above 200d SMAs; 19 Leading vs. 9 Breaking Down Layers; Buy Pivot Retests, Do Not Chase Extended Hardware)"
+    },
     {
       "id": "brief-2026-12-01-pm",
       "date": "2026-12-01",
