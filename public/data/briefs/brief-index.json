@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-03-intraday-0910.json",
+  "latest": "brief-2026-12-03-intraday-1002.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-03-intraday-1002",
+      "date": "2026-12-03",
+      "session": "intraday",
+      "label": "Intraday Brief — Thu, Dec 3, 2026 (10:05 AM PT / 1:05 PM ET)",
+      "file": "brief-2026-12-03-intraday-1002.json",
+      "regime": "Confirmed Uptrend — Early-Afternoon Institutional Follow-Through With SPY & QQQ at New Session Highs Above 200d SMAs (75%–85% Target Equity Exposure: 24 Leading vs. 8 Breaking Down Layers)"
+    },
     {
       "id": "brief-2026-12-03-intraday-0910",
       "date": "2026-12-03",
