@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-03-intraday-1002.json",
+  "latest": "brief-2026-12-03-intraday-1118.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-03-intraday-1118",
+      "date": "2026-12-03",
+      "session": "intraday",
+      "label": "Intraday Brief — Thu, Dec 3, 2026 (11:18 AM PT / 2:18 PM ET)",
+      "file": "brief-2026-12-03-intraday-1118.json",
+      "regime": "Confirmed Uptrend — Mid-Afternoon Index Digestion Above 200d SMAs Testing Relative Strength (75%–85% Target Equity Exposure: 24 Leading vs. 8 Breaking Down Layers)"
+    },
     {
       "id": "brief-2026-12-03-intraday-1002",
       "date": "2026-12-03",
