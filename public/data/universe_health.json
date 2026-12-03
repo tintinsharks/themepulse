@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T11:34",
+ "generated": "2026-12-03T00:27",
  "universe": 2952,
  "in_layer": 2440,
  "layers": 161,
@@ -78,7 +78,7 @@
   {
    "id": "untagged",
    "label": "Liquid (\u2265$25M/day) non-REITs with no theme tag",
-   "count": 11,
+   "count": 13,
    "items": [
     "SKHY",
     "CBRS",
@@ -90,7 +90,9 @@
     "JCPB",
     "JMUB",
     "BSP",
-    "FRVO"
+    "FRVO",
+    "QNT",
+    "MBGL"
    ],
    "status": "warn",
    "note": ""
@@ -98,8 +100,9 @@
   {
    "id": "young_unranked",
    "label": "Listings 2\u201312 months old with no RS rank",
-   "count": 3,
+   "count": 4,
    "items": [
+    "EMAT(2026-01-06)",
     "CMCSV(2025-12-15)",
     "VSNTV(2025-12-15)",
     "AACI(2026-03-27)"
@@ -117,13 +120,14 @@
   },
   {
    "id": "stale_prices",
-   "label": "Liquid names whose price history is behind 2026-12-01",
-   "count": 5,
+   "label": "Liquid names whose price history is behind 2026-12-02",
+   "count": 6,
    "items": [
-    "DSGR",
+    "AES",
     "DV",
     "HZO",
     "PSNL",
+    "TECH",
     "VAL"
    ],
    "status": "ok",
