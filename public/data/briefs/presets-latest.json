@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-03T00:29:56.336Z",
-  "et": "2026-12-02 19:29 ET",
-  "date": "2026-12-02",
+  "generatedAt": "2026-12-03T05:12:28.619Z",
+  "et": "2026-12-03 00:12 ET",
+  "date": "2026-12-03",
   "phase": "midday",
-  "mode": "Live Intraday (681 quotes from https://themepulse.vercel.app)",
+  "mode": "Live Intraday (678 quotes from https://themepulse.vercel.app)",
   "pipelineDate": "2026-12-03",
   "links": {
     "pullback": "https://themepulse.vercel.app/?view=brief&preset=pullback",

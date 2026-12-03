@@ -1,20 +1,20 @@
 {
-  "id": "zanger-2026-12-02-1929",
-  "generatedAt": "2026-12-03T00:29:56.336Z",
+  "id": "zanger-2026-12-03-0012",
+  "generatedAt": "2026-12-03T05:12:28.619Z",
   "stamp": {
-    "date": "2026-12-02",
-    "hhmm": "1929",
-    "pretty": "2026-12-02 19:29 ET",
-    "hours": 19,
-    "minutes": 29,
-    "day": 3
+    "date": "2026-12-03",
+    "hhmm": "0012",
+    "pretty": "2026-12-03 00:12 ET",
+    "hours": 0,
+    "minutes": 12,
+    "day": 4
   },
   "clock": {
     "rth": false,
-    "today": "2026-12-02",
+    "today": "2026-12-03",
     "session": "2026-12-02"
   },
-  "mode": "Live Intraday (681 quotes from https://themepulse.vercel.app)",
+  "mode": "Live Intraday (678 quotes from https://themepulse.vercel.app)",
   "phase": {
     "id": "midday",
     "label": "INTRADAY UPDATE",
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-03",
-  "subject": "🔥 Zanger: 63 BO (50 NEW) (CDNA, AMRX, WEX +60) · 65 Movers | SPY -0.0% QQQ -0.6% — 19:29 ET",
+  "subject": "🔥 Zanger: 63 BO (CDNA, AMRX, WEX +60) · 65 Movers | SPY -0.0% QQQ -0.6% — 00:12 ET",
   "breakoutCount": 63,
   "moverCount": 65,
   "market": {
@@ -67,45 +67,45 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 736.45,
-        "change": -2.41,
-        "changePct": -0.33
+        "price": 736.35,
+        "change": -2.51,
+        "changePct": -0.34
       },
       {
         "name": "Nasdaq 100",
-        "price": 663.343,
-        "change": -2.92,
-        "changePct": -0.44
+        "price": 663.5,
+        "change": -2.76,
+        "changePct": -0.41
       },
       {
         "name": "Russell 2000",
-        "price": 276.17,
-        "change": -0.8,
-        "changePct": -0.29
+        "price": 276.24,
+        "change": -0.73,
+        "changePct": -0.26
       },
       {
         "name": "Dow",
-        "price": 510.03,
-        "change": -2.58,
-        "changePct": -0.5
+        "price": 510.3,
+        "change": -2.31,
+        "changePct": -0.45
       },
       {
         "name": "Crude Oil",
-        "price": 87.16,
-        "change": 0.17,
-        "changePct": 0.19542
+        "price": 86.81,
+        "change": -0.18,
+        "changePct": -0.20692
       },
       {
         "name": "Gold",
-        "price": 3669.3,
-        "change": -10.2,
-        "changePct": -0.27721
+        "price": 3678.2,
+        "change": -1.3,
+        "changePct": -0.03533089
       },
       {
         "name": "BTC/USD",
-        "price": 59129.36,
-        "change": -503.09,
-        "changePct": -0.84365
+        "price": 58579.63,
+        "change": -288.66,
+        "changePct": -0.49035
       }
     ],
     "vix": {
@@ -163,7 +163,7 @@
       "t2108": 47,
       "ratio5d": 0,
       "liveAdv": 504,
-      "liveDec": 167,
+      "liveDec": 164,
       "livePctAdv": 75
     },
     "fomc": {
@@ -173,117 +173,20 @@
     "commentary": [
       "Market Quality 68/100 (CAUTION · REDUCED size · Chop). Mixed/selective tape — stick to A+ leaders and reduced sizing.",
       "Index action: SPY -0.03% (CR 46%) · QQQ -0.56% (CR 56%) · IWM +0.53% (CR 73%) · DIA +0.68% (CR 62%). DIA leading vs QQQ lagging.",
-      "Breadth & rotation: 75% of liquid leaders green intraday (504↑ / 167↓); 7/11 sectors positive (leaders: XLV +1.7%, XLU +1.4%; laggards: XLK -0.9%, XLC -0.3%); 53% of stocks >50MA; Stockbee 4% movers 186↑ vs 82↓ (T2108 47%).",
-      "Tape & risk: VIX 18.38 (-4.6%) — normal volatility · 10Y yield 5.08% (+0.5%) · Breakout hold rate 52/115 (45%)."
+      "Breadth & rotation: 75% of liquid leaders green intraday (504↑ / 164↓); 7/11 sectors positive (leaders: XLV +1.7%, XLU +1.4%; laggards: XLK -0.9%, XLC -0.3%); 53% of stocks >50MA; Stockbee 4% movers 186↑ vs 82↓ (T2108 47%).",
+      "Tape & risk: VIX 18.38 (-4.6%) — normal volatility · 10Y yield 5.08% (+0.5%)."
     ]
   },
   "delta": {
-    "hasPriorState": true,
-    "newBreakoutCount": 50,
-    "fadedCount": 12,
-    "fadedBreakouts": [
-      {
-        "ticker": "AMPL",
-        "theme": "Software",
-        "prevChg": 10.91429,
-        "chg": 0.92736,
-        "cr": 75,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "PCOR",
-        "theme": "Software",
-        "prevChg": 5.63212,
-        "chg": 1.22946,
-        "cr": 96,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "KNTK",
-        "theme": "Energy",
-        "prevChg": 4.02625,
-        "chg": 2.11424,
-        "cr": 48,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "TPC",
-        "theme": "Infra Build",
-        "prevChg": 4.46768,
-        "chg": -0.6976,
-        "cr": 25,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "NCLH",
-        "theme": "Consumer",
-        "prevChg": 8.73288,
-        "chg": 0.52493,
-        "cr": 47,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "BE",
-        "theme": "Energy",
-        "prevChg": 18.08544,
-        "chg": -0.62935,
-        "cr": 74,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "LYV",
-        "theme": "Internet",
-        "prevChg": 2.88373,
-        "chg": 0.75097,
-        "cr": 37,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "APP",
-        "theme": "Internet",
-        "prevChg": 4.62705,
-        "chg": -1.2739,
-        "cr": 31,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "STGW",
-        "theme": "Internet",
-        "prevChg": 4.64098,
-        "chg": -1.67364,
-        "cr": 17,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "NDSN",
-        "theme": "Industrials",
-        "prevChg": 3.08019,
-        "chg": -0.39404,
-        "cr": 14,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "VIRT",
-        "theme": "Financials",
-        "prevChg": 5.82139,
-        "chg": -6.905,
-        "cr": 6,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "TRGP",
-        "theme": "Energy",
-        "prevChg": 3.70217,
-        "chg": 2.29239,
-        "cr": 57,
-        "reason": "dropped from breakout"
-      }
-    ],
+    "hasPriorState": false,
+    "newBreakoutCount": 0,
+    "fadedCount": 0,
+    "fadedBreakouts": [],
     "holdRate": {
       "holding": 52,
       "active": 63,
-      "totalToday": 115,
-      "pct": 45
+      "totalToday": 63,
+      "pct": 83
     }
   },
   "portfolioAlerts": {
@@ -750,7 +653,7 @@
           {
             "title": "Okta earnings analysis: questions answered and next catalysts",
             "source": "",
-            "date": "Today 03:30PM",
+            "date": "Dec-02-26 03:30PM",
             "url": "https://finance.yahoo.com/markets/stocks/articles/okta-earnings-analysis-questions-answered-203037914.html"
           },
           {
@@ -842,7 +745,7 @@
           {
             "title": "Every Homebuyer Signs With DocuSignNow Profit Is Set to Jump 222%",
             "source": "",
-            "date": "Today 03:13PM",
+            "date": "Dec-02-26 03:13PM",
             "url": "https://finance.yahoo.com/markets/stocks/articles/every-homebuyer-signs-docusign-now-201312155.html"
           },
           {
@@ -931,7 +834,7 @@
           {
             "title": "Dollar Tree feels weight of tighter trucking market, fuel costs",
             "source": "",
-            "date": "Today 10:48AM",
+            "date": "Dec-02-26 10:48AM",
             "url": "https://finance.yahoo.com/economy/policy/articles/dollar-tree-feels-weight-tighter-154804647.html"
           },
           {
@@ -1529,7 +1432,7 @@
             "ticker": "DOCU",
             "title": "Every Homebuyer Signs With DocuSignNow Profit Is Set to Jump 222%",
             "source": "",
-            "date": "Today 03:13PM",
+            "date": "Dec-02-26 03:13PM",
             "url": "https://finance.yahoo.com/markets/stocks/articles/every-homebuyer-signs-docusign-now-201312155.html"
           },
           {
@@ -1629,7 +1532,7 @@
             "ticker": "OKTA",
             "title": "Okta earnings analysis: questions answered and next catalysts",
             "source": "",
-            "date": "Today 03:30PM",
+            "date": "Dec-02-26 03:30PM",
             "url": "https://finance.yahoo.com/markets/stocks/articles/okta-earnings-analysis-questions-answered-203037914.html"
           },
           {
@@ -1727,7 +1630,7 @@
             "ticker": "DLTR",
             "title": "Dollar Tree feels weight of tighter trucking market, fuel costs",
             "source": "",
-            "date": "Today 10:48AM",
+            "date": "Dec-02-26 10:48AM",
             "url": "https://finance.yahoo.com/economy/policy/articles/dollar-tree-feels-weight-tighter-154804647.html"
           },
           {
@@ -3027,6 +2930,104 @@
     ]
   },
   "headlines": {
+    "AMRX": [
+      {
+        "title": "Amneal to Participate in Piper Sandler 38th Annual Healthcare Conference",
+        "source": "",
+        "date": "Nov-23-26 04:05PM",
+        "url": "/news/426427/amneal-to-participate-in-piper-sandler-38th-annual-healthcare-conference"
+      },
+      {
+        "title": "While Moderna sank 17%, this generic drugmaker quietly jumped 64%",
+        "source": "",
+        "date": "Nov-19-26 04:27AM",
+        "url": "https://finance.yahoo.com/healthcare/articles/while-moderna-sank-17-generic-092725720.html"
+      }
+    ],
+    "CPA": [
+      {
+        "title": "Copa Beats As Fares Outrun Fuel, But A Second Margin Cut Keeps Earnings Growth Flat",
+        "source": "",
+        "date": "Nov-19-26 01:41PM",
+        "url": "/news/425440/copa-beats-as-fares-outrun-fuel-but-a-second-margin-cut-keeps-earnings-growth-flat"
+      }
+    ],
+    "LTH": [
+      {
+        "title": "Arrive Fueled, Not Famished at the Holiday Table, Plus Five Other Expert Tips from Life Time",
+        "source": "",
+        "date": "Nov-25-26 01:00PM",
+        "url": "/news/427400/arrive-fueled-not-famished-at-the-holiday-table-plus-five-other-expert-tips-from-life-time"
+      },
+      {
+        "title": "Vancouver Beauty-Tech Platform Turns Salon Memberships Into Monthly Revenue",
+        "source": "",
+        "date": "Nov-23-26 08:59AM",
+        "url": "/news/426234/vancouver-beauty-tech-platform-turns-salon-memberships-into-monthly-revenue"
+      }
+    ],
+    "SG": [
+      {
+        "title": "Robbins LLP Reminds Investors it is Investigating the Officers and Directors of Sweetgreen, Inc. (SG) on Behalf of Shareholders",
+        "source": "",
+        "date": "Nov-23-26 07:54AM",
+        "url": "/news/426093/robbins-llp-reminds-investors-it-is-investigating-the-officers-and-directors-of-sweetgreen-inc-sg-on-behalf-of-shareholders"
+      },
+      {
+        "title": "Sweetgreen to Participate in the Morgan Stanley Global Consumer & Retail Conference",
+        "source": "",
+        "date": "Nov-20-26 08:30AM",
+        "url": "/news/425805/sweetgreen-to-participate-in-the-morgan-stanley-global-consumer-retail-conference"
+      }
+    ],
+    "BOX": [
+      {
+        "title": "Box earnings analysis: questions answered and next catalysts",
+        "source": "",
+        "date": "Dec-02-26 03:38PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/box-earnings-analysis-questions-answered-203818711.html"
+      },
+      {
+        "title": "Boxs growth acceleration strengthens AI investment case, says BofA",
+        "source": "",
+        "date": "01:44PM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/box-growth-acceleration-strengthens-ai-184400940.html"
+      },
+      {
+        "title": "6 Straight Quarters of Rising Revenue Make Box's 'AI Beneficiary Story' Hard to Deny",
+        "source": "",
+        "date": "11:12AM",
+        "url": "https://www.barrons.com/articles/box-earnings-stock-price-ai-e39adac7?mod=bar_FV"
+      }
+    ],
+    "WEX": [
+      {
+        "title": "WEX Expands GLP-1 HRA Solution With Virtual Access Options, Member Support and Outcomes Management",
+        "source": "",
+        "date": "Nov-19-26 09:00AM",
+        "url": "https://www.businesswire.com/news/home/20261119143765/en/"
+      }
+    ],
+    "SMMT": [
+      {
+        "title": "Summit Therapeutics co-CEOs weigh in on new lung cancer drug trials",
+        "source": "",
+        "date": "Dec-02-26 07:15PM",
+        "url": "https://www.youtube.com/watch?v=bsRoyn9xupo"
+      },
+      {
+        "title": "Summit's Cancer Trial Success Boosts CBIO Stock, With Guggenheim Calling It A Key De-Risking Event",
+        "source": "",
+        "date": "Dec-01-26 02:06PM",
+        "url": "https://finance.yahoo.com/healthcare/articles/summits-cancer-trial-success-boosts-190619796.html"
+      },
+      {
+        "title": "SMMT Vs. MLTX Vs. IBRX: Which Biotech Stock Has The Biggest Upside As FDA Catalysts Approach?",
+        "source": "",
+        "date": "Nov-30-26 10:41PM",
+        "url": "https://finance.yahoo.com/healthcare/articles/smmt-vs-mltx-vs-ibrx-034148691.html"
+      }
+    ],
     "CDNA": [
       {
         "title": "Dow Jones Futures: Stock Market Makes Bullish Move, Tesla Leads 7 New Buys; Nvidia's Jensen Huang Heads To Capitol Hill",
@@ -3047,39 +3048,31 @@
         "url": "https://www.investors.com/research/ibd-stock-of-the-day/caredx-stock-organ-transplants?mod=IBD_FV"
       }
     ],
-    "CPA": [
+    "OKTA": [
       {
-        "title": "Copa Beats As Fares Outrun Fuel, But A Second Margin Cut Keeps Earnings Growth Flat",
+        "title": "Okta earnings analysis: questions answered and next catalysts",
         "source": "",
-        "date": "Nov-19-26 01:41PM",
-        "url": "/news/425440/copa-beats-as-fares-outrun-fuel-but-a-second-margin-cut-keeps-earnings-growth-flat"
-      }
-    ],
-    "CPAY": [
-      {
-        "title": "UBS downgrades BILL after Corpays $1.1B investment",
-        "source": "",
-        "date": "Nov-23-26 02:29PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/ubs-downgrades-bill-corpay-1-192900874.html"
+        "date": "Dec-02-26 03:30PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/okta-earnings-analysis-questions-answered-203037914.html"
       },
       {
-        "title": "Bill sells for $6B to TPG, Corpay",
+        "title": "Okta Stock Slumps After Solid Q3 Results: Stifel Says Wall Streets Bar Was Too High, While Citi Watches For More Visible And Durable Topline Inflection",
         "source": "",
-        "date": "Nov-20-26 10:54AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/bill-sells-6b-tpg-corpay-155400695.html"
+        "date": "10:22AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/okta-stock-slumps-solid-q3-152208643.html"
       },
       {
-        "title": "BILL to be acquired by TPG and Corpay in $6 billion all-cash deal",
+        "title": "Okta shares slide as higher spending and weaker margin outlook overshadow earnings beat",
         "source": "",
-        "date": "10:35AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/bill-acquired-tpg-corpay-6-153500999.html"
+        "date": "09:44AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/okta-shares-slide-higher-spending-144400998.html"
       }
     ],
     "DOCU": [
       {
         "title": "Every Homebuyer Signs With DocuSignNow Profit Is Set to Jump 222%",
         "source": "",
-        "date": "Today 03:13PM",
+        "date": "Dec-02-26 03:13PM",
         "url": "https://finance.yahoo.com/markets/stocks/articles/every-homebuyer-signs-docusign-now-201312155.html"
       },
       {
@@ -3095,39 +3088,11 @@
         "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-bullish-move-tesla-new-buys-nvidia-ceo-jensen-huang-congress?mod=IBD_FV"
       }
     ],
-    "LTH": [
-      {
-        "title": "Arrive Fueled, Not Famished at the Holiday Table, Plus Five Other Expert Tips from Life Time",
-        "source": "",
-        "date": "Nov-25-26 01:00PM",
-        "url": "/news/427400/arrive-fueled-not-famished-at-the-holiday-table-plus-five-other-expert-tips-from-life-time"
-      },
-      {
-        "title": "Vancouver Beauty-Tech Platform Turns Salon Memberships Into Monthly Revenue",
-        "source": "",
-        "date": "Nov-23-26 08:59AM",
-        "url": "/news/426234/vancouver-beauty-tech-platform-turns-salon-memberships-into-monthly-revenue"
-      }
-    ],
-    "AMRX": [
-      {
-        "title": "Amneal to Participate in Piper Sandler 38th Annual Healthcare Conference",
-        "source": "",
-        "date": "Nov-23-26 04:05PM",
-        "url": "/news/426427/amneal-to-participate-in-piper-sandler-38th-annual-healthcare-conference"
-      },
-      {
-        "title": "While Moderna sank 17%, this generic drugmaker quietly jumped 64%",
-        "source": "",
-        "date": "Nov-19-26 04:27AM",
-        "url": "https://finance.yahoo.com/healthcare/articles/while-moderna-sank-17-generic-092725720.html"
-      }
-    ],
     "DLTR": [
       {
         "title": "Dollar Tree feels weight of tighter trucking market, fuel costs",
         "source": "",
-        "date": "Today 10:48AM",
+        "date": "Dec-02-26 10:48AM",
         "url": "https://finance.yahoo.com/economy/policy/articles/dollar-tree-feels-weight-tighter-154804647.html"
       },
       {
@@ -3141,34 +3106,6 @@
         "source": "",
         "date": "Nov-25-26 06:10PM",
         "url": "https://finance.yahoo.com/economy/articles/higher-fuel-costs-weigh-apparel-231000475.html"
-      }
-    ],
-    "WEX": [
-      {
-        "title": "WEX Expands GLP-1 HRA Solution With Virtual Access Options, Member Support and Outcomes Management",
-        "source": "",
-        "date": "Nov-19-26 09:00AM",
-        "url": "https://www.businesswire.com/news/home/20261119143765/en/"
-      }
-    ],
-    "OKTA": [
-      {
-        "title": "Okta earnings analysis: questions answered and next catalysts",
-        "source": "",
-        "date": "Today 03:30PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/okta-earnings-analysis-questions-answered-203037914.html"
-      },
-      {
-        "title": "Okta Stock Slumps After Solid Q3 Results: Stifel Says Wall Streets Bar Was Too High, While Citi Watches For More Visible And Durable Topline Inflection",
-        "source": "",
-        "date": "10:22AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/okta-stock-slumps-solid-q3-152208643.html"
-      },
-      {
-        "title": "Okta shares slide as higher spending and weaker margin outlook overshadow earnings beat",
-        "source": "",
-        "date": "09:44AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/okta-shares-slide-higher-spending-144400998.html"
       }
     ]
   },
@@ -3434,8 +3371,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": true,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "AMRX",
@@ -3500,8 +3437,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "WEX",
@@ -3566,8 +3503,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "PCTY",
@@ -3632,8 +3569,206 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "SG",
+      "company": "Sweetgreen, Inc.",
+      "theme": "Consumer",
+      "themeId": "consumer",
+      "layer": "Restaurants + QSR",
+      "layerStatus": "lead",
+      "layerRank": 92,
+      "layerFlags": [],
+      "tier": "lead",
+      "price": 14.39,
+      "chg": 7.54858,
+      "volume": 8350477,
+      "is9M": false,
+      "dollarMove": 1.01,
+      "fromOpen": 8.521870286576183,
+      "zvr": 1.83,
+      "cr": 92,
+      "rs": 98,
+      "eps": 29,
+      "epsTip": "EPS Rating 29 — last qtr -100% · prior qtr +200% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
+      "epsAccel": false,
+      "earningsDays": 60,
+      "earningsDisplay": "~2/2/2027",
+      "adr": 7.2,
+      "off52": -0.7,
+      "sma20Pct": 15.7,
+      "ext20Adr": 2.18,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 4,
+      "avgDollarVol": 72459200,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 78.5,
+      "alphaPts": 0,
+      "guiraoResistance": 14.49,
+      "pivotGapPct": -0.69,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": true,
+      "peadDoubleBeat": true,
+      "lastEpsSurprisePct": 11.44,
+      "lastRevenueSurprisePct": 3.5,
+      "positiveSurpriseStreak": 1,
+      "instNetChangePct": null,
+      "udv20": 1.23,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": true,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "BOX",
+      "company": "Box, Inc.",
+      "theme": "Software",
+      "themeId": "software",
+      "layer": "Collab + Productivity",
+      "layerStatus": "weak",
+      "layerRank": 76,
+      "layerFlags": [],
+      "tier": "lead",
+      "price": 49.54,
+      "chg": 8.47383,
+      "volume": 7165972,
+      "is9M": false,
+      "dollarMove": 3.87,
+      "fromOpen": 2.1443298969072044,
+      "zvr": 2.68,
+      "cr": 68,
+      "rs": 95,
+      "eps": 95,
+      "epsTip": "EPS Rating 95 — last qtr +50% · prior qtr +200% · 3-yr median +93%/yr (incl. −10 for 1 down yr)",
+      "epsAccel": false,
+      "earningsDays": -3,
+      "earningsDisplay": "12/1/2026",
+      "adr": 3.6,
+      "off52": -2.5,
+      "sma20Pct": 11.9,
+      "ext20Adr": 3.35,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 3,
+      "avgDollarVol": 130426707,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 77.9,
+      "alphaPts": 4,
+      "guiraoResistance": 50.81,
+      "pivotGapPct": -2.5,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": true,
+      "peadDoubleBeat": true,
+      "lastEpsSurprisePct": 0.48,
+      "lastRevenueSurprisePct": 0.57,
+      "positiveSurpriseStreak": 3,
+      "instNetChangePct": null,
+      "udv20": 2.05,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "SMMT",
+      "company": "Summit Therapeutics Inc.",
+      "theme": "Healthcare",
+      "themeId": "health",
+      "layer": "Biotech",
+      "layerStatus": "lead",
+      "layerRank": 91,
+      "layerFlags": [],
+      "tier": "lead",
+      "price": 27.69,
+      "chg": 17.93015,
+      "volume": 25722371,
+      "is9M": true,
+      "dollarMove": 4.21,
+      "fromOpen": 14.658385093167702,
+      "zvr": 1.71,
+      "cr": 98,
+      "rs": 98,
+      "eps": 6,
+      "epsTip": "EPS Rating 6 — last qtr -100% · prior qtr -100% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
+      "epsAccel": false,
+      "earningsDays": 46,
+      "earningsDisplay": "~1/19/2027",
+      "adr": 11.1,
+      "off52": -5.3,
+      "sma20Pct": 87.5,
+      "ext20Adr": 7.88,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 2,
+      "avgDollarVol": 235849563,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 72.6,
+      "alphaPts": -2,
+      "guiraoResistance": 27.83,
+      "pivotGapPct": -0.5,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": true,
+      "peadDoubleBeat": false,
+      "lastEpsSurprisePct": 7.72,
+      "lastRevenueSurprisePct": -94.36,
+      "positiveSurpriseStreak": 1,
+      "instNetChangePct": null,
+      "udv20": 1.99,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": true,
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "PTRN",
@@ -3698,8 +3833,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "ELVN",
@@ -3764,8 +3899,74 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": true,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "SEPN",
+      "company": "Septerna Inc",
+      "theme": "Healthcare",
+      "themeId": "health",
+      "layer": "Biotech",
+      "layerStatus": "lead",
+      "layerRank": 91,
+      "layerFlags": [],
+      "tier": "lead",
+      "price": 51.78,
+      "chg": 7.53894,
+      "volume": 518726,
+      "is9M": false,
+      "dollarMove": 3.63,
+      "fromOpen": 7.293825113966035,
+      "zvr": 1.36,
+      "cr": 95,
+      "rs": 96,
+      "eps": 12,
+      "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
+      "epsAccel": false,
+      "earningsDays": 64,
+      "earningsDisplay": "~2/6/2027",
+      "adr": 7.7,
+      "off52": -2.9,
+      "sma20Pct": 14.9,
+      "ext20Adr": 1.93,
+      "isFresh": true,
+      "emaStack": true,
+      "ppCount": 2,
+      "avgDollarVol": 21657322,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 63.9,
+      "alphaPts": -8,
+      "guiraoResistance": 53.34,
+      "pivotGapPct": -2.92,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": true,
+      "peadDoubleBeat": false,
+      "lastEpsSurprisePct": -37.35,
+      "lastRevenueSurprisePct": -9.14,
+      "positiveSurpriseStreak": 0,
+      "instNetChangePct": -14.454,
+      "udv20": 1.51,
+      "insiderClusterBuy": false,
+      "shortFloat": 6.84,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "ROIV",
@@ -3829,8 +4030,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "CPAY",
@@ -3894,8 +4095,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "NWL",
@@ -3959,8 +4160,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "LH",
@@ -4024,8 +4225,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "ANRO",
@@ -4089,8 +4290,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "FTRE",
@@ -4154,8 +4355,138 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "ATEX",
+      "company": "Anterix Inc.",
+      "theme": "Telecom",
+      "themeId": "telecom",
+      "layer": "Carriers",
+      "layerStatus": "lag",
+      "layerRank": 39,
+      "layerFlags": [],
+      "tier": "lead",
+      "price": 111.04,
+      "chg": 5.72217,
+      "volume": 515030,
+      "is9M": false,
+      "dollarMove": 6.01,
+      "fromOpen": 6.84114307707111,
+      "zvr": 1.6,
+      "cr": 94,
+      "rs": 99,
+      "eps": 22,
+      "epsTip": "EPS Rating 22 — last qtr -99% · prior qtr +98% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
+      "epsAccel": false,
+      "earningsDays": 65,
+      "earningsDisplay": "~2/7/2027",
+      "adr": 9.6,
+      "off52": -1.7,
+      "sma20Pct": 37.5,
+      "ext20Adr": 3.89,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 2,
+      "avgDollarVol": 31670007,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB4%",
+        "SB$"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 64.9,
+      "alphaPts": 7,
+      "guiraoResistance": 111.48,
+      "pivotGapPct": -0.39,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": true,
+      "overheadResistance": false,
+      "peadDoubleBeat": false,
+      "lastEpsSurprisePct": 15.31,
+      "lastRevenueSurprisePct": -4.67,
+      "positiveSurpriseStreak": 2,
+      "instNetChangePct": 2.939,
+      "udv20": 2.15,
+      "insiderClusterBuy": false,
+      "shortFloat": 12.96,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "BB",
+      "company": "BlackBerry Limited",
+      "theme": "Software",
+      "themeId": "software",
+      "layer": "Infrastructure Software",
+      "layerStatus": "lag",
+      "layerRank": 34,
+      "layerFlags": [],
+      "tier": "lead",
+      "price": 10.63,
+      "chg": 5.87649,
+      "volume": 19436650,
+      "is9M": true,
+      "dollarMove": 0.59,
+      "fromOpen": 6.834170854271382,
+      "zvr": 1.74,
+      "cr": 86,
+      "rs": 97,
+      "eps": 91,
+      "epsTip": "EPS Rating 91 — last qtr +200% · prior qtr +200% · 3-yr median -100%/yr",
+      "epsAccel": false,
+      "earningsDays": 13,
+      "earningsDisplay": "12/17/2026",
+      "adr": 6.5,
+      "off52": -21.8,
+      "sma20Pct": 19.6,
+      "ext20Adr": 3.01,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 2,
+      "avgDollarVol": 162299001,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB4%",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 62.2,
+      "alphaPts": 2,
+      "guiraoResistance": 10.75,
+      "pivotGapPct": -1.12,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": true,
+      "peadDoubleBeat": true,
+      "lastEpsSurprisePct": 75,
+      "lastRevenueSurprisePct": 13.23,
+      "positiveSurpriseStreak": 8,
+      "instNetChangePct": null,
+      "udv20": 1.42,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": true,
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "DOCU",
@@ -4219,8 +4550,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "QSR",
@@ -4284,8 +4615,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "CERT",
@@ -4354,8 +4685,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "GEO",
@@ -4424,8 +4755,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": true,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "JMKE",
@@ -4489,8 +4820,73 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "DSGX",
+      "company": "The Descartes Systems Group Inc.",
+      "theme": "Software",
+      "themeId": "software",
+      "layer": "Application Software",
+      "layerStatus": "lag",
+      "layerRank": 44,
+      "layerFlags": [],
+      "tier": null,
+      "price": 95.11,
+      "chg": 2.54447,
+      "volume": 567918,
+      "is9M": false,
+      "dollarMove": 2.36,
+      "fromOpen": 1.9727672349094005,
+      "zvr": 1.46,
+      "cr": 78,
+      "rs": 81,
+      "eps": 69,
+      "epsTip": "EPS Rating 69 — last qtr +32% · prior qtr +36% · 3-yr median +16%/yr",
+      "epsAccel": false,
+      "earningsDays": -2,
+      "earningsDisplay": "12/2/2026",
+      "adr": 2.4,
+      "off52": -1.7,
+      "sma20Pct": 2.2,
+      "ext20Adr": 0.93,
+      "isFresh": true,
+      "emaStack": true,
+      "ppCount": 2,
+      "avgDollarVol": 43775934,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB$",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 53.3,
+      "alphaPts": -2,
+      "guiraoResistance": 96.75,
+      "pivotGapPct": -1.7,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": true,
+      "peadDoubleBeat": false,
+      "lastEpsSurprisePct": 0,
+      "lastRevenueSurprisePct": 0.68,
+      "positiveSurpriseStreak": 0,
+      "instNetChangePct": null,
+      "udv20": 1.65,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "CACI",
@@ -4559,471 +4955,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "PRCT",
-      "company": "PROCEPT BioRobotics Corporation",
-      "theme": "Robotics",
-      "themeId": "robotics",
-      "layer": "Medical Robotics",
-      "layerStatus": "lag",
-      "layerRank": 49,
-      "layerFlags": [],
-      "tier": null,
-      "price": 26.55,
-      "chg": 6.2,
-      "volume": 1443462,
-      "is9M": false,
-      "dollarMove": 1.55,
-      "fromOpen": 6.0727127447063545,
-      "zvr": 1.24,
-      "cr": 98,
-      "rs": 83,
-      "eps": 12,
-      "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
-      "epsAccel": false,
-      "earningsDays": 59,
-      "earningsDisplay": "~2/1/2027",
-      "adr": 6.7,
-      "off52": -30.3,
-      "sma20Pct": 11,
-      "ext20Adr": 1.65,
-      "isFresh": true,
-      "emaStack": true,
-      "ppCount": 3,
-      "avgDollarVol": 35314718,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%",
-        "SB$"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 47.6,
-      "alphaPts": 2,
-      "guiraoResistance": 26.59,
-      "pivotGapPct": -0.15,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": false,
-      "peadDoubleBeat": false,
-      "lastEpsSurprisePct": -17.49,
-      "lastRevenueSurprisePct": -2.22,
-      "positiveSurpriseStreak": 0,
-      "instNetChangePct": null,
-      "udv20": 2.56,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "QNT",
-      "company": "Quantinuum Inc. Class A Common Stock",
-      "theme": "AI Infra",
-      "themeId": "ai",
-      "layer": "Compute Hardware",
-      "layerStatus": "lag",
-      "layerRank": 83,
-      "layerFlags": [
-        [
-          "spiky",
-          "Only 2 of the last 20 sessions at 80+ — a fresh spike, not established"
-        ],
-        [
-          "unconfirmed",
-          "Rank rising without volume/participation confirmation (only money flowing in)"
-        ]
-      ],
-      "tier": null,
-      "price": 43.99,
-      "chg": 12.19077,
-      "volume": 3654981,
-      "is9M": false,
-      "dollarMove": 4.78,
-      "fromOpen": 14.796450939457205,
-      "zvr": 1.29,
-      "cr": 87,
-      "rs": 90,
-      "eps": 17,
-      "epsTip": "EPS Rating 17 — last qtr -100% · prior qtr -100% · 3-yr median -100%/yr",
-      "epsAccel": false,
-      "earningsDays": null,
-      "earningsDisplay": "",
-      "adr": 11.6,
-      "off52": -49.3,
-      "sma20Pct": 26.4,
-      "ext20Adr": 2.29,
-      "isFresh": false,
-      "emaStack": false,
-      "ppCount": 0,
-      "avgDollarVol": 108929873,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%",
-        "SB$"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 47.1,
-      "alphaPts": 0,
-      "guiraoResistance": 44.85,
-      "pivotGapPct": -1.92,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": true,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 22.56,
-      "lastRevenueSurprisePct": 12.39,
-      "positiveSurpriseStreak": 1,
-      "instNetChangePct": null,
-      "udv20": 1.45,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "QURE",
-      "company": "uniQure N.V.",
-      "theme": "Healthcare",
-      "themeId": "health",
-      "layer": "Biotech",
-      "layerStatus": "lead",
-      "layerRank": 91,
-      "layerFlags": [],
-      "tier": null,
-      "price": 24.42,
-      "chg": 12.12121,
-      "volume": 2304561,
-      "is9M": false,
-      "dollarMove": 2.64,
-      "fromOpen": 12.379199263690754,
-      "zvr": 1.82,
-      "cr": 87,
-      "rs": 19,
-      "eps": 12,
-      "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
-      "epsAccel": false,
-      "earningsDays": 52,
-      "earningsDisplay": "~1/25/2027",
-      "adr": 8,
-      "off52": -52.8,
-      "sma20Pct": 10.5,
-      "ext20Adr": 1.31,
-      "isFresh": true,
-      "emaStack": false,
-      "ppCount": 1,
-      "avgDollarVol": 62427025,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%",
-        "SB$"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 44.6,
-      "alphaPts": -4,
-      "guiraoResistance": 26.6,
-      "pivotGapPct": -8.2,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": false,
-      "peadDoubleBeat": false,
-      "lastEpsSurprisePct": 3.87,
-      "lastRevenueSurprisePct": -15.85,
-      "positiveSurpriseStreak": 1,
-      "instNetChangePct": null,
-      "udv20": 0.69,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "OKTA",
-      "company": "Okta, Inc.",
-      "theme": "Cyber",
-      "themeId": "cyber",
-      "layer": "Platform + Endpoint",
-      "layerStatus": "lead",
-      "layerRank": 100,
-      "layerFlags": [],
-      "tier": "lead",
-      "price": 210.34,
-      "chg": 1.9682,
-      "volume": 8306789,
-      "is9M": false,
-      "dollarMove": 4.06,
-      "fromOpen": 3.728178321333475,
-      "zvr": 2.03,
-      "cr": 76,
-      "rs": 97,
-      "eps": 88,
-      "epsTip": "EPS Rating 88 — last qtr +76% · prior qtr +17% · 3-yr median +100%/yr",
-      "epsAccel": false,
-      "earningsDays": -3,
-      "earningsDisplay": "12/1/2026",
-      "adr": 7.5,
-      "off52": -10.5,
-      "sma20Pct": 9.9,
-      "ext20Adr": 1.33,
-      "isFresh": true,
-      "emaStack": true,
-      "ppCount": 2,
-      "avgDollarVol": 895470324,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB$"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 83.8,
-      "alphaPts": 8,
-      "guiraoResistance": 228.72,
-      "pivotGapPct": -8.04,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": false,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 8.81,
-      "lastRevenueSurprisePct": 1.51,
-      "positiveSurpriseStreak": 15,
-      "instNetChangePct": null,
-      "udv20": 1.73,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": true,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "LAES",
-      "company": "SEALSQ Corp",
-      "theme": "Cyber",
-      "themeId": "cyber",
-      "layer": "Platform + Endpoint",
-      "layerStatus": "lead",
-      "layerRank": 100,
-      "layerFlags": [],
-      "tier": null,
-      "price": 3.01,
-      "chg": 35.58559,
-      "volume": 91301660,
-      "is9M": true,
-      "dollarMove": 0.79,
-      "fromOpen": 39.99999999999999,
-      "zvr": 3.85,
-      "cr": 95,
-      "rs": 96,
-      "eps": 6,
-      "epsTip": "EPS Rating 6 — last qtr -100% · prior qtr -100% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
-      "epsAccel": false,
-      "earningsDays": 9,
-      "earningsDisplay": "~12/13/2026",
-      "adr": 16,
-      "off52": -45.1,
-      "sma20Pct": 116.9,
-      "ext20Adr": 7.33,
-      "isFresh": false,
-      "emaStack": false,
-      "ppCount": 0,
-      "avgDollarVol": 29866909,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 80.8,
-      "alphaPts": -2,
-      "guiraoResistance": 3.06,
-      "pivotGapPct": -1.63,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": true,
-      "peadDoubleBeat": false,
-      "lastEpsSurprisePct": -30,
-      "lastRevenueSurprisePct": 1.37,
-      "positiveSurpriseStreak": 0,
-      "instNetChangePct": null,
-      "udv20": 6.2,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [
-        "SEALSQ Corp (LAES) stock price, news, quote and history - Yahoo Finance Singapore [11/30/2026 4:46 PM]",
-        "SEALSQ (NASDAQ:LAES) Penny Stock Jumps 27% Today After Its Assessment of Anthropic Lattice Research - Kalkine [12/1/2026 7:12 PM]"
-      ],
-      "inAdr5Liq": true,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "KNSA",
-      "company": "Kiniksa Pharmaceuticals International, plc",
-      "theme": "Healthcare",
-      "themeId": "health",
-      "layer": "Biotech",
-      "layerStatus": "lead",
-      "layerRank": 91,
-      "layerFlags": [],
-      "tier": "lead",
-      "price": 104.55,
-      "chg": 3.60717,
-      "volume": 618462,
-      "is9M": false,
-      "dollarMove": 3.64,
-      "fromOpen": 3.177736109740459,
-      "zvr": 1.21,
-      "cr": 79,
-      "rs": 98,
-      "eps": 51,
-      "epsTip": "EPS Rating 51 — last qtr +38% · prior qtr +150% · 3-yr median -112%/yr (incl. −20 for 2 down yr)",
-      "epsAccel": false,
-      "earningsDays": 51,
-      "earningsDisplay": "~1/24/2027",
-      "adr": 4.2,
-      "off52": -0.8,
-      "sma20Pct": 7.5,
-      "ext20Adr": 1.79,
-      "isFresh": true,
-      "emaStack": true,
-      "ppCount": 2,
-      "avgDollarVol": 74074016,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB$"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 72.9,
-      "alphaPts": 5,
-      "guiraoResistance": 105.39,
-      "pivotGapPct": -0.8,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": true,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 50.94,
-      "lastRevenueSurprisePct": 9.71,
-      "positiveSurpriseStreak": 3,
-      "instNetChangePct": 19.987,
-      "udv20": 1.6,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "ICLR",
-      "company": "ICON Public Limited Company",
-      "theme": "Healthcare",
-      "themeId": "health",
-      "layer": "Diagnostics",
-      "layerStatus": "lead",
-      "layerRank": 97,
-      "layerFlags": [],
-      "tier": "emerg",
-      "price": 211.5,
-      "chg": 3.32698,
-      "volume": 1350900,
-      "is9M": false,
-      "dollarMove": 6.81,
-      "fromOpen": 3.1807981266465113,
-      "zvr": 1.67,
-      "cr": 62,
-      "rs": 87,
-      "eps": 32,
-      "epsTip": "EPS Rating 32 — last qtr -59% · prior qtr -28% · 3-yr median +10%/yr (incl. −10 for 1 down yr)",
-      "epsAccel": false,
-      "earningsDays": 53,
-      "earningsDisplay": "~1/26/2027",
-      "adr": 4.2,
-      "off52": -3.4,
-      "sma20Pct": 6.1,
-      "ext20Adr": 1.46,
-      "isFresh": true,
-      "emaStack": true,
-      "ppCount": 4,
-      "avgDollarVol": 221373243,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB$"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 70.9,
-      "alphaPts": 6,
-      "guiraoResistance": 219.04,
-      "pivotGapPct": -3.44,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": false,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 1.53,
-      "lastRevenueSurprisePct": 0.61,
-      "positiveSurpriseStreak": 3,
-      "instNetChangePct": null,
-      "udv20": 1.47,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     }
   ]
 }
