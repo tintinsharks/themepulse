@@ -1652,3 +1652,149 @@ export function computeDruckenmillerRoc2(layer) {
   const tip = `Druckenmiller 2nd Derivative (${label}): ROC² ${s(roc2)} · Prior wk ${s(v0)} (${Math.round(w2)}→${Math.round(w1)}) → This wk ${s(v1)} (${Math.round(w1)}→${Math.round(now)})`;
   return { roc2, v1, v0, now, w1, w2, regime, label, mark, tip };
 }
+
+// Live intraday layer rotation heat — aggregates 60s live quotes (or latest EOD fallback)
+// per layer to spot sector/theme surges while they are happening, BEFORE EOD Layer RS updates.
+// Uses median member Chg% + % green + capped ZVR pace + active breakout count so a single
+// outlier spike cannot fake a broad institutional rotation.
+export function computeLiveLayerHeat(
+  layers,
+  members,
+  stockMap,
+  {
+    quotes = null,
+    zvrByTicker = null,
+    breakoutSet = null,
+    spyChg = null,
+    isLive = false,
+    volFrac = 1,
+    minMembers = 3,
+    excludeLayer = null,
+  } = {}
+) {
+  const frac = Math.max(0.08, Math.min(1, Number.isFinite(volFrac) ? volFrac : 1));
+  const spyValid = typeof spyChg === "number" && Number.isFinite(spyChg) ? spyChg : null;
+  const byKey = new Map();
+  const rows = [];
+
+  for (const l of layers || []) {
+    if (!l) continue;
+    if (excludeLayer && excludeLayer(l)) continue;
+    const key = l.key || `${l.themeId}|${l.name}`;
+    const rawTks = members?.[key] || (l.holds || []).map((h) => h.t);
+    if (!rawTks || !rawTks.length) continue;
+
+    const seen = new Set();
+    const allQuoted = [];
+    const liqQuoted = [];
+
+    for (const t of rawTks) {
+      if (!t || seen.has(t)) continue;
+      seen.add(t);
+      const s = stockMap?.[t];
+      const q = quotes?.get?.(t) || null;
+      const qChg = typeof q?.change === "number" && Number.isFinite(q.change) ? q.change : null;
+      const liveChg = isLive && typeof s?.chg_live === "number" && Number.isFinite(s.chg_live) ? s.chg_live : null;
+      const eodChg = typeof s?.change_pct === "number" && Number.isFinite(s.change_pct) ? s.change_pct : null;
+      const chg = qChg ?? liveChg ?? eodChg;
+      if (chg == null) continue;
+
+      let zvr = zvrByTicker?.get?.(t);
+      if (typeof zvr !== "number" || !Number.isFinite(zvr) || zvr <= 0) {
+        const avgVol = s?.avg_vol_10d ?? s?.avg_volume_raw ?? null;
+        if (q?.volume > 0 && avgVol > 0) {
+          zvr = q.volume / (avgVol * frac);
+        } else if (isLive && s?.vol_live > 0 && avgVol > 0) {
+          zvr = s.vol_live / (avgVol * frac);
+        } else if (typeof s?.rel_volume === "number" && Number.isFinite(s.rel_volume) && s.rel_volume > 0) {
+          zvr = s.rel_volume;
+        } else {
+          zvr = null;
+        }
+      }
+
+      const px = q?.price ?? s?.px_live ?? s?.close ?? 0;
+      const vol = q?.volume ?? s?.vol_live ?? 0;
+      const adv = s?.avg_dollar_vol_raw ?? 0;
+      const isLiq = adv >= 10e6 || (px > 0 && vol > 0 && px * vol >= 5e6);
+      const isBo = Boolean(breakoutSet?.has?.(t));
+      const item = {
+        t,
+        chg,
+        zvr: zvr != null ? Math.round(zvr * 100) / 100 : null,
+        isBo,
+        isLiveQuote: qChg != null || liveChg != null,
+      };
+      allQuoted.push(item);
+      if (isLiq) liqQuoted.push(item);
+    }
+
+    const sample = liqQuoted.length >= minMembers ? liqQuoted : allQuoted;
+    if (sample.length < minMembers) continue;
+
+    const chgs = sample.map((x) => x.chg).sort((a, b) => a - b);
+    const mid = chgs.length >> 1;
+    const medChg = +(chgs.length % 2 ? chgs[mid] : (chgs[mid - 1] + chgs[mid]) / 2).toFixed(2);
+    const vsSpy = spyValid != null ? +(medChg - spyValid).toFixed(2) : null;
+
+    let green = 0;
+    let zvrSum = 0;
+    let zvrCnt = 0;
+    let breakouts = 0;
+    let liveCount = 0;
+    for (const x of sample) {
+      if (x.chg > 0) green++;
+      if (x.zvr != null && x.zvr > 0) {
+        zvrSum += Math.min(6.0, x.zvr);
+        zvrCnt++;
+      }
+      if (x.isBo) breakouts++;
+      if (x.isLiveQuote) liveCount++;
+    }
+
+    const n = sample.length;
+    const pctGreen = Math.round((green / n) * 100);
+    const avgZvr = zvrCnt > 0 ? +(zvrSum / zvrCnt).toFixed(2) : (l.dayFlow?.rvol ?? null);
+    const rel = vsSpy != null ? vsSpy : medChg;
+    const breadth = medChg >= 0 ? pctGreen / 100 : (100 - pctGreen) / 100;
+    const volMult = Math.min(2.5, Math.max(0.65, avgZvr ?? 1.0));
+    const boBoost = medChg > 0 ? Math.min(1.6, breakouts * 0.45) : 0;
+    const surgeScore = +(rel * breadth * volMult + boBoost).toFixed(2);
+    const isSurging = medChg > 0 && (vsSpy == null || vsSpy > 0) && (pctGreen >= 55 || breakouts >= 1);
+
+    const topMovers = [...sample]
+      .filter((x) => x.chg > 0)
+      .sort((a, b) => Number(b.isBo) - Number(a.isBo) || b.chg - a.chg || (b.zvr ?? 0) - (a.zvr ?? 0))
+      .slice(0, 3)
+      .map(({ t, chg, zvr, isBo }) => ({ t, chg: +chg.toFixed(1), zvr, isBo }));
+
+    const entry = {
+      key,
+      name: l.name,
+      theme: l.theme,
+      themeId: l.themeId,
+      st: l.st || "lag",
+      now: l.now ?? null,
+      roc2: computeDruckenmillerRoc2(l)?.roc2 ?? null,
+      medChg,
+      vsSpy,
+      green,
+      n,
+      pctGreen,
+      avgZvr,
+      breakouts,
+      surgeScore,
+      isSurging,
+      hasLive: liveCount > 0,
+      topMovers,
+    };
+    byKey.set(key, entry);
+    rows.push(entry);
+  }
+
+  const surging = rows
+    .filter((r) => r.isSurging && r.surgeScore > 0)
+    .sort((a, b) => b.surgeScore - a.surgeScore || b.medChg - a.medChg || (b.avgZvr ?? 0) - (a.avgZvr ?? 0));
+
+  return { byKey, rows, surging };
+}

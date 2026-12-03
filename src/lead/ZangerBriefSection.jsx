@@ -34,7 +34,7 @@ import { filterRecentHeadlines } from "./briefLive.js";
 import { evalScanHits } from "./scannerMath.js";
 import { analyze30mPivot } from "./pivot30mMath.js";
 import { computeIntradayRsImpulse } from "./patternMath.js";
-import { computeDruckenmillerRoc2 } from "./math.js";
+import { computeDruckenmillerRoc2, computeLiveLayerHeat, sessionElapsedFrac } from "./math.js";
 import { computeMarketTopGauge, resolveGroupScoreOpts } from "./oneilMath.js";
 import {
   ALL_PRESET,
@@ -342,6 +342,7 @@ export default function ZangerBriefSection({
   const [bars30Loading, setBars30Loading] = useState(false);
   const [bars30Tick, setBars30Tick] = useState(0);
   const [themeFilter, setThemeFilter] = useState(() => loadGotoPreset().themeFilter);
+  const [layerFilter, setLayerFilter] = useState(null); // live surging layer key filter (bypasses preset caps on click)
   const [excludedThemes, setExcludedThemes] = useState(() => {
     try {
       const saved = localStorage.getItem("tp-excluded-themes");
@@ -454,6 +455,7 @@ export default function ZangerBriefSection({
     setMinDollarVol(preset.minDollarVol ?? 0);
     setNoHealth(preset.noHealth);
     setThemeFilter(preset.themeFilter);
+    setLayerFilter(null);
     saveExcludedThemes(new Set(preset.excludedThemes || []));
     setMinAdr(preset.minAdr);
     setMinZvr(preset.minZvr);
@@ -858,6 +860,32 @@ export default function ZangerBriefSection({
       onDeck,
     };
   }, [liveOn, quotes, poolTickers, stockMap, tickerLayer, tiers, profiles, snap]);
+
+  // Live intraday layer rotation heat (recomputes on every 60s quote poll)
+  const liveLayerHeat = useMemo(() => {
+    if (!layers?.length) return { byKey: new Map(), rows: [], surging: [] };
+    const zvrByTicker = new Map();
+    const breakoutSet = new Set();
+    for (const r of liveComputed?.allScored || []) {
+      if (r?.ticker) {
+        if (typeof r.zvr === "number" && Number.isFinite(r.zvr) && r.zvr > 0) zvrByTicker.set(r.ticker, r.zvr);
+        if (r.isBreakout) breakoutSet.add(r.ticker);
+      }
+    }
+    const isLiveNow = Boolean(liveOn && quotes && quotes.size > 0);
+    return computeLiveLayerHeat(layers, members, stockMap, {
+      quotes: isLiveNow ? quotes : null,
+      zvrByTicker,
+      breakoutSet,
+      spyChg,
+      isLive: isLiveNow,
+      volFrac: isLiveNow ? sessionElapsedFrac() : 1,
+      excludeLayer: noHealth
+        ? (l) => isHealthcareItem({ theme: l.theme, themeId: l.themeId, layer: l.name })
+        : null,
+    });
+  }, [layers, members, stockMap, liveComputed, liveOn, quotes, spyChg, noHealth]);
+  const surgingLayersTop = useMemo(() => liveLayerHeat.surging.slice(0, 8), [liveLayerHeat]);
 
   // On-demand 30m OHLC scan: only fetches 30m bars when ORH or 30m is explicitly toggled ON
   // (up to 120 filtered stocks — 100% of the Go-To pool — with zero background fetch overhead).
@@ -1488,11 +1516,29 @@ export default function ZangerBriefSection({
     ? pickerThemes.filter((t) => t.theme.toLowerCase().includes(themeSearch.trim().toLowerCase()))
     : pickerThemes;
 
-  const filteredRows = filteredNoTheme.filter((r) => {
-    if (excludedThemes.size > 0 && r.theme && excludedThemes.has(r.theme)) return false;
-    if (themeFilter && r.theme !== themeFilter) return false;
-    return true;
-  });
+  const activeLayerMeta = layerFilter ? liveLayerHeat.byKey.get(layerFilter) || null : null;
+  const activeLayerTickerSet = layerFilter ? new Set(members?.[layerFilter] || []) : null;
+
+  const filteredRows = layerFilter
+    ? allPool.filter((r) => {
+        const inMembers = activeLayerTickerSet?.size ? activeLayerTickerSet.has(r.ticker) : false;
+        const matchName = activeLayerMeta && r.layer === activeLayerMeta.name && (!activeLayerMeta.theme || r.theme === activeLayerMeta.theme);
+        if (!inMembers && !matchName) return false;
+        if (minDollarVol > 0 && getRowAvgDollarVol(r) < minDollarVol) return false;
+        if (noHealth && isHealthcareItem({
+          theme: r.theme || tickerLayer?.[r.ticker]?.theme,
+          themeId: tickerLayer?.[r.ticker]?.themeId,
+          layer: r.layer || tickerLayer?.[r.ticker]?.name,
+          sector: stockMap?.[r.ticker]?.sector,
+          industry: stockMap?.[r.ticker]?.industry,
+        })) return false;
+        return true;
+      })
+    : filteredNoTheme.filter((r) => {
+        if (excludedThemes.size > 0 && r.theme && excludedThemes.has(r.theme)) return false;
+        if (themeFilter && r.theme !== themeFilter) return false;
+        return true;
+      });
 
   // Actionable-now A+ Setup Score (0–100): 50% live tape (ADR-Thrust + CR + green) + 50% structure (RS + EMA/Fresh + PP/BO + hot theme cluster)
   const themeClusterCounts = new Map();
@@ -2370,6 +2416,90 @@ export default function ZangerBriefSection({
             );
           })}
         </div>
+        {/* Live Intraday Surging Layers Strip (60s live quotes, spots rotations before EOD) */}
+        {surgingLayersTop.length > 0 && (
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "nowrap",
+              alignItems: "center",
+              gap: 5,
+              overflowX: "auto",
+              scrollbarWidth: "thin",
+              marginBottom: 6,
+              padding: "5px 8px",
+              background: "rgba(249,115,22,0.06)",
+              border: `1px solid ${layerFilter ? "#fb923c" : "rgba(249,115,22,0.28)"}`,
+              borderRadius: 6,
+            }}
+          >
+            <span
+              title="Live intraday surging layers ranked by median Chg% vs SPY × % green × ZVR pace + active breakouts (updates every 60s). Click any layer to inspect all its liquid stocks immediately."
+              style={{ fontSize: 10, fontWeight: 800, color: "#fb923c", letterSpacing: 0.4, marginRight: 2, flexShrink: 0, whiteSpace: "nowrap" }}
+            >
+              🔥 SURGING{liveComputed?.isLive ? " LIVE" : ""}
+            </span>
+            {surgingLayersTop.map((sl) => {
+              const active = layerFilter === sl.key;
+              const moversTip = sl.topMovers.length
+                ? ` · Movers: ${sl.topMovers.map((m) => `${m.t} ${m.chg >= 0 ? "+" : ""}${m.chg}%${m.zvr ? ` (${m.zvr}×)` : ""}`).join(", ")}`
+                : "";
+              const tip = `${sl.theme} · ${sl.name} · Med ${sl.medChg >= 0 ? "+" : ""}${sl.medChg.toFixed(1)}%${sl.vsSpy != null ? ` (${sl.vsSpy >= 0 ? "+" : ""}${sl.vsSpy.toFixed(1)}% vsSPY)` : ""} · ${sl.green}/${sl.n} green (${sl.pctGreen}%)${sl.avgZvr != null ? ` · Avg ZVR ${sl.avgZvr.toFixed(1)}×` : ""}${sl.breakouts > 0 ? ` · ${sl.breakouts} BO` : ""}${sl.now != null ? ` · Lyr RS ${Math.round(sl.now)}` : ""}${sl.roc2 != null ? ` · ROC² ${sl.roc2 > 0 ? "+" : ""}${sl.roc2}` : ""}${moversTip}. Click to show all liquid stocks in this layer.`;
+              return (
+                <button
+                  key={sl.key}
+                  type="button"
+                  onClick={() => {
+                    if (active) {
+                      setLayerFilter(null);
+                    } else {
+                      setThemeFilter(null);
+                      setLayerFilter(sl.key);
+                      setShowAllMovers(false);
+                    }
+                  }}
+                  title={tip}
+                  style={{
+                    ...chipStyle(active, "#fb923c"),
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 4,
+                    whiteSpace: "nowrap",
+                    flexShrink: 0,
+                  }}
+                >
+                  <span style={{ fontWeight: active ? 800 : 600 }}>{sl.name}</span>
+                  <span style={{ fontFamily: MONO, fontSize: 10, color: active ? "#fff" : A.green, fontWeight: 700 }}>
+                    +{sl.medChg.toFixed(1)}%
+                  </span>
+                  <span style={{ fontFamily: MONO, fontSize: 9.5, opacity: 0.78 }}>
+                    {sl.green}/{sl.n}
+                  </span>
+                  {sl.avgZvr != null && sl.avgZvr >= 1.25 && (
+                    <span style={{ fontFamily: MONO, fontSize: 9.5, color: active ? "#fde68a" : (sl.avgZvr >= 1.7 ? "#fbbf24" : A.cyan), fontWeight: 700 }}>
+                      {sl.avgZvr.toFixed(1)}×
+                    </span>
+                  )}
+                  {sl.breakouts > 0 && (
+                    <span style={{ fontFamily: MONO, fontSize: 9.5, color: active ? "#fde68a" : "#fbbf24", fontWeight: 700 }}>
+                      ⚡{sl.breakouts}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+            {layerFilter && (
+              <button
+                type="button"
+                onClick={() => setLayerFilter(null)}
+                title="Clear surging layer filter and return to preset"
+                style={{ ...chipStyle(true, A.cyan), marginLeft: "auto", flexShrink: 0, fontFamily: MONO, fontSize: 10 }}
+              >
+                {activeLayerMeta ? `${activeLayerMeta.name} (${filteredRows.length})` : "Layer"} ✕
+              </button>
+            )}
+          </div>
+        )}
         {/* Leading & Emerging Themes Filter Strip (single-row horizontal scroll) */}
         {(visibleTopThemes.length > 0 || extraThemeChip) && (
           <div
@@ -2393,9 +2523,9 @@ export default function ZangerBriefSection({
             >
               THEMES
             </span>
-            <button onClick={() => setThemeFilter(null)} style={chipStyle(!themeFilter, A.green)}>All</button>
+            <button onClick={() => { setThemeFilter(null); setLayerFilter(null); }} style={chipStyle(!themeFilter && !layerFilter, A.green)}>All</button>
             {visibleTopThemes.map((t) => {
-              const active = themeFilter === t.theme;
+              const active = themeFilter === t.theme && !layerFilter;
               const c = statusColor(t.st, A);
               const thr = t.dayFlow?.thrust;
               const thrTip = thr != null ? `Day Thrust ${thr > 0 ? "+" : ""}${thr.toFixed(1)}` : null;
@@ -2403,7 +2533,7 @@ export default function ZangerBriefSection({
               return (
                 <button
                   key={t.themeId || t.theme}
-                  onClick={() => setThemeFilter(active ? null : t.theme)}
+                  onClick={() => { setLayerFilter(null); setThemeFilter(active ? null : t.theme); }}
                   title={`${t.theme} · ${[thrTip, rankTip].filter(Boolean).join(" · ")}${t.hasWarn ? " · contains layers with distrib/exiting flags" : ""}`}
                   style={chipStyle(active, c)}
                 >

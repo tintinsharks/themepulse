@@ -5,6 +5,7 @@ import {
   rsScore,
   computeLayerDayFlow,
   computeDruckenmillerRoc2,
+  computeLiveLayerHeat,
   computeTiers,
   scoreZangerCandidate,
   scoreAPlusSetup,
@@ -248,4 +249,69 @@ test("computeDruckenmillerRoc2 computes 2nd derivative (acceleration) and regime
   assert.equal(fromHist.w1, 50);
   assert.equal(fromHist.roc2, 15);
   assert.equal(fromHist.regime, "accel");
+});
+
+test("computeLiveLayerHeat detects broad live intraday surges and resists 1-stock outliers", () => {
+  const layers = [
+    { key: "energy|Oil Majors", themeId: "energy", theme: "Energy", name: "Oil Majors", st: "emerg", now: 64, w1: 48, w2: 52 },
+    { key: "biotech|Fluke", themeId: "biotech", theme: "Healthcare", name: "Fluke", st: "lag", now: 40, w1: 40, w2: 40 },
+    { key: "cons|Weak", themeId: "cons", theme: "Consumer", name: "Weak", st: "brk", now: 28, w1: 50, w2: 48 },
+  ];
+  const members = {
+    "energy|Oil Majors": ["XOM", "CVX", "COP", "OXY"],
+    "biotech|Fluke": ["F1", "F2", "F3", "F4"],
+    "cons|Weak": ["W1", "W2", "W3"],
+  };
+  const stockMap = {
+    XOM: { close: 110, change_pct: 0.1, avg_dollar_vol_raw: 800e6, avg_vol_10d: 10e6 },
+    CVX: { close: 155, change_pct: 0.2, avg_dollar_vol_raw: 700e6, avg_vol_10d: 8e6 },
+    COP: { close: 105, change_pct: -0.3, avg_dollar_vol_raw: 500e6, avg_vol_10d: 6e6 },
+    OXY: { close: 55, change_pct: 0.0, avg_dollar_vol_raw: 300e6, avg_vol_10d: 5e6 },
+    F1: { close: 20, change_pct: 0.0, avg_dollar_vol_raw: 50e6, avg_vol_10d: 2e6 },
+    F2: { close: 20, change_pct: 0.0, avg_dollar_vol_raw: 50e6, avg_vol_10d: 2e6 },
+    F3: { close: 20, change_pct: 0.0, avg_dollar_vol_raw: 50e6, avg_vol_10d: 2e6 },
+    F4: { close: 20, change_pct: 0.0, avg_dollar_vol_raw: 50e6, avg_vol_10d: 2e6 },
+    W1: { close: 40, change_pct: -2.0, avg_dollar_vol_raw: 80e6, avg_vol_10d: 2e6 },
+    W2: { close: 40, change_pct: -1.5, avg_dollar_vol_raw: 80e6, avg_vol_10d: 2e6 },
+    W3: { close: 40, change_pct: -0.5, avg_dollar_vol_raw: 80e6, avg_vol_10d: 2e6 },
+  };
+  // Intraday live quotes: Oil Majors broadly surging on 2x ZVR; Fluke has 1 stock +35% and 3 red!
+  const quotes = new Map([
+    ["XOM", { price: 113, change: 2.8, volume: 10e6 }],
+    ["CVX", { price: 158, change: 2.2, volume: 8e6 }],
+    ["COP", { price: 108, change: 3.1, volume: 6e6 }],
+    ["OXY", { price: 56, change: 1.8, volume: 5e6 }],
+    ["F1", { price: 27, change: 35.0, volume: 20e6 }],
+    ["F2", { price: 19.8, change: -1.0, volume: 1e6 }],
+    ["F3", { price: 19.7, change: -1.5, volume: 1e6 }],
+    ["F4", { price: 19.9, change: -0.5, volume: 1e6 }],
+  ]);
+  const zvrByTicker = new Map([
+    ["XOM", 2.1], ["CVX", 1.9], ["COP", 2.4], ["OXY", 1.6],
+  ]);
+  const breakoutSet = new Set(["XOM", "COP"]);
+
+  const res = computeLiveLayerHeat(layers, members, stockMap, {
+    quotes,
+    zvrByTicker,
+    breakoutSet,
+    spyChg: -0.3,
+    isLive: true,
+    volFrac: 0.5,
+  });
+
+  // Only Oil Majors should qualify as surging; Fluke's 1-stock outlier has median -0.75% and 25% green
+  assert.equal(res.surging.length, 1);
+  assert.equal(res.surging[0].key, "energy|Oil Majors");
+  assert.equal(res.surging[0].medChg, 2.5);
+  assert.equal(res.surging[0].vsSpy, 2.8);
+  assert.equal(res.surging[0].pctGreen, 100);
+  assert.equal(res.surging[0].avgZvr, 2.0);
+  assert.equal(res.surging[0].breakouts, 2);
+  assert.equal(res.surging[0].hasLive, true);
+  assert.deepEqual(res.surging[0].topMovers.map((m) => m.t), ["COP", "XOM", "CVX"]);
+
+  const fluke = res.byKey.get("biotech|Fluke");
+  assert.equal(fluke.isSurging, false);
+  assert.equal(fluke.pctGreen, 25);
 });

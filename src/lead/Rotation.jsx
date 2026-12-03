@@ -19,10 +19,12 @@ import {
 } from "./core.jsx";
 import {
   computeDruckenmillerRoc2,
+  computeLiveLayerHeat,
   isOperatingEquity,
   pinReason,
   scoreAPlusSetup,
   scoreZangerCandidate,
+  sessionElapsedFrac,
   smoothEmaSeries,
   stockThrust,
 } from "./math.js";
@@ -171,6 +173,42 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
   const hues = isLightBg(A.bg) ? ROT_HUES_LIGHT : ROT_HUES_DARK;
   const normQuery = layerQuery.trim().toLowerCase();
 
+  // ── Live 60s intraday layer heat (spots sector/layer rotations before EOD) ──
+  const rotLiveTickers = useMemo(() => {
+    const set = new Set(["SPY"]);
+    for (const l of layers || []) {
+      const rawTks = members?.[l.key] || (l.holds || []).map((h) => h.t);
+      let added = 0;
+      for (const t of rawTks) {
+        const s = stockMap?.[t];
+        if (!s || (s.avg_dollar_vol_raw ?? 0) < 10e6) continue;
+        set.add(t);
+        added++;
+        if (added >= 12) break;
+      }
+    }
+    return [...set];
+  }, [layers, members, stockMap]);
+
+  const needRotLive = viewMode === "strongest" || (viewMode === "stocks" && stockPool === "surging");
+  const { quotes: rotQuotes, at: rotQuotesAt } = useScanQuotes(rotLiveTickers, needRotLive && rotLiveTickers.length > 0);
+  const rotSpyChg = useMemo(() => {
+    const q = rotQuotes.get("SPY");
+    if (typeof q?.change === "number" && Number.isFinite(q.change)) return q.change;
+    const eod = stockMap?.SPY?.change_pct;
+    return typeof eod === "number" && Number.isFinite(eod) ? eod : null;
+  }, [rotQuotes, stockMap]);
+
+  const liveHeat = useMemo(() => {
+    const isLiveNow = rotQuotes.size > 0;
+    return computeLiveLayerHeat(layers, members, stockMap, {
+      quotes: isLiveNow ? rotQuotes : null,
+      spyChg: rotSpyChg,
+      isLive: isLiveNow,
+      volFrac: isLiveNow ? sessionElapsedFrac() : 1,
+    });
+  }, [layers, members, stockMap, rotQuotes, rotSpyChg]);
+
   // ── Strongest Layers rows (All 161 ranked 100→0 by live Layer RS) ──
   const baseLayers = useMemo(() => {
     const list = (layers || []).filter((l) => {
@@ -194,23 +232,35 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
   }, [layers]);
 
   const statusCounts = useMemo(() => {
-    const c = { all: baseLayers.length, lead: 0, emerg: 0, weak: 0, brk: 0 };
+    const c = { all: baseLayers.length, surging: 0, lead: 0, emerg: 0, weak: 0, brk: 0 };
     for (const l of baseLayers) {
       if (c[l.st] != null) c[l.st]++;
+      const h = liveHeat.byKey.get(l.key);
+      if (h?.isSurging && h.surgeScore > 0) c.surging++;
     }
     return c;
-  }, [baseLayers]);
+  }, [baseLayers, liveHeat]);
 
   const strongestRows = useMemo(() => {
     const filtered = baseLayers.filter((l) => {
-      if (statusFilter !== "all" && l.st !== statusFilter) return false;
+      if (statusFilter === "surging") {
+        const h = liveHeat.byKey.get(l.key);
+        if (!h || !h.isSurging || h.surgeScore <= 0) return false;
+      } else if (statusFilter !== "all" && l.st !== statusFilter) {
+        return false;
+      }
       if (!normQuery) return true;
       const tks = members?.[l.key] || (l.holds || []).map((h) => h.t);
       const hay = `${l.name || ""} ${l.theme || ""} ${tks.join(" ")}`.toLowerCase();
       return hay.includes(normQuery);
     });
-    if (!layerSort || !LAYER_SORT[layerSort.k]) return filtered;
-    const f = LAYER_SORT[layerSort.k];
+    const customSort = {
+      surge: (l) => liveHeat.byKey.get(l.key)?.surgeScore ?? null,
+      today: (l) => liveHeat.byKey.get(l.key)?.medChg ?? l.today ?? null,
+      rvol: (l) => liveHeat.byKey.get(l.key)?.avgZvr ?? l.dayFlow?.rvol ?? null,
+    };
+    const f = customSort[layerSort?.k] || (layerSort && LAYER_SORT[layerSort.k]);
+    if (!f) return filtered;
     const dir = layerSort.d === "asc" ? 1 : -1;
     return [...filtered].sort((a, b) => {
       const x = f(a), y = f(b);
@@ -219,7 +269,7 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
       if (y == null) return -1;
       return (x < y ? -1 : x > y ? 1 : 0) * dir || (b.now ?? 0) - (a.now ?? 0);
     });
-  }, [baseLayers, statusFilter, normQuery, members, layerSort]);
+  }, [baseLayers, statusFilter, normQuery, members, layerSort, liveHeat]);
 
   const clickLayerSort = (k) => {
     const first = k === "name" ? "asc" : "desc";
@@ -258,6 +308,14 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
         .slice(0, 18)
         .map(({ l }) => l);
     }
+    if (stockPool === "surging") {
+      return pool
+        .map((l) => ({ l, h: liveHeat.byKey.get(l.key) }))
+        .filter(({ h }) => h && h.isSurging && h.surgeScore > 0)
+        .sort((a, b) => b.h.surgeScore - a.h.surgeScore || b.h.medChg - a.h.medChg)
+        .slice(0, 18)
+        .map(({ l }) => l);
+    }
     if (stockPool === "rs1d") {
       return pool
         .map((l) => ({ l, d1: layerDelta1d(l) }))
@@ -273,11 +331,12 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
     }
     // "all" — every ThemePulse layer ordered by live Layer RS 100→0
     return [...pool].sort((a, b) => (b.now ?? 0) - (a.now ?? 0));
-  }, [layers, theme, noHealth, stockPool]);
+  }, [layers, theme, noHealth, stockPool, liveHeat]);
 
   const topStockSeeds = useMemo(() => {
     const seen = new Set();
     const out = [];
+    const rsFloor = stockPool === "surging" ? 55 : 75;
     for (const l of topLayerSources) {
       const rawTks = members?.[l.key] || (l.holds || []).map((h) => h.t);
       const eligible = rawTks
@@ -288,9 +347,8 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
           isOperatingEquity(s) &&
           !pinReason(s) &&
           (s.avg_dollar_vol_raw ?? 0) >= 20e6 &&
-          s.above_50ma !== false &&
-          s.above_50ma !== 0 &&
-          (s.rs_rank ?? 0) >= 75
+          (stockPool === "surging" || (s.above_50ma !== false && s.above_50ma !== 0)) &&
+          (s.rs_rank ?? 0) >= rsFloor
         )
         .sort((a, b) => (b.rs_rank ?? 0) - (a.rs_rank ?? 0) || (b.eps_rating ?? 0) - (a.eps_rating ?? 0));
 
@@ -305,7 +363,7 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
       }
     }
     return out;
-  }, [topLayerSources, members, stockMap, perLayerCap]);
+  }, [topLayerSources, members, stockMap, perLayerCap, stockPool]);
 
   const topStockTickers = useMemo(() => topStockSeeds.map((x) => x.ticker), [topStockSeeds]);
   const { quotes: topQuotes, at: topQuotesAt } = useScanQuotes(topStockTickers, viewMode === "stocks");
@@ -851,13 +909,32 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
                   key={k}
                   on={statusFilter === k}
                   accent={acc}
-                  onClick={() => setStatusFilter(k)}
+                  onClick={() => {
+                    setStatusFilter(k);
+                    if (layerSort?.k === "surge") setLayerSort({ k: "rank", d: "desc" });
+                  }}
                   title={k === "all" ? "All ThemePulse layers ranked 100→0 by live Layer RS" : STATUS[k]?.hint}
                 >
                   {lbl} {statusCounts[k] ?? 0}
                 </Pill>
               );
             })}
+            <Pill
+              on={statusFilter === "surging"}
+              accent="#fb923c"
+              onClick={() => {
+                if (statusFilter === "surging") {
+                  setStatusFilter("all");
+                  setLayerSort({ k: "rank", d: "desc" });
+                } else {
+                  setStatusFilter("surging");
+                  setLayerSort({ k: "surge", d: "desc" });
+                }
+              }}
+              title="Live intraday surging layers ranked by median Chg% vs SPY × % green × ZVR pace (spots rotations before EOD)"
+            >
+              🔥 Surging{rotQuotesAt ? " Live" : ""} {statusCounts.surging ?? 0}
+            </Pill>
             {!theme && themeChoices.length > 0 && (
               <select
                 aria-label="Filter by theme"
@@ -881,6 +958,11 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
               </select>
             )}
             <div style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 6 }}>
+              {rotQuotesAt && (
+                <span style={{ fontSize: 10, fontFamily: MONO, color: A.green }} title="Live 60s intraday quotes active for layer heat & volume pace">
+                  ● live
+                </span>
+              )}
               <Pill
                 on={fullMetrics}
                 accent={A.cyan || A.blue}
@@ -920,7 +1002,8 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
                       {shSimple("rank", "Layer RS", "right", "Live Layer RS rank (100→0) with visual strength bar")}
                       {shSimple("w1", "1W", "right", "1-week Layer RS rank change")}
                       {shSimple("roc2", "ROC²", "right", "Druckenmiller 2nd Derivative: (now − w1) − (w1 − w2). Spots layers inflecting upward (↗) or accelerating (▲) early, and rollovers (↘).")}
-                      {shSimple("today", "Today", "right", "Median intraday move of layer members + green/total breadth")}
+                      {shSimple("today", "Today", "right", "Live 60s median intraday move of layer members + green/total breadth")}
+                      {shSimple("rvol", "Vol×", "right", "Live pace-adjusted average member relative volume (ZVR) — spots institutional money rotating in")}
                       {shSimple("thrust", "Day Thrust", "right", "Median % × pace-adjusted $Vol× × dollar-flow alignment")}
                       {shSimple("mbr", "Mbr RS", "right", "Median member stock RS")}
                       <th style={th(A, "left")}>Strongest Names</th>
@@ -936,6 +1019,14 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
                       const isOpen = expandedLayerKey === l.key;
                       const hasChartTicker = Boolean(chartTicker && all.includes(chartTicker));
                       const df = l.dayFlow;
+                      const lh = liveHeat.byKey.get(l.key) || null;
+                      const liveMed = lh?.medChg ?? l.today;
+                      const liveGreen = lh ? lh.green : df?.green;
+                      const liveN = lh ? lh.n : df?.n;
+                      const liveVolX = lh?.avgZvr ?? df?.rvol ?? null;
+                      const todayTip = lh
+                        ? `${lh.hasLive ? "Live 60s" : "Session"} median ${lh.medChg >= 0 ? "+" : ""}${lh.medChg.toFixed(1)}%${lh.vsSpy != null ? ` (${lh.vsSpy >= 0 ? "+" : ""}${lh.vsSpy.toFixed(1)}% vsSPY)` : ""} · ${lh.green}/${lh.n} green (${lh.pctGreen}%)${lh.topMovers.length ? ` · Top: ${lh.topMovers.map((m) => `${m.t} ${m.chg >= 0 ? "+" : ""}${m.chg}%`).join(", ")}` : ""}`
+                        : undefined;
                       const b = l.stats;
                       const flags = layerFlags(l);
                       const d2 = computeDruckenmillerRoc2(l);
@@ -998,11 +1089,23 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
                             >
                               {d2 ? `${fmtRoc2(d2.roc2)}${d2.mark ? ` ${d2.mark}` : ""}` : "—"}
                             </td>
-                            <td style={{ ...td(A, "right"), whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>
-                              <span style={{ color: l.today == null ? A.textMuted : l.today >= 0 ? A.green : A.red, fontWeight: 700 }}>
-                                {l.today == null ? "—" : `${l.today > 0 ? "+" : ""}${l.today.toFixed(1)}%`}
+                            <td title={todayTip} style={{ ...td(A, "right"), whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>
+                              <span style={{ color: liveMed == null ? A.textMuted : liveMed >= 0 ? A.green : A.red, fontWeight: 700 }}>
+                                {liveMed == null ? "—" : `${liveMed > 0 ? "+" : ""}${liveMed.toFixed(1)}%`}
                               </span>
-                              {df?.n > 0 && <span style={{ color: A.textMuted, fontSize: 10, marginLeft: 4 }}>{df.green}/{df.n}</span>}
+                              {liveN > 0 && <span style={{ color: A.textMuted, fontSize: 10, marginLeft: 4 }}>{liveGreen}/{liveN}</span>}
+                            </td>
+                            <td
+                              title={liveVolX != null ? `Pace-adjusted average relative volume across liquid layer members (${liveVolX.toFixed(2)}×)` : undefined}
+                              style={{
+                                ...td(A, "right"),
+                                color: liveVolX == null ? A.textMuted : liveVolX >= 1.8 ? "#fbbf24" : liveVolX >= 1.3 ? A.green : A.textDim,
+                                fontWeight: liveVolX != null && liveVolX >= 1.3 ? 700 : 500,
+                                fontFamily: MONO,
+                                whiteSpace: "nowrap",
+                              }}
+                            >
+                              {liveVolX != null ? `${liveVolX.toFixed(1)}×` : "—"}
                             </td>
                             <td
                               style={{
@@ -1035,7 +1138,7 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
                           {isOpen && (
                             <tr onClick={(e) => e.stopPropagation()}>
                               <td
-                                colSpan={8}
+                                colSpan={9}
                                 style={{
                                   padding: "8px 10px 10px 12px",
                                   background: A.bg,
@@ -1071,6 +1174,7 @@ function RotationView({ A, layers, themes, dates, theme, onLayer, onTheme, lb, s
           <div style={{ display: "flex", gap: 5, alignItems: "center", flexWrap: "wrap", marginBottom: 8 }}>
             {[
               ["all", "All Layers", A.text, "No layer filter — top liquid leaders across all ThemePulse layers"],
+              ["surging", `🔥 Surging${rotQuotesAt ? " Live" : ""}`, "#fb923c", "Top liquid stocks inside today's top 18 live surging layers (median Chg% vs SPY × % green × ZVR pace — spots intraday rotations before EOD)"],
               ["rs80", "Layer RS ≥ 80", A.green, "Top liquid stocks from every layer with Layer RS ≥ 80 or Leading status"],
               ["lead", "Leading Only", "#fbbf24", "Top liquid stocks strictly inside confirmed Leading layers"],
               ["roc2", "Top ROC² Inflecting", "#c084fc", "Top liquid stocks inside the fastest accelerating / inflecting layers (Druckenmiller ROC² > 0)"],
