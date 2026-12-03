@@ -1,0 +1,1270 @@
+{
+  "id": "brief-2026-12-03-am",
+  "date": "2026-12-03",
+  "session": "am",
+  "label": "Premarket Brief — Thu, Dec 3, 2026 (6:08 AM PT / 9:08 AM ET)",
+  "headline": "NSA & Big-Tech Post-Quantum Cryptography Mandate Ignites Cybersecurity & Quantum Premarket Wave (NTSK +12.92% to $31.98 on Q3 +27% ARR Beat, PANW +9.23% to $441.93, NET +8.67% to $358.60, CRWD +8.43% to $259.43, OKTA +7.14% to $225.35, IONQ +7.12% to $30.84, GEN +0.95% to $31.75) While Bitcoin (-13%) & Crypto Proxies (MSTR -15.15%, COIN -10.27%) Tumble; Q3 Earnings Winners SNOW (+4.77% PM to $313.05, High $324.97 PM) & FIVE (+5.30% PM to $218.26, High $226.48 PM) Set Up 5m-ORB Episodic Pivots as SPY ($733.69, -0.70%) & QQQ ($663.09, -0.48%) Test 200d SMAs After 58-Year Low 181K Jobless Claims",
+  "regime": {
+    "posture": "Confirmed Uptrend — Active 200d SMA Premarket Test (75%–85% Target Equity Exposure: Trim/Avoid Crypto & Legacy SaaS, Rotate Into Cybersecurity, Post-Quantum, AI Networking/Memory & High-RS Earnings EPs; 22 Leading vs. 8 Breaking Down Layers)",
+    "spy": {
+      "price": 733.69,
+      "chgPct": -0.7,
+      "priorClose": 738.86,
+      "pmHigh": 737.11,
+      "pmLow": 729.37,
+      "cr": 46,
+      "volume": "451K PM (6.75M Wed)",
+      "vs21d": "+2.20% above 21d EMA ($717.90)",
+      "vs50d": "+3.51% above 50d SMA ($708.80)",
+      "vs200d": "+0.05% ABOVE 200d SMA ($733.34)",
+      "status": "Confirmed Uptrend — Rebounded +$4.32/sh off $729.37 7:55 AM ET premarket low after 181K Jobless Claims to reclaim $733.34 200d SMA at $733.69"
+    },
+    "qqq": {
+      "price": 663.09,
+      "chgPct": -0.48,
+      "priorClose": 666.26,
+      "pmHigh": 666.53,
+      "pmLow": 656.9,
+      "cr": 56,
+      "volume": "2.25M PM (36.46M Wed)",
+      "vs21d": "+3.38% above 21d EMA ($641.40)",
+      "vs50d": "+4.46% above 50d SMA ($634.80)",
+      "vs200d": "Right AT 200d SMA ($663.10)",
+      "status": "Confirmed Uptrend — Rebounded +$6.19/sh off $656.90 premarket low to test $663.10 200d SMA as Cybersecurity & Memory offset NVDA (-2.96%) and CRM (-9.45%)"
+    },
+    "iwm": {
+      "price": 275.09,
+      "chgPct": -0.68,
+      "priorClose": 276.97,
+      "pmHigh": 276.46,
+      "pmLow": 274.52,
+      "cr": 74,
+      "volume": "184K PM (3.50M Wed)",
+      "vs21d": "+2.80% above 21d EMA ($267.60)",
+      "vs50d": "+3.85% above 50d SMA ($264.90)",
+      "status": "Leading Index — Digesting Wednesday's +0.53% (CR 74%) leadership close well above rising 10d ($271.80) and 21d ($267.60) EMAs"
+    },
+    "breadthGate": "22 Leading / 6 Emerging / 5 Weakening / 8 Breaking Down (+14 net spread) — Bifurcated premarket tape: massive institutional rotation into Cybersecurity/PQC, AI Memory/Networking (SNDK +2.22%, MU +1.90%, COHR +0.65%, ANET +0.57%, VRT +0.37%), and Q3 Earnings EPs (NTSK, SNOW, FIVE) vs. severe liquidation in Crypto/Bitcoin proxies (MSTR -15.15%, COIN -10.27%) and legacy SaaS (AI -16.59%, CRM -9.45%)"
+  },
+  "macroTape": {
+    "vix": {
+      "value": 21.6,
+      "chgPct": 17.84,
+      "low": 18.33,
+      "note": "Popped +17.8% premarket from Wednesday's 18.33 close on overnight Bitcoin/encryption volatility, then began easing after 8:30 AM ET Jobless Claims"
+    },
+    "us10y": {
+      "value": "5.03%",
+      "chgBps": "-3 bps",
+      "note": "Eased -3 bps from 5.06% on a morning flight-to-safety bid despite weekly Initial Jobless Claims falling -10K to a 58-year low of 181,000 (vs 188K–195K est) and Nov Challenger job cuts rising to 75.3K"
+    },
+    "wti": {
+      "value": 87.95,
+      "chgPct": 0.29,
+      "note": "Holding near $88/bbl (Brent >$96/bbl) on ongoing Strait of Hormuz shipping risk premium, supporting domestic rare earths (MP) and defense drones (AVAV)"
+    },
+    "dxy": {
+      "value": 104.97,
+      "chgPct": 0.35,
+      "note": "Climbed +0.35% to 104.97 (highest since March 2025, USD/JPY 160.53) on 58-year-low 181K jobless claims ahead of 9:45 AM ET Services PMI (54.7 est) and 10:00 AM ET ISM Services (54.5 est)"
+    }
+  },
+  "breakouts": [
+    {
+      "ticker": "NTSK",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG",
+        "9M"
+      ],
+      "price": 31.98,
+      "chgPct": 12.92,
+      "zvr": 4.9,
+      "thrust": 63.3,
+      "cr": 82,
+      "rs": 91,
+      "layer": "Cloud & AI SASE Security",
+      "note": "Premarket high $33.61 (+18.68%): Beat Q3 FY27 across every guided metric (ARR $960M +27% YoY, rev $233.3M +27% YoY, 77% non-GAAP GM) + NSA PQC tailwind."
+    },
+    {
+      "ticker": "NET",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 358.6,
+      "chgPct": 8.67,
+      "zvr": 4.5,
+      "thrust": 39,
+      "cr": 78,
+      "rs": 93,
+      "layer": "Edge Cloud & Post-Quantum Security",
+      "note": "Premarket high $370.50 (+12.28%): Co-signed joint Big-Tech/NSA PQC statement; 73% of Cloudflare browser connections already PQC-encrypted, clearing $345.00 pivot."
+    },
+    {
+      "ticker": "PANW",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 441.93,
+      "chgPct": 9.23,
+      "zvr": 4.1,
+      "thrust": 37.8,
+      "cr": 84,
+      "rs": 89,
+      "layer": "Cyber Platform & Network Security",
+      "note": "Premarket high $449.39 (+11.08%): Cleared $432.33 52-week high pivot in premarket on NSA CNSA 2.0 enterprise firewall & hardware root-of-trust upgrade wave."
+    },
+    {
+      "ticker": "CRWD",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 259.43,
+      "chgPct": 8.43,
+      "zvr": 3.9,
+      "thrust": 32.9,
+      "cr": 85,
+      "rs": 88,
+      "layer": "Cyber Platform + Endpoint",
+      "note": "Premarket high $261.00 (+9.09%): Gapping above 50d SMA ($246.50) and $252.00 handle trigger on mandatory enterprise PQC endpoint & identity migration."
+    },
+    {
+      "ticker": "OKTA",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 225.35,
+      "chgPct": 7.14,
+      "zvr": 3.8,
+      "thrust": 27.1,
+      "cr": 76,
+      "rs": 98,
+      "layer": "Identity & Access Security",
+      "note": "Tracker Row 7 ($191.46 entry): Following Wednesday's +$20.34/sh reversal to $210.34, gapping to $225.35 PM (High $227.98), now +17.70% vs entry!"
+    },
+    {
+      "ticker": "FIVE",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 218.26,
+      "chgPct": 5.3,
+      "zvr": 4.2,
+      "thrust": 22.3,
+      "cr": 58,
+      "rs": 86,
+      "layer": "Specialty & Value Retail",
+      "note": "Tracker Row 43 ($207.26 entry): Hit $226.48 PM high (+9.27%) on Q3 adj EPS $1.55 (+135% YoY vs $1.16 est), +15.9% comps & FY26 raise; testing $220.00 EP pivot."
+    },
+    {
+      "ticker": "SNOW",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG",
+        "9M"
+      ],
+      "price": 313.05,
+      "chgPct": 4.77,
+      "zvr": 4.6,
+      "thrust": 21.9,
+      "cr": 70,
+      "rs": 85,
+      "layer": "AI Data Cloud & Enterprise Software",
+      "note": "Tracker Row 42 ($298.75 entry): Hit $324.97 PM high (+8.76%) on Q3 product rev +45% YoY ($1.68B), FY27 guide raise & multi-billion Microsoft Azure AI deal."
+    },
+    {
+      "ticker": "IONQ",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "QMAG",
+        "9M"
+      ],
+      "price": 30.84,
+      "chgPct": 7.12,
+      "zvr": 3,
+      "thrust": 21.4,
+      "cr": 79,
+      "rs": 82,
+      "layer": "Quantum Computing & Hardware",
+      "note": "Premarket high $31.80 (+10.46%) on 8.72M PM vol as NSA PQC advisory sparks quantum hardware & networking demand; testing $31.50 reclaim trigger."
+    },
+    {
+      "ticker": "SNDK",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "QMAG",
+        "9M"
+      ],
+      "price": 92.07,
+      "chgPct": 2.22,
+      "zvr": 3.4,
+      "thrust": 7.5,
+      "cr": 60,
+      "rs": 88,
+      "layer": "NAND Flash & Enterprise Storage",
+      "note": "Tracker Row 32 ($89.83 entry): Surging +2.22% PM to $92.07 (8.45M PM vol) after defending $86.40 pivot yesterday; +6.56% above pivot, +2.49% vs entry."
+    },
+    {
+      "ticker": "MU",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 733.2,
+      "chgPct": 1.9,
+      "zvr": 2.4,
+      "thrust": 4.6,
+      "cr": 14,
+      "rs": 80,
+      "layer": "HBM3e & AI Memory",
+      "note": "Tracker Row 30 ($646.95 entry): Gapping up +1.90% PM to $733.20 (PM High $743.00, 1.96M PM vol), expanding tracker gain to +13.33% vs entry."
+    },
+    {
+      "ticker": "GEN",
+      "types": [
+        "ZANGER",
+        "QMAG"
+      ],
+      "price": 31.75,
+      "chgPct": 0.95,
+      "zvr": 2.5,
+      "thrust": 2.4,
+      "cr": 86,
+      "rs": 86,
+      "layer": "Cyber Platform + Endpoint",
+      "note": "Tracker Row 6 ($29.19 entry): Following through +0.95% PM to $31.75 (new 52W PM high $31.92), +1.05% above $31.42 flat-base pivot (in 5% buy zone to $32.99)."
+    },
+    {
+      "ticker": "ANET",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 200.01,
+      "chgPct": 0.57,
+      "zvr": 2.4,
+      "thrust": 1.4,
+      "cr": 87,
+      "rs": 94,
+      "layer": "AI Cloud Switching",
+      "note": "Tracker Row 36 ($195.53 entry, Grade A+): Cleared $200 psychological level in premarket ($200.01, High $201.00, 1.03M PM vol), +3.90% above $192.50 pivot (buy zone to $202.13)."
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "CDNA",
+      "price": 86,
+      "chgPct": -1.16,
+      "zvr": 1.4,
+      "cr": 88,
+      "rs": 99,
+      "alerts": [
+        "BO"
+      ],
+      "note": "#1 Tracker Winner (Row 4, $70.00 entry): Digesting modestly at $86.00 PM (+22.86% vs entry) after Wednesday's +10.07% surge ($87.01 close). Under O'Neil 8-Week Hold Rule; hold full position."
+    },
+    {
+      "list": "PORT",
+      "ticker": "DELL",
+      "price": 359.59,
+      "chgPct": 0.68,
+      "zvr": 2.1,
+      "cr": 76,
+      "rs": 86,
+      "alerts": [
+        "BO",
+        "VOL SURGE"
+      ],
+      "note": "#2 Tracker Winner (Row 28, $297.06 entry): Advancing +0.68% PM to $359.59 (PM High $362.79), expanding tracker gain to +21.05% ahead of HPE earnings AMC. Hold core under 8-Week Hold Rule."
+    },
+    {
+      "list": "PORT",
+      "ticker": "OKTA",
+      "price": 225.35,
+      "chgPct": 7.14,
+      "zvr": 3.8,
+      "cr": 76,
+      "rs": 98,
+      "alerts": [
+        "BO",
+        "VOL SURGE"
+      ],
+      "note": "#3 Tracker Winner (Row 7, $191.46 entry): Ripping +7.14% PM to $225.35 (High $227.98) on NSA Post-Quantum Identity tailwind + Q3 beat follow-through; now +17.70% vs entry (+12.64% > $200.06 pivot)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "COGT",
+      "price": 38.6,
+      "chgPct": -1.05,
+      "zvr": 1.5,
+      "cr": 51,
+      "rs": 95,
+      "alerts": [
+        "BO"
+      ],
+      "note": "#4 Tracker Winner (Row 21, $33.01 entry): Trading at $38.60 PM (+16.93% vs entry) after touching $39.90 AH Wednesday. Hold core with trailing stop at 10d EMA ($36.80)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "MU",
+      "price": 733.2,
+      "chgPct": 1.9,
+      "zvr": 2.4,
+      "cr": 14,
+      "rs": 80,
+      "alerts": [
+        "BO",
+        "VOL SURGE"
+      ],
+      "note": "#5 Tracker Winner (Row 30, $646.95 entry): Outperforming mega-cap semis at $733.20 PM (+1.90%, High $743.00), now +13.33% vs entry (+14.85% > $638.40 pivot). Hold core."
+    },
+    {
+      "list": "PORT",
+      "ticker": "GTLB",
+      "price": 53.6,
+      "chgPct": -0.2,
+      "zvr": 2.2,
+      "cr": 48,
+      "rs": 84,
+      "alerts": [
+        "BO"
+      ],
+      "note": "#6 Tracker Winner (Row 40, $47.57 entry): Holding tight inside flag at $53.60 PM (+12.68% vs entry) after Wednesday's +12.91% Q3 EP breakout. Hold with stop at $49.29 Day-1 low."
+    },
+    {
+      "list": "PORT",
+      "ticker": "TGTX",
+      "price": 69.64,
+      "chgPct": -1.08,
+      "zvr": 1.3,
+      "cr": 66,
+      "rs": 97,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Tracker Row 3 ($63.34 entry): Quiet premarket digestion at $69.64 (+9.95% vs entry, +5.32% > $66.12 pivot) ahead of Friday's 10D Tracker Target Date."
+    },
+    {
+      "list": "PORT",
+      "ticker": "MP",
+      "price": 40.55,
+      "chgPct": -0.37,
+      "zvr": 1.8,
+      "cr": 81,
+      "rs": 86,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Tracker Row 35 ($37.14 entry): Holding $40.55 PM (+9.18% vs entry, +11.10% > $36.50 pivot) on Myanmar rare-earth supply disruption and WTI near $88/bbl."
+    },
+    {
+      "list": "PORT",
+      "ticker": "GEN",
+      "price": 31.75,
+      "chgPct": 0.95,
+      "zvr": 2.5,
+      "cr": 86,
+      "rs": 86,
+      "alerts": [
+        "BO",
+        "VOL SURGE"
+      ],
+      "note": "Tracker Row 6 ($29.19 entry): Advancing +0.95% PM to $31.75 (new 52W high $31.92 PM, +8.77% vs entry) on NSA cybersecurity wave — actionable in 5% buy zone ($31.42–$32.99)!"
+    },
+    {
+      "list": "PORT",
+      "ticker": "COHR",
+      "price": 262.34,
+      "chgPct": 0.65,
+      "zvr": 2,
+      "cr": 38,
+      "rs": 91,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Tracker Row 31 ($242.64 entry): Bouncing +0.65% PM to $262.34 (PM High $265.07, +8.12% vs entry) alongside LITE (+0.23%) and ANET (+0.57%)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "CBRL",
+      "price": 75.99,
+      "chgPct": 0.28,
+      "zvr": 1.6,
+      "cr": 70,
+      "rs": 98,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Tracker Row 9 ($70.75 entry): Ticking up +0.28% PM to $75.99 (+7.41% vs entry, +2.25% > $74.32 pivot) after Q1 FY27 beat & debt reduction (-$208.1M); actionable in buy zone."
+    },
+    {
+      "list": "PORT",
+      "ticker": "FIVE",
+      "price": 218.26,
+      "chgPct": 5.3,
+      "zvr": 4.2,
+      "cr": 58,
+      "rs": 86,
+      "alerts": [
+        "BO",
+        "VOL SURGE",
+        "ER 0d"
+      ],
+      "note": "Tracker Row 43 ($207.26 entry, Grade A- EP): Gapping up +5.30% PM to $218.26 (PM High $226.48) on Q3 EPS $1.55 (+135% YoY) & FY26 raise — execute 5m-ORB above $218.50–$220.00 (max buy $231.00)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "SNOW",
+      "price": 313.05,
+      "chgPct": 4.77,
+      "zvr": 4.6,
+      "cr": 70,
+      "rs": 85,
+      "alerts": [
+        "BO",
+        "VOL SURGE",
+        "ER 0d"
+      ],
+      "note": "Tracker Row 42 ($298.75 entry, Grade A- EP): Gapping up +4.77% PM to $313.05 (PM High $324.97) on +45% YoY Q3 product rev & multi-billion Microsoft Azure AI deal — execute 5m-ORB above $313.50–$315.00 (max buy $330.75)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "AVGO",
+      "price": 339.94,
+      "chgPct": -0.12,
+      "zvr": 1.5,
+      "cr": 61,
+      "rs": 82,
+      "alerts": [],
+      "note": "Tracker Row 33 ($324.30 entry): Resilient premarket at $339.94 (-0.12%, +4.82% vs entry, +6.23% > $320.00 pivot) while NVDA trades -2.96%."
+    },
+    {
+      "list": "PORT",
+      "ticker": "APPN",
+      "price": 56.99,
+      "chgPct": -1.21,
+      "zvr": 1.4,
+      "cr": 93,
+      "rs": 94,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Tracker Row 19 ($54.78 entry): Digesting to $56.99 PM (+4.03% vs entry, +3.62% > $55.00 pivot) after hitting 52W high $57.90 Wednesday; still inside 5% buy zone ($55.00–$57.75)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "BOX",
+      "price": 49.1,
+      "chgPct": -0.89,
+      "zvr": 2.2,
+      "cr": 68,
+      "rs": 88,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Tracker Row 41 ($49.54 entry, Grade A): Normal Day-2 handle check at $49.10 PM (+3.19% above $47.58 52W-high pivot) — prime pullback entry inside $47.58–$49.96 buy zone."
+    },
+    {
+      "list": "PORT",
+      "ticker": "SNDK",
+      "price": 92.07,
+      "chgPct": 2.22,
+      "zvr": 3.4,
+      "cr": 60,
+      "rs": 88,
+      "alerts": [
+        "BO",
+        "VOL SURGE"
+      ],
+      "note": "Tracker Row 32 ($89.83 entry): Surging +2.22% PM to $92.07 (8.45M PM vol), expanding gain to +2.49% vs entry (+6.56% > $86.40 pivot) after yesterday's textbook shakeout reclaim."
+    },
+    {
+      "list": "PORT",
+      "ticker": "ANET",
+      "price": 200.01,
+      "chgPct": 0.57,
+      "zvr": 2.4,
+      "cr": 87,
+      "rs": 94,
+      "alerts": [
+        "BO",
+        "VOL SURGE"
+      ],
+      "note": "Tracker Row 36 ($195.53 entry, Grade A+): Up +0.57% PM to $200.01 (High $201.00, 1.03M PM vol), +2.29% vs entry and +3.90% above $192.50 cup-with-handle pivot (#1 AI Networking Buy Zone to $202.13)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "AVAV",
+      "price": 102.55,
+      "chgPct": -1.12,
+      "zvr": 1.4,
+      "cr": 84,
+      "rs": 83,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Tracker Row 34 ($100.26 entry): Trading at $102.55 PM (+2.28% vs entry, +3.80% > $98.80 pivot) after touching $106.56 at 4:00 AM ET; actionable inside $98.80–$103.74 buy zone."
+    },
+    {
+      "list": "PORT",
+      "ticker": "VRT",
+      "price": 203.8,
+      "chgPct": 0.37,
+      "zvr": 1.8,
+      "cr": 63,
+      "rs": 92,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Tracker Row 37 ($202.79 entry, Grade A): Advancing +0.37% PM to $203.80 (PM High $206.00), +0.50% vs entry and +2.93% above $198.00 flat-base pivot (actionable to $207.90)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "CLS",
+      "price": 230.86,
+      "chgPct": 0.43,
+      "zvr": 1.6,
+      "cr": 66,
+      "rs": 93,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Tracker Row 39 ($230.29 entry, Grade A): Up +0.43% PM to $230.86 (PM High $234.71), +0.25% vs entry and +1.03% above $228.50 flat-base pivot (actionable to $239.93)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "AMGN",
+      "price": 480.51,
+      "chgPct": -0.39,
+      "zvr": 1.5,
+      "cr": 75,
+      "rs": 87,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Tracker Row 44 ($482.40 entry, Grade A-): Holding $480.51 PM (-0.39%), +1.16% above its $475.00 flat-base breakout pivot — actionable inside $475.00–$498.75."
+    },
+    {
+      "list": "PORT",
+      "ticker": "CBRS",
+      "price": 121.75,
+      "chgPct": -0.44,
+      "zvr": 2.6,
+      "cr": 75,
+      "rs": 89,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Tracker Row 45 ($122.29 entry, Grade B+): Consolidating at $121.75 PM (337K PM vol, High $123.29), holding +1.46% above its $120.00 post-breakout flag pivot (buy zone to $126.00)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "APH",
+      "price": 82.02,
+      "chgPct": 0.2,
+      "zvr": 1.5,
+      "cr": 4,
+      "rs": 93,
+      "alerts": [
+        "SQUATTING"
+      ],
+      "note": "Tracker Row 38 ($83.81 entry, Grade A): Bouncing +0.20% PM to $82.02 (PM High $83.07), testing reclaim of its $82.50 flat-base pivot above 10d EMA ($80.25) and $76.73 stop."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "NTSK",
+      "price": 31.98,
+      "chgPct": 12.92,
+      "zvr": 4.9,
+      "cr": 82,
+      "rs": 91,
+      "alerts": [
+        "BO",
+        "VOL SURGE",
+        "ER 0d"
+      ],
+      "note": "NEW GRADE A EPISODIC PIVOT: Surging +12.92% PM to $31.98 (High $33.61, 448K PM vol) after Q3 ARR grew +27% YoY to $960M + NSA PQC mandate — watch 5m-ORB above $31.50 (max buy $33.08)."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "NET",
+      "price": 358.6,
+      "chgPct": 8.67,
+      "zvr": 4.5,
+      "cr": 78,
+      "rs": 93,
+      "alerts": [
+        "BO",
+        "VOL SURGE"
+      ],
+      "note": "NEW GRADE A PQC BREAKOUT: Gapping +8.67% PM to $358.60 (High $370.50, 500K PM vol) after co-signing NSA/Big-Tech PQC migration advisory — watch 5m-ORB above $345.00–$358.00 (max buy $362.25)."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "PANW",
+      "price": 441.93,
+      "chgPct": 9.23,
+      "zvr": 4.1,
+      "cr": 84,
+      "rs": 89,
+      "alerts": [
+        "BO",
+        "VOL SURGE"
+      ],
+      "note": "NEW 52W-HIGH PQC BREAKOUT: Gapping +9.23% PM to $441.93 (High $449.39, 903K PM vol), +2.22% above its $432.33 52W-high pivot (5% buy zone to $453.95)."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "DOCU",
+      "price": 78.7,
+      "chgPct": -2.96,
+      "zvr": 1.8,
+      "cr": 86,
+      "rs": 85,
+      "alerts": [
+        "ER 0d"
+      ],
+      "note": "Pulling back -2.96% PM to $78.70 ahead of Q3 FY27 earnings tonight AMC ($1.18 EPS / $889M rev est, ±7.8% implied move). Do not enter before the print."
+    },
+    {
+      "list": "FLG",
+      "ticker": "BLBD",
+      "price": 43.75,
+      "chgPct": -24.27,
+      "zvr": 6.2,
+      "cr": 30,
+      "rs": 52,
+      "alerts": [
+        "ER 0d",
+        "DOWN ≥3%",
+        "HEAVY SELL"
+      ],
+      "note": "AVOID: Plunging -24.27% PM to $43.75 (52W low $43.20 PM) despite record FY26 sales ($1.806B) as management warned FY27 will be a heavy capex/IT/chassis investment year."
+    },
+    {
+      "list": "FLG",
+      "ticker": "AI",
+      "price": 9.15,
+      "chgPct": -16.59,
+      "zvr": 5.5,
+      "cr": 45,
+      "rs": 24,
+      "alerts": [
+        "ER 0d",
+        "DOWN ≥3%",
+        "HEAVY SELL"
+      ],
+      "note": "AVOID: Crashing -16.59% PM to $9.15 (Low $8.75 PM) after Q2 FY27 revenue ($53.2M) and -$24.0M FCF burn were accompanied by withdrawal of full-year FY27 guidance."
+    },
+    {
+      "list": "FLG",
+      "ticker": "MSTR",
+      "price": 71.25,
+      "chgPct": -15.15,
+      "zvr": 6.8,
+      "cr": 35,
+      "rs": 19,
+      "alerts": [
+        "DOWN ≥3%",
+        "HEAVY SELL"
+      ],
+      "note": "AVOID: Tumbling -15.15% PM to $71.25 (16.47M PM vol, Low $68.20) and COIN (-10.27% to $97.00) as Bitcoin drops ~13% on NSA/Big-Tech quantum encryption warnings."
+    },
+    {
+      "list": "FLG",
+      "ticker": "CRM",
+      "price": 174.2,
+      "chgPct": -9.45,
+      "zvr": 4.8,
+      "cr": 25,
+      "rs": 48,
+      "alerts": [
+        "ER 0d",
+        "DOWN ≥3%",
+        "HEAVY SELL"
+      ],
+      "note": "AVOID: Gapping down -9.45% PM to $174.20 (828K PM vol) as 8%–10% Q4 revenue growth guidance and Microsoft Copilot Cowork competition weigh on legacy seat-based CRM."
+    },
+    {
+      "list": "FLG",
+      "ticker": "AEO",
+      "price": 19.3,
+      "chgPct": -8.12,
+      "zvr": 3.6,
+      "cr": 42,
+      "rs": 58,
+      "alerts": [
+        "ER 0d",
+        "DOWN ≥3%",
+        "HEAVY SELL"
+      ],
+      "note": "AVOID: Dropping -8.12% PM to $19.30 (Low $18.27) as -1.8% namesake American Eagle brand sales offset Aerie's +18% comp growth."
+    },
+    {
+      "list": "FLG",
+      "ticker": "DG",
+      "price": 127.51,
+      "chgPct": -4.36,
+      "zvr": 3.4,
+      "cr": 62,
+      "rs": 64,
+      "alerts": [
+        "ER 0d",
+        "DOWN ≥3%"
+      ],
+      "note": "AVOID: Sliding -4.36% PM to $127.51 (546K PM vol) despite Q3 EPS beat ($1.49 vs $1.41 est, +3.1% comps) on a ~$1.5B capex / 4,725-project remodel investment cycle."
+    }
+  ],
+  "layerUpdates": {
+    "summary": "22 Leading vs. 8 Breaking Down (+14 net spread) — Historic premarket bifurcation as the joint NSA / Big-Tech Post-Quantum Cryptography (PQC) migration mandate propels Cybersecurity (NTSK +12.92%, PANW +9.23%, NET +8.67%, CRWD +8.43%, ZS +8.26%, OKTA +7.14%, GEN +0.95%) and Quantum Computing (IONQ +7.12%, QBTS +6.72%, RGTI +6.66%) sharply higher alongside Q3 Earnings Episodic Pivots (FIVE +5.30%, SNOW +4.77%) and AI Memory/Networking (SNDK +2.22%, MU +1.90%, COHR +0.65%, ANET +0.57%), while Bitcoin/Crypto proxies (MSTR -15.15%, COIN -10.27%, IBIT -13.97%) and Legacy Seat-Based SaaS (AI -16.59%, CRM -9.45%) suffer steep premarket breakdowns.",
+    "rows": [
+      {
+        "layer": "Cybersecurity Platform, SASE & Post-Quantum Encryption",
+        "theme": "Cybersecurity",
+        "status": "Leading",
+        "rank": 100,
+        "delta1w": 12,
+        "todayPct": 8.45,
+        "thrust": 58.6,
+        "leaders": [
+          "NTSK",
+          "PANW",
+          "NET",
+          "CRWD",
+          "OKTA",
+          "GEN"
+        ],
+        "note": "#1 PREMARKET LAYER (Rank 94 -> 100): Ignited by joint NSA/Big-Tech NIST post-quantum encryption mandate + Netskope's Q3 +27% ARR beat (NTSK +12.92%, PANW +9.23%, NET +8.67%, CRWD +8.43%, OKTA +7.14%, GEN +0.95%)."
+      },
+      {
+        "layer": "Optical, 800G AI Networking & HBM Memory",
+        "theme": "AI Infrastructure",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": 6,
+        "todayPct": 1.05,
+        "thrust": 31.2,
+        "leaders": [
+          "SNDK",
+          "MU",
+          "COHR",
+          "ANET",
+          "CLS",
+          "VRT",
+          "LITE"
+        ],
+        "note": "Defying broader index softness: SNDK (+2.22% to $92.07 on 8.45M PM vol), MU (+1.90% to $733.20), DELL (+0.68% to $359.59), COHR (+0.65% to $262.34), ANET (+0.57% to $200.01), CLS (+0.43% to $230.86), VRT (+0.37% to $203.80)."
+      },
+      {
+        "layer": "Commercial Biotech & Precision Diagnostics",
+        "theme": "Healthcare",
+        "status": "Leading",
+        "rank": 97,
+        "delta1w": 5,
+        "todayPct": -0.65,
+        "thrust": 28.4,
+        "leaders": [
+          "CDNA",
+          "AMGN",
+          "VERA",
+          "TGTX",
+          "COGT",
+          "AMRX"
+        ],
+        "note": "Holding tight after Wednesday's +4.12% surge: AMGN ($480.51, +1.16% > $475.00 pivot), CDNA ($86.00, +22.86% vs entry), COGT ($38.60, +16.93% vs entry), TGTX ($69.64, +9.95% vs entry)."
+      },
+      {
+        "layer": "AI Data Cloud, DevSecOps & Content AI",
+        "theme": "Software",
+        "status": "Leading",
+        "rank": 93,
+        "delta1w": 15,
+        "todayPct": 2.4,
+        "thrust": 36.8,
+        "leaders": [
+          "SNOW",
+          "GTLB",
+          "BOX",
+          "APPN"
+        ],
+        "note": "SNOW (+4.77% PM to $313.05, High $324.97 on +45% YoY product rev & Azure AI pact) leads while GTLB ($53.60, -0.20%), BOX ($49.10, +3.19% > $47.58 pivot), and APPN ($56.99) hold tight flags."
+      },
+      {
+        "layer": "Specialty Value Retail & Restaurant Turnarounds",
+        "theme": "Consumer",
+        "status": "Leading",
+        "rank": 88,
+        "delta1w": 11,
+        "todayPct": 1.45,
+        "thrust": 22.8,
+        "leaders": [
+          "FIVE",
+          "CBRL",
+          "DLTR",
+          "ANF"
+        ],
+        "note": "FLIP FROM EMERGING TO LEADING: FIVE (+5.30% PM to $218.26, High $226.48 on +135% Q3 EPS growth) and CBRL (+0.28% PM to $75.99) outperform as DG (-4.36%) and AEO (-8.12%) lag."
+      },
+      {
+        "layer": "Quantum Computing & Post-Quantum Silicon",
+        "theme": "Next-Gen Compute",
+        "status": "Emerging",
+        "rank": 82,
+        "delta1w": 24,
+        "todayPct": 14.8,
+        "thrust": 48.5,
+        "leaders": [
+          "IONQ",
+          "QBTS",
+          "RGTI",
+          "LAES"
+        ],
+        "note": "FLIP FROM WEAKENING TO EMERGING: Massive premarket volume surge (IONQ +7.12% on 8.72M vol, QBTS +6.72% on 5.27M vol, RGTI +6.66% on 5.45M vol, LAES +42.86%) on NSA CNSA 2.0 advisory."
+      },
+      {
+        "layer": "Legacy Seat-Based CRM, NoSQL & Unprofitable AI Apps",
+        "theme": "Legacy Enterprise SaaS",
+        "status": "Breaking Down",
+        "rank": 12,
+        "delta1w": -22,
+        "todayPct": -13.02,
+        "thrust": -46.2,
+        "leaders": [
+          "AI",
+          "CRM",
+          "MDB",
+          "ASAN"
+        ],
+        "note": "AI (-16.59% PM to $9.15 after withdrawing FY27 guidance) and CRM (-9.45% PM to $174.20 on single-digit Q4 growth guide) join Wednesday's MDB (-19.38%) and ASAN (-5.97%) breakdowns."
+      },
+      {
+        "layer": "Crypto, Bitcoin Treasury & Digital Asset Exchanges",
+        "theme": "Digital Assets",
+        "status": "Breaking Down",
+        "rank": 8,
+        "delta1w": -28,
+        "todayPct": -13.45,
+        "thrust": -54.8,
+        "leaders": [
+          "MSTR",
+          "COIN",
+          "IBIT",
+          "GLXY"
+        ],
+        "note": "FLIP FROM WEAKENING TO BREAKING DOWN: Bitcoin plunged ~13% to a 2-year low on classical elliptic-curve/RSA encryption fears, hammering MSTR (-15.15% to $71.25), IBIT (-13.97%), and COIN (-10.27% to $97.00)."
+      }
+    ]
+  },
+  "focusSetups": [
+    {
+      "ticker": "ANET",
+      "company": "Arista Networks Inc",
+      "theme": "AI Optical & Networking",
+      "layer": "AI Cloud Switching (Rank 99)",
+      "grade": "A+",
+      "rs": 94,
+      "eps": 96,
+      "price": 200.01,
+      "chgPct": 0.57,
+      "baseStage": "Early Stage 2 Cup-With-Handle Follow-Through Above $200 / W+D Aligned / RS Line New High",
+      "groupConfirmation": "Confirmed with CLS (+0.43% PM to $230.86), COHR (+0.65% PM to $262.34), VRT (+0.37% PM to $203.80), and LITE (+0.23% PM to $588.67)",
+      "dollarVol": "$1,120M/day",
+      "shortInterest": "1.4% SI / 1.6 DTC",
+      "pivot": 192.5,
+      "buyZoneMax": 202.13,
+      "support": "Breakout Pivot $192.50 | 10d EMA $186.40 | 21d EMA $181.90 | 50d SMA $177.50",
+      "stop": 183,
+      "adrPct": 3.6,
+      "zvr": 2.4,
+      "cr": 87,
+      "note": "Active Tracker Row 36 ($195.53 entry, +2.29%): Showing exceptional premarket relative strength at $200.01 (+0.57%, PM High $201.00 on 1.03M PM shares) while QQQ trades -0.48%. Still +3.90% above its $192.50 cup-with-handle pivot and actionable inside the 5% buy zone up to $202.13."
+    },
+    {
+      "ticker": "GEN",
+      "company": "Gen Digital Inc",
+      "theme": "Cybersecurity",
+      "layer": "Cyber Platform + Endpoint (Rank 100)",
+      "grade": "A",
+      "rs": 86,
+      "eps": 89,
+      "price": 31.75,
+      "chgPct": 0.95,
+      "baseStage": "Stage 2 Flat-Base Breakout to New 52W High ($31.92 PM) / W+D Aligned / RS Line New High",
+      "groupConfirmation": "Confirmed with NTSK (+12.92% PM), PANW (+9.23% PM), NET (+8.67% PM), CRWD (+8.43% PM), and OKTA (+7.14% PM)",
+      "dollarVol": "$224M/day",
+      "shortInterest": "2.4% SI / 2.1 DTC",
+      "pivot": 31.42,
+      "buyZoneMax": 32.99,
+      "support": "Flat-Base Pivot $31.42 | 10d EMA $30.45 | 21d EMA $29.95 | 50d SMA $29.10",
+      "stop": 29.85,
+      "adrPct": 2.5,
+      "zvr": 2.5,
+      "cr": 86,
+      "note": "Active Tracker Row 6 ($29.19 entry, +8.77%): Following Wednesday's textbook breakout above $31.42 (CR 86%, 2.4x ZVR), GEN is advancing +0.95% PM to $31.75 (touching a new 52-week high of $31.92 PM) on the NSA cybersecurity wave — only +1.05% above its $31.42 pivot (buy zone to $32.99)."
+    },
+    {
+      "ticker": "BOX",
+      "company": "Box Inc",
+      "theme": "Software",
+      "layer": "AI Data Cloud, DevSecOps & Content AI (Rank 93)",
+      "grade": "A",
+      "rs": 88,
+      "eps": 86,
+      "price": 49.1,
+      "chgPct": -0.89,
+      "baseStage": "Stage 2 Day-2 Post-Breakout Pullback Above 52W-High Pivot ($47.58) / W+D Aligned / RS Line New High",
+      "groupConfirmation": "Confirmed with SNOW (+4.77% PM to $313.05), GTLB ($53.60 PM, +12.68% vs entry), and APPN ($56.99 PM)",
+      "dollarVol": "$355M/day",
+      "shortInterest": "3.8% SI / 2.7 DTC",
+      "pivot": 47.58,
+      "buyZoneMax": 49.96,
+      "support": "Breakout Pivot $47.58 | Wed Low $46.85 | 10d EMA $45.80 | 21d EMA $44.60 | 50d SMA $43.20",
+      "stop": 46.07,
+      "adrPct": 2.9,
+      "zvr": 3.8,
+      "cr": 68,
+      "note": "Active Tracker Row 41 ($49.54 entry): Digesting -0.89% premarket to $49.10 after Wednesday's +8.45% Q3 Enterprise Advanced AI bookings breakout (High $50.81, CR 68%, 3.8x ZVR). Sitting +3.19% above its $47.58 pivot inside the 5% buy zone ($47.58–$49.96)."
+    },
+    {
+      "ticker": "SNOW",
+      "company": "Snowflake Inc",
+      "theme": "Software",
+      "layer": "AI Data Cloud & Enterprise Software (Rank 93)",
+      "grade": "A-",
+      "rs": 85,
+      "eps": 88,
+      "price": 313.05,
+      "chgPct": 4.77,
+      "baseStage": "Stage 2 Premarket Earnings Episodic Pivot ($313.05 PM / High $324.97 PM) / W+D Aligned",
+      "groupConfirmation": "Confirmed with NTSK (+12.92% PM), GTLB (+12.68% vs entry), BOX (+3.19% > pivot), and NET (+8.67% PM)",
+      "dollarVol": "$2,480M/day",
+      "shortInterest": "3.2% SI / 1.9 DTC",
+      "pivot": 315,
+      "buyZoneMax": 330.75,
+      "support": "5m-ORB Trigger $313.50–$315.00 | PM Low $307.50 | Wed High $301.90 | Wed Close $298.79 | 21d EMA $289.40",
+      "stop": 291.25,
+      "adrPct": 4.1,
+      "zvr": 4.6,
+      "cr": 70,
+      "note": "Active Tracker Row 42 ($298.75 entry): Gapping up +4.77% PM to $313.05 on 769K PM shares (after hitting $324.97 at 4:10 AM ET) following Q3 FY27 revenue of $1.74B (+43% YoY), product revenue of $1.68B (+45% YoY — 4th straight quarter of acceleration), 129% NRR, raised FY27 guidance ($6.232B), and a multi-billion-dollar 5-year Microsoft Azure AI partnership. Wait for the 5-minute Opening Range High (ORH) reclaim of $313.50–$315.00 (max buy $330.75)."
+    },
+    {
+      "ticker": "FIVE",
+      "company": "Five Below Inc",
+      "theme": "Consumer",
+      "layer": "Specialty & Value Retail (Rank 88)",
+      "grade": "A-",
+      "rs": 86,
+      "eps": 91,
+      "price": 218.26,
+      "chgPct": 5.3,
+      "baseStage": "Stage 2 Premarket Earnings Episodic Pivot ($218.26 PM / High $226.48 PM) / W+D Aligned",
+      "groupConfirmation": "Confirmed with CBRL (+0.28% PM to $75.99, +7.41% vs entry), DLTR ($147.69, +3.58% Wed on Q3 beat), and ANF (+5.74% vs entry)",
+      "dollarVol": "$612M/day",
+      "shortInterest": "6.4% SI / 3.8 DTC",
+      "pivot": 220,
+      "buyZoneMax": 231,
+      "support": "5m-ORB Trigger $218.50–$220.00 | PM Low $216.43 | Tue Close $213.24 | Wed Close $207.26 | 50d SMA $198.40",
+      "stop": 203,
+      "adrPct": 3.8,
+      "zvr": 4.2,
+      "cr": 58,
+      "note": "Active Tracker Row 43 ($207.26 entry): Gapping up +5.30% PM to $218.26 (touching $226.48 at 4:25 AM ET) after Q3 FY26 adj. EPS jumped +135% YoY to $1.55 (beating $1.16 est by $0.39) on $1.30B sales (+25.4% YoY), +15.9% comps, a $400M buyback, and raised FY26 EPS guidance ($10.57–$10.81). Enter on 5-minute ORH reclaim of $218.50–$220.00 (5% max buy $231.00)."
+    },
+    {
+      "ticker": "NTSK",
+      "company": "Netskope Inc",
+      "theme": "Cybersecurity",
+      "layer": "Cloud & AI SASE Security (Rank 100)",
+      "grade": "A",
+      "rs": 91,
+      "eps": 82,
+      "price": 31.98,
+      "chgPct": 12.92,
+      "baseStage": "Early Stage 2 Earnings & PQC Episodic Pivot Above 52W High ($29.30) / W+D Aligned / RS Line New High",
+      "groupConfirmation": "Confirmed with PANW (+9.23% PM), NET (+8.67% PM), CRWD (+8.43% PM), OKTA (+7.14% PM), and GEN (+0.95% PM)",
+      "dollarVol": "$215M/day",
+      "shortInterest": "4.2% SI / 2.4 DTC",
+      "pivot": 31.5,
+      "buyZoneMax": 33.08,
+      "support": "EP Consolidation Pivot $31.50 | Prior 52W High $29.30 | Wed Close $28.32 | 21d EMA $26.90 | 50d SMA $25.40",
+      "stop": 29.3,
+      "adrPct": 4.6,
+      "zvr": 4.9,
+      "cr": 82,
+      "note": "NEW FOCUS EPISODIC PIVOT: Surging +12.92% PM to $31.98 on 448K PM shares (High $33.61) after Q3 FY27 ARR rose +27% YoY to $960M (record net new ARR +30% YoY), revenue grew +27% YoY to $233.3M, non-GAAP gross margin expanded 200 bps to 77%, and the NSA issued its immediate PQC transition advisory. Enter on 5-minute ORB above $31.50–$32.10 (max buy $33.08; stop at Day-1 ORB low or $29.30 prior 52W high)."
+    },
+    {
+      "ticker": "VRT",
+      "company": "Vertiv Holdings Co",
+      "theme": "Data Center Infrastructure",
+      "layer": "AI Power & Liquid Cooling (Rank 99)",
+      "grade": "A",
+      "rs": 92,
+      "eps": 95,
+      "price": 203.8,
+      "chgPct": 0.37,
+      "baseStage": "Stage 2 High-Tight Flat-Base Breakout Follow-Through / W+D Aligned / RS Line New High",
+      "groupConfirmation": "Confirmed with DELL (+0.68% PM to $359.59), ANET (+0.57% PM to $200.01), and CLS (+0.43% PM to $230.86)",
+      "dollarVol": "$846M/day",
+      "shortInterest": "2.8% SI / 1.9 DTC",
+      "pivot": 198,
+      "buyZoneMax": 207.9,
+      "support": "Breakout Pivot $198.00 | PM Low $198.30 | 10d EMA $192.10 | 21d EMA $187.40 | 50d SMA $182.20",
+      "stop": 188.1,
+      "adrPct": 4.1,
+      "zvr": 1.8,
+      "cr": 63,
+      "note": "Active Tracker Row 37 ($202.79 entry, +0.50%): Defended $198.30 during the 7:55 AM ET index dip and rebounded to $203.80 (+0.37% PM, High $206.00), holding +2.93% above its $198.00 pivot inside the $198.00–$207.90 buy zone."
+    },
+    {
+      "ticker": "PANW",
+      "company": "Palo Alto Networks Inc",
+      "theme": "Cybersecurity",
+      "layer": "Cyber Platform & Network Security (Rank 100)",
+      "grade": "A",
+      "rs": 89,
+      "eps": 92,
+      "price": 441.93,
+      "chgPct": 9.23,
+      "baseStage": "Stage 2 Cup-With-Handle Gap Breakout Above 52W High ($432.33) / W+D Aligned / RS Line New High",
+      "groupConfirmation": "Confirmed with NTSK (+12.92% PM), NET (+8.67% PM), CRWD (+8.43% PM), OKTA (+7.14% PM), and GEN (+0.95% PM)",
+      "dollarVol": "$1,450M/day",
+      "shortInterest": "2.1% SI / 1.8 DTC",
+      "pivot": 432.33,
+      "buyZoneMax": 453.95,
+      "support": "52W-High Pivot $432.33 | Wed Close $404.58 | 10d EMA $398.50 | 21d EMA $392.10 | 50d SMA $384.60",
+      "stop": 410.71,
+      "adrPct": 3.1,
+      "zvr": 4.1,
+      "cr": 84,
+      "note": "NEW FOCUS PQC BREAKOUT: Gapping +9.23% PM to $441.93 on 903K PM shares (High $449.39) as the NSA's CNSA 2.0 advisory mandates enterprise hardware root-of-trust and cryptographic firewall upgrades. Trading +2.22% above its $432.33 52-week-high pivot and actionable on a 5-minute ORH hold below $453.95 (stop at $410.71 / -5% below pivot or Day-1 low)."
+    }
+  ],
+  "extendedMovers": [
+    {
+      "ticker": "CDNA",
+      "price": 86,
+      "chgPct": -1.16,
+      "vsPivot": "+22.86% above $70.00 pivot/entry (Tracker Row 4, #1 Overall Winner)",
+      "note": "Resting quietly at $86.00 PM after Wednesday's +10.07% surge ($87.01 close). Under O'Neil 8-Week Hold Rule (>+20%); hold full position ahead of Friday's 10D milestone."
+    },
+    {
+      "ticker": "DELL",
+      "price": 359.59,
+      "chgPct": 0.68,
+      "vsPivot": "+21.85% above $295.11 pivot (+21.05% vs $297.06 Row 28 entry)",
+      "note": "Advancing +0.68% PM to $359.59 (High $362.79 PM) on 236K PM shares. Under O'Neil 8-Week Hold Rule; trail stop at 10d EMA ($333.50) into HPE earnings tonight AMC."
+    },
+    {
+      "ticker": "OKTA",
+      "price": 225.35,
+      "chgPct": 7.14,
+      "vsPivot": "+12.64% above $200.06 pivot (+17.70% vs $191.46 Row 7 entry)",
+      "note": "Exploding +7.14% PM to $225.35 (High $227.98 PM) as the NSA PQC authentication mandate supercharges Wednesday's +$20.34/sh post-earnings reversal. Extended beyond $210.06 max buy; hold core."
+    },
+    {
+      "ticker": "COGT",
+      "price": 38.6,
+      "chgPct": -1.05,
+      "vsPivot": "+14.34% above $33.76 pivot (+16.93% vs $33.01 Row 21 entry)",
+      "note": "Digesting at $38.60 PM after touching $39.90 AH Wednesday (+20.87% peak gain). Hold core above 10d EMA ($36.80)."
+    },
+    {
+      "ticker": "MU",
+      "price": 733.2,
+      "chgPct": 1.9,
+      "vsPivot": "+14.85% above $638.40 pivot (+13.33% vs $646.95 Row 30 entry)",
+      "note": "Up +1.90% PM to $733.20 (High $743.00 PM on 1.96M PM shares) alongside SNDK (+2.22% PM). Extended beyond 5% buy zone; hold core."
+    },
+    {
+      "ticker": "GTLB",
+      "price": 53.6,
+      "chgPct": -0.2,
+      "vsPivot": "+12.68% above $47.57 Day-1 EP entry (Tracker Row 40)",
+      "note": "Holding tight at $53.60 PM after Wednesday's +12.91% Q3 EP breakout. Hold with trailing stop at $49.29 Day-1 low."
+    },
+    {
+      "ticker": "NET",
+      "price": 358.6,
+      "chgPct": 8.67,
+      "vsPivot": "+3.94% above $345.00 handle pivot (approaching $362.25 5% max buy ceiling)",
+      "note": "Surging +8.67% PM to $358.60 (High $370.50 PM) on CEO Matthew Prince's PQC encryption call-to-action; do not chase above $362.25."
+    }
+  ],
+  "breakdowns": [
+    {
+      "ticker": "BLBD",
+      "price": 43.75,
+      "chgPct": -24.27,
+      "zvr": 6.2,
+      "note": "Plunging -24.27% PM to a new 52-week low of $43.75 (Low $43.20 PM) after guiding FY27 as a heavy investment year (IT, Type C bus refresh, Ford chassis, EV powertrains)."
+    },
+    {
+      "ticker": "VSCO",
+      "price": 31.4,
+      "chgPct": -21.35,
+      "zvr": 5.4,
+      "note": "Tumbling -21.35% PM after announcing the wind-down of its Adore Me business alongside Q3 results ($1.637B sales, +11% YoY)."
+    },
+    {
+      "ticker": "AI",
+      "price": 9.15,
+      "chgPct": -16.59,
+      "zvr": 5.5,
+      "note": "Crashing -16.59% PM to $9.15 (Low $8.75 PM) after Q2 FY27 revenue of $53.2M, -$24.0M FCF burn, and complete withdrawal of full-year FY27 guidance."
+    },
+    {
+      "ticker": "MSTR",
+      "price": 71.25,
+      "chgPct": -15.15,
+      "zvr": 6.8,
+      "note": "Breaking down -15.15% PM to a new 52-week low of $71.25 (16.47M PM vol, Low $68.20) alongside COIN (-10.27% to $97.00) and IBIT (-13.97%) as Bitcoin drops ~13% on quantum encryption fears."
+    },
+    {
+      "ticker": "CRM",
+      "price": 174.2,
+      "chgPct": -9.45,
+      "zvr": 4.8,
+      "note": "Gapping down -9.45% PM to $174.20 (828K PM vol) as 8%–10% YoY Q4 revenue growth guidance confirms structural rotation out of legacy seat-based SaaS."
+    },
+    {
+      "ticker": "AEO",
+      "price": 19.3,
+      "chgPct": -8.12,
+      "zvr": 3.6,
+      "note": "Falling -8.12% PM to $19.30 (Low $18.27 PM) after namesake American Eagle brand revenue declined -1.8% YoY in Q3."
+    },
+    {
+      "ticker": "DG",
+      "price": 127.51,
+      "chgPct": -4.36,
+      "zvr": 3.4,
+      "note": "Sliding -4.36% PM to $127.51 (546K PM vol) despite Q3 EPS beat ($1.49 vs $1.41 est) as ~$1.5B capex and 4,725 remodel projects weigh on near-term free cash flow."
+    },
+    {
+      "ticker": "KR",
+      "price": 65.45,
+      "chgPct": -2.23,
+      "zvr": 2.3,
+      "note": "Slipping -2.23% PM to $65.45 as Q3 identical sales growth without fuel of +0.1% missed the +0.5% consensus estimate despite an adj. EPS beat ($1.23 vs $1.16 est) and $2B buyback."
+    }
+  ],
+  "radar": [
+    {
+      "date": "Thu, Dec 3, 2026 (6:45 AM & 7:00 AM PT / 9:45 AM & 10:00 AM ET)",
+      "event": "U.S. S&P Global Services PMI (54.7 est) & ISM Non-Manufacturing PMI (54.5 est) + 5-Minute ORB Execution Window for SNOW, FIVE, NTSK, PANW & NET",
+      "tickers": [
+        "SNOW",
+        "FIVE",
+        "NTSK",
+        "PANW",
+        "NET",
+        "GEN",
+        "ANET",
+        "BOX"
+      ],
+      "impliedMove": "NTSK +12.92% PM | PANW +9.23% PM | NET +8.67% PM | FIVE +5.30% PM | SNOW +4.77% PM",
+      "note": "Following 5:30 AM PT Initial Jobless Claims (58-year low 181K vs 188K–195K est), ISM Services at 7:00 AM PT (10:00 AM ET) is the key morning macro test for 10Y yields (5.03%) and DXY (104.97)."
+    },
+    {
+      "date": "Thu, Dec 3, 2026 (AMC — 1:05 PM–2:00 PM PT / 4:05 PM–5:00 PM ET)",
+      "event": "Major Enterprise Software, AI IoT, Retail & AI Server Earnings Cluster: DocuSign (DOCU), Samsara (IOT), Veeva (VEEV), Guidewire (GWRE), UiPath (PATH), SentinelOne (S), ServiceTitan (TTAN), Ulta Beauty (ULTA), Lululemon (LULU) & HPE",
+      "tickers": [
+        "DOCU",
+        "IOT",
+        "VEEV",
+        "GWRE",
+        "ULTA",
+        "LULU",
+        "HPE",
+        "PATH",
+        "S"
+      ],
+      "impliedMove": "DOCU ±7.8% ($1.59B swing) | IOT ±9.4% | VEEV ±6.8% | GWRE ±7.5% | ULTA ±7.18% ($1.98B swing) | LULU ±10.5% | HPE ±8.4%",
+      "note": "Consensus estimates: VEEV ($2.34 EPS / $935.2M rev), ULTA ($5.63 EPS / $2.99B rev), DOCU ($1.18 EPS / $889.0M rev), IOT ($0.19 EPS / $515.2M rev), GWRE ($0.74 EPS / $376.3M rev). Do not hold unhedged new swing entries into tonight's bell."
+    },
+    {
+      "date": "Fri, Dec 4, 2026 (5:30 AM PT / 8:30 AM ET & Postmarket)",
+      "event": "U.S. November Nonfarm Payrolls (NFP) + First 10D Tracker Target Date Window (Rows 2–14: 13 Setups From Nov 22) + Weekly Post-Mortem Scorecard",
+      "tickers": [
+        "SPY",
+        "QQQ",
+        "IWM",
+        "AMRX",
+        "TGTX",
+        "CDNA",
+        "ETON",
+        "GEN",
+        "OKTA",
+        "CBRL",
+        "VCEL",
+        "COLM",
+        "WWW",
+        "PGNY"
+      ],
+      "impliedMove": "SPY ±1.1% | QQQ ±1.5% | IWM ±1.8%",
+      "note": "13 setups from our inaugural Nov 22 cohort (led by CDNA +22.86%, OKTA +17.70%, ETON +10.57%, TGTX +9.95%, AMRX +9.75%, GEN +8.77%, CBRL +7.41%) lock in their official 10D Forward Return tomorrow."
+    },
+    {
+      "date": "Tue, Dec 8, 2026 (AMC) & Wed, Dec 9, 2026 (11:00 AM PT)",
+      "event": "Synopsys (SNPS) Q4 & FY26 Earnings (Tue Dec 8 AMC) + FOMC Rate Decision (Wed Dec 9 — 91% Implied Probability of 25 bp Hike)",
+      "tickers": [
+        "SNPS",
+        "AVGO",
+        "ANET",
+        "CBRS",
+        "SPY",
+        "QQQ"
+      ],
+      "impliedMove": "SNPS ±7.4% | SPY ±1.4%",
+      "note": "SNPS provides a direct read-through for custom AI silicon design (AVGO, CBRS), followed by Wednesday's December FOMC decision."
+    }
+  ],
+  "skipTraps": [
+    {
+      "ticker": "LITE",
+      "reason": "Buyout-Ratio Pegged / Arbitrage Trap (4.5x MRVL All-Stock Deal)",
+      "note": "Trading at $588.67 PM (+0.23%), mechanically tracking 4.5x MRVL ($154.13 PM, +0.14%) under the $115B acquisition agreement. Trade ANET ($200.01), CLS ($230.86), or COHR ($262.34) for uncapped optical/networking upside."
+    },
+    {
+      "ticker": "ZS",
+      "reason": "Buyout-Spread Capped (Pending CrowdStrike Acquisition)",
+      "note": "Jumping +8.26% PM to $286.83solely because acquirer CrowdStrike (CRWD) is up +8.43% PM to $259.43 on the NSA PQC mandate. Trade GEN ($31.75), NTSK ($31.98), or PANW ($441.93) for independent cybersecurity exposure."
+    },
+    {
+      "ticker": "LAES / QNC / ARQQ / BTQ",
+      "reason": "Sub-Institutional Low-RS Quantum Speculation & Climax Gap Risk (+27% to +50% PM Gaps)",
+      "note": "Small-cap post-quantum tickers (ARQQ +49.91% PM, LAES +42.86% PM, QNC +31.24% PM, BTQ +27.37% PM) violate CAN SLIM institutional dollar-volume, price, and EPS >= 80 rules. Channel PQC demand through liquid institutional leaders (PANW, NET, NTSK, GEN, OKTA)."
+    },
+    {
+      "ticker": "MSTR / COIN / AI / CRM / BLBD",
+      "reason": "Severe Premarket Breakdown Traps Below 50d/200d SMAs",
+      "note": "Never bottom-fish Day-1 premarket breakdowns in BLBD (-24.27%), AI (-16.59%), MSTR (-15.15%), COIN (-10.27%), or CRM (-9.45%)."
+    }
+  ]
+}
