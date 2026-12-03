@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-03-intraday-1208.json",
+  "latest": "brief-2026-12-03-intraday-1323.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-03-intraday-1323",
+      "date": "2026-12-03",
+      "session": "intraday",
+      "label": "ThemePulse Intraday Brief — 2026-12-03 1:23 PM PT",
+      "file": "brief-2026-12-03-intraday-1323.json",
+      "regime": "Market Update"
+    },
     {
       "id": "brief-2026-12-03-intraday-1208",
       "date": "2026-12-03",
