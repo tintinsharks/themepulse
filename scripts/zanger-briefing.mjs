@@ -731,6 +731,8 @@ export function buildEmailHtml(
     onDeckRsl,
     goToAnalysis = null,
     presetScreens = null,
+    liveLayerHeat = null,
+    roc2Radar = null,
   },
   { baseUrl = "https://themepulse.vercel.app" } = {}
 ) {
@@ -1286,6 +1288,61 @@ export function buildEmailHtml(
     ? ` &nbsp;·&nbsp; Hold Rate <strong style="color:${delta.holdRate.pct >= 70 ? "#4ade80" : delta.holdRate.pct >= 50 ? "#fbbf24" : "#f87171"};">${delta.holdRate.holding}/${delta.holdRate.totalToday} (${delta.holdRate.pct}%)</strong>`
     : "";
 
+  const surgingRadarHtml = (() => {
+    const HEALTH_RE = /\b(health|biotech|pharma|medtech|medical|oncology|genomics|glp-1|therapeutics|hospital|managed care|diagnostics|life sci)/i;
+    const surgingAll = liveLayerHeat?.surging || [];
+    const surgingTop = surgingAll.filter((r) => !HEALTH_RE.test(`${r.theme || ""} ${r.name || ""}`)).slice(0, 6);
+    const inflecting = roc2Radar?.inflecting || [];
+    const rollovers = roc2Radar?.rollovers || [];
+    if (!surgingTop.length && !inflecting.length && !rollovers.length) return "";
+
+    const rowsHtml = surgingTop.map((r) => {
+      const moversStr = (r.topMovers || [])
+        .map((m) => `<a href="${tLink(m.t)}" style="color:#0f172a;text-decoration:none;font-weight:700;">${escHtml(m.t)}</a> <span style="color:#15803d;">${fmtPct(m.chg, 1)}</span>`)
+        .join(", ");
+      const rocStr = r.roc2 != null ? `${r.roc2 > 0 ? "+" : ""}${r.roc2}` : "—";
+      const rocCol = r.roc2 != null ? (r.roc2 > 0 ? "#0369a1" : r.roc2 <= -15 ? "#b91c1c" : "#64748b") : "#94a3b8";
+      return `<tr style="border-bottom:1px solid #fed7aa;">
+        <td style="padding:5px 6px;font-weight:700;color:#0f172a;">${escHtml(r.theme)} <span style="font-weight:500;color:#64748b;">· ${escHtml(r.name)}</span></td>
+        <td style="padding:5px 6px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#15803d;font-weight:700;">${fmtPct(r.medChg, 1)}</td>
+        <td style="padding:5px 6px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#334155;">${r.green}/${r.n} (${r.pctGreen}%)</td>
+        <td style="padding:5px 6px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:${r.avgZvr >= 1.7 ? "#b45309" : "#0369a1"};font-weight:700;">${r.avgZvr != null ? `${r.avgZvr.toFixed(1)}×` : "—"}</td>
+        <td style="padding:5px 6px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#334155;">${r.now ?? "—"}</td>
+        <td style="padding:5px 6px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:${rocCol};font-weight:700;">${rocStr}</td>
+        <td style="padding:5px 6px;font-size:11px;color:#334155;">${moversStr || "—"}</td>
+      </tr>`;
+    }).join("");
+
+    const inflHtml = inflecting.length
+      ? `<div style="margin-top:8px;font-size:11.5px;color:#0f172a;"><strong style="color:#0369a1;">ROC² Inflecting:</strong> ${inflecting.map((x) => `${escHtml(x.theme)} · ${escHtml(x.name)} <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#0369a1;font-weight:700;">(${x.roc2 > 0 ? "+" : ""}${x.roc2}${escHtml(x.mark || "")}, RS ${x.now})</span>`).join(" &nbsp;·&nbsp; ")}</div>`
+      : "";
+    const rollHtml = rollovers.length
+      ? `<div style="margin-top:4px;font-size:11.5px;color:#7f1d1d;"><strong>⚠️ ROC² Rolling Over (Avoid Pullbacks):</strong> ${rollovers.map((x) => `${escHtml(x.theme)} · ${escHtml(x.name)} <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;">(${x.roc2}${escHtml(x.mark || "")})</span>`).join(" &nbsp;·&nbsp; ")}</div>`
+      : "";
+
+    return `
+    <div style="margin-bottom:18px;border:1px solid #fdba74;border-radius:8px;padding:12px 14px;background:#fff7ed;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <h2 style="margin:0;font-size:14.5px;color:#9a3412;">🔥 Surging Live Layers &amp; ROC² Rotation Radar <span style="font-weight:400;font-size:11.5px;color:#c2410c;">(${surgingAll.length} surging now)</span></h2>
+        <a href="${url}/?view=brief" style="font-size:11px;font-weight:700;color:#c2410c;text-decoration:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">Open Surging Live →</a>
+      </div>
+      ${rowsHtml ? `<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:11.5px;background:#ffffff;border-radius:6px;">
+        <thead><tr style="background:#ffedd5;border-bottom:2px solid #fdba74;color:#9a3412;font-size:10px;text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
+          <th style="padding:5px 6px;text-align:left;">Theme · Layer</th>
+          <th style="padding:5px 6px;text-align:right;">Med%</th>
+          <th style="padding:5px 6px;text-align:right;">Breadth</th>
+          <th style="padding:5px 6px;text-align:right;">Vol×</th>
+          <th style="padding:5px 6px;text-align:right;">RS</th>
+          <th style="padding:5px 6px;text-align:right;">ROC²</th>
+          <th style="padding:5px 6px;text-align:left;">Top Live Movers</th>
+        </tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table></div>` : ""}
+      ${inflHtml}
+      ${rollHtml}
+    </div>`;
+  })();
+
   return `<!doctype html>
 <html>
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
@@ -1310,6 +1367,7 @@ export function buildEmailHtml(
 
     <div style="padding:18px 20px;">
       ${futuresHtml}
+      ${surgingRadarHtml}
       ${goToHtml}
       ${presetScreensHtml}
       ${isPremarket ? epHtml : ""}
@@ -1383,6 +1441,8 @@ export function buildMarkdown({
   onDeckRsl,
   goToAnalysis = null,
   presetScreens = null,
+  liveLayerHeat = null,
+  roc2Radar = null,
 }) {
   const ph = phase || getBriefingPhase(stamp);
   const isPremarket = ph.id === "premarket";
@@ -1402,6 +1462,24 @@ export function buildMarkdown({
     lines.push("|----------|------:|-----:|");
     for (const f of futures) {
       lines.push(`| **${f.name}** | ${fmtPrice(f.price)} | ${f.changePct != null ? fmtPct(f.changePct, 2) : "—"} |`);
+    }
+    lines.push("");
+  }
+
+  const HEALTH_MD_RE = /\b(health|biotech|pharma|medtech|medical|oncology|genomics|glp-1|therapeutics|hospital|managed care|diagnostics|life sci)/i;
+  const surgingMd = (liveLayerHeat?.surging || []).filter((r) => !HEALTH_MD_RE.test(`${r.theme || ""} ${r.name || ""}`)).slice(0, 6);
+  if (surgingMd.length || roc2Radar?.inflecting?.length || roc2Radar?.rollovers?.length) {
+    lines.push(`## 🔥 Surging Live Layers & ROC² Radar`);
+    lines.push("");
+    for (const r of surgingMd) {
+      const mv = (r.topMovers || []).map((m) => `${m.t} ${fmtPct(m.chg, 1)}`).join(", ");
+      lines.push(`- **${r.theme} · ${r.name}**: ${fmtPct(r.medChg, 1)} (${r.green}/${r.n}, ${r.pctGreen}% green${r.avgZvr != null ? `, ${r.avgZvr.toFixed(1)}× Vol` : ""}, RS ${r.now ?? "—"}) — ${mv || "—"}`);
+    }
+    if (roc2Radar?.inflecting?.length) {
+      lines.push(`- **ROC² Inflecting**: ${roc2Radar.inflecting.map((x) => `${x.theme} · ${x.name} (${x.roc2 > 0 ? "+" : ""}${x.roc2}${x.mark || ""}, RS ${x.now})`).join(" · ")}`);
+    }
+    if (roc2Radar?.rollovers?.length) {
+      lines.push(`- **⚠️ ROC² Rolling Over (Avoid Pullbacks)**: ${roc2Radar.rollovers.map((x) => `${x.theme} · ${x.name} (${x.roc2}${x.mark || ""})`).join(" · ")}`);
     }
     lines.push("");
   }

@@ -35,6 +35,7 @@ import {
   pinReason,
   etClock,
   scoreZangerCandidate,
+  computeDruckenmillerRoc2,
   computeLiveLayerHeat,
   sessionElapsedFrac,
 } from "../src/lead/math.js";
@@ -505,46 +506,6 @@ export async function runZangerScan({ offline = false, write = true, now = new D
     now,
   });
 
-  const scanCtx = {
-    stamp,
-    mode,
-    clock,
-    pipelineDate: dash.date,
-    leadingLayers,
-    emergingLayers,
-    zangerMovers,
-    themeLeaders,
-    headlines,
-    market,
-    phase,
-    delta,
-    portfolioAlerts,
-    portfolioEarnings,
-    epMovers,
-    themeFlow,
-    leaderDamage,
-    onDeckRsl,
-    goToAnalysis,
-    presetScreens,
-  };
-  const markdown = buildMarkdown(scanCtx);
-  const emailSubject = buildEmailSubject(scanCtx);
-  const emailHtml = buildEmailHtml(scanCtx, { baseUrl: BASE_URL });
-
-  if (stateFile) {
-    fs.mkdirSync(path.dirname(stateFile), { recursive: true });
-    fs.writeFileSync(stateFile, JSON.stringify(delta.nextState, null, 2), "utf8");
-  }
-
-  let reportPath = null;
-  if (write) {
-    const reportsDir = path.join(ROOT, "reports");
-    fs.mkdirSync(reportsDir, { recursive: true });
-    reportPath = path.join(reportsDir, `zanger-${stamp.date}-${stamp.hhmm}-ET.md`);
-    fs.writeFileSync(reportPath, markdown, "utf8");
-    fs.writeFileSync(path.join(reportsDir, "latest.md"), markdown, "utf8");
-  }
-
   const spyChg =
     liveQuotes.get("SPY")?.change ??
     stockMap?.SPY?.change_pct ??
@@ -568,6 +529,65 @@ export async function runZangerScan({ offline = false, write = true, now = new D
     volFrac: isLiveQuotesNow ? sessionElapsedFrac(now) : 1,
   });
 
+  const HEALTH_RE = /\b(health|biotech|pharma|medtech|medical|oncology|genomics|glp-1|therapeutics|hospital|managed care|diagnostics|life sci)/i;
+  const roc2All = (layers || [])
+    .map((l) => ({ l, d2: computeDruckenmillerRoc2(l) }))
+    .filter(({ d2 }) => d2 != null);
+  const roc2Radar = {
+    inflecting: roc2All
+      .filter(({ l, d2 }) => !HEALTH_RE.test(`${l.theme || ""} ${l.name || ""}`) && d2.roc2 > 0 && d2.v1 > 0)
+      .sort((a, b) => b.d2.roc2 - a.d2.roc2)
+      .slice(0, 6)
+      .map(({ l, d2 }) => ({ theme: l.theme, name: l.name, now: l.now, roc2: d2.roc2, mark: d2.mark })),
+    rollovers: roc2All
+      .filter(({ d2 }) => d2.roc2 <= -15 && (d2.regime === "rollover" || d2.regime === "falling"))
+      .sort((a, b) => a.d2.roc2 - b.d2.roc2)
+      .slice(0, 6)
+      .map(({ l, d2 }) => ({ theme: l.theme, name: l.name, now: l.now, roc2: d2.roc2, mark: d2.mark })),
+  };
+
+  const scanCtx = {
+    stamp,
+    mode,
+    clock,
+    pipelineDate: dash.date,
+    leadingLayers,
+    emergingLayers,
+    zangerMovers,
+    themeLeaders,
+    headlines,
+    market,
+    phase,
+    delta,
+    portfolioAlerts,
+    portfolioEarnings,
+    epMovers,
+    themeFlow,
+    leaderDamage,
+    onDeckRsl,
+    goToAnalysis,
+    presetScreens,
+    liveLayerHeat,
+    roc2Radar,
+  };
+  const markdown = buildMarkdown(scanCtx);
+  const emailSubject = buildEmailSubject(scanCtx);
+  const emailHtml = buildEmailHtml(scanCtx, { baseUrl: BASE_URL });
+
+  if (stateFile) {
+    fs.mkdirSync(path.dirname(stateFile), { recursive: true });
+    fs.writeFileSync(stateFile, JSON.stringify(delta.nextState, null, 2), "utf8");
+  }
+
+  let reportPath = null;
+  if (write) {
+    const reportsDir = path.join(ROOT, "reports");
+    fs.mkdirSync(reportsDir, { recursive: true });
+    reportPath = path.join(reportsDir, `zanger-${stamp.date}-${stamp.hhmm}-ET.md`);
+    fs.writeFileSync(reportPath, markdown, "utf8");
+    fs.writeFileSync(path.join(reportsDir, "latest.md"), markdown, "utf8");
+  }
+
   return {
     stamp,
     clock,
@@ -578,6 +598,7 @@ export async function runZangerScan({ offline = false, write = true, now = new D
     market,
     spyChg,
     liveLayerHeat,
+    roc2Radar,
     layers,
     tickerLayer,
     allScored: allUnfilteredScored,

@@ -6,13 +6,12 @@ on:
     paths:
       - "public/dashboard_data.json"
   schedule:
-    # Pre-market brief Mon-Fri 12:30 & 13:30 UTC covers 8:30 AM America/New_York
-    # across both EDT and EST.
-    - cron: "30 12-13 * * 1-5"
-    # Hourly Mon-Fri 14:00-21:00 UTC covers 10:00 AM-4:00 PM America/New_York
-    # across both EDT and EST. Uses --trading-days-only so GitHub Actions cron
-    # drift never skips publishing presets-latest.json / zanger-latest.json.
-    - cron: "0 14-21 * * 1-5"
+    # Off-peak UTC minutes (:07 and :33, never congested :00/:30) as a cloud backup
+    # covering 7:05, 8:30, 10:00, 11:00, 12:30 America/Los_Angeles across both PST & PDT.
+    # For 100% exact-to-the-minute firing, trigger workflow_dispatch from cron-job.org;
+    # the 35-min dedup guard prevents duplicate emails if both fire for the same window.
+    - cron: "7 14,15,17,18,19 * * 1-5"
+    - cron: "33 15,16,19,20 * * 1-5"
   workflow_dispatch:
     inputs:
       force_publish:
@@ -20,9 +19,13 @@ on:
         type: boolean
         default: true
       send_email:
-        description: "Send via Gmail on manual run"
+        description: "Send via Gmail on this run"
         type: boolean
         default: true
+      skip_holidays:
+        description: "Skip weekends and US market holidays (set true for external cron triggers)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -72,6 +75,8 @@ jobs:
           ARGS="--no-write --brief-out public/data/briefs --email-out reports/email --state-file reports/state/zanger-state.json"
           if [ "${{ github.event_name }}" = "schedule" ]; then
             ARGS="$ARGS --trading-days-only"
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.skip_holidays }}" = "true" ]; then
+            ARGS="$ARGS --trading-days-only"
           elif [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.force_publish }}" = "true" ]; then
             ARGS="$ARGS --force-send"
           fi
@@ -84,14 +89,20 @@ jobs:
             const skipped = meta.reason === "weekend" || meta.reason === "us_market_holiday" || meta.reason === "outside_market_hours";
             const etNow = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
             const etMins = etNow.getHours() * 60 + etNow.getMinutes();
-            const inEmailWindow = !skipped && etMins >= 8 * 60 && etMins <= 17 * 60 + 30;
+            const inEmailWindow = !skipped && etMins >= 7 * 60 && etMins <= 18 * 60;
+            let recentEmail = false;
+            try {
+              const lastTs = Number(fs.readFileSync("reports/state/last-email-ts.txt", "utf8").trim());
+              if (Number.isFinite(lastTs) && Date.now() - lastTs < 35 * 60 * 1000) recentEmail = true;
+            } catch {}
             fs.appendFileSync(out, `published=${skipped ? "false" : "true"}\n`);
             fs.appendFileSync(out, `should_send=${meta.shouldSend ? "true" : "false"}\n`);
             fs.appendFileSync(out, `in_email_window=${inEmailWindow ? "true" : "false"}\n`);
+            fs.appendFileSync(out, `recent_email=${recentEmail ? "true" : "false"}\n`);
             fs.appendFileSync(out, `reason=${meta.reason || ""}\n`);
             fs.appendFileSync(out, `et=${meta.et || ""}\n`);
             fs.appendFileSync(out, `subject<<__TP_EOF__\n${meta.subject || "ThemePulse Zanger Scan"}\n__TP_EOF__\n`);
-            console.log("Scan meta:", JSON.stringify({ ...meta, inEmailWindow }));
+            console.log("Scan meta:", JSON.stringify({ ...meta, inEmailWindow, recentEmail }));
           '
 
       - name: Commit & push Zanger brief snapshot to Brief page
@@ -111,9 +122,10 @@ jobs:
           git push origin main
 
       - name: Send Zanger & Preset Screens email via Gmail
+        id: mail
         if: >-
-          steps.scan.outputs.should_send == 'true' && (
-            (github.event_name == 'schedule' && steps.scan.outputs.in_email_window == 'true') ||
+          steps.scan.outputs.published == 'true' && (
+            (github.event_name == 'schedule' && steps.scan.outputs.should_send == 'true' && steps.scan.outputs.in_email_window == 'true' && steps.scan.outputs.recent_email != 'true') ||
             (github.event_name == 'workflow_dispatch' && inputs.send_email == true)
           )
         uses: dawidd6/action-send-mail@v3
@@ -128,3 +140,9 @@ jobs:
           from: ThemePulse Zanger <${{ secrets.GMAIL_USER }}>
           html_body: file://reports/email/email.html
           body: file://reports/email/email.txt
+
+      - name: Record last email timestamp for 35-min dedup
+        if: steps.mail.outcome == 'success'
+        run: |
+          mkdir -p reports/state
+          node -e 'require("node:fs").writeFileSync("reports/state/last-email-ts.txt", String(Date.now()), "utf8")'
