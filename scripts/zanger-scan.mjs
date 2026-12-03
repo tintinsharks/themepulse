@@ -35,6 +35,8 @@ import {
   pinReason,
   etClock,
   scoreZangerCandidate,
+  computeLiveLayerHeat,
+  sessionElapsedFrac,
 } from "../src/lead/math.js";
 import {
   buildGoToBriefingAnalysis,
@@ -380,7 +382,9 @@ export async function runZangerScan({ offline = false, write = true, now = new D
         ? `Live Intraday (${liveQuotes.size} quotes from ${BASE_URL})`
         : "Pipeline EOD (live endpoint returned 0 quotes)";
     } else {
-      mode = "Pipeline EOD (set TP_PIN in env/.env.local for live intraday quotes)";
+      mode = process.env.TP_PIN || process.env.TP_AUTH_TOKEN
+        ? `Pipeline EOD (live auth/network unreachable at ${BASE_URL})`
+        : "Pipeline EOD (set TP_PIN in env/.env.local for live intraday quotes)";
     }
   }
 
@@ -541,6 +545,29 @@ export async function runZangerScan({ offline = false, write = true, now = new D
     fs.writeFileSync(path.join(reportsDir, "latest.md"), markdown, "utf8");
   }
 
+  const spyChg =
+    liveQuotes.get("SPY")?.change ??
+    stockMap?.SPY?.change_pct ??
+    market?.indices?.find((x) => x?.ticker === "SPY")?.change ??
+    null;
+  const zvrByTicker = new Map();
+  const breakoutSet = new Set();
+  for (const r of allUnfilteredScored) {
+    if (r?.ticker) {
+      if (typeof r.zvr === "number" && Number.isFinite(r.zvr) && r.zvr > 0) zvrByTicker.set(r.ticker, r.zvr);
+      if (r.isBreakout) breakoutSet.add(r.ticker);
+    }
+  }
+  const isLiveQuotesNow = liveQuotes.size > 0;
+  const liveLayerHeat = computeLiveLayerHeat(layers, members, stockMap, {
+    quotes: isLiveQuotesNow ? liveQuotes : null,
+    zvrByTicker,
+    breakoutSet,
+    spyChg,
+    isLive: isLiveQuotesNow,
+    volFrac: isLiveQuotesNow ? sessionElapsedFrac(now) : 1,
+  });
+
   return {
     stamp,
     clock,
@@ -549,6 +576,13 @@ export async function runZangerScan({ offline = false, write = true, now = new D
     pipelineDate: dash.date,
     reportPath,
     market,
+    spyChg,
+    liveLayerHeat,
+    layers,
+    tickerLayer,
+    allScored: allUnfilteredScored,
+    hasLiveQuotes: isLiveQuotesNow,
+    _token: token,
     delta: {
       hasPriorState: delta.hasPriorState,
       newBreakoutCount: delta.newBreakouts.length,

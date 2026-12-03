@@ -1,0 +1,359 @@
+#!/usr/bin/env node
+// ThemePulse — Intraday Playbook Runner (5 Pacific Time Checkpoints)
+//
+// Executes the complete ThemePulse intraday playbook against live quotes:
+//   1. Tape & Risk Guardrail (SPY/QQQ/IWM, VIX/10Y/WTI, Leader Damage alarm)
+//   2. 🔥 Surging Live Layers (computeLiveLayerHeat — spots intraday rotations before EOD)
+//   3. Druckenmiller ROC² Inflections & Rollovers (flags consumer/housing traps)
+//   4. Tuned Preset Queues (Tight Bases 2DT, Early, ★ Go-To, Pullback w/ ROC² warning)
+//   5. Live 30m ORH Breakout Tags & Green-Only vsSPY Outperformers
+//
+// Usage:
+//   node scripts/intraday-playbook.mjs            # live quotes if TP_PIN set, skips holidays/weekends
+//   node scripts/intraday-playbook.mjs --force    # run even outside market hours / holidays (e.g. test run)
+//   node scripts/intraday-playbook.mjs --offline  # force local EOD pipeline data (no network calls)
+//   node scripts/intraday-playbook.mjs --no-write # stdout only (do not write reports/)
+
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { runZangerScan, isUsMarketHoliday } from "./zanger-scan.mjs";
+import { computeDruckenmillerRoc2 } from "../src/lead/math.js";
+import { analyze30mPivot } from "../src/lead/pivot30mMath.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+const BASE_URL = (process.env.TP_BASE_URL || "https://themepulse.vercel.app").replace(/\/$/, "");
+
+const HEALTH_RE = /\b(health|biotech|pharma|medtech|medical|oncology|genomics|glp-1|therapeutics|hospital|managed care|diagnostics|life sci)/i;
+const isHealthLayer = (l) => HEALTH_RE.test(`${l?.theme || ""} ${l?.name || ""}`);
+
+const fmtPct = (v, d = 1) =>
+  typeof v === "number" && Number.isFinite(v) ? `${v >= 0 ? "+" : ""}${v.toFixed(d)}%` : "—";
+const fmtNum = (v, d = 1, suf = "") =>
+  typeof v === "number" && Number.isFinite(v) ? `${v.toFixed(d)}${suf}` : "—";
+const fmtSigned = (v, d = 1) =>
+  typeof v === "number" && Number.isFinite(v) ? `${v > 0 ? "+" : ""}${Number.isInteger(v) && d === 0 ? v : v.toFixed(d)}` : "—";
+
+function getPtClock(now = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Los_Angeles",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(now);
+  const g = (t) => parts.find((p) => p.type === t)?.value || "";
+  const date = `${g("year")}-${g("month")}-${g("day")}`;
+  const hour = Number(g("hour"));
+  const min = Number(g("minute"));
+  const mins = hour * 60 + min;
+  const hhmm = `${g("hour")}${g("minute")}`;
+  const pretty = `${g("weekday")} ${date} ${g("hour")}:${g("minute")} PT`;
+  return { date, weekday: g("weekday"), hour, min, mins, hhmm, pretty };
+}
+
+function getPlaybookPhase(pt) {
+  if (pt.mins < 8 * 60) {
+    return {
+      id: "open-thrust",
+      title: "7:05 AM PT · Opening Thrust & 30m ORH",
+      focus: "Focus on `Tight Bases (2DT)` and `Early` breaking 30m ORH on `ZVR ≥ 2.0×`, plus green `vsSPY` leaders and newly `🔥 Surging Live` layers.",
+    };
+  }
+  if (pt.mins < 9 * 60 + 30) {
+    return {
+      id: "mid-morning",
+      title: "8:30 AM PT · Mid-Morning Follow-Through",
+      focus: "Confirm theme clustering (2+ names firing in the same group), `★ Go-To` + `Fresh` breakouts holding `CR ≥ 65%`, and `🔥 Surging Live` breadth.",
+    };
+  }
+  if (pt.mins < 10 * 60 + 40) {
+    return {
+      id: "midday-rotation",
+      title: "10:00 AM PT · Midday Rotation Radar",
+      focus: "Check whether new `🔥 Surging Live` layers are rotating in alongside `ROC²` inflections, and monitor `Leader Damage` for midday distribution.",
+    };
+  }
+  if (pt.mins < 11 * 60 + 55) {
+    return {
+      id: "afternoon-leaders",
+      title: "11:00 AM PT · Afternoon Leaders & Pullbacks",
+      focus: "Filter for leaders holding gains (`CR ≥ 65%`, `vsSPY > 0`) and clean `Pullback` entries in positive/neutral `ROC²` layers (skip `ROC² < -15↘` traps).",
+    };
+  }
+  return {
+    id: "power-hour",
+    title: "12:30 PM PT · Power Hour Close Confirmation",
+    focus: "Highest-probability entries: `Tight Bases (2DT)`, `Early`, `Pullback`, and `★ Go-To` holding strong closing range (`CR ≥ 75%`) on `ZVR ≥ 1.5×`.",
+  };
+}
+
+async function fetch30mOrhSet(tickers, token, priceByTicker) {
+  const orhSet = new Set();
+  if (!token || !tickers.length) return orhSet;
+  const list = [...new Set(tickers)].slice(0, 24);
+  try {
+    const r = await fetch(
+      `${BASE_URL}/api/ohlc?tickers=${encodeURIComponent(list.join(","))}&interval=30m&range=5d`,
+      {
+        headers: { Authorization: `Bearer ${token}` },
+        signal: AbortSignal.timeout(15000),
+      }
+    );
+    if (!r.ok) return orhSet;
+    const d = await r.json().catch(() => null);
+    const byTk = d?.tickers || d?.data || {};
+    for (const tk of list) {
+      const entry = byTk[tk];
+      const bars = Array.isArray(entry) ? entry : entry?.bars;
+      if (!Array.isArray(bars) || !bars.length) continue;
+      const pv = analyze30mPivot(bars, { livePrice: priceByTicker.get(tk) });
+      if (pv?.openingRange?.status === "ORH_BO") orhSet.add(tk);
+    }
+  } catch { /* non-fatal */ }
+  return orhSet;
+}
+
+function buildMarkdown({ pt, phase, res, orhSet }) {
+  const lines = [];
+  const spyChg = typeof res.spyChg === "number" && Number.isFinite(res.spyChg) ? res.spyChg : null;
+  const layerByNameTheme = new Map();
+  for (const l of res.layers || []) {
+    const d2 = computeDruckenmillerRoc2(l);
+    layerByNameTheme.set(`${l.theme}|${l.name}`, { l, d2 });
+  }
+  const getLayerMeta = (row) => {
+    const k = `${row.theme}|${row.layer}`;
+    const hit = layerByNameTheme.get(k);
+    if (hit) return hit;
+    const tl = res.tickerLayer?.[row.ticker];
+    if (tl) return { l: tl, d2: computeDruckenmillerRoc2(tl) };
+    return null;
+  };
+
+  lines.push(`# ThemePulse Intraday Playbook — ${phase.title}`);
+  lines.push(`_${pt.pretty} · ET: ${res.stamp?.pretty || ""} · Mode: **${res.mode}** · Pipeline: ${res.pipelineDate}_`);
+  lines.push("");
+  lines.push(`> **Phase Focus**: ${phase.focus}`);
+  lines.push("");
+
+  // 1. Tape & Risk Guardrail
+  lines.push("## 1. Market Tape & Risk Guardrail");
+  const idxs = res.market?.indices || [];
+  if (idxs.length) {
+    const idxStr = idxs
+      .map((i) => `**${i.ticker}** ${fmtPct(i.change)} (Opn ${fmtPct(i.fromOpen)}, CR ${i.cr != null ? `${i.cr}%` : "—"})`)
+      .join(" · ");
+    lines.push(`- **Indices**: ${idxStr}`);
+  }
+  const mm = res.market?.monitor;
+  if (mm) {
+    lines.push(`- **Market Monitor**: **${mm.decision || "—"}** (${mm.score ?? "—"}/100) · **Breakouts**: ${res.breakoutCount ?? 0} · **All Movers**: ${res.moverCount ?? 0}`);
+  }
+  const damaged = res.leaderDamage?.damagedLeaders || [];
+  if (damaged.length) {
+    const alarm = damaged.length >= 8 ? " 🚨 **ELEVATED DISTRIBUTION — TIGHTEN STOPS / AVOID CHASING**" : "";
+    lines.push(
+      `- **Leader Damage (${damaged.length})**${alarm}: ${damaged
+        .slice(0, 6)
+        .map((d) => `**${d.ticker}** ${fmtPct(d.chg)} (ZVR ${fmtNum(d.zvr, 1, "x")}, CR ${d.cr ?? "—"}%)`)
+        .join(", ")}`
+    );
+  } else {
+    lines.push("- **Leader Damage**: **0** (clean tape — no institutional distribution)");
+  }
+  lines.push("");
+
+  // 2. 🔥 Surging Live Layers
+  const surgingAll = res.liveLayerHeat?.surging || [];
+  const surgingExHealth = surgingAll.filter((r) => !isHealthLayer(r)).slice(0, 8);
+  const surgingHealth = surgingAll.filter((r) => isHealthLayer(r)).slice(0, 4);
+
+  lines.push(`## 2. 🔥 Surging Live Layers (${surgingAll.length} surging now)`);
+  if (surgingExHealth.length) {
+    lines.push("| Theme · Layer | Med% | vsSPY | Breadth | Vol× | BO | Lyr RS | ROC² | Top Live Movers |");
+    lines.push("|---------------|-----:|------:|--------:|-----:|---:|-------:|-----:|-----------------|");
+    for (const r of surgingExHealth) {
+      const movers = r.topMovers.map((m) => `${m.t} ${fmtPct(m.chg)}${m.zvr ? ` (${m.zvr.toFixed(1)}×)` : ""}`).join(", ");
+      lines.push(
+        `| **${r.theme} · ${r.name}** | ${fmtPct(r.medChg)} | ${fmtPct(r.vsSpy)} | ${r.green}/${r.n} (${r.pctGreen}%) | ${fmtNum(r.avgZvr, 1, "×")} | ${r.breakouts || "—"} | ${r.now ?? "—"} | ${r.roc2 != null ? fmtSigned(r.roc2, 0) : "—"} | ${movers || "—"} |`
+      );
+    }
+  } else {
+    lines.push("_No non-Healthcare layers broadly surging right now._");
+  }
+  if (surgingHealth.length) {
+    lines.push("");
+    lines.push(
+      `- **Healthcare Surging**: ${surgingHealth
+        .map((r) => `**${r.name}** ${fmtPct(r.medChg)} (${r.green}/${r.n}, ${fmtNum(r.avgZvr, 1, "×")})`)
+        .join(" · ")}`
+    );
+  }
+  lines.push("");
+
+  // 3. Druckenmiller ROC² Inflections & Rollovers
+  const roc2Rows = (res.layers || [])
+    .map((l) => ({ l, d2: computeDruckenmillerRoc2(l) }))
+    .filter(({ d2 }) => d2 != null);
+  const inflecting = roc2Rows
+    .filter(({ l, d2 }) => !isHealthLayer(l) && d2.roc2 > 0 && d2.v1 > 0)
+    .sort((a, b) => b.d2.roc2 - a.d2.roc2)
+    .slice(0, 6);
+  const rollovers = roc2Rows
+    .filter(({ d2 }) => d2.roc2 <= -15 && (d2.regime === "rollover" || d2.regime === "falling"))
+    .sort((a, b) => a.d2.roc2 - b.d2.roc2)
+    .slice(0, 6);
+
+  lines.push("## 3. Druckenmiller ROC² Radar (Inflections vs. Rollovers)");
+  if (inflecting.length) {
+    lines.push(
+      `- **Inflecting / Accelerating**: ${inflecting
+        .map(({ l, d2 }) => `**${l.theme} · ${l.name}** (${fmtSigned(d2.roc2, 0)}${d2.mark}, RS ${l.now})`)
+        .join(" · ")}`
+    );
+  }
+  if (rollovers.length) {
+    lines.push(
+      `- **⚠️ Rolling Over (Avoid Pullbacks)**: ${rollovers
+        .map(({ l, d2 }) => `${l.theme} · ${l.name} (${fmtSigned(d2.roc2, 0)}${d2.mark}, RS ${l.now})`)
+        .join(" · ")}`
+    );
+  }
+  lines.push("");
+
+  // Helper to render preset tables
+  const renderTable = (title, picks, { warnRollover = false } = {}) => {
+    lines.push(`### ${title}`);
+    if (!picks?.length) {
+      lines.push("_No setups currently match._");
+      lines.push("");
+      return;
+    }
+    lines.push("| Sig | Ticker | Theme · Layer | A+ | Chg% | Opn% | vsSPY | ZVR | CR | RS | Lyr RS / ROC² | Catalyst |");
+    lines.push("|-----|--------|---------------|---:|-----:|-----:|------:|----:|---:|---:|---------------|----------|");
+    for (const p of picks) {
+      const vsSpy = spyChg != null && typeof p.chg === "number" ? +(p.chg - spyChg).toFixed(1) : null;
+      const lm = getLayerMeta(p);
+      const lyrRs = lm?.l?.now ?? "—";
+      const d2 = lm?.d2;
+      const rocStr = d2 ? `${fmtSigned(d2.roc2, 0)}${d2.mark}` : "—";
+      const rolloverWarn = warnRollover && d2 && d2.roc2 <= -15 && (d2.regime === "rollover" || d2.regime === "falling") ? " ⚠️" : "";
+      const orhTag = orhSet.has(p.ticker) ? "ORH " : "";
+      const baseSig = p.breakoutTypes?.length ? p.breakoutTypes.join("+") : (p.tags?.length ? p.tags.join("·") : p.qualifiesZanger ? "VOL" : "—");
+      const hl = p.topHeadline ? String(p.topHeadline).slice(0, 68) : "—";
+      lines.push(
+        `| ${orhTag}${baseSig} | **${p.ticker}**${p.isBreakout ? " 🔥" : ""} | ${p.theme} · ${p.layer} | **${p.grade} ${p.aPlusScore}** | ${fmtPct(p.chg)} | ${fmtPct(p.fromOpen)} | ${fmtPct(vsSpy)} | ${fmtNum(p.zvr, 1, "×")} | ${p.cr != null ? `${p.cr}%` : "—"} | ${p.rs ?? "—"} | ${lyrRs} / ${rocStr}${rolloverWarn} | ${hl} |`
+      );
+    }
+    lines.push(`- **Quick Copy**: \`${picks.map((p) => p.ticker).join(",")}\``);
+    lines.push("");
+  };
+
+  // 4. Playbook Action Queues
+  lines.push("## 4. Actionable Setup Queues");
+  const ps = res.presetScreens || {};
+  const goTo = res.goToAnalysis;
+
+  if (goTo?.themeClusters?.length) {
+    lines.push(
+      `- **★ Go-To Theme Clusters**: ${goTo.themeClusters
+        .slice(0, 5)
+        .map((c) => `**${c.theme}** (${c.count} names, ${c.aPlusACount} A+/A, avg ${fmtPct(c.avgChg)})`)
+        .join(" · ")}`
+    );
+    lines.push("");
+  }
+
+  renderTable(`Tight Bases (2DT) — ${ps.tightBases?.totalMatched ?? 0} matched`, (ps.tightBases?.picks || []).slice(0, 10));
+  renderTable(`Early Wakeups — ${ps.early?.totalMatched ?? 0} matched`, (ps.early?.picks || []).slice(0, 10));
+  renderTable(
+    `★ Go-To Top Leaders — ${goTo?.totalMatched ?? 0} matched (${goTo?.gradeCounts?.["A+"] || 0} A+ · ${goTo?.gradeCounts?.A || 0} A)`,
+    (goTo?.leaders || []).slice(0, 10)
+  );
+  renderTable(
+    `Pullback to 50d/8w — ${ps.pullback?.totalMatched ?? 0} matched (⚠️ = rolling-over ROC² layer)`,
+    (ps.pullback?.picks || []).slice(0, 10),
+    { warnRollover: true }
+  );
+
+  // 5. Green-Only vsSPY Outperformers (top 8)
+  if (spyChg != null && Array.isArray(res.allScored)) {
+    const vsSpyLeaders = res.allScored
+      .filter((r) => r.inCoreBase && (r.chg ?? 0) > 0 && (r.chg - spyChg) >= 1.5 && (r.zvr ?? 0) >= 1.2 && (r.cr ?? 0) >= 60)
+      .sort((a, b) => (b.chg - spyChg) - (a.chg - spyChg) || (b.zvr ?? 0) - (a.zvr ?? 0))
+      .slice(0, 8);
+    if (vsSpyLeaders.length) {
+      lines.push("## 5. Strongest Green Outperformers vs SPY (Live RS)");
+      lines.push(
+        vsSpyLeaders
+          .map(
+            (r) =>
+              `- **${r.ticker}** (${r.theme} · ${r.layer}): **${fmtPct(r.chg)}** (**${fmtPct(r.chg - spyChg)} vsSPY** · ZVR ${fmtNum(r.zvr, 1, "×")} · CR ${r.cr ?? "—"}% · RS ${r.rs ?? "—"})${orhSet.has(r.ticker) ? " · **30m ORH**" : ""}`
+          )
+          .join("\n")
+      );
+      lines.push("");
+    }
+  }
+
+  return lines.join("\n");
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const offline = args.includes("--offline");
+  const force = args.includes("--force");
+  const noWrite = args.includes("--no-write");
+  const requireLive = args.includes("--require-live");
+  const now = new Date();
+  const pt = getPtClock(now);
+
+  if (!force && !offline) {
+    if (pt.weekday === "Sat" || pt.weekday === "Sun" || isUsMarketHoliday(pt.date)) {
+      console.log(`ThemePulse Playbook skipped (${pt.pretty}: weekend/US market holiday). Use --force to override.`);
+      return;
+    }
+  }
+
+  const phase = getPlaybookPhase(pt);
+  const res = await runZangerScan({ offline, write: false });
+  if (requireLive && !res.hasLiveQuotes) {
+    console.error(`intraday-playbook: live quotes required but unavailable (${res.mode}). Re-run with network access.`);
+    process.exit(2);
+  }
+
+  // Fetch 30m ORH breakouts for top candidates when live RTH & authenticated
+  const priceByTicker = new Map();
+  for (const r of res.allScored || []) {
+    if (r?.ticker && r.price > 0) priceByTicker.set(r.ticker, r.price);
+  }
+  const orhCandidates = [
+    ...(res.presetScreens?.tightBases?.picks || []).slice(0, 8).map((p) => p.ticker),
+    ...(res.presetScreens?.early?.picks || []).slice(0, 8).map((p) => p.ticker),
+    ...(res.goToAnalysis?.leaders || []).slice(0, 8).map((p) => p.ticker),
+  ];
+  const orhSet = !offline && res._token && res.clock?.rth
+    ? await fetch30mOrhSet(orhCandidates, res._token, priceByTicker)
+    : new Set();
+
+  const md = buildMarkdown({ pt, phase, res, orhSet });
+  if (!noWrite) {
+    const reportsDir = path.join(ROOT, "reports");
+    fs.mkdirSync(reportsDir, { recursive: true });
+    const outPath = path.join(reportsDir, `playbook-${pt.date}-${pt.hhmm}-PT.md`);
+    fs.writeFileSync(outPath, md, "utf8");
+    fs.writeFileSync(path.join(reportsDir, "playbook-latest.md"), md, "utf8");
+  }
+
+  process.stdout.write(`${md}\n`);
+}
+
+main().catch((err) => {
+  console.error("intraday-playbook error:", err?.message || err);
+  process.exit(1);
+});
