@@ -11,29 +11,25 @@
   "entered": "2026-11-24",
   "px": 45.81,
   "layer": "Threat Operations",
-  "peak": 48.89,
-  "last_seen": "2026-12-01",
+  "peak": 53.31,
+  "last_seen": "2026-12-03",
   "ondeck": false
  },
  "CDNA": {
-  "entered": "2026-11-24",
-  "px": 75.75,
+  "entered": "2026-12-03",
+  "px": 86.66,
   "layer": "Diagnostics",
-  "peak": 77.83,
-  "last_seen": "2026-11-25",
-  "ondeck": false,
-  "exited": "2026-12-01",
-  "exit_px": 78.83
+  "peak": 86.66,
+  "last_seen": "2026-12-03",
+  "ondeck": true
  },
  "TWST": {
-  "entered": "2026-11-24",
-  "px": 111.35,
+  "entered": "2026-12-03",
+  "px": 120.67,
   "layer": "Diagnostics",
-  "peak": 111.35,
-  "last_seen": "2026-11-25",
-  "ondeck": false,
-  "exited": "2026-12-01",
-  "exit_px": 116.55
+  "peak": 120.67,
+  "last_seen": "2026-12-03",
+  "ondeck": false
  },
  "MRNA": {
   "entered": "2026-11-24",
@@ -47,7 +43,7 @@
   "entered": "2026-11-24",
   "px": 63.99,
   "layer": "Oncology",
-  "peak": 70.4,
+  "peak": 70.82,
   "last_seen": "2026-12-03",
   "ondeck": false
  },
@@ -55,7 +51,7 @@
   "entered": "2026-11-24",
   "px": 206.28,
   "layer": "Platform + Endpoint",
-  "peak": 216.2,
+  "peak": 239.18,
   "last_seen": "2026-12-03",
   "ondeck": false
  },
@@ -159,7 +155,7 @@
   "entered": "2026-12-01",
   "px": 260.46,
   "layer": "Cloud + Network Sec",
-  "peak": 264.94,
+  "peak": 298.41,
   "last_seen": "2026-12-03",
   "ondeck": false
  },
@@ -167,7 +163,7 @@
   "entered": "2026-12-01",
   "px": 336.09,
   "layer": "Cloud + Network Sec",
-  "peak": 336.09,
+  "peak": 373.09,
   "last_seen": "2026-12-03",
   "ondeck": true
  },
@@ -175,7 +171,7 @@
   "entered": "2026-12-02",
   "px": 17.19,
   "layer": "Threat Operations",
-  "peak": 17.63,
+  "peak": 18.64,
   "last_seen": "2026-12-03",
   "ondeck": true
  },
@@ -183,7 +179,7 @@
   "entered": "2026-12-03",
   "px": 3.01,
   "layer": "Platform + Endpoint",
-  "peak": 3.01,
+  "peak": 3.58,
   "last_seen": "2026-12-03",
   "ondeck": false
  }
