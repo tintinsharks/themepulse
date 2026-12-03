@@ -1,0 +1,784 @@
+{
+  "id": "brief-2026-12-03-intraday-1323",
+  "date": "2026-12-03",
+  "timestamp": "2026-12-03T13:23:00-08:00",
+  "period": "intraday",
+  "title": "ThemePulse Intraday Brief — Thursday, Dec 3, 2026 (1:23 PM PT / 4:23 PM ET Scan #7 — Closing Bell & Early After-Hours Pulse)",
+  "marketTape": {
+    "regime": "Confirmed Uptrend (Power-Hour Rally into the Closing Bell — QQQ +0.89% / CR 73% (+1.37% > 200d SMA) & SPY -0.01% / CR 80% (+0.80% > 200d SMA); 10Y Closes Sub-5.00% at 4.99% (-7 bps))",
+    "exposure": "70%–85%",
+    "qqq": {
+      "price": 672.16,
+      "chgPct": 0.89,
+      "open": 663.53,
+      "high": 675.47,
+      "low": 663.42,
+      "cr": 73,
+      "ahPrice": 672.71,
+      "ahChgPct": 0.08,
+      "ma21": "+2.58%",
+      "ma50": "+3.90%",
+      "ma200": "+1.37% ($663.10)"
+    },
+    "spy": {
+      "price": 739.18,
+      "chgPct": -0.01,
+      "open": 733.2,
+      "high": 740.73,
+      "low": 733,
+      "cr": 80,
+      "ahPrice": 739.61,
+      "ahChgPct": 0.11,
+      "ma21": "+1.85%",
+      "ma50": "+2.74%",
+      "ma200": "+0.80% ($733.34)"
+    },
+    "iwm": {
+      "price": 276.71,
+      "chgPct": -0.09,
+      "open": 274.76,
+      "high": 276.92,
+      "low": 273.64,
+      "cr": 94,
+      "ahPrice": 276.74,
+      "ma21": "+0.65%",
+      "ma50": "+1.48%"
+    },
+    "vix": {
+      "level": 18.62,
+      "chgPct": 1.58
+    },
+    "us10y": {
+      "yield": "4.99%",
+      "chgBps": -7
+    },
+    "wti": {
+      "price": 87.8,
+      "chgPct": 0.12
+    },
+    "dxy": {
+      "level": 104.86,
+      "chgPct": 0.24
+    },
+    "breadth": {
+      "leadingLayers": 13,
+      "breakingDownLayers": 4,
+      "ratio": 3.25
+    }
+  },
+  "breakouts": [
+    {
+      "ticker": "NTSK",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG",
+        "9M"
+      ],
+      "price": 37.03,
+      "chgPct": 30.76,
+      "zvr": 16.5,
+      "thrust": 507.5,
+      "cr": 96,
+      "rs": 99,
+      "layer": "Cybersecurity & Cloud Security",
+      "note": "Rallied +$0.49/sh (+173 bps) in Power Hour from $36.54 to close at $37.03 (+30.76%, CR 96%, High $37.25) on 26.38M shares (16.5x ZVR) and ticks up to $37.16 (+0.35%) in early AH after Q3 ARR beat (+34% YoY) & Rosenblatt ($38) / Cantor ($36) PT hikes."
+    },
+    {
+      "ticker": "IONQ",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG",
+        "9M"
+      ],
+      "price": 34.64,
+      "chgPct": 20.32,
+      "zvr": 9.9,
+      "thrust": 201.2,
+      "cr": 89,
+      "rs": 94,
+      "layer": "Quantum Computing & Post-Quantum Crypto",
+      "note": "Closed near session highs ($35.17 high, CR 89%) on 81.29M shares (9.9x ZVR); cleared $31.50 multi-week base on NSA post-quantum mandate tailwinds."
+    },
+    {
+      "ticker": "PANW",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG",
+        "9M"
+      ],
+      "price": 461.91,
+      "chgPct": 14.17,
+      "zvr": 10.8,
+      "thrust": 153,
+      "cr": 58,
+      "rs": 95,
+      "layer": "Cybersecurity & Cloud Security",
+      "note": "Closed at $461.91 (+14.17%, High $474.29) on 19.42M shares (10.8x ZVR) and trades at $463.00 (+0.24%) in early AH; holds +11.30% above its $415.00 flat-base pivot."
+    },
+    {
+      "ticker": "RGTI",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "QMAG",
+        "9M"
+      ],
+      "price": 12.03,
+      "chgPct": 16.12,
+      "zvr": 8.9,
+      "thrust": 143.5,
+      "cr": 92,
+      "rs": 93,
+      "layer": "Quantum Computing & Post-Quantum Crypto",
+      "note": "Rallied +63 bps in Power Hour from $11.965 to close at $12.03 (+16.12%, CR 92%, High $12.14) on 60.47M shares (+8.38% > $11.10 cup-with-handle pivot)."
+    },
+    {
+      "ticker": "SNDK",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG",
+        "9M"
+      ],
+      "price": 101.12,
+      "chgPct": 11.88,
+      "zvr": 11.4,
+      "thrust": 135.4,
+      "cr": 81,
+      "rs": 96,
+      "layer": "Memory & AI Storage (NAND/HBM)",
+      "note": "Closed at $101.12 (+11.88%, CR 81%) on 142.27M shares (11.4x ZVR, +12.57% vs. $89.83 Tracker Row 32 entry) AND erupted another +$3.30/sh (+3.62%) in early AH to $104.42 (+16.24% vs. entry!)."
+    },
+    {
+      "ticker": "ZS",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 302.75,
+      "chgPct": 14.24,
+      "zvr": 9.2,
+      "thrust": 131,
+      "cr": 68,
+      "rs": 93,
+      "layer": "Cybersecurity & Cloud Security",
+      "note": "#2 Cybersecurity % gainer at the close (+14.24%, High $309.58, CR 68%) on 6.91M shares (9.2x ZVR); closed +8.13% above its $280.00 cup-with-handle pivot."
+    },
+    {
+      "ticker": "CRWD",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG",
+        "9M"
+      ],
+      "price": 271.62,
+      "chgPct": 13.53,
+      "zvr": 9.6,
+      "thrust": 129.9,
+      "cr": 64,
+      "rs": 92,
+      "layer": "Cybersecurity & Cloud Security",
+      "note": "Closed at $271.62 (+13.53%, High $278.37, CR 64%) on 22.05M shares (9.6x ZVR); holds +7.79% above its $252.00 cup-with-handle pivot following Frost Radar Endpoint Leader award."
+    },
+    {
+      "ticker": "NET",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG",
+        "9M"
+      ],
+      "price": 373.65,
+      "chgPct": 13.23,
+      "zvr": 9.4,
+      "thrust": 124.4,
+      "cr": 41,
+      "rs": 96,
+      "layer": "Cybersecurity & Cloud Security",
+      "note": "Closed at $373.65 (+13.23%, High $389.00) on 9.86M shares (9.4x ZVR) and bounces to $376.00 (+0.63%) in early AH; holds +9.09% above its $342.50 flat-base pivot."
+    },
+    {
+      "ticker": "QBTS",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "QMAG",
+        "9M"
+      ],
+      "price": 10.64,
+      "chgPct": 13.43,
+      "zvr": 8.4,
+      "thrust": 112.8,
+      "cr": 75,
+      "rs": 91,
+      "layer": "Quantum Computing & Post-Quantum Crypto",
+      "note": "Surged +122 bps in Power Hour from $10.525 to close at $10.64 (+13.43%, High $10.915, CR 75%) on 57.39M shares (+8.57% > $9.80 base pivot)."
+    },
+    {
+      "ticker": "OKTA",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 232.17,
+      "chgPct": 10.38,
+      "zvr": 8.5,
+      "thrust": 88.2,
+      "cr": 22,
+      "rs": 91,
+      "layer": "Cybersecurity & Cloud Security",
+      "note": "Closed at $232.17 (+10.38%, High $244.99) on 5.92M shares (8.5x ZVR) and trades at $232.50 (+0.14%) in early AH; #2 Overall Tracker Winner at +21.26% vs. $191.46 Row 7 entry."
+    },
+    {
+      "ticker": "MU",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG",
+        "9M"
+      ],
+      "price": 761.1,
+      "chgPct": 5.78,
+      "zvr": 7.2,
+      "thrust": 41.6,
+      "cr": 65,
+      "rs": 97,
+      "layer": "Memory & AI Storage (NAND/HBM)",
+      "note": "Rallied +$2.78/sh (+39 bps) in Power Hour to close at $761.10 (+5.78%, CR 65%) on 33.90M shares (+17.64% vs. $646.95 Row 30 entry) AND surged another +$6.67/sh (+0.88%) in early AH to $767.77 (+18.68% vs. entry!)."
+    },
+    {
+      "ticker": "DELL",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 376.18,
+      "chgPct": 5.33,
+      "zvr": 6.6,
+      "thrust": 35.2,
+      "cr": 50,
+      "rs": 96,
+      "layer": "AI Enterprise Servers & Storage",
+      "note": "#1 Overall Tracker Winner (+26.63% vs. $297.06 Row 28 entry); closed at $376.18 (+5.33%, High $387.49) on 7.26M shares and trades at $377.50 (+0.35%) in early AH."
+    },
+    {
+      "ticker": "MRVL",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG",
+        "9M"
+      ],
+      "price": 161.45,
+      "chgPct": 4.89,
+      "zvr": 6.1,
+      "thrust": 29.8,
+      "cr": 58,
+      "rs": 94,
+      "layer": "Custom AI Silicon & Co-Packaged Optics",
+      "note": "Closed at $161.45 (+4.89%, High $165.76) on 35.67M shares (6.1x ZVR) and ticks up to $162.40 (+0.59%) in early AH; holds +1.86% above its $158.50 base pivot ahead of Q3 earnings."
+    },
+    {
+      "ticker": "LITE",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 612.64,
+      "chgPct": 4.31,
+      "zvr": 5.9,
+      "thrust": 25.4,
+      "cr": 46,
+      "rs": 99,
+      "layer": "Optical & Co-Packaged Interconnects",
+      "note": "Closed at $612.64 (+4.31%, High $635.16) on 3.56M shares (5.9x ZVR) and bounces +$4.51/sh (+0.74%) in early AH to $617.15."
+    },
+    {
+      "ticker": "CBRS",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG",
+        "9M"
+      ],
+      "price": 128.03,
+      "chgPct": 4.69,
+      "zvr": 5.4,
+      "thrust": 25.3,
+      "cr": 70,
+      "rs": 96,
+      "layer": "Wafer-Scale AI Accelerators",
+      "note": "Tracker Row 45 ($122.29 entry): Closed at $128.03 (+4.69%, CR 70%, High $131.30) on 9.07M shares and trades at $128.50 (+0.37%) in early AH; holds +3.25% above its $124.00 IPO base pivot (actionable inside $124.00–$130.20)."
+    },
+    {
+      "ticker": "FIVE",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 213.97,
+      "chgPct": 3.24,
+      "zvr": 6.2,
+      "thrust": 20.1,
+      "cr": 13,
+      "rs": 90,
+      "layer": "Specialty & Value Retail",
+      "note": "Tracker Row 43 ($207.26 entry): Pulled back in Power Hour from $217.70 (+5.04%) to close at $213.97 (+3.24% vs. entry, High $226.99, Low $212.00) on 3.00M shares; held +$1.97/sh above its $212.00 Day-1 low stop after 11+ analyst PT raises up to $305."
+    },
+    {
+      "ticker": "AVAV",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 108.66,
+      "chgPct": 4.77,
+      "zvr": 4.2,
+      "thrust": 20,
+      "cr": 78,
+      "rs": 94,
+      "layer": "Autonomous Defense & Loitering Munitions",
+      "note": "Tracker Row 34 ($100.26 entry): Closed at $108.66 (+4.77%, CR 78%, High $110.29) on 1.09M shares (+8.38% vs. entry) and advances to $109.50 (+0.77%) in early AH."
+    },
+    {
+      "ticker": "COHR",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 270.04,
+      "chgPct": 3.61,
+      "zvr": 5.3,
+      "thrust": 19.1,
+      "cr": 59,
+      "rs": 96,
+      "layer": "Optical & Co-Packaged Interconnects",
+      "note": "Tracker Row 31 ($242.64 entry): Closed at $270.04 (+3.61%, High $276.75, +11.29% vs. entry) on 5.79M shares (+4.67% > $258.00 pivot, actionable inside $258.00–$270.90)."
+    },
+    {
+      "ticker": "HPE",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "9M"
+      ],
+      "price": 48.01,
+      "chgPct": 4.08,
+      "zvr": 3.9,
+      "thrust": 15.9,
+      "cr": 71,
+      "rs": 88,
+      "layer": "AI Enterprise Servers & Storage",
+      "note": "Closed at $48.01 (+4.08%, High $48.73, CR 71%) on 14.62M shares (+1.07% > $47.50 base pivot) and holds steady at $48.02 (+0.02%) in early AH following Q4 results."
+    },
+    {
+      "ticker": "MP",
+      "types": [
+        "ZANGER",
+        "QMAG"
+      ],
+      "price": 41.82,
+      "chgPct": 2.75,
+      "zvr": 3.8,
+      "thrust": 10.5,
+      "cr": 93,
+      "rs": 90,
+      "layer": "Critical Minerals & Domestic Magnetics",
+      "note": "Tracker Row 35 ($37.14 entry): Surged +$0.65/sh (+161 bps) in Power Hour to a new intraday high of $41.97 and closed at $41.82 (+2.75%, CR 93%, +12.60% vs. entry, +5.08% > $39.80 pivot)."
+    },
+    {
+      "ticker": "ANET",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "9M"
+      ],
+      "price": 201.15,
+      "chgPct": 1.15,
+      "zvr": 4.6,
+      "thrust": 5.3,
+      "cr": 71,
+      "rs": 97,
+      "layer": "AI Cloud Switching & 800G Ethernet",
+      "note": "Tracker Row 36 ($195.53 entry, Grade A+ #1 Focus Setup): Closed at $201.15 (+1.15%, CR 71%, High $204.66) on 9.20M shares (4.6x ZVR, +2.87% vs. entry, +$8.64/sh above $192.51 morning low); actionable inside $192.50–$202.13 (+4.49% > $192.50 pivot)."
+    },
+    {
+      "ticker": "IOT",
+      "types": [
+        "ZANGER"
+      ],
+      "price": 41.82,
+      "chgPct": 1.38,
+      "zvr": 3.8,
+      "thrust": 5.2,
+      "cr": 60,
+      "rs": 89,
+      "layer": "Industrial IoT & Connected Operations",
+      "note": "Closed at $41.82 (+1.38%, CR 60%) on 6.83M shares, spiked to $43.00 (+2.82%) at 4:10 PM ET on Q3 earnings, and pulled back to $40.60 (-2.92%) at 4:20 PM ET."
+    },
+    {
+      "ticker": "VRT",
+      "types": [
+        "ZANGER",
+        "SB$"
+      ],
+      "price": 205.54,
+      "chgPct": 1.27,
+      "zvr": 3.9,
+      "thrust": 5,
+      "cr": 47,
+      "rs": 95,
+      "layer": "AI Data Center Power & Liquid Cooling",
+      "note": "Tracker Row 37 ($202.79 entry, Grade A): Closed at $205.54 (+1.27%, High $211.98) on 3.54M shares (+1.36% vs. entry) and ticks up to $206.11 (+0.28%) in early AH; actionable inside $198.00–$207.90 (+3.81% > $198.00 pivot)."
+    },
+    {
+      "ticker": "AVGO",
+      "types": [
+        "ZANGER",
+        "SB$",
+        "9M"
+      ],
+      "price": 344.08,
+      "chgPct": 1.09,
+      "zvr": 3.1,
+      "thrust": 3.4,
+      "cr": 80,
+      "rs": 94,
+      "layer": "Custom AI Silicon & Co-Packaged Optics",
+      "note": "Tracker Row 33 ($324.30 entry): Rallied +$2.36/sh (+69 bps) in Power Hour from $341.72 (+0.40%) to close at $344.08 (+1.09%, CR 80%) on 14.87M shares (+6.10% vs. entry)."
+    },
+    {
+      "ticker": "GTLB",
+      "types": [
+        "ZANGER"
+      ],
+      "price": 54.14,
+      "chgPct": 0.8,
+      "zvr": 3.8,
+      "thrust": 3,
+      "cr": 88,
+      "rs": 89,
+      "layer": "AI DevSecOps & Software",
+      "note": "Tracker Row 40 ($47.57 entry): Closed near session highs at $54.14 (+0.80%, High $54.48, Low $51.65, CR 88%) on 5.68M shares (+13.81% vs. entry, #6 Overall Tracker Winner)."
+    },
+    {
+      "ticker": "APH",
+      "types": [
+        "ZANGER"
+      ],
+      "price": 82.08,
+      "chgPct": 0.18,
+      "zvr": 4.4,
+      "thrust": 0.8,
+      "cr": 46,
+      "rs": 93,
+      "layer": "High-Speed AI Backplane Connectors",
+      "note": "Tracker Row 38 ($83.81 entry, Grade A): Closed at $82.08 (+0.18%, High $83.98) on 8.86M shares (-0.51% below $82.50 pivot, holding above rising $81.60 10d EMA)."
+    },
+    {
+      "ticker": "CLS",
+      "types": [
+        "ZANGER"
+      ],
+      "price": 230.19,
+      "chgPct": 0.13,
+      "zvr": 3.6,
+      "thrust": 0.5,
+      "cr": 30,
+      "rs": 96,
+      "layer": "Hyperscale ODM & 800G/1.6T Switching",
+      "note": "Tracker Row 39 ($230.29 entry, Grade A): Closed at $230.19 (+0.13%, High $240.33) and trades at $231.00 (+0.35%) in early AH; low-risk entry inside $228.50–$239.93 (+0.74% > $228.50 pivot)."
+    }
+  ],
+  "portfolio": [
+    {
+      "ticker": "DELL",
+      "list": "PORT",
+      "entry": 297.06,
+      "price": 376.18,
+      "chgPct": 5.33,
+      "returnPct": 26.63,
+      "pivot": 330,
+      "stop": 348,
+      "status": "#1 Tracker Winner (+26.63% vs. entry, AH $377.50); Hold core & trail stop at rising 10d EMA ($348.00)."
+    },
+    {
+      "ticker": "OKTA",
+      "list": "PORT",
+      "entry": 191.46,
+      "price": 232.17,
+      "chgPct": 10.38,
+      "returnPct": 21.26,
+      "pivot": 190,
+      "stop": 212,
+      "status": "#2 Tracker Winner (+21.26% vs. entry, High $244.99, AH $232.50); partial 20–25% profit locked at +20% rule."
+    },
+    {
+      "ticker": "CDNA",
+      "list": "PORT",
+      "entry": 70,
+      "price": 84.71,
+      "chgPct": -2.64,
+      "returnPct": 21.01,
+      "pivot": 70,
+      "stop": 81.5,
+      "status": "#3 Tracker Winner (+21.01% vs. entry) — Surged +$1.32/sh (+152 bps) in Power Hour from $83.39 (-4.16%) to close at $84.71 (-2.64%, AH $84.95), reclaiming its $83.50 10d EMA!"
+    },
+    {
+      "ticker": "COGT",
+      "list": "PORT",
+      "entry": 33.01,
+      "price": 39.08,
+      "chgPct": 0.18,
+      "returnPct": 18.39,
+      "pivot": 33,
+      "stop": 36.2,
+      "status": "#4 Tracker Winner (+18.39% vs. entry) — Reversed from -0.51% at 12:08 PM into the green in Power Hour (+0.18%, CR 79%)."
+    },
+    {
+      "ticker": "MU",
+      "list": "PORT",
+      "entry": 646.95,
+      "price": 761.1,
+      "chgPct": 5.78,
+      "returnPct": 17.64,
+      "pivot": 725,
+      "stop": 688.75,
+      "status": "#5 Tracker Winner (+17.64% at close) — Surged another +$6.67/sh (+0.88%) in early AH to $767.77 (+18.68% vs. entry); closed +4.98% > $725.00 pivot."
+    },
+    {
+      "ticker": "GTLB",
+      "list": "PORT",
+      "entry": 47.57,
+      "price": 54.14,
+      "chgPct": 0.8,
+      "returnPct": 13.81,
+      "pivot": 47.5,
+      "stop": 49.8,
+      "status": "#6 Tracker Winner (+13.81% vs. entry); closed near session highs ($54.48 high, CR 88%)."
+    },
+    {
+      "ticker": "MP",
+      "list": "PORT",
+      "entry": 37.14,
+      "price": 41.82,
+      "chgPct": 2.75,
+      "returnPct": 12.6,
+      "pivot": 39.8,
+      "stop": 37.8,
+      "status": "#7 Tracker Winner (+12.60% vs. entry) — Surged +$0.65/sh (+161 bps) in Power Hour to a new intraday high ($41.97) and closed at CR 93% (+5.08% > $39.80 pivot)."
+    },
+    {
+      "ticker": "SNDK",
+      "list": "PORT",
+      "entry": 89.83,
+      "price": 101.12,
+      "chgPct": 11.88,
+      "returnPct": 12.57,
+      "pivot": 96.5,
+      "stop": 91.68,
+      "status": "#8 Tracker Winner (+12.57% at close) — Erupted another +$3.30/sh (+3.62%) in early AH to $104.42 (+16.24% vs. entry!) on 142.27M regular-session shares."
+    },
+    {
+      "ticker": "COHR",
+      "list": "PORT",
+      "entry": 242.64,
+      "price": 270.04,
+      "chgPct": 3.61,
+      "returnPct": 11.29,
+      "pivot": 258,
+      "stop": 245.1,
+      "status": "#9 Tracker Winner (+11.29% vs. entry); closed +4.67% > $258.00 pivot (actionable inside $258.00–$270.90)."
+    },
+    {
+      "ticker": "TGTX",
+      "list": "PORT",
+      "entry": 63.34,
+      "price": 70.48,
+      "chgPct": 0.11,
+      "returnPct": 11.27,
+      "pivot": 63.34,
+      "stop": 65.5,
+      "status": "#10 Tracker Winner (+11.27% vs. entry); closed green (+0.11%, CR 55%) on quiet volume."
+    },
+    {
+      "ticker": "AVAV",
+      "list": "PORT",
+      "entry": 100.26,
+      "price": 108.66,
+      "chgPct": 4.77,
+      "returnPct": 8.38,
+      "pivot": 100.26,
+      "stop": 101.5,
+      "status": "Closed at $108.66 (+4.77%, CR 78%, +8.38% vs. entry) and advances to $109.50 (+0.77%) in early AH."
+    },
+    {
+      "ticker": "GEN",
+      "list": "PORT",
+      "entry": 29.19,
+      "price": 31.32,
+      "chgPct": -0.41,
+      "returnPct": 7.3,
+      "pivot": 31.42,
+      "stop": 29.85,
+      "status": "Rallied +$0.27/sh (+88 bps) in Power Hour from $31.05 (-1.29%) to close at $31.32 (-0.41%, +7.30% vs. entry) and reclaims $31.41 (+0.29%) in early AH!"
+    },
+    {
+      "ticker": "AVGO",
+      "list": "PORT",
+      "entry": 324.3,
+      "price": 344.08,
+      "chgPct": 1.09,
+      "returnPct": 6.1,
+      "pivot": 324.3,
+      "stop": 328,
+      "status": "Rallied +$2.36/sh (+69 bps) in Power Hour from $341.72 to close at $344.08 (+1.09%, CR 80%, +6.10% vs. entry)."
+    },
+    {
+      "ticker": "CBRS",
+      "list": "PORT",
+      "entry": 122.29,
+      "price": 128.03,
+      "chgPct": 4.69,
+      "returnPct": 4.69,
+      "pivot": 124,
+      "stop": 117.8,
+      "status": "Closed at $128.03 (+4.69%, CR 70%, AH $128.50); actionable inside $124.00–$130.20 (+3.25% > $124.00 pivot)."
+    },
+    {
+      "ticker": "FIVE",
+      "list": "PORT",
+      "entry": 207.26,
+      "price": 213.97,
+      "chgPct": 3.24,
+      "returnPct": 3.24,
+      "pivot": 207.26,
+      "stop": 212,
+      "status": "Pulled back in Power Hour from $217.70 to close at $213.97 (+3.24% vs. entry, Low $212.00); held +$1.97/sh above its $212.00 Day-1 low stop."
+    },
+    {
+      "ticker": "ANET",
+      "list": "PORT",
+      "entry": 195.53,
+      "price": 201.15,
+      "chgPct": 1.15,
+      "returnPct": 2.87,
+      "pivot": 192.5,
+      "stop": 182.88,
+      "status": "Grade A+ #1 Focus Setup — Closed at $201.15 (+1.15%, CR 71%, +2.87% vs. entry); actionable inside $192.50–$202.13 (+4.49% > $192.50 pivot)."
+    },
+    {
+      "ticker": "APPN",
+      "list": "PORT",
+      "entry": 54.78,
+      "price": 56.31,
+      "chgPct": -2.39,
+      "returnPct": 2.79,
+      "pivot": 55,
+      "stop": 52.25,
+      "status": "Closed at $56.31 (-2.39%, CR 77%), holding +2.79% vs. entry and +2.38% above its $55.00 pivot."
+    },
+    {
+      "ticker": "CBRL",
+      "list": "PORT",
+      "entry": 70.75,
+      "price": 72.26,
+      "chgPct": -4.65,
+      "returnPct": 2.13,
+      "pivot": 74.32,
+      "stop": 69.12,
+      "status": "SUPPORT TEST ALERT: Dipped in Power Hour from $73.49 to close at $72.26 (-4.65%, Low $71.98), testing rising 21d EMA (~$71.85) while holding +2.13% vs. entry and +4.54% above $69.12 stop."
+    },
+    {
+      "ticker": "VRT",
+      "list": "PORT",
+      "entry": 202.79,
+      "price": 205.54,
+      "chgPct": 1.27,
+      "returnPct": 1.36,
+      "pivot": 198,
+      "stop": 188.1,
+      "status": "Grade A — Closed at $205.54 (+1.27%, AH $206.11, +1.36% vs. entry); actionable inside $198.00–$207.90 (+3.81% > $198.00 pivot)."
+    },
+    {
+      "ticker": "CLS",
+      "list": "PORT",
+      "entry": 230.29,
+      "price": 230.19,
+      "chgPct": 0.13,
+      "returnPct": -0.04,
+      "pivot": 228.5,
+      "stop": 217.08,
+      "status": "Grade A — Closed at $230.19 (+0.13%, AH $231.00); low-risk entry inside $228.50–$239.93 (+0.74% > $228.50 pivot)."
+    },
+    {
+      "ticker": "AMGN",
+      "list": "PORT",
+      "entry": 482.4,
+      "price": 477.52,
+      "chgPct": -1.01,
+      "returnPct": -1.01,
+      "pivot": 475,
+      "stop": 451.25,
+      "status": "Grade A- — Closed at $477.52 (-1.01%, Low $474.82), holding +0.53% above its $475.00 flat-base pivot on light volume (1.64M)."
+    },
+    {
+      "ticker": "APH",
+      "list": "PORT",
+      "entry": 83.81,
+      "price": 82.08,
+      "chgPct": 0.18,
+      "returnPct": -2.06,
+      "pivot": 82.5,
+      "stop": 78.38,
+      "status": "Grade A — Closed green at $82.08 (+0.18%, High $83.98), -0.51% below its $82.50 pivot while holding above rising $81.60 10d EMA."
+    },
+    {
+      "ticker": "BOX",
+      "list": "PORT",
+      "entry": 49.54,
+      "price": 48.01,
+      "chgPct": -3.09,
+      "returnPct": -3.09,
+      "pivot": 47.58,
+      "stop": 45.2,
+      "status": "Grade A — Closed at $48.01 (-3.09%, Low $47.64), defending its $47.58 52W-high pivot (+0.90% above pivot)."
+    },
+    {
+      "ticker": "SNOW",
+      "list": "PORT",
+      "entry": 298.75,
+      "price": 283.61,
+      "chgPct": -5.07,
+      "returnPct": -5.07,
+      "pivot": 274,
+      "stop": 291.25,
+      "status": "STOP TRIGGERED (-2.5% Hard Rule): Closed at $283.61 (-5.07%, Low $280.55), -2.62% below its $291.25 stop; rule-based exit confirmed."
+    }
+  ],
+  "watchlist": "ANET,VRT,CLS,CBRS,COHR,MU,APH,GEN,BOX,AMGN,NTSK,PANW,ZS,CRWD,NET,OKTA,SNDK,DELL,MRVL,LITE,IONQ,RGTI,QBTS,AVAV,MP,AVGO,GTLB,CDNA,COGT,TGTX"
+}
