@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-03-intraday-1118.json",
+  "latest": "brief-2026-12-03-intraday-1208.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-03-intraday-1208",
+      "date": "2026-12-03",
+      "session": "intraday",
+      "label": "Intraday Brief — Thu, Dec 3, 2026 (12:08 PM PT / 3:08 PM ET — Power Hour Entry)",
+      "file": "brief-2026-12-03-intraday-1208.json",
+      "regime": "Confirmed Uptrend — Power-Hour Entry Above 200d SMAs With AI Memory/Networking & Quantum Leaders Re-Accelerating (75%–85% Target Equity Exposure: 24 Leading vs. 8 Breaking Down Layers)"
+    },
     {
       "id": "brief-2026-12-03-intraday-1118",
       "date": "2026-12-03",
