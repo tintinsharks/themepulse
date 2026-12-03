@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-02-pm.json",
+  "latest": "brief-2026-12-03-am.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-03-am",
+      "date": "2026-12-03",
+      "session": "am",
+      "label": "Premarket Brief — Thu, Dec 3, 2026 (6:08 AM PT / 9:08 AM ET)",
+      "file": "brief-2026-12-03-am.json",
+      "regime": "Confirmed Uptrend — Active 200d SMA Premarket Test (75%–85% Target Equity Exposure: Trim/Avoid Crypto & Legacy SaaS, Rotate Into Cybersecurity, Post-Quantum, AI Networking/Memory & High-RS Earnings EPs; 22 Leading vs. 8 Breaking Down Layers)"
+    },
     {
       "id": "brief-2026-12-02-pm",
       "date": "2026-12-02",
