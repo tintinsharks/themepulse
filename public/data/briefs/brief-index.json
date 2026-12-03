@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-03-intraday-0706.json",
+  "latest": "brief-2026-12-03-intraday-0826.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-03-intraday-0826",
+      "date": "2026-12-03",
+      "session": "intraday",
+      "label": "Intraday Brief — Thu, Dec 3, 2026 (8:28 AM PT / 11:28 AM ET)",
+      "file": "brief-2026-12-03-intraday-0826.json",
+      "regime": "Confirmed Uptrend — Broad Mid-Morning Institutional Expansion Above 200d SMAs (75%–85% Target Equity Exposure: 23 Leading vs. 8 Breaking Down Layers)"
+    },
     {
       "id": "brief-2026-12-03-intraday-0706",
       "date": "2026-12-03",
