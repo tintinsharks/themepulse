@@ -11,7 +11,7 @@
   "entered": "2026-11-24",
   "px": 45.81,
   "layer": "Threat Operations",
-  "peak": 55.97,
+  "peak": 56.11,
   "last_seen": "2026-12-04",
   "ondeck": false
  },
@@ -35,7 +35,7 @@
   "entered": "2026-11-24",
   "px": 212.08,
   "layer": "Oncology",
-  "peak": 252.67,
+  "peak": 253.34,
   "last_seen": "2026-12-04",
   "ondeck": false
  },
@@ -163,7 +163,7 @@
   "entered": "2026-12-01",
   "px": 336.09,
   "layer": "Cloud + Network Sec",
-  "peak": 373.79,
+  "peak": 384.01,
   "last_seen": "2026-12-04",
   "ondeck": true
  },
@@ -172,7 +172,7 @@
   "px": 17.19,
   "layer": "Threat Operations",
   "peak": 18.64,
-  "last_seen": "2026-12-03",
+  "last_seen": "2026-12-04",
   "ondeck": true
  },
  "LAES": {
@@ -190,5 +190,13 @@
   "peak": 243.7,
   "last_seen": "2026-12-04",
   "ondeck": false
+ },
+ "PANW": {
+  "entered": "2026-12-04",
+  "px": 466.61,
+  "layer": "Platform + Endpoint",
+  "peak": 466.61,
+  "last_seen": "2026-12-04",
+  "ondeck": true
  }
 }

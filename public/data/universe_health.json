@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-04T03:13",
- "universe": 2963,
- "in_layer": 2439,
+ "generated": "2026-12-04T21:30",
+ "universe": 2966,
+ "in_layer": 2435,
  "layers": 161,
  "checks": [
   {
    "id": "dead_curated",
    "label": "Curated layer tickers missing from the universe",
-   "count": 34,
+   "count": 35,
    "items": [
     "Airlines:SNCY",
     "Airlines:UP",
@@ -29,6 +29,7 @@
     "E&C / Heavy Civil:GLDD",
     "E&C / Heavy Civil:ORN",
     "Electrical + Fire/Safety:ATKR",
+    "Equity REITs:GLPI",
     "Food + Beverages:BYND",
     "GLP-1 / Metabolic:TERN",
     "Gaming:EA",
@@ -86,8 +87,8 @@
     "VYLR",
     "SUNB",
     "MMED",
-    "FDXF",
     "JCPB",
+    "FDXF",
     "JMUB",
     "QNT",
     "BSP",
@@ -120,12 +121,16 @@
   },
   {
    "id": "stale_prices",
-   "label": "Liquid names whose price history is behind 2026-12-03",
-   "count": 5,
+   "label": "Liquid names whose price history is behind 2026-12-04",
+   "count": 9,
    "items": [
+    "CWH",
     "DV",
     "HZO",
+    "LAC",
+    "PEPG",
     "PSNL",
+    "TCBI",
     "TECH",
     "VAL"
    ],

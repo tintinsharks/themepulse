@@ -1,15 +1,15 @@
 {
   "date": "2026-12-04",
-  "generated": "2026-12-04 03:08",
-  "vix": 18.46,
+  "generated": "2026-12-04 21:23",
+  "vix": 21.82,
   "vixChg": null,
-  "tenYearYield": 5.075,
-  "yieldBps": 0,
-  "dxy": 105.07,
-  "dxyChg": 0.234,
+  "tenYearYield": 5.023,
+  "yieldBps": -5,
+  "dxy": 104.929,
+  "dxyChg": -0.11,
   "putCallRatio": null,
-  "regime": "MIXED",
-  "regimeReason": "Leaning bullish but mixed: moderate vol",
+  "regime": "CAUTION",
+  "regimeReason": "Caution warranted: elevated vol",
   "t2108": null,
   "ratio5d": null
 }
