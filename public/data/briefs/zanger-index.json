@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-04-0402.json",
+  "latest": "zanger-2026-12-04-0941.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-04-0941",
+      "file": "zanger-2026-12-04-0941.json",
+      "date": "2026-12-04",
+      "et": "2026-12-04 09:41 ET",
+      "phase": "open",
+      "label": "2026-12-04 09:41 ET · OPENING RANGE SCAN",
+      "subject": "🔔 Open Zanger: 31 BO (28 NEW) (INTA, PAYC, DUOL +28) · 50 Movers | SPY -0.7% QQQ -1.6% — 09:41 ET",
+      "breakoutCount": 31,
+      "moverCount": 50,
+      "decision": "CAUTION",
+      "score": 61
+    },
     {
       "id": "zanger-2026-12-04-0402",
       "file": "zanger-2026-12-04-0402.json",
@@ -195,19 +208,6 @@
       "moverCount": 67,
       "decision": "CAUTION",
       "score": 64
-    },
-    {
-      "id": "zanger-2026-11-23-1035",
-      "file": "zanger-2026-11-23-1035.json",
-      "date": "2026-11-23",
-      "et": "2026-11-23 10:35 ET",
-      "phase": "open",
-      "label": "2026-11-23 10:35 ET · OPENING RANGE SCAN",
-      "subject": "🔔 Open Zanger: 5 BO (IPAR, BIPC, BIP +2) · 5 Movers — 10:35 ET",
-      "breakoutCount": 5,
-      "moverCount": 5,
-      "decision": null,
-      "score": null
     }
   ]
 }
