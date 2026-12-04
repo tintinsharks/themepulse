@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-04-1633",
-  "generatedAt": "2026-12-04T21:33:10.909Z",
+  "id": "zanger-2026-12-04-1637",
+  "generatedAt": "2026-12-04T21:37:59.259Z",
   "stamp": {
     "date": "2026-12-04",
-    "hhmm": "1633",
-    "pretty": "2026-12-04 16:33 ET",
+    "hhmm": "1637",
+    "pretty": "2026-12-04 16:37 ET",
     "hours": 16,
-    "minutes": 33,
+    "minutes": 37,
     "day": 5
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#a78bfa"
   },
   "pipelineDate": "2026-12-04",
-  "subject": "🏁 EOD Zanger Wrap: 34 BO (5 NEW) (ATRC, AVAH, PLSE +31) · 36 Movers | SPY -1.5% QQQ -2.6% — 16:33 ET",
+  "subject": "🏁 EOD Zanger Wrap: 34 BO (S, ATRC, BAH +31) · 36 Movers | SPY -1.5% QQQ -2.6% — 16:37 ET",
   "breakoutCount": 34,
   "moverCount": 36,
   "market": {
@@ -34,25 +34,25 @@
       {
         "ticker": "SPY",
         "name": "S&P 500",
-        "price": 728.13,
-        "change": -1.4949,
+        "price": 728.08,
+        "change": -1.50166,
         "cr": 23,
         "maStatus": "Below 50 & 200"
       },
       {
         "ticker": "QQQ",
         "name": "Nasdaq 100",
-        "price": 654.54,
-        "change": -2.6214,
-        "cr": 21,
+        "price": 654.41,
+        "change": -2.64074,
+        "cr": 20,
         "maStatus": "Below 50 & 200"
       },
       {
         "ticker": "IWM",
         "name": "Russell 2000",
-        "price": 275.83,
-        "change": -0.31802,
-        "cr": 19,
+        "price": 275.8,
+        "change": -0.32886,
+        "cr": 18,
         "maStatus": "Below 50 & 200"
       },
       {
@@ -67,45 +67,45 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 727.89001,
-        "change": -0.24,
-        "changePct": -0.03
+        "price": 728.27,
+        "change": 0.19,
+        "changePct": 0.03
       },
       {
         "name": "Nasdaq 100",
-        "price": 654.55,
-        "change": 0.01,
-        "changePct": 0
+        "price": 655.05,
+        "change": 0.64,
+        "changePct": 0.1
       },
       {
         "name": "Russell 2000",
-        "price": 275.79999,
-        "change": -0.03,
-        "changePct": -0.01
+        "price": 275.89,
+        "change": 0.09,
+        "changePct": 0.03
       },
       {
         "name": "Dow",
-        "price": 507.35999,
-        "change": -0.2,
-        "changePct": -0.04
+        "price": 507.46,
+        "change": -0.1,
+        "changePct": -0.02
       },
       {
         "name": "Crude Oil",
-        "price": 83.03,
-        "change": -1.33,
-        "changePct": -1.57658
+        "price": 83.04,
+        "change": -1.32,
+        "changePct": -1.56472
       },
       {
         "name": "Gold",
-        "price": 3809.6,
-        "change": 38.7,
-        "changePct": 1.02628
+        "price": 3809.7,
+        "change": 38.8,
+        "changePct": 1.02893
       },
       {
         "name": "BTC/USD",
-        "price": 48014.15,
-        "change": -4747.17,
-        "changePct": -8.99744
+        "price": 48344.11,
+        "change": -4417.21,
+        "changePct": -8.37206
       }
     ],
     "vix": {
@@ -124,12 +124,12 @@
         {
           "ticker": "XLV",
           "name": "Health Care",
-          "change": 1.55052
+          "change": 1.56695
         },
         {
           "ticker": "XLRE",
           "name": "Real Estate",
-          "change": 1.08225
+          "change": 1.07086
         },
         {
           "ticker": "XLP",
@@ -141,7 +141,7 @@
         {
           "ticker": "XLK",
           "name": "Technology",
-          "change": -3.78239
+          "change": -3.75845
         },
         {
           "ticker": "XLI",
@@ -172,14 +172,14 @@
     },
     "commentary": [
       "Market Quality 38/100 (NO · NONE size · Downtrend). Defensive tape — capital preservation mode; avoid forcing breakouts.",
-      "Index action: SPY -1.49% (CR 23%) · QQQ -2.62% (CR 21%) · IWM -0.32% (CR 19%) · DIA -0.81% (CR 15%). IWM leading vs QQQ lagging. Indices are fading near session lows — watch for failed breakouts.",
+      "Index action: SPY -1.50% (CR 23%) · QQQ -2.64% (CR 20%) · IWM -0.33% (CR 18%) · DIA -0.81% (CR 15%). IWM leading vs QQQ lagging. Indices are fading near session lows — watch for failed breakouts.",
       "Breadth & rotation: 68% of liquid leaders green intraday (458↑ / 215↓); 5/11 sectors positive (leaders: XLV +1.6%, XLRE +1.1%; laggards: XLK -3.8%, XLI -1.0%); 53% of stocks >50MA; Stockbee 4% movers 226↑ vs 159↓ (T2108 47.4%).",
       "Tape & risk: VIX 21.67 (+17.4%) — normal volatility · 10Y yield 5.02% (-1.0%) · Breakout hold rate 25/128 (20%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 34 breakouts firing against a weak tape — demand top RS/CR and tight risk."
     ]
   },
   "delta": {
     "hasPriorState": true,
-    "newBreakoutCount": 5,
+    "newBreakoutCount": 0,
     "fadedCount": 12,
     "fadedBreakouts": [
       {
@@ -358,13 +358,13 @@
         "ticker": "QQQ",
         "list": "PORT",
         "theme": "—",
-        "chg": -2.6214,
+        "chg": -2.64074,
         "zvr": null,
-        "cr": 21,
+        "cr": 20,
         "rs": 0,
         "tags": [
           {
-            "label": "⚠️ Weak Close (CR 21%)",
+            "label": "⚠️ Weak Close (CR 20%)",
             "tone": "warn"
           }
         ],
@@ -425,8 +425,8 @@
     {
       "ticker": "MOD",
       "company": "Modexus Solutions, Inc.",
-      "chg": 61.3,
-      "volume": 654862,
+      "chg": 68.4,
+      "volume": 976241,
       "category": "DOG",
       "headline": "Modexus jumps on report Samsung near $15B takeover [12/4/2026 4:17 PM]"
     },
@@ -447,12 +447,12 @@
       "headline": "12 Health Care Stocks Moving In Friday's Pre-Market Session - Benzinga [12/4/2026 12:05 PM]"
     },
     {
-      "ticker": "ELPW",
-      "company": "Elong Power Holding Limited Class A Ordinary Shares",
-      "chg": 33.85,
-      "volume": 14573785,
+      "ticker": "PARAW",
+      "company": "Banzai International, Inc. Warrant",
+      "chg": 52,
+      "volume": 100,
       "category": "DOG",
-      "headline": "After product costs, Elong Power kept a several-fold larger share of sales on its latest order. - Stock Titan [12/4/2026 2:00 PM]"
+      "headline": "Parabolic Technologies, Inc. (PARA) Stock Price, News, Quote & History - Yahoo! Finance Canada [12/3/2026 6:43 PM]"
     }
   ],
   "themeFlow": {
@@ -544,7 +544,7 @@
         "breakouts": 0,
         "topMover": {
           "ticker": "SNDK",
-          "chg": 1.37
+          "chg": 1.33
         }
       }
     ]
@@ -1398,7 +1398,7 @@
         "fromOpen": 2.4401473296500997,
         "thrust": 0.4,
         "zvr": 0.75,
-        "cr": 99,
+        "cr": 100,
         "rs": 96,
         "eps": 96,
         "adr": 5.8,
@@ -1916,10 +1916,17 @@
         "rsl": false,
         "earningsDays": 58,
         "earningsDisplay": "~2/1/2027",
-        "topHeadline": null,
+        "topHeadline": "Quanta Services, Tutor Perini Lead Infrastructure Stock Comeback After AI Sell-Off",
         "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
+        "topHeadlineUrl": "https://www.investors.com/news/quanta-services-tutor-perini-sky-harbour-api-group-ai-data-centers?mod=IBD_FV",
+        "headlines": [
+          {
+            "title": "Quanta Services, Tutor Perini Lead Infrastructure Stock Comeback After AI Sell-Off",
+            "source": "",
+            "date": "Today 03:45PM",
+            "url": "https://www.investors.com/news/quanta-services-tutor-perini-sky-harbour-api-group-ai-data-centers?mod=IBD_FV"
+          }
+        ]
       }
     ],
     "allGradedCount": 76,
@@ -2141,7 +2148,7 @@
         "aCount": 0,
         "aPlusACount": 1,
         "pctGreen": 67,
-        "avgChg": 1.88,
+        "avgChg": 1.86,
         "avgZvr": 0.96,
         "avgRs": 86,
         "avgScore": 45,
@@ -2206,8 +2213,8 @@
           {
             "ticker": "TTWO",
             "grade": "C",
-            "aPlusScore": 49,
-            "chg": 1.44852,
+            "aPlusScore": 48,
+            "chg": 1.38743,
             "zvr": 0.49,
             "rs": 70,
             "isBreakout": false
@@ -2225,7 +2232,7 @@
             "ticker": "STGW",
             "grade": "C",
             "aPlusScore": 21,
-            "chg": -1.33391,
+            "chg": -1.37694,
             "zvr": 0.93,
             "rs": 95,
             "isBreakout": false
@@ -2307,7 +2314,9 @@
             "count": 1
           }
         ],
-        "driverTags": [],
+        "driverTags": [
+          "M&A / deal activity"
+        ],
         "catalysts": [
           {
             "ticker": "RGR",
@@ -2315,9 +2324,16 @@
             "source": "",
             "date": "Nov-25-26 12:22PM",
             "url": "https://www.wsj.com/business/ftc-imposes-strict-board-restrictions-on-berettas-25-stake-in-rival-sturm-ruger-2d0cc315?mod=wsj_FV"
+          },
+          {
+            "ticker": "LOAR",
+            "title": "Tenax to Sue Air Industries Over Attempt to Stop Merger, Seeks Over $20M in Damages",
+            "source": "",
+            "date": "Dec-02-26 02:18PM",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/tenax-sue-air-industries-over-191811019.html"
           }
         ],
-        "why": "Concentrated in Aerospace Aftermarket (1) & Weapons + Munitions (1) · Emerging rotation (rank 90) · avg +1.5%, 2/2 EMA-stacked.",
+        "why": "Concentrated in Aerospace Aftermarket (1) & Weapons + Munitions (1) · Emerging rotation (rank 90) · avg +1.5%, 2/2 EMA-stacked · News drivers: M&A / deal activity.",
         "aiWhy": null,
         "topTickers": [
           {
@@ -2371,8 +2387,17 @@
             "count": 1
           }
         ],
-        "driverTags": [],
+        "driverTags": [
+          "AI / cloud / security demand"
+        ],
         "catalysts": [
+          {
+            "ticker": "TPC",
+            "title": "Quanta Services, Tutor Perini Lead Infrastructure Stock Comeback After AI Sell-Off",
+            "source": "",
+            "date": "Today 03:45PM",
+            "url": "https://www.investors.com/news/quanta-services-tutor-perini-sky-harbour-api-group-ai-data-centers?mod=IBD_FV"
+          },
           {
             "ticker": "ENR",
             "title": "Siemens Energy AG (ENR.DE) stock price, news, quote and history - Yahoo Finance UK [11/23/2026 11:38 AM]",
@@ -2381,7 +2406,7 @@
             "url": ""
           }
         ],
-        "why": "Concentrated in E&C / Heavy Civil (3) & Construction (1) · avg +0.4%, 5 w/ multi-day PP accumulation.",
+        "why": "Concentrated in E&C / Heavy Civil (3) & Construction (1) · avg +0.4%, 5 w/ multi-day PP accumulation · News drivers: AI / cloud / security demand.",
         "aiWhy": null,
         "topTickers": [
           {
@@ -2910,7 +2935,7 @@
           "chg": 3.20037,
           "fromOpen": 2.4401473296500997,
           "zvr": 0.75,
-          "cr": 99,
+          "cr": 100,
           "rs": 96,
           "eps": 96,
           "epsAccel": false,
@@ -2960,30 +2985,30 @@
           "topHeadline": null
         },
         {
-          "ticker": "DLTR",
-          "company": "Dollar Tree, Inc.",
-          "theme": "Consumer",
-          "layer": "Retail",
+          "ticker": "ENOV",
+          "company": "Enovis Corporation",
+          "theme": "Industrials",
+          "layer": "Machinery",
           "tier": null,
           "grade": "A",
-          "aPlusScore": 70,
-          "thrust": 0.6,
-          "price": 152.82,
-          "chg": 2.97844,
-          "fromOpen": 0.539473684210523,
-          "zvr": 0.73,
-          "cr": 84,
+          "aPlusScore": 71,
+          "thrust": 0.5,
+          "price": 28.19,
+          "chg": 3.60162,
+          "fromOpen": 3.1844802342606116,
+          "zvr": 0.56,
+          "cr": 99,
           "rs": 87,
-          "eps": 67,
+          "eps": 2,
           "epsAccel": false,
-          "adr": 3.7,
-          "off52": -2.7,
-          "sma20Pct": 6.73,
+          "adr": 4.4,
+          "off52": -11,
+          "sma20Pct": 1.97,
           "breakoutTypes": [],
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": -10,
+          "earningsDays": 59,
           "is2dt": false,
           "is8w": false,
           "tags": [
@@ -3260,7 +3285,7 @@
           "tags": [
             "2DT"
           ],
-          "topHeadline": null
+          "topHeadline": "Quanta Services, Tutor Perini Lead Infrastructure Stock Comeback After AI Sell-Off"
         }
       ]
     },
@@ -3279,98 +3304,6 @@
     ]
   },
   "headlines": {
-    "AVAH": [
-      {
-        "title": "Aveanna to Participate at the BofA Securities Home Care Conference",
-        "source": "",
-        "date": "Nov-24-26 07:30AM",
-        "url": "/news/426673/aveanna-to-participate-at-the-bofa-securities-home-care-conference"
-      }
-    ],
-    "CALY": [
-      {
-        "title": "Bear of the Day: YETI (YETI)",
-        "source": "",
-        "date": "Dec-01-26 05:30AM",
-        "url": "/news/428346/bear-of-the-day-yeti-yeti"
-      },
-      {
-        "title": "The Dealmaking 3:  Nike-Chicago Marathon Deal, LaLiga-Verizon, Trackman at Sawgrass",
-        "source": "",
-        "date": "Nov-30-26 05:33PM",
-        "url": "https://finance.yahoo.com/media-advertising/articles/dealmaking-3-nike-chicago-marathon-223343624.html"
-      }
-    ],
-    "AMC": [
-      {
-        "title": "Fight over tokenized stocks heats up as AMC asks SEC to require opt-in process",
-        "source": "",
-        "date": "Dec-02-26 12:20PM",
-        "url": "https://finance.yahoo.com/markets/crypto/articles/fight-over-tokenized-stocks-heats-172012490.html"
-      },
-      {
-        "title": "Airtel Mobile Commerce leads Panmure Liberums FTSE reshuffle forecast",
-        "source": "",
-        "date": "Nov-30-26 07:30AM",
-        "url": "https://finance.yahoo.com/markets/world-indices/articles/airtel-mobile-commerce-leads-panmure-123000913.html"
-      },
-      {
-        "title": "Third Places Are So Back",
-        "source": "",
-        "date": "Nov-27-26 12:01AM",
-        "url": "https://finance.yahoo.com/media-advertising/articles/third-places-back-050100647.html"
-      }
-    ],
-    "IOT": [
-      {
-        "title": "Samsara earnings analysis: questions answered and next catalysts",
-        "source": "",
-        "date": "Today 03:48PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/samsara-earnings-analysis-questions-answered-204828136.html"
-      },
-      {
-        "title": "Samsara touts large customer wins; beats FQ3 expectations",
-        "source": "",
-        "date": "Dec-03-26 07:13PM",
-        "url": "https://finance.yahoo.com/technology/articles/samsara-touts-large-customer-wins-001337975.html"
-      },
-      {
-        "title": "Samsara stock rises as results beat estimates, record customers added",
-        "source": "",
-        "date": "05:24PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/samsara-stock-rises-results-beat-222438627.html"
-      }
-    ],
-    "PLSE": [
-      {
-        "title": "Pulse Biosciences Named 2026 Medtech Company of the Year by Medical Device and Diagnostic Industry",
-        "source": "",
-        "date": "Today 07:00AM",
-        "url": "/news/430151/pulse-biosciences-named-2026-medtech-company-of-the-year-by-medical-device-and-diagnostic-industry"
-      }
-    ],
-    "ATRC": [
-      {
-        "title": "AtriCure shares rally as Edwards Lifesciences halts ECLIPTIS rollout",
-        "source": "",
-        "date": "Today 11:59AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/atricure-shares-rally-edwards-lifesciences-165944923.html"
-      },
-      {
-        "title": "AtriCure Completes Enrollment in BoxX-NoAF Clinical Trial Evaluating Reduction of New-Onset Atrial Fibrillation Following Cardiac Surgery",
-        "source": "",
-        "date": "Nov-23-26 08:00AM",
-        "url": "https://www.businesswire.com/news/home/20261123128590/en/"
-      }
-    ],
-    "BAH": [
-      {
-        "title": "CrowdStrike, Palo Alto Networks to benefit from cybersecurity capacity crunch, says Wedbush",
-        "source": "",
-        "date": "Today 02:25PM",
-        "url": "https://finance.yahoo.com/technology/articles/crowdstrike-palo-alto-networks-benefit-192500245.html"
-      }
-    ],
     "ETON": [
       {
         "title": "These IBD 50 Components Are Shaking Off Weakness And Are Stocks To Watch",
@@ -3383,22 +3316,6 @@
         "source": "",
         "date": "12:50PM",
         "url": "https://www.investors.com/research/biotech-stock-eton-pharmaceuticals-eton?mod=IBD_FV"
-      }
-    ],
-    "RGR": [
-      {
-        "title": "FTC Imposes Strict Board Restrictions on Beretta's 25% Stake in Rival Sturm Ruger",
-        "source": "",
-        "date": "Nov-25-26 12:22PM",
-        "url": "https://www.wsj.com/business/ftc-imposes-strict-board-restrictions-on-berettas-25-stake-in-rival-sturm-ruger-2d0cc315?mod=wsj_FV"
-      }
-    ],
-    "UFPT": [
-      {
-        "title": "UFP Technologies to Present and Host 1X1 Investor Meetings at the Piper Sandler 38th Annual Healthcare Conference",
-        "source": "",
-        "date": "Nov-25-26 01:25PM",
-        "url": "https://www.businesswire.com/news/home/20261125323132/en/"
       }
     ],
     "S": [
@@ -3421,12 +3338,126 @@
         "url": "https://finance.yahoo.com/markets/stocks/articles/sentinelone-jumps-16-earnings-beat-164900818.html"
       }
     ],
+    "TPC": [
+      {
+        "title": "Quanta Services, Tutor Perini Lead Infrastructure Stock Comeback After AI Sell-Off",
+        "source": "",
+        "date": "Today 03:45PM",
+        "url": "https://www.investors.com/news/quanta-services-tutor-perini-sky-harbour-api-group-ai-data-centers?mod=IBD_FV"
+      }
+    ],
+    "AMC": [
+      {
+        "title": "Fight over tokenized stocks heats up as AMC asks SEC to require opt-in process",
+        "source": "",
+        "date": "Dec-02-26 12:20PM",
+        "url": "https://finance.yahoo.com/markets/crypto/articles/fight-over-tokenized-stocks-heats-172012490.html"
+      },
+      {
+        "title": "Airtel Mobile Commerce leads Panmure Liberums FTSE reshuffle forecast",
+        "source": "",
+        "date": "Nov-30-26 07:30AM",
+        "url": "https://finance.yahoo.com/markets/world-indices/articles/airtel-mobile-commerce-leads-panmure-123000913.html"
+      },
+      {
+        "title": "Third Places Are So Back",
+        "source": "",
+        "date": "Nov-27-26 12:01AM",
+        "url": "https://finance.yahoo.com/media-advertising/articles/third-places-back-050100647.html"
+      }
+    ],
     "INTA": [
       {
         "title": "Intapp to participate in upcoming investor conference",
         "source": "",
         "date": "Nov-24-26 08:00AM",
         "url": "/news/426872/intapp-to-participate-in-upcoming-investor-conference"
+      }
+    ],
+    "BAH": [
+      {
+        "title": "CrowdStrike, Palo Alto Networks to benefit from cybersecurity capacity crunch, says Wedbush",
+        "source": "",
+        "date": "Today 02:25PM",
+        "url": "https://finance.yahoo.com/technology/articles/crowdstrike-palo-alto-networks-benefit-192500245.html"
+      }
+    ],
+    "IOT": [
+      {
+        "title": "Samsara earnings analysis: questions answered and next catalysts",
+        "source": "",
+        "date": "Today 03:48PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/samsara-earnings-analysis-questions-answered-204828136.html"
+      },
+      {
+        "title": "Samsara touts large customer wins; beats FQ3 expectations",
+        "source": "",
+        "date": "Dec-03-26 07:13PM",
+        "url": "https://finance.yahoo.com/technology/articles/samsara-touts-large-customer-wins-001337975.html"
+      },
+      {
+        "title": "Samsara stock rises as results beat estimates, record customers added",
+        "source": "",
+        "date": "05:24PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/samsara-stock-rises-results-beat-222438627.html"
+      }
+    ],
+    "ATRC": [
+      {
+        "title": "AtriCure shares rally as Edwards Lifesciences halts ECLIPTIS rollout",
+        "source": "",
+        "date": "Today 11:59AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/atricure-shares-rally-edwards-lifesciences-165944923.html"
+      },
+      {
+        "title": "AtriCure Completes Enrollment in BoxX-NoAF Clinical Trial Evaluating Reduction of New-Onset Atrial Fibrillation Following Cardiac Surgery",
+        "source": "",
+        "date": "Nov-23-26 08:00AM",
+        "url": "https://www.businesswire.com/news/home/20261123128590/en/"
+      }
+    ],
+    "AVAH": [
+      {
+        "title": "Aveanna to Participate at the BofA Securities Home Care Conference",
+        "source": "",
+        "date": "Nov-24-26 07:30AM",
+        "url": "/news/426673/aveanna-to-participate-at-the-bofa-securities-home-care-conference"
+      }
+    ],
+    "RGR": [
+      {
+        "title": "FTC Imposes Strict Board Restrictions on Beretta's 25% Stake in Rival Sturm Ruger",
+        "source": "",
+        "date": "Nov-25-26 12:22PM",
+        "url": "https://www.wsj.com/business/ftc-imposes-strict-board-restrictions-on-berettas-25-stake-in-rival-sturm-ruger-2d0cc315?mod=wsj_FV"
+      }
+    ],
+    "FTNT": [
+      {
+        "title": "Cybersecurity Stocks Surge: What's Driving the Positivity?",
+        "source": "",
+        "date": "Today 10:15AM",
+        "url": "/news/430287/cybersecurity-stocks-surge-whats-driving-the-positivity"
+      },
+      {
+        "title": "Hackers could steal your data and unlock it years later - unless a Y2K-style tech overhaul happens",
+        "source": "",
+        "date": "Dec-03-26 05:26PM",
+        "url": "https://www.marketwatch.com/story/hackers-could-steal-your-data-and-unlock-it-years-later-unless-a-y2k-style-tech-overhaul-takes-place-d82e094e?mod=mw_FV"
+      },
+      {
+        "title": "Fortinet Inc. stock outperforms competitors on strong trading day",
+        "source": "",
+        "date": "04:30PM",
+        "url": "https://www.marketwatch.com/data-news/fortinet-inc-stock-outperforms-competitors-on-strong-trading-day-227e8051-4f356b7488be?mod=mw_FV"
+      }
+    ],
+    "LOAR": [
+      {
+        "title": "Tenax to Sue Air Industries Over Attempt to Stop Merger, Seeks Over $20M in Damages",
+        "source": "",
+        "date": "Dec-02-26 02:18PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/tenax-sue-air-industries-over-191811019.html"
       }
     ],
     "CBRL": [
@@ -3447,6 +3478,20 @@
         "source": "",
         "date": "11:16AM",
         "url": "https://finance.yahoo.com/markets/stocks/articles/cracker-barrel-fiscal-q1-earnings-161614784.html"
+      }
+    ],
+    "CALY": [
+      {
+        "title": "Bear of the Day: YETI (YETI)",
+        "source": "",
+        "date": "Dec-01-26 05:30AM",
+        "url": "/news/428346/bear-of-the-day-yeti-yeti"
+      },
+      {
+        "title": "The Dealmaking 3:  Nike-Chicago Marathon Deal, LaLiga-Verizon, Trackman at Sawgrass",
+        "source": "",
+        "date": "Nov-30-26 05:33PM",
+        "url": "https://finance.yahoo.com/media-advertising/articles/dealmaking-3-nike-chicago-marathon-223343624.html"
       }
     ]
   },
@@ -3656,331 +3701,6 @@
   ],
   "zangerMovers": [
     {
-      "ticker": "ATRC",
-      "company": "AtriCure, Inc.",
-      "theme": "Healthcare",
-      "themeId": "health",
-      "layer": "Devices",
-      "layerStatus": "weak",
-      "layerRank": 76,
-      "layerFlags": [],
-      "tier": "lead",
-      "price": 66.02,
-      "chg": 23.88816,
-      "volume": 2305327,
-      "is9M": false,
-      "dollarMove": 12.73,
-      "fromOpen": 19.277326106594384,
-      "zvr": 3.85,
-      "cr": 90,
-      "rs": 96,
-      "eps": 46,
-      "epsTip": "EPS Rating 46 — last qtr +200% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
-      "epsAccel": false,
-      "earningsDays": 49,
-      "earningsDisplay": "~1/23/2027",
-      "adr": 5.1,
-      "off52": -1.8,
-      "sma20Pct": 17.4,
-      "ext20Adr": 3.41,
-      "isFresh": false,
-      "emaStack": true,
-      "ppCount": 2,
-      "avgDollarVol": 55184937,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "ZANGER",
-        "SB4%",
-        "SB$",
-        "QMAG"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 79.9,
-      "alphaPts": -2,
-      "guiraoResistance": 67.23,
-      "pivotGapPct": -1.8,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": true,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 407.97,
-      "lastRevenueSurprisePct": 2.25,
-      "positiveSurpriseStreak": 7,
-      "instNetChangePct": null,
-      "udv20": 0.72,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": true,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "AVAH",
-      "company": "Aveanna Healthcare Holdings Inc.",
-      "theme": "Healthcare",
-      "themeId": "health",
-      "layer": "Providers + Facilities",
-      "layerStatus": "lead",
-      "layerRank": 96,
-      "layerFlags": [],
-      "tier": null,
-      "price": 12.87,
-      "chg": 5.06122,
-      "volume": 2926736,
-      "is9M": false,
-      "dollarMove": 0.62,
-      "fromOpen": 4.252733900364514,
-      "zvr": 1.68,
-      "cr": 96,
-      "rs": 89,
-      "eps": 69,
-      "epsTip": "EPS Rating 69 — last qtr +46% · prior qtr +200% · 3-yr median -100%/yr",
-      "epsAccel": false,
-      "earningsDays": 66,
-      "earningsDisplay": "~2/9/2027",
-      "adr": 4.9,
-      "off52": -12.5,
-      "sma20Pct": 7,
-      "ext20Adr": 1.42,
-      "isFresh": true,
-      "emaStack": false,
-      "ppCount": 1,
-      "avgDollarVol": 29737895,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%",
-        "QMAG"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 75.3,
-      "alphaPts": 2,
-      "guiraoResistance": 14.55,
-      "pivotGapPct": -11.55,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": false,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 11,
-      "lastRevenueSurprisePct": 2.36,
-      "positiveSurpriseStreak": 12,
-      "instNetChangePct": null,
-      "udv20": 0.69,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "PLSE",
-      "company": "Pulse Biosciences, Inc.",
-      "theme": "Healthcare",
-      "themeId": "health",
-      "layer": "Devices",
-      "layerStatus": "weak",
-      "layerRank": 76,
-      "layerFlags": [],
-      "tier": "lead",
-      "price": 50.44,
-      "chg": 6.05551,
-      "volume": 416694,
-      "is9M": false,
-      "dollarMove": 2.88,
-      "fromOpen": 4.495545887714925,
-      "zvr": 1.48,
-      "cr": 66,
-      "rs": 98,
-      "eps": 6,
-      "epsTip": "EPS Rating 6 — last qtr -100% · prior qtr -100% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
-      "epsAccel": false,
-      "earningsDays": 59,
-      "earningsDisplay": "~2/2/2027",
-      "adr": 7.3,
-      "off52": -14.4,
-      "sma20Pct": 2.2,
-      "ext20Adr": 0.3,
-      "isFresh": true,
-      "emaStack": false,
-      "ppCount": 2,
-      "avgDollarVol": 20063411,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%",
-        "SB$"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 49.1,
-      "alphaPts": 0,
-      "guiraoResistance": 58.94,
-      "pivotGapPct": -14.42,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": false,
-      "peadDoubleBeat": false,
-      "lastEpsSurprisePct": -3.39,
-      "lastRevenueSurprisePct": -24.16,
-      "positiveSurpriseStreak": 0,
-      "instNetChangePct": null,
-      "udv20": 0.78,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "DFTX",
-      "company": "Mind Medicine (MindMed) Inc.",
-      "theme": "Healthcare",
-      "themeId": "health",
-      "layer": "Pharma Majors",
-      "layerStatus": "lead",
-      "layerRank": 92,
-      "layerFlags": [],
-      "tier": null,
-      "price": 35.81,
-      "chg": 6.83174,
-      "volume": 2383812,
-      "is9M": false,
-      "dollarMove": 2.29,
-      "fromOpen": 6.831742243436745,
-      "zvr": 1.04,
-      "cr": 67,
-      "rs": 96,
-      "eps": 6,
-      "epsTip": "EPS Rating 6 — last qtr -100% · prior qtr -100% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
-      "epsAccel": false,
-      "earningsDays": 59,
-      "earningsDisplay": "~2/2/2027",
-      "adr": 6.2,
-      "off52": -27.9,
-      "sma20Pct": 10.9,
-      "ext20Adr": 1.77,
-      "isFresh": true,
-      "emaStack": false,
-      "ppCount": 0,
-      "avgDollarVol": 70222664,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 55.4,
-      "alphaPts": 0,
-      "guiraoResistance": 39.14,
-      "pivotGapPct": -8.51,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": false,
-      "peadDoubleBeat": false,
-      "lastEpsSurprisePct": 18.29,
-      "lastRevenueSurprisePct": null,
-      "positiveSurpriseStreak": 1,
-      "instNetChangePct": null,
-      "udv20": 1.23,
-      "insiderClusterBuy": false,
-      "shortFloat": 19.93,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": true,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "UFPT",
-      "company": "UFP Technologies, Inc.",
-      "theme": "Healthcare",
-      "themeId": "health",
-      "layer": "Devices",
-      "layerStatus": "weak",
-      "layerRank": 76,
-      "layerFlags": [],
-      "tier": null,
-      "price": 307.74,
-      "chg": 3.6057,
-      "volume": 92072,
-      "is9M": false,
-      "dollarMove": 10.71,
-      "fromOpen": 3.369050418192221,
-      "zvr": 1.21,
-      "cr": 92,
-      "rs": 81,
-      "eps": 60,
-      "epsTip": "EPS Rating 60 — last qtr +21% · prior qtr +1% · 3-yr median +15%/yr",
-      "epsAccel": false,
-      "earningsDays": 59,
-      "earningsDisplay": "~2/2/2027",
-      "adr": 4.4,
-      "off52": -10,
-      "sma20Pct": 0.7,
-      "ext20Adr": 0.17,
-      "isFresh": true,
-      "emaStack": true,
-      "ppCount": 1,
-      "avgDollarVol": 30676581,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB$"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 54.5,
-      "alphaPts": 6,
-      "guiraoResistance": 342.11,
-      "pivotGapPct": -10.05,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": false,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 15.66,
-      "lastRevenueSurprisePct": 3.32,
-      "positiveSurpriseStreak": 12,
-      "instNetChangePct": null,
-      "udv20": 0.73,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
       "ticker": "S",
       "company": "SentinelOne, Inc.",
       "theme": "Cyber",
@@ -4039,6 +3759,73 @@
       "positiveSurpriseStreak": 7,
       "instNetChangePct": null,
       "udv20": 1.93,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": true,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "ATRC",
+      "company": "AtriCure, Inc.",
+      "theme": "Healthcare",
+      "themeId": "health",
+      "layer": "Devices",
+      "layerStatus": "weak",
+      "layerRank": 76,
+      "layerFlags": [],
+      "tier": "lead",
+      "price": 66.02,
+      "chg": 23.88816,
+      "volume": 2305327,
+      "is9M": false,
+      "dollarMove": 12.73,
+      "fromOpen": 19.277326106594384,
+      "zvr": 3.85,
+      "cr": 90,
+      "rs": 96,
+      "eps": 46,
+      "epsTip": "EPS Rating 46 — last qtr +200% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
+      "epsAccel": false,
+      "earningsDays": 49,
+      "earningsDisplay": "~1/23/2027",
+      "adr": 5.1,
+      "off52": -1.8,
+      "sma20Pct": 17.4,
+      "ext20Adr": 3.41,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 2,
+      "avgDollarVol": 55184937,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 79.9,
+      "alphaPts": -2,
+      "guiraoResistance": 67.23,
+      "pivotGapPct": -1.8,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": true,
+      "peadDoubleBeat": true,
+      "lastEpsSurprisePct": 407.97,
+      "lastRevenueSurprisePct": 2.25,
+      "positiveSurpriseStreak": 7,
+      "instNetChangePct": null,
+      "udv20": 0.72,
       "insiderClusterBuy": false,
       "shortFloat": null,
       "frameworkScore": null,
@@ -4311,6 +4098,71 @@
       "positiveSurpriseStreak": 12,
       "instNetChangePct": 1.152,
       "udv20": 1.95,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "AVAH",
+      "company": "Aveanna Healthcare Holdings Inc.",
+      "theme": "Healthcare",
+      "themeId": "health",
+      "layer": "Providers + Facilities",
+      "layerStatus": "lead",
+      "layerRank": 96,
+      "layerFlags": [],
+      "tier": null,
+      "price": 12.87,
+      "chg": 5.06122,
+      "volume": 2926736,
+      "is9M": false,
+      "dollarMove": 0.62,
+      "fromOpen": 4.252733900364514,
+      "zvr": 1.68,
+      "cr": 96,
+      "rs": 89,
+      "eps": 69,
+      "epsTip": "EPS Rating 69 — last qtr +46% · prior qtr +200% · 3-yr median -100%/yr",
+      "epsAccel": false,
+      "earningsDays": 66,
+      "earningsDisplay": "~2/9/2027",
+      "adr": 4.9,
+      "off52": -12.5,
+      "sma20Pct": 7,
+      "ext20Adr": 1.42,
+      "isFresh": true,
+      "emaStack": false,
+      "ppCount": 1,
+      "avgDollarVol": 29737895,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB4%",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 75.3,
+      "alphaPts": 2,
+      "guiraoResistance": 14.55,
+      "pivotGapPct": -11.55,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": false,
+      "peadDoubleBeat": true,
+      "lastEpsSurprisePct": 11,
+      "lastRevenueSurprisePct": 2.36,
+      "positiveSurpriseStreak": 12,
+      "instNetChangePct": null,
+      "udv20": 0.69,
       "insiderClusterBuy": false,
       "shortFloat": null,
       "frameworkScore": null,
@@ -4671,7 +4523,7 @@
       "dollarMove": 4.84,
       "fromOpen": 2.8833762886598002,
       "zvr": 1.33,
-      "cr": 86,
+      "cr": 87,
       "rs": 93,
       "eps": 30,
       "epsTip": "EPS Rating 30 — last qtr +3% · prior qtr -100% · 3-yr median -8%/yr (incl. −10 for 1 down yr)",
@@ -4697,7 +4549,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 59.6,
+      "score": 59.7,
       "alphaPts": 6,
       "guiraoResistance": 132,
       "pivotGapPct": -3.23,
@@ -4776,6 +4628,71 @@
       "positiveSurpriseStreak": 3,
       "instNetChangePct": null,
       "udv20": 1.03,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "PLSE",
+      "company": "Pulse Biosciences, Inc.",
+      "theme": "Healthcare",
+      "themeId": "health",
+      "layer": "Devices",
+      "layerStatus": "weak",
+      "layerRank": 76,
+      "layerFlags": [],
+      "tier": "lead",
+      "price": 50.44,
+      "chg": 6.05551,
+      "volume": 416694,
+      "is9M": false,
+      "dollarMove": 2.88,
+      "fromOpen": 4.495545887714925,
+      "zvr": 1.48,
+      "cr": 66,
+      "rs": 98,
+      "eps": 6,
+      "epsTip": "EPS Rating 6 — last qtr -100% · prior qtr -100% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
+      "epsAccel": false,
+      "earningsDays": 59,
+      "earningsDisplay": "~2/2/2027",
+      "adr": 7.3,
+      "off52": -14.4,
+      "sma20Pct": 2.2,
+      "ext20Adr": 0.3,
+      "isFresh": true,
+      "emaStack": false,
+      "ppCount": 2,
+      "avgDollarVol": 20063411,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB4%",
+        "SB$"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 49.1,
+      "alphaPts": 0,
+      "guiraoResistance": 58.94,
+      "pivotGapPct": -14.42,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": false,
+      "peadDoubleBeat": false,
+      "lastEpsSurprisePct": -3.39,
+      "lastRevenueSurprisePct": -24.16,
+      "positiveSurpriseStreak": 0,
+      "instNetChangePct": null,
+      "udv20": 0.78,
       "insiderClusterBuy": false,
       "shortFloat": null,
       "frameworkScore": null,
@@ -5290,6 +5207,134 @@
       "udv20": 1.98,
       "insiderClusterBuy": false,
       "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "ANIP",
+      "company": "ANI Pharmaceuticals, Inc.",
+      "theme": "Healthcare",
+      "themeId": "health",
+      "layer": "Specialty Pharma",
+      "layerStatus": "lead",
+      "layerRank": 95,
+      "layerFlags": [],
+      "tier": null,
+      "price": 73.5,
+      "chg": 1.70195,
+      "volume": 476208,
+      "is9M": false,
+      "dollarMove": 1.23,
+      "fromOpen": 1.3373776368399204,
+      "zvr": 1.83,
+      "cr": 62,
+      "rs": 46,
+      "eps": 97,
+      "epsTip": "EPS Rating 97 — last qtr +195% · prior qtr +87% · 3-yr median +90%/yr (incl. −10 for 1 down yr)",
+      "epsAccel": false,
+      "earningsDays": 60,
+      "earningsDisplay": "~2/3/2027",
+      "adr": 3,
+      "off52": -16.2,
+      "sma20Pct": 4.6,
+      "ext20Adr": 1.54,
+      "isFresh": true,
+      "emaStack": false,
+      "ppCount": 0,
+      "avgDollarVol": 28444413,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB$"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 65.3,
+      "alphaPts": 6,
+      "guiraoResistance": 76,
+      "pivotGapPct": -3.29,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": false,
+      "peadDoubleBeat": true,
+      "lastEpsSurprisePct": 23.85,
+      "lastRevenueSurprisePct": 3.63,
+      "positiveSurpriseStreak": 18,
+      "instNetChangePct": null,
+      "udv20": 0.84,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "BTSG",
+      "company": "BrightSpring Health Services, Inc. Common Stock",
+      "theme": "Healthcare",
+      "themeId": "health",
+      "layer": "Telemedicine / Health IT",
+      "layerStatus": "weak",
+      "layerRank": 71,
+      "layerFlags": [],
+      "tier": "lead",
+      "price": 69.88,
+      "chg": 3.7103,
+      "volume": 2455019,
+      "is9M": false,
+      "dollarMove": 2.5,
+      "fromOpen": 3.1439114391143885,
+      "zvr": 1.21,
+      "cr": 95,
+      "rs": 91,
+      "eps": 85,
+      "epsTip": "EPS Rating 85 — last qtr +200% · prior qtr +140% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
+      "epsAccel": false,
+      "earningsDays": 53,
+      "earningsDisplay": "~1/27/2027",
+      "adr": 3.8,
+      "off52": -5.2,
+      "sma20Pct": 3,
+      "ext20Adr": 0.8,
+      "isFresh": true,
+      "emaStack": true,
+      "ppCount": 2,
+      "avgDollarVol": 163027916,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB$"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 61.1,
+      "alphaPts": 6,
+      "guiraoResistance": 73.53,
+      "pivotGapPct": -4.96,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": false,
+      "peadDoubleBeat": true,
+      "lastEpsSurprisePct": 14.21,
+      "lastRevenueSurprisePct": 8.71,
+      "positiveSurpriseStreak": 3,
+      "instNetChangePct": -2.176,
+      "udv20": 1.28,
+      "insiderClusterBuy": false,
+      "shortFloat": 12.98,
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,

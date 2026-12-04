@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-04T21:33:10.909Z",
-  "et": "2026-12-04 16:33 ET",
+  "generatedAt": "2026-12-04T21:37:59.259Z",
+  "et": "2026-12-04 16:37 ET",
   "date": "2026-12-04",
   "phase": "close",
   "mode": "Live Intraday (681 quotes from https://themepulse.vercel.app)",
@@ -127,7 +127,7 @@
       "subtitle": ">50d · RS ≥ 85 · ADR ≥ 3.5% · Fresh + EMA + ≤15% 52wH · no chases",
       "url": "https://themepulse.vercel.app/?view=brief&preset=early",
       "totalMatched": 26,
-      "quickCopy": "AMC,CBRL,INTA,RBRK,BLMN,FIGS,EXTR,DLTR",
+      "quickCopy": "AMC,CBRL,INTA,RBRK,BLMN,FIGS,EXTR,ENOV",
       "picks": [
         {
           "ticker": "AMC",
@@ -266,7 +266,7 @@
           "fromOpen": 2.4401473296500997,
           "sma20Pct": 2.86,
           "zvr": 0.75,
-          "cr": 99,
+          "cr": 100,
           "adr": 5.8,
           "off52": -8.3,
           "theme": "Consumer",
@@ -302,21 +302,21 @@
           "topHeadline": null
         },
         {
-          "ticker": "DLTR",
+          "ticker": "ENOV",
           "grade": "A",
-          "aPlusScore": 70,
-          "thrust": 0.6,
+          "aPlusScore": 71,
+          "thrust": 0.5,
           "rs": 87,
-          "eps": 67,
-          "chg": 2.97844,
-          "fromOpen": 0.539473684210523,
-          "sma20Pct": 6.73,
-          "zvr": 0.73,
-          "cr": 84,
-          "adr": 3.7,
-          "off52": -2.7,
-          "theme": "Consumer",
-          "layer": "Retail",
+          "eps": 2,
+          "chg": 3.60162,
+          "fromOpen": 3.1844802342606116,
+          "sma20Pct": 1.97,
+          "zvr": 0.56,
+          "cr": 99,
+          "adr": 4.4,
+          "off52": -11,
+          "theme": "Industrials",
+          "layer": "Machinery",
           "breakoutTypes": [],
           "isBreakout": false,
           "qualifiesZanger": false,
@@ -530,7 +530,7 @@
           "tags": [
             "2DT"
           ],
-          "topHeadline": null
+          "topHeadline": "Quanta Services, Tutor Perini Lead Infrastructure Stock Comeback After AI Sell-Off"
         }
       ]
     }
@@ -564,7 +564,7 @@
         "theme": "Internet",
         "count": 6,
         "aPlusACount": 1,
-        "avgChg": 1.88,
+        "avgChg": 1.86,
         "why": "Concentrated in Adtech (3) & Gaming (2) · Leading rotation (rank 94) · 1 breakout, avg +1.9%, 4 w/ multi-day PP accumulation."
       },
       {
@@ -579,7 +579,7 @@
         "count": 2,
         "aPlusACount": 0,
         "avgChg": 1.54,
-        "why": "Concentrated in Aerospace Aftermarket (1) & Weapons + Munitions (1) · Emerging rotation (rank 90) · avg +1.5%, 2/2 EMA-stacked."
+        "why": "Concentrated in Aerospace Aftermarket (1) & Weapons + Munitions (1) · Emerging rotation (rank 90) · avg +1.5%, 2/2 EMA-stacked · News drivers: M&A / deal activity."
       }
     ],
     "topPicks": [
@@ -723,7 +723,7 @@
         "chg": 3.20037,
         "fromOpen": 2.4401473296500997,
         "zvr": 0.75,
-        "cr": 99,
+        "cr": 100,
         "adr": 5.8,
         "off52": -8.3,
         "theme": "Consumer",
