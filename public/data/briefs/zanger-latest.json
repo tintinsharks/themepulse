@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-04-1637",
-  "generatedAt": "2026-12-04T21:37:59.259Z",
+  "id": "zanger-2026-12-04-1657",
+  "generatedAt": "2026-12-04T21:57:39.443Z",
   "stamp": {
     "date": "2026-12-04",
-    "hhmm": "1637",
-    "pretty": "2026-12-04 16:37 ET",
+    "hhmm": "1657",
+    "pretty": "2026-12-04 16:57 ET",
     "hours": 16,
-    "minutes": 37,
+    "minutes": 57,
     "day": 5
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#a78bfa"
   },
   "pipelineDate": "2026-12-04",
-  "subject": "🏁 EOD Zanger Wrap: 34 BO (S, ATRC, BAH +31) · 36 Movers | SPY -1.5% QQQ -2.6% — 16:37 ET",
+  "subject": "🏁 EOD Zanger Wrap: 34 BO (S, ATRC, BAH +31) · 36 Movers | SPY -1.5% QQQ -2.6% — 16:57 ET",
   "breakoutCount": 34,
   "moverCount": 36,
   "market": {
@@ -67,45 +67,45 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 728.27,
-        "change": 0.19,
-        "changePct": 0.03
+        "price": 727.64,
+        "change": -0.44,
+        "changePct": -0.06
       },
       {
         "name": "Nasdaq 100",
-        "price": 655.05,
-        "change": 0.64,
-        "changePct": 0.1
+        "price": 654.36,
+        "change": -0.05,
+        "changePct": -0.01
       },
       {
         "name": "Russell 2000",
-        "price": 275.89,
-        "change": 0.09,
-        "changePct": 0.03
+        "price": 275.92,
+        "change": 0.12,
+        "changePct": 0.04
       },
       {
         "name": "Dow",
-        "price": 507.46,
-        "change": -0.1,
-        "changePct": -0.02
+        "price": 507.49811,
+        "change": -0.06,
+        "changePct": -0.01
       },
       {
         "name": "Crude Oil",
-        "price": 83.04,
-        "change": -1.32,
-        "changePct": -1.56472
+        "price": 83.07,
+        "change": -1.29,
+        "changePct": -1.52916
       },
       {
         "name": "Gold",
-        "price": 3809.7,
-        "change": 38.8,
-        "changePct": 1.02893
+        "price": 3814.5,
+        "change": 43.6,
+        "changePct": 1.15622
       },
       {
         "name": "BTC/USD",
-        "price": 48344.11,
-        "change": -4417.21,
-        "changePct": -8.37206
+        "price": 47948.23,
+        "change": -4813.09,
+        "changePct": -9.12238
       }
     ],
     "vix": {
@@ -3304,74 +3304,18 @@
     ]
   },
   "headlines": {
-    "ETON": [
+    "ATRC": [
       {
-        "title": "These IBD 50 Components Are Shaking Off Weakness And Are Stocks To Watch",
+        "title": "AtriCure shares rally as Edwards Lifesciences halts ECLIPTIS rollout",
         "source": "",
-        "date": "Dec-03-26 02:06PM",
-        "url": "https://www.investors.com/stock-lists/ibd-50/stocks-to-watch-frontdoor-eton-pharma-life-time-group?mod=IBD_FV"
+        "date": "Today 11:59AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/atricure-shares-rally-edwards-lifesciences-165944923.html"
       },
       {
-        "title": "Biotech Stock Nears All-Time High As Earnings Surge 2,550%",
+        "title": "AtriCure Completes Enrollment in BoxX-NoAF Clinical Trial Evaluating Reduction of New-Onset Atrial Fibrillation Following Cardiac Surgery",
         "source": "",
-        "date": "12:50PM",
-        "url": "https://www.investors.com/research/biotech-stock-eton-pharmaceuticals-eton?mod=IBD_FV"
-      }
-    ],
-    "S": [
-      {
-        "title": "SentinelOne earnings analysis: questions answered and next catalysts",
-        "source": "",
-        "date": "Today 03:49PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/sentinelone-earnings-analysis-questions-answered-204901069.html"
-      },
-      {
-        "title": "Earnings Calendar Spotlight On SailPoint As Security Software Stocks Shine",
-        "source": "",
-        "date": "12:57PM",
-        "url": "https://www.investors.com/research/earnings-preview/broadcom-stock-ciena-freefall-fiscal-q4-earnings-adobe-ciena?mod=IBD_FV"
-      },
-      {
-        "title": "SentinelOne jumps 16% after earnings beat and raised outlook",
-        "source": "",
-        "date": "11:49AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/sentinelone-jumps-16-earnings-beat-164900818.html"
-      }
-    ],
-    "TPC": [
-      {
-        "title": "Quanta Services, Tutor Perini Lead Infrastructure Stock Comeback After AI Sell-Off",
-        "source": "",
-        "date": "Today 03:45PM",
-        "url": "https://www.investors.com/news/quanta-services-tutor-perini-sky-harbour-api-group-ai-data-centers?mod=IBD_FV"
-      }
-    ],
-    "AMC": [
-      {
-        "title": "Fight over tokenized stocks heats up as AMC asks SEC to require opt-in process",
-        "source": "",
-        "date": "Dec-02-26 12:20PM",
-        "url": "https://finance.yahoo.com/markets/crypto/articles/fight-over-tokenized-stocks-heats-172012490.html"
-      },
-      {
-        "title": "Airtel Mobile Commerce leads Panmure Liberums FTSE reshuffle forecast",
-        "source": "",
-        "date": "Nov-30-26 07:30AM",
-        "url": "https://finance.yahoo.com/markets/world-indices/articles/airtel-mobile-commerce-leads-panmure-123000913.html"
-      },
-      {
-        "title": "Third Places Are So Back",
-        "source": "",
-        "date": "Nov-27-26 12:01AM",
-        "url": "https://finance.yahoo.com/media-advertising/articles/third-places-back-050100647.html"
-      }
-    ],
-    "INTA": [
-      {
-        "title": "Intapp to participate in upcoming investor conference",
-        "source": "",
-        "date": "Nov-24-26 08:00AM",
-        "url": "/news/426872/intapp-to-participate-in-upcoming-investor-conference"
+        "date": "Nov-23-26 08:00AM",
+        "url": "https://www.businesswire.com/news/home/20261123128590/en/"
       }
     ],
     "BAH": [
@@ -3380,6 +3324,14 @@
         "source": "",
         "date": "Today 02:25PM",
         "url": "https://finance.yahoo.com/technology/articles/crowdstrike-palo-alto-networks-benefit-192500245.html"
+      }
+    ],
+    "AVAH": [
+      {
+        "title": "Aveanna to Participate at the BofA Securities Home Care Conference",
+        "source": "",
+        "date": "Nov-24-26 07:30AM",
+        "url": "/news/426673/aveanna-to-participate-at-the-bofa-securities-home-care-conference"
       }
     ],
     "IOT": [
@@ -3402,26 +3354,34 @@
         "url": "https://finance.yahoo.com/markets/stocks/articles/samsara-stock-rises-results-beat-222438627.html"
       }
     ],
-    "ATRC": [
+    "INTA": [
       {
-        "title": "AtriCure shares rally as Edwards Lifesciences halts ECLIPTIS rollout",
+        "title": "Intapp to participate in upcoming investor conference",
         "source": "",
-        "date": "Today 11:59AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/atricure-shares-rally-edwards-lifesciences-165944923.html"
-      },
-      {
-        "title": "AtriCure Completes Enrollment in BoxX-NoAF Clinical Trial Evaluating Reduction of New-Onset Atrial Fibrillation Following Cardiac Surgery",
-        "source": "",
-        "date": "Nov-23-26 08:00AM",
-        "url": "https://www.businesswire.com/news/home/20261123128590/en/"
+        "date": "Nov-24-26 08:00AM",
+        "url": "/news/426872/intapp-to-participate-in-upcoming-investor-conference"
       }
     ],
-    "AVAH": [
+    "LOAR": [
       {
-        "title": "Aveanna to Participate at the BofA Securities Home Care Conference",
+        "title": "Tenax to Sue Air Industries Over Attempt to Stop Merger, Seeks Over $20M in Damages",
         "source": "",
-        "date": "Nov-24-26 07:30AM",
-        "url": "/news/426673/aveanna-to-participate-at-the-bofa-securities-home-care-conference"
+        "date": "Dec-02-26 02:18PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/tenax-sue-air-industries-over-191811019.html"
+      }
+    ],
+    "ETON": [
+      {
+        "title": "These IBD 50 Components Are Shaking Off Weakness And Are Stocks To Watch",
+        "source": "",
+        "date": "Dec-03-26 02:06PM",
+        "url": "https://www.investors.com/stock-lists/ibd-50/stocks-to-watch-frontdoor-eton-pharma-life-time-group?mod=IBD_FV"
+      },
+      {
+        "title": "Biotech Stock Nears All-Time High As Earnings Surge 2,550%",
+        "source": "",
+        "date": "12:50PM",
+        "url": "https://www.investors.com/research/biotech-stock-eton-pharmaceuticals-eton?mod=IBD_FV"
       }
     ],
     "RGR": [
@@ -3452,12 +3412,58 @@
         "url": "https://www.marketwatch.com/data-news/fortinet-inc-stock-outperforms-competitors-on-strong-trading-day-227e8051-4f356b7488be?mod=mw_FV"
       }
     ],
-    "LOAR": [
+    "S": [
       {
-        "title": "Tenax to Sue Air Industries Over Attempt to Stop Merger, Seeks Over $20M in Damages",
+        "title": "SentinelOne earnings analysis: questions answered and next catalysts",
         "source": "",
-        "date": "Dec-02-26 02:18PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/tenax-sue-air-industries-over-191811019.html"
+        "date": "Today 03:49PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/sentinelone-earnings-analysis-questions-answered-204901069.html"
+      },
+      {
+        "title": "Earnings Calendar Spotlight On SailPoint As Security Software Stocks Shine",
+        "source": "",
+        "date": "12:57PM",
+        "url": "https://www.investors.com/research/earnings-preview/broadcom-stock-ciena-freefall-fiscal-q4-earnings-adobe-ciena?mod=IBD_FV"
+      },
+      {
+        "title": "SentinelOne jumps 16% after earnings beat and raised outlook",
+        "source": "",
+        "date": "11:49AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/sentinelone-jumps-16-earnings-beat-164900818.html"
+      }
+    ],
+    "CALY": [
+      {
+        "title": "Bear of the Day: YETI (YETI)",
+        "source": "",
+        "date": "Dec-01-26 05:30AM",
+        "url": "/news/428346/bear-of-the-day-yeti-yeti"
+      },
+      {
+        "title": "The Dealmaking 3:  Nike-Chicago Marathon Deal, LaLiga-Verizon, Trackman at Sawgrass",
+        "source": "",
+        "date": "Nov-30-26 05:33PM",
+        "url": "https://finance.yahoo.com/media-advertising/articles/dealmaking-3-nike-chicago-marathon-223343624.html"
+      }
+    ],
+    "AMC": [
+      {
+        "title": "Fight over tokenized stocks heats up as AMC asks SEC to require opt-in process",
+        "source": "",
+        "date": "Dec-02-26 12:20PM",
+        "url": "https://finance.yahoo.com/markets/crypto/articles/fight-over-tokenized-stocks-heats-172012490.html"
+      },
+      {
+        "title": "Airtel Mobile Commerce leads Panmure Liberums FTSE reshuffle forecast",
+        "source": "",
+        "date": "Nov-30-26 07:30AM",
+        "url": "https://finance.yahoo.com/markets/world-indices/articles/airtel-mobile-commerce-leads-panmure-123000913.html"
+      },
+      {
+        "title": "Third Places Are So Back",
+        "source": "",
+        "date": "Nov-27-26 12:01AM",
+        "url": "https://finance.yahoo.com/media-advertising/articles/third-places-back-050100647.html"
       }
     ],
     "CBRL": [
@@ -3480,18 +3486,12 @@
         "url": "https://finance.yahoo.com/markets/stocks/articles/cracker-barrel-fiscal-q1-earnings-161614784.html"
       }
     ],
-    "CALY": [
+    "TPC": [
       {
-        "title": "Bear of the Day: YETI (YETI)",
+        "title": "Quanta Services, Tutor Perini Lead Infrastructure Stock Comeback After AI Sell-Off",
         "source": "",
-        "date": "Dec-01-26 05:30AM",
-        "url": "/news/428346/bear-of-the-day-yeti-yeti"
-      },
-      {
-        "title": "The Dealmaking 3:  Nike-Chicago Marathon Deal, LaLiga-Verizon, Trackman at Sawgrass",
-        "source": "",
-        "date": "Nov-30-26 05:33PM",
-        "url": "https://finance.yahoo.com/media-advertising/articles/dealmaking-3-nike-chicago-marathon-223343624.html"
+        "date": "Today 03:45PM",
+        "url": "https://www.investors.com/news/quanta-services-tutor-perini-sky-harbour-api-group-ai-data-centers?mod=IBD_FV"
       }
     ]
   },
