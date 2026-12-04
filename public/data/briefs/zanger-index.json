@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-04-1621.json",
+  "latest": "zanger-2026-12-04-1633.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-04-1633",
+      "file": "zanger-2026-12-04-1633.json",
+      "date": "2026-12-04",
+      "et": "2026-12-04 16:33 ET",
+      "phase": "close",
+      "label": "2026-12-04 16:33 ET · CLOSING BELL WRAP",
+      "subject": "🏁 EOD Zanger Wrap: 34 BO (5 NEW) (ATRC, AVAH, PLSE +31) · 36 Movers | SPY -1.5% QQQ -2.6% — 16:33 ET",
+      "breakoutCount": 34,
+      "moverCount": 36,
+      "decision": "NO",
+      "score": 38
+    },
     {
       "id": "zanger-2026-12-04-1621",
       "file": "zanger-2026-12-04-1621.json",
@@ -191,19 +204,6 @@
       "phase": "midday",
       "label": "2026-12-03 00:12 ET · INTRADAY UPDATE",
       "subject": "🔥 Zanger: 63 BO (CDNA, AMRX, WEX +60) · 65 Movers | SPY -0.0% QQQ -0.6% — 00:12 ET",
-      "breakoutCount": 63,
-      "moverCount": 65,
-      "decision": "CAUTION",
-      "score": 68
-    },
-    {
-      "id": "zanger-2026-12-02-1929",
-      "file": "zanger-2026-12-02-1929.json",
-      "date": "2026-12-02",
-      "et": "2026-12-02 19:29 ET",
-      "phase": "midday",
-      "label": "2026-12-02 19:29 ET · INTRADAY UPDATE",
-      "subject": "🔥 Zanger: 63 BO (50 NEW) (CDNA, AMRX, WEX +60) · 65 Movers | SPY -0.0% QQQ -0.6% — 19:29 ET",
       "breakoutCount": 63,
       "moverCount": 65,
       "decision": "CAUTION",
