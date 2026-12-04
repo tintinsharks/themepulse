@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-04-0941.json",
+  "latest": "zanger-2026-12-04-1036.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-04-1036",
+      "file": "zanger-2026-12-04-1036.json",
+      "date": "2026-12-04",
+      "et": "2026-12-04 10:36 ET",
+      "phase": "open",
+      "label": "2026-12-04 10:36 ET · OPENING RANGE SCAN",
+      "subject": "🔔 Open Zanger: 40 BO (22 NEW) (BHC, ETON, EW +37) · 45 Movers | SPY -1.2% QQQ -2.5% — 10:36 ET",
+      "breakoutCount": 40,
+      "moverCount": 45,
+      "decision": "NO",
+      "score": 55
+    },
     {
       "id": "zanger-2026-12-04-0941",
       "file": "zanger-2026-12-04-0941.json",
@@ -191,19 +204,6 @@
       "phase": "midday",
       "label": "2026-12-01 21:23 ET · INTRADAY UPDATE",
       "subject": "🔥 Zanger: 62 BO (AMPL, PCOR, KNTK +59) · 67 Movers | SPY +0.8% QQQ +1.8% — 21:23 ET",
-      "breakoutCount": 62,
-      "moverCount": 67,
-      "decision": "CAUTION",
-      "score": 64
-    },
-    {
-      "id": "zanger-2026-12-01-2113",
-      "file": "zanger-2026-12-01-2113.json",
-      "date": "2026-12-01",
-      "et": "2026-12-01 21:13 ET",
-      "phase": "midday",
-      "label": "2026-12-01 21:13 ET · INTRADAY UPDATE",
-      "subject": "🔥 Zanger: 62 BO (AMPL, PCOR, KNTK +59) · 67 Movers | SPY +0.8% QQQ +1.8% — 21:13 ET",
       "breakoutCount": 62,
       "moverCount": 67,
       "decision": "CAUTION",
