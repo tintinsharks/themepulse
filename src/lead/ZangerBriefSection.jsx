@@ -914,7 +914,7 @@ export default function ZangerBriefSection({
       }
       if (onlyEmaStack && !(r.emaStack ?? Boolean(stockMap?.[r.ticker]?.ema_stack))) return false;
       if (onlyEarly && !isRowEarlyWakeup(r)) return false;
-      if (onlyPullback && !isRowPullback50(r, stockMap)) return false;
+      if (onlyPullback && !isRowPullback50(r, stockMap, tickerLayer)) return false;
       if (only2dt && !isRow2dt(r, stockMap)) return false;
       if (only8w && !isRow8w(r, stockMap)) return false;
       if (onlyVsSpy && !isRowVsSpy(r, spyChg)) return false;
@@ -1397,7 +1397,7 @@ export default function ZangerBriefSection({
     if (onlyFresh && !isRowFresh(r)) return false;
     if (onlyEmaStack && !isRowEmaStack(r)) return false;
     if (onlyEarly && !isRowEarlyWakeup(r)) return false;
-    if (onlyPullback && !isRowPullback50(r, stockMap)) return false;
+    if (onlyPullback && !isRowPullback50(r, stockMap, tickerLayer)) return false;
     if (only2dt && !isRow2dt(r, stockMap)) return false;
     if (only8w && !isRow8w(r, stockMap)) return false;
     if (onlyVsSpy && !isRowVsSpy(r, spyChg)) return false;
@@ -1430,7 +1430,7 @@ export default function ZangerBriefSection({
   const countFresh = tabBaseRows.filter(isRowFresh).length;
   const countEmaStack = tabBaseRows.filter(isRowEmaStack).length;
   const countEarly = tabBaseRows.filter(isRowEarlyWakeup).length;
-  const countPullback = tabBaseRows.filter((r) => isRowPullback50(r, stockMap)).length;
+  const countPullback = tabBaseRows.filter((r) => isRowPullback50(r, stockMap, tickerLayer)).length;
   const count2dt = tabBaseRows.filter((r) => isRow2dt(r, stockMap)).length;
   const count8w = tabBaseRows.filter((r) => isRow8w(r, stockMap)).length;
   const countVsSpy = tabBaseRows.filter((r) => isRowVsSpy(r, spyChg)).length;
@@ -2023,7 +2023,7 @@ export default function ZangerBriefSection({
             <button
               type="button"
               onClick={() => applyGotoPreset(PULLBACK_PRESET)}
-              title="[First Hour] 50d/8w Pullback Leaders: >50d Leaders · RS ≥ 85 · ADR ≥ 3.5% · ≥$20M · No Health · Near/below 20d SMA (−12%..+1%, ≤22% off 52wH, dry vol) · sorted by RS"
+              title="[First Hour] 50d/8w Pullback Leaders: >50d Leaders · RS ≥ 85 · ADR ≥ 3.5% · ≥$20M · No Health · Near/below 20d SMA (−12%..+1%, ≤22% off 52wH, dry vol) · excludes rolling-over ROC² layers (≤ −15) · sorted by RS"
               style={{
                 display: "inline-flex",
                 alignItems: "center",

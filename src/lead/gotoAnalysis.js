@@ -3,6 +3,7 @@
 // and the React Brief UI (src/lead/Brief.jsx & ZangerBriefSection.jsx).
 
 import {
+  computeDruckenmillerRoc2,
   isHealthcareItem,
   scoreAPlusSetup,
   stockThrust,
@@ -203,9 +204,17 @@ export function isRowEarlyWakeup(r) {
   return movingUp && (chg == null || chg >= -1.0);
 }
 
+// Druckenmiller ROC² rollover guardrail: flags layers accelerating down / rolling over (<= -15)
+// so pullback buyers avoid catching falling knives in deteriorating groups.
+export function isLayerRoc2Rollover(layer) {
+  const d2 = computeDruckenmillerRoc2(layer);
+  return Boolean(d2 && d2.roc2 <= -15 && (d2.regime === "rollover" || d2.regime === "falling"));
+}
+
 // Elite 50d/8w pullback leader: above 50d SMA, price >= $5, resting near/below 20d SMA
-// going into the session (-12%..+1.0%), within 22% of 52wH, and dry pullback volume (<= 1.05x).
-export function isRowPullback50(r, stockMap) {
+// going into the session (-12%..+1.0%), within 22% of 52wH, dry pullback volume (<= 1.05x),
+// and NOT inside a rolling-over / accelerating-down ROC² layer (<= -15).
+export function isRowPullback50(r, stockMap, tickerLayer = null) {
   if (!r) return false;
   const s = stockMap?.[r.ticker] || null;
   const px = r.price ?? s?.close ?? 0;
@@ -221,6 +230,8 @@ export function isRowPullback50(r, stockMap) {
   if (off52 != null && off52 < -22) return false;
   const pbVol = s?.pullback_vol_ratio;
   if (typeof pbVol === "number" && Number.isFinite(pbVol) && pbVol > 1.05) return false;
+  const layerObj = tickerLayer?.[r.ticker] || null;
+  if (layerObj && isLayerRoc2Rollover(layerObj)) return false;
   return true;
 }
 
@@ -370,7 +381,7 @@ export function filterGoToCandidates(allScored = [], { preset = DEFAULT_GOTO_PRE
     }
     if (p.onlyEmaStack && !(r.emaStack ?? Boolean(s?.ema_stack))) return false;
     if (p.onlyEarly && !isRowEarlyWakeup(r)) return false;
-    if (p.onlyPullback && !isRowPullback50(r, stockMap)) return false;
+    if (p.onlyPullback && !isRowPullback50(r, stockMap, tickerLayer)) return false;
     if (p.only2dt && !isRow2dt(r, stockMap)) return false;
     if (p.only8w && !isRow8w(r, stockMap)) return false;
     if (p.onlyPp && (r.ppCount ?? s?.pp_count_30d ?? 0) < 2) return false;
@@ -779,7 +790,7 @@ export function buildPresetScreensDigest({
     key: "pullback",
     presetParam: "pullback",
     title: "Pullback (50d/8w Leaders)",
-    subtitle: ">50d · RS ≥ 85 · ADR ≥ 3.5% · 20d −12%..+1% · dry vol",
+    subtitle: ">50d · RS ≥ 85 · ADR ≥ 3.5% · 20d −12%..+1% · dry vol · non-rollover ROC²",
     accent: "#ea580c",
     preset: PULLBACK_PRESET,
     sortBy: byRsThenGrade,

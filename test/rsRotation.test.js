@@ -18,6 +18,8 @@ import {
   resolveExcludedThemes,
   filterGoToCandidates,
   buildGoToBriefingAnalysis,
+  isRowPullback50,
+  isLayerRoc2Rollover,
 } from "../src/lead/gotoAnalysis.js";
 
 const SAT = new Date("2026-11-21T18:00:00Z");
@@ -314,4 +316,21 @@ test("computeLiveLayerHeat detects broad live intraday surges and resists 1-stoc
   const fluke = res.byKey.get("biotech|Fluke");
   assert.equal(fluke.isSurging, false);
   assert.equal(fluke.pctGreen, 25);
+});
+
+test("isRowPullback50 excludes rolling-over ROC² layers (<= -15) while keeping healthy pullbacks", () => {
+  const stockMap = {
+    RGR: { close: 45, above_50ma: true, sma20_pct: -0.2, off_52w_high: -6, pullback_vol_ratio: 0.85 },
+    ASO: { close: 55, above_50ma: true, sma20_pct: -1.1, off_52w_high: -9, pullback_vol_ratio: 0.90 },
+  };
+  const tickerLayer = {
+    // Healthy Defense layer: w2 64 -> w1 66 (+2) -> now 73 (+7) => ROC² = +5 (accel)
+    RGR: { now: 73, w1: 66, w2: 64 },
+    // Rolling-over Retail layer: w2 82 -> w1 86 (+4) -> now 64 (-22) => ROC² = -26 (rollover)
+    ASO: { now: 64, w1: 86, w2: 82 },
+  };
+  assert.equal(isLayerRoc2Rollover(tickerLayer.RGR), false);
+  assert.equal(isLayerRoc2Rollover(tickerLayer.ASO), true);
+  assert.equal(isRowPullback50({ ticker: "RGR", price: 45 }, stockMap, tickerLayer), true);
+  assert.equal(isRowPullback50({ ticker: "ASO", price: 55 }, stockMap, tickerLayer), false);
 });

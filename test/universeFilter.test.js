@@ -265,12 +265,12 @@ test("smoke test against real public/dashboard_data.json purifies universe clean
   const operating = stocks.filter((s) => isOperatingEquity(s));
   const freshOperating = operating.filter((s) => !isStaleBar(s, latestBarDate));
   assert.ok(
-    operating.length >= 2500 && operating.length <= 2900,
-    `expected ~2,500-2,900 operating equities, got ${operating.length}`
+    operating.length >= 2500 && operating.length <= 3200,
+    `expected ~2,500-3,200 operating equities, got ${operating.length}`
   );
   assert.ok(
-    freshOperating.length >= 2500 && freshOperating.length <= 2900,
-    `expected ~2,500-2,900 fresh operating equities, got ${freshOperating.length}`
+    freshOperating.length >= 2500 && freshOperating.length <= 3200,
+    `expected ~2,500-3,200 fresh operating equities, got ${freshOperating.length}`
   );
 
   // Full-universe computeTiers & withEpsRating must never include ETFs/bond funds

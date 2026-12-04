@@ -5,11 +5,14 @@ on:
     branches: [main]
     paths:
       - "public/dashboard_data.json"
+      - "public/data/briefs/brief-*-am.json"
+      - "public/data/briefs/brief-*-intraday-*.json"
+      - "public/data/briefs/brief-*-pm.json"
   schedule:
     # Off-peak UTC minutes (:07 and :33, never congested :00/:30) as a cloud backup
     # covering 7:05, 8:30, 10:00, 11:00, 12:30 America/Los_Angeles across both PST & PDT.
-    # For 100% exact-to-the-minute firing, trigger workflow_dispatch from cron-job.org;
-    # the 35-min dedup guard prevents duplicate emails if both fire for the same window.
+    # Primary delivery piggybacks on instant push triggers from intraday brief & pipeline commits;
+    # the 40-min dedup guard prevents duplicate emails if multiple triggers fire near each other.
     - cron: "7 14,15,17,18,19 * * 1-5"
     - cron: "33 15,16,19,20 * * 1-5"
   workflow_dispatch:
@@ -89,11 +92,12 @@ jobs:
             const skipped = meta.reason === "weekend" || meta.reason === "us_market_holiday" || meta.reason === "outside_market_hours";
             const etNow = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
             const etMins = etNow.getHours() * 60 + etNow.getMinutes();
-            const inEmailWindow = !skipped && etMins >= 7 * 60 && etMins <= 18 * 60;
+            const isWeekday = etNow.getDay() >= 1 && etNow.getDay() <= 5;
+            const inEmailWindow = !skipped && isWeekday && etMins >= 8 * 60 && etMins <= 19 * 60;
             let recentEmail = false;
             try {
               const lastTs = Number(fs.readFileSync("reports/state/last-email-ts.txt", "utf8").trim());
-              if (Number.isFinite(lastTs) && Date.now() - lastTs < 35 * 60 * 1000) recentEmail = true;
+              if (Number.isFinite(lastTs) && Date.now() - lastTs < 40 * 60 * 1000) recentEmail = true;
             } catch {}
             fs.appendFileSync(out, `published=${skipped ? "false" : "true"}\n`);
             fs.appendFileSync(out, `should_send=${meta.shouldSend ? "true" : "false"}\n`);
@@ -125,7 +129,7 @@ jobs:
         id: mail
         if: >-
           steps.scan.outputs.published == 'true' && (
-            (github.event_name == 'schedule' && steps.scan.outputs.should_send == 'true' && steps.scan.outputs.in_email_window == 'true' && steps.scan.outputs.recent_email != 'true') ||
+            ((github.event_name == 'push' || github.event_name == 'schedule') && steps.scan.outputs.should_send == 'true' && steps.scan.outputs.in_email_window == 'true' && steps.scan.outputs.recent_email != 'true') ||
             (github.event_name == 'workflow_dispatch' && inputs.send_email == true)
           )
         uses: dawidd6/action-send-mail@v3
