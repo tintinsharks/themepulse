@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-04-1536.json",
+  "latest": "zanger-2026-12-04-1621.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-04-1621",
+      "file": "zanger-2026-12-04-1621.json",
+      "date": "2026-12-04",
+      "et": "2026-12-04 16:21 ET",
+      "phase": "close",
+      "label": "2026-12-04 16:21 ET · CLOSING BELL WRAP",
+      "subject": "🏁 EOD Zanger Wrap: 30 BO (4 NEW) (TKO, SPHR, ANIP +27) · 32 Movers | SPY -1.5% QQQ -2.6% — 16:21 ET",
+      "breakoutCount": 30,
+      "moverCount": 32,
+      "decision": "NO",
+      "score": 49
+    },
     {
       "id": "zanger-2026-12-04-1536",
       "file": "zanger-2026-12-04-1536.json",
@@ -195,19 +208,6 @@
       "moverCount": 65,
       "decision": "CAUTION",
       "score": 68
-    },
-    {
-      "id": "zanger-2026-12-02-0705",
-      "file": "zanger-2026-12-02-0705.json",
-      "date": "2026-12-02",
-      "et": "2026-12-02 07:05 ET",
-      "phase": "midday",
-      "label": "2026-12-02 07:05 ET · INTRADAY UPDATE",
-      "subject": "🔥 Zanger: 65 BO (AMPL, VSTS, PCOR +62) · 70 Movers | SPY +0.8% QQQ +1.8% — 07:05 ET",
-      "breakoutCount": 65,
-      "moverCount": 70,
-      "decision": "CAUTION",
-      "score": 61
     }
   ]
 }
