@@ -1,0 +1,605 @@
+{
+  "id": "brief-2026-12-04-am",
+  "date": "2026-12-04",
+  "session": "am",
+  "label": "Premarket Brief — Fri, Dec 4, 2026",
+  "headline": "OpenAI Q4 Revenue Miss & -6K Jobs Print Trigger Sharp AI-to-Software/Retail Rotation; DOCU (+11.3%), ULTA (+2.6%), GEN (+1.6%) Lead",
+  "regime": {
+    "status": "Uptrend Under Pressure — Sharp Tech-to-Value & Software Rotation",
+    "exposure": "50%-65%",
+    "postureNote": "QQQ (-1.86%) is gapping 0.52% below its $663.10 200-day SMA on the WSJ OpenAI Q4 revenue miss and Nvidia scrutiny, while IWM (+0.13%) is green and SPY (-0.60%) tests its $733.34 200-day SMA. Trim/tighten AI hardware stops at the open and rotate fresh capital selectively into relative-strength Software, Cybersecurity, Biotech, and Retail breakouts.",
+    "indexes": [
+      {
+        "symbol": "SPY",
+        "price": 734.77,
+        "chgPct": -0.6,
+        "vs21d": "Below",
+        "vs50d": "Below",
+        "vs200d": "+0.19% ($733.34)",
+        "note": "Testing 200d SMA support at the open"
+      },
+      {
+        "symbol": "QQQ",
+        "price": 659.68,
+        "chgPct": -1.86,
+        "vs21d": "Below",
+        "vs50d": "Below",
+        "vs200d": "-0.52% ($663.10)",
+        "note": "Gapping below 200d SMA on NVDA/AI drag"
+      },
+      {
+        "symbol": "IWM",
+        "price": 277.07,
+        "chgPct": 0.13,
+        "vs21d": "Above",
+        "vs50d": "Above",
+        "vs200d": "Above",
+        "note": "Green; +199 bps RS vs QQQ on falling yields"
+      }
+    ],
+    "breadth": {
+      "leadingLayers": 10,
+      "breakingDownLayers": 7,
+      "ratio": "1.43:1",
+      "summary": "Breadth narrows to 10 Leading vs 7 Breaking Down as AI Hardware/Semis gap lower while Cybersecurity, Enterprise Software, Biotech, and Value Retail hold firm."
+    }
+  },
+  "macroTape": [
+    {
+      "metric": "VIX",
+      "value": "20.48",
+      "change": "+10.94% (+2.02 pts)",
+      "impact": "Elevated above 20 (opened 21.49 vs 18.46); widen intraday noise buffers and avoid chasing opening gaps."
+    },
+    {
+      "metric": "US 10Y Yield",
+      "value": "5.04%-5.05%",
+      "change": "-4.4 bps (vs 5.09%)",
+      "impact": "Easing off highs after -6K NFP & -78K prior revisions; Dec 9 FOMC hike odds eased to ~88% (from 94%), supporting IWM & Software."
+    },
+    {
+      "metric": "WTI Crude",
+      "value": "$82.27",
+      "change": "-2.47%",
+      "impact": "Pulling back on softer labor data; headwind for Energy/O&G, tailwind for Retail & Consumer margins."
+    },
+    {
+      "metric": "DXY",
+      "value": "104.82",
+      "change": "-0.20%",
+      "impact": "Modest dollar dip eases multinationals and supports Biotech/Healthcare & Software."
+    }
+  ],
+  "breakouts": [
+    {
+      "ticker": "DOCU",
+      "types": [
+        "QMAG",
+        "SB4%",
+        "ZANGER"
+      ],
+      "price": 85.37,
+      "chgPct": 11.27,
+      "zvr": "High (PM)",
+      "thrust": 98,
+      "cr": "92%",
+      "rs": 91,
+      "layer": "Enterprise Software",
+      "note": "Q3 rev $896.9M (+9.6%), FCF $330.7M (37% margin), IAM 17.4% ARR & FY27 raise; testing $85.90 52W high."
+    },
+    {
+      "ticker": "ULTA",
+      "types": [
+        "ZANGER",
+        "SB$"
+      ],
+      "price": 652.89,
+      "chgPct": 2.58,
+      "zvr": "High (PM)",
+      "thrust": 88,
+      "cr": "85%",
+      "rs": 86,
+      "layer": "Specialty Retail",
+      "note": "Clearing $649.00 handle pivot on Q3 sales $3.08B (+7.8%), comps +5.8%, EPS $5.90 (+14.8%) & FY26 raise."
+    },
+    {
+      "ticker": "GEN",
+      "types": [
+        "ZANGER",
+        "SB$"
+      ],
+      "price": 31.81,
+      "chgPct": 1.56,
+      "zvr": "1.6x",
+      "thrust": 82,
+      "cr": "88%",
+      "rs": 87,
+      "layer": "Cybersecurity",
+      "note": "Breaking out +1.24% above $31.42 flat-base pivot (high $31.90) on 10D target date (+8.98% vs $29.19 entry)."
+    },
+    {
+      "ticker": "AMGN",
+      "types": [
+        "ZANGER",
+        "SB$"
+      ],
+      "price": 484.54,
+      "chgPct": 1.47,
+      "zvr": "1.5x",
+      "thrust": 80,
+      "cr": "84%",
+      "rs": 89,
+      "layer": "Biotech / Large-Cap Pharma",
+      "note": "Actionable +2.01% above $475.00 flat-base pivot; approaching $485.99 52W high."
+    },
+    {
+      "ticker": "KR",
+      "types": [
+        "ZANGER",
+        "SB$"
+      ],
+      "price": 68.59,
+      "chgPct": 1.22,
+      "zvr": "1.8x",
+      "thrust": 77,
+      "cr": "86%",
+      "rs": 84,
+      "layer": "Defensive Retail",
+      "note": "Extending Dec 3 Shakeout-Plus-3 breakout; +2.07% above $67.20 pivot."
+    },
+    {
+      "ticker": "IOT",
+      "types": [
+        "QMAG",
+        "SB$"
+      ],
+      "price": 42.3,
+      "chgPct": 1.15,
+      "zvr": "High (PM)",
+      "thrust": 75,
+      "cr": "79%",
+      "rs": 85,
+      "layer": "Industrial IoT / Software",
+      "note": "Green vs QQQ -1.86% on Q3 rev $541.2M (+30%), ARR $2.263B (+30%), EPS $0.24 beat & FY27 raise."
+    },
+    {
+      "ticker": "DG",
+      "types": [
+        "SB$"
+      ],
+      "price": 135.42,
+      "chgPct": 1.02,
+      "zvr": "1.7x",
+      "thrust": 72,
+      "cr": "91%",
+      "rs": 81,
+      "layer": "Discount Retail",
+      "note": "Follow-through after Dec 3 +5.77% reversal off the open."
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "CBRS",
+      "price": 116.26,
+      "chgPct": -9.19,
+      "alert": "STOP WATCH",
+      "note": "Row 45 ($122.29 entry): Slicing below $117.80 stop (-4.93% vs entry) on OpenAI/AI selloff; honor stop if no 15-min reclaim."
+    },
+    {
+      "list": "PORT",
+      "ticker": "COHR",
+      "price": 247.4,
+      "chgPct": -8.46,
+      "alert": "STOP WATCH",
+      "note": "Row 31 ($242.64 entry): Testing just above $245.10 secondary stop (+1.96% vs entry); protect breakeven."
+    },
+    {
+      "list": "PORT",
+      "ticker": "CLS",
+      "price": 217,
+      "chgPct": -5.7,
+      "alert": "STOP WATCH",
+      "note": "Row 39: Testing $217.08 stop level on AI hardware gap-down; monitor first 15-min low."
+    },
+    {
+      "list": "PORT",
+      "ticker": "MU",
+      "price": 721,
+      "chgPct": -5.27,
+      "alert": "PIVOT TEST",
+      "note": "Row 30 ($646.95 entry, +11.45%): Testing -0.55% below $725.00 HTF pivot; hold cushion, trim if 10d breaks."
+    },
+    {
+      "list": "PORT",
+      "ticker": "SNDK",
+      "price": 96.74,
+      "chgPct": -4.33,
+      "alert": "PIVOT TEST",
+      "note": "Row 32 ($89.83 entry, +7.69%): Reversing off $107.23 AH peak to test $96.50 secondary pivot."
+    },
+    {
+      "list": "PORT",
+      "ticker": "VRT",
+      "price": 196,
+      "chgPct": -4.64,
+      "alert": "PIVOT TEST",
+      "note": "Row 37: Testing -1.01% below $198.00 pivot; watch for reclaim above $198."
+    },
+    {
+      "list": "PORT",
+      "ticker": "ANET",
+      "price": 195,
+      "chgPct": -3.06,
+      "alert": "PIVOT TEST",
+      "note": "Row 36: Pulling back to test $192.50 flat-base pivot (+1.30% above pivot)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "AVGO",
+      "price": 327.99,
+      "chgPct": -4.68,
+      "alert": "EARNINGS DEC 9",
+      "note": "Row 33 ($324.30 entry, +1.14%): Holding above entry; +/-8.6% implied move Dec 9 AMC."
+    },
+    {
+      "list": "PORT",
+      "ticker": "GEN",
+      "price": 31.81,
+      "chgPct": 1.56,
+      "alert": "10D TARGET / BREAKOUT",
+      "note": "Row 6 ($29.19 entry, +8.98%): Breaking out above $31.42 pivot on 10D target date."
+    },
+    {
+      "list": "PORT",
+      "ticker": "OKTA",
+      "price": 230.5,
+      "chgPct": -0.72,
+      "alert": "10D TARGET / LEADER",
+      "note": "Row 7 ($191.46 entry, +20.39%): Holding tight vs QQQ -1.86% on 10D target date."
+    },
+    {
+      "list": "PORT",
+      "ticker": "CDNA",
+      "price": 84.11,
+      "chgPct": -0.71,
+      "alert": "10D TARGET / LEADER",
+      "note": "Row 4 ($70.00 entry, +20.16%): Holding above $83.50 10d EMA on 10D target date."
+    },
+    {
+      "list": "PORT",
+      "ticker": "TGTX",
+      "price": 70.82,
+      "chgPct": 0.48,
+      "alert": "10D TARGET / GREEN",
+      "note": "Row 3 ($63.34 entry, +11.81%): Green premarket on 10D target date."
+    },
+    {
+      "list": "PORT",
+      "ticker": "CRWD",
+      "price": 270.22,
+      "chgPct": -0.52,
+      "alert": "HOLDING PIVOT",
+      "note": "Row 49: Holding +3.93% above $260.00 pivot; strong RS vs QQQ."
+    },
+    {
+      "list": "PORT",
+      "ticker": "ZS",
+      "price": 300.61,
+      "chgPct": -0.71,
+      "alert": "HOLDING PIVOT",
+      "note": "Row 48: Holding +3.66% above $290.00 pivot; strong RS vs QQQ."
+    },
+    {
+      "list": "PORT",
+      "ticker": "PANW",
+      "price": 457.91,
+      "chgPct": -0.87,
+      "alert": "HOLDING PIVOT",
+      "note": "Row 47: Holding +2.90% above $445.00 pivot."
+    },
+    {
+      "list": "PORT",
+      "ticker": "NTSK",
+      "price": 36.13,
+      "chgPct": -2.43,
+      "alert": "ORB SUPPORT",
+      "note": "Row 46: Testing $36.00-$36.50 Day-1 ORB support."
+    },
+    {
+      "list": "PORT",
+      "ticker": "AMGN",
+      "price": 484.54,
+      "chgPct": 1.47,
+      "alert": "IN BUY ZONE",
+      "note": "Row 44 ($482.40 entry): +2.01% above $475.00 pivot, nearing $485.99 52W high."
+    },
+    {
+      "list": "PORT",
+      "ticker": "KR",
+      "price": 68.59,
+      "chgPct": 1.22,
+      "alert": "IN BUY ZONE",
+      "note": "Row 50 ($67.75 entry): +2.07% above $67.20 pivot."
+    },
+    {
+      "list": "PORT",
+      "ticker": "FIVE",
+      "price": 215.14,
+      "chgPct": 0.55,
+      "alert": "REBOUNDING",
+      "note": "Row 43 ($207.26 entry, +3.80%): Rebounding off yesterday's squat (printed $217.00)."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "DOCU",
+      "price": 85.37,
+      "chgPct": 11.27,
+      "alert": "ORB / EP WATCH",
+      "note": "Top premarket mover on Q3 beat + IAM acceleration; watch 5-min/15-min ORB above $85.90."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "ULTA",
+      "price": 652.89,
+      "chgPct": 2.58,
+      "alert": "ACTIONABLE BREAKOUT",
+      "note": "Clearing $649.00 handle pivot on Q3 beat & raise."
+    },
+    {
+      "list": "FLG",
+      "ticker": "AVAV",
+      "price": 106.5,
+      "chgPct": -1.99,
+      "alert": "EARNINGS DEC 8",
+      "note": "Row 34 ($100.26 entry, +6.22%): Reports Dec 8 AMC (+/-11.4% implied move); decide hold/trim cushion."
+    }
+  ],
+  "layerUpdates": {
+    "summary": "Breadth shifts to 10 Leading vs 7 Breaking Down (1.43:1) as OpenAI's Q4 revenue miss triggers a sharp derisking in AI Hardware/Semis while Cybersecurity, Enterprise Software, Biotech/Healthcare, and Value Retail absorb institutional rotation.",
+    "leading": [
+      "Cybersecurity (GEN, CRWD, ZS, OKTA, PANW)",
+      "Biotech & Large-Cap Pharma (AMGN, TGTX, CDNA, COGT)",
+      "Value & Specialty Retail (ULTA, KR, DG, FIVE)",
+      "Enterprise Software (DOCU, IOT, GTLB)"
+    ],
+    "emerging": [
+      "Small-Cap Value / Russell 2000 (IWM +0.13% vs QQQ -1.86%)",
+      "Industrial IoT / Fleet Software (IOT)"
+    ],
+    "weakening": [
+      "AI Data Center & Networking (ANET, VRT, DELL, MU, SNDK)",
+      "AI Optics & Custom Silicon (AVGO, MRVL, CLS, LITE, COHR)"
+    ],
+    "breakingDown": [
+      "AI Chips / Neoclouds (NVDA -6.83%, CRWV -7.5%, NBIS -7%, CBRS -9.19%)",
+      "Quantum Computing (RGTI -4.82%, IONQ -4.23%, QBTS -4.14%)",
+      "Vertical/Life-Sciences SaaS Misses (GWRE -9.00%, VEEV -7.45%)"
+    ]
+  },
+  "focusSetups": [
+    {
+      "ticker": "GEN",
+      "theme": "Cybersecurity",
+      "stage": "Stage 2 Flat Base",
+      "continuity": "Green (Above 10d/21d/50d)",
+      "groupConfirm": "Strong (CRWD, ZS, OKTA, PANW all outperforming QQQ)",
+      "price": 31.81,
+      "chgPct": 1.56,
+      "pivot": 31.42,
+      "buyZone": "$31.42 - $32.99",
+      "support": "10d $30.75 / 21d $30.10 / 50d $29.05",
+      "stop": "$29.22 (-7% / ~1.5x ADR)",
+      "adrPct": "2.6%",
+      "rvol": "1.6x (est)",
+      "priorCr": "88%",
+      "liquidityNote": "High institutional dollar volume; low short-squeeze distortion",
+      "catalyst": "Breaking out +1.24% above $31.42 flat-base pivot (PM high $31.90) on 10D target date; clean RS leader while QQQ gaps -1.86%."
+    },
+    {
+      "ticker": "ULTA",
+      "theme": "Specialty Retail",
+      "stage": "Stage 2 Cup-with-Handle",
+      "continuity": "Green (Above 10d/21d/50d)",
+      "groupConfirm": "Confirmed (KR +1.22%, DG +1.02%, FIVE +0.55%)",
+      "price": 652.89,
+      "chgPct": 2.58,
+      "pivot": 649,
+      "buyZone": "$649.00 - $681.45",
+      "support": "10d $628.00 / 21d $618.50 / 50d $598.00",
+      "stop": "$607.19 (-7% / ~1.8x ADR)",
+      "adrPct": "2.4%",
+      "rvol": "2.5x+ (earnings)",
+      "priorCr": "85%",
+      "liquidityNote": "Liquid large-cap retail leader; manageable short interest",
+      "catalyst": "Q3 net sales $3.08B (+7.8%), comps +5.8%, EPS $5.90 (+14.8%) & FY26 raise; clearing $649.00 handle pivot cleanly."
+    },
+    {
+      "ticker": "AMGN",
+      "theme": "Biotech / Large-Cap Pharma",
+      "stage": "Stage 2 Flat Base",
+      "continuity": "Green (Above 10d/21d/50d)",
+      "groupConfirm": "Strong (TGTX +0.48%, CDNA -0.71%, COGT -0.20%)",
+      "price": 484.54,
+      "chgPct": 1.47,
+      "pivot": 475,
+      "buyZone": "$475.00 - $498.75",
+      "support": "10d $474.00 / 21d $468.00 / 50d $452.00",
+      "stop": "$450.62 (-7% / 50d confluence)",
+      "adrPct": "1.9%",
+      "rvol": "1.5x (est)",
+      "priorCr": "84%",
+      "liquidityNote": "Mega-cap defensive growth liquidity",
+      "catalyst": "+2.01% above $475.00 flat-base pivot and testing $485.99 52W high as capital rotates into healthcare."
+    },
+    {
+      "ticker": "KR",
+      "theme": "Defensive Retail",
+      "stage": "Stage 1/2 Shakeout-Plus-3",
+      "continuity": "Green (Above 10d/21d/50d)",
+      "groupConfirm": "Confirmed (ULTA, DG, FIVE all green)",
+      "price": 68.59,
+      "chgPct": 1.22,
+      "pivot": 67.2,
+      "buyZone": "$67.20 - $70.56",
+      "support": "10d $66.10 / 21d $65.40 / 50d $64.20",
+      "stop": "$63.79 (-7% / below 50d)",
+      "adrPct": "1.8%",
+      "rvol": "1.8x (est)",
+      "priorCr": "86%",
+      "liquidityNote": "High liquidity; defensive institutional accumulation",
+      "catalyst": "Extending yesterday's Shakeout-Plus-3 breakout (+2.07% above $67.20 pivot) on lower WTI crude and defensive rotation."
+    },
+    {
+      "ticker": "DOCU",
+      "theme": "Enterprise Software",
+      "stage": "Episodic Pivot / 52W High Test",
+      "continuity": "Green (Gap above all MAs)",
+      "groupConfirm": "Selective (IOT +1.15%, GTLB -0.10%)",
+      "price": 85.37,
+      "chgPct": 11.27,
+      "pivot": 85.9,
+      "buyZone": "ORB above $85.90 (use 5m/15m low stop)",
+      "support": "Gap-fill $76.72 / 21d $75.40",
+      "stop": "LOD (5m/15m ORB low, max 1x ADR)",
+      "adrPct": "3.1%",
+      "rvol": "4.0x+ (EP)",
+      "priorCr": "92%",
+      "liquidityNote": "High dollar volume; institutional earnings re-rating",
+      "catalyst": "Q3 FY27 rev $896.9M (+9.6%), FCF $330.7M (37% margin), IAM 17.4% of ARR & FY27 raise; do NOT chase blindly—require tight ORB."
+    },
+    {
+      "ticker": "IOT",
+      "theme": "Industrial IoT / Software",
+      "stage": "Stage 2 Earnings Pivot",
+      "continuity": "Green (Reclaiming 10d/21d)",
+      "groupConfirm": "Selective (DOCU +11.27%, GTLB -0.10%)",
+      "price": 42.3,
+      "chgPct": 1.15,
+      "pivot": 42.5,
+      "buyZone": "$42.50 - $44.63",
+      "support": "10d $41.10 / 21d $40.40 / 50d $39.20",
+      "stop": "$39.34 (-7% / below 50d)",
+      "adrPct": "3.8%",
+      "rvol": "2.2x+ (earnings)",
+      "priorCr": "79%",
+      "liquidityNote": "Strong mid/large-cap growth liquidity",
+      "catalyst": "Q3 rev $541.2M (+30%), ARR $2.263B (+30%), Adj EPS $0.24 beat & FY27 raise; holding green vs QQQ -1.86%."
+    }
+  ],
+  "extendedMovers": [
+    {
+      "ticker": "DOCU",
+      "price": 85.37,
+      "chgPct": 11.27,
+      "note": "Q3 FY27 beat, 37% FCF margin, IAM 17.4% ARR & FY27 raise; wait for 5m/15m ORB above $85.90."
+    },
+    {
+      "ticker": "ULTA",
+      "price": 652.89,
+      "chgPct": 2.58,
+      "note": "Q3 comps +5.8%, EPS +14.8% ($5.90) & FY26 raise; clearing $649.00 handle pivot."
+    },
+    {
+      "ticker": "DG",
+      "price": 135.42,
+      "chgPct": 1.02,
+      "note": "Following through on Dec 3 +5.77% reversal off the open."
+    }
+  ],
+  "breakdowns": [
+    {
+      "ticker": "CBRS",
+      "price": 116.26,
+      "chgPct": -9.19,
+      "note": "AI hardware selloff; slicing below $117.80 stop (-4.93% vs $122.29 entry)."
+    },
+    {
+      "ticker": "GWRE",
+      "price": 137.5,
+      "chgPct": -9,
+      "note": "Post-earnings breakdown on Q2 revenue guidance miss."
+    },
+    {
+      "ticker": "COHR",
+      "price": 247.4,
+      "chgPct": -8.46,
+      "note": "AI optics gap-down testing just above $245.10 secondary stop."
+    },
+    {
+      "ticker": "VEEV",
+      "price": 247.46,
+      "chgPct": -7.45,
+      "note": "Post-earnings breakdown slicing below 50d and 200d SMAs."
+    },
+    {
+      "ticker": "NVDA",
+      "price": 140.29,
+      "chgPct": -6.83,
+      "note": "WSJ OpenAI Q4 revenue miss + Senate scrutiny + Bloomberg retention grant report under interim CEO Colette Kress."
+    },
+    {
+      "ticker": "LITE",
+      "price": 575.41,
+      "chgPct": -6.08,
+      "note": "Sympathy optical networking selloff on OpenAI capex fears."
+    },
+    {
+      "ticker": "CLS",
+      "price": 217,
+      "chgPct": -5.7,
+      "note": "AI hardware gap-down testing $217.08 stop."
+    },
+    {
+      "ticker": "MRVL",
+      "price": 152.37,
+      "chgPct": -5.62,
+      "note": "Custom AI silicon pullback following NVDA/OpenAI headlines."
+    }
+  ],
+  "radar": [
+    {
+      "date": "2026-12-04",
+      "event": "10D Target Date for 13 Nov 22 Tracker Setups (GEN, OKTA, CDNA, TGTX, etc.)",
+      "impact": "Log 10-day performance checkpoints at today's close."
+    },
+    {
+      "date": "2026-12-08",
+      "event": "AVAV Earnings (AMC) — Options Implied Move +/-11.4%",
+      "impact": "Row 34 (+6.22% cushion); decide trim/hold before Monday close."
+    },
+    {
+      "date": "2026-12-09",
+      "event": "FOMC Rate Decision (2:00 PM ET) — ~88% Hike Odds",
+      "impact": "High volatility catalyst after -6K NFP print; keep exposure disciplined."
+    },
+    {
+      "date": "2026-12-09",
+      "event": "AVGO Earnings (AMC) — Options Implied Move +/-8.6%",
+      "impact": "Row 33 (+1.14% cushion); major AI custom-silicon bellwether post-OpenAI news."
+    },
+    {
+      "date": "2026-12-10",
+      "event": "US November CPI (8:30 AM ET) + ADBE & CIEN Earnings",
+      "impact": "Key inflation check after 3.8% Oct PCE; CIEN critical for optical networking."
+    }
+  ],
+  "skipTraps": [
+    {
+      "ticker": "NVDA / CRWV / NBIS / ARM",
+      "reason": "Catching a falling knife on WSJ OpenAI Q4 revenue miss (-20% vs target) and Washington/governance overhang; wait for multi-day base repair."
+    },
+    {
+      "ticker": "GWRE / VEEV",
+      "reason": "High-volume post-earnings breakdowns (-9.0% / -7.5%) slicing major moving averages; avoid bottom-fishing."
+    },
+    {
+      "ticker": "RGTI / IONQ / QBTS",
+      "reason": "High-beta quantum names gapping -4.1% to -4.8% with VIX > 20; poor risk/reward until QQQ reclaims 200d SMA."
+    },
+    {
+      "ticker": "DOCU (blind market open)",
+      "reason": "+11.27% premarket gap; skip blind market orders and require a clean 5-min/15-min ORB above $85.90 with a defined LOD stop."
+    }
+  ]
+}
