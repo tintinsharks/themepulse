@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-04-1131.json",
+  "latest": "zanger-2026-12-04-1221.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-04-1221",
+      "file": "zanger-2026-12-04-1221.json",
+      "date": "2026-12-04",
+      "et": "2026-12-04 12:21 ET",
+      "phase": "midday",
+      "label": "2026-12-04 12:21 ET · INTRADAY UPDATE",
+      "subject": "🔥 Zanger: 41 BO (6 NEW) (KNSA, KD, ABBV +38) · 43 Movers | SPY -1.0% QQQ -2.0% — 12:21 ET",
+      "breakoutCount": 41,
+      "moverCount": 43,
+      "decision": "NO",
+      "score": 51
+    },
     {
       "id": "zanger-2026-12-04-1131",
       "file": "zanger-2026-12-04-1131.json",
@@ -195,19 +208,6 @@
       "moverCount": 67,
       "decision": "NO",
       "score": 59
-    },
-    {
-      "id": "zanger-2026-12-01-2225",
-      "file": "zanger-2026-12-01-2225.json",
-      "date": "2026-12-01",
-      "et": "2026-12-01 22:25 ET",
-      "phase": "midday",
-      "label": "2026-12-01 22:25 ET · INTRADAY UPDATE",
-      "subject": "🔥 Zanger: 62 BO (AMPL, PCOR, KNTK +59) · 67 Movers | SPY +0.8% QQQ +1.8% — 22:25 ET",
-      "breakoutCount": 62,
-      "moverCount": 67,
-      "decision": "CAUTION",
-      "score": 64
     }
   ]
 }
