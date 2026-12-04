@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-04-0347",
-  "generatedAt": "2026-12-04T08:47:04.854Z",
+  "id": "zanger-2026-12-04-0402",
+  "generatedAt": "2026-12-04T09:02:22.076Z",
   "stamp": {
     "date": "2026-12-04",
-    "hhmm": "0347",
-    "pretty": "2026-12-04 03:47 ET",
-    "hours": 3,
-    "minutes": 47,
+    "hhmm": "0402",
+    "pretty": "2026-12-04 04:02 ET",
+    "hours": 4,
+    "minutes": 2,
     "day": 5
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-04",
-  "subject": "🔥 Zanger: 41 BO (BIIB, TENB, NTSK +38) · 45 Movers | SPY +0.0% QQQ +0.9% — 03:47 ET",
+  "subject": "🔥 Zanger: 41 BO (BIIB, TENB, NTSK +38) · 45 Movers | SPY +0.0% QQQ +0.9% — 04:02 ET",
   "breakoutCount": 41,
   "moverCount": 45,
   "market": {
@@ -67,50 +67,50 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 738.21,
-        "change": -0.97,
-        "changePct": -0.13
+        "price": 732.07,
+        "change": -7.11,
+        "changePct": -0.96
       },
       {
         "name": "Nasdaq 100",
-        "price": 672.2818,
-        "change": 0.12,
-        "changePct": 0.02
+        "price": 658.34003,
+        "change": -13.82,
+        "changePct": -2.06
       },
       {
         "name": "Russell 2000",
-        "price": 276.6,
-        "change": -0.11,
-        "changePct": -0.04
+        "price": 275.07,
+        "change": -1.64,
+        "changePct": -0.59
       },
       {
         "name": "Dow",
-        "price": 510.82,
-        "change": -0.91,
-        "changePct": -0.18
+        "price": 509.42999,
+        "change": -2.3,
+        "changePct": -0.45
       },
       {
         "name": "Crude Oil",
-        "price": 83.28,
-        "change": -1.08,
-        "changePct": -1.28023
+        "price": 83.19,
+        "change": -1.17,
+        "changePct": -1.38691
       },
       {
         "name": "Gold",
-        "price": 3671.3,
-        "change": -99.6,
-        "changePct": -2.64128
+        "price": 3659.4,
+        "change": -111.5,
+        "changePct": -2.95685
       },
       {
         "name": "BTC/USD",
-        "price": 50635.28,
-        "change": -2126.04,
-        "changePct": -4.02954
+        "price": 50941.9,
+        "change": -1819.42,
+        "changePct": -3.4484
       }
     ],
     "vix": {
-      "price": 21.36,
-      "change": 15.71,
+      "price": 21.24,
+      "change": 15.06,
       "label": "Normal"
     },
     "tnx": {
@@ -174,7 +174,7 @@
       "Market Quality 51/100 (NO · MINIMAL size · Chop). Defensive tape — capital preservation mode; avoid forcing breakouts.",
       "Index action: SPY +0.04% (CR 80%) · QQQ +0.89% (CR 73%) · IWM -0.09% (CR 93%) · DIA -0.17% (CR 99%). QQQ leading vs DIA lagging. Buyers are in control near session highs.",
       "Breadth & rotation: 58% of liquid leaders green intraday (392↑ / 288↓); 6/11 sectors positive (leaders: XLK +1.8%, XLB +1.2%; laggards: XLC -1.8%, XLE -1.3%); 54% of stocks >50MA; Stockbee 4% movers 204↑ vs 143↓ (T2108 47.2%).",
-      "Tape & risk: VIX 21.36 (+15.7%) — normal volatility · 10Y yield 5.08% (0.0%) · Breakout hold rate 36/41 (88%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 41 breakouts firing against a weak tape — demand top RS/CR and tight risk."
+      "Tape & risk: VIX 21.24 (+15.1%) — normal volatility · 10Y yield 5.08% (0.0%) · Breakout hold rate 36/41 (88%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 41 breakouts firing against a weak tape — demand top RS/CR and tight risk."
     ]
   },
   "delta": {
@@ -230,52 +230,52 @@
   "portfolioEarnings": [],
   "epMovers": [
     {
-      "ticker": "PRENW",
-      "company": "Prenetics Global Limited",
-      "chg": 563.64,
-      "volume": 3158456,
-      "category": "UNCLASSIFIED",
-      "headline": ""
+      "ticker": "CHPT",
+      "company": "",
+      "chg": 16,
+      "volume": 404137,
+      "category": "CAT",
+      "headline": "ChargePoint Holdings GAAP EPS of -$0.89 beats by $0.26, revenue of $120.74M beats by $9.95M [12/3/2026 4:10 PM]"
     },
     {
-      "ticker": "QXL",
-      "company": "Quantum X Labs Inc. Common Stock",
-      "chg": 215,
-      "volume": 55147830,
-      "category": "DOG",
-      "headline": "Quantum X Labs Inc. (QXL) Stock Price, News, Quote & History - Yahoo! Finance Canada [11/30/2026 4:28 PM]"
+      "ticker": "S",
+      "company": "",
+      "chg": 13.96,
+      "volume": 4053763,
+      "category": "LAVA",
+      "headline": "SentinelOne Non-GAAP EPS of $0.11 beats by $0.02, revenue of $314.68M beats by $4.49M [12/3/2026 4:07 PM]"
     },
     {
-      "ticker": "FGL",
-      "company": "Founder Group Limited Class A Ordinary Shares",
-      "chg": 101.69,
-      "volume": 82711642,
+      "ticker": "PD",
+      "company": "",
+      "chg": 11.98,
+      "volume": 239857,
       "category": "DOG",
-      "headline": "10 Industrials Stocks Moving In Thursday's Pre-Market Session - Benzinga [12/3/2026 12:05 PM]"
+      "headline": "PagerDuty Non-GAAP EPS of $0.42 beats by $0.06, revenue of $126.01M beats by $1.93M [12/3/2026 4:14 PM]"
     },
     {
-      "ticker": "INV",
-      "company": "Innventure, Inc.",
-      "chg": 67.19,
-      "volume": 190083667,
+      "ticker": "WLTH",
+      "company": "",
+      "chg": 10.36,
+      "volume": 26040,
       "category": "DOG",
-      "headline": "Innventure, Inc. (INV) Stock Price, News, Quote & History - Yahoo! Finance Canada [12/2/2026 7:35 PM]"
+      "headline": "Wealthfront Corporation GAAP EPS of $0.16 beats by $0.08, revenue of $93.96M misses by $0.14M [12/3/2026 4:17 PM]"
     },
     {
-      "ticker": "EVRL",
-      "company": "Everli Global Holdings Inc. Class A Common Stock",
-      "chg": 63.98,
-      "volume": 18262340,
-      "category": "DOG",
-      "headline": "Everli, Visa partner for shoppers' cards [12/3/2026 8:51 AM]"
+      "ticker": "SWBI",
+      "company": "",
+      "chg": 8.64,
+      "volume": 220954,
+      "category": "CAT",
+      "headline": "Smith & Wesson Brands, Inc. Non-GAAP EPS of $0.15 beats by $0.07, revenue of $151.8M beats by $15.32M [12/3/2026 4:15 PM]"
     },
     {
-      "ticker": "CCTG",
-      "company": "CCSC Technology International Holdings Limited Class A Ordinary Shares",
-      "chg": 60.64,
-      "volume": 5647568,
-      "category": "DOG",
-      "headline": "12 Information Technology Stocks Moving In Thursday's Pre-Market Session - Benzinga [12/3/2026 12:05 PM]"
+      "ticker": "AGX",
+      "company": "",
+      "chg": 6.91,
+      "volume": 34008,
+      "category": "CAT",
+      "headline": "Argan GAAP EPS of $4.35 beats by $1.16, revenue of $412.88M beats by $50.31M [12/3/2026 4:09 PM]"
     }
   ],
   "themeFlow": {
@@ -350,7 +350,7 @@
       },
       {
         "theme": "Energy",
-        "avgChg": -1.37,
+        "avgChg": -1.38,
         "pctGreen": 21,
         "count": 123,
         "breakouts": 0,
@@ -3272,86 +3272,18 @@
     ]
   },
   "headlines": {
-    "NTSK": [
+    "IMAX": [
       {
-        "title": "Hackers could steal your data and unlock it years later - unless a Y2K-style tech overhaul happens",
+        "title": "How Dune: Part Three and Avengers: Doomsday both came to premiere on Dec. 18",
         "source": "",
-        "date": "Dec-03-26 05:26PM",
-        "url": "https://www.marketwatch.com/story/hackers-could-steal-your-data-and-unlock-it-years-later-unless-a-y2k-style-tech-overhaul-takes-place-d82e094e?mod=mw_FV"
+        "date": "Dec-03-26 02:36PM",
+        "url": "https://qz.com/how-dune-part-three-and-avengers-doomsday-both-came-to-premiere-on-dec-18"
       },
       {
-        "title": "Netskope Stock Surges 29% as It Turns AI Security Risks Into Growth",
+        "title": "ESPN, The Walt Disney Company, the NFL and IMAX to Bring the Super Bowl to IMAX for the First Time",
         "source": "",
-        "date": "11:13AM",
-        "url": "https://www.barrons.com/articles/netskope-stock-price-earnings-ai-security-24bfdaec?mod=bar_FV"
-      },
-      {
-        "title": "Netskope jumps on earnings, and other early market movers",
-        "source": "",
-        "date": "06:05AM",
-        "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-nasdaq-s-p-500-cybersecruity-encryption-warning-jensen-huang-public-hearing/card/netskope-jumps-on-earnings-and-other-early-market-movers-BwT9RPMjJy6FZtzwQt9L?mod=mw_FV"
-      }
-    ],
-    "LTH": [
-      {
-        "title": "Arrive Fueled, Not Famished at the Holiday Table, Plus Five Other Expert Tips from Life Time",
-        "source": "",
-        "date": "Nov-25-26 01:00PM",
-        "url": "/news/427400/arrive-fueled-not-famished-at-the-holiday-table-plus-five-other-expert-tips-from-life-time"
-      },
-      {
-        "title": "Vancouver Beauty-Tech Platform Turns Salon Memberships Into Monthly Revenue",
-        "source": "",
-        "date": "Nov-23-26 08:59AM",
-        "url": "/news/426234/vancouver-beauty-tech-platform-turns-salon-memberships-into-monthly-revenue"
-      }
-    ],
-    "FFIV": [
-      {
-        "title": "F5 to Acquire AI Agent Security Leader Zenity",
-        "source": "",
-        "date": "Dec-03-26 06:00PM",
-        "url": "/news/430060/f5-to-acquire-ai-agent-security-leader-zenity"
-      },
-      {
-        "title": "F5 Inc. stock outperforms competitors on strong trading day",
-        "source": "",
-        "date": "04:30PM",
-        "url": "https://www.marketwatch.com/data-news/f5-inc-stock-outperforms-competitors-on-strong-trading-day-cb0bb104-4f61e2d6d4d0?mod=mw_FV"
-      },
-      {
-        "title": "A Few Tech Stocks Are Winning in the Encryption Warning Aftermath",
-        "source": "",
-        "date": "01:12PM",
-        "url": "https://www.barrons.com/livecoverage/stock-market-news-today-120326/card/a-few-tech-stocks-are-winning-in-the-encryption-warning-aftermath-AbzpIqX4kAOCX1Jn8rNV?mod=bar_FV"
-      }
-    ],
-    "ATMU": [
-      {
-        "title": "Tesla's Truck Rivals Are Surging, Breaking Out While Semi Ramps Up",
-        "source": "",
-        "date": "Dec-03-26 02:11PM",
-        "url": "https://www.investors.com/news/truck-stocks-surge-allison-breakout-strong-november-orders-tesla-semi?mod=IBD_FV"
-      },
-      {
-        "title": "Mativ Appoints Tony Satterthwaite to Board of Directors; Announces Planned Retirement of Director William Cook",
-        "source": "",
-        "date": "Dec-01-26 03:07PM",
-        "url": "/news/428843/mativ-appoints-tony-satterthwaite-to-board-of-directors-announces-planned-retirement-of-director-william-cook"
-      },
-      {
-        "title": "Atmus Raises Full-Year Outlook Following Q3 Earnings: NYSE Content Update",
-        "source": "",
-        "date": "Nov-30-26 08:55AM",
-        "url": "/news/427924/atmus-raises-full-year-outlook-following-q3-earnings-nyse-content-update"
-      }
-    ],
-    "CVLT": [
-      {
-        "title": "Commvault Brings Risk-Informed, Agent-Driven Recovery to Customers with Clumio CloudRecover",
-        "source": "",
-        "date": "Nov-30-26 08:30AM",
-        "url": "/news/427877/commvault-brings-risk-informed-agent-driven-recovery-to-customers-with-clumio-cloudrecover"
+        "date": "Nov-23-26 02:00PM",
+        "url": "https://www.businesswire.com/news/home/20261123817746/en/"
       }
     ],
     "BIIB": [
@@ -3374,76 +3306,24 @@
         "url": "https://www.barrons.com/articles/biogen-lupus-drug-stock-price-221074c2?mod=bar_FV"
       }
     ],
-    "QLYS": [
+    "PVH": [
       {
-        "title": "Here's how to find value in cybersecurity stocks after a strong year",
+        "title": "PVH Beats On Margins And Unveils Deeper Cost Cuts, But A Third Revenue Cut And Soft Q4 Guide Complicate A Rallied Stock",
         "source": "",
-        "date": "Nov-25-26 07:30AM",
-        "url": "https://www.marketwatch.com/story/heres-how-to-find-value-in-cybersecurity-stocks-after-a-strong-year-7fbe1f80?mod=mw_FV"
-      }
-    ],
-    "SAIL": [
-      {
-        "title": "These 15 Stocks Have Short Squeeze Potential",
-        "source": "",
-        "date": "Dec-02-26 03:00PM",
-        "url": "/news/429317/these-15-stocks-have-short-squeeze-potential"
+        "date": "Dec-03-26 10:11AM",
+        "url": "/news/429843/pvh-beats-on-margins-and-unveils-deeper-cost-cuts-but-a-third-revenue-cut-and-soft-q4-guide-complicate-a-rallied-stock"
       },
       {
-        "title": "SailPoint's 40% Rally Puts Its ARR Story On Trial As SaaS Shift Mutes Revenue",
+        "title": "PVH beats Q3 estimates on EPS and revenue amid strong gross margins",
         "source": "",
-        "date": "Dec-01-26 11:41AM",
-        "url": "/news/428693/sailpoints-40-rally-puts-its-arr-story-on-trial-as-saas-shift-mutes-revenue"
+        "date": "07:47AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/pvh-beats-q3-estimates-eps-124714501.html"
       },
       {
-        "title": "SailPoint Collaborates with AWS to Secure and Govern AI Agent Identities in Real-time",
+        "title": "PVH: Fiscal Q3 Earnings Snapshot",
         "source": "",
-        "date": "09:00AM",
-        "url": "/news/428578/sailpoint-collaborates-with-aws-to-secure-and-govern-ai-agent-identities-in-real-time"
-      }
-    ],
-    "TENB": [
-      {
-        "title": "CyberAgents Exchange to Recognize Defenders Building Agentic Solutions that Improve AI Security",
-        "source": "",
-        "date": "Nov-23-26 09:00AM",
-        "url": "/news/426246/cyberagents-exchange-to-recognize-defenders-building-agentic-solutions-that-improve-ai-security"
-      }
-    ],
-    "IMAX": [
-      {
-        "title": "How Dune: Part Three and Avengers: Doomsday both came to premiere on Dec. 18",
-        "source": "",
-        "date": "Dec-03-26 02:36PM",
-        "url": "https://qz.com/how-dune-part-three-and-avengers-doomsday-both-came-to-premiere-on-dec-18"
-      },
-      {
-        "title": "ESPN, The Walt Disney Company, the NFL and IMAX to Bring the Super Bowl to IMAX for the First Time",
-        "source": "",
-        "date": "Nov-23-26 02:00PM",
-        "url": "https://www.businesswire.com/news/home/20261123817746/en/"
-      }
-    ],
-    "CSL": [
-      {
-        "title": "Carlisle Companies Elects Mark Rourke to its Board of Directors",
-        "source": "",
-        "date": "Dec-01-26 08:30PM",
-        "url": "/news/428931/carlisle-companies-elects-mark-rourke-to-its-board-of-directors"
-      },
-      {
-        "title": "Carlisle Companies Completes Purchase of PermaTherm",
-        "source": "",
-        "date": "Nov-30-26 03:05PM",
-        "url": "/news/428100/carlisle-companies-completes-purchase-of-permatherm"
-      }
-    ],
-    "ELF": [
-      {
-        "title": "Bull of the Day: e.l.f. Beauty (ELF)",
-        "source": "",
-        "date": "Dec-02-26 05:13AM",
-        "url": "/news/429041/bull-of-the-day-elf-beauty-elf"
+        "date": "07:10AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/pvh-fiscal-q3-earnings-snapshot-121003265.html"
       }
     ],
     "CHKP": [
@@ -3466,24 +3346,144 @@
         "url": "/news/429872/check-point-named-a-leader-in-the-2026-gartner-magic-quadrant-for-email-security-for-the-third-consecutive-year"
       }
     ],
-    "PVH": [
+    "CVLT": [
       {
-        "title": "PVH Beats On Margins And Unveils Deeper Cost Cuts, But A Third Revenue Cut And Soft Q4 Guide Complicate A Rallied Stock",
+        "title": "Commvault Brings Risk-Informed, Agent-Driven Recovery to Customers with Clumio CloudRecover",
         "source": "",
-        "date": "Dec-03-26 10:11AM",
-        "url": "/news/429843/pvh-beats-on-margins-and-unveils-deeper-cost-cuts-but-a-third-revenue-cut-and-soft-q4-guide-complicate-a-rallied-stock"
+        "date": "Nov-30-26 08:30AM",
+        "url": "/news/427877/commvault-brings-risk-informed-agent-driven-recovery-to-customers-with-clumio-cloudrecover"
+      }
+    ],
+    "NTSK": [
+      {
+        "title": "Hackers could steal your data and unlock it years later - unless a Y2K-style tech overhaul happens",
+        "source": "",
+        "date": "Dec-03-26 05:26PM",
+        "url": "https://www.marketwatch.com/story/hackers-could-steal-your-data-and-unlock-it-years-later-unless-a-y2k-style-tech-overhaul-takes-place-d82e094e?mod=mw_FV"
       },
       {
-        "title": "PVH beats Q3 estimates on EPS and revenue amid strong gross margins",
+        "title": "Netskope Stock Surges 29% as It Turns AI Security Risks Into Growth",
         "source": "",
-        "date": "07:47AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/pvh-beats-q3-estimates-eps-124714501.html"
+        "date": "11:13AM",
+        "url": "https://www.barrons.com/articles/netskope-stock-price-earnings-ai-security-24bfdaec?mod=bar_FV"
       },
       {
-        "title": "PVH: Fiscal Q3 Earnings Snapshot",
+        "title": "Netskope jumps on earnings, and other early market movers",
         "source": "",
-        "date": "07:10AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/pvh-fiscal-q3-earnings-snapshot-121003265.html"
+        "date": "06:05AM",
+        "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-nasdaq-s-p-500-cybersecruity-encryption-warning-jensen-huang-public-hearing/card/netskope-jumps-on-earnings-and-other-early-market-movers-BwT9RPMjJy6FZtzwQt9L?mod=mw_FV"
+      }
+    ],
+    "ELF": [
+      {
+        "title": "Bull of the Day: e.l.f. Beauty (ELF)",
+        "source": "",
+        "date": "Dec-02-26 05:13AM",
+        "url": "/news/429041/bull-of-the-day-elf-beauty-elf"
+      }
+    ],
+    "TENB": [
+      {
+        "title": "CyberAgents Exchange to Recognize Defenders Building Agentic Solutions that Improve AI Security",
+        "source": "",
+        "date": "Nov-23-26 09:00AM",
+        "url": "/news/426246/cyberagents-exchange-to-recognize-defenders-building-agentic-solutions-that-improve-ai-security"
+      }
+    ],
+    "SAIL": [
+      {
+        "title": "These 15 Stocks Have Short Squeeze Potential",
+        "source": "",
+        "date": "Dec-02-26 03:00PM",
+        "url": "/news/429317/these-15-stocks-have-short-squeeze-potential"
+      },
+      {
+        "title": "SailPoint's 40% Rally Puts Its ARR Story On Trial As SaaS Shift Mutes Revenue",
+        "source": "",
+        "date": "Dec-01-26 11:41AM",
+        "url": "/news/428693/sailpoints-40-rally-puts-its-arr-story-on-trial-as-saas-shift-mutes-revenue"
+      },
+      {
+        "title": "SailPoint Collaborates with AWS to Secure and Govern AI Agent Identities in Real-time",
+        "source": "",
+        "date": "09:00AM",
+        "url": "/news/428578/sailpoint-collaborates-with-aws-to-secure-and-govern-ai-agent-identities-in-real-time"
+      }
+    ],
+    "FFIV": [
+      {
+        "title": "F5 to Acquire AI Agent Security Leader Zenity",
+        "source": "",
+        "date": "Dec-03-26 06:00PM",
+        "url": "/news/430060/f5-to-acquire-ai-agent-security-leader-zenity"
+      },
+      {
+        "title": "F5 Inc. stock outperforms competitors on strong trading day",
+        "source": "",
+        "date": "04:30PM",
+        "url": "https://www.marketwatch.com/data-news/f5-inc-stock-outperforms-competitors-on-strong-trading-day-cb0bb104-4f61e2d6d4d0?mod=mw_FV"
+      },
+      {
+        "title": "A Few Tech Stocks Are Winning in the Encryption Warning Aftermath",
+        "source": "",
+        "date": "01:12PM",
+        "url": "https://www.barrons.com/livecoverage/stock-market-news-today-120326/card/a-few-tech-stocks-are-winning-in-the-encryption-warning-aftermath-AbzpIqX4kAOCX1Jn8rNV?mod=bar_FV"
+      }
+    ],
+    "CSL": [
+      {
+        "title": "Carlisle Companies Elects Mark Rourke to its Board of Directors",
+        "source": "",
+        "date": "Dec-01-26 08:30PM",
+        "url": "/news/428931/carlisle-companies-elects-mark-rourke-to-its-board-of-directors"
+      },
+      {
+        "title": "Carlisle Companies Completes Purchase of PermaTherm",
+        "source": "",
+        "date": "Nov-30-26 03:05PM",
+        "url": "/news/428100/carlisle-companies-completes-purchase-of-permatherm"
+      }
+    ],
+    "LTH": [
+      {
+        "title": "Arrive Fueled, Not Famished at the Holiday Table, Plus Five Other Expert Tips from Life Time",
+        "source": "",
+        "date": "Nov-25-26 01:00PM",
+        "url": "/news/427400/arrive-fueled-not-famished-at-the-holiday-table-plus-five-other-expert-tips-from-life-time"
+      },
+      {
+        "title": "Vancouver Beauty-Tech Platform Turns Salon Memberships Into Monthly Revenue",
+        "source": "",
+        "date": "Nov-23-26 08:59AM",
+        "url": "/news/426234/vancouver-beauty-tech-platform-turns-salon-memberships-into-monthly-revenue"
+      }
+    ],
+    "QLYS": [
+      {
+        "title": "Here's how to find value in cybersecurity stocks after a strong year",
+        "source": "",
+        "date": "Nov-25-26 07:30AM",
+        "url": "https://www.marketwatch.com/story/heres-how-to-find-value-in-cybersecurity-stocks-after-a-strong-year-7fbe1f80?mod=mw_FV"
+      }
+    ],
+    "ATMU": [
+      {
+        "title": "Tesla's Truck Rivals Are Surging, Breaking Out While Semi Ramps Up",
+        "source": "",
+        "date": "Dec-03-26 02:11PM",
+        "url": "https://www.investors.com/news/truck-stocks-surge-allison-breakout-strong-november-orders-tesla-semi?mod=IBD_FV"
+      },
+      {
+        "title": "Mativ Appoints Tony Satterthwaite to Board of Directors; Announces Planned Retirement of Director William Cook",
+        "source": "",
+        "date": "Dec-01-26 03:07PM",
+        "url": "/news/428843/mativ-appoints-tony-satterthwaite-to-board-of-directors-announces-planned-retirement-of-director-william-cook"
+      },
+      {
+        "title": "Atmus Raises Full-Year Outlook Following Q3 Earnings: NYSE Content Update",
+        "source": "",
+        "date": "Nov-30-26 08:55AM",
+        "url": "/news/427924/atmus-raises-full-year-outlook-following-q3-earnings-nyse-content-update"
       }
     ]
   },
