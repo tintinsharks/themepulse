@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-04-1657.json",
+  "latest": "zanger-2026-12-04-1742.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-04-1742",
+      "file": "zanger-2026-12-04-1742.json",
+      "date": "2026-12-04",
+      "et": "2026-12-04 17:42 ET",
+      "phase": "midday",
+      "label": "2026-12-04 17:42 ET · INTRADAY UPDATE",
+      "subject": "🔥 Zanger: 37 BO (1 NEW) (RBLX, S, ATRC +34) · 39 Movers | SPY -1.5% QQQ -2.6% — 17:42 ET",
+      "breakoutCount": 37,
+      "moverCount": 39,
+      "decision": "NO",
+      "score": 38
+    },
     {
       "id": "zanger-2026-12-04-1657",
       "file": "zanger-2026-12-04-1657.json",
@@ -195,19 +208,6 @@
       "moverCount": 45,
       "decision": "CAUTION",
       "score": 62
-    },
-    {
-      "id": "zanger-2026-12-03-1102",
-      "file": "zanger-2026-12-03-1102.json",
-      "date": "2026-12-03",
-      "et": "2026-12-03 11:02 ET",
-      "phase": "midday",
-      "label": "2026-12-03 11:02 ET · INTRADAY UPDATE",
-      "subject": "🔥 Zanger: 37 BO (3 NEW) (UI, TDY, FLS +34) · 41 Movers | SPY -0.1% QQQ +1.0% — 11:02 ET",
-      "breakoutCount": 37,
-      "moverCount": 41,
-      "decision": "NO",
-      "score": 48
     }
   ]
 }
