@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-03-pm.json",
+  "latest": "brief-2026-12-04-am.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-04-am",
+      "date": "2026-12-04",
+      "session": "am",
+      "label": "Premarket Brief — Fri, Dec 4, 2026",
+      "file": "brief-2026-12-04-am.json",
+      "regime": "Market Update"
+    },
     {
       "id": "brief-2026-12-03-pm",
       "date": "2026-12-03",
