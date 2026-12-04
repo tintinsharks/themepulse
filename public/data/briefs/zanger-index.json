@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-03-1102.json",
+  "latest": "zanger-2026-12-03-2215.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-03-2215",
+      "file": "zanger-2026-12-03-2215.json",
+      "date": "2026-12-03",
+      "et": "2026-12-03 22:15 ET",
+      "phase": "midday",
+      "label": "2026-12-03 22:15 ET · INTRADAY UPDATE",
+      "subject": "🔥 Zanger: 41 BO (17 NEW) (FFIV, PLUS, PVH +38) · 45 Movers | SPY +0.0% QQQ +0.9% — 22:15 ET",
+      "breakoutCount": 41,
+      "moverCount": 45,
+      "decision": "CAUTION",
+      "score": 62
+    },
     {
       "id": "zanger-2026-12-03-1102",
       "file": "zanger-2026-12-03-1102.json",
