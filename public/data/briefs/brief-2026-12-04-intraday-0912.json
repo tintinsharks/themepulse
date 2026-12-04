@@ -1,0 +1,773 @@
+{
+  "id": "brief-2026-12-04-intraday-0912",
+  "date": "2026-12-04",
+  "session": "intraday",
+  "label": "Intraday Brief — Fri, Dec 4, 2026 (9:12 AM PT / 12:12 PM ET — Scan #3)",
+  "headline": "SPY (-0.97%) & QQQ (-1.91%) Grind Higher as VIX Cools to 20.14; S (+16.9%), SNDK (+2.4%, 81.5M Vol) & IOT (+1.0%) Extend 3-Hour Reversals; TTAN (+11.0%) Fresh",
+  "regime": {
+    "status": "Uptrend Under Pressure — Broadening Midday Recovery & Cooling VIX",
+    "exposure": "50%-65%",
+    "spy": {
+      "price": 732,
+      "chgPct": -0.97,
+      "note": "Within $1.34 of reclaiming $733.34 200d SMA"
+    },
+    "qqq": {
+      "price": 659.31,
+      "chgPct": -1.91,
+      "note": "+71 bps recovery off 7:30 AM scan"
+    },
+    "iwm": {
+      "price": 277.62,
+      "chgPct": 0.33,
+      "note": "Extending green (+224 bps RS vs QQQ)"
+    },
+    "vix": {
+      "price": 20.14,
+      "chgPct": 9.1,
+      "note": "Cooling toward 20 (from 21.05 at 8:22 AM)"
+    }
+  },
+  "macroTape": [
+    {
+      "metric": "SPY",
+      "value": "$732.00",
+      "change": "-0.97% (-1.30% -> -1.08% -> -0.97%)"
+    },
+    {
+      "metric": "QQQ",
+      "value": "$659.31",
+      "change": "-1.91% (-2.62% -> -2.21% -> -1.91%)"
+    },
+    {
+      "metric": "IWM",
+      "value": "$277.62",
+      "change": "+0.33% (-0.16% -> +0.09% -> +0.33%)"
+    },
+    {
+      "metric": "VIX",
+      "value": "20.14",
+      "change": "+9.10% (20.67 -> 21.05 -> 20.14)"
+    }
+  ],
+  "breakouts": [
+    {
+      "ticker": "S",
+      "types": [
+        "QMAG",
+        "SB4%",
+        "ZANGER"
+      ],
+      "price": 31.06,
+      "chgPct": 16.9,
+      "zvr": 5.4,
+      "thrust": 91.3,
+      "cr": 74,
+      "rs": 88,
+      "layer": "Cybersecurity",
+      "note": "3-hr straight-up leader (+13.3% -> +15.1% -> +16.9%, 18.3M vol) on Q3 beat, FY27 raise & $300M buyback."
+    },
+    {
+      "ticker": "DOCU",
+      "types": [
+        "QMAG",
+        "SB4%",
+        "ZANGER"
+      ],
+      "price": 89.22,
+      "chgPct": 16.29,
+      "zvr": 4.3,
+      "thrust": 70,
+      "cr": 42,
+      "rs": 92,
+      "layer": "Enterprise Software",
+      "note": "Consolidating tightly (+17.4% -> +17.8% -> +16.3%, 6.29M vol) after $93.34 52W high."
+    },
+    {
+      "ticker": "PD",
+      "types": [
+        "QMAG",
+        "SB4%"
+      ],
+      "price": 16.85,
+      "chgPct": 14.86,
+      "zvr": 3.8,
+      "thrust": 56.5,
+      "cr": 60,
+      "rs": 76,
+      "layer": "Enterprise Software",
+      "note": "Holding near $16.93 open (+12.8% -> +16.3% -> +14.9%) on Q3 beat & FY27 raise."
+    },
+    {
+      "ticker": "TTAN",
+      "types": [
+        "QMAG",
+        "SB4%"
+      ],
+      "price": 79.18,
+      "chgPct": 11.02,
+      "zvr": 3.6,
+      "thrust": 39.7,
+      "cr": 64,
+      "rs": 82,
+      "layer": "Vertical SaaS",
+      "note": "Fresh this hour: Q3 FY27 rev $296.0M (+19% YoY), HOD $81.87."
+    },
+    {
+      "ticker": "ULTA",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 676.57,
+      "chgPct": 6.3,
+      "zvr": 2.9,
+      "thrust": 18.3,
+      "cr": 83,
+      "rs": 88,
+      "layer": "Specialty Retail",
+      "note": "Rock-solid (+6.8% -> +6.1% -> +6.3%) inside $649-$681.45 buy zone."
+    },
+    {
+      "ticker": "SNDK",
+      "types": [
+        "ZANGER",
+        "9M",
+        "SB$"
+      ],
+      "price": 103.53,
+      "chgPct": 2.38,
+      "zvr": 5.2,
+      "thrust": 12.4,
+      "cr": 91,
+      "rs": 92,
+      "layer": "AI Memory / Storage",
+      "note": "3-hr +494 bps reversal (-2.56% -> +2.18% -> +2.38%, new HOD $104.24, 81.5M vol!)."
+    },
+    {
+      "ticker": "COGT",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 40.98,
+      "chgPct": 4.86,
+      "zvr": 2.5,
+      "thrust": 12.2,
+      "cr": 77,
+      "rs": 92,
+      "layer": "Biotech",
+      "note": "Holding tight (+3.1% -> +5.6% -> +4.9%, HOD $41.61); +24.14% vs $33.01 entry."
+    },
+    {
+      "ticker": "KR",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 70.66,
+      "chgPct": 4.28,
+      "zvr": 2.7,
+      "thrust": 11.6,
+      "cr": 56,
+      "rs": 87,
+      "layer": "Defensive Retail",
+      "note": "Digesting surge (+6.5% -> +5.3% -> +4.3%); holding +5.15% > $67.20 pivot."
+    },
+    {
+      "ticker": "GEN",
+      "types": [
+        "ZANGER",
+        "SB$"
+      ],
+      "price": 32,
+      "chgPct": 2.17,
+      "zvr": 1.8,
+      "thrust": 3.9,
+      "cr": 39,
+      "rs": 89,
+      "layer": "Cybersecurity",
+      "note": "Holding cleanly at $32.00 (+1.85% > $31.42 pivot) on 10D target date."
+    },
+    {
+      "ticker": "AMGN",
+      "types": [
+        "ZANGER",
+        "SB$"
+      ],
+      "price": 487.51,
+      "chgPct": 2.09,
+      "zvr": 1.6,
+      "thrust": 3.3,
+      "cr": 84,
+      "rs": 90,
+      "layer": "Biotech / Pharma",
+      "note": "Grinding higher (+1.93% -> +1.90% -> +2.09%) toward $488.53 52W high."
+    },
+    {
+      "ticker": "IOT",
+      "types": [
+        "QMAG",
+        "SB$"
+      ],
+      "price": 42.21,
+      "chgPct": 1.03,
+      "zvr": 2.8,
+      "thrust": 2.9,
+      "cr": 86,
+      "rs": 86,
+      "layer": "Industrial IoT",
+      "note": "3-hr +383 bps reversal (-2.80% -> -0.17% -> +1.03%); flipped GREEN on 3.72M vol!"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "SNDK",
+      "price": 103.53,
+      "chgPct": 2.38,
+      "zvr": 5.2,
+      "cr": 91,
+      "rs": 92,
+      "alerts": [
+        "BO",
+        "VOL SURGE",
+        "3HR ACCEL"
+      ],
+      "note": "Row 32 (+15.25%): New HOD $104.24 on 81.5M vol."
+    },
+    {
+      "list": "PORT",
+      "ticker": "COGT",
+      "price": 40.98,
+      "chgPct": 4.86,
+      "zvr": 2.5,
+      "cr": 77,
+      "rs": 92,
+      "alerts": [
+        "BO",
+        "HOLDING TIGHT"
+      ],
+      "note": "Row 21 (+24.14%): Hit $41.61 HOD; holding tight near $41."
+    },
+    {
+      "list": "PORT",
+      "ticker": "KR",
+      "price": 70.66,
+      "chgPct": 4.28,
+      "zvr": 2.7,
+      "cr": 56,
+      "rs": 87,
+      "alerts": [
+        "BO",
+        "CONSOLIDATING"
+      ],
+      "note": "Row 50 (+4.30%): Holding +5.15% > $67.20 pivot."
+    },
+    {
+      "list": "PORT",
+      "ticker": "GEN",
+      "price": 32,
+      "chgPct": 2.17,
+      "zvr": 1.8,
+      "cr": 39,
+      "rs": 89,
+      "alerts": [
+        "BO",
+        "10D TARGET"
+      ],
+      "note": "Row 6 (+9.63%): Holding $32.00 inside buy zone."
+    },
+    {
+      "list": "PORT",
+      "ticker": "AMGN",
+      "price": 487.51,
+      "chgPct": 2.09,
+      "zvr": 1.6,
+      "cr": 84,
+      "rs": 90,
+      "alerts": [
+        "BO",
+        "52W HIGH TEST"
+      ],
+      "note": "Row 44: Grinding higher toward $488.53 52W high."
+    },
+    {
+      "list": "PORT",
+      "ticker": "MU",
+      "price": 730.08,
+      "chgPct": -4.08,
+      "zvr": 2.8,
+      "cr": 84,
+      "rs": 86,
+      "alerts": [
+        "ABOVE PIVOT",
+        "DOWN >=3%"
+      ],
+      "note": "Row 30 (+12.85%): Holding cleanly above $725 HTF pivot (HOD $734.74)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "ANET",
+      "price": 194.85,
+      "chgPct": -3.13,
+      "zvr": 1.9,
+      "cr": 64,
+      "rs": 84,
+      "alerts": [
+        "ABOVE PIVOT",
+        "DOWN >=3%"
+      ],
+      "note": "Row 36: Holding +1.22% above $192.50 pivot."
+    },
+    {
+      "list": "PORT",
+      "ticker": "DELL",
+      "price": 363.97,
+      "chgPct": -3.26,
+      "zvr": 2.2,
+      "cr": 96,
+      "rs": 85,
+      "alerts": [
+        "REBOUNDING",
+        "DOWN >=3%"
+      ],
+      "note": "Row 28 (+22.52%): 3-hr recovery (-5.95% -> -3.75% -> -3.26%)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "COHR",
+      "price": 251.83,
+      "chgPct": -6.82,
+      "zvr": 3.4,
+      "cr": 89,
+      "rs": 75,
+      "alerts": [
+        "RECOVERED +409 bps",
+        "DOWN >=3%"
+      ],
+      "note": "Row 31 (+3.79%): Well above $245.10 stop after +409 bps rebound off 7:30 AM."
+    },
+    {
+      "list": "PORT",
+      "ticker": "MP",
+      "price": 40.2,
+      "chgPct": -3.8,
+      "zvr": 3,
+      "cr": 56,
+      "rs": 80,
+      "alerts": [
+        "RECOVERED +338 bps",
+        "DOWN >=3%"
+      ],
+      "note": "Row 35 (+8.24%): Reclaimed $40 after 10:35 AM flush."
+    },
+    {
+      "list": "PORT",
+      "ticker": "NTSK",
+      "price": 35.79,
+      "chgPct": -3.35,
+      "zvr": 2.1,
+      "cr": 20,
+      "rs": 83,
+      "alerts": [
+        "ORB LOST",
+        "DOWN >=3%"
+      ],
+      "note": "Row 46: Slipped below $36.00 Day-1 ORB floor; watch $35.31 LOD."
+    },
+    {
+      "list": "PORT",
+      "ticker": "OKTA / PANW / CRWD / ZS",
+      "price": 231.9,
+      "chgPct": -0.12,
+      "zvr": 1.5,
+      "cr": 30,
+      "rs": 91,
+      "alerts": [
+        "MIDDAY COOLING"
+      ],
+      "note": "OKTA (-0.12%), PANW (-0.06%), CRWD (-2.24%), ZS (-2.47%) cooling slightly at lunch; all remain well above pivots."
+    },
+    {
+      "list": "PORT",
+      "ticker": "CBRS",
+      "price": 109.19,
+      "chgPct": -14.72,
+      "zvr": 4.2,
+      "cr": 27,
+      "rs": 58,
+      "alerts": [
+        "STOP HIT",
+        "HEAVY SELL"
+      ],
+      "note": "Row 45 (-10.71%): Still well below $117.80 stop."
+    },
+    {
+      "list": "PORT",
+      "ticker": "CLS",
+      "price": 207.24,
+      "chgPct": -9.94,
+      "zvr": 2.9,
+      "cr": 41,
+      "rs": 67,
+      "alerts": [
+        "STOP HIT",
+        "HEAVY SELL"
+      ],
+      "note": "Row 39: Still well below $217.08 stop."
+    },
+    {
+      "list": "PORT",
+      "ticker": "AVGO",
+      "price": 317.75,
+      "chgPct": -7.65,
+      "zvr": 3.1,
+      "cr": 31,
+      "rs": 75,
+      "alerts": [
+        "DOWN >=3%",
+        "ER 5d"
+      ],
+      "note": "Row 33 (-2.02%): Stabilizing off $312.80 low ahead of Dec 9 AMC earnings."
+    },
+    {
+      "list": "PORT",
+      "ticker": "VRT",
+      "price": 192.43,
+      "chgPct": -6.4,
+      "zvr": 2.5,
+      "cr": 66,
+      "rs": 76,
+      "alerts": [
+        "DOWN >=3%"
+      ],
+      "note": "Row 37: Grinding off lows (-8.21% -> -6.78% -> -6.40%)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "CDNA / FIVE",
+      "price": 82.82,
+      "chgPct": -2.23,
+      "zvr": 1.5,
+      "cr": 53,
+      "rs": 85,
+      "alerts": [
+        "STABILIZING"
+      ],
+      "note": "CDNA (-2.23%, approaching $83.50 10d EMA) & FIVE ($208.15, -2.72%) steady."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "S / DOCU / ULTA / TTAN / IOT",
+      "price": 31.06,
+      "chgPct": 16.9,
+      "zvr": 5.4,
+      "cr": 74,
+      "rs": 88,
+      "alerts": [
+        "BO",
+        "LEADERS"
+      ],
+      "note": "S (+16.9%), DOCU (+16.3%), TTAN (+11.0%), ULTA (+6.3%), IOT (+1.0% green!)."
+    },
+    {
+      "list": "FLG",
+      "ticker": "AVAV",
+      "price": 106.93,
+      "chgPct": -1.59,
+      "zvr": 1.2,
+      "cr": 36,
+      "rs": 82,
+      "alerts": [
+        "ER 4d"
+      ],
+      "note": "Row 34 (+6.65% cushion): Rebounding toward flat ahead of Mon Dec 8 AMC."
+    }
+  ],
+  "layerUpdates": {
+    "summary": "12 Leading vs 6 Breaking Down (2.0:1) — Breadth flips decisively positive at midday as IWM (+0.33%) leads, VIX cools to 20.14, Memory/Data Center (SNDK, MU, DELL, ANET, COHR) rebounds, and Software/Cyber/Pharma/Retail hold leadership.",
+    "rows": [
+      {
+        "layer": "Enterprise & Vertical Software",
+        "theme": "Software",
+        "status": "Leading",
+        "rank": 98,
+        "delta1w": 16,
+        "todayPct": 4.9,
+        "thrust": 9.4,
+        "leaders": [
+          "DOCU",
+          "PD",
+          "TTAN",
+          "IOT"
+        ],
+        "note": "TTAN (+11.0%) joins DOCU (+16.3%) & PD (+14.9%); IOT flipped green (+1.0%)."
+      },
+      {
+        "layer": "Cybersecurity",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 96,
+        "delta1w": 5,
+        "todayPct": 2.2,
+        "thrust": 5.5,
+        "leaders": [
+          "S",
+          "GEN",
+          "OKTA",
+          "PANW"
+        ],
+        "note": "S (+16.9%, 18.3M vol) leads; OKTA/PANW/CRWD/ZS cooling mildly at lunch."
+      },
+      {
+        "layer": "Biotech / Pharma",
+        "theme": "Healthcare",
+        "status": "Leading",
+        "rank": 95,
+        "delta1w": 6,
+        "todayPct": 2,
+        "thrust": 3.8,
+        "leaders": [
+          "ALVO",
+          "COGT",
+          "AMGN",
+          "MRK"
+        ],
+        "note": "Broad defensive pharma rally (MRK, GILD, ALNY, IONS > +2%; AMGN +2.1%)."
+      },
+      {
+        "layer": "Specialty & Defensive Retail",
+        "theme": "Consumer",
+        "status": "Leading",
+        "rank": 94,
+        "delta1w": 6,
+        "todayPct": 2.4,
+        "thrust": 4.8,
+        "leaders": [
+          "ULTA",
+          "KR",
+          "DG"
+        ],
+        "note": "ULTA (+6.3%) rock-solid; KR (+4.3%) & DG (+2.1%) digesting tightly."
+      },
+      {
+        "layer": "AI Memory & Optics",
+        "theme": "AI Infra",
+        "status": "Recovering",
+        "rank": 64,
+        "delta1w": -12,
+        "todayPct": -2.1,
+        "thrust": -3.8,
+        "leaders": [
+          "SNDK",
+          "MU",
+          "DELL",
+          "ANET",
+          "COHR"
+        ],
+        "note": "SNDK (+2.4%, 81.5M vol) new HOD; COHR (+409 bps), MU, DELL, ANET all bouncing."
+      },
+      {
+        "layer": "AI Chips & Neoclouds",
+        "theme": "Semis / AI",
+        "status": "Breaking Down",
+        "rank": 18,
+        "delta1w": -40,
+        "todayPct": -7.9,
+        "thrust": -21,
+        "leaders": [
+          "NVDA",
+          "AVGO",
+          "CBRS",
+          "CLS"
+        ],
+        "note": "NVDA (-7.7%, 182.5M vol) off lows; CBRS (-14.7%) & CLS (-9.9%) remain broken."
+      }
+    ]
+  },
+  "intradayMovers": {
+    "baselineScan": false,
+    "carryoverProgression": [
+      {
+        "ticker": "S",
+        "t0730Pct": 13.29,
+        "t0822Pct": 15.05,
+        "t0912Pct": 16.9,
+        "price": 31.06,
+        "zvr": 5.4,
+        "rs": 88,
+        "eps": 81,
+        "status": "3-Hr Accelerator (+361 bps)",
+        "note": "18.3M vol; #1 institutional momentum leader."
+      },
+      {
+        "ticker": "DOCU",
+        "t0730Pct": 17.41,
+        "t0822Pct": 17.78,
+        "t0912Pct": 16.29,
+        "price": 89.22,
+        "zvr": 4.3,
+        "rs": 92,
+        "eps": 86,
+        "status": "Holding Tight",
+        "note": "Healthy midday consolidation on 6.29M vol."
+      },
+      {
+        "ticker": "PD",
+        "t0730Pct": 12.75,
+        "t0822Pct": 16.27,
+        "t0912Pct": 14.86,
+        "price": 16.85,
+        "zvr": 3.8,
+        "rs": 76,
+        "eps": 79,
+        "status": "Holding Tight",
+        "note": "Consolidating near $16.93 open."
+      },
+      {
+        "ticker": "FPI",
+        "t0730Pct": 9.25,
+        "t0822Pct": 11.75,
+        "t0912Pct": 12.98,
+        "price": 10.4,
+        "zvr": 4.1,
+        "rs": 70,
+        "eps": 40,
+        "status": "3-Hr Accelerator (+373 bps)",
+        "note": "New HOD $10.42 on strategic alternatives review."
+      },
+      {
+        "ticker": "ULTA",
+        "t0730Pct": 6.83,
+        "t0822Pct": 6.1,
+        "t0912Pct": 6.3,
+        "price": 676.57,
+        "zvr": 2.9,
+        "rs": 88,
+        "eps": 89,
+        "status": "Holding Tight",
+        "note": "Ticking higher inside $649-$681.45 buy zone."
+      },
+      {
+        "ticker": "COGT",
+        "t0730Pct": 3.12,
+        "t0822Pct": 5.63,
+        "t0912Pct": 4.86,
+        "price": 40.98,
+        "zvr": 2.5,
+        "rs": 92,
+        "eps": 55,
+        "status": "Holding Tight",
+        "note": "Hit $41.61 HOD; +24.14% vs entry."
+      },
+      {
+        "ticker": "KR",
+        "t0730Pct": 6.46,
+        "t0822Pct": 5.31,
+        "t0912Pct": 4.28,
+        "price": 70.66,
+        "zvr": 2.7,
+        "rs": 87,
+        "eps": 82,
+        "status": "Cooling / Digesting",
+        "note": "Normal midday digestion above $70."
+      },
+      {
+        "ticker": "SNDK",
+        "t0730Pct": -2.56,
+        "t0822Pct": 2.18,
+        "t0912Pct": 2.38,
+        "price": 103.53,
+        "zvr": 5.2,
+        "rs": 92,
+        "eps": 94,
+        "status": "3-Hr Reversal (+494 bps)",
+        "note": "New HOD $104.24 on 81.5M vol!"
+      },
+      {
+        "ticker": "AMGN",
+        "t0730Pct": 1.93,
+        "t0822Pct": 1.9,
+        "t0912Pct": 2.09,
+        "price": 487.51,
+        "zvr": 1.6,
+        "rs": 90,
+        "eps": 85,
+        "status": "Building / Grinding",
+        "note": "Nearing $488.53 52W high."
+      },
+      {
+        "ticker": "IOT",
+        "t0730Pct": -2.8,
+        "t0822Pct": -0.17,
+        "t0912Pct": 1.03,
+        "price": 42.21,
+        "zvr": 2.8,
+        "rs": 86,
+        "eps": 84,
+        "status": "3-Hr Reversal (+383 bps)",
+        "note": "Flipped GREEN on 3.72M vol after Q3 +30% rev beat!"
+      },
+      {
+        "ticker": "BV / WLTH",
+        "t0730Pct": 11.1,
+        "t0822Pct": 10.35,
+        "t0912Pct": 8.57,
+        "price": 10.14,
+        "zvr": 3,
+        "rs": 64,
+        "eps": 48,
+        "status": "Fading / Cooling",
+        "note": "BV (+8.57%) & WLTH (+7.32%) cooling off morning highs."
+      }
+    ],
+    "freshThisHour": [
+      {
+        "ticker": "TTAN",
+        "price": 79.18,
+        "chgPct": 11.02,
+        "fromOpenPct": 3.5,
+        "offHodPct": -3.29,
+        "zvr": 3.6,
+        "rs": 82,
+        "eps": 78,
+        "tag": "Building / Institutional EP",
+        "catalyst": "Q3 FY27 revenue up 19% to $296.0M (HOD $81.87)."
+      }
+    ]
+  },
+  "leadingPulse": {
+    "breakingOut": [
+      "S (+16.90%, 18.3M vol)",
+      "DOCU (+16.29%)",
+      "PD (+14.86%)",
+      "FPI (+12.98%)",
+      "TTAN (+11.02%)",
+      "ULTA (+6.30%)",
+      "COGT (+4.86%)",
+      "KR (+4.28%)",
+      "SNDK (+2.38%, 81.5M vol)",
+      "GEN (+2.17%)",
+      "AMGN (+2.09%)",
+      "IOT (+1.03% green!)"
+    ],
+    "recovering": [
+      "COHR ($251.83, +409 bps rebound)",
+      "MP ($40.20, +338 bps rebound)",
+      "MU ($730.08, holding > $725 pivot)",
+      "DELL ($363.97)",
+      "ANET ($194.85, holding > $192.50 pivot)",
+      "CDNA ($82.82)"
+    ],
+    "stopAlerts": [
+      "CBRS (-14.72%, < $117.80 stop)",
+      "CLS (-9.94%, < $217.08 stop)",
+      "NVDA (-7.69%, 182.5M vol)",
+      "AVGO (-7.65%)",
+      "NTSK (-3.35%, lost $36 ORB floor)"
+    ]
+  }
+}
