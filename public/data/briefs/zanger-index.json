@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-04-0334.json",
+  "latest": "zanger-2026-12-04-0347.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-04-0347",
+      "file": "zanger-2026-12-04-0347.json",
+      "date": "2026-12-04",
+      "et": "2026-12-04 03:47 ET",
+      "phase": "midday",
+      "label": "2026-12-04 03:47 ET · INTRADAY UPDATE",
+      "subject": "🔥 Zanger: 41 BO (BIIB, TENB, NTSK +38) · 45 Movers | SPY +0.0% QQQ +0.9% — 03:47 ET",
+      "breakoutCount": 41,
+      "moverCount": 45,
+      "decision": "NO",
+      "score": 51
+    },
     {
       "id": "zanger-2026-12-04-0334",
       "file": "zanger-2026-12-04-0334.json",
