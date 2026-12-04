@@ -1,0 +1,750 @@
+{
+  "id": "brief-2026-12-04-intraday-0730",
+  "date": "2026-12-04",
+  "session": "intraday",
+  "label": "Intraday Brief — Fri, Dec 4, 2026 (7:30 AM PT / 10:30 AM ET — Baseline Scan)",
+  "headline": "NVDA 10-Q Delay Report & OpenAI Miss Push QQQ -2.62% & SPY Below 200d SMA; DOCU (+17.4%), S (+13.3%), ULTA (+6.8%), KR (+6.5%) & GEN (+3.1%) Lead Rotation",
+  "regime": {
+    "status": "Uptrend Under Pressure — Accelerating AI Hardware Liquidation vs. Software/Cyber/Retail Rotation",
+    "exposure": "40%-60%",
+    "spy": {
+      "price": 729.57,
+      "chgPct": -1.3,
+      "note": "Sliced below $733.34 200d SMA"
+    },
+    "qqq": {
+      "price": 654.58,
+      "chgPct": -2.62,
+      "note": "Extending below $663.10 200d SMA on NVDA -9.22%"
+    },
+    "iwm": {
+      "price": 276.26,
+      "chgPct": -0.16,
+      "note": "Outperforming QQQ by +246 bps"
+    },
+    "vix": {
+      "price": 20.67,
+      "chgPct": 11.97,
+      "note": "Elevated above 20 (HOD 21.53)"
+    }
+  },
+  "macroTape": [
+    {
+      "metric": "SPY",
+      "value": "$729.57",
+      "change": "-1.30% (-$9.61)"
+    },
+    {
+      "metric": "QQQ",
+      "value": "$654.58",
+      "change": "-2.62% (-$17.58)"
+    },
+    {
+      "metric": "IWM",
+      "value": "$276.26",
+      "change": "-0.16% (-$0.45)"
+    },
+    {
+      "metric": "VIX",
+      "value": "20.67",
+      "change": "+11.97% (+2.21 pts)"
+    },
+    {
+      "metric": "US 10Y Yield",
+      "value": "~5.01%-5.04%",
+      "change": "Easing post -6K NFP"
+    },
+    {
+      "metric": "UMich Sentiment (10 AM ET)",
+      "value": "55.7 (vs 51.5 Nov)",
+      "change": "1Y infl exp eased to 3.5% (from 3.7%)"
+    }
+  ],
+  "breakouts": [
+    {
+      "ticker": "DOCU",
+      "types": [
+        "QMAG",
+        "SB4%",
+        "ZANGER"
+      ],
+      "price": 90.08,
+      "chgPct": 17.41,
+      "zvr": 4.2,
+      "thrust": 73.1,
+      "cr": 54,
+      "rs": 92,
+      "layer": "Enterprise Software",
+      "note": "New 52W high $93.34 (+2.73% from open, -3.49% off HOD) on Q3 beat, 37% FCF margin & FY27 raise."
+    },
+    {
+      "ticker": "S",
+      "types": [
+        "QMAG",
+        "SB4%",
+        "ZANGER"
+      ],
+      "price": 30.1,
+      "chgPct": 13.29,
+      "zvr": 4.8,
+      "thrust": 63.8,
+      "cr": 45,
+      "rs": 85,
+      "layer": "Cybersecurity",
+      "note": "New 52W high $31.90 (10.5M vol in 1st hr) on Q3 rev $314.7M (+22%), FY27 raise & $300M buyback."
+    },
+    {
+      "ticker": "ULTA",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 679.9,
+      "chgPct": 6.83,
+      "zvr": 3.1,
+      "thrust": 21.2,
+      "cr": 91,
+      "rs": 88,
+      "layer": "Specialty Retail",
+      "note": "Surging +4.39% from open (-0.52% off $683.47 HOD) on Q3 comps +5.8%, EPS +14.8% & FY26 raise."
+    },
+    {
+      "ticker": "KR",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 72.14,
+      "chgPct": 6.46,
+      "zvr": 2.9,
+      "thrust": 18.7,
+      "cr": 97,
+      "rs": 87,
+      "layer": "Defensive Retail",
+      "note": "Pure institutional accumulation (+3.96% from open, -0.17% off $72.26 HOD); +7.35% > $67.20 pivot."
+    },
+    {
+      "ticker": "DG",
+      "types": [
+        "SB$"
+      ],
+      "price": 138.61,
+      "chgPct": 3.4,
+      "zvr": 2.1,
+      "thrust": 7.1,
+      "cr": 90,
+      "rs": 83,
+      "layer": "Discount Retail",
+      "note": "Steady accumulation (+2.36% from open, -0.42% off $139.20 HOD) extending Dec 3 reversal."
+    },
+    {
+      "ticker": "GEN",
+      "types": [
+        "ZANGER",
+        "SB$"
+      ],
+      "price": 32.3,
+      "chgPct": 3.13,
+      "zvr": 2,
+      "thrust": 6.3,
+      "cr": 79,
+      "rs": 89,
+      "layer": "Cybersecurity",
+      "note": "New 52W high $32.46 (-0.49% off HOD); actionable inside $31.42-$32.99 buy zone on 10D target date."
+    },
+    {
+      "ticker": "COGT",
+      "types": [
+        "SB$"
+      ],
+      "price": 40.3,
+      "chgPct": 3.12,
+      "zvr": 1.7,
+      "thrust": 5.3,
+      "cr": 86,
+      "rs": 91,
+      "layer": "Biotech",
+      "note": "Building steadily (+3.33% from open, -0.62% off $40.55 HOD); +22.08% vs $33.01 entry."
+    },
+    {
+      "ticker": "AMGN",
+      "types": [
+        "ZANGER",
+        "SB$"
+      ],
+      "price": 486.76,
+      "chgPct": 1.93,
+      "zvr": 1.6,
+      "thrust": 3.1,
+      "cr": 73,
+      "rs": 90,
+      "layer": "Biotech / Pharma",
+      "note": "New 52W high $488.53 (-0.36% off HOD); +2.48% > $475.00 flat-base pivot."
+    },
+    {
+      "ticker": "PANW",
+      "types": [
+        "ZANGER",
+        "SB$"
+      ],
+      "price": 466.52,
+      "chgPct": 1,
+      "zvr": 1.8,
+      "thrust": 1.8,
+      "cr": 48,
+      "rs": 91,
+      "layer": "Cybersecurity",
+      "note": "New 52W high $473.95; green while QQQ is -2.62% (+4.84% > $445 pivot)."
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "CBRS",
+      "price": 106.59,
+      "chgPct": -16.75,
+      "zvr": 4.5,
+      "cr": 3,
+      "rs": 58,
+      "alerts": [
+        "STOP HIT",
+        "HEAVY SELL",
+        "DOWN >=3%"
+      ],
+      "note": "Row 45 ($122.29 entry, -12.84%): Violated $117.80 stop decisively; exit/protect capital."
+    },
+    {
+      "list": "PORT",
+      "ticker": "CLS",
+      "price": 203.73,
+      "chgPct": -11.47,
+      "zvr": 3.2,
+      "cr": 9,
+      "rs": 66,
+      "alerts": [
+        "STOP HIT",
+        "HEAVY SELL",
+        "DOWN >=3%"
+      ],
+      "note": "Row 39: Violated $217.08 stop on AI hardware liquidation."
+    },
+    {
+      "list": "PORT",
+      "ticker": "COHR",
+      "price": 240.76,
+      "chgPct": -10.91,
+      "zvr": 3.6,
+      "cr": 15,
+      "rs": 71,
+      "alerts": [
+        "STOP HIT",
+        "HEAVY SELL",
+        "DOWN >=3%"
+      ],
+      "note": "Row 31 ($242.64 entry, -0.77%): Sliced below $245.10 secondary stop."
+    },
+    {
+      "list": "PORT",
+      "ticker": "AVGO",
+      "price": 313.29,
+      "chgPct": -8.95,
+      "zvr": 3.4,
+      "cr": 3,
+      "rs": 74,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN >=3%",
+        "ER 5d"
+      ],
+      "note": "Row 33 ($324.30 entry, -3.40%): Slicing below entry ahead of Dec 9 AMC earnings."
+    },
+    {
+      "list": "PORT",
+      "ticker": "VRT",
+      "price": 188.71,
+      "chgPct": -8.21,
+      "zvr": 2.9,
+      "cr": 32,
+      "rs": 75,
+      "alerts": [
+        "PIVOT LOST",
+        "DOWN >=3%"
+      ],
+      "note": "Row 37: Lost $198.00 pivot on OpenAI data-center derisking."
+    },
+    {
+      "list": "PORT",
+      "ticker": "MP",
+      "price": 38.79,
+      "chgPct": -7.18,
+      "zvr": 2.8,
+      "cr": 19,
+      "rs": 78,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN >=3%"
+      ],
+      "note": "Row 35 ($37.14 entry, +4.44%): Sudden 10:15-10:30 AM flush from $41.47 to $38.04."
+    },
+    {
+      "list": "PORT",
+      "ticker": "MU",
+      "price": 710.3,
+      "chgPct": -6.67,
+      "zvr": 2.7,
+      "cr": 23,
+      "rs": 84,
+      "alerts": [
+        "DOWN >=3%",
+        "PIVOT TEST"
+      ],
+      "note": "Row 30 ($646.95 entry, +9.79%): Below $725 pivot but retaining ~10% cushion."
+    },
+    {
+      "list": "PORT",
+      "ticker": "DELL",
+      "price": 353.82,
+      "chgPct": -5.95,
+      "zvr": 2.4,
+      "cr": 39,
+      "rs": 83,
+      "alerts": [
+        "DOWN >=3%"
+      ],
+      "note": "Row 28 ($297.06 entry, +19.11%): Holding large cushion despite AI server drag."
+    },
+    {
+      "list": "PORT",
+      "ticker": "ANET",
+      "price": 191.6,
+      "chgPct": -4.74,
+      "zvr": 2,
+      "cr": 18,
+      "rs": 82,
+      "alerts": [
+        "DOWN >=3%",
+        "PIVOT TEST"
+      ],
+      "note": "Row 36: Testing just below $192.50 flat-base pivot."
+    },
+    {
+      "list": "PORT",
+      "ticker": "FIVE",
+      "price": 205.72,
+      "chgPct": -3.86,
+      "zvr": 1.9,
+      "cr": 2,
+      "rs": 77,
+      "alerts": [
+        "SQUATTING",
+        "DOWN >=3%"
+      ],
+      "note": "Row 43 ($207.26 entry, -0.74%): Reversed off $214.91 open; watch $205 support."
+    },
+    {
+      "list": "PORT",
+      "ticker": "CDNA",
+      "price": 81.62,
+      "chgPct": -3.65,
+      "zvr": 1.6,
+      "cr": 14,
+      "rs": 86,
+      "alerts": [
+        "DOWN >=3%",
+        "10D TARGET"
+      ],
+      "note": "Row 4 ($70.00 entry, +16.60%): Lost $83.50 10d EMA on 10D target date."
+    },
+    {
+      "list": "PORT",
+      "ticker": "SNDK",
+      "price": 98.53,
+      "chgPct": -2.56,
+      "zvr": 4.1,
+      "cr": 33,
+      "rs": 88,
+      "alerts": [
+        "VOL SURGE",
+        "RS REBOUND"
+      ],
+      "note": "Row 32 ($89.83 entry, +9.68%): Rebounded off $96.43 low to $102.80 on 47.4M vol."
+    },
+    {
+      "list": "PORT",
+      "ticker": "KR",
+      "price": 72.14,
+      "chgPct": 6.46,
+      "zvr": 2.9,
+      "cr": 97,
+      "rs": 87,
+      "alerts": [
+        "BO",
+        "VOL SURGE"
+      ],
+      "note": "Row 50 ($67.75 entry, +6.48%): Surging at HOD; +7.35% > $67.20 pivot."
+    },
+    {
+      "list": "PORT",
+      "ticker": "GEN",
+      "price": 32.3,
+      "chgPct": 3.13,
+      "zvr": 2,
+      "cr": 79,
+      "rs": 89,
+      "alerts": [
+        "BO",
+        "52W HIGH",
+        "10D TARGET"
+      ],
+      "note": "Row 6 ($29.19 entry, +10.65%): New 52W high $32.46 inside buy zone."
+    },
+    {
+      "list": "PORT",
+      "ticker": "COGT",
+      "price": 40.3,
+      "chgPct": 3.12,
+      "zvr": 1.7,
+      "cr": 86,
+      "rs": 91,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Row 21 ($33.01 entry, +22.08%): Accelerating to HOD $40.55."
+    },
+    {
+      "list": "PORT",
+      "ticker": "AMGN",
+      "price": 486.76,
+      "chgPct": 1.93,
+      "zvr": 1.6,
+      "cr": 73,
+      "rs": 90,
+      "alerts": [
+        "BO",
+        "52W HIGH"
+      ],
+      "note": "Row 44 ($482.40 entry): New 52W high $488.53."
+    },
+    {
+      "list": "PORT",
+      "ticker": "PANW",
+      "price": 466.52,
+      "chgPct": 1,
+      "zvr": 1.8,
+      "cr": 48,
+      "rs": 91,
+      "alerts": [
+        "52W HIGH",
+        "RS LEADER"
+      ],
+      "note": "Row 47: New 52W high $473.95, green vs QQQ -2.62%."
+    },
+    {
+      "list": "PORT",
+      "ticker": "OKTA",
+      "price": 232.76,
+      "chgPct": 0.25,
+      "zvr": 1.5,
+      "cr": 30,
+      "rs": 92,
+      "alerts": [
+        "10D TARGET",
+        "RS LEADER"
+      ],
+      "note": "Row 7 ($191.46 entry, +21.57%): Green on 10D target date."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "DOCU",
+      "price": 90.08,
+      "chgPct": 17.41,
+      "zvr": 4.2,
+      "cr": 54,
+      "rs": 92,
+      "alerts": [
+        "BO",
+        "VOL SURGE",
+        "52W HIGH"
+      ],
+      "note": "Institutional EP breakout; hit $93.34 52W high."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "ULTA",
+      "price": 679.9,
+      "chgPct": 6.83,
+      "zvr": 3.1,
+      "cr": 91,
+      "rs": 88,
+      "alerts": [
+        "BO",
+        "VOL SURGE"
+      ],
+      "note": "Breaking out cleanly near top of $649-$681.45 buy zone."
+    },
+    {
+      "list": "FLG",
+      "ticker": "AVAV",
+      "price": 105.63,
+      "chgPct": -2.79,
+      "zvr": 1.4,
+      "cr": 8,
+      "rs": 81,
+      "alerts": [
+        "ER 4d"
+      ],
+      "note": "Row 34 ($100.26 entry, +5.36%): Reports Mon Dec 8 AMC (+/-11.4% implied)."
+    }
+  ],
+  "layerUpdates": {
+    "summary": "9 Leading vs 9 Breaking Down (1.0:1) — Sharp intraday bifurcation as NVDA 10-Q delay & OpenAI revenue miss crush AI Hardware/Semis/Neoclouds while Cybersecurity (S, GEN, PANW, OKTA), Specialty/Defensive Retail (ULTA, KR, DG), and Enterprise Software (DOCU, PD, VEEV) lead.",
+    "rows": [
+      {
+        "layer": "Cybersecurity",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": 6,
+        "todayPct": 2.4,
+        "thrust": 5.8,
+        "leaders": [
+          "S",
+          "GEN",
+          "PANW",
+          "OKTA"
+        ],
+        "note": "S (+13.3%) Q3 beat + $300M buyback ignites sector; GEN & PANW hit 52W highs."
+      },
+      {
+        "layer": "Specialty & Defensive Retail",
+        "theme": "Consumer",
+        "status": "Leading",
+        "rank": 96,
+        "delta1w": 8,
+        "todayPct": 3.1,
+        "thrust": 6.4,
+        "leaders": [
+          "ULTA",
+          "KR",
+          "DG"
+        ],
+        "note": "Institutional accumulation on ULTA earnings beat and falling WTI crude."
+      },
+      {
+        "layer": "Enterprise Software",
+        "theme": "Software",
+        "status": "Emerging",
+        "rank": 88,
+        "delta1w": 11,
+        "todayPct": 3.8,
+        "thrust": 7.2,
+        "leaders": [
+          "DOCU",
+          "PD",
+          "VEEV",
+          "GTLB"
+        ],
+        "note": "DOCU (+17.4%) & PD (+12.8%) surge; VEEV stages +11.8% reversal off open."
+      },
+      {
+        "layer": "Biotech / Pharma",
+        "theme": "Healthcare",
+        "status": "Leading",
+        "rank": 92,
+        "delta1w": 4,
+        "todayPct": 1.2,
+        "thrust": 2.6,
+        "leaders": [
+          "ALVO",
+          "COGT",
+          "AMGN"
+        ],
+        "note": "ALVO (+23.0%) on Eylea biosimilar FDA approval; AMGN hits 52W high."
+      },
+      {
+        "layer": "AI Data Center & Networking",
+        "theme": "AI Infra",
+        "status": "Weakening",
+        "rank": 42,
+        "delta1w": -28,
+        "todayPct": -6.4,
+        "thrust": -14.2,
+        "leaders": [
+          "SNDK",
+          "ANET",
+          "DELL"
+        ],
+        "note": "Heavy derisking; SNDK (-2.6%) showing best relative bounce off open."
+      },
+      {
+        "layer": "AI Chips & Neoclouds",
+        "theme": "Semis / AI",
+        "status": "Breaking Down",
+        "rank": 12,
+        "delta1w": -45,
+        "todayPct": -9.8,
+        "thrust": -29.5,
+        "leaders": [
+          "NVDA",
+          "AVGO",
+          "CBRS",
+          "CRWV"
+        ],
+        "note": "NVDA (-9.2%, 101M vol) on Semafor 10-Q delay report + WSJ OpenAI miss; CRWV -12.1%, NBIS -12.2%."
+      }
+    ]
+  },
+  "intradayMovers": {
+    "baselineScan": true,
+    "freshThisHour": [
+      {
+        "ticker": "CHPT",
+        "price": 10.43,
+        "chgPct": 23.65,
+        "fromOpenPct": -4.66,
+        "offHodPct": -19.95,
+        "zvr": 8.5,
+        "rs": 42,
+        "eps": 18,
+        "tag": "Fading / Low-RS Noise",
+        "catalyst": "First positive Adj EBITDA ($1.3M) & Q3 rev $120.7M (+14%); peaked $13.03, fading sharply."
+      },
+      {
+        "ticker": "ALVO",
+        "price": 4.34,
+        "chgPct": 22.99,
+        "fromOpenPct": 2.88,
+        "offHodPct": -3.95,
+        "zvr": 6.2,
+        "rs": 54,
+        "eps": 25,
+        "tag": "Building / Event-Driven",
+        "catalyst": "FDA approval of JYELEI (interchangeable Eylea 2 mg biosimilar; Teva US rights)."
+      },
+      {
+        "ticker": "DOCU",
+        "price": 90.08,
+        "chgPct": 17.41,
+        "fromOpenPct": 2.73,
+        "offHodPct": -3.49,
+        "zvr": 4.2,
+        "rs": 92,
+        "eps": 86,
+        "tag": "Building / Institutional EP",
+        "catalyst": "Q3 rev $896.9M (+9.6%), 37% FCF margin, IAM 17.4% ARR & FY27 raise; 52W high $93.34."
+      },
+      {
+        "ticker": "S",
+        "price": 30.1,
+        "chgPct": 13.29,
+        "fromOpenPct": 3.05,
+        "offHodPct": -5.64,
+        "zvr": 4.8,
+        "rs": 85,
+        "eps": 81,
+        "tag": "Building / Institutional EP",
+        "catalyst": "Q3 rev $314.7M (+22%), FY27 raise & $300M buyback; 52W high $31.90 on 10.5M vol."
+      },
+      {
+        "ticker": "PD",
+        "price": 16.54,
+        "chgPct": 12.75,
+        "fromOpenPct": -2.3,
+        "offHodPct": -5.43,
+        "zvr": 3.5,
+        "rs": 74,
+        "eps": 79,
+        "tag": "Holding Tight",
+        "catalyst": "Q3 rev $126.0M & FY27 revenue guidance raise ($495.5M-$497.5M)."
+      },
+      {
+        "ticker": "ULTA",
+        "price": 679.9,
+        "chgPct": 6.83,
+        "fromOpenPct": 4.39,
+        "offHodPct": -0.52,
+        "zvr": 3.1,
+        "rs": 88,
+        "eps": 89,
+        "tag": "Building / Accumulating",
+        "catalyst": "Q3 sales $3.08B (+7.8%), comps +5.8%, EPS $5.90 (+14.8%) & FY26 raise."
+      },
+      {
+        "ticker": "KR",
+        "price": 72.14,
+        "chgPct": 6.46,
+        "fromOpenPct": 3.96,
+        "offHodPct": -0.17,
+        "zvr": 2.9,
+        "rs": 87,
+        "eps": 82,
+        "tag": "Building / Accumulating",
+        "catalyst": "Extending Shakeout-Plus-3 breakout straight to HOD $72.26."
+      },
+      {
+        "ticker": "VEEV",
+        "price": 272.5,
+        "chgPct": 1.92,
+        "fromOpenPct": 11.79,
+        "offHodPct": -0.79,
+        "zvr": 3.4,
+        "rs": 82,
+        "eps": 88,
+        "tag": "Building / Reversal",
+        "catalyst": "Massive +11.8% intraday reversal off $243.77 open post-earnings."
+      }
+    ],
+    "carryoverProgression": [],
+    "fadedFromPremarket": [
+      {
+        "ticker": "IOT",
+        "premarketPct": 1.15,
+        "currentPct": -2.8,
+        "price": 40.61,
+        "note": "Reversed from $42.69 early high despite Q3 +30% rev beat & FY27 raise."
+      },
+      {
+        "ticker": "FIVE",
+        "premarketPct": 0.55,
+        "currentPct": -3.86,
+        "price": 205.72,
+        "note": "Reversed straight off $214.91 open; sitting at LOD $205.49."
+      }
+    ]
+  },
+  "leadingPulse": {
+    "breakingOut": [
+      "DOCU (+17.41%, 52W high)",
+      "S (+13.29%, 52W high)",
+      "ULTA (+6.83%)",
+      "KR (+6.46%)",
+      "DG (+3.40%)",
+      "GEN (+3.13%, 52W high)",
+      "COGT (+3.12%)",
+      "AMGN (+1.93%, 52W high)",
+      "PANW (+1.00%, 52W high)"
+    ],
+    "holdingTight": [
+      "OKTA (+0.25%)",
+      "GTLB (+0.59%)",
+      "TGTX (-0.26%)",
+      "CRWD (-1.57%, +2.83% > $260 pivot)",
+      "ZS (-1.56%, +2.77% > $290 pivot)",
+      "NET (-1.62%)",
+      "NTSK (-1.68%, holding $36 ORB)",
+      "SNDK (-2.56%, strong off-lows bounce)"
+    ],
+    "stopAlerts": [
+      "CBRS (-16.75%, STOP HIT < $117.80)",
+      "CLS (-11.47%, STOP HIT < $217.08)",
+      "COHR (-10.91%, STOP HIT < $245.10)",
+      "NVDA (-9.22%)",
+      "AVGO (-8.95%)",
+      "VRT (-8.21%)",
+      "MP (-7.18% flush)",
+      "CDNA (-3.65%, lost 10d EMA)"
+    ]
+  }
+}
