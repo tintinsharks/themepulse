@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-04-intraday-1028.json",
+  "latest": "brief-2026-12-04-intraday-1125.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-04-intraday-1125",
+      "date": "2026-12-04",
+      "session": "intraday",
+      "label": "Intraday Brief — Fri, Dec 4, 2026 (11:25 AM PT / 2:25 PM ET — Scan #5)",
+      "file": "brief-2026-12-04-intraday-1125.json",
+      "regime": "Market Update"
+    },
     {
       "id": "brief-2026-12-04-intraday-1028",
       "date": "2026-12-04",
