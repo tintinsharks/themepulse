@@ -2,7 +2,7 @@
 // ThemePulse — Aria Trading Dashboard (Vercel-hosted)
 // ════════════════════════════════════════════════════════════════════════════
 
-import { useEffect, useState, useMemo, useCallback } from "react";
+import { useEffect, useState, useMemo, useCallback, useRef } from "react";
 import { ARIA_DARK, ARIA_LIGHT, FONT_SANS, FONT_MONO } from "./styles.js";
 import { isPipelineStale } from "./utils.js";
 import LeadershipView, { LEAD_INDEXES } from "./LeadershipView.jsx";
@@ -168,6 +168,8 @@ function AppMain() {
   const [cockpitOpen, setCockpitOpen] = useState(false);
   const [cockpitTab, setCockpitTab] = useState("focus");
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [moreMenuOpen, setMoreMenuOpen] = useState(false);
+  const moreMenuRef = useRef(null);
   // Active ticker & top-level view: URL query (?view=...&ticker=...) takes precedence over localStorage.
   const [chartTicker, setChartTicker] = useState(() => {
     try {
@@ -177,8 +179,13 @@ function AppMain() {
     return localStorage.getItem("themepulse-chart-ticker") || "QQQ";
   });
   const [mainView, setMainView] = useState(() => {
-    const valid = (x) => x === "brief" || x === "atlas" || x === "ibd" || x === "scanner" || x === "qqq" || x === "options" || x === "earnings";
-    const normalize = (x) => (x === "zanger" || x === "lead" ? "brief" : x === "confluence" || x === "rotation" ? "atlas" : x === "er" || x === "calendar" ? "earnings" : x);
+    const valid = (x) => x === "brief" || x === "ibd" || x === "scanner" || x === "qqq" || x === "options" || x === "earnings";
+    const normalize = (x) =>
+      x === "zanger" || x === "lead" || x === "today" || x === "atlas" || x === "confluence" || x === "rotation"
+        ? "brief"
+        : x === "er" || x === "calendar"
+          ? "earnings"
+          : x;
     try {
       const qv = normalize((new URLSearchParams(window.location.search).get("view") || "").trim().toLowerCase());
       if (valid(qv)) return qv;
@@ -196,12 +203,27 @@ function AppMain() {
   }, [mainView, chartTicker]);
   const switchView = useCallback((v) => {
     setMainView(v);
+    setMoreMenuOpen(false);
     try { localStorage.setItem("themepulse-view", v); } catch {}
     if (v === "qqq") {
       setChartTicker("QQQ");
       try { localStorage.setItem("themepulse-chart-ticker", "QQQ"); } catch {}
     }
   }, []);
+
+  useEffect(() => {
+    if (!moreMenuOpen) return undefined;
+    const onDown = (e) => {
+      if (moreMenuRef.current && !moreMenuRef.current.contains(e.target)) setMoreMenuOpen(false);
+    };
+    const onKey = (e) => { if (e.key === "Escape") setMoreMenuOpen(false); };
+    document.addEventListener("mousedown", onDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [moreMenuOpen]);
   const handleTickerClick = useCallback((ticker) => {
     if (!ticker) return;
     setChartTicker(ticker);
@@ -308,27 +330,6 @@ function AppMain() {
     try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch {}
   }, []);
 
-  const jumpToBreakouts = useCallback(() => {
-    const scrollToTarget = () => {
-      let tries = 0;
-      const attempt = () => {
-        const el = document.getElementById("sec-breakouts");
-        if (el) {
-          try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { el.scrollIntoView(); }
-          return;
-        }
-        if (++tries < 25) setTimeout(attempt, 80);
-      };
-      attempt();
-    };
-    if (mainView !== "brief") {
-      switchView("brief");
-      setTimeout(scrollToTarget, 60);
-    } else {
-      scrollToTarget();
-    }
-  }, [mainView, switchView]);
-
   const handlePaletteTicker = useCallback((ticker) => {
     handleTickerClick(ticker);
     if (mainView === "ibd") {
@@ -352,20 +353,11 @@ function AppMain() {
     {
       id: "view:brief",
       kind: "view",
-      label: "BRIEF",
-      subtitle: "Daily Brief, Live Tape & Theme Rotation",
-      keywords: ["brief", "tape", "zanger", "leaders", "market", "breadth"],
+      label: "TODAY",
+      subtitle: "Market Health (All-Mkt + QQQ), 3-Lane Money Flow, Tier-1 Confluence & Deep Brief",
+      keywords: ["today", "brief", "atlas", "confluence", "rotation", "tape", "zanger", "leaders", "market", "breadth"],
       active: mainView === "brief",
       run: () => switchView("brief"),
-    },
-    {
-      id: "view:atlas",
-      kind: "view",
-      label: "ATLAS",
-      subtitle: "Day-by-Day Confluence, Breadth Wave & Druckenmiller ROC² Map",
-      keywords: ["atlas", "confluence", "rotation", "roc2", "heatmap", "breadth", "wave"],
-      active: mainView === "atlas",
-      run: () => switchView("atlas"),
     },
     {
       id: "view:ibd",
@@ -571,9 +563,9 @@ function AppMain() {
             Trading Dashboard
           </span>
         </div>
-        {/* View switcher */}
-        <div style={{ display: "flex", gap: 4, marginLeft: 18 }}>
-          {[["brief", "BRIEF"], ["atlas", "ATLAS"], ["ibd", "IBD SHEET"], ["qqq", "QQQ"], ["scanner", "SCANNER"], ["options", "OPTIONS"], ["earnings", "EARNINGS"]].map(([v, label]) => (
+        {/* Lean 4-tab view switcher + More ▾ menu */}
+        <div style={{ display: "flex", gap: 5, marginLeft: 18, alignItems: "center" }}>
+          {[["brief", "TODAY"], ["scanner", "SCANNER"], ["ibd", "IBD SHEET"]].map(([v, label]) => (
             <button key={v} onClick={() => switchView(v)}
               style={{
                 background: mainView === v ? (ARIA.glowGreen || "rgba(13,145,99,0.14)") : "transparent",
@@ -583,23 +575,116 @@ function AppMain() {
                 fontFamily: FONT_SANS, fontSize: 11, fontWeight: 600, letterSpacing: 0.3,
               }}>{label}</button>
           ))}
+          {(() => {
+            const SECONDARY = [
+              ["qqq", "QQQ", "Nasdaq-100 internals & ladder"],
+              ["options", "OPTIONS", "Directional options playbook & flow"],
+              ["earnings", "EARNINGS", "Weekly BMO/AMC earnings calendar"],
+            ];
+            const activeSec = SECONDARY.find(([v]) => v === mainView);
+            return (
+              <div ref={moreMenuRef} style={{ position: "relative" }}>
+                <button
+                  type="button"
+                  onClick={() => setMoreMenuOpen((v) => !v)}
+                  aria-expanded={moreMenuOpen}
+                  style={{
+                    background: activeSec ? (ARIA.glowGreen || "rgba(13,145,99,0.14)") : "transparent",
+                    border: `1px solid ${activeSec ? ARIA.green : ARIA.border}`,
+                    color: activeSec ? ARIA.green : ARIA.textDim,
+                    padding: "4px 10px", borderRadius: 6, cursor: "pointer",
+                    fontFamily: FONT_SANS, fontSize: 11, fontWeight: 600, letterSpacing: 0.3,
+                  }}
+                >
+                  {activeSec ? `${activeSec[1]} ▾` : "MORE ▾"}
+                </button>
+                {moreMenuOpen && (
+                  <div
+                    style={{
+                      position: "absolute", top: "calc(100% + 6px)", left: 0, zIndex: 80,
+                      minWidth: 215, padding: 6, borderRadius: 8,
+                      background: ARIA.bgCard, border: `1px solid ${ARIA.borderLight || ARIA.border}`,
+                      boxShadow: ARIA.shadow, display: "flex", flexDirection: "column", gap: 2,
+                    }}
+                  >
+                    {SECONDARY.map(([v, label, desc]) => (
+                      <button
+                        key={v}
+                        type="button"
+                        onClick={() => switchView(v)}
+                        style={{
+                          textAlign: "left", padding: "7px 9px", borderRadius: 6, cursor: "pointer",
+                          background: mainView === v ? (ARIA.glowGreen || "rgba(13,145,99,0.14)") : "transparent",
+                          border: "none", color: mainView === v ? ARIA.green : ARIA.text,
+                        }}
+                      >
+                        <div style={{ fontSize: 11.5, fontWeight: 700, fontFamily: FONT_SANS }}>{label}</div>
+                        <div style={{ fontSize: 10, color: ARIA.textMuted, marginTop: 1 }}>{desc}</div>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
           <button
+            type="button"
             onClick={() => {
-              if (!cockpitOpen) {
-                if (focusList.length === 0 && flagCounts.total > 0) setCockpitTab("flagged");
-                try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch {}
+              if (cockpitOpen && cockpitTab === "flagged") {
+                setCockpitOpen(false);
+              } else {
+                openCockpit("flagged");
               }
-              setCockpitOpen((v) => !v);
             }}
             title={
               flagCounts.total > 0
-                ? `Execution Cockpit — Focus ⚡ (${focusList.length}), Flagged ⚑ (Red ${flagCounts.red} · Blue ${flagCounts.blue} · Gold ${flagCounts.gold}), Lists, Alerts & Journal`
-                : "Execution Cockpit — Focus ⚡, Flagged ⚑, Lists, Custom Alerts & Schwab Journal"
+                ? `Open Flagged Cockpit — Red ${flagCounts.red} · Blue ${flagCounts.blue} · Gold ${flagCounts.gold}`
+                : "Open Flagged Cockpit"
             }
             style={{
-              background: cockpitOpen ? "rgba(56,189,248,0.16)" : "transparent",
-              border: `1px solid ${cockpitOpen ? ARIA.cyan : ARIA.border}`,
-              color: cockpitOpen ? ARIA.cyan : ARIA.textDim,
+              background: cockpitOpen && cockpitTab === "flagged" ? "rgba(251,191,36,0.16)" : "transparent",
+              border: `1px solid ${cockpitOpen && cockpitTab === "flagged" ? ARIA.yellow : ARIA.border}`,
+              color: cockpitOpen && cockpitTab === "flagged" ? ARIA.yellow : ARIA.textDim,
+              padding: "4px 10px",
+              borderRadius: 6,
+              cursor: "pointer",
+              fontFamily: FONT_SANS,
+              fontSize: 11,
+              fontWeight: 600,
+              letterSpacing: 0.3,
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 5,
+            }}
+          >
+            <span>⚑ FLAGGED</span>
+            {flagCounts.total > 0 && (
+              <>
+                <span style={{ fontFamily: FONT_MONO, fontSize: 10, color: ARIA.yellow }}>{flagCounts.total}</span>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}>
+                  {FLAG_ORDER.map((c) => flagCounts[c] > 0 ? (
+                    <span
+                      key={c}
+                      style={{ width: 6, height: 6, borderRadius: "50%", background: flagHex(c, ARIA) }}
+                    />
+                  ) : null)}
+                </span>
+              </>
+            )}
+          </button>
+          <button
+            onClick={() => {
+              if (cockpitOpen && cockpitTab !== "flagged") {
+                setCockpitOpen(false);
+              } else {
+                openCockpit("focus");
+              }
+            }}
+            title="Execution Cockpit — Focus ⚡, Lists, Custom Alerts & Schwab Journal"
+            style={{
+              background: cockpitOpen && cockpitTab !== "flagged" ? "rgba(56,189,248,0.16)" : "transparent",
+              border: `1px solid ${cockpitOpen && cockpitTab !== "flagged" ? ARIA.cyan : ARIA.border}`,
+              color: cockpitOpen && cockpitTab !== "flagged" ? ARIA.cyan : ARIA.textDim,
               padding: "4px 10px",
               borderRadius: 6,
               cursor: "pointer",
@@ -616,38 +701,6 @@ function AppMain() {
             {focusList.length > 0 && (
               <span style={{ fontFamily: FONT_MONO, fontSize: 10, color: ARIA.cyan }}>{focusList.length}</span>
             )}
-            {flagCounts.total > 0 && (
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}>
-                {FLAG_ORDER.map((c) => flagCounts[c] > 0 ? (
-                  <span
-                    key={c}
-                    style={{ width: 6, height: 6, borderRadius: "50%", background: flagHex(c, ARIA) }}
-                  />
-                ) : null)}
-              </span>
-            )}
-          </button>
-          <button
-            type="button"
-            onClick={jumpToBreakouts}
-            title="Jump to Breakouts & Intraday Volume Movers in Brief"
-            style={{
-              background: "transparent",
-              border: `1px solid ${ARIA.border}`,
-              color: ARIA.textDim,
-              padding: "4px 10px",
-              borderRadius: 6,
-              cursor: "pointer",
-              fontFamily: FONT_SANS,
-              fontSize: 11,
-              fontWeight: 600,
-              letterSpacing: 0.3,
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 4,
-            }}
-          >
-            <span>🔥 BREAKOUTS</span>
           </button>
         </div>
         <div

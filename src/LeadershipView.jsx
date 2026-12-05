@@ -116,6 +116,21 @@ export default function LeadershipView({
   const stockMap = liveRs.map;
   const [ibdChartOpen, setIbdChartOpen] = useState(false);
   const [mobileChartOpen, setMobileChartOpen] = useState(false);
+  const [todayMode, setTodayMode] = useState(() => {
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const qv = (sp.get("view") || "").trim().toLowerCase();
+      if (qv === "atlas" || qv === "confluence" || qv === "rotation") return "overview";
+      if (sp.get("preset")) return "deep";
+      const saved = localStorage.getItem("tp-today-mode");
+      if (saved === "overview" || saved === "deep") return saved;
+    } catch { /* ignore */ }
+    return "deep";
+  });
+  const setTodayTab = useCallback((m) => {
+    setTodayMode(m);
+    try { localStorage.setItem("tp-today-mode", m); } catch { /* ignore */ }
+  }, []);
   const [, setFocus] = useLocalStorageList("themepulse-focus");
 
   useEffect(() => {
@@ -893,22 +908,6 @@ export default function LeadershipView({
                 portfolio={portfolio}
                 watchlist={watchlist}
               />
-            ) : view === "atlas" ? (
-              <ConfluenceAtlasPanel
-                A={A}
-                themes={themes}
-                layers={layers}
-                stockMap={stockMapX}
-                tickerLayer={tickerLayer}
-                tiers={tiers}
-                members={members}
-                breadth={breadth}
-                hist={hist}
-                indexQuotes={indexQuotes}
-                onTicker={onTickerClick}
-                chartTicker={chartTicker}
-                onLayer={(l) => showLayer(l)}
-              />
             ) : view === "qqq" ? (
               <QqqPanel
                 A={A}
@@ -924,33 +923,82 @@ export default function LeadershipView({
                 chartTicker={chartTicker}
               />
             ) : (
-              <BriefPanel
-                A={A}
-                themes={themes}
-                layers={layers}
-                stockMap={stockMapX}
-                tickerLayer={tickerLayer}
-                tiers={tiers}
-                members={members}
-                breadth={breadth}
-                monitor={monitor}
-                indexQuotes={indexQuotes}
-                idxBars={idxBars}
-                portfolio={portfolio}
-                setPortfolio={setPortfolio}
-                watchlist={watchlist}
-                setWatchlist={setWatchlist}
-                brk={brkStocks}
-                pipeline={pipeline}
-                dates={dates}
-                theme={null}
-                lb={layerBreadth}
-                onTicker={onTickerClick}
-                chartTicker={chartTicker}
-                onLayer={(l) => showLayer(l)}
-                onTheme={showTheme}
-                layerOfTicker={layerOfTicker}
-              />
+              <div>
+                <div style={{
+                  display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8,
+                  marginBottom: 12, paddingBottom: 10, borderBottom: `1px solid ${A.border}`,
+                }}>
+                  <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
+                    {[
+                      ["deep", "🔥 Intraday Movers & Live Brief"],
+                      ["overview", "⚡ Market Health · Money Flow · Confluence"],
+                    ].map(([m, label]) => (
+                      <button
+                        key={m}
+                        type="button"
+                        onClick={() => setTodayTab(m)}
+                        style={{
+                          background: todayMode === m ? (A.glowGreen || "rgba(13,145,99,0.14)") : A.bgCard,
+                          border: `1px solid ${todayMode === m ? A.green : A.border}`,
+                          color: todayMode === m ? A.green : A.textDim,
+                          padding: "6px 12px", borderRadius: 7, cursor: "pointer",
+                          fontSize: 11.5, fontWeight: 700, letterSpacing: 0.2,
+                        }}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                  <span style={{ fontSize: 10.5, fontFamily: "monospace", color: A.textMuted }}>
+                    {todayMode === "deep" ? "Intraday Movers, Breakouts, ★ Go-To & Presets" : "Traffic-Light Health (All-Mkt + QQQ), 3-Lane Flow & Confluence"}
+                  </span>
+                </div>
+                {todayMode === "overview" ? (
+                  <ConfluenceAtlasPanel
+                    A={A}
+                    themes={themes}
+                    layers={layers}
+                    stockMap={stockMapX}
+                    tickerLayer={tickerLayer}
+                    tiers={tiers}
+                    members={members}
+                    breadth={breadth}
+                    hist={hist}
+                    indexQuotes={indexQuotes}
+                    onTicker={onTickerClick}
+                    chartTicker={chartTicker}
+                    onLayer={(l) => showLayer(l)}
+                  />
+                ) : (
+                  <BriefPanel
+                    A={A}
+                    themes={themes}
+                    layers={layers}
+                    stockMap={stockMapX}
+                    tickerLayer={tickerLayer}
+                    tiers={tiers}
+                    members={members}
+                    breadth={breadth}
+                    monitor={monitor}
+                    indexQuotes={indexQuotes}
+                    idxBars={idxBars}
+                    portfolio={portfolio}
+                    setPortfolio={setPortfolio}
+                    watchlist={watchlist}
+                    setWatchlist={setWatchlist}
+                    brk={brkStocks}
+                    pipeline={pipeline}
+                    dates={dates}
+                    theme={null}
+                    lb={layerBreadth}
+                    onTicker={onTickerClick}
+                    chartTicker={chartTicker}
+                    onLayer={(l) => showLayer(l)}
+                    onTheme={showTheme}
+                    layerOfTicker={layerOfTicker}
+                  />
+                )}
+              </div>
             )}
           </div>
           {Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen || cockpitOpen) && (
