@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "lint": "eslint src",
     "test": "node --test",
-    "scan:zanger": "node scripts/zanger-scan.mjs"
+    "scan:zanger": "node scripts/zanger-scan.mjs",
+    "audit:taxonomy": "node scripts/audit-taxonomy.mjs",
+    "optimize:data": "node scripts/optimize-dashboard-data.mjs"
   },
   "dependencies": {
     "react": "^18.2.0",

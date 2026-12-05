@@ -16,6 +16,7 @@ import { AuthGate, LockButton } from "./components/AuthGate.jsx";
 import { ChartPanelInline } from "./components/ChartPanelInline.jsx";
 import { CommandPalette } from "./components/CommandPalette.jsx";
 import { useTradeAlerts, AlertsBell } from "./components/TradeAlerts.jsx";
+import { decodeDashboardCore, mergeFundamentals } from "./dashboardCodec.js";
 
 // One-time cleanup: preferences saved by the retired Dash tab (Scan Watch,
 // rotation board, chain table, earnings calendar). Nothing reads them now.
@@ -46,8 +47,26 @@ if (typeof document !== "undefined" && !document.getElementById("tp-visual-css")
 }
 
 // ──────────────────────────────────────────────────────────────────────────
-// Data fetching hooks
+// Data fetching hooks (prefers build-split core + lazy fundamentals;
+// falls back seamlessly to /dashboard_data.json in dev or if split absent)
 // ──────────────────────────────────────────────────────────────────────────
+
+async function fetchDashboardPayload() {
+  try {
+    const coreRes = await fetch("/data/dashboard_core.json", { cache: "no-cache" });
+    if (coreRes.ok) {
+      const raw = await coreRes.json();
+      if (raw && raw._format === "tp-core-v1") {
+        return { pipeline: decodeDashboardCore(raw), needsFundamentals: true };
+      }
+    }
+  } catch { /* fall through to monolithic dashboard_data.json */ }
+
+  const fullRes = await fetch("/dashboard_data.json", { cache: "no-cache" });
+  if (!fullRes.ok) return { pipeline: null, needsFundamentals: false };
+  const full = await fullRes.json();
+  return { pipeline: decodeDashboardCore(full), needsFundamentals: false };
+}
 
 function useDashboardData() {
   const [data, setData] = useState({
@@ -64,6 +83,7 @@ function useDashboardData() {
   useEffect(() => {
     let cancelled = false;
     let lastFetchMs = 0;
+    let lastRunLoaded = null;
     // The pipeline refreshes dashboard_data.json every ~30 min, 6:00 AM–5:30 PM
     // ET Mon–Fri. Poll on that cadence so an open tab picks up new movers/EP/
     // scan data without a manual reload; skip polls outside the pipeline window.
@@ -72,20 +92,37 @@ function useDashboardData() {
       const day = et.getDay(), mins = et.getHours() * 60 + et.getMinutes();
       return day >= 1 && day <= 5 && mins >= 360 && mins <= 1050; // 6:00–17:30 ET
     };
+    const hydrateFundamentals = (expectedRun) => {
+      fetch("/data/fundamentals.json", { cache: "no-cache" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((fund) => {
+          if (cancelled || !fund) return;
+          setData((prev) => {
+            if (!prev.pipeline) return prev;
+            const curRun = prev.pipeline.pipeline_meta?.last_run ?? null;
+            if (expectedRun && curRun && curRun !== expectedRun) return prev;
+            const merged = mergeFundamentals(prev.pipeline, fund);
+            if (merged === prev.pipeline) return prev;
+            return { ...prev, pipeline: merged };
+          });
+        })
+        .catch(() => { /* core payload already carries pre-baked EPS & scalars */ });
+    };
     const load = (isRefresh = false) => {
       lastFetchMs = Date.now();
-      fetch("/dashboard_data.json", { cache: "no-cache" })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((pipeline) => {
+      fetchDashboardPayload()
+        .then(({ pipeline, needsFundamentals }) => {
           if (cancelled) return;
-          setData((prev) => {
-            // On background refreshes, only re-render when the pipeline
-            // actually produced a new run (avoids churn on no-op polls).
-            if (isRefresh && pipeline && prev.pipeline &&
-                pipeline.pipeline_meta?.last_run === prev.pipeline.pipeline_meta?.last_run) return prev;
-            if (isRefresh && !pipeline) return prev; // keep stale data over an error blip
-            return { loading: false, error: pipeline ? null : "Failed to load dashboard_data.json", pipeline };
-          });
+          const newRun = pipeline?.pipeline_meta?.last_run ?? null;
+          // On background refreshes, only re-render when the pipeline
+          // actually produced a new run (avoids churn on no-op polls).
+          if (isRefresh && pipeline && lastRunLoaded != null && newRun === lastRunLoaded) return;
+          if (isRefresh && !pipeline) return; // keep stale data over an error blip
+          if (pipeline) lastRunLoaded = newRun;
+          setData({ loading: false, error: pipeline ? null : "Failed to load dashboard_data.json", pipeline });
+          if (pipeline && needsFundamentals) {
+            hydrateFundamentals(newRun);
+          }
         })
         .catch(() => {
           if (cancelled) return;

@@ -1546,7 +1546,7 @@ export function getEarningsBadge(s, now = new Date()) {
   // 1. Check if reported within the last 14 days -> Blue ER
   const recentCandidates = [
     s.last_earnings_surprise_date,
-    Array.isArray(s.quarters) ? s.quarters[0]?.report_date : null,
+    Array.isArray(s.quarters) ? s.quarters[0]?.report_date : s._q0_report_date,
   ];
   let bestPastDays = null;
   let bestPastDate = null;
