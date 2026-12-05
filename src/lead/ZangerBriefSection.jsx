@@ -415,6 +415,16 @@ export default function ZangerBriefSection({
   const [epsOnly, setEpsOnly] = useState(() => loadGotoPreset().epsOnly);
   const [cleanOnly, setCleanOnly] = useState(() => loadGotoPreset().cleanOnly);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [fullMetrics, setFullMetrics] = useState(() => {
+    try { return localStorage.getItem("tp-movers-full-metrics") === "1"; } catch { return false; }
+  });
+  const toggleFullMetrics = () => {
+    setFullMetrics((v) => {
+      const next = !v;
+      try { localStorage.setItem("tp-movers-full-metrics", next ? "1" : "0"); } catch { /* ignore */ }
+      return next;
+    });
+  };
 
   const flashPresetToast = (msg) => {
     setPresetToast(msg);
@@ -1419,8 +1429,16 @@ export default function ZangerBriefSection({
     </th>
   );
 
-  const moverTh = makeSortTh(moverSort, setMoverSort, { padding: "5px 4px", fontSize: 10, letterSpacing: 0.25 });
-  const mtd = (align = "left", extra) => ({ ...td(A, align), padding: "5px 4px", fontSize: 11, ...extra });
+  const moverTh = makeSortTh(
+    moverSort,
+    setMoverSort,
+    fullMetrics ? { padding: "5px 4px", fontSize: 10, letterSpacing: 0.25 } : { padding: "6px 7px", fontSize: 10.5, letterSpacing: 0.3 }
+  );
+  const mtd = (align = "left", extra) => ({
+    ...td(A, align),
+    ...(fullMetrics ? { padding: "5px 4px", fontSize: 11 } : { padding: "6px 7px", fontSize: 11.5 }),
+    ...extra,
+  });
   const flowTh = makeSortTh(flowSort, setFlowSort);
 
   const getRowVol = (r) => {
@@ -2959,6 +2977,14 @@ export default function ZangerBriefSection({
               )}
               <button
                 type="button"
+                onClick={toggleFullMetrics}
+                title={fullMetrics ? "Switch to streamlined 9-column Clean View (matching Theme & Layer Rotation)" : "Show all 17 institutional columns (Lyr RS, ROC², ADR, Opn%, vsSPY, ZVR/CR meters, EPS, 52wH, PF/WL)"}
+                style={chipStyle(fullMetrics, A.cyan)}
+              >
+                {fullMetrics ? "Clean View" : "Full Metrics"}
+              </button>
+              <button
+                type="button"
                 onClick={() => setFiltersOpen((v) => !v)}
                 aria-expanded={filtersOpen}
                 title="Toggle setup structure (52wH, Fresh, EMA, Early, PB 50d, 2DT, 8W), ZVR, RS, $Vol, EPS & Clean layers"
@@ -3108,20 +3134,21 @@ export default function ZangerBriefSection({
                   {moverTh("sig", "Sig", "left")}
                   {moverTh("ticker", "Ticker", "left", undefined, true)}
                   {moverTh("theme", "Theme", "left", "Theme & Layer", true)}
-                  {moverTh("layerRs", "Lyr RS", "right", "Live Layer RS rank (0–100) of this stock's ThemePulse layer")}
-                  {moverTh("roc2", "ROC²", "right", "Druckenmiller 2nd Derivative on the stock's layer: (now − w1) − (w1 − w2). ↗ Inflecting Up · ▲ Accelerating · ↘ Rolling Over")}
+                  {fullMetrics && moverTh("layerRs", "Lyr RS", "right", "Live Layer RS rank (0–100) of this stock's ThemePulse layer")}
+                  {fullMetrics && moverTh("roc2", "ROC²", "right", "Druckenmiller 2nd Derivative on the stock's layer: (now − w1) − (w1 − w2). ↗ Inflecting Up · ▲ Accelerating · ↘ Rolling Over")}
                   {moverTh("aplus", "A+", "right", "Actionable-Now A+ Setup Score (0–100): 50% Live Tape (ADR-Thrust, CR%, Green) + 50% Leadership (RS, EMA Stack, Fresh, PP/BO, Hot Theme Cluster)")}
-                  {moverTh("thrust", "Thr", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
-                  {moverTh("adr", "ADR")}
-                  {moverTh("chg", "Chg%")}
-                  {moverTh("fromOpen", "Opn%", "right", "Intraday gain/loss from today's open")}
-                  {moverTh("vsSpy", "vsSPY", "right", `Intraday RS Impulse vs SPY${spyChg != null ? ` (SPY ${fmtPct(spyChg, 1)})` : ""}: (Chg% − SPY%) ÷ max(ADR, 2) · sorts by ADR-normalized outperformance`)}
-                  {moverTh("zvr", "ZVR", "right", "Zanger Volume Ratio vs 10-day intraday volume profile")}
+                  {fullMetrics && moverTh("thrust", "Thr", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
+                  {fullMetrics && moverTh("adr", "ADR")}
+                  {moverTh("chg", fullMetrics ? "Chg%" : "Today")}
+                  {fullMetrics && moverTh("fromOpen", "Opn%", "right", "Intraday gain/loss from today's open")}
+                  {fullMetrics && moverTh("vsSpy", "vsSPY", "right", `Intraday RS Impulse vs SPY${spyChg != null ? ` (SPY ${fmtPct(spyChg, 1)})` : ""}: (Chg% − SPY%) ÷ max(ADR, 2) · sorts by ADR-normalized outperformance`)}
+                  {moverTh("zvr", fullMetrics ? "ZVR" : "Vol×", "right", "Pace-adjusted Zanger Volume Ratio vs 10-day intraday volume profile")}
+                  {!fullMetrics && moverTh("thrust", "Thrust", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
                   {moverTh("cr", "CR", "right", "Closing Range — where price sits in today's low-to-high range")}
-                  {moverTh("rs", "RS")}
-                  {moverTh("eps", "EPS", "right", EPS_TIP)}
-                  {moverTh("off52", "52wH", "right", "% off 52-week high")}
-                  {(setPortfolio || setWatchlist) && (
+                  {moverTh("rs", "RS", "right", "IBD-style Relative Strength rank (0–99)")}
+                  {fullMetrics && moverTh("eps", "EPS", "right", EPS_TIP)}
+                  {fullMetrics && moverTh("off52", "52wH", "right", "% off 52-week high")}
+                  {fullMetrics && (setPortfolio || setWatchlist) && (
                     <th style={{ ...th(A, "right"), padding: "5px 4px", fontSize: 10, letterSpacing: 0.25 }}>List</th>
                   )}
                 </tr>
@@ -3332,21 +3359,23 @@ export default function ZangerBriefSection({
                         </span>
                         {m.layer && (
                           <span style={{ fontSize: 10, color: A.textMuted, paddingLeft: 10, maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                            {m.layer}
+                            {m.layer}{!fullMetrics && layerRank != null ? ` · ${Math.round(layerRank)}` : ""}
                           </span>
                         )}
                       </button>
                     </td>
-                    <td
-                      title={layerRank != null ? `${m.theme || ""} · ${m.layer || ""}: Live Layer RS ${Math.round(layerRank)}/100` : undefined}
-                      style={mtd("right", {
-                        fontWeight: layerRank != null && layerRank >= 75 ? 800 : 600,
-                        color: layerRank == null ? A.textMuted : dotColor,
-                      })}
-                    >
-                      {layerRank != null ? Math.round(layerRank) : "—"}
-                    </td>
-                    {(() => {
+                    {fullMetrics && (
+                      <td
+                        title={layerRank != null ? `${m.theme || ""} · ${m.layer || ""}: Live Layer RS ${Math.round(layerRank)}/100` : undefined}
+                        style={mtd("right", {
+                          fontWeight: layerRank != null && layerRank >= 75 ? 800 : 600,
+                          color: layerRank == null ? A.textMuted : dotColor,
+                        })}
+                      >
+                        {layerRank != null ? Math.round(layerRank) : "—"}
+                      </td>
+                    )}
+                    {fullMetrics && (() => {
                       const d2 = computeDruckenmillerRoc2(tl);
                       if (!d2) return <td style={mtd("right", { color: A.textMuted })}>—</td>;
                       const d2Col = d2.regime === "inflect"
@@ -3502,7 +3531,7 @@ export default function ZangerBriefSection({
                         </td>
                       );
                     })()}
-                    {(() => {
+                    {fullMetrics && (() => {
                       const thr = stockThrust(m.chg, m.zvr, m.adr);
                       const thrTip = [
                         thr != null
@@ -3524,17 +3553,21 @@ export default function ZangerBriefSection({
                         </td>
                       );
                     })()}
-                    <td style={mtd("right", { fontFamily: MONO, color: (m.adr ?? 0) >= 4 ? A.cyan : A.textDim, whiteSpace: "nowrap" })}>{m.adr != null ? `${m.adr.toFixed(1)}%` : "—"}</td>
+                    {fullMetrics && (
+                      <td style={mtd("right", { fontFamily: MONO, color: (m.adr ?? 0) >= 4 ? A.cyan : A.textDim, whiteSpace: "nowrap" })}>{m.adr != null ? `${m.adr.toFixed(1)}%` : "—"}</td>
+                    )}
                     <td style={mtd("right", { fontFamily: MONO, fontWeight: 700, color: pc(m.chg), whiteSpace: "nowrap" })}>
                       {fmtPct(m.chg, 1)}
                       {m.dollarMove != null && m.dollarMove >= 0.9 && (
                         <span style={{ display: "block", fontSize: 10, fontWeight: 500, color: A.cyan }}>+${m.dollarMove.toFixed(2)}</span>
                       )}
                     </td>
-                    <td style={mtd("right", { fontFamily: MONO, color: pc(m.fromOpen), whiteSpace: "nowrap" })}>
-                      {fmtPct(m.fromOpen, 1)}
-                    </td>
-                    {(() => {
+                    {fullMetrics && (
+                      <td style={mtd("right", { fontFamily: MONO, color: pc(m.fromOpen), whiteSpace: "nowrap" })}>
+                        {fmtPct(m.fromOpen, 1)}
+                      </td>
+                    )}
+                    {fullMetrics && (() => {
                       const imp = computeIntradayRsImpulse(m.chg, spyChg, m.adr);
                       const sp = imp.spreadPct;
                       const ix = imp.impulseAdr;
@@ -3569,12 +3602,84 @@ export default function ZangerBriefSection({
                         </td>
                       );
                     })()}
-                    <td style={mtd("right")}><ZvrMeter zvr={m.zvr} A={A} /></td>
-                    <td style={mtd("right")}><CrMeter cr={m.cr} A={A} /></td>
-                    <td style={mtd("right", { fontFamily: MONO, fontWeight: 700, color: rsC(m.rs) })}>{m.rs}</td>
-                    <td style={mtd("right", { fontFamily: MONO, color: epsC(m.eps), whiteSpace: "nowrap" })}>{m.eps ?? "—"}{m.epsAccel ? <span style={{ color: A.green, fontSize: 10 }}>▲</span> : null}</td>
-                    <td style={mtd("right", { fontFamily: MONO, color: (m.off52 ?? -99) >= -5 ? A.green : A.textDim, whiteSpace: "nowrap" })}>{fmtPct(m.off52, 1)}</td>
-                    {(setPortfolio || setWatchlist) && (
+                    {fullMetrics ? (
+                      <td style={mtd("right")}><ZvrMeter zvr={m.zvr} A={A} /></td>
+                    ) : (
+                      <td
+                        title={m.zvr != null ? `Pace-adjusted relative volume: ${m.zvr.toFixed(2)}× vs 10-day intraday profile` : undefined}
+                        style={mtd("right", {
+                          fontFamily: MONO,
+                          fontWeight: (m.zvr ?? 0) >= 1.5 ? 700 : 500,
+                          color: m.zvr == null ? A.textMuted : m.zvr >= 2.0 ? "#fbbf24" : m.zvr >= 1.5 ? A.green : A.textDim,
+                          whiteSpace: "nowrap",
+                        })}
+                      >
+                        {m.zvr != null ? `${m.zvr.toFixed(1)}×` : "—"}
+                      </td>
+                    )}
+                    {!fullMetrics && (() => {
+                      const thr = stockThrust(m.chg, m.zvr, m.adr);
+                      const thrTip = [
+                        thr != null
+                          ? `ADR-adjusted Thrust: (${fmtPct(m.chg, 2)} ÷ ${m.adr != null ? `${m.adr.toFixed(1)}%` : "4.0%"} ADR) × ${m.zvr.toFixed(2)}x = ${thr > 0 ? "+" : ""}${thr.toFixed(1)}`
+                          : null,
+                        m.score != null ? `Breakout score: ${m.score.toFixed(1)}` : null,
+                      ].filter(Boolean).join(" · ");
+                      return (
+                        <td
+                          title={thrTip || undefined}
+                          style={mtd("right", {
+                            fontFamily: MONO,
+                            fontWeight: thr != null && Math.abs(thr) >= 1.5 ? 700 : 500,
+                            color: thr == null ? A.textMuted : thr > 0 ? A.green : thr < 0 ? A.red : A.textMuted,
+                            whiteSpace: "nowrap",
+                          })}
+                        >
+                          {thr != null ? `${thr > 0 ? "+" : ""}${thr.toFixed(1)}` : "—"}
+                        </td>
+                      );
+                    })()}
+                    {fullMetrics ? (
+                      <td style={mtd("right")}><CrMeter cr={m.cr} A={A} /></td>
+                    ) : (
+                      <td
+                        title={m.cr != null ? `Closing Range: ${m.cr}% of today's low-to-high range` : undefined}
+                        style={mtd("right", {
+                          fontFamily: MONO,
+                          fontWeight: (m.cr ?? 0) >= 75 ? 700 : 500,
+                          color: m.cr == null ? A.textMuted : m.cr >= 75 ? A.green : m.cr >= 50 ? "#f59e0b" : A.red,
+                          whiteSpace: "nowrap",
+                        })}
+                      >
+                        {m.cr != null ? `${Math.round(m.cr)}%` : "—"}
+                      </td>
+                    )}
+                    {fullMetrics ? (
+                      <td style={mtd("right", { fontFamily: MONO, fontWeight: 700, color: rsC(m.rs) })}>{m.rs}</td>
+                    ) : (
+                      <td
+                        title={m.rs != null ? `Relative Strength ${m.rs}/99${m.eps != null ? ` · EPS ${m.eps}` : ""}${m.off52 != null ? ` · ${fmtPct(m.off52, 1)} off 52wH` : ""}` : undefined}
+                        style={mtd("right", { whiteSpace: "nowrap" })}
+                      >
+                        {m.rs != null ? (
+                          <div style={{ display: "inline-flex", alignItems: "center", gap: 6, justifyContent: "flex-end" }}>
+                            <div style={{ width: 42, height: 6, background: `${A.border}66`, borderRadius: 3, overflow: "hidden" }}>
+                              <div style={{ width: `${Math.max(0, Math.min(100, m.rs))}%`, height: "100%", background: rsC(m.rs), borderRadius: 3 }} />
+                            </div>
+                            <span style={{ color: rsC(m.rs), fontWeight: 800, fontFamily: MONO, minWidth: 20, textAlign: "right" }}>
+                              {m.rs}
+                            </span>
+                          </div>
+                        ) : "—"}
+                      </td>
+                    )}
+                    {fullMetrics && (
+                      <td style={mtd("right", { fontFamily: MONO, color: epsC(m.eps), whiteSpace: "nowrap" })}>{m.eps ?? "—"}{m.epsAccel ? <span style={{ color: A.green, fontSize: 10 }}>▲</span> : null}</td>
+                    )}
+                    {fullMetrics && (
+                      <td style={mtd("right", { fontFamily: MONO, color: (m.off52 ?? -99) >= -5 ? A.green : A.textDim, whiteSpace: "nowrap" })}>{fmtPct(m.off52, 1)}</td>
+                    )}
+                    {fullMetrics && (setPortfolio || setWatchlist) && (
                       <td style={mtd("right")} onClick={(e) => e.stopPropagation()}>
                         <span style={{ display: "inline-flex", gap: 2 }}>
                           {setPortfolio && (
