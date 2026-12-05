@@ -15,6 +15,8 @@ import {
   TierMark,
   evalSetupGrade,
   useRvolProfiles,
+  useScanQuotes,
+  zvrFor,
 } from "./core.jsx";
 import { classifyBaseStructure } from "./oneilMath.js";
 import WhyScoredPopover from "./WhyScoredPopover.jsx";
@@ -42,7 +44,7 @@ export function IndustryRankPopover({
   const [peerScope, setPeerScope] = useState(initialPeerScope || (initialTab === "layers" ? "layer" : "industry")); // "industry" | "layer"
   const [selectedGroup, setSelectedGroup] = useState(initialGroup || null);
   const [selectedLayerKey, setSelectedLayerKey] = useState(initialLayerKey || null);
-  const [peerSortBy, setPeerSortBy] = useState("rank"); // "rank" | "grade"
+  const [peerSortBy, setPeerSortBy] = useState("rank"); // "rank" | "grade" | "zvr" | "chg" | "fromOpen"
   const [whyEval, setWhyEval] = useState(null);
   const [query, setQuery] = useState("");
 
@@ -102,6 +104,15 @@ export function IndustryRankPopover({
 
   const normQ = query.trim().toLowerCase();
 
+  const layerPeerTickers = useMemo(() => {
+    if (peerScope !== "layer" || !activeLayerObj) return [];
+    return (activeLayerObj.holds || []).map((h) => h.t).filter(Boolean);
+  }, [peerScope, activeLayerObj]);
+  const { quotes: peerQuotes, at: peerQuotesAt } = useScanQuotes(
+    layerPeerTickers,
+    tab === "peers" && peerScope === "layer" && layerPeerTickers.length > 0
+  );
+
   const peerRows = useMemo(() => {
     let base = [];
     if (peerScope === "layer" && activeLayerObj) {
@@ -109,13 +120,21 @@ export function IndustryRankPopover({
         .map((h) => {
           const t = h.t;
           const s = stockMap?.[t] || {};
+          const q = peerQuotes.get(t) || null;
           const epsRank = oneilIndex?.epsRankByTicker?.get(t) ?? s.eps_rating ?? 50;
           const rs = s.rs_rank ?? h.s ?? 0;
-          const chg = s.chg_live ?? s.change_pct ?? null;
+          const px = q?.rthPrice ?? q?.price ?? s.close ?? null;
+          const chg = typeof q?.change === "number" && Number.isFinite(q.change)
+            ? q.change
+            : (q?.previousClose > 0 && px > 0 ? ((px / q.previousClose) - 1) * 100 : (s.chg_live ?? s.change_pct ?? null));
+          const openPx = q?.open > 0 ? q.open : (s.open > 0 ? s.open : null);
+          const fromOpen = openPx > 0 && px > 0 ? ((px / openPx) - 1) * 100 : null;
+          let zvr = q && s.ticker ? zvrFor(s, q, profiles) : null;
+          if (zvr == null && s.rel_volume > 0) zvr = s.rel_volume;
           const off52 = s.off_52w_high ?? null;
           const stage = s.ticker ? classifyBaseStructure(s).stage : "—";
           const gradeEval = s.ticker
-            ? evalSetupGrade({ s, q: null, layer: tickerLayer?.[t], tiers, profiles, stockMap, tickerLayer, rsLayers })
+            ? evalSetupGrade({ s, q, layer: tickerLayer?.[t], tiers, profiles, stockMap, tickerLayer, rsLayers })
             : null;
           return {
             t,
@@ -124,6 +143,8 @@ export function IndustryRankPopover({
             rs: Math.round(rs),
             combined: Math.round(epsRank + rs),
             chg,
+            fromOpen,
+            zvr: zvr != null ? Math.round(zvr * 100) / 100 : null,
             off52,
             stage,
             gradeEval,
@@ -149,6 +170,8 @@ export function IndustryRankPopover({
           rs: r.rs,
           combined: r.combined,
           chg,
+          fromOpen: null,
+          zvr: s.rel_volume > 0 ? Math.round(s.rel_volume * 100) / 100 : null,
           off52,
           stage,
           gradeEval,
@@ -161,8 +184,17 @@ export function IndustryRankPopover({
     if (peerSortBy === "grade") {
       return [...filtered].sort((a, b) => (b.gradeScore - a.gradeScore) || (a.rank - b.rank));
     }
+    if (peerSortBy === "zvr") {
+      return [...filtered].sort((a, b) => ((b.zvr ?? -1) - (a.zvr ?? -1)) || (a.rank - b.rank));
+    }
+    if (peerSortBy === "chg") {
+      return [...filtered].sort((a, b) => ((b.chg ?? -999) - (a.chg ?? -999)) || (a.rank - b.rank));
+    }
+    if (peerSortBy === "fromOpen") {
+      return [...filtered].sort((a, b) => ((b.fromOpen ?? -999) - (a.fromOpen ?? -999)) || (a.rank - b.rank));
+    }
     return filtered;
-  }, [peerScope, activeLayerObj, groupStats, stockMap, tickerLayer, tiers, profiles, rsLayers, oneilIndex, normQ, peerSortBy]);
+  }, [peerScope, activeLayerObj, groupStats, stockMap, tickerLayer, tiers, profiles, rsLayers, oneilIndex, normQ, peerSortBy, peerQuotes]);
 
   const industryRows = useMemo(() => {
     return allIndustries.filter((g) => {
@@ -390,7 +422,10 @@ export function IndustryRankPopover({
                 </strong>
               </span>
               {activeLayerObj.b20 != null && <span>&gt;20d <strong style={{ color: A.text }}>{activeLayerObj.b20}%</strong></span>}
-              <span>Ranked by <strong>RS</strong> · click any peer to load chart</span>
+              <span>Ranked by <strong>RS</strong> · click headers to sort · click any peer to load chart</span>
+              {peerQuotesAt && (
+                <span style={{ color: A.green, fontWeight: 700, marginLeft: "auto" }}>● LIVE</span>
+              )}
             </>
           ) : tab === "peers" && groupStats ? (
             <>
@@ -437,30 +472,79 @@ export function IndustryRankPopover({
           {tab === "peers" ? (
             <table style={{ width: "100%", borderCollapse: "collapse" }}>
               <thead>
-                <tr>
-                  <th
-                    style={{ ...thStyle("right"), cursor: "pointer", color: peerSortBy === "rank" ? A.text : A.textMuted }}
-                    onClick={() => setPeerSortBy("rank")}
-                    title="Sort by peer rank"
-                  >
-                    #{peerSortBy === "rank" ? " ↑" : ""}
-                  </th>
-                  <th
-                    style={{ ...thStyle("left"), cursor: "pointer", color: peerSortBy === "grade" ? A.text : A.textMuted }}
-                    onClick={() => setPeerSortBy((p) => (p === "grade" ? "rank" : "grade"))}
-                    title="Sort by Setup Quality Grade (A+/A/B/C) — click any badge for breakdown"
-                  >
-                    Grade{peerSortBy === "grade" ? " ↓" : ""}
-                  </th>
-                  <th style={thStyle("left")}>Ticker</th>
-                  <th style={thStyle("left")}>Company</th>
-                  <th style={thStyle("right")} title="Combined EPS Rating + RS Rank">EPS+RS</th>
-                  <th style={thStyle("right")}>EPS</th>
-                  <th style={thStyle("right")}>RS</th>
-                  <th style={thStyle("right")}>Stage</th>
-                  <th style={thStyle("right")}>52W</th>
-                  <th style={thStyle("right")}>Chg%</th>
-                </tr>
+                {peerScope === "layer" ? (
+                  <tr>
+                    <th
+                      style={{ ...thStyle("right"), cursor: "pointer", color: peerSortBy === "rank" ? A.text : A.textMuted }}
+                      onClick={() => setPeerSortBy("rank")}
+                      title="Sort by peer RS rank"
+                    >
+                      #{peerSortBy === "rank" ? " ↑" : ""}
+                    </th>
+                    <th style={thStyle("left")}>Ticker</th>
+                    <th style={thStyle("left")}>Company</th>
+                    <th
+                      style={{ ...thStyle("right"), cursor: "pointer", color: peerSortBy === "rank" ? A.text : A.textMuted }}
+                      onClick={() => setPeerSortBy("rank")}
+                      title="Sort by Relative Strength rank"
+                    >
+                      RS{peerSortBy === "rank" ? " ↓" : ""}
+                    </th>
+                    <th
+                      style={{ ...thStyle("left"), cursor: "pointer", color: peerSortBy === "grade" ? A.text : A.textMuted }}
+                      onClick={() => setPeerSortBy((p) => (p === "grade" ? "rank" : "grade"))}
+                      title="Sort by Setup Quality Grade (A+/A/B/C) — click any badge for breakdown"
+                    >
+                      Grade{peerSortBy === "grade" ? " ↓" : ""}
+                    </th>
+                    <th
+                      style={{ ...thStyle("right"), cursor: "pointer", color: peerSortBy === "zvr" ? A.text : A.textMuted }}
+                      onClick={() => setPeerSortBy((p) => (p === "zvr" ? "rank" : "zvr"))}
+                      title="Sort by pace-adjusted Zanger Volume Ratio (ZVR)"
+                    >
+                      ZVR{peerSortBy === "zvr" ? " ↓" : ""}
+                    </th>
+                    <th
+                      style={{ ...thStyle("right"), cursor: "pointer", color: peerSortBy === "chg" ? A.text : A.textMuted }}
+                      onClick={() => setPeerSortBy((p) => (p === "chg" ? "rank" : "chg"))}
+                      title="Sort by session % change"
+                    >
+                      Chg%{peerSortBy === "chg" ? " ↓" : ""}
+                    </th>
+                    <th
+                      style={{ ...thStyle("right"), cursor: "pointer", color: peerSortBy === "fromOpen" ? A.text : A.textMuted }}
+                      onClick={() => setPeerSortBy((p) => (p === "fromOpen" ? "rank" : "fromOpen"))}
+                      title="Sort by intraday % move from today's open"
+                    >
+                      Opn%{peerSortBy === "fromOpen" ? " ↓" : ""}
+                    </th>
+                  </tr>
+                ) : (
+                  <tr>
+                    <th
+                      style={{ ...thStyle("right"), cursor: "pointer", color: peerSortBy === "rank" ? A.text : A.textMuted }}
+                      onClick={() => setPeerSortBy("rank")}
+                      title="Sort by peer rank"
+                    >
+                      #{peerSortBy === "rank" ? " ↑" : ""}
+                    </th>
+                    <th
+                      style={{ ...thStyle("left"), cursor: "pointer", color: peerSortBy === "grade" ? A.text : A.textMuted }}
+                      onClick={() => setPeerSortBy((p) => (p === "grade" ? "rank" : "grade"))}
+                      title="Sort by Setup Quality Grade (A+/A/B/C) — click any badge for breakdown"
+                    >
+                      Grade{peerSortBy === "grade" ? " ↓" : ""}
+                    </th>
+                    <th style={thStyle("left")}>Ticker</th>
+                    <th style={thStyle("left")}>Company</th>
+                    <th style={thStyle("right")} title="Combined EPS Rating + RS Rank">EPS+RS</th>
+                    <th style={thStyle("right")}>EPS</th>
+                    <th style={thStyle("right")}>RS</th>
+                    <th style={thStyle("right")}>Stage</th>
+                    <th style={thStyle("right")}>52W</th>
+                    <th style={thStyle("right")}>Chg%</th>
+                  </tr>
+                )}
               </thead>
               <tbody>
                 {peerRows.map((r) => {
@@ -483,37 +567,74 @@ export function IndustryRankPopover({
                       <td style={tdStyle("right", { color: isTop3 ? A.green : A.textMuted, fontWeight: isTop3 ? 800 : 500 })}>
                         #{r.rank}
                       </td>
-                      <td style={tdStyle("left")}>
-                        <SetupGradePill A={A} evalObj={r.gradeEval} onInspect={setWhyEval} />
-                      </td>
-                      <td style={tdStyle("left")}>
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}>
-                          <FlagButton t={r.t} A={A} />
-                          <strong style={{ color: isCurrent ? (A.cyan || "#38bdf8") : A.text }}>{r.t}</strong>
-                          <TierMark t={r.t} />
-                        </span>
-                      </td>
-                      <td style={tdStyle("left", { color: A.textDim, fontFamily: "inherit", fontSize: 11, maxWidth: 210, overflow: "hidden", textOverflow: "ellipsis" })}>
-                        {r.company || "—"}
-                      </td>
-                      <td style={tdStyle("right", { fontWeight: 800, color: r.combined >= 170 ? A.green : A.text })}>
-                        {r.combined}
-                      </td>
-                      <td style={tdStyle("right", { color: r.epsRank >= 80 ? A.green : A.textDim, fontWeight: r.epsRank >= 80 ? 700 : 400 })}>
-                        {r.epsRank}
-                      </td>
-                      <td style={tdStyle("right", { fontWeight: 700, color: r.rs >= 90 ? A.green : r.rs >= 70 ? "#fbbf24" : A.red })}>
-                        {r.rs}
-                      </td>
-                      <td style={tdStyle("right", { fontWeight: 700, color: stageClr(r.stage) })}>
-                        {r.stage}
-                      </td>
-                      <td style={tdStyle("right", { color: (r.off52 ?? -99) >= -10 ? A.green : A.textDim })}>
-                        {fmtPct(r.off52, 1)}
-                      </td>
-                      <td style={tdStyle("right", { fontWeight: 700, color: r.chg == null ? A.textMuted : r.chg >= 0 ? A.green : A.red })}>
-                        {fmtPct(r.chg, 1)}
-                      </td>
+                      {peerScope === "layer" ? (
+                        <>
+                          <td style={tdStyle("left")}>
+                            <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}>
+                              <FlagButton t={r.t} A={A} />
+                              <strong style={{ color: isCurrent ? (A.cyan || "#38bdf8") : A.text }}>{r.t}</strong>
+                              <TierMark t={r.t} />
+                            </span>
+                          </td>
+                          <td style={tdStyle("left", { color: A.textDim, fontFamily: "inherit", fontSize: 11, maxWidth: 210, overflow: "hidden", textOverflow: "ellipsis" })}>
+                            {r.company || "—"}
+                          </td>
+                          <td style={tdStyle("right", { fontWeight: 700, color: r.rs >= 90 ? A.green : r.rs >= 70 ? "#fbbf24" : A.red })}>
+                            {r.rs}
+                          </td>
+                          <td style={tdStyle("left")}>
+                            <SetupGradePill A={A} evalObj={r.gradeEval} onInspect={setWhyEval} />
+                          </td>
+                          <td
+                            style={tdStyle("right", {
+                              fontWeight: (r.zvr ?? 0) >= 1.5 ? 700 : 500,
+                              color: r.zvr == null ? A.textMuted : r.zvr >= 2.0 ? "#fbbf24" : r.zvr >= 1.5 ? A.green : A.textDim,
+                            })}
+                          >
+                            {r.zvr != null ? `${r.zvr.toFixed(1)}×` : "—"}
+                          </td>
+                          <td style={tdStyle("right", { fontWeight: 700, color: r.chg == null ? A.textMuted : r.chg >= 0 ? A.green : A.red })}>
+                            {fmtPct(r.chg, 1)}
+                          </td>
+                          <td style={tdStyle("right", { fontWeight: 600, color: r.fromOpen == null ? A.textMuted : r.fromOpen >= 0 ? A.green : A.red })}>
+                            {fmtPct(r.fromOpen, 1)}
+                          </td>
+                        </>
+                      ) : (
+                        <>
+                          <td style={tdStyle("left")}>
+                            <SetupGradePill A={A} evalObj={r.gradeEval} onInspect={setWhyEval} />
+                          </td>
+                          <td style={tdStyle("left")}>
+                            <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}>
+                              <FlagButton t={r.t} A={A} />
+                              <strong style={{ color: isCurrent ? (A.cyan || "#38bdf8") : A.text }}>{r.t}</strong>
+                              <TierMark t={r.t} />
+                            </span>
+                          </td>
+                          <td style={tdStyle("left", { color: A.textDim, fontFamily: "inherit", fontSize: 11, maxWidth: 210, overflow: "hidden", textOverflow: "ellipsis" })}>
+                            {r.company || "—"}
+                          </td>
+                          <td style={tdStyle("right", { fontWeight: 800, color: r.combined >= 170 ? A.green : A.text })}>
+                            {r.combined}
+                          </td>
+                          <td style={tdStyle("right", { color: r.epsRank >= 80 ? A.green : A.textDim, fontWeight: r.epsRank >= 80 ? 700 : 400 })}>
+                            {r.epsRank}
+                          </td>
+                          <td style={tdStyle("right", { fontWeight: 700, color: r.rs >= 90 ? A.green : r.rs >= 70 ? "#fbbf24" : A.red })}>
+                            {r.rs}
+                          </td>
+                          <td style={tdStyle("right", { fontWeight: 700, color: stageClr(r.stage) })}>
+                            {r.stage}
+                          </td>
+                          <td style={tdStyle("right", { color: (r.off52 ?? -99) >= -10 ? A.green : A.textDim })}>
+                            {fmtPct(r.off52, 1)}
+                          </td>
+                          <td style={tdStyle("right", { fontWeight: 700, color: r.chg == null ? A.textMuted : r.chg >= 0 ? A.green : A.red })}>
+                            {fmtPct(r.chg, 1)}
+                          </td>
+                        </>
+                      )}
                     </tr>
                   );
                 })}
