@@ -378,6 +378,21 @@ export function selectDailyBriefIndexEntries(briefIndex, zangerIndex, maxDays = 
     .slice(0, maxDays);
 }
 
+function formatRegimeText(regime, fallback = "Active Session") {
+  if (!regime) return fallback;
+  if (typeof regime === "string") return regime;
+  if (typeof regime === "object") {
+    const main = regime.status || regime.posture || regime.stance || regime.label || "";
+    const exp = regime.exposure || regime.exposurePosture || regime.grossExposure || (regime.exposurePct != null ? `${regime.exposurePct}%` : "");
+    const parts = [
+      typeof main === "string" ? main.trim() : "",
+      typeof exp === "string" && exp.trim() ? `Exposure ${exp.trim()}` : "",
+    ].filter(Boolean);
+    return parts.length ? parts.join(" · ") : fallback;
+  }
+  return String(regime);
+}
+
 export function normalizeHistoricalDaySetups({ date, zangerSnap, briefSnap, stockMap = {} } = {}) {
   const out = [];
   const seen = new Set();
@@ -447,10 +462,11 @@ export function normalizeHistoricalDaySetups({ date, zangerSnap, briefSnap, stoc
     });
   }
 
+  const fallbackRegime = zangerSnap?.leaderDamage?.damagedLeaders?.length >= 8 ? "Caution (8+ DMG)" : "Active Session";
   return {
     date,
-    headline: briefSnap?.headline || zangerSnap?.subject || `${date} Session`,
-    regime: briefSnap?.regime || (zangerSnap?.leaderDamage?.damagedLeaders?.length >= 8 ? "Caution (8+ DMG)" : "Active Session"),
+    headline: typeof briefSnap?.headline === "string" ? briefSnap.headline : (typeof zangerSnap?.subject === "string" ? zangerSnap.subject : `${date} Session`),
+    regime: formatRegimeText(briefSnap?.regime, fallbackRegime),
     damagedCount: zangerSnap?.leaderDamage?.damagedLeaders?.length ?? null,
     setups: out,
   };

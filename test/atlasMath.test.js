@@ -110,10 +110,14 @@ test("selectDailyBriefIndexEntries and normalizeHistoricalDaySetups compute live
     },
     briefSnap: {
       headline: "Cyber Surge",
+      regime: { status: "Confirmed Uptrend", exposure: "70%–85%", qqq: {}, spy: {}, iwm: {}, breadth: {} },
       focusSetups: [{ ticker: "OKTA", grade: "A+", theme: "Cyber", layer: "Platform", price: 210.34, rs: 97 }],
     },
     stockMap: { QLYS: { close: 243.81 }, OKTA: { close: 228.41 } },
   });
+  assert.equal(typeof norm.regime, "string");
+  assert.ok(norm.regime.includes("Confirmed Uptrend"));
+  assert.ok(norm.regime.includes("70%–85%"));
   assert.equal(norm.setups.length, 2);
   assert.equal(norm.setups[0].ticker, "QLYS");
   assert.ok(norm.setups[0].retPct > 15);
