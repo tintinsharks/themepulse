@@ -195,7 +195,7 @@ test("scoreBreadth, scoreExecution, and buildQuadrant use monitor metrics and av
   const realExec = scoreExecution(REAL_MONITOR);
   assert.ok(Number.isFinite(realExec.score) && realExec.score >= 0 && realExec.score <= 100);
   const realQuad = buildQuadrant(REAL_MONITOR, REAL_BREADTH);
-  assert.ok(["AGGRESSIVE", "BULLISH", "SELECTIVE", "DEFENSIVE"].includes(realQuad.regime));
+  assert.ok(["AGGRESSIVE", "BULLISH", "CAUTIOUS", "DEFENSIVE"].includes(realQuad.regime));
   assert.ok(Array.isArray(REAL_RS_ROTATION.layers) && REAL_RS_ROTATION.layers.length > 0);
 
   // Genuine weak tape still classifies as DEFENSIVE

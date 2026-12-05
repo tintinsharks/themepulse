@@ -192,6 +192,37 @@ export const TIGHT_BASES_PRESET = {
   defaultSort: { k: "rs", d: -1 },
 };
 
+// Dual-Engine Confluence preset: Theme & Layer Tail-Wind × Breakout & Setup Engine
+// (excludes rolling-over ROC² layers <= -15, sorted by Confluence score descending).
+export const CONFLUENCE_PRESET = {
+  catTab: "all",
+  baseFilter: "core",
+  boFilter: null,
+  only9M: false,
+  onlyOrh: false,
+  only30m: false,
+  onlyNear52w: false,
+  onlyFresh: false,
+  onlyEmaStack: false,
+  onlyEarly: false,
+  onlyPullback: false,
+  only2dt: false,
+  only8w: false,
+  onlyVsSpy: false,
+  onlyPp: false,
+  onlyConfluence: true,
+  minDollarVol: 20e6,
+  noHealth: false,
+  themeFilter: null,
+  excludedThemes: [],
+  minAdr: 3.0,
+  minZvr: 1.0,
+  minRs: 0,
+  epsOnly: false,
+  cleanOnly: false,
+  defaultSort: { k: "confluence", d: -1 },
+};
+
 // Early wake-up: green / above open, not yet extended (> 1.15x ADR or > +4.5%)
 export function isRowEarlyWakeup(r) {
   if (!r) return false;

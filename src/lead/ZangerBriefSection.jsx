@@ -39,16 +39,21 @@ import { computeMarketTopGauge, resolveGroupScoreOpts } from "./oneilMath.js";
 import {
   ALL_PRESET,
   BREAKOUTS_PRESET,
+  CONFLUENCE_PRESET,
   DEFAULT_GOTO_PRESET,
   EARLY_PRESET,
   GOTO_STORAGE_KEY,
   PULLBACK_PRESET,
   TIGHT_BASES_PRESET,
+  buildGoToBriefingAnalysis,
+  buildPresetScreensDigest,
+  buildTier1ConfluenceSetups,
   isRow2dt,
   isRow8w,
   isRowEarlyWakeup,
   isRowPullback50,
 } from "./gotoAnalysis.js";
+import { buildConfluenceScan } from "./confluenceMath.js";
 import BreakoutFollowThroughCard from "./BreakoutFollowThroughCard.jsx";
 import SignalAttributionCard from "./SignalAttributionCard.jsx";
 import MarketBreadthCard from "../components/MarketBreadthCard.jsx";
@@ -128,6 +133,7 @@ function sanitizePresetConfig(raw, fallback = DEFAULT_GOTO_PRESET) {
     only8w: Boolean(raw.only8w),
     onlyVsSpy: Boolean(raw.onlyVsSpy),
     onlyPp: Boolean(raw.onlyPp),
+    onlyConfluence: Boolean(raw.onlyConfluence),
     minDollarVol: typeof raw.minDollarVol === "number" && Number.isFinite(raw.minDollarVol) && raw.minDollarVol >= 0 ? raw.minDollarVol : fallback.minDollarVol,
     noHealth: raw.noHealth == null ? fallback.noHealth : Boolean(raw.noHealth),
     themeFilter: typeof raw.themeFilter === "string" && raw.themeFilter ? raw.themeFilter : null,
@@ -193,6 +199,7 @@ function matchesPreset(cur, target) {
     cur.only8w === Boolean(target.only8w) &&
     cur.onlyVsSpy === Boolean(target.onlyVsSpy) &&
     cur.onlyPp === Boolean(target.onlyPp) &&
+    cur.onlyConfluence === Boolean(target.onlyConfluence) &&
     cur.minDollarVol === (target.minDollarVol ?? 0) &&
     cur.noHealth === Boolean(target.noHealth) &&
     cur.themeFilter === (target.themeFilter ?? null) &&
@@ -337,6 +344,7 @@ export default function ZangerBriefSection({
   const [only8w, setOnly8w] = useState(() => Boolean(loadGotoPreset().only8w)); // 8-Week MA touch / support
   const [onlyVsSpy, setOnlyVsSpy] = useState(() => Boolean(loadGotoPreset().onlyVsSpy)); // Red-tape / intraday outperformance vs SPY
   const [onlyPp, setOnlyPp] = useState(() => loadGotoPreset().onlyPp); // >= 2 pocket pivots in last 30 sessions
+  const [onlyConfluence, setOnlyConfluence] = useState(() => Boolean(loadGotoPreset().onlyConfluence)); // dual-engine Theme Tail-Wind x Breakout/Setup confluence
   const [minDollarVol, setMinDollarVol] = useState(() => loadGotoPreset().minDollarVol); // 0 | 20e6 | 50e6 | 100e6
   const [bars30Map, setBars30Map] = useState({});
   const [bars30Loading, setBars30Loading] = useState(false);
@@ -452,6 +460,7 @@ export default function ZangerBriefSection({
     setOnly8w(Boolean(preset.only8w));
     setOnlyVsSpy(Boolean(preset.onlyVsSpy));
     setOnlyPp(Boolean(preset.onlyPp));
+    setOnlyConfluence(Boolean(preset.onlyConfluence));
     setMinDollarVol(preset.minDollarVol ?? 0);
     setNoHealth(preset.noHealth);
     setThemeFilter(preset.themeFilter);
@@ -489,6 +498,7 @@ export default function ZangerBriefSection({
     only8w,
     onlyVsSpy,
     onlyPp,
+    onlyConfluence,
     minDollarVol,
     noHealth,
     themeFilter,
@@ -551,6 +561,7 @@ export default function ZangerBriefSection({
     only8w,
     onlyVsSpy,
     onlyPp,
+    onlyConfluence,
     minDollarVol,
     noHealth,
     themeFilter,
@@ -562,7 +573,7 @@ export default function ZangerBriefSection({
     cleanOnly,
   }), [
     catTab, baseFilter, boFilter, only9M, onlyOrh, only30m, onlyNear52w,
-    onlyFresh, onlyEmaStack, onlyEarly, onlyPullback, only2dt, only8w, onlyVsSpy, onlyPp, minDollarVol,
+    onlyFresh, onlyEmaStack, onlyEarly, onlyPullback, only2dt, only8w, onlyVsSpy, onlyPp, onlyConfluence, minDollarVol,
     noHealth, themeFilter, excludedThemes, minAdr, minZvr, minRs, epsOnly, cleanOnly,
   ]);
 
@@ -590,12 +601,16 @@ export default function ZangerBriefSection({
     () => matchesPreset(currentFilterState, TIGHT_BASES_PRESET),
     [currentFilterState]
   );
+  const isConfluencePresetActive = useMemo(
+    () => matchesPreset(currentFilterState, CONFLUENCE_PRESET),
+    [currentFilterState]
+  );
   const activeCustomPresetId = useMemo(
     () => customPresets.find((p) => matchesPreset(currentFilterState, p.config))?.id || null,
     [currentFilterState, customPresets]
   );
 
-  // Support bookmarkable URL hotlinks (?preset=goto|pullback|early|tight|breakouts|all or #goto)
+  // Support bookmarkable URL hotlinks (?preset=goto|pullback|early|tight|breakouts|confluence|all or #goto)
   useEffect(() => {
     try {
       const qs = new URLSearchParams(window.location.search);
@@ -610,9 +625,11 @@ export default function ZangerBriefSection({
               ? TIGHT_BASES_PRESET
               : pKey === "breakouts" || pKey === "bo"
                 ? BREAKOUTS_PRESET
-                : pKey === "all"
-                  ? ALL_PRESET
-                  : null;
+                : pKey === "confluence" || pKey === "conf"
+                  ? CONFLUENCE_PRESET
+                  : pKey === "all"
+                    ? ALL_PRESET
+                    : null;
       if (targetPreset) {
         applyGotoPreset(targetPreset);
         setTimeout(() => {
@@ -887,6 +904,30 @@ export default function ZangerBriefSection({
   }, [layers, members, stockMap, liveComputed, liveOn, quotes, spyChg, noHealth]);
   const surgingLayersTop = useMemo(() => liveLayerHeat.surging.slice(0, 8), [liveLayerHeat]);
 
+  // Live Dual-Engine Confluence Scan (Theme/Layer Tail-Wind × Breakout/Setup Engine),
+  // updated automatically on every 60s live quote refresh.
+  const confluenceScan = useMemo(() => {
+    const scored = liveComputed?.allScored;
+    if (!scored?.length && (!stockMap || !Object.keys(stockMap).length)) {
+      return { rows: [], clusters: [], counts: { dual: 0, apex: 0, high: 0, breakout: 0, coiled: 0, all: 0, rolloverExcluded: 0 } };
+    }
+    return buildConfluenceScan({
+      stockMap,
+      layers,
+      tickerLayer,
+      tiers,
+      themes,
+      allScored: scored?.length ? scored : null,
+      opts: { excludeRollover: true, noHealth: false },
+    });
+  }, [liveComputed?.allScored, stockMap, layers, tickerLayer, tiers, themes]);
+
+  const confluenceByTicker = useMemo(() => {
+    const m = new Map();
+    for (const r of confluenceScan.rows) m.set(r.t, r);
+    return m;
+  }, [confluenceScan.rows]);
+
   // On-demand 30m OHLC scan: only fetches 30m bars when ORH or 30m is explicitly toggled ON
   // (up to 120 filtered stocks — 100% of the Go-To pool — with zero background fetch overhead).
   const pivot30Scan = useMemo(() => {
@@ -919,6 +960,7 @@ export default function ZangerBriefSection({
       if (only8w && !isRow8w(r, stockMap)) return false;
       if (onlyVsSpy && !isRowVsSpy(r, spyChg)) return false;
       if (onlyPp && (r.ppCount ?? stockMap?.[r.ticker]?.pp_count_30d ?? 0) < 2) return false;
+      if (onlyConfluence && !confluenceByTicker.get(r.ticker)?.isDualConfluence) return false;
       if (minDollarVol > 0 && (r.avgDollarVol ?? stockMap?.[r.ticker]?.avg_dollar_vol_raw ?? 0) < minDollarVol) return false;
       if ((catTab === "zanger" || catTab === "bo" || catTab === "all") && minZvr > 1.0 && (r.zvr ?? 0) < minZvr) return false;
       if (minRs > 0 && (r.rs ?? 0) < minRs) return false;
@@ -961,6 +1003,8 @@ export default function ZangerBriefSection({
     only8w,
     onlyVsSpy,
     onlyPp,
+    onlyConfluence,
+    confluenceByTicker,
     minDollarVol,
     onlyOrh,
     only30m,
@@ -1052,6 +1096,61 @@ export default function ZangerBriefSection({
     }
     return map;
   }, [bars30Map, quotes, stockMap, liveOn]);
+
+  // 5-Point Tier-1 Confluence Engine (matches Gmail brief & Google Sheet 5-point tracker):
+  // Scores 0..5 across Group/ROC², Multi-Screen, Tape vs SPY, 30m ORH/Fresh, and Catalyst/Clean ER.
+  const tier1Confluence = useMemo(() => {
+    const scored = liveComputed?.allScored;
+    const orhSet = new Set();
+    for (const [tk, p30] of pivot30ByTicker.entries()) {
+      if (p30?.openingRange?.status === "ORH_BO") orhSet.add(tk);
+    }
+    const goToAnalysis = scored?.length
+      ? buildGoToBriefingAnalysis({
+          allScored: scored,
+          stockMap,
+          tickerLayer,
+          layers,
+          themes,
+          headlines: snap?.headlines || null,
+        })
+      : (snap?.goToAnalysis || null);
+    const presetScreens = scored?.length
+      ? buildPresetScreensDigest({
+          allScored: scored,
+          stockMap,
+          tickerLayer,
+          layers,
+          themes,
+          headlines: snap?.headlines || null,
+          maxPicks: 40,
+        })
+      : (snap?.presetScreens || null);
+    if (!goToAnalysis && !presetScreens) {
+      return { tier1: [], coiledWatch: [], quickCopy: "", tier1Count: 0, fiveOfFiveCount: 0, fourOfFiveCount: 0 };
+    }
+    return buildTier1ConfluenceSetups({
+      goToAnalysis,
+      presetScreens,
+      liveLayerHeat,
+      layers,
+      tickerLayer,
+      stockMap,
+      spyChg,
+      orhSet,
+      limit: 200,
+      coiledLimit: 60,
+    });
+  }, [liveComputed?.allScored, pivot30ByTicker, stockMap, tickerLayer, layers, themes, snap?.headlines, snap?.goToAnalysis, snap?.presetScreens, liveLayerHeat, spyChg]);
+
+  const tier1ByTicker = useMemo(() => {
+    const m = new Map();
+    for (const r of tier1Confluence.tier1 || []) m.set(r.ticker, r);
+    for (const r of tier1Confluence.coiledWatch || []) {
+      if (!m.has(r.ticker)) m.set(r.ticker, r);
+    }
+    return m;
+  }, [tier1Confluence]);
 
   // Fetch fresh Finviz headlines via shared newsStore for top 8 live movers (5m LRU cache)
   const top8Key = useMemo(() => {
@@ -1391,6 +1490,10 @@ export default function ZangerBriefSection({
     if (boFilter && !(r.breakoutTypes || []).includes(boFilter)) return false;
     return true;
   });
+  const isRowConfluence = (r) => Boolean(
+    confluenceByTicker.get(r?.ticker)?.isDualConfluence ||
+    (tier1ByTicker.get(r?.ticker)?.confluenceScore ?? 0) >= 3
+  );
   const passesSyncFilters = (r) => {
     if (only9M && !isRow9M(r)) return false;
     if (onlyNear52w && !isRowNear52w(r)) return false;
@@ -1402,6 +1505,7 @@ export default function ZangerBriefSection({
     if (only8w && !isRow8w(r, stockMap)) return false;
     if (onlyVsSpy && !isRowVsSpy(r, spyChg)) return false;
     if (onlyPp && getRowPpCount(r) < 2) return false;
+    if (onlyConfluence && !isRowConfluence(r)) return false;
     if (minDollarVol > 0 && getRowAvgDollarVol(r) < minDollarVol) return false;
     if ((catTab === "zanger" || catTab === "bo" || catTab === "all") && minZvr > 1.0 && (r.zvr ?? 0) < minZvr) return false;
     if (minRs > 0 && (r.rs ?? 0) < minRs) return false;
@@ -1434,6 +1538,7 @@ export default function ZangerBriefSection({
   const count2dt = tabBaseRows.filter((r) => isRow2dt(r, stockMap)).length;
   const count8w = tabBaseRows.filter((r) => isRow8w(r, stockMap)).length;
   const countVsSpy = tabBaseRows.filter((r) => isRowVsSpy(r, spyChg)).length;
+  const countConfluence = tabBaseRows.filter(isRowConfluence).length;
   const isRedSpyTape = spyChg != null && spyChg <= -0.25;
 
   const filteredNoTheme = syncFilteredNoTheme.filter((r) => {
@@ -1556,6 +1661,11 @@ export default function ZangerBriefSection({
 
   const allSortedMovers = [...filteredRows].sort((a, b) => {
     return cmpSort(a, b, moverSort, (r, k) => {
+      if (k === "confluence") {
+        const cScore = confluenceByTicker.get(r.ticker)?.score ?? 0;
+        const t1Score = tier1ByTicker.get(r.ticker)?.confluenceScore ?? 0;
+        return cScore > 0 || t1Score > 0 ? cScore * 10 + t1Score : -1;
+      }
       if (k === "aplus") return aPlusByTicker.get(r.ticker)?.score ?? 0;
       if (k === "sig") {
         return (r.breakoutTypes?.length || 0) * 10
@@ -1620,6 +1730,7 @@ export default function ZangerBriefSection({
     (onlyEarly ? 1 : 0) +
     (onlyPullback ? 1 : 0) +
     (only2dt ? 1 : 0) +
+    (onlyConfluence ? 1 : 0) +
     (only8w ? 1 : 0) +
     (onlyVsSpy ? 1 : 0) +
     (onlyPp ? 1 : 0) +
@@ -1636,6 +1747,7 @@ export default function ZangerBriefSection({
     setOnlyEarly(false);
     setOnlyPullback(false);
     setOnly2dt(false);
+    setOnlyConfluence(false);
     setOnly8w(false);
     setOnlyVsSpy(false);
     setOnlyPp(false);
@@ -2121,6 +2233,34 @@ export default function ZangerBriefSection({
               }}
             >
               Breakouts
+            </button>
+            <button
+              type="button"
+              onClick={() => applyGotoPreset(CONFLUENCE_PRESET)}
+              title={`[Dual-Engine + 5-Pt Tier-1 Confluence] Theme & Layer Tail-Wind (Leading/Emerging · ROC²↗ · Layer Flow · Cluster, excludes ROC²↘ ≤ −15) × Breakout & Setup Engine (★ Go-To · Zanger/Stockbee/QMAG · 2DT · Early · PB50 · A+) · Dual: ${confluenceScan.counts.apex} APEX · ${confluenceScan.counts.dual} Dual | 5-Pt Tier-1: ${tier1Confluence.fiveOfFiveCount} (5/5) · ${tier1Confluence.fourOfFiveCount} (4/5) · ${tier1Confluence.tier1Count} total · bookmark ?preset=confluence`}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 4,
+                background: isConfluencePresetActive ? "rgba(16,185,129,0.20)" : "transparent",
+                border: `1px solid ${isConfluencePresetActive ? "#10b981" : A.border}`,
+                color: isConfluencePresetActive ? "#10b981" : A.textDim,
+                borderRadius: 6,
+                padding: "3px 7px",
+                fontSize: 10.5,
+                fontWeight: isConfluencePresetActive ? 800 : 600,
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+              }}
+            >
+              <span>⚡ Confluence</span>
+              {confluenceScan.counts.dual > 0 && (
+                <span style={{ fontFamily: MONO, fontSize: 9.5, opacity: 0.85 }}>
+                  {confluenceScan.counts.apex > 0
+                    ? `${confluenceScan.counts.apex}★`
+                    : confluenceScan.counts.dual}
+                </span>
+              )}
             </button>
             <span aria-hidden="true" style={{ width: 1, height: 14, background: A.border, margin: "0 2px" }} />
             <button
@@ -2895,6 +3035,19 @@ export default function ZangerBriefSection({
                 >
                   vs SPY+ <span style={{ opacity: 0.75 }}>{countVsSpy}</span>
                 </button>
+                <button
+                  onClick={() => {
+                    setOnlyConfluence((v) => {
+                      const next = !v;
+                      if (next) setMoverSort({ k: "confluence", d: -1 });
+                      return next;
+                    });
+                  }}
+                  title="Dual-Engine Confluence: Theme & Layer Tail-Wind (Leading/ROC²/Flow/Cluster, no ROC²↘) × Breakout & Setup Engine (★Go-To/BO/2DT/Early/PB50)"
+                  style={{ ...chipStyle(onlyConfluence, "#10b981"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  ⚡ Conf <span style={{ opacity: 0.75 }}>{countConfluence}</span>
+                </button>
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
                 {showZvrFilter && (
@@ -3217,6 +3370,20 @@ export default function ZangerBriefSection({
                     })()}
                     {(() => {
                       const ap = aPlusByTicker.get(m.ticker);
+                      const conf = confluenceByTicker.get(m.ticker);
+                      const t1 = tier1ByTicker.get(m.ticker);
+                      const t1Score = t1?.confluenceScore ?? 0;
+                      const showT1Badge = Boolean(t1 && ((onlyConfluence && t1Score >= 3) || t1Score >= 4));
+                      const t1Color = t1Score >= 5 ? A.green : t1Score === 4 ? "#fbbf24" : "#38bdf8";
+                      const t1Tip = t1
+                        ? `Tier-1 ${t1Score}/5 (Gmail/Sheet): ${(t1.confluenceTags || []).join(" · ") || "—"}${t1.screens?.length ? ` · Screens: ${t1.screens.join("+")}` : ""}${t1.stopPx != null ? ` · Stop $${t1.stopPx.toFixed(2)}` : ""}`
+                        : "";
+                      const showConfBadge = Boolean(conf?.isDualConfluence && (onlyConfluence || conf.conviction === "APEX"));
+                      const confColor = conf?.conviction === "APEX" ? A.green : conf?.conviction === "HIGH" ? "#fbbf24" : "#38bdf8";
+                      const confTip = conf
+                        ? `Confluence ${conf.conviction} ${conf.score}/100 (${conf.tailwindPts} TW + ${conf.setupPts} SU) · TW: ${conf.signals.filter((s) => s.group === "tailwind").map((s) => s.label).join(" · ") || "—"} | SU: ${conf.signals.filter((s) => s.group === "setup").map((s) => s.label).join(" · ") || "—"}`
+                        : "";
+                      const combinedTip = [ap ? ap.tip : null, t1Tip || null, confTip || null].filter(Boolean).join("\n");
                       const apColor = !ap ? A.textMuted : ap.tone === "good" ? A.green : ap.tone === "cyan" ? A.cyan : ap.tone === "amber" ? "#f59e0b" : A.textMuted;
                       const fo = typeof m.fromOpen === "number" && Number.isFinite(m.fromOpen) ? m.fromOpen : null;
                       const chgV = typeof m.chg === "number" && Number.isFinite(m.chg) ? m.chg : null;
@@ -3241,11 +3408,49 @@ export default function ZangerBriefSection({
                               setWhyTicker(m.ticker);
                             }
                           }}
-                          title={ap ? `${ap.tip} — Click to inspect Why It Scored` : undefined}
+                          title={combinedTip ? `${combinedTip}${ap ? " — Click to inspect Why It Scored" : ""}` : undefined}
                           style={mtd("right", { whiteSpace: "nowrap" })}
                         >
                           {ap ? (
                             <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "flex-end", gap: 4 }}>
+                              {showT1Badge && (
+                                <span
+                                  title={t1Tip}
+                                  style={{
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    fontFamily: MONO,
+                                    fontSize: 9.5,
+                                    fontWeight: 800,
+                                    padding: "1px 4px",
+                                    borderRadius: 4,
+                                    color: t1Color,
+                                    background: `${t1Color}1f`,
+                                    border: `1px solid ${t1Color}66`,
+                                  }}
+                                >
+                                  {t1Score}/5
+                                </span>
+                              )}
+                              {showConfBadge && (
+                                <span
+                                  title={confTip}
+                                  style={{
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    fontFamily: MONO,
+                                    fontSize: 9.5,
+                                    fontWeight: 800,
+                                    padding: "1px 4px",
+                                    borderRadius: 4,
+                                    color: confColor,
+                                    background: `${confColor}1c`,
+                                    border: `1px solid ${confColor}55`,
+                                  }}
+                                >
+                                  ⚡{conf.score}{conf.conviction === "APEX" ? "★" : ""}
+                                </span>
+                              )}
                               <button
                                 type="button"
                                 onClick={(e) => {

@@ -11,6 +11,7 @@
     "test": "node --test",
     "scan:zanger": "node scripts/zanger-scan.mjs",
     "sync:sheet": "node scripts/sync-sheet-setups.mjs",
+    "scan:confluence": "node scripts/confluence-scan.mjs",
     "audit:taxonomy": "node scripts/audit-taxonomy.mjs",
     "optimize:data": "node scripts/optimize-dashboard-data.mjs"
   },

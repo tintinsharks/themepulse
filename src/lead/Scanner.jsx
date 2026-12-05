@@ -54,6 +54,13 @@ import {
   buildVolRiseRows,
 } from "./oneilMath.js";
 import OneilScannerView from "./OneilScannerView.jsx";
+import {
+  CONFLUENCE_MODES,
+  DEFAULT_CONFLUENCE_OPTS,
+  buildConfluenceScan,
+  filterConfluenceMode,
+} from "./confluenceMath.js";
+import ConfluenceScannerView from "./ConfluenceScannerView.jsx";
 
 // ── Scanner: Elite RS + 30m Pivot + EP/BGU + preset momentum & Stockbee scans
 const PIVOT30_SCAN = "pivot30";
@@ -88,7 +95,12 @@ const ONEIL_ACCENT = "#f59e0b";
 const VALID_ONEIL_MODES = new Set(ONEIL_MODES.map(([k]) => k));
 const ONEIL_MODE_NOTES = Object.fromEntries(ONEIL_MODES.map(([k, , tip]) => [k, tip]));
 
-const VALID_SCANS = new Set([...ALL_SCANS.map(([k]) => k), PIVOT30_SCAN, EP_SCAN, INST13F_SCAN, ONEIL_SCAN]);
+const CONFLUENCE_SCAN = "confluence";
+const CONFLUENCE_ACCENT = "#10b981";
+const VALID_CONFLUENCE_MODES = new Set(CONFLUENCE_MODES.map(([k]) => k));
+const CONFLUENCE_MODE_NOTES = Object.fromEntries(CONFLUENCE_MODES.map(([k, , tip]) => [k, tip]));
+
+const VALID_SCANS = new Set([...ALL_SCANS.map(([k]) => k), PIVOT30_SCAN, EP_SCAN, INST13F_SCAN, ONEIL_SCAN, CONFLUENCE_SCAN]);
 const ELITE_IDS = new Set(ELITE_RS_SCANS.map(([k]) => k));
 
 function normTicker(x) {
@@ -97,7 +109,7 @@ function normTicker(x) {
 }
 
 function defaultSortFor(k) {
-  if (k === PIVOT30_SCAN || k === EP_SCAN || k === ONEIL_SCAN) return { k: "score", d: -1 };
+  if (k === PIVOT30_SCAN || k === EP_SCAN || k === ONEIL_SCAN || k === CONFLUENCE_SCAN) return { k: "score", d: -1 };
   if (k === INST13F_SCAN) return { k: "netPct", d: -1 };
   if (k === "s20") return { k: "ago", d: 1 };
   return { k: "gradeScore", d: -1 };
@@ -275,6 +287,26 @@ function ScannerPanel({
     if (nextMode === "groups") setSort({ k: "groupRank", d: -1 });
     else if (nextMode === "volrise") setSort({ k: "volPctRise", d: -1 });
     else setSort({ k: "score", d: -1 });
+  };
+
+  // Dual-Engine Confluence Scan state (Theme/Layer Tail-Wind + Breakout/Setup Engine)
+  const [confluenceMode, setConfluenceMode] = useState(() => {
+    try {
+      const saved = localStorage.getItem("tp-confluence-mode");
+      if (VALID_CONFLUENCE_MODES.has(saved)) return saved;
+    } catch { /* ignore */ }
+    return "dual";
+  });
+  const [confluenceOpts, setConfluenceOpts] = useState(() => ({
+    excludeRollover: DEFAULT_CONFLUENCE_OPTS.excludeRollover,
+    noHealth: DEFAULT_CONFLUENCE_OPTS.noHealth,
+  }));
+  const [confluenceCluster, setConfluenceCluster] = useState(null);
+  const switchConfluenceMode = (nextMode) => {
+    setConfluenceMode(nextMode);
+    setConfluenceCluster(null);
+    try { localStorage.setItem("tp-confluence-mode", nextMode); } catch { /* ignore */ }
+    setSort({ k: "score", d: -1 });
   };
 
   // Power filters (inside existing filter strip — zero extra rows)
@@ -639,11 +671,26 @@ function ScannerPanel({
     };
   }, [stockMap, oneilIndex, passesFilters, oneilOpts]);
 
+  const confluencePre = useMemo(
+    () =>
+      buildConfluenceScan({
+        stockMap,
+        layers,
+        tickerLayer,
+        tiers,
+        profiles,
+        themes: pipeline?.themes || [],
+        opts: confluenceOpts,
+      }),
+    [stockMap, layers, tickerLayer, tiers, profiles, pipeline?.themes, confluenceOpts]
+  );
+
   const live = useMemo(() => {
     if (scan === PIVOT30_SCAN) return pivotCandidates;
     if (scan === EP_SCAN) return epCandidates;
     if (scan === INST13F_SCAN) return inst13f.rows.slice(0, 80).map((r) => r.ticker);
     if (scan === ONEIL_SCAN) return (oneilPre[oneilMode]?.rows || []).slice(0, 80).map((r) => r.t);
+    if (scan === CONFLUENCE_SCAN) return confluencePre.rows.slice(0, 80).map((r) => r.t);
     const set = new Set();
     for (const [t, h] of Object.entries(pre)) {
       if (h[scan]) { set.add(t); continue; }
@@ -669,7 +716,7 @@ function ScannerPanel({
       ) set.add(t);
     }
     return [...set];
-  }, [pre, scan, stockMap, pivotCandidates, epCandidates, inst13f.rows, oneilPre, oneilMode]);
+  }, [pre, scan, stockMap, pivotCandidates, epCandidates, inst13f.rows, oneilPre, oneilMode, confluencePre.rows]);
 
   const { quotes, at } = useScanQuotes(live, true);
 
@@ -688,7 +735,7 @@ function ScannerPanel({
   }, [pre, quotes, stockMap, profiles, passesFilters]);
 
   const rows = useMemo(() => {
-    if (scan === PIVOT30_SCAN || scan === EP_SCAN || scan === INST13F_SCAN || scan === ONEIL_SCAN) return [];
+    if (scan === PIVOT30_SCAN || scan === EP_SCAN || scan === INST13F_SCAN || scan === ONEIL_SCAN || scan === CONFLUENCE_SCAN) return [];
     const out = [];
     Object.values(stockMap || {}).forEach((s) => {
       if (!passesFilters(s)) return;
@@ -1078,6 +1125,47 @@ function ScannerPanel({
     return out;
   }, [scan, oneilMode, oneilPre, oneilIndex, oneilOpts.newHighOnly, stockMap, quotes, profiles, passesFilters, tickerLayer, matchesSearchAndLayer, sort]);
 
+  const confluenceLive = useMemo(() => {
+    if (scan !== CONFLUENCE_SCAN) return confluencePre;
+    if (!quotes || quotes.size === 0) return confluencePre;
+    return buildConfluenceScan({
+      stockMap,
+      layers,
+      tickerLayer,
+      tiers,
+      quotes,
+      profiles,
+      themes: pipeline?.themes || [],
+      opts: confluenceOpts,
+    });
+  }, [scan, confluencePre, quotes, stockMap, layers, tickerLayer, tiers, profiles, pipeline?.themes, confluenceOpts]);
+
+  const confluenceDisplayRows = useMemo(() => {
+    if (scan !== CONFLUENCE_SCAN) return [];
+    const base = filterConfluenceMode(confluenceLive.rows, confluenceMode);
+    const out = [];
+    for (const r of base) {
+      const s = r.stock || stockMap?.[r.t];
+      if (!passesFilters(s)) continue;
+      if (!matchesSearchAndLayer(r.t, `${r.theme} ${r.layer}`)) continue;
+      if (confluenceCluster && `${r.theme} · ${r.layer}` !== confluenceCluster) continue;
+      out.push(r);
+    }
+    const { k, d } = sort;
+    out.sort((a, b) => {
+      if (k === "t" || k === "layer" || k === "theme") {
+        return String(a[k] || "").localeCompare(String(b[k] || "")) * d || b.score - a.score || a.t.localeCompare(b.t);
+      }
+      const x = a[k];
+      const y = b[k];
+      if (x == null && y == null) return b.score - a.score || a.t.localeCompare(b.t);
+      if (x == null) return 1;
+      if (y == null) return -1;
+      return (x - y) * d || b.score - a.score || (b.rs ?? 0) - (a.rs ?? 0) || a.t.localeCompare(b.t);
+    });
+    return out;
+  }, [scan, confluenceLive.rows, confluenceMode, confluenceCluster, stockMap, passesFilters, matchesSearchAndLayer, sort]);
+
   const copyTickers = useMemo(
     () => (
       scan === PIVOT30_SCAN
@@ -1088,9 +1176,11 @@ function ScannerPanel({
             ? instDisplayRows
             : scan === ONEIL_SCAN
               ? oneilDisplayRows
-              : rows
+              : scan === CONFLUENCE_SCAN
+                ? confluenceDisplayRows
+                : rows
     ).map((r) => r.t),
-    [scan, pivotDisplayRows, epDisplayRows, instDisplayRows, oneilDisplayRows, rows]
+    [scan, pivotDisplayRows, epDisplayRows, instDisplayRows, oneilDisplayRows, confluenceDisplayRows, rows]
   );
 
   const exportCsv = useCallback(() => {
@@ -1390,6 +1480,30 @@ function ScannerPanel({
             {oneilPre.counts[oneilMode] ?? oneilPre.counts.canslim}
           </span>
         </button>
+        <button
+          key={CONFLUENCE_SCAN}
+          type="button"
+          onClick={() => pick(CONFLUENCE_SCAN)}
+          title="Dual-Engine Confluence Scan: Theme & Layer Tail-Wind (Leading/ROC²/Flow/Cluster) × Breakout & Setup Engine (★ Go-To/Zanger/2DT/Early/Pullback)"
+          style={{
+            background: scan === CONFLUENCE_SCAN ? `${CONFLUENCE_ACCENT}20` : "transparent",
+            border: `1px solid ${scan === CONFLUENCE_SCAN ? CONFLUENCE_ACCENT : A.border}`,
+            color: scan === CONFLUENCE_SCAN ? CONFLUENCE_ACCENT : A.textDim,
+            borderRadius: 14,
+            padding: "3px 10px",
+            fontSize: 11,
+            fontWeight: scan === CONFLUENCE_SCAN ? 700 : 600,
+            cursor: "pointer",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 5,
+          }}
+        >
+          <span>⚡ Confluence</span>
+          <span style={{ color: scan === CONFLUENCE_SCAN ? CONFLUENCE_ACCENT : A.textMuted, fontFamily: MONO, fontSize: 10.5, fontWeight: 500 }}>
+            {confluenceLive.counts.apex ? `${confluenceLive.counts.apex}★·${confluenceLive.counts.dual}` : confluenceLive.counts.dual}
+          </span>
+        </button>
       </div>
 
       {/* Row 2: Classic Momentum & Stockbee Scans */}
@@ -1427,7 +1541,9 @@ function ScannerPanel({
                 ? `${INST13F_NOTE}${inst13f.quarter ? ` · ${inst13f.quarter}` : ""}`
                 : scan === ONEIL_SCAN
                   ? `O'Neil · ${ONEIL_MODE_NOTES[oneilMode] || "CAN SLIM Stock Surfacing"}`
-                  : SCAN_NOTES[scan]}
+                  : scan === CONFLUENCE_SCAN
+                    ? `Confluence · ${CONFLUENCE_MODE_NOTES[confluenceMode] || "Theme Tail-Wind × Breakout & Setup Engine"}`
+                    : SCAN_NOTES[scan]}
           {" "}· <span style={{ color: "#fbbf24" }}>●</span> Elite RS (≥95)
           {" "}· <span style={{ color: A.blue || "#3b82f6" }}>●</span> RS line new 52w high before price
         </div>
@@ -2369,6 +2485,27 @@ function ScannerPanel({
           setOpts={setOneilOpts}
           sort={sort}
           onSort={(k) => setSort((p) => ({ k, d: p.k === k ? -p.d : (k === "t" || k === "layer" || k === "group" || k === "rankInGroup" || k === "stabRank" || k === "ageYears" ? 1 : -1) }))}
+          chartTicker={chartTicker}
+          onTicker={onTicker}
+          onLayer={onLayer}
+          stockMap={stockMap}
+          wlSet={wlSet}
+          onToggleWatch={toggleWatchlist}
+        />
+      ) : scan === CONFLUENCE_SCAN ? (
+        <ConfluenceScannerView
+          A={A}
+          mode={confluenceMode}
+          onMode={switchConfluenceMode}
+          counts={confluenceLive.counts}
+          rows={confluenceDisplayRows}
+          clusters={confluenceLive.clusters}
+          activeCluster={confluenceCluster}
+          onSelectCluster={setConfluenceCluster}
+          opts={confluenceOpts}
+          setOpts={setConfluenceOpts}
+          sort={sort}
+          onSort={(k) => setSort((p) => ({ k, d: p.k === k ? -p.d : (k === "t" || k === "layer" || k === "theme" ? 1 : -1) }))}
           chartTicker={chartTicker}
           onTicker={onTicker}
           onLayer={onLayer}
