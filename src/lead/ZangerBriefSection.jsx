@@ -78,13 +78,6 @@ function extractRecentHeadlines(payload, now = new Date()) {
   return filterRecentHeadlines(raw, now, 14).slice(0, 2);
 }
 
-const BO_COLORS = {
-  ZANGER: "#fbbf24",
-  "SB4%": "#4ade80",
-  "SB$": "#38bdf8",
-  QMAG: "#c084fc",
-};
-
 const BO_META = {
   ZANGER: { label: "🔥 ZNG", color: "#fbbf24", tip: "Dan Zanger Breakout: ZVR ≥ 2.0x, up ≥ +3%, CR ≥ 70%, within 10% of 52wH" },
   "SB4%": { label: "⚡ 4%", color: "#4ade80", tip: "Stockbee 4% Momentum Burst: up ≥ +4% on ≥ 1.0x volume, CR ≥ 60%" },
@@ -3131,10 +3124,8 @@ export default function ZangerBriefSection({
             <table style={{ width: "100%", borderCollapse: "collapse" }}>
               <thead style={{ position: "sticky", top: 0, background: A.bgCard, zIndex: 1 }}>
                 <tr>
-                  {moverTh("sig", "Sig", "left")}
                   {moverTh("ticker", "Ticker", "left", undefined, true)}
                   {moverTh("theme", "Theme", "left", "Theme & Layer", true)}
-                  {fullMetrics && moverTh("layerRs", "Lyr RS", "right", "Live Layer RS rank (0–100) of this stock's ThemePulse layer")}
                   {fullMetrics && moverTh("roc2", "ROC²", "right", "Druckenmiller 2nd Derivative on the stock's layer: (now − w1) − (w1 − w2). ↗ Inflecting Up · ▲ Accelerating · ↘ Rolling Over")}
                   {moverTh("aplus", "A+", "right", "Actionable-Now A+ Setup Score (0–100): 50% Live Tape (ADR-Thrust, CR%, Green) + 50% Leadership (RS, EMA Stack, Fresh, PP/BO, Hot Theme Cluster)")}
                   {fullMetrics && moverTh("thrust", "Thr", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
@@ -3146,6 +3137,7 @@ export default function ZangerBriefSection({
                   {!fullMetrics && moverTh("thrust", "Thrust", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
                   {moverTh("cr", "CR", "right", "Closing Range — where price sits in today's low-to-high range")}
                   {moverTh("rs", "RS", "right", "IBD-style Relative Strength rank (0–99)")}
+                  {moverTh("layerRs", "Layer RS", "right", "Live Layer RS rank (0–100) of this stock's ThemePulse layer")}
                   {fullMetrics && moverTh("eps", "EPS", "right", EPS_TIP)}
                   {fullMetrics && moverTh("off52", "52wH", "right", "% off 52-week high")}
                   {fullMetrics && (setPortfolio || setWatchlist) && (
@@ -3204,74 +3196,6 @@ export default function ZangerBriefSection({
                     }}
                   >
                     <td style={mtd()}>
-                      <span style={{ display: "inline-flex", gap: 2, flexWrap: "wrap", maxWidth: 92 }}>
-                        {m.isNew && (
-                          <span style={{ fontSize: 10, fontWeight: 800, fontFamily: MONO, padding: "1px 3px", lineHeight: 1.15, borderRadius: 3, background: "rgba(56,189,248,0.2)", color: A.cyan, border: `1px solid ${A.cyan}` }}>NEW</span>
-                        )}
-                        {m.breakoutTypes?.length ? m.breakoutTypes.map((k) => {
-                          const c = BO_COLORS[k] || "#fbbf24";
-                          const shortLabel = k === "ZANGER" ? "ZNG" : k;
-                          return (
-                            <span key={k} title={BO_META[k]?.tip || k} style={{ fontSize: 10, fontWeight: 700, fontFamily: MONO, padding: "1px 3px", lineHeight: 1.15, borderRadius: 3, background: `${c}20`, color: c, border: `1px solid ${c}66` }}>{shortLabel}</span>
-                          );
-                        }) : (
-                          <span style={{ fontSize: 10, fontWeight: 700, fontFamily: MONO, padding: "1px 3px", lineHeight: 1.15, borderRadius: 3, background: m.rsl ? "rgba(56,189,248,0.16)" : m.qualifiesZanger ? "rgba(34,197,94,0.16)" : "transparent", color: m.rsl ? A.cyan : m.qualifiesZanger ? A.green : A.textDim, border: m.rsl || m.qualifiesZanger ? "none" : `1px solid ${A.border}` }}>
-                            {m.rsl ? "RSL" : m.qualifiesZanger ? "VOL" : m.inAdr5Liq ? "ADR5" : "LEAD"}
-                          </span>
-                        )}
-                        {m.reclaim50 && (
-                          <span
-                            title="Reclaiming 50d SMA intraday (entered via ADR 5%+ Liquid base)"
-                            style={{ fontSize: 9.5, fontWeight: 800, fontFamily: MONO, padding: "1px 3px", lineHeight: 1.15, borderRadius: 3, background: "rgba(34,197,94,0.18)", color: A.green, border: `1px solid ${A.green}80` }}
-                          >
-                            50d↑
-                          </span>
-                        )}
-                        {!m.reclaim50 && m.below50 && (
-                          <span
-                            title="Below 50d SMA, above 200d SMA (entered via ADR 5%+ Liquid base)"
-                            style={{ fontSize: 9.5, fontWeight: 700, fontFamily: MONO, padding: "1px 3px", lineHeight: 1.15, borderRadius: 3, background: "rgba(251,146,60,0.16)", color: "#fb923c", border: "1px solid rgba(251,146,60,0.55)" }}
-                          >
-                            50d↓
-                          </span>
-                        )}
-                        {isRow9M(m) && (
-                          <span
-                            title={`${fmtVol(getRowVol(m))} shares traded today (≥ 8.9M)`}
-                            style={{ fontSize: 10, fontWeight: 800, fontFamily: MONO, padding: "1px 3px", lineHeight: 1.15, borderRadius: 3, background: "rgba(249,115,22,0.18)", color: "#f97316", border: "1px solid rgba(249,115,22,0.6)" }}
-                          >
-                            9M
-                          </span>
-                        )}
-                        {row30m && (
-                          <span
-                            onClick={open30m}
-                            title={p30Tip}
-                            style={{ fontSize: 9.5, fontWeight: 800, fontFamily: MONO, padding: "1px 3px", lineHeight: 1.15, borderRadius: 3, background: "rgba(16,185,129,0.18)", color: "#10b981", border: "1px solid rgba(16,185,129,0.65)", cursor: "pointer" }}
-                          >
-                            30m
-                          </span>
-                        )}
-                        {rowOrh && (
-                          <span
-                            onClick={open30m}
-                            title={orhTip}
-                            style={{ fontSize: 9.5, fontWeight: 800, fontFamily: MONO, padding: "1px 3px", lineHeight: 1.15, borderRadius: 3, background: "rgba(34,211,238,0.16)", color: "#22d3ee", border: "1px solid rgba(34,211,238,0.6)", cursor: "pointer" }}
-                          >
-                            ORH
-                          </span>
-                        )}
-                        {getRowPpCount(m) >= 2 && (
-                          <span
-                            title={`${getRowPpCount(m)} Pocket Pivots in last 30 sessions — institutional accumulation footprint`}
-                            style={{ fontSize: 9.5, fontWeight: 800, fontFamily: MONO, padding: "1px 3px", lineHeight: 1.15, borderRadius: 3, background: "rgba(129,140,248,0.18)", color: "#818cf8", border: "1px solid rgba(129,140,248,0.55)" }}
-                          >
-                            PP{getRowPpCount(m)}
-                          </span>
-                        )}
-                      </span>
-                    </td>
-                    <td style={mtd()}>
                       <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
                         <FlagButton t={m.ticker} A={A} />
                         <Tk t={m.ticker} />
@@ -3290,6 +3214,24 @@ export default function ZangerBriefSection({
                             ⚡
                           </span>
                         ) : null}
+                        {row30m && (
+                          <span
+                            onClick={open30m}
+                            title={p30Tip}
+                            style={{ fontSize: 9, fontWeight: 800, fontFamily: MONO, padding: "0.5px 3px", lineHeight: 1.15, borderRadius: 3, background: "rgba(16,185,129,0.18)", color: "#10b981", border: "1px solid rgba(16,185,129,0.65)", cursor: "pointer", marginLeft: 2 }}
+                          >
+                            30m
+                          </span>
+                        )}
+                        {rowOrh && (
+                          <span
+                            onClick={open30m}
+                            title={orhTip}
+                            style={{ fontSize: 9, fontWeight: 800, fontFamily: MONO, padding: "0.5px 3px", lineHeight: 1.15, borderRadius: 3, background: "rgba(34,211,238,0.16)", color: "#22d3ee", border: "1px solid rgba(34,211,238,0.6)", cursor: "pointer", marginLeft: 2 }}
+                          >
+                            ORH
+                          </span>
+                        )}
                         <TierMark t={m.ticker} />
                         <RslDot tip={m.rslTip} A={A} />
                         {m.inAdr5Liq && (
@@ -3359,22 +3301,11 @@ export default function ZangerBriefSection({
                         </span>
                         {m.layer && (
                           <span style={{ fontSize: 10, color: A.textMuted, paddingLeft: 10, maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                            {m.layer}{!fullMetrics && layerRank != null ? ` · ${Math.round(layerRank)}` : ""}
+                            {m.layer}
                           </span>
                         )}
                       </button>
                     </td>
-                    {fullMetrics && (
-                      <td
-                        title={layerRank != null ? `${m.theme || ""} · ${m.layer || ""}: Live Layer RS ${Math.round(layerRank)}/100` : undefined}
-                        style={mtd("right", {
-                          fontWeight: layerRank != null && layerRank >= 75 ? 800 : 600,
-                          color: layerRank == null ? A.textMuted : dotColor,
-                        })}
-                      >
-                        {layerRank != null ? Math.round(layerRank) : "—"}
-                      </td>
-                    )}
                     {fullMetrics && (() => {
                       const d2 = computeDruckenmillerRoc2(tl);
                       if (!d2) return <td style={mtd("right", { color: A.textMuted })}>—</td>;
@@ -3668,6 +3599,34 @@ export default function ZangerBriefSection({
                             </div>
                             <span style={{ color: rsC(m.rs), fontWeight: 800, fontFamily: MONO, minWidth: 20, textAlign: "right" }}>
                               {m.rs}
+                            </span>
+                          </div>
+                        ) : "—"}
+                      </td>
+                    )}
+                    {fullMetrics ? (
+                      <td
+                        title={layerRank != null ? `${m.theme || ""} · ${m.layer || ""}: Live Layer RS ${Math.round(layerRank)}/100` : undefined}
+                        style={mtd("right", {
+                          fontFamily: MONO,
+                          fontWeight: layerRank != null && layerRank >= 75 ? 800 : 600,
+                          color: layerRank == null ? A.textMuted : dotColor,
+                        })}
+                      >
+                        {layerRank != null ? Math.round(layerRank) : "—"}
+                      </td>
+                    ) : (
+                      <td
+                        title={layerRank != null ? `${m.theme || ""} · ${m.layer || ""}: Live Layer RS ${Math.round(layerRank)}/100` : undefined}
+                        style={mtd("right", { whiteSpace: "nowrap" })}
+                      >
+                        {layerRank != null ? (
+                          <div style={{ display: "inline-flex", alignItems: "center", gap: 6, justifyContent: "flex-end" }}>
+                            <div style={{ width: 42, height: 6, background: `${A.border}66`, borderRadius: 3, overflow: "hidden" }}>
+                              <div style={{ width: `${Math.max(0, Math.min(100, layerRank))}%`, height: "100%", background: dotColor, borderRadius: 3 }} />
+                            </div>
+                            <span style={{ color: dotColor, fontWeight: 800, fontFamily: MONO, minWidth: 22, textAlign: "right" }}>
+                              {Math.round(layerRank)}
                             </span>
                           </div>
                         ) : "—"}
