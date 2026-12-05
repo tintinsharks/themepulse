@@ -17,6 +17,7 @@ import {
   buildEmailHtml,
   buildMarkdown,
 } from "../scripts/zanger-scan.mjs";
+import { buildTier1ConfluenceSetups } from "../src/lead/gotoAnalysis.js";
 
 const sat = new Date("2026-11-21T18:00:00Z");
 
@@ -605,4 +606,62 @@ test("Quick Copy (TradingView) strip renders Breakouts, All Movers (only when di
   // When no movers and no onDeck, omit the strip completely
   const emptyHtml = buildEmailHtml({ ...ctxDistinct, zangerMovers: [], onDeckRsl: [] });
   assert.ok(!emptyHtml.includes("Quick Copy (TradingView)"));
+});
+
+test("buildTier1ConfluenceSetups ranks 5-point multi-screen overlaps, excludes ROC² rollovers, and renders in revamped Gmail brief", () => {
+  const best = buildTier1ConfluenceSetups({
+    goToAnalysis: {
+      themeClusters: [{ theme: "Cyber", count: 3, aPlusACount: 2 }],
+      leaders: [
+        { ticker: "RBRK", theme: "Cyber", layer: "Cloud Sec", grade: "A+", aPlusScore: 92, chg: 4.5, price: 120, zvr: 2.3, cr: 95, rs: 94, eps: 85, off52: -2, isBreakout: true, topHeadline: "Q3 beat" },
+        { ticker: "TRAP", theme: "Consumer", layer: "Retail", grade: "A", aPlusScore: 80, chg: 3.0, price: 50, zvr: 2.0, cr: 85, rs: 90, eps: 80, off52: -4, isBreakout: true },
+      ],
+    },
+    presetScreens: {
+      early: { picks: [{ ticker: "RBRK", theme: "Cyber", layer: "Cloud Sec", grade: "A+", aPlusScore: 92, chg: 4.5, price: 120, zvr: 2.3, cr: 95, rs: 94 }] },
+      tightBases: { picks: [{ ticker: "COIL", theme: "Software", layer: "Vertical SaaS", grade: "B", aPlusScore: 60, chg: 0.4, price: 80, zvr: 0.8, cr: 82, rs: 92 }] },
+      pullback: { picks: [] },
+    },
+    liveLayerHeat: { surging: [{ key: "cyber|Cloud Sec" }] },
+    layers: [
+      { key: "cyber|Cloud Sec", themeId: "cyber", theme: "Cyber", name: "Cloud Sec", now: 99, w1: 90, w2: 88 },
+      { key: "cons|Retail", themeId: "cons", theme: "Consumer", name: "Retail", now: 60, w1: 82, w2: 80 },
+      { key: "soft|Vertical SaaS", themeId: "soft", theme: "Software", name: "Vertical SaaS", now: 92, w1: 90, w2: 88 },
+    ],
+    spyChg: -1.0,
+  });
+
+  // RBRK hits 5/5 confluence; TRAP is excluded because Retail has ROC² = -24 (rollover); COIL lands in coiledWatch
+  assert.equal(best.tier1.length, 1);
+  assert.equal(best.tier1[0].ticker, "RBRK");
+  assert.equal(best.tier1[0].confluenceScore, 5);
+  assert.equal(best.tier1[0].stopPx, 111.6);
+  assert.equal(best.tier1.some((x) => x.ticker === "TRAP"), false);
+  assert.equal(best.coiledWatch.length, 1);
+  assert.equal(best.coiledWatch[0].ticker, "COIL");
+
+  const subj = buildEmailSubject({
+    stamp: { pretty: "2026-12-04 10:36 ET" },
+    zangerMovers: [{ ticker: "RBRK", isBreakout: true }],
+    market: { indices: [{ ticker: "SPY", change: -1.0 }, { ticker: "QQQ", change: -2.0 }] },
+    bestSetups: best,
+  });
+  assert.ok(subj.includes("Best Setups: RBRK"));
+  assert.ok(subj.includes("SPY -1.0%"));
+
+  const html = buildEmailHtml({
+    stamp: { pretty: "2026-12-04 10:36 ET" },
+    mode: "Live Intraday",
+    clock: { session: "2026-12-04", rth: true },
+    pipelineDate: "2026-12-04",
+    leadingLayers: [],
+    emergingLayers: [],
+    zangerMovers: [],
+    headlines: new Map(),
+    bestSetups: best,
+  });
+  assert.ok(html.includes("Tier-1 Best Setups"));
+  assert.ok(html.includes("5/5"));
+  assert.ok(html.includes("Coiled On Deck"));
+  assert.ok(html.includes("RBRK,COIL"));
 });

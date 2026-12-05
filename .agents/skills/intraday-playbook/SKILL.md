@@ -29,3 +29,10 @@ Use this skill whenever the user asks to run the **ThemePulse intraday playbook*
    - **Catalyst Check**: If web search is available and any top 3 ticker has no live headline in the scan output, run a quick news check (`<TICKER> stock news today`) to confirm the catalyst and note any earnings risk.
    - **Avoid List**: Briefly note rolling-over `ROC²` layers (`↘`) or fading/damaged leaders so the user avoids traps.
    - **Quick Copy**: Include a clean comma-separated TradingView watchlist string of the top 5–8 tickers and link to `reports/playbook-latest.md`.
+
+3. **Log Top Setups to Google Sheets (`Playbook Movers Log`)** *(when `gsheets` is available and the user asks to log or during EOD/key intraday reviews)*:
+   - Spreadsheet ID: `1E9Qzmq4pt5V1VFVA8few-OZJfOn6VUeZmGR6BtoRRhY` (`ThemePulse Setup Performance Tracker`), tab `Playbook Movers Log` (`A:U`).
+   - Dedupe against existing rows by `(Date, Ticker, Preset)` before appending.
+   - Append columns `A:L` (`Date`, `Window`, `Preset`, `Ticker`, `Theme · Layer`, `Grade`, `RS`, `Lyr RS`, `ROC²`, `Ref Px`, `ZVR`, `CR%`), `P` (`SPY Ref`), and `U` (`Catalyst / Notes`), then extend formulas in `M` (`Stop -7%`), `N` (`GOOGLEFINANCE` Live Price), `O` (`Live Return %`), `Q` (`vsSPY Alpha %`), and `T` (`Hit Stop?`) via `gsheets mutate formula-fill`.
+   - On subsequent trading days, stamp `R` (`1D Return %`) and `S` (`5D Return %`) for prior rows whose target sessions have closed.
+

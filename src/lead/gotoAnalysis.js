@@ -834,3 +834,207 @@ export function buildPresetScreensDigest({
     newsTargets,
   };
 }
+
+// 5-Point Tier-1 Confluence Engine — surfaces the Top 3–5 multi-screen best setups
+// across ★ Go-To, Early, Tight Bases (2DT), Pullback (ROC²), and 🔥 Surging Live layers
+// so the trader sees the exact highest-conviction calls at the top of the Gmail brief.
+export function buildTier1ConfluenceSetups({
+  goToAnalysis = null,
+  presetScreens = null,
+  liveLayerHeat = null,
+  layers = null,
+  tickerLayer = null,
+  stockMap = null,
+  spyChg = null,
+  orhSet = null,
+  limit = 5,
+  coiledLimit = 4,
+} = {}) {
+  const spyValid = typeof spyChg === "number" && Number.isFinite(spyChg) ? spyChg : null;
+  const layerByKey = new Map();
+  const layerByThemeName = new Map();
+  for (const l of layers || []) {
+    if (!l) continue;
+    const k = l.key || `${l.themeId}|${l.name}`;
+    layerByKey.set(k, l);
+    if (l.theme && l.name) layerByThemeName.set(`${l.theme}|${l.name}`, l);
+  }
+  const surgingByKey = new Map();
+  for (const r of liveLayerHeat?.surging || []) {
+    if (r?.key) surgingByKey.set(r.key, r);
+  }
+
+  // Theme cluster counts from Go-To (how many green leaders share this theme)
+  const themeClusterMap = new Map();
+  for (const c of goToAnalysis?.themeClusters || []) {
+    if (c?.theme) themeClusterMap.set(c.theme, c.count || 0);
+  }
+
+  // Merge all unique setups across screens while tracking exact screen membership
+  const byTicker = new Map();
+  const addFrom = (list, label) => {
+    for (const p of list || []) {
+      if (!p?.ticker) continue;
+      let rec = byTicker.get(p.ticker);
+      if (!rec) {
+        rec = { row: p, screens: new Set() };
+        byTicker.set(p.ticker, rec);
+      } else {
+        // Prefer richer row (with headline / higher aPlusScore)
+        if ((p.aPlusScore ?? 0) > (rec.row.aPlusScore ?? 0) || (!rec.row.topHeadline && p.topHeadline)) {
+          rec.row = { ...rec.row, ...p, topHeadline: p.topHeadline || rec.row.topHeadline };
+        }
+      }
+      rec.screens.add(label);
+    }
+  };
+
+  addFrom(goToAnalysis?.leaders, "Go-To");
+  addFrom(presetScreens?.early?.picks, "Early");
+  addFrom(presetScreens?.tightBases?.picks, "Tight Bases");
+  addFrom(presetScreens?.pullback?.picks, "Pullback");
+
+  const scored = [];
+  for (const { row: p, screens } of byTicker.values()) {
+    const tk = p.ticker;
+    const s = stockMap?.[tk] || null;
+    const layer =
+      tickerLayer?.[tk] ||
+      (p.theme && p.layer ? layerByThemeName.get(`${p.theme}|${p.layer}`) : null) ||
+      null;
+
+    // Hard guardrail: never promote a stock inside a rolling-over ROC² layer
+    if (layer && isLayerRoc2Rollover(layer)) continue;
+
+    const screenList = [...screens];
+    if (p.isBreakout || (p.breakoutTypes && p.breakoutTypes.length > 0)) {
+      screenList.push("BO");
+    }
+
+    const chg = typeof p.chg === "number" && Number.isFinite(p.chg) ? p.chg : null;
+    const vsSpy = chg != null && spyValid != null ? +(chg - spyValid).toFixed(1) : null;
+    const cr = typeof p.cr === "number" && Number.isFinite(p.cr) ? p.cr : null;
+    const zvr = typeof p.zvr === "number" && Number.isFinite(p.zvr) ? p.zvr : null;
+    const rs = typeof p.rs === "number" && Number.isFinite(p.rs) ? p.rs : (s?.rs_rank ?? 0);
+    const eps = typeof p.eps === "number" && Number.isFinite(p.eps) ? p.eps : (s?.eps_rating ?? null);
+    const off52 = typeof p.off52 === "number" && Number.isFinite(p.off52) ? p.off52 : (s?.off_52w_high ?? null);
+    const px = typeof p.price === "number" && Number.isFinite(p.price) && p.price > 0
+      ? p.price
+      : (typeof s?.close === "number" && Number.isFinite(s.close) && s.close > 0 ? s.close : null);
+    // Institutional price floor: exclude sub-$10 meme/low-priced names from Tier-1 Best Setups
+    if (px != null && px < 10) continue;
+    const stopPx = px != null ? +(px * 0.93).toFixed(2) : null;
+
+    const layerKey = layer ? (layer.key || `${layer.themeId}|${layer.name}`) : null;
+    const layerRs = layer?.now ?? null;
+    const d2 = layer ? computeDruckenmillerRoc2(layer) : null;
+    const surgingRow = layerKey ? surgingByKey.get(layerKey) || null : null;
+    const isSurgingLayer = Boolean(surgingRow);
+    const isOrh = Boolean(orhSet?.has?.(tk));
+
+    // Check freshness (not >2.0x ADR extended above 20d SMA)
+    const adrEff = Math.max(p.adr ?? s?.adr20 ?? 4.0, 1.5);
+    const sma20 = p.sma20Pct ?? s?.sma20_pct ?? null;
+    const isFresh = p.isFresh != null
+      ? Boolean(p.isFresh)
+      : (sma20 == null || (sma20 >= -1.5 && sma20 / adrEff <= 2.0));
+
+    // Earnings safety (no scheduled ER in 0..14 days; recent post-ER in -10..-1d is a clean PEAD tailwind)
+    const rawErDays = p.earningsDays ?? s?.earnings_days;
+    const erDays = typeof rawErDays === "number" && Number.isFinite(rawErDays) ? rawErDays : null;
+    const hasUpcomingEr = erDays != null && erDays >= 0 && erDays <= 14;
+    const isPostEr = erDays != null && erDays < 0 && erDays >= -10;
+    const clusterCount = p.theme ? (themeClusterMap.get(p.theme) || 0) : 0;
+    const surgingGreen = surgingRow ? (surgingRow.green ?? surgingRow.greenCount ?? 0) : 0;
+    const hasBroadLiveGroup = Boolean(surgingRow && surgingGreen >= 3 && (surgingRow.pctGreen ?? 0) >= 75);
+
+    // 5-Point Confluence Scoring
+    const pts = [];
+    const ptGroup = isSurgingLayer || (layerRs != null && layerRs >= 85) || Boolean(d2 && d2.roc2 >= 20 && d2.v1 > 0);
+    if (ptGroup) pts.push(isSurgingLayer ? "SURGING" : (d2 && d2.roc2 >= 20 && d2.v1 > 0) ? "ROC²↗" : "LYR 85+");
+
+    const ptMulti = screenList.length >= 2;
+    if (ptMulti) pts.push(`${screenList.length}× SCR`);
+
+    const ptTape =
+      chg != null &&
+      chg > 0 &&
+      (vsSpy != null ? vsSpy >= 1.5 : chg >= 1.5) &&
+      cr != null &&
+      cr >= 70 &&
+      ((zvr != null && zvr >= 1.5) || Boolean(p.isBreakout));
+    if (ptTape) pts.push("TAPE");
+
+    const ptFresh = isOrh || (rs >= 85 && (off52 == null || off52 >= -15) && isFresh);
+    if (ptFresh) pts.push(isOrh ? "30m ORH" : "FRESH");
+
+    const ptClean = !hasUpcomingEr && (Boolean(p.topHeadline) || isPostEr || (eps != null && eps >= 75) || clusterCount >= 2 || hasBroadLiveGroup);
+    if (ptClean) {
+      pts.push(
+        p.topHeadline ? "CATALYST"
+          : isPostEr ? "POST-ER"
+            : clusterCount >= 2 ? "CLUSTER"
+              : hasBroadLiveGroup ? "GROUP"
+                : "EPS 75+"
+      );
+    }
+
+    const confluenceScore = pts.length;
+
+    scored.push({
+      ...p,
+      price: px,
+      stopPx,
+      vsSpy,
+      rs,
+      eps,
+      off52,
+      layerRs,
+      roc2: d2?.roc2 ?? null,
+      roc2Mark: d2?.mark || "",
+      isSurgingLayer,
+      isOrh,
+      hasUpcomingEr,
+      screens: screenList,
+      confluenceScore,
+      confluenceTags: pts,
+      isCoil: screens.has("Tight Bases") || screens.has("Pullback"),
+    });
+  }
+
+  // Tier-1 Best Setups: green on the day, confluence >= 3 (prefers 5/5 & 4/5)
+  const tier1 = scored
+    .filter((r) => (r.chg ?? -1) > 0 && r.confluenceScore >= 3)
+    .sort(
+      (a, b) =>
+        b.confluenceScore - a.confluenceScore ||
+        (b.aPlusScore ?? 0) - (a.aPlusScore ?? 0) ||
+        (b.vsSpy ?? b.chg ?? -99) - (a.vsSpy ?? a.chg ?? -99) ||
+        (b.zvr ?? 0) - (a.zvr ?? 0)
+    )
+    .slice(0, limit);
+
+  const tier1Set = new Set(tier1.map((r) => r.ticker));
+
+  // Coiled On Deck: Tight Bases (2DT) & Pullback (ROC²) not already in Tier-1, non-red-crash
+  const coiledWatch = scored
+    .filter((r) => !tier1Set.has(r.ticker) && r.isCoil && (r.chg ?? 0) >= -1.5 && r.rs >= 85)
+    .sort(
+      (a, b) =>
+        b.confluenceScore - a.confluenceScore ||
+        (b.cr ?? 0) - (a.cr ?? 0) ||
+        (b.rs ?? 0) - (a.rs ?? 0)
+    )
+    .slice(0, coiledLimit);
+
+  const quickCopyList = [...tier1.map((r) => r.ticker), ...coiledWatch.map((r) => r.ticker)];
+
+  return {
+    tier1,
+    coiledWatch,
+    quickCopy: quickCopyList.join(","),
+    tier1Count: tier1.length,
+    fiveOfFiveCount: tier1.filter((r) => r.confluenceScore === 5).length,
+    fourOfFiveCount: tier1.filter((r) => r.confluenceScore === 4).length,
+  };
+}

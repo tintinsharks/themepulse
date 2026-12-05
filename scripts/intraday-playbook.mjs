@@ -19,6 +19,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { runZangerScan, isUsMarketHoliday } from "./zanger-scan.mjs";
 import { computeDruckenmillerRoc2 } from "../src/lead/math.js";
+import { buildTier1ConfluenceSetups } from "../src/lead/gotoAnalysis.js";
 import { analyze30mPivot } from "../src/lead/pivot30mMath.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -167,6 +168,39 @@ function buildMarkdown({ pt, phase, res, orhSet }) {
     lines.push("- **Leader Damage**: **0** (clean tape — no institutional distribution)");
   }
   lines.push("");
+
+  // 1b. 🎯 Tier-1 Best Setups (5-Point Multi-Screen Confluence)
+  const stockMapFromRes = Object.fromEntries((res.allScored || []).map((r) => [r.ticker, { close: r.price, rs_rank: r.rs, eps_rating: r.eps, off_52w_high: r.off52, adr20: r.adr }]));
+  const bestSetups = buildTier1ConfluenceSetups({
+    goToAnalysis: res.goToAnalysis,
+    presetScreens: res.presetScreens,
+    liveLayerHeat: res.liveLayerHeat,
+    layers: res.layers,
+    tickerLayer: res.tickerLayer,
+    stockMap: stockMapFromRes,
+    spyChg,
+    orhSet,
+  });
+  if (bestSetups.tier1.length || bestSetups.coiledWatch.length) {
+    lines.push(`## 🎯 Tier-1 Best Setups (Top ${bestSetups.tier1.length} Multi-Screen Confluence)`);
+    if (bestSetups.tier1.length) {
+      lines.push("| Score | Ticker | Grade | Screens | Px / Stop | Chg% | vsSPY | ZVR | CR | RS / Lyr / ROC² | Why |");
+      lines.push("|:-----:|--------|-------|---------|----------:|-----:|------:|----:|---:|-----------------|-----|");
+      for (const p of bestSetups.tier1) {
+        const rocStr = p.roc2 != null ? `${fmtSigned(p.roc2, 0)}${p.roc2Mark}` : "—";
+        lines.push(
+          `| **${p.confluenceScore}/5** | **${p.ticker}** | ${p.grade || ""} ${p.aPlusScore ?? ""} | ${(p.screens || []).join("+")} | ${p.price != null ? `$${p.price.toFixed(2)}` : "—"} / ${p.stopPx != null ? `$${p.stopPx.toFixed(2)}` : "—"} | ${fmtPct(p.chg)} | ${fmtPct(p.vsSpy)} | ${fmtNum(p.zvr, 1, "×")} | ${p.cr != null ? `${p.cr}%` : "—"} | ${p.rs ?? "—"} / ${p.layerRs ?? "—"} / ${rocStr} | ${(p.confluenceTags || []).join(" · ")} |`
+        );
+      }
+    }
+    if (bestSetups.coiledWatch.length) {
+      lines.push(`- **⚡ Coiled On Deck**: ${bestSetups.coiledWatch.map((c) => `**${c.ticker}** (${(c.screens || []).join("+")}, RS ${c.rs}, ${fmtPct(c.chg)}, CR ${c.cr ?? "—"}%)`).join(" · ")}`);
+    }
+    if (bestSetups.quickCopy) {
+      lines.push(`- **Quick Copy**: \`${bestSetups.quickCopy}\``);
+    }
+    lines.push("");
+  }
 
   // 2. 🔥 Surging Live Layers
   const surgingAll = res.liveLayerHeat?.surging || [];

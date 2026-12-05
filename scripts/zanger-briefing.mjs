@@ -658,7 +658,7 @@ function buildTradingViewLists({ zangerMovers = [], onDeckRsl = [], presetScreen
   return rows;
 }
 
-export function buildEmailSubject({ stamp, zangerMovers, market, phase, delta, leaderDamage, epMovers, onDeckRsl }) {
+export function buildEmailSubject({ stamp, zangerMovers, market, phase, delta, leaderDamage, epMovers, onDeckRsl, bestSetups = null }) {
   const bos = (zangerMovers || []).filter((m) => m.isBreakout);
   const timeShort = stamp?.pretty ? stamp.pretty.slice(11) : "";
   const spy = market?.indices?.find((i) => i.ticker === "SPY");
@@ -686,6 +686,20 @@ export function buildEmailSubject({ stamp, zangerMovers, market, phase, delta, l
     if (!focusBits.length && bos.length > 0) focusBits.push(`${bos.length} BO`);
     const focusText = focusBits.length ? focusBits.join(" · ") : "Morning Focus";
     return `☀️ Pre-Market Brief: ${focusText}${mktTag} — ${timeShort}`;
+  }
+
+  const dmgCount = leaderDamage?.damagedLeaders?.length || 0;
+  const dmgTag = dmgCount >= 8 ? ` · ⚠️ ${dmgCount} DMG` : "";
+  const t1 = bestSetups?.tier1 || [];
+  if (t1.length > 0) {
+    const topBest = t1.slice(0, 3).map((m) => m.ticker).join(", ");
+    const leadPrefix = phase?.id === "close"
+      ? "🏁 EOD Best Setups"
+      : phase?.id === "open"
+        ? "🔔 Open Best Setups"
+        : "🎯 Best Setups";
+    const boTag = bos.length > 0 ? ` · ${bos.length} BO${newTag}` : "";
+    return `${leadPrefix}: ${topBest}${boTag}${dmgTag}${idxTag} — ${timeShort}`;
   }
 
   const prefix = phase?.id === "close"
@@ -733,6 +747,7 @@ export function buildEmailHtml(
     presetScreens = null,
     liveLayerHeat = null,
     roc2Radar = null,
+    bestSetups = null,
   },
   { baseUrl = "https://themepulse.vercel.app" } = {}
 ) {
@@ -1343,6 +1358,120 @@ export function buildEmailHtml(
     </div>`;
   })();
 
+  const heroTapeStripHtml = (() => {
+    const pills = [];
+    for (const tk of ["SPY", "QQQ", "IWM"]) {
+      const idx = market?.indices?.find((i) => i.ticker === tk);
+      if (!idx || idx.change == null) continue;
+      const col = idx.change >= 0 ? "#4ade80" : "#f87171";
+      pills.push(`<span style="display:inline-block;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);border-radius:4px;padding:2px 7px;margin-right:5px;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;"><strong style="color:#f8fafc;">${tk}</strong> <span style="color:${col};font-weight:700;">${fmtPct(idx.change, 1)}</span>${idx.cr != null ? ` <span style="color:#94a3b8;font-size:10px;">CR ${idx.cr}%</span>` : ""}</span>`);
+    }
+    const vixPrice = typeof market?.vix === "number" ? market.vix : market?.vix?.price;
+    const vixChg = typeof market?.vix === "object" ? market?.vix?.change : null;
+    if (vixPrice != null && Number.isFinite(vixPrice)) {
+      const vCol = vixPrice >= 20 ? "#f87171" : vixPrice >= 17 ? "#fbbf24" : "#4ade80";
+      pills.push(`<span style="display:inline-block;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);border-radius:4px;padding:2px 7px;margin-right:5px;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;"><strong style="color:#f8fafc;">VIX</strong> <span style="color:${vCol};font-weight:700;">${vixPrice.toFixed(1)}</span>${vixChg != null ? ` <span style="color:#94a3b8;font-size:10px;">${fmtPct(vixChg, 1)}</span>` : ""}</span>`);
+    }
+    const dmgN = leaderDamage?.damagedLeaders?.length || 0;
+    const dmgBg = dmgN >= 8 ? "rgba(239,68,68,0.22)" : dmgN >= 5 ? "rgba(245,158,11,0.22)" : "rgba(34,197,94,0.18)";
+    const dmgBd = dmgN >= 8 ? "#f87171" : dmgN >= 5 ? "#fbbf24" : "#4ade80";
+    const dmgTxt = dmgN >= 8 ? `🔴 ${dmgN} DMG — CAUTION` : dmgN >= 5 ? `🟡 ${dmgN} DMG — WATCH` : `🟢 ${dmgN} DMG`;
+    pills.push(`<span style="display:inline-block;background:${dmgBg};border:1px solid ${dmgBd};color:${dmgBd};border-radius:4px;padding:2px 7px;font-size:10.5px;font-weight:800;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">${dmgTxt}</span>`);
+    return pills.length ? `<div style="margin-top:10px;line-height:1.9;">${pills.join("")}</div>` : "";
+  })();
+
+  const bestSetupsHtml = (() => {
+    const t1 = bestSetups?.tier1 || [];
+    const coiled = bestSetups?.coiledWatch || [];
+    if (!t1.length && !coiled.length) return "";
+
+    const scoreBadge = (n) => {
+      const bg = n >= 5 ? "#fef3c7" : n >= 4 ? "#dcfce7" : "#e0f2fe";
+      const fg = n >= 5 ? "#92400e" : n >= 4 ? "#166534" : "#075985";
+      const bd = n >= 5 ? "#f59e0b" : n >= 4 ? "#22c55e" : "#38bdf8";
+      const ico = n >= 5 ? "🏆" : n >= 4 ? "🔥" : "✅";
+      return `<span style="display:inline-block;background:${bg};color:${fg};border:1px solid ${bd};border-radius:4px;padding:2px 6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:800;white-space:nowrap;">${ico} ${n}/5</span>`;
+    };
+
+    const rowsHtml = t1.map((p) => {
+      const chgCol = (p.chg ?? 0) >= 0 ? "#15803d" : "#b91c1c";
+      const vsCol = p.vsSpy != null && p.vsSpy > 0 && (p.chg ?? 0) > 0 ? "#047857" : "#64748b";
+      const rocStr = p.roc2 != null ? `${p.roc2 > 0 ? "+" : ""}${p.roc2}${p.roc2Mark || ""}` : "—";
+      const rocCol = p.roc2 != null ? (p.roc2 > 0 ? "#0369a1" : "#64748b") : "#94a3b8";
+      const screensStr = (p.screens || []).join(" · ");
+      const tagsHtml = (p.confluenceTags || [])
+        .map((tg) => `<span style="display:inline-block;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:3px;padding:0 4px;margin-right:3px;font-size:9.5px;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">${escHtml(tg)}</span>`)
+        .join("");
+      const catLine = p.topHeadline
+        ? `<div style="margin-top:3px;font-size:10.5px;color:#475569;line-height:1.35;">📰 ${escHtml(String(p.topHeadline).slice(0, 110))}</div>`
+        : "";
+      return `<tr style="border-bottom:1px solid #d1fae5;">
+        <td style="padding:7px 6px;vertical-align:top;">${scoreBadge(p.confluenceScore)}</td>
+        <td style="padding:7px 6px;vertical-align:top;">
+          <div>
+            <a href="${tLink(p.ticker)}" style="color:#0f172a;text-decoration:none;font-weight:800;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">${escHtml(p.ticker)}</a>
+            <span style="margin-left:5px;display:inline-block;background:#0f172a;color:#4ade80;border-radius:3px;padding:1px 5px;font-size:10px;font-weight:800;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">${escHtml(p.grade || "")} ${p.aPlusScore ?? ""}</span>
+            <span style="margin-left:5px;font-size:10.5px;color:#047857;font-weight:700;">${escHtml(screensStr)}</span>
+          </div>
+          <div style="font-size:11px;color:#64748b;margin-top:1px;">${escHtml(p.theme || "")} · ${escHtml(p.layer || "")}</div>
+          <div style="margin-top:3px;">${tagsHtml}</div>
+          ${catLine}
+        </td>
+        <td style="padding:7px 6px;text-align:right;vertical-align:top;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;">
+          <div style="font-weight:800;color:#0f172a;">${p.price != null ? `$${p.price.toFixed(2)}` : "—"}</div>
+          <div style="font-size:10px;color:#94a3b8;">Stop ${p.stopPx != null ? `$${p.stopPx.toFixed(2)}` : "—"}</div>
+        </td>
+        <td style="padding:7px 6px;text-align:right;vertical-align:top;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;">
+          <div style="font-weight:800;color:${chgCol};">${fmtPct(p.chg, 1)}</div>
+          <div style="font-size:10px;color:${vsCol};font-weight:700;">${p.vsSpy != null ? `${fmtPct(p.vsSpy, 1)} SPY` : "—"}</div>
+        </td>
+        <td style="padding:7px 6px;text-align:right;vertical-align:top;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;">
+          <div style="font-weight:700;color:${(p.zvr ?? 0) >= 2 ? "#b45309" : "#0f172a"};">${p.zvr != null ? `${p.zvr.toFixed(1)}×` : "—"}</div>
+          <div style="font-size:10px;color:${(p.cr ?? 0) >= 75 ? "#15803d" : "#64748b"};">CR ${p.cr != null ? `${p.cr}%` : "—"}</div>
+        </td>
+        <td style="padding:7px 6px;text-align:right;vertical-align:top;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;">
+          <div style="font-weight:700;color:#0f172a;">RS ${p.rs ?? "—"}</div>
+          <div style="font-size:10px;color:${rocCol};">Lyr ${p.layerRs ?? "—"} · ${escHtml(rocStr)}</div>
+        </td>
+      </tr>`;
+    }).join("");
+
+    const coiledStrip = coiled.length
+      ? `<div style="margin-top:10px;padding:7px 10px;background:#ffffff;border:1px dashed #6ee7b7;border-radius:6px;font-size:11.5px;color:#0f172a;">
+          <strong style="color:#047857;">⚡ Coiled On Deck (Tight Bases &amp; ROC² Pullbacks):</strong>
+          ${coiled.map((c) => `<a href="${tLink(c.ticker)}" style="color:#0f172a;font-weight:800;text-decoration:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">${escHtml(c.ticker)}</a> <span style="color:#64748b;font-size:10.5px;">(${escHtml((c.screens || []).join("+"))}, RS ${c.rs}, ${fmtPct(c.chg, 1)}, CR ${c.cr ?? "—"}%)</span>`).join(" &nbsp;·&nbsp; ")}
+        </div>`
+      : "";
+
+    const qcStrip = bestSetups?.quickCopy
+      ? `<div style="margin-top:8px;font-size:11px;color:#065f46;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;"><strong>Quick Copy:</strong> <span style="background:#ffffff;border:1px solid #a7f3d0;padding:2px 6px;border-radius:4px;color:#0f172a;">${escHtml(bestSetups.quickCopy)}</span></div>`
+      : "";
+
+    return `
+    <div style="margin-bottom:18px;border:2px solid #10b981;border-radius:9px;padding:14px 16px;background:#ecfdf5;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+        <div>
+          <h2 style="margin:0;font-size:16px;color:#064e3b;">🎯 Tier-1 Best Setups <span style="font-weight:500;font-size:12px;color:#047857;">(Top ${t1.length} Multi-Screen Confluence · Excludes ROC² Rollovers)</span></h2>
+          <div style="font-size:10.5px;color:#065f46;margin-top:2px;">5-Pt Stack: Group Tailwind (Surging/RS85+/ROC²↗) · 2+ Screen Overlap · Live Tape (vsSPY/ZVR/CR) · Fresh/ORH · Clean Catalyst</div>
+        </div>
+        <a href="${url}/?view=brief&preset=goto" style="font-size:11px;font-weight:800;color:#047857;text-decoration:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">Open ★ Go-To →</a>
+      </div>
+      ${rowsHtml ? `<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:11.5px;background:#ffffff;border-radius:6px;">
+        <thead><tr style="background:#d1fae5;border-bottom:2px solid #34d399;color:#065f46;font-size:10px;text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
+          <th style="padding:6px;text-align:left;">Score</th>
+          <th style="padding:6px;text-align:left;">Setup · Screens · Why</th>
+          <th style="padding:6px;text-align:right;">Px / Stop</th>
+          <th style="padding:6px;text-align:right;">Chg / vsSPY</th>
+          <th style="padding:6px;text-align:right;">ZVR / CR</th>
+          <th style="padding:6px;text-align:right;">RS / Lyr</th>
+        </tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table></div>` : `<div style="font-size:12px;color:#065f46;padding:6px 0;">No stocks currently score 3+/5 green confluence — stay patient and check Coiled On Deck below.</div>`}
+      ${coiledStrip}
+      ${qcStrip}
+    </div>`;
+  })();
+
   return `<!doctype html>
 <html>
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
@@ -1357,8 +1486,9 @@ export function buildEmailHtml(
         </div>
         <a href="${url}/?view=brief" style="display:inline-block;background:#22c55e;color:#052e16;font-weight:800;font-size:12px;padding:9px 14px;border-radius:6px;text-decoration:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">Open Live Brief →</a>
       </div>
-      <div style="margin-top:12px;font-size:12px;color:#cbd5e1;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
-        <strong style="color:#fbbf24;">${bos.length}</strong> Breakouts${delta?.newBreakouts?.length ? ` (<strong style="color:#38bdf8;">${delta.newBreakouts.length} NEW</strong>)` : ""} &nbsp;·&nbsp;
+      ${heroTapeStripHtml}
+      <div style="margin-top:10px;font-size:12px;color:#cbd5e1;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
+        ${bestSetups?.tier1?.length ? `<strong style="color:#4ade80;">${bestSetups.tier1.length}</strong> Tier-1 Best &nbsp;·&nbsp; ` : ""}<strong style="color:#fbbf24;">${bos.length}</strong> Breakouts${delta?.newBreakouts?.length ? ` (<strong style="color:#38bdf8;">${delta.newBreakouts.length} NEW</strong>)` : ""} &nbsp;·&nbsp;
         <strong style="color:#4ade80;">${movers.length}</strong> All Movers &nbsp;·&nbsp;
         <strong style="color:#38bdf8;">${leadCount}</strong> Leading Layers &nbsp;·&nbsp;
         <strong style="color:#a78bfa;">${emergCount}</strong> Emerging${holdRateKpi}
@@ -1367,6 +1497,7 @@ export function buildEmailHtml(
 
     <div style="padding:18px 20px;">
       ${futuresHtml}
+      ${bestSetupsHtml}
       ${surgingRadarHtml}
       ${goToHtml}
       ${presetScreensHtml}
@@ -1443,6 +1574,7 @@ export function buildMarkdown({
   presetScreens = null,
   liveLayerHeat = null,
   roc2Radar = null,
+  bestSetups = null,
 }) {
   const ph = phase || getBriefingPhase(stamp);
   const isPremarket = ph.id === "premarket";
@@ -1462,6 +1594,23 @@ export function buildMarkdown({
     lines.push("|----------|------:|-----:|");
     for (const f of futures) {
       lines.push(`| **${f.name}** | ${fmtPrice(f.price)} | ${f.changePct != null ? fmtPct(f.changePct, 2) : "—"} |`);
+    }
+    lines.push("");
+  }
+
+  if (bestSetups?.tier1?.length || bestSetups?.coiledWatch?.length) {
+    lines.push(`## 🎯 Tier-1 Best Setups (Top Multi-Screen Confluence)`);
+    lines.push("");
+    for (const p of bestSetups.tier1 || []) {
+      lines.push(
+        `- **${p.confluenceScore}/5 ${p.ticker}** (${p.grade || ""} ${p.aPlusScore ?? ""} · ${(p.screens || []).join("+")} · ${p.theme} · ${p.layer}): ${p.price != null ? `$${p.price.toFixed(2)}` : "—"} (Stop ${p.stopPx != null ? `$${p.stopPx.toFixed(2)}` : "—"}) · ${fmtPct(p.chg, 1)}${p.vsSpy != null ? ` (${fmtPct(p.vsSpy, 1)} vsSPY)` : ""} · ZVR ${p.zvr != null ? `${p.zvr.toFixed(1)}×` : "—"} · CR ${p.cr ?? "—"}% · RS ${p.rs ?? "—"} · [${(p.confluenceTags || []).join(" · ")}]${p.topHeadline ? ` — ${String(p.topHeadline).slice(0, 90)}` : ""}`
+      );
+    }
+    if (bestSetups.coiledWatch?.length) {
+      lines.push(`- **⚡ Coiled On Deck**: ${bestSetups.coiledWatch.map((c) => `${c.ticker} (${(c.screens || []).join("+")}, RS ${c.rs}, ${fmtPct(c.chg, 1)})`).join(" · ")}`);
+    }
+    if (bestSetups.quickCopy) {
+      lines.push(`- **Quick Copy**: \`${bestSetups.quickCopy}\``);
     }
     lines.push("");
   }

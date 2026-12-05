@@ -42,6 +42,7 @@ import {
 import {
   buildGoToBriefingAnalysis,
   buildPresetScreensDigest,
+  buildTier1ConfluenceSetups,
   DEFAULT_GOTO_PRESET,
 } from "../src/lead/gotoAnalysis.js";
 import { evalScanHits } from "../src/lead/scannerMath.js";
@@ -546,6 +547,16 @@ export async function runZangerScan({ offline = false, write = true, now = new D
       .map(({ l, d2 }) => ({ theme: l.theme, name: l.name, now: l.now, roc2: d2.roc2, mark: d2.mark })),
   };
 
+  const bestSetups = buildTier1ConfluenceSetups({
+    goToAnalysis,
+    presetScreens,
+    liveLayerHeat,
+    layers,
+    tickerLayer,
+    stockMap,
+    spyChg,
+  });
+
   const scanCtx = {
     stamp,
     mode,
@@ -569,6 +580,7 @@ export async function runZangerScan({ offline = false, write = true, now = new D
     presetScreens,
     liveLayerHeat,
     roc2Radar,
+    bestSetups,
   };
   const markdown = buildMarkdown(scanCtx);
   const emailSubject = buildEmailSubject(scanCtx);
@@ -599,6 +611,7 @@ export async function runZangerScan({ offline = false, write = true, now = new D
     spyChg,
     liveLayerHeat,
     roc2Radar,
+    bestSetups,
     layers,
     tickerLayer,
     allScored: allUnfilteredScored,
