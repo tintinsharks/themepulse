@@ -1,51 +1,15 @@
 {
- "generated": "2026-12-04T21:30",
+ "generated": "2026-12-05T10:56",
  "universe": 2966,
- "in_layer": 2435,
+ "in_layer": 2438,
  "layers": 161,
  "checks": [
   {
    "id": "dead_curated",
    "label": "Curated layer tickers missing from the universe",
-   "count": 35,
-   "items": [
-    "Airlines:SNCY",
-    "Airlines:UP",
-    "Batteries + Cells:ABAT",
-    "Batteries + Cells:ENVX",
-    "Batteries + Cells:MVST",
-    "Battery Materials:NMG",
-    "Biotech:EYPT",
-    "Biotech:LENZ",
-    "Biotech:ZURA",
-    "Carriers:CABO",
-    "Credit + Lending:LC",
-    "Crypto Miners:BITF",
-    "Data Platforms:CFLT",
-    "Diagnostics:EXAS",
-    "Drones + EVTOL:EH",
-    "Drones + EVTOL:EVTL",
-    "E&C / Heavy Civil:ACA",
-    "E&C / Heavy Civil:GLDD",
-    "E&C / Heavy Civil:ORN",
-    "Electrical + Fire/Safety:ATKR",
-    "Equity REITs:GLPI",
-    "Food + Beverages:BYND",
-    "GLP-1 / Metabolic:TERN",
-    "Gaming:EA",
-    "Industrial Automation:NNDM",
-    "Machine Vision + LiDAR:MVIS",
-    "Machinery:THR",
-    "Neobanks + Digital:LC",
-    "Rare Earths:AREC",
-    "Rare Earths:IDR",
-    "Service + Delivery:RR",
-    "Service + Delivery:SERV",
-    "Streaming / Media:ROKU",
-    "Streaming / Media:WBD",
-    "Warehouse + Logistics:SERV"
-   ],
-   "status": "warn",
+   "count": 0,
+   "items": [],
+   "status": "ok",
    "note": "acquired / renamed / delisted, or a new listing not yet ingested"
   },
   {
@@ -67,11 +31,9 @@
   {
    "id": "unplaced_liquid",
    "label": "Liquid (\u2265$10M/day) names in no layer",
-   "count": 3,
+   "count": 1,
    "items": [
-    "JMUB",
-    "TMC",
-    "USAS"
+    "JMUB"
    ],
    "status": "warn",
    "note": ""
@@ -122,15 +84,12 @@
   {
    "id": "stale_prices",
    "label": "Liquid names whose price history is behind 2026-12-04",
-   "count": 9,
+   "count": 6,
    "items": [
-    "CWH",
     "DV",
     "HZO",
     "LAC",
-    "PEPG",
     "PSNL",
-    "TCBI",
     "TECH",
     "VAL"
    ],
