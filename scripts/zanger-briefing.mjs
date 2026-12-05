@@ -974,46 +974,6 @@ export function buildEmailHtml(
       </div>`;
   })();
 
-  // Portfolio & Watchlist Pulse card
-  const portfolioHtml = (() => {
-    if (!portfolioAlerts || (!portfolioAlerts.portfolioCount && !portfolioAlerts.watchlistCount)) return "";
-    if (!portfolioAlerts.alerts.length) {
-      return `<div style="margin-bottom:16px;padding:10px 14px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;font-size:12px;color:#166534;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
-        ✅ <strong>Portfolio &amp; Watchlist Pulse:</strong> All ${portfolioAlerts.portfolioCount} holdings &amp; ${portfolioAlerts.watchlistCount} watched names quiet (no breakouts, heavy selling, or imminent earnings).
-      </div>`;
-    }
-    const rows = portfolioAlerts.alerts.map((a) => {
-      const chgColor = a.chg == null ? "#64748b" : a.chg >= 0 ? "#15803d" : "#dc2626";
-      const tagHtml = a.tags.map((t) => {
-        const bg = t.tone === "bad" ? "#fee2e2" : t.tone === "warn" ? "#fef3c7" : "#dcfce7";
-        const fg = t.tone === "bad" ? "#991b1b" : t.tone === "warn" ? "#92400e" : "#166534";
-        return `<span style="display:inline-block;padding:1px 6px;margin-right:4px;border-radius:3px;font-size:10px;font-weight:700;background:${bg};color:${fg};">${escHtml(t.label)}</span>`;
-      }).join("");
-      return `<tr style="border-bottom:1px solid #e2e8f0;">
-        <td style="padding:5px 6px;font-size:10px;font-weight:700;color:${a.list === "PORT" ? "#1d4ed8" : "#64748b"};font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">${a.list}</td>
-        <td style="padding:5px 6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;"><a href="${tLink(a.ticker)}" style="color:#0f172a;text-decoration:none;">${escHtml(a.ticker)}</a></td>
-        <td style="padding:5px 6px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;color:${chgColor};">${escHtml(fmtPct(a.chg, 2))}</td>
-        <td style="padding:5px 6px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#334155;">${a.zvr != null ? `${a.zvr.toFixed(1)}x` : "—"}</td>
-        <td style="padding:5px 6px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#475569;">${a.cr != null ? `${a.cr}%` : "—"}</td>
-        <td style="padding:5px 6px;">${tagHtml}</td>
-      </tr>`;
-    }).join("");
-    return `<div style="margin-bottom:18px;padding:12px 14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;">
-      <div style="font-size:13px;font-weight:800;color:#1e3a8a;margin-bottom:6px;">Portfolio &amp; Watchlist Pulse <span style="font-weight:400;font-size:11px;color:#3b82f6;">(${portfolioAlerts.alerts.length} active across ${portfolioAlerts.portfolioCount} holdings / ${portfolioAlerts.watchlistCount} watchlist)</span></div>
-      <table style="width:100%;border-collapse:collapse;font-size:12px;background:#ffffff;border-radius:6px;overflow:hidden;">
-        <thead><tr style="background:#f8fafc;border-bottom:1px solid #cbd5e1;font-size:10px;color:#475569;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:uppercase;">
-          <th style="padding:5px 6px;text-align:left;">List</th>
-          <th style="padding:5px 6px;text-align:left;">Ticker</th>
-          <th style="padding:5px 6px;text-align:right;">Chg%</th>
-          <th style="padding:5px 6px;text-align:right;">ZVR</th>
-          <th style="padding:5px 6px;text-align:right;">CR%</th>
-          <th style="padding:5px 6px;text-align:left;">Alert</th>
-        </tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-    </div>`;
-  })();
-
   // Upcoming Earnings Calendar (Portfolio & Watchlist · Next 10d)
   const portfolioEarningsHtml = (() => {
     if (!portfolioEarnings?.length) return "";
@@ -1504,7 +1464,6 @@ export function buildEmailHtml(
       ${isPremarket ? epHtml : ""}
       ${isPremarket ? onDeckHtml : ""}
       ${marketSectionHtml}
-      ${portfolioHtml}
       ${portfolioEarningsHtml}
       ${closeWrapHtml}
       ${ph.id === "open" ? epHtml : ""}
@@ -1735,15 +1694,6 @@ export function buildMarkdown({
       lines.push("");
     }
     for (const c of market.commentary || []) lines.push(`- ${c}`);
-    lines.push("");
-  }
-
-  if (portfolioAlerts?.alerts?.length) {
-    lines.push("## Portfolio & Watchlist Pulse");
-    lines.push("");
-    for (const a of portfolioAlerts.alerts) {
-      lines.push(`- **[${a.list}] ${a.ticker}** (${fmtPct(a.chg, 2)}, ZVR ${a.zvr != null ? `${a.zvr.toFixed(1)}x` : "—"}, CR ${a.cr != null ? `${a.cr}%` : "—"}): ${a.tags.map((t) => t.label).join(" · ")}`);
-    }
     lines.push("");
   }
 

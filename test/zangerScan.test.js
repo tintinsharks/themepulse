@@ -398,7 +398,7 @@ test("briefing intelligence modules handle phase, hourly deltas, portfolio alert
     onDeckRsl: deck,
   });
   assert.ok(closeHtml.includes("CLOSING BELL WRAP"));
-  assert.ok(closeHtml.includes("Portfolio &amp; Watchlist Pulse"));
+  assert.ok(!closeHtml.includes("Portfolio &amp; Watchlist Pulse"));
   assert.ok(closeHtml.includes("EP / Gap-and-Go Movers"));
   assert.ok(closeHtml.includes("Faded / Squatted since last hour:"));
   assert.ok(closeHtml.includes("ER 2d"));
