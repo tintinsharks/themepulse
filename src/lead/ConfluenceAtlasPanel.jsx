@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { FONT_MONO, FONT_SANS } from "../styles.js";
 import {
   buildBreadthWaveSeries,
+  buildQqqBreadthWaveSeries,
   diagnoseMarketPosture,
   buildRoc2QuadrantData,
   buildThemeTrajectoryFlow,
@@ -46,6 +47,8 @@ export default function ConfluenceAtlasPanel({
   const isLight = A.bg === "#f8f9fc";
   const [breadthDays, setBreadthDays] = useState(15);
   const [hoverBreadthIdx, setHoverBreadthIdx] = useState(-1);
+  const [hoverQqqIdx, setHoverQqqIdx] = useState(-1);
+  const [qqqBreadthRaw, setQqqBreadthRaw] = useState(null);
   const [qFilter, setQFilter] = useState("all");
   const [moneyFlowView, setMoneyFlowView] = useState("board");
   const [excludeHealth, setExcludeHealth] = useState(true);
@@ -65,9 +68,11 @@ export default function ConfluenceAtlasPanel({
     Promise.all([
       fetch("/data/briefs/brief-index.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
       fetch("/data/briefs/zanger-index.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-    ]).then(([bIdx, zIdx]) => {
+      fetch("/data/qqq_breadth_history.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    ]).then(([bIdx, zIdx, qHist]) => {
       if (!alive) return;
       setDayEntries(selectDailyBriefIndexEntries(bIdx, zIdx, 6));
+      if (qHist) setQqqBreadthRaw(qHist);
     });
     return () => { alive = false; };
   }, []);
@@ -95,6 +100,7 @@ export default function ConfluenceAtlasPanel({
   }, [indexQuotes, stockMap]);
 
   const breadthSeries = useMemo(() => buildBreadthWaveSeries(breadth, breadthDays), [breadth, breadthDays]);
+  const qqqSeries = useMemo(() => buildQqqBreadthWaveSeries(qqqBreadthRaw, breadthDays), [qqqBreadthRaw, breadthDays]);
 
   const liveConfluence = useMemo(
     () => buildLiveAtlasConfluence({ stockMap, layers, themes, tickerLayer, tiers, members, spyChg }),
@@ -245,6 +251,97 @@ export default function ConfluenceAtlasPanel({
     return () => window.removeEventListener("resize", draw);
   }, [breadthSeries, hoverBreadthIdx, A]);
 
+  // ── Canvas 1b: QQQ (Nasdaq-100) Internals Plot ──
+  const qqqRef = useRef(null);
+  useEffect(() => {
+    const canvas = qqqRef.current;
+    if (!canvas || !qqqSeries.length) return;
+    const draw = () => {
+      const dpr = window.devicePixelRatio || 1;
+      const w = canvas.clientWidth || 440;
+      const h = 145;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      const pad = { l: 34, r: 14, t: 14, b: 24 };
+      const cw = w - pad.l - pad.r;
+      const ch = h - pad.t - pad.b;
+      const xAt = (i) => pad.l + (qqqSeries.length <= 1 ? cw / 2 : (i / (qqqSeries.length - 1)) * cw);
+      const yAt = (v) => pad.t + ch - ((Math.max(0, Math.min(100, v)) / 100) * ch);
+
+      ctx.strokeStyle = A.border;
+      ctx.lineWidth = 1;
+      [25, 50, 75].forEach((val) => {
+        const y = yAt(val);
+        ctx.beginPath();
+        ctx.setLineDash([3, 3]);
+        ctx.moveTo(pad.l, y);
+        ctx.lineTo(w - pad.r, y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = A.textMuted;
+        ctx.font = `10px ${FONT_MONO}`;
+        ctx.textAlign = "right";
+        ctx.fillText(`${val}%`, pad.l - 5, y + 3);
+      });
+
+      const lines = [
+        { key: "p200", color: A.cyan, width: 1.8, dash: [2, 2] },
+        { key: "p50", color: A.yellow, width: 1.9, dash: [4, 3] },
+        { key: "p20", color: A.green, width: 2.5, dash: [] },
+      ];
+      for (const ln of lines) {
+        ctx.beginPath();
+        ctx.strokeStyle = ln.color;
+        ctx.lineWidth = ln.width;
+        ctx.setLineDash(ln.dash);
+        let started = false;
+        qqqSeries.forEach((d, i) => {
+          if (d[ln.key] == null) return;
+          const x = xAt(i), y = yAt(d[ln.key]);
+          if (!started) { ctx.moveTo(x, y); started = true; }
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        qqqSeries.forEach((d, i) => {
+          if (d[ln.key] == null) return;
+          ctx.beginPath();
+          ctx.fillStyle = ln.color;
+          ctx.arc(xAt(i), yAt(d[ln.key]), i === hoverQqqIdx ? 4.3 : 2.1, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      ctx.fillStyle = A.textMuted;
+      ctx.font = `10px ${FONT_MONO}`;
+      ctx.textAlign = "center";
+      const step = Math.max(1, Math.floor(qqqSeries.length / 5));
+      qqqSeries.forEach((d, i) => {
+        if (i === 0 || i === qqqSeries.length - 1 || i % step === 0) {
+          ctx.fillText(d.shortDate, xAt(i), h - 7);
+        }
+      });
+
+      if (hoverQqqIdx >= 0 && hoverQqqIdx < qqqSeries.length) {
+        const hx = xAt(hoverQqqIdx);
+        ctx.beginPath();
+        ctx.strokeStyle = A.text;
+        ctx.globalAlpha = 0.28;
+        ctx.moveTo(hx, pad.t);
+        ctx.lineTo(hx, pad.t + ch);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+    };
+    draw();
+    window.addEventListener("resize", draw);
+    return () => window.removeEventListener("resize", draw);
+  }, [qqqSeries, hoverQqqIdx, A]);
+
   // ── Canvas 2: Druckenmiller ROC² 4-Quadrant Map (only draws when Map view is open) ──
   const rocRef = useRef(null);
   const rocNodesRef = useRef([]);
@@ -367,6 +464,7 @@ export default function ConfluenceAtlasPanel({
   );
 
   const lastBreadth = breadthSeries[hoverBreadthIdx >= 0 ? hoverBreadthIdx : breadthSeries.length - 1] || null;
+  const lastQqq = qqqSeries[hoverQqqIdx >= 0 ? hoverQqqIdx : qqqSeries.length - 1] || null;
 
   const postureColor = posture.tone === "good" ? A.green : posture.tone === "warn" ? A.yellow : posture.tone === "bad" ? A.red : A.cyan;
 
@@ -578,12 +676,65 @@ export default function ConfluenceAtlasPanel({
             {lastBreadth ? (
               <>
                 <span>
-                  <strong style={{ color: A.text }}>{lastBreadth.date}</strong> · Heat <strong style={{ color: A.green }}>{lastBreadth.p20}%</strong> · Uptrend <strong style={{ color: A.cyan }}>{lastBreadth.p1020}%</strong> · 50d <strong style={{ color: A.yellow }}>{lastBreadth.p50}%</strong>
+                  <strong style={{ color: A.text }}>All Mkt {lastBreadth.date}</strong> · Heat <strong style={{ color: A.green }}>{lastBreadth.p20}%</strong> · Uptrend <strong style={{ color: A.cyan }}>{lastBreadth.p1020}%</strong> · 50d <strong style={{ color: A.yellow }}>{lastBreadth.p50}%</strong>
                 </span>
-                <span style={{ color: A.textMuted }}>Hover chart to scrub days</span>
+                <span style={{ color: A.textMuted }}>Hover to scrub</span>
               </>
             ) : <span>Loading market health history…</span>}
           </div>
+
+          {/* Matching QQQ (Nasdaq-100) Internals Plot */}
+          {qqqSeries.length > 0 && (
+            <div style={{ marginTop: 12, paddingTop: 10, borderTop: `1px solid ${A.border}` }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 6, marginBottom: 4 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                  <button
+                    type="button"
+                    onClick={() => onTicker?.("QQQ")}
+                    style={{
+                      background: chartTicker === "QQQ" ? A.glowGreen : A.bgRow,
+                      border: `1px solid ${chartTicker === "QQQ" ? A.green : A.borderLight}`,
+                      color: A.text, borderRadius: 5, padding: "2px 7px", fontSize: 11, fontFamily: FONT_MONO, fontWeight: 800, cursor: "pointer",
+                    }}
+                  >
+                    QQQ {lastQqq?.qqq != null ? `$${lastQqq.qqq.toFixed(2)}` : ""}
+                  </button>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: A.textDim }}>Nasdaq-100 Internals</span>
+                </div>
+                <div style={{ fontSize: 10, fontFamily: FONT_MONO, color: A.textMuted, display: "flex", gap: 8 }}>
+                  <span style={{ color: A.green }}>● &gt;20d</span>
+                  <span style={{ color: A.yellow }}>● &gt;50d</span>
+                  <span style={{ color: A.cyan }}>● &gt;200d</span>
+                </div>
+              </div>
+              <canvas
+                ref={qqqRef}
+                height={145}
+                style={{ width: "100%", display: "block", cursor: "crosshair" }}
+                onMouseMove={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left - 34) / Math.max(1, rect.width - 48)));
+                  setHoverQqqIdx(Math.round(ratio * (qqqSeries.length - 1)));
+                }}
+                onMouseLeave={() => setHoverQqqIdx(-1)}
+              />
+              <div style={{
+                marginTop: 5, padding: "5px 10px", borderRadius: 6, background: A.bgRow, border: `1px solid ${A.border}`,
+                fontSize: 10.5, fontFamily: FONT_MONO, color: A.textDim, display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 6,
+              }}>
+                {lastQqq && (
+                  <>
+                    <span>
+                      <strong style={{ color: A.text }}>QQQ {lastQqq.date}</strong> · &gt;20d <strong style={{ color: A.green }}>{lastQqq.p20}%</strong> · &gt;50d <strong style={{ color: A.yellow }}>{lastQqq.p50}%</strong> · &gt;200d <strong style={{ color: A.cyan }}>{lastQqq.p200}%</strong>
+                    </span>
+                    <span>
+                      Adv/Dec: <strong style={{ color: (lastQqq.adv ?? 0) >= (lastQqq.dec ?? 0) ? A.green : A.red }}>{lastQqq.adv ?? "—"}/{lastQqq.dec ?? "—"}</strong>
+                    </span>
+                  </>
+                )}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* BOX 2: WHERE MONEY IS MOVING RIGHT NOW (3-LANE BOARD + OPTIONAL QUADRANT MAP) */}

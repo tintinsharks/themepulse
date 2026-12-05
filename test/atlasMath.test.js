@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   buildBreadthWaveSeries,
+  buildQqqBreadthWaveSeries,
   diagnoseMarketPosture,
   buildRoc2QuadrantData,
   buildThemeTrajectoryFlow,
@@ -32,6 +33,18 @@ test("buildBreadthWaveSeries merges breadth + ad_history and diagnoses Bifurcate
   const posture = diagnoseMarketPosture(series, 8);
   assert.equal(posture.tone, "warn");
   assert.ok(posture.label.includes("BIFURCATED ROTATION"));
+
+  const qqqSeries = buildQqqBreadthWaveSeries({
+    history: [
+      { date: "2026-12-02", qqq: 666.26, p20: 70.8, p50: 55.7, p200: 52.8, adv: 53, dec: 52 },
+      { date: "2026-12-03", qqq: 672.16, p20: 65.1, p50: 54.7, p200: 51.9, adv: 50, dec: 56 },
+      { date: "2026-12-04", qqq: 654.41, p20: 58.5, p50: 53.8, p200: 50.9, adv: 44, dec: 61 },
+    ],
+  }, 10);
+  assert.equal(qqqSeries.length, 3);
+  assert.equal(qqqSeries[2].qqq, 654.41);
+  assert.equal(qqqSeries[2].p20, 58.5);
+  assert.equal(qqqSeries[2].pctAdv, 42);
 });
 
 test("buildRoc2QuadrantData, buildThemeTrajectoryFlow, and buildDayByDayLayerHeatmap classify layers accurately", () => {

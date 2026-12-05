@@ -65,6 +65,28 @@ export function buildBreadthWaveSeries(breadth, days = 15) {
   });
 }
 
+export function buildQqqBreadthWaveSeries(qqqBreadth, days = 15) {
+  const hist = Array.isArray(qqqBreadth?.history) ? qqqBreadth.history : [];
+  if (!hist.length) return [];
+  const slice = hist.slice(-Math.max(5, Math.min(60, days)));
+  return slice.map((r) => {
+    const adv = typeof r.adv === "number" ? r.adv : null;
+    const dec = typeof r.dec === "number" ? r.dec : null;
+    const total = adv != null && dec != null ? adv + dec : 0;
+    return {
+      date: r.date,
+      shortDate: r.date ? r.date.slice(5) : "",
+      qqq: typeof r.qqq === "number" ? r.qqq : null,
+      p20: typeof r.p20 === "number" ? r.p20 : null,
+      p50: typeof r.p50 === "number" ? r.p50 : null,
+      p200: typeof r.p200 === "number" ? r.p200 : null,
+      adv,
+      dec,
+      pctAdv: total > 0 ? Math.round((adv / total) * 100) : null,
+    };
+  });
+}
+
 export function diagnoseMarketPosture(series, damagedCount = 0) {
   if (!series?.length) {
     return {
