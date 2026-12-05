@@ -60,6 +60,7 @@ function lazyWithReload(load) {
   );
 }
 const BriefPanel = lazyWithReload(() => import("./lead/Brief.jsx"));
+const ConfluenceAtlasPanel = lazyWithReload(() => import("./lead/ConfluenceAtlasPanel.jsx"));
 const IbdSheetPanel = lazyWithReload(() => import("./lead/IbdSheetView.jsx"));
 const QqqPanel = lazyWithReload(() => import("./lead/QqqPanel.jsx"));
 const ScannerPanel = lazyWithReload(() => import("./lead/Scanner.jsx"));
@@ -891,6 +892,22 @@ export default function LeadershipView({
                 onLayer={layerOfTicker}
                 portfolio={portfolio}
                 watchlist={watchlist}
+              />
+            ) : view === "atlas" ? (
+              <ConfluenceAtlasPanel
+                A={A}
+                themes={themes}
+                layers={layers}
+                stockMap={stockMapX}
+                tickerLayer={tickerLayer}
+                tiers={tiers}
+                members={members}
+                breadth={breadth}
+                hist={hist}
+                indexQuotes={indexQuotes}
+                onTicker={onTickerClick}
+                chartTicker={chartTicker}
+                onLayer={(l) => showLayer(l)}
               />
             ) : view === "qqq" ? (
               <QqqPanel

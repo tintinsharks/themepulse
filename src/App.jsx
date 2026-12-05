@@ -177,8 +177,8 @@ function AppMain() {
     return localStorage.getItem("themepulse-chart-ticker") || "QQQ";
   });
   const [mainView, setMainView] = useState(() => {
-    const valid = (x) => x === "brief" || x === "ibd" || x === "scanner" || x === "qqq" || x === "options" || x === "earnings";
-    const normalize = (x) => (x === "zanger" || x === "lead" ? "brief" : x === "er" || x === "calendar" ? "earnings" : x);
+    const valid = (x) => x === "brief" || x === "atlas" || x === "ibd" || x === "scanner" || x === "qqq" || x === "options" || x === "earnings";
+    const normalize = (x) => (x === "zanger" || x === "lead" ? "brief" : x === "confluence" || x === "rotation" ? "atlas" : x === "er" || x === "calendar" ? "earnings" : x);
     try {
       const qv = normalize((new URLSearchParams(window.location.search).get("view") || "").trim().toLowerCase());
       if (valid(qv)) return qv;
@@ -357,6 +357,15 @@ function AppMain() {
       keywords: ["brief", "tape", "zanger", "leaders", "market", "breadth"],
       active: mainView === "brief",
       run: () => switchView("brief"),
+    },
+    {
+      id: "view:atlas",
+      kind: "view",
+      label: "ATLAS",
+      subtitle: "Day-by-Day Confluence, Breadth Wave & Druckenmiller ROC² Map",
+      keywords: ["atlas", "confluence", "rotation", "roc2", "heatmap", "breadth", "wave"],
+      active: mainView === "atlas",
+      run: () => switchView("atlas"),
     },
     {
       id: "view:ibd",
@@ -564,7 +573,7 @@ function AppMain() {
         </div>
         {/* View switcher */}
         <div style={{ display: "flex", gap: 4, marginLeft: 18 }}>
-          {[["brief", "BRIEF"], ["ibd", "IBD SHEET"], ["qqq", "QQQ"], ["scanner", "SCANNER"], ["options", "OPTIONS"], ["earnings", "EARNINGS"]].map(([v, label]) => (
+          {[["brief", "BRIEF"], ["atlas", "ATLAS"], ["ibd", "IBD SHEET"], ["qqq", "QQQ"], ["scanner", "SCANNER"], ["options", "OPTIONS"], ["earnings", "EARNINGS"]].map(([v, label]) => (
             <button key={v} onClick={() => switchView(v)}
               style={{
                 background: mainView === v ? (ARIA.glowGreen || "rgba(13,145,99,0.14)") : "transparent",

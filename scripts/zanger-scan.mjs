@@ -670,6 +670,7 @@ export function buildZangerBriefSnapshot(res) {
     onDeckRsl: res.onDeckRsl,
     goToAnalysis: res.goToAnalysis || null,
     presetScreens: res.presetScreens || null,
+    bestSetups: res.bestSetups || null,
     headlines: res.headlines || {},
     leadingLayers: res.leadingLayers,
     emergingLayers: res.emergingLayers,
