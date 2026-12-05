@@ -56,7 +56,6 @@ import {
 import { buildConfluenceScan } from "./confluenceMath.js";
 import BreakoutFollowThroughCard from "./BreakoutFollowThroughCard.jsx";
 import SignalAttributionCard from "./SignalAttributionCard.jsx";
-import MarketBreadthCard from "../components/MarketBreadthCard.jsx";
 import WhyScoredPopover from "./WhyScoredPopover.jsx";
 
 const BRIEF_DIR = "/data/briefs/";
@@ -268,8 +267,6 @@ export default function ZangerBriefSection({
   themes,
   members = {},
   tiers,
-  breadth,
-  monitor,
   pipeline,
   indexQuotes,
   idxBars = {},
@@ -280,9 +277,7 @@ export default function ZangerBriefSection({
   onTicker,
   chartTicker,
   onLayer,
-  onTheme,
-  breadthFocus = null,
-  onBreadthTabChange,
+  onOpenMarketHealth,
 }) {
   const [index, setIndex] = useState(null);
   const [sel, setSel] = useState(null);
@@ -656,7 +651,6 @@ export default function ZangerBriefSection({
   const [moverSort, setMoverSort] = useState({ k: "aplus", d: -1 });
   const [flowSort, setFlowSort] = useState({ k: "avgChg", d: -1 });
   const [liveNews, setLiveNews] = useState({});
-  const [breadthChartFocus, setBreadthChartFocus] = useState(null);
   const flags = useFlags();
   const flaggedTickers = useMemo(
     () => Object.entries(flags || {}).filter(([, v]) => v?.c).map(([t]) => t),
@@ -664,10 +658,8 @@ export default function ZangerBriefSection({
   );
   const profiles = useRvolProfiles();
 
-  const openBreadthChart = (chart, slide = 1) => {
-    setBreadthChartFocus({ chart, slide, seq: Date.now() });
-    const el = document.getElementById("sec-layers") || document.getElementById("sec-breadth");
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  const openBreadthChart = () => {
+    onOpenMarketHealth?.();
   };
 
   const pfSet = useMemo(() => new Set(portfolio || []), [portfolio]);
@@ -1272,40 +1264,11 @@ export default function ZangerBriefSection({
     ];
   }, [mq, snap, liveOn, quotes, stockMap]);
 
-  const mergedBreadthFocus = useMemo(() => {
-    if (!breadthFocus) return breadthChartFocus;
-    if (!breadthChartFocus) return breadthFocus;
-    return (breadthFocus.seq || 0) >= (breadthChartFocus.seq || 0) ? breadthFocus : breadthChartFocus;
-  }, [breadthFocus, breadthChartFocus]);
-
-  const breadthEmbedded = (
-    <div id="sec-layers" style={{ scrollMarginTop: 96 }}>
-      <MarketBreadthCard
-        A={A}
-        stockMap={stockMap}
-        breadth={breadth}
-        monitor={monitor}
-        indexQuotes={indexQuotes}
-        onTicker={onTicker}
-        chartTicker={chartTicker}
-        tickerLayer={tickerLayer}
-        themes={themes}
-        layers={layers}
-        members={members}
-        onTheme={onTheme}
-        embedded
-        chartFocus={mergedBreadthFocus}
-        onCardTabChange={onBreadthTabChange}
-      />
-    </div>
-  );
-
   if (err && !snap && !liveComputed) {
     return (
       <div id="sec-breadth" style={{ scrollMarginTop: 96 }}>
-        <Card A={A} title="Market Breadth & Leadership Briefing" sub="Auto-updated hourly during market hours + live intraday overlay" right={picker}>
+        <Card A={A} title="Live Index Tape & Leadership Summary" sub="Auto-updated hourly during market hours + live intraday overlay" right={picker}>
           <div style={{ fontSize: 11, color: A.textMuted }}>{err}</div>
-          {breadthEmbedded}
         </Card>
       </div>
     );
@@ -1313,9 +1276,8 @@ export default function ZangerBriefSection({
   if (!snap && !liveComputed) {
     return (
       <div id="sec-breadth" style={{ scrollMarginTop: 96 }}>
-        <Card A={A} title="Market Breadth & Leadership Briefing" right={picker}>
+        <Card A={A} title="Live Index Tape & Leadership Summary" right={picker}>
           <div style={{ fontSize: 11, color: A.textMuted }}>Loading latest Zanger briefing…</div>
-          {breadthEmbedded}
         </Card>
       </div>
     );
@@ -1775,17 +1737,29 @@ export default function ZangerBriefSection({
 
   return (
     <div>
-      {/* Unified Market Breadth & Leadership Briefing */}
+      {/* Compact Live Index Tape & Leadership Summary (Full Market Breadth moved to Market Health · Money Flow · Confluence) */}
       <div id="sec-breadth" style={{ scrollMarginTop: 96 }}>
       <Card
         A={A}
         title={
           <span style={{ display: "inline-flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-            <span>Market Breadth &amp; Leadership Briefing</span>
+            <span>Live Index Tape &amp; Leadership Summary</span>
             {dec && (
               <span style={{ fontSize: 10, fontWeight: 800, fontFamily: MONO, padding: "2px 7px", borderRadius: 4, background: `${decColor}22`, border: `1px solid ${decColor}`, color: decColor }}>
                 {dec}{mktScore != null ? ` · ${mktScore}/100` : ""}{posSize ? ` · ${posSize}` : ""}
               </span>
+            )}
+            {onOpenMarketHealth && (
+              <button
+                type="button"
+                onClick={onOpenMarketHealth}
+                style={{
+                  fontSize: 10, fontWeight: 700, fontFamily: MONO, padding: "2px 7px", borderRadius: 4,
+                  background: "transparent", border: `1px solid ${A.border}`, color: A.cyan, cursor: "pointer",
+                }}
+              >
+                Full Breadth →
+              </button>
             )}
           </span>
         }
@@ -2112,9 +2086,6 @@ export default function ZangerBriefSection({
             {baseMkt.commentary.map((c, i) => <li key={i} style={{ marginBottom: 3 }}>{c}</li>)}
           </ul>
         )}
-
-        {/* Embedded Market Breadth, Stages, Themes/Layers & Market Gate */}
-        {breadthEmbedded}
       </Card>
       </div>
 

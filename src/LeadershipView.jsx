@@ -963,11 +963,13 @@ export default function LeadershipView({
                     tiers={tiers}
                     members={members}
                     breadth={breadth}
+                    monitor={monitor}
                     hist={hist}
                     indexQuotes={indexQuotes}
                     onTicker={onTickerClick}
                     chartTicker={chartTicker}
                     onLayer={(l) => showLayer(l)}
+                    onTheme={showTheme}
                   />
                 ) : (
                   <BriefPanel
@@ -996,6 +998,7 @@ export default function LeadershipView({
                     onLayer={(l) => showLayer(l)}
                     onTheme={showTheme}
                     layerOfTicker={layerOfTicker}
+                    onOpenMarketHealth={() => setTodayTab("overview")}
                   />
                 )}
               </div>

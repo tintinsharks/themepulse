@@ -5,6 +5,7 @@
 // ──────────────────────────────────────────────────────────────────────────
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FONT_MONO, FONT_SANS } from "../styles.js";
+import MarketBreadthCard from "../components/MarketBreadthCard.jsx";
 import {
   buildBreadthWaveSeries,
   buildQqqBreadthWaveSeries,
@@ -38,11 +39,13 @@ export default function ConfluenceAtlasPanel({
   tiers = {},
   members = {},
   breadth = null,
+  monitor = null,
   hist = null,
   indexQuotes = null,
   onTicker,
   chartTicker,
   onLayer,
+  onTheme,
 }) {
   const isLight = A.bg === "#f8f9fc";
   const [breadthDays, setBreadthDays] = useState(15);
@@ -857,7 +860,23 @@ export default function ConfluenceAtlasPanel({
         </div>
       </div>
 
-      {/* ── 3. DAY-BY-DAY LAYER RS HEATMAP (rank_history.json) ── */}
+      {/* ── 3. FULL MARKET BREADTH, STAGES & INTERNALS (moved from Brief) ── */}
+      <MarketBreadthCard
+        A={A}
+        stockMap={stockMap}
+        breadth={breadth}
+        monitor={monitor}
+        indexQuotes={indexQuotes}
+        onTicker={onTicker}
+        chartTicker={chartTicker}
+        tickerLayer={tickerLayer}
+        themes={themes}
+        layers={layers}
+        members={members}
+        onTheme={onTheme}
+      />
+
+      {/* ── 4. DAY-BY-DAY LAYER RS HEATMAP (rank_history.json) ── */}
       {heatmap.dates.length > 0 && (
         <div style={cardStyle}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>

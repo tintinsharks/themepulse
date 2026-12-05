@@ -1394,9 +1394,7 @@ function readInitialSubtab() {
 function BriefPanel(props) {
   const { A } = props;
   const [subtab, setSubtab] = useState(readInitialSubtab);
-  const [activeSec, setActiveSec] = useState("sec-breadth");
-  const [breadthTab, setBreadthTab] = useState("breadth");
-  const [breadthFocus, setBreadthFocus] = useState(null);
+  const [activeSec, setActiveSec] = useState("sec-breakouts");
   const [briefIndex, setBriefIndex] = useState(null);
   const [briefIndexErr, setBriefIndexErr] = useState(null);
   const [activeDeskMeta, setActiveDeskMeta] = useState(null);
@@ -1428,8 +1426,7 @@ function BriefPanel(props) {
   }, []);
 
   const liveJumpSections = useMemo(() => [
-    { id: "sec-breadth", scrollId: "sec-breadth", label: "Breadth", cardTab: "breadth" },
-    { id: "sec-layers", scrollId: "sec-layers", label: "Layers", cardTab: "layers" },
+    { id: "sec-breadth", scrollId: "sec-breadth", label: "Tape" },
     { id: "sec-breakouts", scrollId: "sec-breakouts", label: "Breakouts" },
     { id: "sec-followthrough", scrollId: "sec-followthrough", label: "Follow-Through" },
   ], []);
@@ -1437,7 +1434,7 @@ function BriefPanel(props) {
   useEffect(() => {
     if (subtab !== "live") return undefined;
     let raf = 0;
-    const scrollTargets = ["sec-breadth", "sec-layers", "sec-breakouts", "sec-followthrough"];
+    const scrollTargets = ["sec-breadth", "sec-breakouts", "sec-followthrough"];
     const updateActive = () => {
       raf = 0;
       const threshold = 116;
@@ -1447,7 +1444,6 @@ function BriefPanel(props) {
         if (!el) continue;
         if (el.getBoundingClientRect().top <= threshold) current = domId;
       }
-      if (current === "sec-layers" && breadthTab !== "layers") current = "sec-breadth";
       setActiveSec((prev) => (prev === current ? prev : current));
     };
     const onScroll = () => {
@@ -1459,7 +1455,7 @@ function BriefPanel(props) {
       window.removeEventListener("scroll", onScroll);
       if (raf) window.cancelAnimationFrame(raf);
     };
-  }, [subtab, breadthTab]);
+  }, [subtab]);
 
   // Per-source freshness dates for the 3 sub-tab pills
   const latestStockDate = useMemo(() => {
@@ -1514,10 +1510,6 @@ function BriefPanel(props) {
 
   const jumpTo = (sec) => {
     setActiveSec(sec.id);
-    if (sec.cardTab) {
-      setBreadthTab(sec.cardTab);
-      setBreadthFocus({ tab: sec.cardTab, seq: Date.now() });
-    }
     document.getElementById(sec.scrollId || sec.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
@@ -1670,8 +1662,7 @@ function BriefPanel(props) {
             chartTicker={props.chartTicker}
             onLayer={props.layerOfTicker}
             onTheme={props.onTheme}
-            breadthFocus={breadthFocus}
-            onBreadthTabChange={setBreadthTab}
+            onOpenMarketHealth={props.onOpenMarketHealth}
           />
         </div>
       )}
