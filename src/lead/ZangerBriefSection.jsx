@@ -35,7 +35,8 @@ import { evalScanHits } from "./scannerMath.js";
 import { analyze30mPivot } from "./pivot30mMath.js";
 import { computeIntradayRsImpulse } from "./patternMath.js";
 import { computeDruckenmillerRoc2, computeLiveLayerHeat, sessionElapsedFrac } from "./math.js";
-import { computeMarketTopGauge, resolveGroupScoreOpts } from "./oneilMath.js";
+import { computeMarketTopGauge, getCachedOneilIndex, resolveGroupScoreOpts } from "./oneilMath.js";
+import IndustryRankPopover from "./IndustryRankPopover.jsx";
 import {
   ALL_PRESET,
   BREAKOUTS_PRESET,
@@ -411,6 +412,18 @@ export default function ZangerBriefSection({
   const [fullMetrics, setFullMetrics] = useState(() => {
     try { return localStorage.getItem("tp-movers-full-metrics") === "1"; } catch { return false; }
   });
+  const [rankModal, setRankModal] = useState(null);
+  const openThemeRankModal = (m, tl, tab = "peers") => {
+    const layerKey = tl?.themeId && tl?.name ? `${tl.themeId}::${tl.name}` : (m.layer || tl?.name || null);
+    const group = stockMap?.[m.ticker]?.industry || null;
+    setRankModal({
+      ticker: m.ticker,
+      group,
+      layerKey,
+      tab,
+      peerScope: "layer",
+    });
+  };
   const toggleFullMetrics = () => {
     setFullMetrics((v) => {
       const next = !v;
@@ -3162,7 +3175,7 @@ export default function ZangerBriefSection({
                     `${m.theme || "—"} · ${m.layer || "—"}`,
                     layerRank != null ? `Rank ${Math.round(layerRank)}` : null,
                     ...warnFlags.map(([, msg]) => `⚠ ${msg}`),
-                    onLayer ? "Click to open layer" : null,
+                    "Click to inspect Layer Peers, Industries & all Layers",
                   ].filter(Boolean).join(" — ");
                   const p30 = pivot30ByTicker.get(m.ticker);
                   const rowOrh = p30?.openingRange?.status === "ORH_BO";
@@ -3262,7 +3275,7 @@ export default function ZangerBriefSection({
                     <td style={mtd("left", { color: A.textDim })}>
                       <button
                         type="button"
-                        onClick={(e) => { e.stopPropagation(); onLayer && onLayer(m.ticker); }}
+                        onClick={(e) => { e.stopPropagation(); openThemeRankModal(m, tl, "peers"); }}
                         title={layerTip}
                         style={{
                           display: "inline-flex",
@@ -3275,7 +3288,7 @@ export default function ZangerBriefSection({
                           margin: 0,
                           font: "inherit",
                           color: A.textDim,
-                          cursor: onLayer ? "pointer" : "default",
+                          cursor: "pointer",
                           textAlign: "left",
                           maxWidth: 108,
                         }}
@@ -3607,19 +3620,22 @@ export default function ZangerBriefSection({
                     )}
                     {fullMetrics ? (
                       <td
-                        title={layerRank != null ? `${m.theme || ""} · ${m.layer || ""}: Live Layer RS ${Math.round(layerRank)}/100` : undefined}
+                        onClick={(e) => { e.stopPropagation(); openThemeRankModal(m, tl, "layers"); }}
+                        title={layerRank != null ? `${m.theme || ""} · ${m.layer || ""}: Live Layer RS ${Math.round(layerRank)}/100 — Click to view all layers ranked 100→0` : undefined}
                         style={mtd("right", {
                           fontFamily: MONO,
                           fontWeight: layerRank != null && layerRank >= 75 ? 800 : 600,
                           color: layerRank == null ? A.textMuted : dotColor,
+                          cursor: "pointer",
                         })}
                       >
                         {layerRank != null ? Math.round(layerRank) : "—"}
                       </td>
                     ) : (
                       <td
-                        title={layerRank != null ? `${m.theme || ""} · ${m.layer || ""}: Live Layer RS ${Math.round(layerRank)}/100` : undefined}
-                        style={mtd("right", { whiteSpace: "nowrap" })}
+                        onClick={(e) => { e.stopPropagation(); openThemeRankModal(m, tl, "layers"); }}
+                        title={layerRank != null ? `${m.theme || ""} · ${m.layer || ""}: Live Layer RS ${Math.round(layerRank)}/100 — Click to view all layers ranked 100→0` : undefined}
+                        style={mtd("right", { whiteSpace: "nowrap", cursor: "pointer" })}
                       >
                         {layerRank != null ? (
                           <div style={{ display: "inline-flex", alignItems: "center", gap: 6, justifyContent: "flex-end" }}>
@@ -3984,6 +4000,23 @@ export default function ZangerBriefSection({
           liveOn={liveOn}
           asOf={at}
           onClose={() => setWhyTicker(null)}
+          onTicker={onTicker}
+        />
+      )}
+
+      {rankModal && (
+        <IndustryRankPopover
+          A={A}
+          oneilIndex={getCachedOneilIndex(stockMap)}
+          stockMap={stockMap}
+          tickerLayer={tickerLayer}
+          rsLayers={layers}
+          activeTicker={rankModal.ticker}
+          initialGroup={rankModal.group}
+          initialLayerKey={rankModal.layerKey}
+          initialTab={rankModal.tab}
+          initialPeerScope={rankModal.peerScope}
+          onClose={() => setRankModal(null)}
           onTicker={onTicker}
         />
       )}

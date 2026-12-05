@@ -32,13 +32,14 @@ export function IndustryRankPopover({
   initialGroup,
   initialLayerKey = null, // `${themeId}::${name}` or layer name
   initialTab = "peers", // "peers" | "industries" | "layers"
+  initialPeerScope = null, // optional override: "layer" | "industry"
   onClose,
   onTicker,
 }) {
   const tiers = useContext(TierCtx);
   const profiles = useRvolProfiles();
   const [tab, setTab] = useState(initialTab);
-  const [peerScope, setPeerScope] = useState(initialTab === "layers" ? "layer" : "industry"); // "industry" | "layer"
+  const [peerScope, setPeerScope] = useState(initialPeerScope || (initialTab === "layers" ? "layer" : "industry")); // "industry" | "layer"
   const [selectedGroup, setSelectedGroup] = useState(initialGroup || null);
   const [selectedLayerKey, setSelectedLayerKey] = useState(initialLayerKey || null);
   const [peerSortBy, setPeerSortBy] = useState("rank"); // "rank" | "grade"
