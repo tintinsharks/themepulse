@@ -763,13 +763,13 @@ export function buildEmailHtml(
 
   const gradeBadgeHtml = (grade, score) => {
     const style = grade === "A+"
-      ? "background:#dcfce7;color:#166534;border:1px solid #22c55e;"
+      ? "background:#dcfce7;color:#166534;border:1px solid #22c55e"
       : grade === "A"
-        ? "background:#cffafe;color:#155e75;border:1px solid #06b6d4;"
+        ? "background:#cffafe;color:#155e75;border:1px solid #06b6d4"
         : grade === "B"
-          ? "background:#fef3c7;color:#92400e;border:1px solid #f59e0b;"
-          : "background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;";
-    return `<span style="${style}font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;font-weight:800;padding:1px 4px;border-radius:4px;white-space:nowrap;">${escHtml(grade)} ${score}</span>`;
+          ? "background:#fef3c7;color:#92400e;border:1px solid #f59e0b"
+          : "background:#f1f5f9;color:#475569;border:1px solid #cbd5e1";
+    return `<span class="gb" style="${style}">${escHtml(grade)} ${score}</span>`;
   };
 
   // Overnight Futures & Macro strip
@@ -805,23 +805,23 @@ export function buildEmailHtml(
   const badgeHtml = (m) => {
     const parts = [];
     if (m.isNew) {
-      parts.push(`<span style="display:inline-block;padding:1px 4px;margin:1px 2px 1px 0;border-radius:3px;font-size:9px;font-weight:800;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;">NEW</span>`);
+      parts.push(`<span class="bg" style="background:#0f172a;color:#38bdf8;border:1px solid #38bdf8">NEW</span>`);
     }
     if (m.breakoutTypes?.length) {
       for (const k of m.breakoutTypes) {
         const c = BO_EMAIL_COLORS[k] || { bg: "#fef3c7", fg: "#92400e", bd: "#f59e0b" };
-        parts.push(`<span style="display:inline-block;padding:1px 4px;margin:1px 2px 1px 0;border-radius:3px;font-size:9.5px;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:${c.bg};color:${c.fg};border:1px solid ${c.bd};">${escHtml(k)}</span>`);
+        parts.push(`<span class="bg" style="background:${c.bg};color:${c.fg};border:1px solid ${c.bd}">${escHtml(k)}</span>`);
       }
     } else if (m.rsl) {
-      parts.push(`<span style="display:inline-block;padding:1px 5px;border-radius:3px;font-size:9.5px;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#e0f2fe;color:#075985;border:1px solid #38bdf8;">RSL</span>`);
+      parts.push(`<span class="bg" style="background:#e0f2fe;color:#075985;border:1px solid #38bdf8">RSL</span>`);
     } else if (m.qualifiesZanger) {
-      parts.push(`<span style="display:inline-block;padding:1px 5px;border-radius:3px;font-size:9.5px;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#dcfce7;color:#166534;border:1px solid #4ade80;">VOL</span>`);
+      parts.push(`<span class="bg" style="background:#dcfce7;color:#166534;border:1px solid #4ade80">VOL</span>`);
     } else if (m.tags?.length) {
       for (const tg of m.tags.slice(0, 3)) {
-        parts.push(`<span style="display:inline-block;padding:1px 4px;margin:1px 2px 1px 0;border-radius:3px;font-size:9px;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;">${escHtml(tg)}</span>`);
+        parts.push(`<span class="bg" style="background:#f1f5f9;color:#334155;border:1px solid #cbd5e1">${escHtml(tg)}</span>`);
       }
     } else {
-      parts.push(`<span style="color:#94a3b8;font-size:10px;">—</span>`);
+      parts.push(`<span style="color:#94a3b8;font-size:10px">—</span>`);
     }
     return parts.join("");
   };
@@ -865,52 +865,25 @@ export function buildEmailHtml(
       const rowBg = highlightMovers ? (m.isNew ? "#f0f9ff" : m.isBreakout ? "#fffbeb" : "#ffffff") : "#ffffff";
       const subNote = typeof showSubNote === "function" ? showSubNote(m) : null;
 
-      return `<tr style="background:${rowBg};border-bottom:1px solid ${borderColor};">
-        <td style="padding:5px 4px;vertical-align:middle;white-space:nowrap;">${badgeHtml(m)}</td>
-        <td style="padding:5px 4px;vertical-align:middle;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;">
-          <a href="${tLink(m.ticker)}" style="color:${tickerColor};font-weight:800;text-decoration:none;">${escHtml(m.ticker)}</a>${tierBadge}${erBadge}
-        </td>
-        <td style="padding:5px 4px;vertical-align:middle;font-size:10.5px;color:#334155;max-width:190px;">
-          <strong style="color:#0f172a;">${escHtml(m.theme || "—")}</strong> <span style="color:#94a3b8;">·</span> <span style="color:#64748b;">${escHtml(m.layer || "—")}</span>
-          ${subNote ? `<div style="font-size:9.5px;color:#64748b;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px;">${subNote}</div>` : ""}
-        </td>
-        <td style="padding:5px 4px;text-align:right;vertical-align:middle;white-space:nowrap;">${gradeBadgeHtml(ap.grade, ap.score)}</td>
-        <td style="padding:5px 4px;text-align:right;vertical-align:middle;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;color:${thr != null && thr >= 1.5 ? "#15803d" : thr != null && thr <= -1 ? "#dc2626" : "#334155"};">${thr != null ? `${thr > 0 ? "+" : ""}${thr.toFixed(1)}` : "—"}</td>
-        <td style="padding:5px 4px;text-align:right;vertical-align:middle;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:${m.adr != null && m.adr >= 4 ? "#0e7490" : "#475569"};">${m.adr != null ? `${m.adr.toFixed(1)}%` : "—"}</td>
-        <td style="padding:5px 4px;text-align:right;vertical-align:middle;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;color:${chgColor};">${escHtml(fmtPct(m.chg, 1))}${dollarSub}</td>
-        <td style="padding:5px 4px;text-align:right;vertical-align:middle;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:${opnColor};">${escHtml(fmtPct(m.fromOpen, 1))}</td>
-        <td style="padding:5px 4px;text-align:right;vertical-align:middle;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:${spyColor};">${vsSpy?.spreadPct != null ? escHtml(fmtPct(vsSpy.spreadPct, 1)) : "—"}</td>
-        <td style="padding:5px 4px;text-align:right;vertical-align:middle;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;color:${zvrColor};">${m.zvr != null ? `${m.zvr.toFixed(1)}x` : "—"}</td>
-        <td style="padding:5px 4px;text-align:right;vertical-align:middle;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;color:${crColor};">${m.cr != null ? `${m.cr}%` : "—"}</td>
-        <td style="padding:5px 4px;text-align:right;vertical-align:middle;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;color:${(m.rs ?? 0) >= 90 ? "#15803d" : "#334155"};">${m.rs ?? "—"}</td>
-        <td style="padding:5px 4px;text-align:right;vertical-align:middle;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#475569;">${escHtml(epsStr)}</td>
-        <td style="padding:5px 4px;text-align:right;vertical-align:middle;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:${m.off52 != null && m.off52 >= -5 ? "#15803d" : "#64748b"};">${escHtml(fmtPct(m.off52, 1))}</td>
+      return `<tr style="background:${rowBg};border-bottom:1px solid ${borderColor}">
+        <td>${badgeHtml(m)}</td>
+        <td class="m"><a href="${tLink(m.ticker)}" style="color:${tickerColor};font-weight:800;text-decoration:none">${escHtml(m.ticker)}</a>${tierBadge}${erBadge}</td>
+        <td class="sm"><strong style="color:#0f172a">${escHtml(m.theme || "—")}</strong> <span style="color:#94a3b8">·</span> <span style="color:#64748b">${escHtml(m.layer || "—")}</span>${subNote ? `<div class="sn">${subNote}</div>` : ""}</td>
+        <td class="r">${gradeBadgeHtml(ap.grade, ap.score)}</td>
+        <td class="m r b" style="color:${thr != null && thr >= 1.5 ? "#15803d" : thr != null && thr <= -1 ? "#dc2626" : "#334155"}">${thr != null ? `${thr > 0 ? "+" : ""}${thr.toFixed(1)}` : "—"}</td>
+        <td class="m r" style="color:${m.adr != null && m.adr >= 4 ? "#0e7490" : "#475569"}">${m.adr != null ? `${m.adr.toFixed(1)}%` : "—"}</td>
+        <td class="m r b" style="color:${chgColor}">${escHtml(fmtPct(m.chg, 1))}${dollarSub}</td>
+        <td class="m r" style="color:${opnColor}">${escHtml(fmtPct(m.fromOpen, 1))}</td>
+        <td class="m r" style="color:${spyColor}">${vsSpy?.spreadPct != null ? escHtml(fmtPct(vsSpy.spreadPct, 1)) : "—"}</td>
+        <td class="m r b" style="color:${zvrColor}">${m.zvr != null ? `${m.zvr.toFixed(1)}x` : "—"}</td>
+        <td class="m r b" style="color:${crColor}">${m.cr != null ? `${m.cr}%` : "—"}</td>
+        <td class="m r b" style="color:${(m.rs ?? 0) >= 90 ? "#15803d" : "#334155"}">${m.rs ?? "—"}</td>
+        <td class="m r" style="color:#475569">${escHtml(epsStr)}</td>
+        <td class="m r" style="color:${m.off52 != null && m.off52 >= -5 ? "#15803d" : "#64748b"}">${escHtml(fmtPct(m.off52, 1))}</td>
       </tr>`;
     }).join("");
 
-    return `<div style="overflow-x:auto;">
-      <table style="width:100%;border-collapse:collapse;font-size:11px;background:#ffffff;border-radius:6px;overflow:hidden;">
-        <thead>
-          <tr style="background:${headerBg};border-bottom:2px solid #cbd5e1;color:${headerColor};font-size:9.5px;text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
-            <th style="padding:5px 4px;text-align:left;">Sig</th>
-            <th style="padding:5px 4px;text-align:left;">Ticker</th>
-            <th style="padding:5px 4px;text-align:left;">Theme</th>
-            <th style="padding:5px 4px;text-align:right;">A+</th>
-            <th style="padding:5px 4px;text-align:right;">Thr</th>
-            <th style="padding:5px 4px;text-align:right;">ADR</th>
-            <th style="padding:5px 4px;text-align:right;">Chg%</th>
-            <th style="padding:5px 4px;text-align:right;">Opn%</th>
-            <th style="padding:5px 4px;text-align:right;">vsSPY</th>
-            <th style="padding:5px 4px;text-align:right;">ZVR</th>
-            <th style="padding:5px 4px;text-align:right;">CR</th>
-            <th style="padding:5px 4px;text-align:right;">RS</th>
-            <th style="padding:5px 4px;text-align:right;">EPS</th>
-            <th style="padding:5px 4px;text-align:right;">52wH</th>
-          </tr>
-        </thead>
-        <tbody>${trHtml}</tbody>
-      </table>
-    </div>`;
+    return `<div style="overflow-x:auto"><table class="bt"><thead><tr style="background:${headerBg};border-bottom:2px solid #cbd5e1;color:${headerColor}"><th class="l">Sig</th><th class="l">Ticker</th><th class="l">Theme</th><th>A+</th><th>Thr</th><th>ADR</th><th>Chg%</th><th>Opn%</th><th>vsSPY</th><th>ZVR</th><th>CR</th><th>RS</th><th>EPS</th><th>52wH</th></tr></thead><tbody>${trHtml}</tbody></table></div>`;
   };
 
   // General Market card
@@ -1040,25 +1013,25 @@ export function buildEmailHtml(
     </div>`;
   })();
 
-  // Movers table (unified Breakouts-in-Brief columns)
+  // Movers table (executive top 8 to keep email crisp and well below Gmail's 102 KB clip limit)
   const moversTableHtml = movers.length === 0
     ? `<p style="color:#64748b;font-size:13px;background:#f8fafc;padding:14px;border-radius:6px;border:1px solid #e2e8f0;">No stocks currently pass breakout or ZVR ≥ 1.5x volume surge criteria.</p>`
-    : renderBriefStockTable(movers.slice(0, 25), {
+    : `${renderBriefStockTable(movers.slice(0, 8), {
         highlightMovers: true,
         showSubNote: (m) => (m.company ? escHtml(m.company) : null),
-      });
+      })}${movers.length > 8 ? `<div style="margin-top:6px;font-size:11px;color:#64748b;text-align:right;">Showing top 8 of ${movers.length} movers · <a href="${url}/?view=brief" style="color:#0284c7;font-weight:700;text-decoration:none;">View all ${movers.length} on Live Brief →</a></div>` : ""}`;
 
   const fadedHtml = delta?.fadedBreakouts?.length ? `
     <div style="margin-top:10px;padding:8px 12px;background:#fef2f2;border:1px solid #fecaca;border-radius:6px;font-size:11px;color:#991b1b;">
       <strong>Faded / Squatted since last hour:</strong>
-      ${delta.fadedBreakouts.map((f) => `<a href="${tLink(f.ticker)}" style="color:#991b1b;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;text-decoration:none;">${escHtml(f.ticker)}</a> (${f.chg != null ? escHtml(fmtPct(f.chg, 1)) : "—"}, ${escHtml(f.reason)})`).join(" · ")}
+      ${delta.fadedBreakouts.map((f) => `<a href="${tLink(f.ticker)}" style="color:#991b1b;font-weight:700;font-family:monospace;text-decoration:none;">${escHtml(f.ticker)}</a> (${f.chg != null ? escHtml(fmtPct(f.chg, 1)) : "—"}, ${escHtml(f.reason)})`).join(" · ")}
     </div>` : "";
 
-  const catalystItems = movers.slice(0, 8).map((m) => {
+  const catalystItems = movers.slice(0, 5).map((m) => {
     const liveH = headlines instanceof Map ? headlines.get(m.ticker) : headlines?.[m.ticker];
-    const items = liveH?.length
-      ? liveH.map((h) => `${escHtml(h.title)}${h.source ? ` <span style="color:#64748b;">(${escHtml(h.source)})</span>` : ""}`)
-      : (m.pipelineNews || []).map((t) => escHtml(t));
+    const items = (liveH?.length
+      ? liveH.slice(0, 2).map((h) => `${escHtml(h.title)}${h.source ? ` <span style="color:#64748b">(${escHtml(h.source)})</span>` : ""}`)
+      : (m.pipelineNews || []).slice(0, 2).map((t) => escHtml(t)));
     return `<li style="margin-bottom:6px;line-height:1.45;">
       <a href="${tLink(m.ticker)}" style="color:#0f172a;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;text-decoration:none;">${escHtml(m.ticker)}</a>
       <span style="color:#64748b;">(${escHtml(m.theme)} · ${escHtml(fmtPct(m.chg))}, ZVR ${m.zvr != null ? `${m.zvr.toFixed(2)}x` : "—"}, RS ${m.rs}):</span>
@@ -1107,7 +1080,7 @@ export function buildEmailHtml(
       </div>`;
     }
     const dmgTable = dmg.length
-      ? renderBriefStockTable(dmg, {
+      ? renderBriefStockTable(dmg.slice(0, 5), {
           headerBg: "#fee2e2",
           headerColor: "#991b1b",
           borderColor: "#fecaca",
@@ -1128,7 +1101,7 @@ export function buildEmailHtml(
     const marginStyle = isPremarket ? "margin-bottom:18px;" : "margin-top:18px;";
     return `<div style="${marginStyle}padding:12px 14px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;">
       <div style="font-size:13px;font-weight:800;color:#075985;margin-bottom:6px;">🔵 On Deck — RS-Line New Highs Basing Near Highs <span style="font-weight:400;font-size:11px;color:#0284c7;">(Watch for next breakout)</span></div>
-      ${renderBriefStockTable(onDeckRsl, {
+      ${renderBriefStockTable(onDeckRsl.slice(0, 5), {
         headerBg: "#e0f2fe",
         headerColor: "#075985",
         tickerColor: "#0369a1",
@@ -1151,7 +1124,7 @@ export function buildEmailHtml(
     </div>`;
   })();
 
-  const layerRows = [...(leadingLayers || []), ...(emergingLayers || [])].slice(0, 10).map((l) => {
+  const layerRows = [...(leadingLayers || []), ...(emergingLayers || [])].slice(0, 8).map((l) => {
     const st = l.st === "lead" ? "🟢 Leading" : "🔵 Emerging";
     const w1 = l.now - (l.w1 ?? l.now);
     const fl = (l.flags || []).map((x) => (Array.isArray(x) ? x[0] : x)).join(", ") || "—";
@@ -1177,7 +1150,7 @@ export function buildEmailHtml(
     if (!anyMatches) return "";
 
     const cards = sections.map((sec) => {
-      const picks = sec.picks || [];
+      const picks = (sec.picks || []).slice(0, 3);
       const isPb = sec.id === "pullback";
       const openHref = `${url}/?view=brief&preset=${encodeURIComponent(sec.presetParam || sec.id)}`;
       const tableHtml = picks.length === 0
@@ -1217,45 +1190,30 @@ export function buildEmailHtml(
   const goToHtml = (() => {
     if (isPremarket || !goToAnalysis || !goToAnalysis.totalMatched) return "";
     const gc = goToAnalysis.gradeCounts || {};
-    const clusterCards = (goToAnalysis.themeClusters || []).slice(0, 6).map((c) => {
+    const clusterCards = (goToAnalysis.themeClusters || []).slice(0, 4).map((c) => {
       const chgCol = c.avgChg == null ? "#64748b" : c.avgChg >= 0 ? "#15803d" : "#dc2626";
       const topTks = (c.topTickers || []).slice(0, 5).map((t) =>
-        `<a href="${tLink(t.ticker)}" style="color:#0f172a;text-decoration:none;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f8fafc;border:1px solid #cbd5e1;border-radius:4px;padding:1px 5px;font-size:11px;margin-right:4px;display:inline-block;">${escHtml(t.ticker)} <span style="color:${t.grade === "A+" ? "#15803d" : t.grade === "A" ? "#0e7490" : "#64748b"};">${escHtml(t.grade)}</span></a>`
+        `<a href="${tLink(t.ticker)}" class="tk">${escHtml(t.ticker)} <span style="color:${t.grade === "A+" ? "#15803d" : t.grade === "A" ? "#0e7490" : "#64748b"}">${escHtml(t.grade)}</span></a>`
       ).join("");
-      const catLines = (c.catalysts || []).slice(0, 2).map((h) =>
-        `<div style="font-size:11px;color:#475569;margin-top:3px;"><strong>${escHtml(h.ticker)}:</strong> ${escHtml(h.title)}${h.source ? ` <span style="color:#94a3b8;">(${escHtml(h.source)})</span>` : ""}</div>`
+      const catLines = (c.catalysts || []).slice(0, 1).map((h) =>
+        `<div style="font-size:11px;color:#475569;margin-top:3px"><strong>${escHtml(h.ticker)}:</strong> ${escHtml(h.title)}${h.source ? ` <span style="color:#94a3b8">(${escHtml(h.source)})</span>` : ""}</div>`
       ).join("");
-      return `<div style="padding:10px 12px;margin-bottom:8px;background:#f8fafc;border:1px solid #e2e8f0;border-left:3px solid ${c.aPlusACount > 0 ? "#16a34a" : "#0ea5e9"};border-radius:6px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-          <strong style="font-size:13px;color:#0f172a;">${escHtml(c.theme)} <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#475569;">(${c.count} ${c.count === 1 ? "name" : "names"}${c.aPlusACount ? ` · ${c.aPlusACount} A+/A` : ""})</span></strong>
-          <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:${chgCol};font-weight:700;">avg ${escHtml(fmtPct(c.avgChg, 1))}${c.breakoutCount ? ` · ${c.breakoutCount} BO` : ""}${c.pp2Count ? ` · ${c.pp2Count} PP2+` : ""}</span>
+      return `<div style="padding:9px 12px;margin-bottom:7px;background:#f8fafc;border:1px solid #e2e8f0;border-left:3px solid ${c.aPlusACount > 0 ? "#16a34a" : "#0ea5e9"};border-radius:6px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+          <strong style="font-size:13px;color:#0f172a">${escHtml(c.theme)} <span class="m" style="font-size:11px;color:#475569">(${c.count} ${c.count === 1 ? "name" : "names"}${c.aPlusACount ? ` · ${c.aPlusACount} A+/A` : ""})</span></strong>
+          <span class="m b" style="font-size:11px;color:${chgCol}">avg ${escHtml(fmtPct(c.avgChg, 1))}${c.breakoutCount ? ` · ${c.breakoutCount} BO` : ""}${c.pp2Count ? ` · ${c.pp2Count} PP2+` : ""}</span>
         </div>
-        <div style="font-size:12px;color:#334155;margin-top:4px;line-height:1.45;"><strong>Why:</strong> ${escHtml(c.aiWhy || c.why)}</div>
-        <div style="margin-top:5px;">${topTks}</div>
-        ${catLines}
+        <div style="font-size:12px;color:#334155;margin-top:4px;line-height:1.45"><strong>Why:</strong> ${escHtml(c.aiWhy || c.why)}</div>
+        <div style="margin-top:5px">${topTks}</div>${catLines}
       </div>`;
     }).join("");
 
-    const goToLeaders = (goToAnalysis.leaders || []).slice(0, 15);
-    const goToTableHtml = goToLeaders.length
-      ? `<div style="margin-top:10px;">${renderBriefStockTable(goToLeaders, {
-          showSubNote: (m) => {
-            if (m.topHeadline) return escHtml(m.topHeadline);
-            const fp = [];
-            if (m.ppCount >= 2) fp.push(`PP${m.ppCount}`);
-            if (m.emaStack) fp.push("EMA Stack");
-            return fp.length ? escHtml(fp.join(" · ")) : null;
-          },
-        })}</div>`
-      : "";
-
-    return `<div style="margin:0 0 18px;padding-bottom:16px;border-bottom:2px solid #cbd5e1;">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-        <h2 style="margin:0;font-size:15px;color:#0f172a;">★ Go-To Screen: Theme Clusters &amp; Leading Tickers <span style="font-weight:400;font-size:12px;color:#64748b;">(${goToAnalysis.totalMatched} matched · ${gc["A+"] || 0} A+ · ${gc.A || 0} A · ${gc.B || 0} B)</span></h2>
-        <a href="${url}/?view=brief&amp;preset=goto" style="font-size:11px;color:#0284c7;text-decoration:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;">Open Go-To Screen →</a>
+    return `<div style="margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid #cbd5e1">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:10px">
+        <h2 style="margin:0;font-size:15px;color:#0f172a">★ Go-To Screen: Theme Clusters &amp; Leading Tickers <span style="font-weight:400;font-size:12px;color:#64748b">(${goToAnalysis.totalMatched} matched · ${gc["A+"] || 0} A+ · ${gc.A || 0} A · ${gc.B || 0} B)</span></h2>
+        <a href="${url}/?view=brief&amp;preset=goto" class="m b" style="font-size:11px;color:#0284c7;text-decoration:none">Open Go-To Screen →</a>
       </div>
       ${clusterCards}
-      ${goToTableHtml}
     </div>`;
   })();
 
@@ -1273,46 +1231,35 @@ export function buildEmailHtml(
 
     const rowsHtml = surgingTop.map((r) => {
       const moversStr = (r.topMovers || [])
-        .map((m) => `<a href="${tLink(m.t)}" style="color:#0f172a;text-decoration:none;font-weight:700;">${escHtml(m.t)}</a> <span style="color:#15803d;">${fmtPct(m.chg, 1)}</span>`)
+        .map((m) => `<a href="${tLink(m.t)}" style="color:#0f172a;text-decoration:none;font-weight:700">${escHtml(m.t)}</a> <span style="color:#15803d">${fmtPct(m.chg, 1)}</span>`)
         .join(", ");
       const rocStr = r.roc2 != null ? `${r.roc2 > 0 ? "+" : ""}${r.roc2}` : "—";
       const rocCol = r.roc2 != null ? (r.roc2 > 0 ? "#0369a1" : r.roc2 <= -15 ? "#b91c1c" : "#64748b") : "#94a3b8";
-      return `<tr style="border-bottom:1px solid #fed7aa;">
-        <td style="padding:5px 6px;font-weight:700;color:#0f172a;">${escHtml(r.theme)} <span style="font-weight:500;color:#64748b;">· ${escHtml(r.name)}</span></td>
-        <td style="padding:5px 6px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#15803d;font-weight:700;">${fmtPct(r.medChg, 1)}</td>
-        <td style="padding:5px 6px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#334155;">${r.green}/${r.n} (${r.pctGreen}%)</td>
-        <td style="padding:5px 6px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:${r.avgZvr >= 1.7 ? "#b45309" : "#0369a1"};font-weight:700;">${r.avgZvr != null ? `${r.avgZvr.toFixed(1)}×` : "—"}</td>
-        <td style="padding:5px 6px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#334155;">${r.now ?? "—"}</td>
-        <td style="padding:5px 6px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:${rocCol};font-weight:700;">${rocStr}</td>
-        <td style="padding:5px 6px;font-size:11px;color:#334155;">${moversStr || "—"}</td>
+      return `<tr style="border-bottom:1px solid #fed7aa">
+        <td class="b" style="color:#0f172a">${escHtml(r.theme)} <span style="font-weight:500;color:#64748b">· ${escHtml(r.name)}</span></td>
+        <td class="m r b" style="color:#15803d">${fmtPct(r.medChg, 1)}</td>
+        <td class="m r" style="color:#334155">${r.green}/${r.n} (${r.pctGreen}%)</td>
+        <td class="m r b" style="color:${r.avgZvr >= 1.7 ? "#b45309" : "#0369a1"}">${r.avgZvr != null ? `${r.avgZvr.toFixed(1)}×` : "—"}</td>
+        <td class="m r" style="color:#334155">${r.now ?? "—"}</td>
+        <td class="m r b" style="color:${rocCol}">${rocStr}</td>
+        <td style="font-size:11px;color:#334155;white-space:normal">${moversStr || "—"}</td>
       </tr>`;
     }).join("");
 
     const inflHtml = inflecting.length
-      ? `<div style="margin-top:8px;font-size:11.5px;color:#0f172a;"><strong style="color:#0369a1;">ROC² Inflecting:</strong> ${inflecting.map((x) => `${escHtml(x.theme)} · ${escHtml(x.name)} <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#0369a1;font-weight:700;">(${x.roc2 > 0 ? "+" : ""}${x.roc2}${escHtml(x.mark || "")}, RS ${x.now})</span>`).join(" &nbsp;·&nbsp; ")}</div>`
+      ? `<div style="margin-top:8px;font-size:11.5px;color:#0f172a"><strong style="color:#0369a1">ROC² Inflecting:</strong> ${inflecting.slice(0, 5).map((x) => `${escHtml(x.theme)} · ${escHtml(x.name)} <span class="m b" style="color:#0369a1">(${x.roc2 > 0 ? "+" : ""}${x.roc2}${escHtml(x.mark || "")}, RS ${x.now})</span>`).join(" · ")}</div>`
       : "";
     const rollHtml = rollovers.length
-      ? `<div style="margin-top:4px;font-size:11.5px;color:#7f1d1d;"><strong>⚠️ ROC² Rolling Over (Avoid Pullbacks):</strong> ${rollovers.map((x) => `${escHtml(x.theme)} · ${escHtml(x.name)} <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;">(${x.roc2}${escHtml(x.mark || "")})</span>`).join(" &nbsp;·&nbsp; ")}</div>`
+      ? `<div style="margin-top:4px;font-size:11.5px;color:#7f1d1d"><strong>⚠️ ROC² Rolling Over (Avoid Pullbacks):</strong> ${rollovers.slice(0, 5).map((x) => `${escHtml(x.theme)} · ${escHtml(x.name)} <span class="m b">(${x.roc2}${escHtml(x.mark || "")})</span>`).join(" · ")}</div>`
       : "";
 
     return `
-    <div style="margin-bottom:18px;border:1px solid #fdba74;border-radius:8px;padding:12px 14px;background:#fff7ed;">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-        <h2 style="margin:0;font-size:14.5px;color:#9a3412;">🔥 Surging Live Layers &amp; ROC² Rotation Radar <span style="font-weight:400;font-size:11.5px;color:#c2410c;">(${surgingAll.length} surging now)</span></h2>
-        <a href="${url}/?view=brief" style="font-size:11px;font-weight:700;color:#c2410c;text-decoration:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">Open Surging Live →</a>
+    <div style="margin-bottom:18px;border:1px solid #fdba74;border-radius:8px;padding:12px 14px;background:#fff7ed">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+        <h2 style="margin:0;font-size:14.5px;color:#9a3412">🔥 Surging Live Layers &amp; ROC² Rotation Radar <span style="font-weight:400;font-size:11.5px;color:#c2410c">(${surgingAll.length} surging now)</span></h2>
+        <a href="${url}/?view=brief" class="m b" style="font-size:11px;color:#c2410c;text-decoration:none">Open Surging Live →</a>
       </div>
-      ${rowsHtml ? `<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:11.5px;background:#ffffff;border-radius:6px;">
-        <thead><tr style="background:#ffedd5;border-bottom:2px solid #fdba74;color:#9a3412;font-size:10px;text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
-          <th style="padding:5px 6px;text-align:left;">Theme · Layer</th>
-          <th style="padding:5px 6px;text-align:right;">Med%</th>
-          <th style="padding:5px 6px;text-align:right;">Breadth</th>
-          <th style="padding:5px 6px;text-align:right;">Vol×</th>
-          <th style="padding:5px 6px;text-align:right;">RS</th>
-          <th style="padding:5px 6px;text-align:right;">ROC²</th>
-          <th style="padding:5px 6px;text-align:left;">Top Live Movers</th>
-        </tr></thead>
-        <tbody>${rowsHtml}</tbody>
-      </table></div>` : ""}
+      ${rowsHtml ? `<div style="overflow-x:auto"><table class="bt"><thead><tr style="background:#ffedd5;border-bottom:2px solid #fdba74;color:#9a3412"><th class="l">Theme · Layer</th><th>Med%</th><th>Breadth</th><th>Vol×</th><th>RS</th><th>ROC²</th><th class="l">Top Live Movers</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>` : ""}
       ${inflHtml}
       ${rollHtml}
     </div>`;
@@ -1360,39 +1307,22 @@ export function buildEmailHtml(
       const rocCol = p.roc2 != null ? (p.roc2 > 0 ? "#0369a1" : "#64748b") : "#94a3b8";
       const screensStr = (p.screens || []).join(" · ");
       const tagsHtml = (p.confluenceTags || [])
-        .map((tg) => `<span style="display:inline-block;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:3px;padding:0 4px;margin-right:3px;font-size:9.5px;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">${escHtml(tg)}</span>`)
+        .map((tg) => `<span class="pt">${escHtml(tg)}</span>`)
         .join("");
       const catLine = p.topHeadline
-        ? `<div style="margin-top:3px;font-size:10.5px;color:#475569;line-height:1.35;">📰 ${escHtml(String(p.topHeadline).slice(0, 110))}</div>`
+        ? `<div style="margin-top:3px;font-size:10.5px;color:#475569;line-height:1.35">📰 ${escHtml(String(p.topHeadline).slice(0, 110))}</div>`
         : "";
-      return `<tr style="border-bottom:1px solid #d1fae5;">
-        <td style="padding:7px 6px;vertical-align:top;">${scoreBadge(p.confluenceScore)}</td>
-        <td style="padding:7px 6px;vertical-align:top;">
-          <div>
-            <a href="${tLink(p.ticker)}" style="color:#0f172a;text-decoration:none;font-weight:800;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">${escHtml(p.ticker)}</a>
-            <span style="margin-left:5px;display:inline-block;background:#0f172a;color:#4ade80;border-radius:3px;padding:1px 5px;font-size:10px;font-weight:800;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">${escHtml(p.grade || "")} ${p.aPlusScore ?? ""}</span>
-            <span style="margin-left:5px;font-size:10.5px;color:#047857;font-weight:700;">${escHtml(screensStr)}</span>
-          </div>
-          <div style="font-size:11px;color:#64748b;margin-top:1px;">${escHtml(p.theme || "")} · ${escHtml(p.layer || "")}</div>
-          <div style="margin-top:3px;">${tagsHtml}</div>
-          ${catLine}
+      return `<tr style="border-bottom:1px solid #d1fae5">
+        <td style="padding:7px 6px;vertical-align:top">${scoreBadge(p.confluenceScore)}</td>
+        <td style="padding:7px 6px;vertical-align:top">
+          <div><a href="${tLink(p.ticker)}" class="m" style="color:#0f172a;text-decoration:none;font-weight:800;font-size:13px">${escHtml(p.ticker)}</a><span class="gb" style="margin-left:5px;background:#0f172a;color:#4ade80">${escHtml(p.grade || "")} ${p.aPlusScore ?? ""}</span><span style="margin-left:5px;font-size:10.5px;color:#047857;font-weight:700">${escHtml(screensStr)}</span></div>
+          <div style="font-size:11px;color:#64748b;margin-top:1px">${escHtml(p.theme || "")} · ${escHtml(p.layer || "")}</div>
+          <div style="margin-top:3px">${tagsHtml}</div>${catLine}
         </td>
-        <td style="padding:7px 6px;text-align:right;vertical-align:top;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;">
-          <div style="font-weight:800;color:#0f172a;">${p.price != null ? `$${p.price.toFixed(2)}` : "—"}</div>
-          <div style="font-size:10px;color:#94a3b8;">Stop ${p.stopPx != null ? `$${p.stopPx.toFixed(2)}` : "—"}</div>
-        </td>
-        <td style="padding:7px 6px;text-align:right;vertical-align:top;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;">
-          <div style="font-weight:800;color:${chgCol};">${fmtPct(p.chg, 1)}</div>
-          <div style="font-size:10px;color:${vsCol};font-weight:700;">${p.vsSpy != null ? `${fmtPct(p.vsSpy, 1)} SPY` : "—"}</div>
-        </td>
-        <td style="padding:7px 6px;text-align:right;vertical-align:top;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;">
-          <div style="font-weight:700;color:${(p.zvr ?? 0) >= 2 ? "#b45309" : "#0f172a"};">${p.zvr != null ? `${p.zvr.toFixed(1)}×` : "—"}</div>
-          <div style="font-size:10px;color:${(p.cr ?? 0) >= 75 ? "#15803d" : "#64748b"};">CR ${p.cr != null ? `${p.cr}%` : "—"}</div>
-        </td>
-        <td style="padding:7px 6px;text-align:right;vertical-align:top;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;">
-          <div style="font-weight:700;color:#0f172a;">RS ${p.rs ?? "—"}</div>
-          <div style="font-size:10px;color:${rocCol};">Lyr ${p.layerRs ?? "—"} · ${escHtml(rocStr)}</div>
-        </td>
+        <td class="m r" style="padding:7px 6px;vertical-align:top;white-space:nowrap"><div style="font-weight:800;color:#0f172a">${p.price != null ? `$${p.price.toFixed(2)}` : "—"}</div><div style="font-size:10px;color:#94a3b8">Stop ${p.stopPx != null ? `$${p.stopPx.toFixed(2)}` : "—"}</div></td>
+        <td class="m r" style="padding:7px 6px;vertical-align:top;white-space:nowrap"><div style="font-weight:800;color:${chgCol}">${fmtPct(p.chg, 1)}</div><div style="font-size:10px;color:${vsCol};font-weight:700">${p.vsSpy != null ? `${fmtPct(p.vsSpy, 1)} SPY` : "—"}</div></td>
+        <td class="m r" style="padding:7px 6px;vertical-align:top;white-space:nowrap"><div style="font-weight:700;color:${(p.zvr ?? 0) >= 2 ? "#b45309" : "#0f172a"}">${p.zvr != null ? `${p.zvr.toFixed(1)}×` : "—"}</div><div style="font-size:10px;color:${(p.cr ?? 0) >= 75 ? "#15803d" : "#64748b"}">CR ${p.cr != null ? `${p.cr}%` : "—"}</div></td>
+        <td class="m r" style="padding:7px 6px;vertical-align:top;white-space:nowrap"><div style="font-weight:700;color:#0f172a">RS ${p.rs ?? "—"}</div><div style="font-size:10px;color:${rocCol}">Lyr ${p.layerRs ?? "—"} · ${escHtml(rocStr)}</div></td>
       </tr>`;
     }).join("");
 
@@ -1434,7 +1364,7 @@ export function buildEmailHtml(
 
   return `<!doctype html>
 <html>
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>.bt{width:100%;border-collapse:collapse;font-size:11px;background:#fff;border-radius:6px;overflow:hidden}.bt th{padding:5px 4px;font-size:9.5px;text-transform:uppercase;font-family:monospace;text-align:right}.bt th.l{text-align:left}.bt td{padding:5px 4px;vertical-align:middle;white-space:nowrap}.m{font-family:monospace}.r{text-align:right}.b{font-weight:700}.sm{font-size:10.5px;white-space:normal;max-width:190px;color:#334155}.sn{font-size:9.5px;color:#64748b;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}.gb{display:inline-block;font-family:monospace;font-size:10px;font-weight:800;padding:1px 4px;border-radius:4px;white-space:nowrap}.bg{display:inline-block;padding:1px 4px;margin:1px 2px 1px 0;border-radius:3px;font-size:9.5px;font-weight:700;font-family:monospace}.pt{display:inline-block;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:3px;padding:0 4px;margin-right:3px;font-size:9.5px;font-weight:700;font-family:monospace}.tk{color:#0f172a;text-decoration:none;font-weight:700;font-family:monospace;background:#f8fafc;border:1px solid #cbd5e1;border-radius:4px;padding:1px 5px;font-size:11px;margin-right:4px;display:inline-block}</style></head>
 <body style="margin:0;padding:16px;background:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0f172a;">
   <div style="max-width:860px;margin:0 auto;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #cbd5e1;">
     <div style="background:#0f172a;color:#f8fafc;padding:18px 20px;">
