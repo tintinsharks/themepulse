@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-04-1742",
-  "generatedAt": "2026-12-04T22:42:22.915Z",
+  "id": "zanger-2026-12-04-2344",
+  "generatedAt": "2026-12-05T04:44:51.147Z",
   "stamp": {
     "date": "2026-12-04",
-    "hhmm": "1742",
-    "pretty": "2026-12-04 17:42 ET",
-    "hours": 17,
-    "minutes": 42,
+    "hhmm": "2344",
+    "pretty": "2026-12-04 23:44 ET",
+    "hours": 23,
+    "minutes": 44,
     "day": 5
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-04",
-  "subject": "🔥 Zanger: 37 BO (1 NEW) (RBLX, S, ATRC +34) · 39 Movers | SPY -1.5% QQQ -2.6% — 17:42 ET",
+  "subject": "🎯 Best Setups: CALY, CBRL, INTA · 37 BO · ⚠️ 8 DMG | SPY -1.5% QQQ -2.6% — 23:44 ET",
   "breakoutCount": 37,
   "moverCount": 39,
   "market": {
@@ -67,27 +67,27 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 726.99,
-        "change": -1.09,
-        "changePct": -0.15
+        "price": 723.3,
+        "change": -4.78,
+        "changePct": -0.66
       },
       {
         "name": "Nasdaq 100",
-        "price": 653.11,
-        "change": -1.3,
-        "changePct": -0.2
+        "price": 647.61,
+        "change": -6.8,
+        "changePct": -1.04
       },
       {
         "name": "Russell 2000",
-        "price": 275.87,
-        "change": 0.07,
-        "changePct": 0.03
+        "price": 274.81,
+        "change": -0.99,
+        "changePct": -0.36
       },
       {
         "name": "Dow",
-        "price": 507.51,
-        "change": -0.05,
-        "changePct": -0.01
+        "price": 506.7,
+        "change": -0.86,
+        "changePct": -0.17
       },
       {
         "name": "Crude Oil",
@@ -103,9 +103,9 @@
       },
       {
         "name": "BTC/USD",
-        "price": 47608.26,
-        "change": -5153.06,
-        "changePct": -9.76674
+        "price": 44639.37,
+        "change": -780.04,
+        "changePct": -1.71742
       }
     ],
     "vix": {
@@ -167,7 +167,7 @@
       "livePctAdv": 68
     },
     "fomc": {
-      "value": "5d away",
+      "value": "4d away",
       "label": "Clear"
     },
     "commentary": [
@@ -179,7 +179,7 @@
   },
   "delta": {
     "hasPriorState": true,
-    "newBreakoutCount": 1,
+    "newBreakoutCount": 0,
     "fadedCount": 12,
     "fadedBreakouts": [
       {
@@ -1227,21 +1227,21 @@
         "rsl": false,
         "earningsDays": -2,
         "earningsDisplay": "12/3/2026",
-        "topHeadline": "Samsara earnings analysis: questions answered and next catalysts",
+        "topHeadline": "Samsara Beats As Net New ARR Accelerates And Guidance Rises Again, But Cash Flow Lags Behind Profits",
         "topHeadlineSource": null,
-        "topHeadlineUrl": "https://finance.yahoo.com/markets/stocks/articles/samsara-earnings-analysis-questions-answered-204828136.html",
+        "topHeadlineUrl": "/news/430391/samsara-beats-as-net-new-arr-accelerates-and-guidance-rises-again-but-cash-flow-lags-behind-profits",
         "headlines": [
+          {
+            "title": "Samsara Beats As Net New ARR Accelerates And Guidance Rises Again, But Cash Flow Lags Behind Profits",
+            "source": "",
+            "date": "Today 08:17PM",
+            "url": "/news/430391/samsara-beats-as-net-new-arr-accelerates-and-guidance-rises-again-but-cash-flow-lags-behind-profits"
+          },
           {
             "title": "Samsara earnings analysis: questions answered and next catalysts",
             "source": "",
-            "date": "Today 03:48PM",
+            "date": "03:48PM",
             "url": "https://finance.yahoo.com/markets/stocks/articles/samsara-earnings-analysis-questions-answered-204828136.html"
-          },
-          {
-            "title": "Samsara touts large customer wins; beats FQ3 expectations",
-            "source": "",
-            "date": "Dec-03-26 07:13PM",
-            "url": "https://finance.yahoo.com/technology/articles/samsara-touts-large-customer-wins-001337975.html"
           }
         ]
       },
@@ -1916,10 +1916,17 @@
         "rsl": false,
         "earningsDays": 58,
         "earningsDisplay": "~2/1/2027",
-        "topHeadline": null,
+        "topHeadline": "Quanta Services, Tutor Perini Lead Infrastructure Stock Comeback After AI Sell-Off",
         "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
+        "topHeadlineUrl": "https://www.investors.com/news/quanta-services-tutor-perini-sky-harbour-api-group-ai-data-centers?mod=IBD_FV",
+        "headlines": [
+          {
+            "title": "Quanta Services, Tutor Perini Lead Infrastructure Stock Comeback After AI Sell-Off",
+            "source": "",
+            "date": "Today 03:45PM",
+            "url": "https://www.investors.com/news/quanta-services-tutor-perini-sky-harbour-api-group-ai-data-centers?mod=IBD_FV"
+          }
+        ]
       }
     ],
     "allGradedCount": 76,
@@ -2064,17 +2071,17 @@
         "catalysts": [
           {
             "ticker": "IOT",
-            "title": "Samsara earnings analysis: questions answered and next catalysts",
+            "title": "Samsara Beats As Net New ARR Accelerates And Guidance Rises Again, But Cash Flow Lags Behind Profits",
             "source": "",
-            "date": "Today 03:48PM",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/samsara-earnings-analysis-questions-answered-204828136.html"
+            "date": "Today 08:17PM",
+            "url": "/news/430391/samsara-beats-as-net-new-arr-accelerates-and-guidance-rises-again-but-cash-flow-lags-behind-profits"
           },
           {
             "ticker": "IOT",
-            "title": "Samsara touts large customer wins; beats FQ3 expectations",
+            "title": "Samsara earnings analysis: questions answered and next catalysts",
             "source": "",
-            "date": "Dec-03-26 07:13PM",
-            "url": "https://finance.yahoo.com/technology/articles/samsara-touts-large-customer-wins-001337975.html"
+            "date": "03:48PM",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/samsara-earnings-analysis-questions-answered-204828136.html"
           },
           {
             "ticker": "INTA",
@@ -2387,8 +2394,17 @@
             "count": 1
           }
         ],
-        "driverTags": [],
+        "driverTags": [
+          "AI / cloud / security demand"
+        ],
         "catalysts": [
+          {
+            "ticker": "TPC",
+            "title": "Quanta Services, Tutor Perini Lead Infrastructure Stock Comeback After AI Sell-Off",
+            "source": "",
+            "date": "Today 03:45PM",
+            "url": "https://www.investors.com/news/quanta-services-tutor-perini-sky-harbour-api-group-ai-data-centers?mod=IBD_FV"
+          },
           {
             "ticker": "ENR",
             "title": "Siemens Energy AG (ENR.DE) stock price, news, quote and history - Yahoo Finance UK [11/23/2026 11:38 AM]",
@@ -2397,7 +2413,7 @@
             "url": ""
           }
         ],
-        "why": "Concentrated in E&C / Heavy Civil (3) & Construction (1) · avg +0.4%, 5 w/ multi-day PP accumulation.",
+        "why": "Concentrated in E&C / Heavy Civil (3) & Construction (1) · avg +0.4%, 5 w/ multi-day PP accumulation · News drivers: AI / cloud / security demand.",
         "aiWhy": null,
         "topTickers": [
           {
@@ -3276,7 +3292,7 @@
           "tags": [
             "2DT"
           ],
-          "topHeadline": null
+          "topHeadline": "Quanta Services, Tutor Perini Lead Infrastructure Stock Comeback After AI Sell-Off"
         }
       ]
     },
@@ -3295,32 +3311,68 @@
     ]
   },
   "headlines": {
-    "RBLX": [
+    "BAH": [
       {
-        "title": "Roblox Survived the GTA VI Launch. Now Comes Its AI Glow-Up.",
+        "title": "CrowdStrike, Palo Alto Networks to benefit from cybersecurity capacity crunch, says Wedbush",
         "source": "",
-        "date": "Nov-30-26 11:09AM",
-        "url": "https://www.barrons.com/articles/roblox-stock-upgrade-ai-gta-vi-682af2a8?mod=bar_FV"
-      },
-      {
-        "title": "DA Davidson lifts Roblox to Buy, citing AI creation tools",
-        "source": "",
-        "date": "09:42AM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/da-davidson-lifts-roblox-buy-144231358.html"
-      },
-      {
-        "title": "RBLX Stock Upgraded: DA Davidson Says GTA VI Concerns 'Feel Well Understood,' Sees AI-Driven Growth Ahead",
-        "source": "",
-        "date": "07:39AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/rblx-stock-upgraded-da-davidson-123921713.html"
+        "date": "Today 02:25PM",
+        "url": "https://finance.yahoo.com/technology/articles/crowdstrike-palo-alto-networks-benefit-192500245.html"
       }
     ],
-    "INTA": [
+    "ETON": [
       {
-        "title": "Intapp to participate in upcoming investor conference",
+        "title": "These IBD 50 Components Are Shaking Off Weakness And Are Stocks To Watch",
         "source": "",
-        "date": "Nov-24-26 08:00AM",
-        "url": "/news/426872/intapp-to-participate-in-upcoming-investor-conference"
+        "date": "Dec-03-26 02:06PM",
+        "url": "https://www.investors.com/stock-lists/ibd-50/stocks-to-watch-frontdoor-eton-pharma-life-time-group?mod=IBD_FV"
+      },
+      {
+        "title": "Biotech Stock Nears All-Time High As Earnings Surge 2,550%",
+        "source": "",
+        "date": "12:50PM",
+        "url": "https://www.investors.com/research/biotech-stock-eton-pharmaceuticals-eton?mod=IBD_FV"
+      }
+    ],
+    "AVAH": [
+      {
+        "title": "Aveanna to Participate at the BofA Securities Home Care Conference",
+        "source": "",
+        "date": "Nov-24-26 07:30AM",
+        "url": "/news/426673/aveanna-to-participate-at-the-bofa-securities-home-care-conference"
+      }
+    ],
+    "ATRC": [
+      {
+        "title": "AtriCure shares rally as Edwards Lifesciences halts ECLIPTIS rollout",
+        "source": "",
+        "date": "Today 11:59AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/atricure-shares-rally-edwards-lifesciences-165944923.html"
+      },
+      {
+        "title": "AtriCure Completes Enrollment in BoxX-NoAF Clinical Trial Evaluating Reduction of New-Onset Atrial Fibrillation Following Cardiac Surgery",
+        "source": "",
+        "date": "Nov-23-26 08:00AM",
+        "url": "https://www.businesswire.com/news/home/20261123128590/en/"
+      }
+    ],
+    "IOT": [
+      {
+        "title": "Samsara Beats As Net New ARR Accelerates And Guidance Rises Again, But Cash Flow Lags Behind Profits",
+        "source": "",
+        "date": "Today 08:17PM",
+        "url": "/news/430391/samsara-beats-as-net-new-arr-accelerates-and-guidance-rises-again-but-cash-flow-lags-behind-profits"
+      },
+      {
+        "title": "Samsara earnings analysis: questions answered and next catalysts",
+        "source": "",
+        "date": "03:48PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/samsara-earnings-analysis-questions-answered-204828136.html"
+      },
+      {
+        "title": "Samsara touts large customer wins; beats FQ3 expectations",
+        "source": "",
+        "date": "Dec-03-26 07:13PM",
+        "url": "https://finance.yahoo.com/technology/articles/samsara-touts-large-customer-wins-001337975.html"
       }
     ],
     "CBRL": [
@@ -3343,58 +3395,34 @@
         "url": "https://finance.yahoo.com/markets/stocks/articles/cracker-barrel-fiscal-q1-earnings-161614784.html"
       }
     ],
-    "FTNT": [
+    "CALY": [
       {
-        "title": "The Case for Cybersecurity Stock Fortinet Getting a Billings Bump in 2027",
+        "title": "Bear of the Day: YETI (YETI)",
         "source": "",
-        "date": "Today 05:04PM",
-        "url": "https://www.barrons.com/articles/fortinet-stock-price-cybersecurity-analyst-b2f1058e?mod=bar_FV"
+        "date": "Dec-01-26 05:30AM",
+        "url": "/news/428346/bear-of-the-day-yeti-yeti"
       },
       {
-        "title": "Cybersecurity Stocks Surge: What's Driving the Positivity?",
+        "title": "The Dealmaking 3:  Nike-Chicago Marathon Deal, LaLiga-Verizon, Trackman at Sawgrass",
         "source": "",
-        "date": "10:15AM",
-        "url": "/news/430287/cybersecurity-stocks-surge-whats-driving-the-positivity"
-      },
-      {
-        "title": "Hackers could steal your data and unlock it years later - unless a Y2K-style tech overhaul happens",
-        "source": "",
-        "date": "Dec-03-26 05:26PM",
-        "url": "https://www.marketwatch.com/story/hackers-could-steal-your-data-and-unlock-it-years-later-unless-a-y2k-style-tech-overhaul-takes-place-d82e094e?mod=mw_FV"
+        "date": "Nov-30-26 05:33PM",
+        "url": "https://finance.yahoo.com/media-advertising/articles/dealmaking-3-nike-chicago-marathon-223343624.html"
       }
     ],
-    "S": [
+    "INTA": [
       {
-        "title": "The Case for Cybersecurity Stock Fortinet Getting a Billings Bump in 2027",
+        "title": "Intapp to participate in upcoming investor conference",
         "source": "",
-        "date": "Today 05:04PM",
-        "url": "https://www.barrons.com/articles/fortinet-stock-price-cybersecurity-analyst-b2f1058e?mod=bar_FV"
-      },
-      {
-        "title": "SentinelOne earnings analysis: questions answered and next catalysts",
-        "source": "",
-        "date": "03:49PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/sentinelone-earnings-analysis-questions-answered-204901069.html"
-      },
-      {
-        "title": "Earnings Calendar Spotlight On SailPoint As Security Software Stocks Shine",
-        "source": "",
-        "date": "12:57PM",
-        "url": "https://www.investors.com/research/earnings-preview/broadcom-stock-ciena-freefall-fiscal-q4-earnings-adobe-ciena?mod=IBD_FV"
+        "date": "Nov-24-26 08:00AM",
+        "url": "/news/426872/intapp-to-participate-in-upcoming-investor-conference"
       }
     ],
-    "ETON": [
+    "LOAR": [
       {
-        "title": "These IBD 50 Components Are Shaking Off Weakness And Are Stocks To Watch",
+        "title": "Tenax to Sue Air Industries Over Attempt to Stop Merger, Seeks Over $20M in Damages",
         "source": "",
-        "date": "Dec-03-26 02:06PM",
-        "url": "https://www.investors.com/stock-lists/ibd-50/stocks-to-watch-frontdoor-eton-pharma-life-time-group?mod=IBD_FV"
-      },
-      {
-        "title": "Biotech Stock Nears All-Time High As Earnings Surge 2,550%",
-        "source": "",
-        "date": "12:50PM",
-        "url": "https://www.investors.com/research/biotech-stock-eton-pharmaceuticals-eton?mod=IBD_FV"
+        "date": "Dec-02-26 02:18PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/tenax-sue-air-industries-over-191811019.html"
       }
     ],
     "AMC": [
@@ -3417,42 +3445,24 @@
         "url": "https://finance.yahoo.com/media-advertising/articles/third-places-back-050100647.html"
       }
     ],
-    "LOAR": [
+    "S": [
       {
-        "title": "Tenax to Sue Air Industries Over Attempt to Stop Merger, Seeks Over $20M in Damages",
+        "title": "The Case for Cybersecurity Stock Fortinet Getting a Billings Bump in 2027",
         "source": "",
-        "date": "Dec-02-26 02:18PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/tenax-sue-air-industries-over-191811019.html"
-      }
-    ],
-    "ZD": [
-      {
-        "title": "TripAdvisor and 5 More Stocks See Action From Activist Investors",
-        "source": "",
-        "date": "Today 05:09PM",
-        "url": "https://www.barrons.com/articles/tripadvisor-and-5-more-stocks-see-action-from-activist-investors-383346ba?mod=bar_FV"
-      }
-    ],
-    "ATRC": [
-      {
-        "title": "AtriCure shares rally as Edwards Lifesciences halts ECLIPTIS rollout",
-        "source": "",
-        "date": "Today 11:59AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/atricure-shares-rally-edwards-lifesciences-165944923.html"
+        "date": "Today 05:04PM",
+        "url": "https://www.barrons.com/articles/fortinet-stock-price-cybersecurity-analyst-b2f1058e?mod=bar_FV"
       },
       {
-        "title": "AtriCure Completes Enrollment in BoxX-NoAF Clinical Trial Evaluating Reduction of New-Onset Atrial Fibrillation Following Cardiac Surgery",
+        "title": "SentinelOne earnings analysis: questions answered and next catalysts",
         "source": "",
-        "date": "Nov-23-26 08:00AM",
-        "url": "https://www.businesswire.com/news/home/20261123128590/en/"
-      }
-    ],
-    "BAH": [
+        "date": "03:49PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/sentinelone-earnings-analysis-questions-answered-204901069.html"
+      },
       {
-        "title": "CrowdStrike, Palo Alto Networks to benefit from cybersecurity capacity crunch, says Wedbush",
+        "title": "Earnings Calendar Spotlight On SailPoint As Security Software Stocks Shine",
         "source": "",
-        "date": "Today 02:25PM",
-        "url": "https://finance.yahoo.com/technology/articles/crowdstrike-palo-alto-networks-benefit-192500245.html"
+        "date": "12:57PM",
+        "url": "https://www.investors.com/research/earnings-preview/broadcom-stock-ciena-freefall-fiscal-q4-earnings-adobe-ciena?mod=IBD_FV"
       }
     ],
     "RGR": [
@@ -3463,46 +3473,40 @@
         "url": "https://www.wsj.com/business/ftc-imposes-strict-board-restrictions-on-berettas-25-stake-in-rival-sturm-ruger-2d0cc315?mod=wsj_FV"
       }
     ],
-    "IOT": [
+    "FTNT": [
       {
-        "title": "Samsara earnings analysis: questions answered and next catalysts",
+        "title": "The Case for Cybersecurity Stock Fortinet Getting a Billings Bump in 2027",
         "source": "",
-        "date": "Today 03:48PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/samsara-earnings-analysis-questions-answered-204828136.html"
+        "date": "Today 05:04PM",
+        "url": "https://www.barrons.com/articles/fortinet-stock-price-cybersecurity-analyst-b2f1058e?mod=bar_FV"
       },
       {
-        "title": "Samsara touts large customer wins; beats FQ3 expectations",
+        "title": "Cybersecurity Stocks Surge: What's Driving the Positivity?",
         "source": "",
-        "date": "Dec-03-26 07:13PM",
-        "url": "https://finance.yahoo.com/technology/articles/samsara-touts-large-customer-wins-001337975.html"
+        "date": "10:15AM",
+        "url": "/news/430287/cybersecurity-stocks-surge-whats-driving-the-positivity"
       },
       {
-        "title": "Samsara stock rises as results beat estimates, record customers added",
+        "title": "Hackers could steal your data and unlock it years later - unless a Y2K-style tech overhaul happens",
         "source": "",
-        "date": "05:24PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/samsara-stock-rises-results-beat-222438627.html"
+        "date": "Dec-03-26 05:26PM",
+        "url": "https://www.marketwatch.com/story/hackers-could-steal-your-data-and-unlock-it-years-later-unless-a-y2k-style-tech-overhaul-takes-place-d82e094e?mod=mw_FV"
       }
     ],
-    "CALY": [
+    "ZD": [
       {
-        "title": "Bear of the Day: YETI (YETI)",
+        "title": "TripAdvisor and 5 More Stocks See Action From Activist Investors",
         "source": "",
-        "date": "Dec-01-26 05:30AM",
-        "url": "/news/428346/bear-of-the-day-yeti-yeti"
-      },
-      {
-        "title": "The Dealmaking 3:  Nike-Chicago Marathon Deal, LaLiga-Verizon, Trackman at Sawgrass",
-        "source": "",
-        "date": "Nov-30-26 05:33PM",
-        "url": "https://finance.yahoo.com/media-advertising/articles/dealmaking-3-nike-chicago-marathon-223343624.html"
+        "date": "Today 05:09PM",
+        "url": "https://www.barrons.com/articles/tripadvisor-and-5-more-stocks-see-action-from-activist-investors-383346ba?mod=bar_FV"
       }
     ],
-    "AVAH": [
+    "TPC": [
       {
-        "title": "Aveanna to Participate at the BofA Securities Home Care Conference",
+        "title": "Quanta Services, Tutor Perini Lead Infrastructure Stock Comeback After AI Sell-Off",
         "source": "",
-        "date": "Nov-24-26 07:30AM",
-        "url": "/news/426673/aveanna-to-participate-at-the-bofa-securities-home-care-conference"
+        "date": "Today 03:45PM",
+        "url": "https://www.investors.com/news/quanta-services-tutor-perini-sky-harbour-api-group-ai-data-centers?mod=IBD_FV"
       }
     ]
   },
@@ -3711,70 +3715,6 @@
     }
   ],
   "zangerMovers": [
-    {
-      "ticker": "RBLX",
-      "company": "Roblox Corporation",
-      "theme": "Internet",
-      "themeId": "internet",
-      "layer": "Gaming",
-      "layerStatus": "lag",
-      "layerRank": 70,
-      "layerFlags": [],
-      "tier": null,
-      "price": 59.74,
-      "chg": 4.62347,
-      "volume": 10529502,
-      "is9M": true,
-      "dollarMove": 2.64,
-      "fromOpen": 4.094790033106821,
-      "zvr": 1.07,
-      "cr": 94,
-      "rs": 85,
-      "eps": 6,
-      "epsTip": "EPS Rating 6 — last qtr -100% · prior qtr -100% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
-      "epsAccel": false,
-      "earningsDays": 52,
-      "earningsDisplay": "~1/26/2027",
-      "adr": 5.8,
-      "off52": -40.2,
-      "sma20Pct": 14.4,
-      "ext20Adr": 2.5,
-      "isFresh": false,
-      "emaStack": true,
-      "ppCount": 0,
-      "avgDollarVol": 630337308,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 42.6,
-      "alphaPts": 2,
-      "guiraoResistance": 59.91,
-      "pivotGapPct": -0.28,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": false,
-      "peadDoubleBeat": false,
-      "lastEpsSurprisePct": 26.19,
-      "lastRevenueSurprisePct": -3.54,
-      "positiveSurpriseStreak": 5,
-      "instNetChangePct": null,
-      "udv20": 1.57,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": true,
-      "isNew": true,
-      "isNewMover": true
-    },
     {
       "ticker": "S",
       "company": "SentinelOne, Inc.",
@@ -5349,6 +5289,70 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": true,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "BHC",
+      "company": "Bausch Health Companies Inc.",
+      "theme": "Healthcare",
+      "themeId": "health",
+      "layer": "Specialty Pharma",
+      "layerStatus": "lead",
+      "layerRank": 95,
+      "layerFlags": [],
+      "tier": "lead",
+      "price": 9.26,
+      "chg": 4.39684,
+      "volume": 4560456,
+      "is9M": false,
+      "dollarMove": 0.39,
+      "fromOpen": 3.5794183445190253,
+      "zvr": 1.33,
+      "cr": 63,
+      "rs": 94,
+      "eps": 23,
+      "epsTip": "EPS Rating 23 — last qtr +63% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
+      "epsAccel": false,
+      "earningsDays": 52,
+      "earningsDisplay": "~1/26/2027",
+      "adr": 4.1,
+      "off52": -2.2,
+      "sma20Pct": 8.8,
+      "ext20Adr": 2.16,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 4,
+      "avgDollarVol": 32749884,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB4%"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 67.2,
+      "alphaPts": 4,
+      "guiraoResistance": 9.47,
+      "pivotGapPct": -2.22,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": true,
+      "peadDoubleBeat": true,
+      "lastEpsSurprisePct": 41.6,
+      "lastRevenueSurprisePct": 5.96,
+      "positiveSurpriseStreak": 2,
+      "instNetChangePct": null,
+      "udv20": 1.98,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
       "isNew": false,
       "isNewMover": false
     }

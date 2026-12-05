@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-04T22:42:22.915Z",
-  "et": "2026-12-04 17:42 ET",
+  "generatedAt": "2026-12-05T04:44:51.148Z",
+  "et": "2026-12-04 23:44 ET",
   "date": "2026-12-04",
   "phase": "midday",
   "mode": "Live Intraday (681 quotes from https://themepulse.vercel.app)",
@@ -530,7 +530,7 @@
           "tags": [
             "2DT"
           ],
-          "topHeadline": null
+          "topHeadline": "Quanta Services, Tutor Perini Lead Infrastructure Stock Comeback After AI Sell-Off"
         }
       ]
     }
@@ -648,7 +648,7 @@
         ],
         "isBreakout": true,
         "qualifiesZanger": true,
-        "topHeadline": "Samsara earnings analysis: questions answered and next catalysts"
+        "topHeadline": "Samsara Beats As Net New ARR Accelerates And Guidance Rises Again, But Cash Flow Lags Behind Profits"
       },
       {
         "ticker": "CBRL",
