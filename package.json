@@ -10,6 +10,7 @@
     "lint": "eslint src",
     "test": "node --test",
     "scan:zanger": "node scripts/zanger-scan.mjs",
+    "sync:sheet": "node scripts/sync-sheet-setups.mjs",
     "audit:taxonomy": "node scripts/audit-taxonomy.mjs",
     "optimize:data": "node scripts/optimize-dashboard-data.mjs"
   },

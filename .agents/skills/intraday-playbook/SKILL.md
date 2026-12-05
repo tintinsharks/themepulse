@@ -30,9 +30,12 @@ Use this skill whenever the user asks to run the **ThemePulse intraday playbook*
    - **Avoid List**: Briefly note rolling-over `ROC²` layers (`↘`) or fading/damaged leaders so the user avoids traps.
    - **Quick Copy**: Include a clean comma-separated TradingView watchlist string of the top 5–8 tickers and link to `reports/playbook-latest.md`.
 
-3. **Log Top Setups to Google Sheets (`Playbook Movers Log`)** *(when `gsheets` is available and the user asks to log or during EOD/key intraday reviews)*:
-   - Spreadsheet ID: `1E9Qzmq4pt5V1VFVA8few-OZJfOn6VUeZmGR6BtoRRhY` (`ThemePulse Setup Performance Tracker`), tab `Playbook Movers Log` (`A:U`).
-   - Dedupe against existing rows by `(Date, Ticker, Preset)` before appending.
-   - Append columns `A:L` (`Date`, `Window`, `Preset`, `Ticker`, `Theme · Layer`, `Grade`, `RS`, `Lyr RS`, `ROC²`, `Ref Px`, `ZVR`, `CR%`), `P` (`SPY Ref`), and `U` (`Catalyst / Notes`), then extend formulas in `M` (`Stop -7%`), `N` (`GOOGLEFINANCE` Live Price), `O` (`Live Return %`), `Q` (`vsSPY Alpha %`), and `T` (`Hit Stop?`) via `gsheets mutate formula-fill`.
-   - On subsequent trading days, stamp `R` (`1D Return %`) and `S` (`5D Return %`) for prior rows whose target sessions have closed.
+3. **Systematic Sync to Google Sheets (`ThemePulse Setup Performance Tracker`)** *(when `gsheets` is available and the user asks to log or during EOD/key intraday reviews)*:
+   - Run the deterministic, idempotent sync CLI (dedupes by `YYYY-MM-DD-TICKER`, pre-fills all 30 columns `A:AD` including live `GOOGLEFINANCE` `Peak MFE %`, `Max MAE %`, `T+1D`, `T+5D`, `R-Multiple`, and true intraday `-7%` stop detection, and updates `Daily Session Log`):
+     ```bash
+     npm run sync:sheet -- --dry-run   # preview net-new setups first
+     npm run sync:sheet                # append net-new Tier-1 & Coiled rows + update Daily Session Log
+     ```
+   - Spreadsheet ID: `1E9Qzmq4pt5V1VFVA8few-OZJfOn6VUeZmGR6BtoRRhY` (`Playbook Edge Dashboard`, `Playbook Movers Log`, `Daily Session Log`).
+   - Remind the user to flip `Traded?` (`AC`) to `YES` for setups they actually execute so the Dashboard tracks **System Edge vs. Personal Execution Edge** automatically.
 
