@@ -13,7 +13,7 @@ import ZangerBriefSection from "./ZangerBriefSection.jsx";
 // are omitted here because they live directly in Live Brief / Rotation / Flagged.
 const BRIEF_DIR = "/data/briefs/";
 const SUBTAB_STORAGE_KEY = "tp-brief-subtab";
-const VALID_SUBTABS = new Set(["live", "rotation"]);
+const VALID_SUBTABS = new Set(["live", "split", "rotation"]);
 const safeUrl = (u) => (typeof u === "string" && /^https?:\/\//i.test(u) ? u : null);
 const SESSION_LABEL = { am: "Premarket", pm: "Postmarket", intraday: "Intraday", postmarket: "Postmarket" };
 const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -666,17 +666,29 @@ function BriefPanel(props) {
     return () => { alive = false; };
   }, []);
 
-  const liveJumpSections = useMemo(() => [
-    { id: "sec-breadth", scrollId: "sec-breadth", label: "Tape" },
-    { id: "sec-breakouts", scrollId: "sec-breakouts", label: "Breakouts" },
-    { id: "sec-followthrough", scrollId: "sec-followthrough", label: "Follow-Through" },
-    { id: "sec-desk", scrollId: "sec-desk", label: "Desk Notes" },
-  ], []);
+  const liveJumpSections = useMemo(() => (
+    subtab === "split"
+      ? [
+          { id: "sec-breadth", scrollId: "sec-breadth", label: "Tape" },
+          { id: "sec-breakouts", scrollId: "sec-breakouts", label: "Breakouts" },
+          { id: "sec-followthrough", scrollId: "sec-followthrough", label: "Follow-Through" },
+          { id: "sec-desk", scrollId: "sec-desk", label: "Desk Notes" },
+          { id: "sec-rotation", scrollId: "sec-rotation", label: "Rotation" },
+        ]
+      : [
+          { id: "sec-breadth", scrollId: "sec-breadth", label: "Tape" },
+          { id: "sec-breakouts", scrollId: "sec-breakouts", label: "Breakouts" },
+          { id: "sec-followthrough", scrollId: "sec-followthrough", label: "Follow-Through" },
+          { id: "sec-desk", scrollId: "sec-desk", label: "Desk Notes" },
+        ]
+  ), [subtab]);
 
   useEffect(() => {
-    if (subtab !== "live") return undefined;
+    if (subtab !== "live" && subtab !== "split") return undefined;
     let raf = 0;
-    const scrollTargets = ["sec-breadth", "sec-breakouts", "sec-followthrough", "sec-desk"];
+    const scrollTargets = subtab === "split"
+      ? ["sec-breadth", "sec-breakouts", "sec-followthrough", "sec-desk", "sec-rotation"]
+      : ["sec-breadth", "sec-breakouts", "sec-followthrough", "sec-desk"];
     const updateActive = () => {
       raf = 0;
       const threshold = 116;
@@ -699,7 +711,7 @@ function BriefPanel(props) {
     };
   }, [subtab]);
 
-  // Per-source freshness dates for the 2 sub-tab pills & collapsible Desk Notes bar
+  // Per-source freshness dates for the sub-tab pills & collapsible Desk Notes bar
   const latestStockDate = useMemo(() => {
     let maxD = null;
     for (const s of Object.values(props.stockMap || {})) {
@@ -738,6 +750,13 @@ function BriefPanel(props) {
       tip: `Live Tape, Intraday Movers, Breakouts, Follow-Through & Desk Notes${liveDate ? ` · as of ${liveDate}` : ""}`,
     },
     {
+      id: "split",
+      label: "◫ Split",
+      date: null,
+      accent: A.cyan,
+      tip: "Side-by-side Breakouts & Intraday Movers (left) + Theme Rotation (right) on desktop · auto-stacks on narrow screens",
+    },
+    {
       id: "rotation",
       label: "Theme Rotation",
       date: rotDate,
@@ -758,8 +777,199 @@ function BriefPanel(props) {
     document.getElementById(sec.scrollId || sec.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  const renderLiveBriefContent = () => (
+    <>
+      <ZangerBriefSection
+        A={A}
+        stockMap={props.stockMap}
+        tickerLayer={props.tickerLayer}
+        layers={props.layers}
+        themes={props.themes}
+        members={props.members}
+        tiers={props.tiers}
+        breadth={props.breadth}
+        monitor={props.monitor}
+        pipeline={props.pipeline}
+        indexQuotes={props.indexQuotes}
+        idxBars={props.idxBars}
+        portfolio={props.portfolio}
+        setPortfolio={props.setPortfolio}
+        watchlist={props.watchlist}
+        setWatchlist={props.setWatchlist}
+        onTicker={props.onTicker}
+        chartTicker={props.chartTicker}
+        onLayer={props.layerOfTicker}
+        onTheme={props.onTheme}
+        onOpenMarketHealth={props.onOpenMarketHealth}
+      />
+
+      <div id="sec-desk" style={{ marginTop: 10, scrollMarginTop: 104 }}>
+        <button
+          type="button"
+          onClick={() => setDeskOpen((v) => !v)}
+          aria-expanded={deskOpen}
+          style={{
+            width: "100%",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 8,
+            flexWrap: "wrap",
+            padding: "9px 14px",
+            background: A.bgCard,
+            border: `1px solid ${deskOpen ? A.cyan : A.border}`,
+            borderRadius: deskOpen ? "8px 8px 0 0" : 8,
+            color: A.text,
+            fontSize: 12,
+            fontWeight: 700,
+            cursor: "pointer",
+            textAlign: "left",
+          }}
+        >
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+            <span>
+              <span style={{ fontFamily: MONO, marginRight: 6, color: deskOpen ? A.cyan : A.textMuted }}>{deskOpen ? "▾" : "▸"}</span>
+              Desk Notes &amp; Focus Setups
+            </span>
+            {deskShortDate && (
+              <span
+                style={{
+                  fontFamily: MONO,
+                  fontSize: 9.5,
+                  fontWeight: 700,
+                  padding: "1px 6px",
+                  borderRadius: 4,
+                  color: A.cyan,
+                  background: `${A.cyan}18`,
+                  border: `1px solid ${A.cyan}55`,
+                  fontVariantNumeric: "tabular-nums",
+                }}
+              >
+                {deskShortDate}{deskSessionLabel ? ` · ${deskSessionLabel}` : ""}
+              </span>
+            )}
+            <span style={{ fontWeight: 400, fontSize: 11, color: A.textMuted }}>
+              Written call, macro tape, pivot/stop focus setups, PM/AH movers, breakdowns &amp; radar
+            </span>
+          </span>
+          <span style={{ fontFamily: MONO, fontSize: 10.5, color: deskOpen ? A.cyan : A.textMuted }}>
+            {deskOpen ? "Hide" : "Show"}
+          </span>
+        </button>
+        {deskOpen && (
+          <div
+            style={{
+              marginTop: -1,
+              padding: "10px 10px 2px",
+              background: A.bg,
+              border: `1px solid ${A.cyan}55`,
+              borderTop: `1px solid ${A.border}`,
+              borderRadius: "0 0 8px 8px",
+            }}
+          >
+            <WrittenBrief
+              A={A}
+              stockMap={props.stockMap}
+              onTicker={props.onTicker}
+              chartTicker={props.chartTicker}
+              briefIndex={briefIndex}
+              briefIndexErr={briefIndexErr}
+              liveTapeDate={liveDate}
+              onActiveBriefMeta={setActiveDeskMeta}
+            />
+          </div>
+        )}
+      </div>
+    </>
+  );
+
+  const renderRotationContent = () => (
+    <div id="sec-rotation" style={{ scrollMarginTop: 104 }}>
+      <Card
+        A={A}
+        title="Theme & Layer Rotation"
+        sub={rotDate
+          ? `All ${(props.layers || []).length} ThemePulse layers ranked 100→0 by live Layer RS & rotation flow · as of ${rotDate}`
+          : `All ${(props.layers || []).length} ThemePulse layers ranked 100→0 by live Layer RS & rotation flow`}
+      >
+        <RotationView
+          A={A}
+          layers={props.layers}
+          themes={props.themes}
+          dates={props.dates}
+          theme={props.theme}
+          lb={props.lb}
+          stockMap={props.stockMap}
+          members={props.members}
+          onTicker={props.onTicker}
+          chartTicker={props.chartTicker}
+          onLayer={props.onLayer}
+          onTheme={(id) => props.onTheme(id)}
+        />
+      </Card>
+      <div style={{ marginTop: 10 }}>
+        <button
+          type="button"
+          onClick={() => setChangesOpen((v) => !v)}
+          aria-expanded={changesOpen}
+          style={{
+            width: "100%",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 8,
+            padding: "9px 14px",
+            background: A.bgCard,
+            border: `1px solid ${A.border}`,
+            borderRadius: changesOpen ? "8px 8px 0 0" : 8,
+            color: A.textDim,
+            fontSize: 12,
+            fontWeight: 700,
+            cursor: "pointer",
+            textAlign: "left",
+          }}
+        >
+          <span>
+            <span style={{ fontFamily: MONO, marginRight: 6, color: A.textMuted }}>{changesOpen ? "▾" : "▸"}</span>
+            What Changed Today
+            <span style={{ fontWeight: 400, fontSize: 11, color: A.textMuted, marginLeft: 8 }}>
+              Layer status flips, emerging movers &amp; index moves
+            </span>
+          </span>
+          <span style={{ fontFamily: MONO, fontSize: 10.5, color: A.textMuted }}>
+            {changesOpen ? "Hide" : "Show"}
+          </span>
+        </button>
+        {changesOpen && (
+          <div style={{ marginTop: -1 }}>
+            <ChangesPanel
+              A={A}
+              layers={props.layers}
+              themes={props.themes}
+              bars={props.idxBars || {}}
+              liveQuotes={props.indexQuotes}
+              date={rotDate}
+              onTicker={props.onTicker}
+              onLayer={props.onLayer}
+              onTheme={props.onTheme}
+            />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+
   return (
     <>
+      <style>{`
+        .tp-brief-split-wrap { container-type: inline-size; container-name: tp-brief-split; }
+        .tp-brief-split-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+        .tp-brief-split-left, .tp-brief-split-right { min-width: 0; }
+        @container tp-brief-split (min-width: 960px) {
+          .tp-brief-split-grid { grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); }
+          .tp-brief-split-right { position: sticky; top: 96px; max-height: calc(100vh - 108px); overflow-y: auto; padding-right: 2px; }
+        }
+      `}</style>
       <div
         role="navigation"
         aria-label="Brief workspace"
@@ -783,7 +993,7 @@ function BriefPanel(props) {
           boxShadow: A.shadow,
         }}
       >
-        {/* 2 mutually exclusive persisted sub-tabs */}
+        {/* Persisted sub-tabs: Live Brief | Split | Theme Rotation */}
         <div
           role="tablist"
           aria-label="Brief views"
@@ -850,8 +1060,8 @@ function BriefPanel(props) {
           })}
         </div>
 
-        {/* Section quick-jump pills on Live Brief */}
-        {subtab === "live" && (
+        {/* Section quick-jump pills on Live Brief & Split */}
+        {(subtab === "live" || subtab === "split") && (
           <div style={{ display: "flex", alignItems: "center", gap: 3, overflowX: "auto", flexWrap: "nowrap", minWidth: 0 }}>
             {liveJumpSections.map((s) => {
               const active = activeSec === s.id;
@@ -883,186 +1093,30 @@ function BriefPanel(props) {
         )}
       </div>
 
-      {/* Unified Live Brief: Live Tape + Movers + collapsible Desk Notes (zero duplication) */}
+      {/* Unified Live Brief: Live Tape + Movers + collapsible Desk Notes */}
       {subtab === "live" && (
         <div role="tabpanel" aria-label="Live Brief">
-          <ZangerBriefSection
-            A={A}
-            stockMap={props.stockMap}
-            tickerLayer={props.tickerLayer}
-            layers={props.layers}
-            themes={props.themes}
-            members={props.members}
-            tiers={props.tiers}
-            breadth={props.breadth}
-            monitor={props.monitor}
-            pipeline={props.pipeline}
-            indexQuotes={props.indexQuotes}
-            idxBars={props.idxBars}
-            portfolio={props.portfolio}
-            setPortfolio={props.setPortfolio}
-            watchlist={props.watchlist}
-            setWatchlist={props.setWatchlist}
-            onTicker={props.onTicker}
-            chartTicker={props.chartTicker}
-            onLayer={props.layerOfTicker}
-            onTheme={props.onTheme}
-            onOpenMarketHealth={props.onOpenMarketHealth}
-          />
+          {renderLiveBriefContent()}
+        </div>
+      )}
 
-          <div id="sec-desk" style={{ marginTop: 10, scrollMarginTop: 104 }}>
-            <button
-              type="button"
-              onClick={() => setDeskOpen((v) => !v)}
-              aria-expanded={deskOpen}
-              style={{
-                width: "100%",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 8,
-                flexWrap: "wrap",
-                padding: "9px 14px",
-                background: A.bgCard,
-                border: `1px solid ${deskOpen ? A.cyan : A.border}`,
-                borderRadius: deskOpen ? "8px 8px 0 0" : 8,
-                color: A.text,
-                fontSize: 12,
-                fontWeight: 700,
-                cursor: "pointer",
-                textAlign: "left",
-              }}
-            >
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                <span>
-                  <span style={{ fontFamily: MONO, marginRight: 6, color: deskOpen ? A.cyan : A.textMuted }}>{deskOpen ? "▾" : "▸"}</span>
-                  Desk Notes &amp; Focus Setups
-                </span>
-                {deskShortDate && (
-                  <span
-                    style={{
-                      fontFamily: MONO,
-                      fontSize: 9.5,
-                      fontWeight: 700,
-                      padding: "1px 6px",
-                      borderRadius: 4,
-                      color: A.cyan,
-                      background: `${A.cyan}18`,
-                      border: `1px solid ${A.cyan}55`,
-                      fontVariantNumeric: "tabular-nums",
-                    }}
-                  >
-                    {deskShortDate}{deskSessionLabel ? ` · ${deskSessionLabel}` : ""}
-                  </span>
-                )}
-                <span style={{ fontWeight: 400, fontSize: 11, color: A.textMuted }}>
-                  Written call, macro tape, pivot/stop focus setups, PM/AH movers, breakdowns &amp; radar
-                </span>
-              </span>
-              <span style={{ fontFamily: MONO, fontSize: 10.5, color: deskOpen ? A.cyan : A.textMuted }}>
-                {deskOpen ? "Hide" : "Show"}
-              </span>
-            </button>
-            {deskOpen && (
-              <div
-                style={{
-                  marginTop: -1,
-                  padding: "10px 10px 2px",
-                  background: A.bg,
-                  border: `1px solid ${A.cyan}55`,
-                  borderTop: `1px solid ${A.border}`,
-                  borderRadius: "0 0 8px 8px",
-                }}
-              >
-                <WrittenBrief
-                  A={A}
-                  stockMap={props.stockMap}
-                  onTicker={props.onTicker}
-                  chartTicker={props.chartTicker}
-                  briefIndex={briefIndex}
-                  briefIndexErr={briefIndexErr}
-                  liveTapeDate={liveDate}
-                  onActiveBriefMeta={setActiveDeskMeta}
-                />
-              </div>
-            )}
+      {/* Split View: Breakouts & Live Brief (left) + Theme Rotation (right, sticky on desktop, auto-stacks on narrow screens) */}
+      {subtab === "split" && (
+        <div role="tabpanel" aria-label="Split View — Breakouts and Theme Rotation" className="tp-brief-split-wrap">
+          <div className="tp-brief-split-grid">
+            <div className="tp-brief-split-left">
+              {renderLiveBriefContent()}
+            </div>
+            <div className="tp-brief-split-right">
+              {renderRotationContent()}
+            </div>
           </div>
         </div>
       )}
 
       {subtab === "rotation" && (
         <div role="tabpanel" aria-label="Theme Rotation">
-          <Card
-            A={A}
-            title="Theme & Layer Rotation"
-            sub={rotDate
-              ? `All ${(props.layers || []).length} ThemePulse layers ranked 100→0 by live Layer RS & rotation flow · as of ${rotDate}`
-              : `All ${(props.layers || []).length} ThemePulse layers ranked 100→0 by live Layer RS & rotation flow`}
-          >
-            <RotationView
-              A={A}
-              layers={props.layers}
-              themes={props.themes}
-              dates={props.dates}
-              theme={props.theme}
-              lb={props.lb}
-              stockMap={props.stockMap}
-              members={props.members}
-              onTicker={props.onTicker}
-              chartTicker={props.chartTicker}
-              onLayer={props.onLayer}
-              onTheme={(id) => props.onTheme(id)}
-            />
-          </Card>
-          <div style={{ marginTop: 10 }}>
-            <button
-              type="button"
-              onClick={() => setChangesOpen((v) => !v)}
-              aria-expanded={changesOpen}
-              style={{
-                width: "100%",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 8,
-                padding: "9px 14px",
-                background: A.bgCard,
-                border: `1px solid ${A.border}`,
-                borderRadius: changesOpen ? "8px 8px 0 0" : 8,
-                color: A.textDim,
-                fontSize: 12,
-                fontWeight: 700,
-                cursor: "pointer",
-                textAlign: "left",
-              }}
-            >
-              <span>
-                <span style={{ fontFamily: MONO, marginRight: 6, color: A.textMuted }}>{changesOpen ? "▾" : "▸"}</span>
-                What Changed Today
-                <span style={{ fontWeight: 400, fontSize: 11, color: A.textMuted, marginLeft: 8 }}>
-                  Layer status flips, emerging movers &amp; index moves
-                </span>
-              </span>
-              <span style={{ fontFamily: MONO, fontSize: 10.5, color: A.textMuted }}>
-                {changesOpen ? "Hide" : "Show"}
-              </span>
-            </button>
-            {changesOpen && (
-              <div style={{ marginTop: -1 }}>
-                <ChangesPanel
-                  A={A}
-                  layers={props.layers}
-                  themes={props.themes}
-                  bars={props.idxBars || {}}
-                  liveQuotes={props.indexQuotes}
-                  date={rotDate}
-                  onTicker={props.onTicker}
-                  onLayer={props.onLayer}
-                  onTheme={props.onTheme}
-                />
-              </div>
-            )}
-          </div>
+          {renderRotationContent()}
         </div>
       )}
     </>
