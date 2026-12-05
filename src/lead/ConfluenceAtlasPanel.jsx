@@ -47,6 +47,7 @@ export default function ConfluenceAtlasPanel({
   const [breadthDays, setBreadthDays] = useState(15);
   const [hoverBreadthIdx, setHoverBreadthIdx] = useState(-1);
   const [qFilter, setQFilter] = useState("all");
+  const [moneyFlowView, setMoneyFlowView] = useState("board");
   const [excludeHealth, setExcludeHealth] = useState(true);
   const [hoverRocKey, setHoverRocKey] = useState(null);
   const [selectedRocKey, setSelectedRocKey] = useState(null);
@@ -109,11 +110,28 @@ export default function ConfluenceAtlasPanel({
     [rocData, qFilter]
   );
 
-  const topInflect = useMemo(() => rocData.filter((l) => l.roc2 >= 20).slice(0, 4), [rocData]);
-  const topRollover = useMemo(
-    () => [...rocData].filter((l) => l.roc2 <= -15).sort((a, b) => a.roc2 - b.roc2).slice(0, 4),
+  const topInflect = useMemo(() => rocData.filter((l) => l.roc2 >= 20).slice(0, 5), [rocData]);
+  const topCrown = useMemo(
+    () => [...rocData].filter((l) => l.now >= 85 && l.roc2 > -15).sort((a, b) => b.now - a.now || b.roc2 - a.roc2).slice(0, 5),
     [rocData]
   );
+  const topRollover = useMemo(
+    () => [...rocData].filter((l) => l.roc2 <= -15).sort((a, b) => a.roc2 - b.roc2).slice(0, 5),
+    [rocData]
+  );
+
+  const breadthMetrics = useMemo(() => {
+    if (!breadthSeries.length) return null;
+    const cur = breadthSeries[breadthSeries.length - 1];
+    const ref5 = breadthSeries[Math.max(0, breadthSeries.length - 6)];
+    const delta = (k) => (cur?.[k] != null && ref5?.[k] != null ? +(cur[k] - ref5[k]).toFixed(1) : null);
+    return {
+      cur,
+      d5p20: delta("p20"),
+      d5p1020: delta("p1020"),
+      d5p50: delta("p50"),
+    };
+  }, [breadthSeries]);
 
   const heatmap = useMemo(
     () => buildDayByDayLayerHeatmap(hist, layers, { days: 8, excludeHealth, mode: heatMode, limit: 12 }),
@@ -142,7 +160,7 @@ export default function ConfluenceAtlasPanel({
     const draw = () => {
       const dpr = window.devicePixelRatio || 1;
       const w = canvas.clientWidth || 440;
-      const h = 235;
+      const h = 175;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       const ctx = canvas.getContext("2d");
@@ -227,10 +245,11 @@ export default function ConfluenceAtlasPanel({
     return () => window.removeEventListener("resize", draw);
   }, [breadthSeries, hoverBreadthIdx, A]);
 
-  // ── Canvas 2: Druckenmiller ROC² 4-Quadrant Map ──
+  // ── Canvas 2: Druckenmiller ROC² 4-Quadrant Map (only draws when Map view is open) ──
   const rocRef = useRef(null);
   const rocNodesRef = useRef([]);
   useEffect(() => {
+    if (moneyFlowView !== "map") return;
     const canvas = rocRef.current;
     if (!canvas) return;
     const draw = () => {
@@ -340,7 +359,7 @@ export default function ConfluenceAtlasPanel({
     draw();
     window.addEventListener("resize", draw);
     return () => window.removeEventListener("resize", draw);
-  }, [rocFiltered, hoverRocKey, selectedRocKey, A, isLight]);
+  }, [moneyFlowView, rocFiltered, hoverRocKey, selectedRocKey, A, isLight]);
 
   const activeRocItem = useMemo(
     () => rocData.find((l) => l.key === (hoverRocKey || selectedRocKey)) || topInflect[0] || null,
@@ -473,17 +492,16 @@ export default function ConfluenceAtlasPanel({
         </div>
       </div>
 
-      {/* ── 2. BREADTH WAVE + DRUCKENMILLER ROC² QUADRANT MAP ── */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 14 }}>
-        {/* Breadth Wave */}
+      {/* ── 2. BOX 1 (MARKET HEALTH TRAFFIC LIGHT) + BOX 2 (WHERE MONEY IS MOVING) ── */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))", gap: 14 }}>
+
+        {/* BOX 1: MARKET HEALTH — GAS PEDAL OR BRAKES? */}
         <div style={cardStyle}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6, flexWrap: "wrap", marginBottom: 8 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8, flexWrap: "wrap", marginBottom: 10 }}>
             <div>
-              <div style={{ fontSize: 13, fontWeight: 800 }}>1. Market Breadth &amp; Regime Wave</div>
+              <div style={{ fontSize: 13.5, fontWeight: 800 }}>1. Market Health — Gas Pedal or Brakes?</div>
               <div style={{ fontSize: 11, color: A.textMuted }}>
-                <span style={{ color: A.green }}>● &gt;20d</span> &nbsp;
-                <span style={{ color: A.cyan }}>● 10/20 EMA</span> &nbsp;
-                <span style={{ color: A.yellow }}>● &gt;50d</span>
+                % of all stocks in healthy trends (not just SPY/QQQ)
               </div>
             </div>
             <div style={{ display: "flex", gap: 4 }}>
@@ -494,9 +512,56 @@ export default function ConfluenceAtlasPanel({
               ))}
             </div>
           </div>
+
+          {/* Traffic Light Action Call */}
+          <div style={{
+            padding: "8px 11px", borderRadius: 7, marginBottom: 10,
+            background: `${postureColor}16`, border: `1px solid ${postureColor}55`,
+            display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 6,
+          }}>
+            <div style={{ fontSize: 12, fontWeight: 800, color: postureColor }}>
+              {posture.tone === "good" ? "🟢 GREEN LIGHT — Press Breakouts"
+                : posture.tone === "warn" ? "🟡 YELLOW LIGHT — Selective Rotation (Don't Chase)"
+                  : posture.tone === "bad" ? "🔴 RED LIGHT — Defensive (Protect Cash)"
+                    : "🔵 MIXED TAPE — Stay Selective"}
+            </div>
+            <span style={{ fontSize: 10.5, fontFamily: FONT_MONO, color: A.textDim }}>
+              {lastBreadth?.nh != null ? `${lastBreadth.nh} New Highs vs ${lastBreadth.nl} Lows` : ""}
+            </span>
+          </div>
+
+          {/* 3 Plain-English Trend Meters */}
+          {breadthMetrics && (
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8, marginBottom: 10 }}>
+              {[
+                { label: "Short-Term Heat", sub: "Above 20-day avg", val: breadthMetrics.cur.p20, d5: breadthMetrics.d5p20, color: A.green },
+                { label: "Uptrend Structure", sub: "10/20 EMA rising", val: breadthMetrics.cur.p1020, d5: breadthMetrics.d5p1020, color: A.cyan },
+                { label: "Medium-Term", sub: "Above 50-day avg", val: breadthMetrics.cur.p50, d5: breadthMetrics.d5p50, color: A.yellow },
+              ].map((m) => (
+                <div key={m.label} style={{ padding: "8px 9px", borderRadius: 7, background: A.bgRow, border: `1px solid ${A.border}` }}>
+                  <div style={{ fontSize: 10.5, fontWeight: 700, color: A.text }}>{m.label}</div>
+                  <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginTop: 3 }}>
+                    <span style={{ fontSize: 15, fontWeight: 800, fontFamily: FONT_MONO, color: m.color }}>
+                      {m.val != null ? `${m.val}%` : "—"}
+                    </span>
+                    {m.d5 != null && (
+                      <span style={{ fontSize: 10, fontFamily: FONT_MONO, fontWeight: 700, color: m.d5 >= 0 ? A.green : A.red }}>
+                        {m.d5 >= 0 ? `↗ +${m.d5}` : `↘ ${m.d5}`}
+                      </span>
+                    )}
+                  </div>
+                  <div style={{ height: 4, borderRadius: 99, background: A.bgCard, marginTop: 5, overflow: "hidden" }}>
+                    <div style={{ width: `${Math.max(4, Math.min(100, m.val ?? 0))}%`, height: "100%", background: m.color, borderRadius: 99 }} />
+                  </div>
+                  <div style={{ fontSize: 9.5, color: A.textMuted, marginTop: 3 }}>{m.sub}</div>
+                </div>
+              ))}
+            </div>
+          )}
+
           <canvas
             ref={breadthRef}
-            height={235}
+            height={175}
             style={{ width: "100%", display: "block", cursor: "crosshair" }}
             onMouseMove={(e) => {
               if (!breadthSeries.length) return;
@@ -507,93 +572,210 @@ export default function ConfluenceAtlasPanel({
             onMouseLeave={() => setHoverBreadthIdx(-1)}
           />
           <div style={{
-            marginTop: 8, padding: "6px 10px", borderRadius: 6, background: A.bgRow, border: `1px solid ${A.border}`,
-            fontSize: 11, fontFamily: FONT_MONO, color: A.textDim, display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 6,
+            marginTop: 6, padding: "6px 10px", borderRadius: 6, background: A.bgRow, border: `1px solid ${A.border}`,
+            fontSize: 10.5, fontFamily: FONT_MONO, color: A.textDim, display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 6,
           }}>
             {lastBreadth ? (
               <>
                 <span>
-                  <strong style={{ color: A.text }}>{lastBreadth.date}</strong> ({lastBreadth.phase}) · &gt;20d <strong style={{ color: A.green }}>{lastBreadth.p20}%</strong> · 10/20 <strong style={{ color: A.cyan }}>{lastBreadth.p1020}%</strong>
+                  <strong style={{ color: A.text }}>{lastBreadth.date}</strong> · Heat <strong style={{ color: A.green }}>{lastBreadth.p20}%</strong> · Uptrend <strong style={{ color: A.cyan }}>{lastBreadth.p1020}%</strong> · 50d <strong style={{ color: A.yellow }}>{lastBreadth.p50}%</strong>
                 </span>
-                <span>NH/NL: <strong style={{ color: A.text }}>{lastBreadth.nh ?? "—"}/{lastBreadth.nl ?? "—"}</strong></span>
+                <span style={{ color: A.textMuted }}>Hover chart to scrub days</span>
               </>
-            ) : <span>Loading breadth history…</span>}
+            ) : <span>Loading market health history…</span>}
           </div>
         </div>
 
-        {/* Druckenmiller ROC² 4-Quadrant Map */}
+        {/* BOX 2: WHERE MONEY IS MOVING RIGHT NOW (3-LANE BOARD + OPTIONAL QUADRANT MAP) */}
         <div style={cardStyle}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6, flexWrap: "wrap", marginBottom: 8 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
             <div>
-              <div style={{ fontSize: 13, fontWeight: 800 }}>2. Druckenmiller ROC² Rotation Map</div>
-              <div style={{ fontSize: 11, color: A.textMuted }}>X = Layer RS · Y = ROC² · Tails = 1W→Now · Click bubble for tickers</div>
+              <div style={{ fontSize: 13.5, fontWeight: 800 }}>2. Where Money Is Moving Right Now</div>
+              <div style={{ fontSize: 11, color: A.textMuted }}>
+                Groups gaining institutional inflows vs. groups being sold · Click any ticker to chart
+              </div>
             </div>
             <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
-              {[
-                ["all", "All"],
-                ["inflect", "🚀 Inflect"],
-                ["crown", "🏆 Crown"],
-                ["rollover", "⚠️ Exit"],
-              ].map(([id, lbl]) => (
-                <button key={id} type="button" onClick={() => setQFilter(id)} style={pillBtn(qFilter === id, id === "rollover" ? A.red : id === "inflect" ? A.cyan : A.green)}>
-                  {lbl}
-                </button>
-              ))}
-              <button type="button" onClick={() => setExcludeHealth((v) => !v)} style={pillBtn(excludeHealth, A.yellow)} title="Toggle Healthcare/Biotech layers">
+              <button type="button" onClick={() => setMoneyFlowView("board")} style={pillBtn(moneyFlowView === "board", A.green)}>
+                3-Lane Board
+              </button>
+              <button type="button" onClick={() => setMoneyFlowView("map")} style={pillBtn(moneyFlowView === "map", A.cyan)}>
+                ROC² Map
+              </button>
+              <button type="button" onClick={() => setExcludeHealth((v) => !v)} style={pillBtn(excludeHealth, A.yellow)} title="Toggle Healthcare/Biotech groups">
                 {excludeHealth ? "No HC" : "+HC"}
               </button>
             </div>
           </div>
-          <canvas
-            ref={rocRef}
-            height={255}
-            style={{ width: "100%", display: "block", cursor: "pointer" }}
-            onMouseMove={(e) => {
-              const rect = e.currentTarget.getBoundingClientRect();
-              const mx = e.clientX - rect.left, my = e.clientY - rect.top;
-              let best = null, bestD = 22;
-              for (const n of rocNodesRef.current) {
-                const d = Math.hypot(n.x - mx, n.y - my);
-                if (d < bestD) { bestD = d; best = n.l.key; }
-              }
-              if (best !== hoverRocKey) setHoverRocKey(best);
-            }}
-            onMouseLeave={() => setHoverRocKey(null)}
-            onClick={() => {
-              if (hoverRocKey) setSelectedRocKey(hoverRocKey);
-            }}
-          />
-          <div style={{
-            marginTop: 8, padding: "7px 10px", borderRadius: 6, background: A.bgRow, border: `1px solid ${A.border}`,
-            fontSize: 11, fontFamily: FONT_MONO, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 6,
-          }}>
-            {activeRocItem ? (
-              <>
-                <span style={{ color: A.textDim }}>
-                  <strong style={{ color: A.text }}>{activeRocItem.theme} · {activeRocItem.name}</strong> · RS {activeRocItem.m1}→{activeRocItem.w1}→<strong style={{ color: A.text }}>{activeRocItem.now}</strong> · ROC²{" "}
-                  <strong style={{ color: activeRocItem.roc2 >= 15 ? A.cyan : activeRocItem.roc2 <= -15 ? A.red : A.green }}>
-                    {activeRocItem.roc2 > 0 ? "+" : ""}{activeRocItem.roc2}{activeRocItem.mark}
-                  </strong>
-                </span>
-                <span style={{ display: "inline-flex", gap: 4, flexWrap: "wrap" }}>
-                  {activeRocItem.topTickers.map((tk) => (
-                    <button
-                      key={tk}
-                      type="button"
-                      onClick={() => onTicker?.(tk)}
-                      style={{
-                        background: chartTicker === tk ? A.glowGreen : A.bgCard,
-                        border: `1px solid ${chartTicker === tk ? A.green : A.borderLight}`,
-                        color: A.text, borderRadius: 4, padding: "1px 6px", fontSize: 10.5, fontFamily: FONT_MONO, fontWeight: 700, cursor: "pointer",
-                      }}
-                    >
-                      {tk}
-                    </button>
+
+          {moneyFlowView === "board" ? (
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))", gap: 8 }}>
+              {/* Lane 1: Rushing In Now */}
+              <div style={{ padding: "9px 10px", borderRadius: 8, background: A.bgRow, border: `1px solid ${A.cyan}44` }}>
+                <div style={{ fontSize: 11, fontWeight: 800, color: A.cyan, marginBottom: 6 }}>
+                  🚀 Rushing In Now
+                  <div style={{ fontSize: 9.5, fontWeight: 500, color: A.textMuted }}>Next-wave groups waking up fast</div>
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
+                  {topInflect.map((l) => (
+                    <div key={l.key} style={{ paddingBottom: 6, borderBottom: `1px solid ${A.border}` }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", gap: 4, fontSize: 11 }}>
+                        <button type="button" onClick={() => onLayer?.(l.layerObj)} style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: A.text, fontWeight: 700, textAlign: "left", fontSize: 11 }}>
+                          {l.name}
+                        </button>
+                        <span style={{ fontFamily: FONT_MONO, fontSize: 10, fontWeight: 800, color: A.cyan, whiteSpace: "nowrap" }}>
+                          {l.w1}→{l.now}
+                        </span>
+                      </div>
+                      <div style={{ display: "flex", gap: 3, flexWrap: "wrap", marginTop: 4 }}>
+                        {l.topTickers.slice(0, 3).map((tk) => (
+                          <button
+                            key={tk}
+                            type="button"
+                            onClick={() => onTicker?.(tk)}
+                            style={{
+                              background: chartTicker === tk ? A.glowGreen : A.bgCard,
+                              border: `1px solid ${chartTicker === tk ? A.green : A.borderLight}`,
+                              color: A.text, borderRadius: 4, padding: "1px 5px", fontSize: 10, fontFamily: FONT_MONO, fontWeight: 700, cursor: "pointer",
+                            }}
+                          >
+                            {tk}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                   ))}
-                </span>
-              </>
-            ) : <span style={{ color: A.textMuted }}>Hover or click any layer bubble</span>}
-          </div>
+                  {!topInflect.length && <div style={{ fontSize: 11, color: A.textMuted }}>No strong inflections today.</div>}
+                </div>
+              </div>
+
+              {/* Lane 2: Holding #1 Leadership */}
+              <div style={{ padding: "9px 10px", borderRadius: 8, background: A.bgRow, border: `1px solid ${A.green}44` }}>
+                <div style={{ fontSize: 11, fontWeight: 800, color: A.green, marginBottom: 6 }}>
+                  🏆 Holding #1 Leadership
+                  <div style={{ fontSize: 9.5, fontWeight: 500, color: A.textMuted }}>Strongest groups still attracting bids</div>
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
+                  {topCrown.map((l) => (
+                    <div key={l.key} style={{ paddingBottom: 6, borderBottom: `1px solid ${A.border}` }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", gap: 4, fontSize: 11 }}>
+                        <button type="button" onClick={() => onLayer?.(l.layerObj)} style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: A.text, fontWeight: 700, textAlign: "left", fontSize: 11 }}>
+                          {l.name}
+                        </button>
+                        <span style={{ fontFamily: FONT_MONO, fontSize: 10, fontWeight: 800, color: A.green, whiteSpace: "nowrap" }}>
+                          RS {l.now}
+                        </span>
+                      </div>
+                      <div style={{ display: "flex", gap: 3, flexWrap: "wrap", marginTop: 4 }}>
+                        {l.topTickers.slice(0, 3).map((tk) => (
+                          <button
+                            key={tk}
+                            type="button"
+                            onClick={() => onTicker?.(tk)}
+                            style={{
+                              background: chartTicker === tk ? A.glowGreen : A.bgCard,
+                              border: `1px solid ${chartTicker === tk ? A.green : A.borderLight}`,
+                              color: A.text, borderRadius: 4, padding: "1px 5px", fontSize: 10, fontFamily: FONT_MONO, fontWeight: 700, cursor: "pointer",
+                            }}
+                          >
+                            {tk}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Lane 3: Money Leaving (Avoid Traps) */}
+              <div style={{ padding: "9px 10px", borderRadius: 8, background: A.bgRow, border: `1px solid ${A.red}44` }}>
+                <div style={{ fontSize: 11, fontWeight: 800, color: A.red, marginBottom: 6 }}>
+                  🔴 Money Leaving (Avoid)
+                  <div style={{ fontSize: 9.5, fontWeight: 500, color: A.textMuted }}>Trap zone — skip pullbacks here</div>
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
+                  {topRollover.map((l) => (
+                    <div key={l.key} style={{ paddingBottom: 6, borderBottom: `1px solid ${A.border}` }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", gap: 4, fontSize: 11 }}>
+                        <button type="button" onClick={() => onLayer?.(l.layerObj)} style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: A.text, fontWeight: 700, textAlign: "left", fontSize: 11 }}>
+                          {l.name}
+                        </button>
+                        <span style={{ fontFamily: FONT_MONO, fontSize: 10, fontWeight: 800, color: A.red, whiteSpace: "nowrap" }}>
+                          {l.w1}→{l.now}
+                        </span>
+                      </div>
+                      <div style={{ fontSize: 9.5, fontFamily: FONT_MONO, color: A.textMuted, marginTop: 3 }}>
+                        {l.theme} · Drop {l.now - l.w1} this wk
+                      </div>
+                    </div>
+                  ))}
+                  {!topRollover.length && <div style={{ fontSize: 11, color: A.textMuted }}>No major rollovers detected.</div>}
+                </div>
+              </div>
+            </div>
+          ) : (
+            <>
+              <div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginBottom: 6 }}>
+                {[
+                  ["all", "All"],
+                  ["inflect", "🚀 Rushing In"],
+                  ["crown", "🏆 Crown"],
+                  ["rollover", "🔴 Leaving"],
+                ].map(([id, lbl]) => (
+                  <button key={id} type="button" onClick={() => setQFilter(id)} style={pillBtn(qFilter === id, id === "rollover" ? A.red : id === "inflect" ? A.cyan : A.green)}>
+                    {lbl}
+                  </button>
+                ))}
+              </div>
+              <canvas
+                ref={rocRef}
+                height={245}
+                style={{ width: "100%", display: "block", cursor: "pointer" }}
+                onMouseMove={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+                  let best = null, bestD = 22;
+                  for (const n of rocNodesRef.current) {
+                    const d = Math.hypot(n.x - mx, n.y - my);
+                    if (d < bestD) { bestD = d; best = n.l.key; }
+                  }
+                  if (best !== hoverRocKey) setHoverRocKey(best);
+                }}
+                onMouseLeave={() => setHoverRocKey(null)}
+                onClick={() => {
+                  if (hoverRocKey) setSelectedRocKey(hoverRocKey);
+                }}
+              />
+              <div style={{
+                marginTop: 8, padding: "7px 10px", borderRadius: 6, background: A.bgRow, border: `1px solid ${A.border}`,
+                fontSize: 11, fontFamily: FONT_MONO, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 6,
+              }}>
+                {activeRocItem ? (
+                  <>
+                    <span style={{ color: A.textDim }}>
+                      <strong style={{ color: A.text }}>{activeRocItem.theme} · {activeRocItem.name}</strong> · RS {activeRocItem.w1}→<strong style={{ color: A.text }}>{activeRocItem.now}</strong>
+                    </span>
+                    <span style={{ display: "inline-flex", gap: 4, flexWrap: "wrap" }}>
+                      {activeRocItem.topTickers.map((tk) => (
+                        <button
+                          key={tk}
+                          type="button"
+                          onClick={() => onTicker?.(tk)}
+                          style={{
+                            background: chartTicker === tk ? A.glowGreen : A.bgCard,
+                            border: `1px solid ${chartTicker === tk ? A.green : A.borderLight}`,
+                            color: A.text, borderRadius: 4, padding: "1px 6px", fontSize: 10.5, fontFamily: FONT_MONO, fontWeight: 700, cursor: "pointer",
+                          }}
+                        >
+                          {tk}
+                        </button>
+                      ))}
+                    </span>
+                  </>
+                ) : <span style={{ color: A.textMuted }}>Hover or click any group dot</span>}
+              </div>
+            </>
+          )}
         </div>
       </div>
 
