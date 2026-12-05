@@ -87,9 +87,9 @@ const BO_META = {
 const BO_KEYS = ["ZANGER", "SB4%", "SB$", "QMAG"];
 
 const BASE_FILTERS = [
-  ["all", "All Universe", "#e2e8f0", "Entire ThemePulse universe (no base filter applied)"],
-  ["core", ">50d Leaders", "#a78bfa", "Original base: Avg $vol ≥ $20M · above 50d SMA · RS ≥ 70 or Leading/Emerging tier/layer"],
-  ["adr5liq", "💧 ADR 5%+ Liq", "#fb923c", "Mkt cap > $100M · ADR > 5% · Avg vol (10D) > 500K · Price > 200d SMA · 1W $vol > $300M"],
+  ["all", "🌐", "All Universe", "#e2e8f0", "Entire ThemePulse universe (no base filter applied)"],
+  ["core", "📈", ">50d Leaders", "#a78bfa", "Original base: Avg $vol ≥ $20M · above 50d SMA · RS ≥ 70 or Leading/Emerging tier/layer"],
+  ["adr5liq", "💧", "ADR 5%+ Liq", "#fb923c", "Mkt cap > $100M · ADR > 5% · Avg vol (10D) > 500K · Price > 200d SMA · 1W $vol > $300M"],
 ];
 const VALID_BASE_FILTERS = new Set(BASE_FILTERS.map(([k]) => k));
 
@@ -205,12 +205,12 @@ function matchesPreset(cur, target) {
 }
 
 const CAT_TABS = [
-  ["bo", "🔥 Breakouts", "#fbbf24", "Any of the 4 breakouts: Zanger, Stockbee 4%, Stockbee $, Qullamaggie"],
-  ["zanger", "⚡ All Movers", "#4ade80", "Any breakout OR ZVR ≥ 1.5x volume surge with strong close"],
-  ["rsl", "🔵 RS Leading", "#38bdf8", "RS line at a new 52-week high on a green close while basing 5–15% off highs"],
-  ["leaders", "⭐ Core Leaders", "#f59e0b", "RS 90+ Tier Leaders in Leading theme layers"],
-  ["all", "📋 All Stocks", "#94a3b8", "Every stock matching the selected Base filter (including quiet consolidations)"],
-  ["ext", "🌙 Pre/Postmarket", "#c084fc", "Pre-market & after-hours movers with earnings flags and catalysts"],
+  ["bo", "🔥", "Breakouts", "#fbbf24", "Any of the 4 breakouts: Zanger, Stockbee 4%, Stockbee $, Qullamaggie"],
+  ["zanger", "⚡", "All Movers", "#4ade80", "Any breakout OR ZVR ≥ 1.5x volume surge with strong close"],
+  ["rsl", "🔵", "RS Leading", "#38bdf8", "RS line at a new 52-week high on a green close while basing 5–15% off highs"],
+  ["leaders", "⭐", "Core Leaders", "#f59e0b", "RS 90+ Tier Leaders in Leading theme layers"],
+  ["all", "📋", "All Stocks", "#94a3b8", "Every stock matching the selected Base filter (including quiet consolidations)"],
+  ["ext", "🌙", "Pre/Postmarket", "#c084fc", "Pre-market & after-hours movers with earnings flags and catalysts"],
 ];
 
 const fmtPct = (v, dg = 1) =>
@@ -2501,34 +2501,64 @@ export default function ZangerBriefSection({
           </div>
         }
       >
-        {/* Category Tabs */}
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 7 }}>
-          {CAT_TABS.map(([id, label, color, tip]) => {
+        {/* Compact single-row Category Tabs + Base Filters (symbols + counts, full labels on hover) */}
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 4, marginBottom: 7 }}>
+          {CAT_TABS.map(([id, icon, name, color, tip]) => {
             const active = catTab === id;
             return (
               <button
                 key={id}
+                type="button"
                 onClick={() => pickCatTab(id)}
-                title={tip}
+                title={`${name} — ${tip}`}
+                aria-label={`${name} (${catCounts[id]})`}
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
-                  gap: 6,
+                  gap: 4,
                   background: active ? `${color}1f` : A.bg,
                   border: `1px solid ${active ? color : A.border}`,
                   color: active ? color : A.textDim,
                   borderRadius: 6,
-                  padding: "4px 10px",
+                  padding: "3px 7px",
                   fontSize: 11,
                   fontWeight: active ? 700 : 600,
                   cursor: "pointer",
+                  whiteSpace: "nowrap",
                 }}
               >
-                <span>{label}</span>
-                <span style={{ opacity: 0.85, fontSize: 11, fontFamily: MONO }}>{catCounts[id]}</span>
+                <span style={{ lineHeight: 1 }}>{icon}</span>
+                <span style={{ opacity: 0.9, fontSize: 10.5, fontFamily: MONO, fontVariantNumeric: "tabular-nums" }}>{catCounts[id]}</span>
               </button>
             );
           })}
+          {catTab !== "ext" && (
+            <>
+              <span aria-hidden="true" style={{ width: 1, height: 16, background: A.border, margin: "0 3px" }} />
+              {BASE_FILTERS.map(([id, icon, name, color, tip]) => {
+                const active = baseFilter === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => pickBaseFilter(id)}
+                    title={`Base: ${name} — ${tip}`}
+                    aria-label={`Base: ${name} (${baseCounts[id]})`}
+                    style={{
+                      ...chipStyle(active, color),
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 4,
+                      padding: "3px 7px",
+                    }}
+                  >
+                    <span style={{ lineHeight: 1 }}>{icon}</span>
+                    <span style={{ opacity: 0.85, fontFamily: MONO, fontSize: 10.5, fontVariantNumeric: "tabular-nums" }}>{baseCounts[id]}</span>
+                  </button>
+                );
+              })}
+            </>
+          )}
         </div>
 
         {catTab === "ext" ? (
@@ -2543,35 +2573,6 @@ export default function ZangerBriefSection({
           />
         ) : (
         <>
-        {/* Base Screen Filter Row (All Universe by default — no hidden base filter) */}
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 5, marginBottom: 7 }}>
-          <span
-            title="Optional base universe filter — defaults to All Universe (no base filter)"
-            style={{ fontSize: 10, fontWeight: 700, color: A.textMuted, letterSpacing: 0.5, marginRight: 2 }}
-          >
-            BASE
-          </span>
-          {BASE_FILTERS.map(([id, label, color, tip]) => {
-            const active = baseFilter === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => pickBaseFilter(id)}
-                title={tip}
-                style={{
-                  ...chipStyle(active, color),
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 5,
-                }}
-              >
-                <span>{label}</span>
-                <span style={{ opacity: 0.75, fontFamily: MONO, fontSize: 10 }}>{baseCounts[id]}</span>
-              </button>
-            );
-          })}
-        </div>
         {/* Live Intraday Surging Layers Strip (60s live quotes, spots rotations before EOD) */}
         {surgingLayersTop.length > 0 && (
           <div
