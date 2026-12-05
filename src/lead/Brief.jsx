@@ -645,7 +645,13 @@ function BriefPanel(props) {
     if (!VALID_SUBTABS.has(next)) return;
     setSubtab(next);
     try { localStorage.setItem(SUBTAB_STORAGE_KEY, next); } catch { /* ignore */ }
+    props.onSplitModeChange?.(next === "split");
   };
+
+  useEffect(() => {
+    props.onSplitModeChange?.(subtab === "split");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Prefetch brief-index.json once so Desk Notes freshness date is always visible on the collapsible bar
   useEffect(() => {
@@ -962,10 +968,10 @@ function BriefPanel(props) {
   return (
     <>
       <style>{`
-        .tp-brief-split-wrap { container-type: inline-size; container-name: tp-brief-split; }
+        .tp-brief-split-wrap { container-type: inline-size; container-name: tp-brief-split; width: 100%; }
         .tp-brief-split-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
         .tp-brief-split-left, .tp-brief-split-right { min-width: 0; }
-        @container tp-brief-split (min-width: 960px) {
+        @container tp-brief-split (min-width: 700px) {
           .tp-brief-split-grid { grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); }
           .tp-brief-split-right { position: sticky; top: 96px; max-height: calc(100vh - 108px); overflow-y: auto; padding-right: 2px; }
         }
@@ -1060,9 +1066,9 @@ function BriefPanel(props) {
           })}
         </div>
 
-        {/* Section quick-jump pills on Live Brief & Split */}
+        {/* Section quick-jump pills on Live Brief & Split + Chart toggle in Split */}
         {(subtab === "live" || subtab === "split") && (
-          <div style={{ display: "flex", alignItems: "center", gap: 3, overflowX: "auto", flexWrap: "nowrap", minWidth: 0 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 4, overflowX: "auto", flexWrap: "nowrap", minWidth: 0 }}>
             {liveJumpSections.map((s) => {
               const active = activeSec === s.id;
               return (
@@ -1089,6 +1095,29 @@ function BriefPanel(props) {
                 </button>
               );
             })}
+            {subtab === "split" && props.onToggleSplitChart && (
+              <button
+                type="button"
+                onClick={() => props.onToggleSplitChart(!props.splitChartOpen)}
+                title={props.splitChartOpen ? "Hide side chart for full-width Breakouts + Rotation split" : "Show side chart pane"}
+                style={{
+                  marginLeft: 4,
+                  background: props.splitChartOpen ? "rgba(34,197,94,0.14)" : "transparent",
+                  border: `1px solid ${props.splitChartOpen ? A.green : A.border}`,
+                  color: props.splitChartOpen ? A.green : A.textDim,
+                  borderRadius: 6,
+                  padding: "2.5px 8px",
+                  fontSize: 10.5,
+                  fontWeight: 700,
+                  fontFamily: MONO,
+                  cursor: "pointer",
+                  whiteSpace: "nowrap",
+                  flexShrink: 0,
+                }}
+              >
+                {props.splitChartOpen ? `📈 ${props.chartTicker || "Chart"} ✕` : "📈 Show Chart"}
+              </button>
+            )}
           </div>
         )}
       </div>

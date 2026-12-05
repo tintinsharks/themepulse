@@ -115,6 +115,10 @@ export default function LeadershipView({
   const liveRs = useLiveRS(epsMap);
   const stockMap = liveRs.map;
   const [ibdChartOpen, setIbdChartOpen] = useState(false);
+  const [briefSplitActive, setBriefSplitActive] = useState(() => {
+    try { return localStorage.getItem("tp-brief-subtab") === "split"; } catch { return false; }
+  });
+  const [briefSplitChartOpen, setBriefSplitChartOpen] = useState(false);
   const [mobileChartOpen, setMobileChartOpen] = useState(false);
   const [todayMode, setTodayMode] = useState(() => {
     try {
@@ -638,6 +642,16 @@ export default function LeadershipView({
     }
   }, [applySplitPreset]);
 
+  const isBriefPanelShown = !["ibd", "scanner", "options", "earnings", "qqq"].includes(view) && todayMode !== "overview";
+  const showSideChart = Boolean(chartSlot) && (
+    cockpitOpen ||
+    (view === "ibd"
+      ? ibdChartOpen
+      : (isBriefPanelShown && briefSplitActive)
+        ? briefSplitChartOpen
+        : true)
+  );
+
   return (
     <TierCtx.Provider value={tiers}>
       <Suspense fallback={<div style={{ padding: 20, fontSize: 11, color: A.textMuted }}>Loading…</div>}>
@@ -725,7 +739,7 @@ export default function LeadershipView({
             .tp-hide-sm { display: none; }
           }
         `}</style>
-        {Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen || cockpitOpen) && (
+        {showSideChart && (
           <div
             className="tp-split-presets"
             style={{
@@ -805,14 +819,14 @@ export default function LeadershipView({
           ref={splitRowRef}
           style={{
             display: "flex",
-            gap: Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen || cockpitOpen) ? 0 : 10,
+            gap: showSideChart ? 0 : 10,
             alignItems: "flex-start",
           }}
           className="tp-lead-row"
         >
           <div
             style={{
-              flex: Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen || cockpitOpen) ? `0 0 calc(${splitPct}% - 6px)` : "1 1 auto",
+              flex: showSideChart ? `0 0 calc(${splitPct}% - 6px)` : "1 1 auto",
               minWidth: 0,
               pointerEvents: draggingSplit ? "none" : undefined,
             }}
@@ -993,18 +1007,27 @@ export default function LeadershipView({
                     dates={dates}
                     theme={null}
                     lb={layerBreadth}
-                    onTicker={onTickerClick}
+                    onTicker={(t) => {
+                      onTickerClick?.(t);
+                      if (briefSplitActive && !briefSplitChartOpen) setBriefSplitChartOpen(true);
+                    }}
                     chartTicker={chartTicker}
                     onLayer={(l) => showLayer(l)}
                     onTheme={showTheme}
                     layerOfTicker={layerOfTicker}
                     onOpenMarketHealth={() => setTodayTab("overview")}
+                    splitChartOpen={briefSplitChartOpen}
+                    onToggleSplitChart={setBriefSplitChartOpen}
+                    onSplitModeChange={(isSplit) => {
+                      setBriefSplitActive(isSplit);
+                      if (isSplit) setBriefSplitChartOpen(false);
+                    }}
                   />
                 )}
               </div>
             )}
           </div>
-          {Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen || cockpitOpen) && (
+          {showSideChart && (
             <div
               role="separator"
               aria-orientation="vertical"
@@ -1023,7 +1046,7 @@ export default function LeadershipView({
               <span className="tp-split-rail" />
             </div>
           )}
-          {Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen || cockpitOpen) && mobileChartOpen && (
+          {showSideChart && mobileChartOpen && (
             <div
               className="tp-mobile-drawer-backdrop"
               onClick={() => setMobileChartOpen(false)}
@@ -1037,7 +1060,7 @@ export default function LeadershipView({
               }}
             />
           )}
-          {Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen || cockpitOpen) && (
+          {showSideChart && (
             <div
               style={{
                 flex: `0 0 calc(${100 - splitPct}% - 6px)`,
@@ -1090,7 +1113,7 @@ export default function LeadershipView({
                 : chartSlot}
             </div>
           )}
-          {Boolean(chartSlot) && (view !== "ibd" || ibdChartOpen) && !mobileChartOpen && (
+          {showSideChart && !mobileChartOpen && (
             <button
               type="button"
               className="tp-mobile-chart-fab"
