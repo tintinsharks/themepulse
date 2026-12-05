@@ -651,6 +651,7 @@ export default function ZangerBriefSection({
   const [moverSort, setMoverSort] = useState({ k: "aplus", d: -1 });
   const [flowSort, setFlowSort] = useState({ k: "avgChg", d: -1 });
   const [liveNews, setLiveNews] = useState({});
+  const [tapeOpen, setTapeOpen] = useState(false);
   const flags = useFlags();
   const flaggedTickers = useMemo(
     () => Object.entries(flags || {}).filter(([, v]) => v?.c).map(([t]) => t),
@@ -1737,16 +1738,45 @@ export default function ZangerBriefSection({
 
   return (
     <div>
-      {/* Compact Live Index Tape & Leadership Summary (Full Market Breadth moved to Market Health · Money Flow · Confluence) */}
+      {/* Collapsible Live Index Tape & Leadership Summary (collapsed by default so Intraday Movers sits at top) */}
       <div id="sec-breadth" style={{ scrollMarginTop: 96 }}>
       <Card
         A={A}
         title={
           <span style={{ display: "inline-flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-            <span>Live Index Tape &amp; Leadership Summary</span>
+            <button
+              type="button"
+              onClick={() => setTapeOpen((v) => !v)}
+              aria-expanded={tapeOpen}
+              style={{
+                display: "inline-flex", alignItems: "center", gap: 6,
+                background: "none", border: "none", padding: 0, cursor: "pointer",
+                color: A.text, fontWeight: 700, fontSize: "inherit",
+              }}
+            >
+              <span style={{ fontFamily: MONO, fontSize: 11, color: A.textMuted }}>{tapeOpen ? "▾" : "▸"}</span>
+              <span>Live Index Tape &amp; Leadership Summary</span>
+            </button>
             {dec && (
               <span style={{ fontSize: 10, fontWeight: 800, fontFamily: MONO, padding: "2px 7px", borderRadius: 4, background: `${decColor}22`, border: `1px solid ${decColor}`, color: decColor }}>
                 {dec}{mktScore != null ? ` · ${mktScore}/100` : ""}{posSize ? ` · ${posSize}` : ""}
+              </span>
+            )}
+            {!tapeOpen && liveIndices.length > 0 && (
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontFamily: MONO, fontSize: 11, fontWeight: 700 }}>
+                {liveIndices.filter((x) => x.ticker === "SPY" || x.ticker === "QQQ" || x.ticker === "IWM").map((idx) => (
+                  <button
+                    key={idx.ticker}
+                    type="button"
+                    onClick={() => onTicker && onTicker(idx.ticker)}
+                    style={{
+                      background: A.bgRow || A.bg, border: `1px solid ${A.border}`, borderRadius: 4,
+                      padding: "1px 6px", cursor: "pointer", fontFamily: MONO, fontSize: 10.5, color: A.text,
+                    }}
+                  >
+                    {idx.ticker} <span style={{ color: pc(idx.change) }}>{fmtPct(idx.change, 1)}</span>
+                  </button>
+                ))}
               </span>
             )}
             {onOpenMarketHealth && (
@@ -1765,6 +1795,8 @@ export default function ZangerBriefSection({
         }
         right={picker}
       >
+        {tapeOpen && (
+        <>
         {/* Merged Major Indexes Strip (SPY, QQQ, IWM, DIA, MDY, RSP — sparklines, MAs, dist days, CR%) */}
         {liveIndices.length > 0 && (
           <div style={{ marginBottom: 10 }}>
@@ -2085,6 +2117,8 @@ export default function ZangerBriefSection({
           <ul style={{ margin: "6px 0 0", paddingLeft: 18, fontSize: 11.5, color: A.text, lineHeight: 1.55 }}>
             {baseMkt.commentary.map((c, i) => <li key={i} style={{ marginBottom: 3 }}>{c}</li>)}
           </ul>
+        )}
+        </>
         )}
       </Card>
       </div>
