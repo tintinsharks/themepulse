@@ -10,6 +10,7 @@ import {
   CopyTickersBtn,
   FlagButton,
   MONO,
+  RslDot,
   SetupGradePill,
   TierCtx,
   TierMark,
@@ -18,6 +19,7 @@ import {
   useScanQuotes,
   zvrFor,
 } from "./core.jsx";
+import { getBlueDotInfo } from "./atrStrengthMath.js";
 import { classifyBaseStructure } from "./oneilMath.js";
 import WhyScoredPopover from "./WhyScoredPopover.jsx";
 
@@ -131,7 +133,7 @@ export function IndustryRankPopover({
           const fromOpen = openPx > 0 && px > 0 ? ((px / openPx) - 1) * 100 : null;
           let zvr = q && s.ticker ? zvrFor(s, q, profiles) : null;
           if (zvr == null && s.rel_volume > 0) zvr = s.rel_volume;
-          const off52 = s.off_52w_high ?? null;
+          const off52 = s.hi52_lvl > 0 && px > 0 ? ((px / s.hi52_lvl) - 1) * 100 : (s.off_52w_high ?? null);
           const stage = s.ticker ? classifyBaseStructure(s).stage : "—";
           const gradeEval = s.ticker
             ? evalSetupGrade({ s, q, layer: tickerLayer?.[t], tiers, profiles, stockMap, tickerLayer, rsLayers })
@@ -147,6 +149,7 @@ export function IndustryRankPopover({
             zvr: zvr != null ? Math.round(zvr * 100) / 100 : null,
             off52,
             stage,
+            blueDotTip: getBlueDotInfo(s).tip,
             gradeEval,
             gradeScore: gradeEval?.score ?? -1,
           };
@@ -174,6 +177,7 @@ export function IndustryRankPopover({
           zvr: s.rel_volume > 0 ? Math.round(s.rel_volume * 100) / 100 : null,
           off52,
           stage,
+          blueDotTip: getBlueDotInfo(s).tip,
           gradeEval,
           gradeScore: gradeEval?.score ?? -1,
         };
@@ -192,6 +196,9 @@ export function IndustryRankPopover({
     }
     if (peerSortBy === "fromOpen") {
       return [...filtered].sort((a, b) => ((b.fromOpen ?? -999) - (a.fromOpen ?? -999)) || (a.rank - b.rank));
+    }
+    if (peerSortBy === "off52") {
+      return [...filtered].sort((a, b) => ((b.off52 ?? -999) - (a.off52 ?? -999)) || (a.rank - b.rank));
     }
     return filtered;
   }, [peerScope, activeLayerObj, groupStats, stockMap, tickerLayer, tiers, profiles, rsLayers, oneilIndex, normQ, peerSortBy, peerQuotes]);
@@ -272,7 +279,7 @@ export function IndustryRankPopover({
       <div
         onClick={(e) => e.stopPropagation()}
         style={{
-          width: "min(780px, 95vw)",
+          width: "min(820px, 95vw)",
           maxHeight: "84vh",
           background: A.bgCard,
           color: A.text,
@@ -518,6 +525,13 @@ export function IndustryRankPopover({
                     >
                       Opn%{peerSortBy === "fromOpen" ? " ↓" : ""}
                     </th>
+                    <th
+                      style={{ ...thStyle("right"), cursor: "pointer", color: peerSortBy === "off52" ? A.text : A.textMuted }}
+                      onClick={() => setPeerSortBy((p) => (p === "off52" ? "rank" : "off52"))}
+                      title="Sort by % from 52-week high (closest to / above highs first)"
+                    >
+                      52wH{peerSortBy === "off52" ? " ↓" : ""}
+                    </th>
                   </tr>
                 ) : (
                   <tr>
@@ -541,7 +555,13 @@ export function IndustryRankPopover({
                     <th style={thStyle("right")}>EPS</th>
                     <th style={thStyle("right")}>RS</th>
                     <th style={thStyle("right")}>Stage</th>
-                    <th style={thStyle("right")}>52W</th>
+                    <th
+                      style={{ ...thStyle("right"), cursor: "pointer", color: peerSortBy === "off52" ? A.text : A.textMuted }}
+                      onClick={() => setPeerSortBy((p) => (p === "off52" ? "rank" : "off52"))}
+                      title="Sort by % from 52-week high"
+                    >
+                      52wH{peerSortBy === "off52" ? " ↓" : ""}
+                    </th>
                     <th style={thStyle("right")}>Chg%</th>
                   </tr>
                 )}
@@ -574,6 +594,7 @@ export function IndustryRankPopover({
                               <FlagButton t={r.t} A={A} />
                               <strong style={{ color: isCurrent ? (A.cyan || "#38bdf8") : A.text }}>{r.t}</strong>
                               <TierMark t={r.t} />
+                              <RslDot tip={r.blueDotTip} A={A} />
                             </span>
                           </td>
                           <td style={tdStyle("left", { color: A.textDim, fontFamily: "inherit", fontSize: 11, maxWidth: 210, overflow: "hidden", textOverflow: "ellipsis" })}>
@@ -599,6 +620,9 @@ export function IndustryRankPopover({
                           <td style={tdStyle("right", { fontWeight: 600, color: r.fromOpen == null ? A.textMuted : r.fromOpen >= 0 ? A.green : A.red })}>
                             {fmtPct(r.fromOpen, 1)}
                           </td>
+                          <td style={tdStyle("right", { fontWeight: (r.off52 ?? -99) >= -5 ? 700 : 500, color: (r.off52 ?? -99) >= -10 ? A.green : A.textDim })}>
+                            {fmtPct(r.off52, 1)}
+                          </td>
                         </>
                       ) : (
                         <>
@@ -610,6 +634,7 @@ export function IndustryRankPopover({
                               <FlagButton t={r.t} A={A} />
                               <strong style={{ color: isCurrent ? (A.cyan || "#38bdf8") : A.text }}>{r.t}</strong>
                               <TierMark t={r.t} />
+                              <RslDot tip={r.blueDotTip} A={A} />
                             </span>
                           </td>
                           <td style={tdStyle("left", { color: A.textDim, fontFamily: "inherit", fontSize: 11, maxWidth: 210, overflow: "hidden", textOverflow: "ellipsis" })}>
