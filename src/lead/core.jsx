@@ -2588,6 +2588,7 @@ export function LayerMembers({ A, layer, tickers, stockMap, onTicker, chartTicke
         atrRank: ar?.groupRank ?? null,
         atrDeltaMed: ar?.deltaVsMed ?? null,
         atrProxy: Boolean(ar?.isProxy),
+        blueDotTip: ar?.blueDotTip || null,
         atrTip: ar
           ? `${ar.atrAboveLow.toFixed(2)} ATR above ${atrLb.toUpperCase()} low ($${ar.low?.toFixed(2) ?? "—"}) · ${ar.atrBelowHigh != null ? `-${ar.atrBelowHigh.toFixed(1)} ATR below high · ` : ""}${ar.groupRank != null ? `#${ar.groupRank}/${ar.groupSize} in group` : "PINNED / low-ADR"} (${ar.deltaVsMed != null ? `${ar.deltaVsMed >= 0 ? "+" : ""}${ar.deltaVsMed.toFixed(1)} vs med` : "—"}) · ${ar.role}`
           : "",
@@ -2635,6 +2636,12 @@ export function LayerMembers({ A, layer, tickers, stockMap, onTicker, chartTicke
           {" "}(<Delta v={layer.now - layer.w1} A={A} /> 1w, <Delta v={layer.now - layer.m1} A={A} /> 1m) · {layer.theme}
           {rankedAtr.summary.median != null && (
             <> · <span style={{ color: A.text }}>Med {rankedAtr.summary.median.toFixed(1)} ATR↑</span></>
+          )}
+          {rankedAtr.summary.pctAbove50d != null && (
+            <> · <span title="Broad group participation: % of peers above 50d SMA" style={{ color: rankedAtr.summary.pctAbove50d >= 60 ? A.green : A.text }}>{rankedAtr.summary.pctAbove50d}% &gt;50d</span></>
+          )}
+          {(rankedAtr.summary.blueDotCount ?? 0) > 0 && (
+            <> · <span title={`${rankedAtr.summary.blueDotCount} peers flashing RS 🔵 52wH`} style={{ color: A.blue || "#3b82f6", fontWeight: 700 }}>● {rankedAtr.summary.blueDotCount} RS</span></>
           )}
           {at && <> · live {at.toLocaleTimeString()}</>}
         </div>
@@ -2724,6 +2731,7 @@ export function LayerMembers({ A, layer, tickers, stockMap, onTicker, chartTicke
                     <FlagButton t={r.t} A={A} />
                     <span style={{ color: A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span>
                     <TierMark t={r.t} />
+                    <RslDot tip={r.blueDotTip} A={A} />
                     {r.atrRole === "ALPHA" && <span title={`Group Alpha (#${r.atrRank} ATR↑Low)`} style={{ marginLeft: 4, fontSize: 10 }}>👑</span>}
                     {r.atrRole === "WEAK" && <span title={`Weak peer (#${r.atrRank} ATR↑Low — lagging group)`} style={{ marginLeft: 4, fontSize: 9, fontWeight: 800, fontFamily: MONO, color: A.red, background: `${A.red}18`, border: `1px solid ${A.red}44`, borderRadius: 3, padding: "0 3px" }}>WEAK</span>}
                     {r.top && <span title="Fastest EPS grower in this layer" style={{ color: A.green, marginLeft: 4 }}>★</span>}

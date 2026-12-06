@@ -274,6 +274,17 @@ export function buildConfluenceScan({
     }
 
     const atrInfo = atrByTicker.get(r.ticker) || null;
+    if (atrInfo && atrInfo.doubleTailwind) {
+      tailwindPts += 4;
+      signals.push({
+        id: "RS_GROUP_STACK",
+        group: "tailwind",
+        label: `🔵×GRP`,
+        pts: 4,
+        tone: "cyan",
+        tip: `Double Tailwind: RS 🔵 inside a strong broadly participating group (${atrInfo.groupPctAbove50d}% >50d, ${atrInfo.groupBlueDotCount} 🔵 peers, #${atrInfo.groupRank}/${atrInfo.groupSize} ATR)`,
+      });
+    }
     if (atrInfo && atrInfo.role === "ALPHA" && atrInfo.groupRank <= 2 && atrInfo.groupSize >= 3) {
       tailwindPts += 4;
       signals.push({

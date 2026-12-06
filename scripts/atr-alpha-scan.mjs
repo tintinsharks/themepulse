@@ -36,14 +36,16 @@ function formatTable(title, rows, lb, limit) {
     lines.push("_None matched._", "");
     return lines.join("\n");
   }
-  lines.push(`| Role | Ticker | ATR↑${lb.toUpperCase()} | vs Med | ATR↓Hi | Grp # | Chg% | RS | ADR | 52wH | Layer |`);
-  lines.push("|:----:|--------|-----:|-------:|-------:|:-----:|-----:|---:|----:|-----:|-------|");
+  lines.push(`| Role | Ticker | ATR↑${lb.toUpperCase()} | vs Med | ATR↓Hi | Grp # | Grp >50d | Chg% | RS | ADR | 52wH | Layer |`);
+  lines.push("|:----:|--------|-----:|-------:|-------:|:-----:|:--------:|-----:|---:|----:|-----:|-------|");
   for (const r of shown) {
     const roleLbl = r.role === "ALPHA" ? "👑 ALPHA" : r.role === "WEAK" ? "↓ WEAK" : r.role;
     const vsMed = r.deltaVsMed != null ? `${r.deltaVsMed >= 0 ? "+" : ""}${r.deltaVsMed.toFixed(1)}` : "—";
     const dHi = r.atrBelowHigh != null ? `-${r.atrBelowHigh.toFixed(1)}` : "—";
+    const bdMark = r.blueDot ? " 🔵" : "";
+    const grpBreadth = `${r.groupPctAbove50d ?? "—"}%${(r.groupBlueDotCount ?? 0) > 0 ? ` · 🔵${r.groupBlueDotCount}` : ""}`;
     lines.push(
-      `| ${roleLbl} | **${r.t}** | **${r.atrAboveLow.toFixed(2)}**${r.isProxy ? "~" : ""} | ${vsMed} | ${dHi} | #${r.groupRank}/${r.groupSize} | ${fmtPct(r.chg)} | ${r.rs ?? "—"} | ${r.adr != null ? `${r.adr.toFixed(1)}%` : "—"} | ${fmtPct(r.off52, 0)} | ${r.theme} · ${r.layer} |`
+      `| ${roleLbl} | **${r.t}**${bdMark} | **${r.atrAboveLow.toFixed(2)}**${r.isProxy ? "~" : ""} | ${vsMed} | ${dHi} | #${r.groupRank}/${r.groupSize} | ${grpBreadth} | ${fmtPct(r.chg)} | ${r.rs ?? "—"} | ${r.adr != null ? `${r.adr.toFixed(1)}%` : "—"} | ${fmtPct(r.off52, 0)} | ${r.theme} · ${r.layer} |`
     );
   }
   lines.push(`**Quick Copy:** \`${shown.map((r) => r.t).join(",")}\``, "");
@@ -108,6 +110,7 @@ function main() {
       pipelineDate: dash.pipeline_meta?.last_run || "unknown",
       counts: res.counts,
       alphas: strip(res.alphas),
+      bluedot: strip(res.bluedot),
       power: strip(res.power),
       weak: strip(res.weak),
     }, null, 2)}\n`);
@@ -116,14 +119,21 @@ function main() {
 
   const out = [];
   out.push(`# ThemePulse ATR Alpha Studio (${res.lookback.toUpperCase()} Low)`);
-  out.push(`_Pipeline: ${dash.pipeline_meta?.last_run || "unknown"} · ${res.counts.alphas} Group Alphas · ${res.counts.power} Tight Power · ${res.counts.weak} Weak Peers · ${res.counts.all} Liquid Equities_`, "");
+  out.push(`_Pipeline: ${dash.pipeline_meta?.last_run || "unknown"} · ${res.counts.alphas} Group Alphas · ${res.counts.bluedot} RS 🔵 × Group · ${res.counts.power} Tight Power · ${res.counts.weak} Weak Peers · ${res.counts.all} Liquid Equities_`, "");
 
   if (mode === "summary") {
+    out.push(formatTable("🔵 RS × Group Double Tailwind (RS 🔵 Leaders Inside Broadly Participating Strong Groups)", res.bluedot, res.lookback, limit));
     out.push(formatTable("👑 Top Group Alphas (#1–#2 ATR↑Low in Leading/Emerging Layers)", res.alphas, res.lookback, limit));
     out.push(formatTable("🚀 Tight Power Leaders (High ATR↑Low · ≤1.5 ATR Below High)", res.power, res.lookback, Math.min(limit, 12)));
     out.push(formatTable("↓ Top Weak Peers (Worst Laggards Inside Strong Layers — Avoid / Short)", res.weak, res.lookback, Math.min(limit, 12)));
   } else {
-    const map = { alphas: ["👑 Group Alphas", res.alphas], power: ["🚀 Tight Power Leaders", res.power], weak: ["↓ Weak Peers", res.weak], all: ["All Ranked", res.all] };
+    const map = {
+      alphas: ["👑 Group Alphas", res.alphas],
+      bluedot: ["🔵 RS × Group Double Tailwind", res.bluedot],
+      power: ["🚀 Tight Power Leaders", res.power],
+      weak: ["↓ Weak Peers", res.weak],
+      all: ["All Ranked", res.all],
+    };
     const [title, list] = map[mode] || map.alphas;
     out.push(formatTable(title, list, res.lookback, limit));
   }

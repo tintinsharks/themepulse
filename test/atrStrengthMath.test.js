@@ -197,9 +197,56 @@ test("smoke test: buildAtrAlphaUniverse ranks real public/dashboard_data.json cl
   const res = buildAtrAlphaUniverse({ stockMap, layers, tickerLayer, lookback: "12m" });
   assert.ok(res.all.length > 500, `Expected >500 ranked liquid equities, got ${res.all.length}`);
   assert.ok(res.alphas.length > 10, `Expected >10 Group Alphas, got ${res.alphas.length}`);
+  assert.ok(res.bluedot.length > 5, `Expected >5 RS Blue Dot × Group Double Tailwinds, got ${res.bluedot.length}`);
   assert.ok(res.power.length > 10, `Expected >10 Tight Power leaders, got ${res.power.length}`);
   assert.ok(res.weak.length > 10, `Expected >10 Weak peers, got ${res.weak.length}`);
   for (let i = 1; i < res.all.length; i++) {
     assert.ok(res.all[i - 1].atrAboveLow >= res.all[i].atrAboveLow);
   }
+});
+
+test("RS Blue Dot × Group Double Tailwind stacks broad participation groups and rejects lone blue dots in weak/narrow groups", () => {
+  const mk = (t, close, lo, hi, rs, s50, rslAgo) => ({
+    ticker: t,
+    close,
+    lo52_lvl: lo,
+    hi52_lvl: hi,
+    adr20: 3.0,
+    rs_rank: rs,
+    sma50_pct: s50,
+    rsl_hi_ago: rslAgo,
+    avg_dollar_vol_raw: 100e6,
+  });
+
+  // Strong, broadly participating group (3/3 above 50d SMA, 2 RS Blue Dots)
+  const stockMap = {
+    BD_STRONG: mk("BD_STRONG", 150, 90, 152, 96, 12, 0),
+    PEER_A: mk("PEER_A", 130, 95, 134, 88, 8, 2),
+    PEER_B: mk("PEER_B", 118, 95, 124, 78, 5, 25),
+    // Weak/narrow group (only 1/3 above 50d SMA, lagging layer) -> swimming upstream!
+    BD_LONE: mk("BD_LONE", 140, 100, 144, 93, 9, 0),
+    LAG_A: mk("LAG_A", 80, 78, 120, 22, -12, 90),
+    LAG_B: mk("LAG_B", 76, 74, 118, 18, -15, 110),
+  };
+
+  const strongLayer = { key: "T|STRONG", name: "Strong Group", theme: "AI", st: "lead", now: 92, tks: ["BD_STRONG", "PEER_A", "PEER_B"] };
+  const weakLayer = { key: "T|WEAK", name: "Weak Group", theme: "Old", st: "lag", now: 20, tks: ["BD_LONE", "LAG_A", "LAG_B"] };
+  const tickerLayer = {
+    BD_STRONG: strongLayer, PEER_A: strongLayer, PEER_B: strongLayer,
+    BD_LONE: weakLayer, LAG_A: weakLayer, LAG_B: weakLayer,
+  };
+
+  const res = buildAtrAlphaUniverse({
+    stockMap,
+    layers: [strongLayer, weakLayer],
+    tickerLayer,
+    lookback: "12m",
+  });
+
+  const bdRow = res.bluedot.find((r) => r.t === "BD_STRONG");
+  assert.ok(bdRow, "BD_STRONG should qualify for RS 🔵 × Group Double Tailwind");
+  assert.equal(bdRow.blueDot, true);
+  assert.equal(bdRow.groupPctAbove50d, 100);
+  assert.equal(bdRow.groupBlueDotCount, 2);
+  assert.ok(!res.bluedot.some((r) => r.t === "BD_LONE"), "Lone RS 🔵 inside a weak/narrow lagging group must be filtered out");
 });

@@ -396,7 +396,7 @@ export function GroupAtrWall({
   maxCards = 36,
 }) {
   const [cols, setCols] = useState(defaultCols);
-  const [roleFilter, setRoleFilter] = useState("all"); // all | alpha | tight | weak
+  const [roleFilter, setRoleFilter] = useState("all"); // all | alpha | bluedot | tight | weak
   const [sortBy, setSortBy] = useState("atrDesc"); // atrDesc | weakAsc | nearHi | chg | rs
 
   const rows = useMemo(() => ranked?.rows || [], [ranked?.rows]);
@@ -405,6 +405,7 @@ export function GroupAtrWall({
   const filtered = useMemo(() => {
     let list = rows;
     if (roleFilter === "alpha") list = rows.filter((r) => r.role === "ALPHA");
+    else if (roleFilter === "bluedot") list = rows.filter((r) => r.blueDot);
     else if (roleFilter === "weak") list = rows.filter((r) => r.role === "WEAK");
     else if (roleFilter === "tight") list = rows.filter((r) => r.atrBelowHigh != null && r.atrBelowHigh <= 2.0);
 
@@ -487,6 +488,12 @@ export function GroupAtrWall({
                 <span style={{ color: A.red, fontWeight: 700 }}>↓ {summary.bottom.t} {summary.bottom.atrAboveLow.toFixed(1)}</span>
               </span>
             )}
+            <span title="% of group members trading above their 50-day SMA (broad group participation)">
+              <span style={{ color: A.textMuted }}>&gt;50d </span>
+              <strong style={{ color: (summary.pctAbove50d ?? 0) >= 60 ? A.green : A.text }}>
+                {summary.pctAbove50d ?? 0}%
+              </strong>
+            </span>
             <span title="% of group members trading ≥ 3.0 ATR above period low (group thrust breadth)">
               <span style={{ color: A.textMuted }}>≥3ATR </span>
               <strong style={{ color: (summary.pctAbove3Atr ?? 0) >= 60 ? A.green : A.text }}>
@@ -506,6 +513,7 @@ export function GroupAtrWall({
           {[
             ["all", `All ${rows.length}`, A.cyan || "#38bdf8"],
             ["alpha", `👑 ${summary.alphaCount ?? 0}`, A.green],
+            ["bluedot", `🔵 ${summary.blueDotCount ?? 0}`, "#38bdf8"],
             ["tight", "≤2 ATR↓Hi", "#fbbf24"],
             ["weak", `Weak ${summary.weakCount ?? 0}`, A.red],
           ].map(([k, lbl, col]) => (
@@ -611,6 +619,14 @@ export function GroupAtrWall({
                     <span style={{ fontFamily: MONO, fontSize: 12, fontWeight: 800, color: A.text }}>
                       {r.t}
                     </span>
+                    {r.blueDot && (
+                      <span
+                        title={r.blueDotTip || "RS 🔵 52wH"}
+                        style={{ color: A.blue || "#3b82f6", fontSize: 11, lineHeight: 1 }}
+                      >
+                        ●
+                      </span>
+                    )}
                     {r.role !== "INLINE" && (
                       <span
                         style={{

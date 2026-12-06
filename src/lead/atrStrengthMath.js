@@ -3,7 +3,7 @@
 // strength by each stock's own volatility (Wilder ATR14) and ranks every member
 // within its theme/chain layer to separate true Group Alphas from Weak peers.
 
-import { isHealthcareItem, isOperatingEquity, isStaleBar, pinReason } from "./math.js";
+import { isHealthcareItem, isOperatingEquity, isStaleBar, pinReason, rsLeads } from "./math.js";
 
 export const ATR_LOOKBACKS = [
   ["1m", "1M", 21],
@@ -18,10 +18,43 @@ export const ATR_LOOKBACK_MAP = Object.fromEntries(
 
 export const ATR_SCAN_MODES = [
   ["alphas", "👑 Group Alphas", "Top-quartile volatility-normalized leaders (#1–#2 ATR↑Low) inside Leading/Emerging layers"],
+  ["bluedot", "🔵 RS × Group", "Double Tailwind: RS 🔵 leaders inside strong groups with broad participation (≥55% >50d or ≥60% ≥3 ATR)"],
   ["power", "🚀 Tight Power", "Institutional trend perfection: ≥ 6.0 ATR above low AND ≤ 1.5 ATR below high"],
   ["weak", "↓ Weak", "Bottom-quartile laggards far below their own group median ATR↑Low (avoid / pair-short)"],
   ["all", "All Ranked", "Full liquid equity universe ranked by ATR multiples above period low"],
 ];
+
+/**
+ * Unified RS Blue Dot (RS 🔵) detector.
+ * Captures RS line hitting a 52-week high today (or within 5 sessions) or RS leading price
+ * while basing off highs. Returns { active, fresh, isBeforePrice, daysAgo, tip }.
+ */
+export function getBlueDotInfo(s) {
+  if (!s) return { active: false, fresh: false, isBeforePrice: false, daysAgo: null, tip: null };
+  const leadTip = rsLeads(s);
+  const rsNhFlag = s.rs_line_new_high === 1 || s.rs_line_new_high === true;
+  const ago = typeof s.rsl_hi_ago === "number" && Number.isFinite(s.rsl_hi_ago) ? s.rsl_hi_ago : null;
+  const fresh = Boolean(leadTip) || rsNhFlag || ago === 0;
+  const active = fresh || (ago != null && ago >= 0 && ago <= 5);
+  if (!active) return { active: false, fresh: false, isBeforePrice: false, daysAgo: ago, tip: null };
+
+  const off = s.off_52w_high ?? s.pct_from_high ?? null;
+  const isBeforePrice = Boolean(leadTip) || (off != null && off <= -2);
+  const rsStr = s.rs_rank != null ? ` · RS ${s.rs_rank}` : "";
+  const offStr = off != null ? ` (${off.toFixed(1)}% off 52wH)` : "";
+  const tip = leadTip
+    || (fresh
+      ? `RS 🔵 52-week RS line high today${offStr}${rsStr}`
+      : `RS 🔵 52-week RS line high ${ago}d ago${offStr}${rsStr}`);
+
+  return {
+    active: true,
+    fresh,
+    isBeforePrice,
+    daysAgo: ago ?? (fresh ? 0 : null),
+    tip,
+  };
+}
 
 const round2 = (v) => (typeof v === "number" && Number.isFinite(v) ? Math.round(v * 100) / 100 : null);
 const round1 = (v) => (typeof v === "number" && Number.isFinite(v) ? Math.round(v * 10) / 10 : null);
@@ -257,6 +290,8 @@ export function rankGroupAtrStrength(
     const px = metrics.price;
     const chg = q?.change ?? s?.change_pct ?? null;
     const isPinned = Boolean(s && pinReason(s)) || (metrics.atrPct != null && metrics.atrPct < 1.2);
+    const bd = getBlueDotInfo(s);
+    const above50d = s?.sma50_pct != null ? s.sma50_pct > 0 : Boolean(s?.above_50ma);
 
     rawRows.push({
       t,
@@ -275,6 +310,11 @@ export function rankGroupAtrStrength(
       pctBelowHigh: h.pctBelowHigh,
       isProxy: Boolean(h.isProxy),
       isPinned,
+      blueDot: bd.active,
+      blueDotFresh: bd.fresh,
+      blueDotDaysAgo: bd.daysAgo,
+      blueDotTip: bd.tip,
+      above50d,
       source: metrics.source,
       horizons: metrics.horizons,
       velocity1mVs3m: metrics.velocity1mVs3m,
@@ -302,12 +342,17 @@ export function rankGroupAtrStrength(
   const eligible = rawRows.filter((r) => !r.isPinned);
   const nElig = eligible.length;
   const n = rawRows.length;
-  const vals = (nElig > 0 ? eligible : rawRows).map((r) => r.atrAboveLow);
+  const baseRows = nElig > 0 ? eligible : rawRows;
+  const vals = baseRows.map((r) => r.atrAboveLow);
   const med = medianOf(vals);
   const topVal = vals.length > 0 ? vals[0] : null;
   const botVal = vals.length > 0 ? vals[vals.length - 1] : null;
   const spread = topVal != null && botVal != null ? round2(topVal - botVal) : null;
   const pctAbove3Atr = vals.length > 0 ? Math.round((vals.filter((v) => v >= 3).length / vals.length) * 100) : 0;
+  const pctAbove50d = baseRows.length > 0 ? Math.round((baseRows.filter((r) => r.above50d).length / baseRows.length) * 100) : 0;
+  const blueDotCount = baseRows.filter((r) => r.blueDot).length;
+  const blueDotPct = baseRows.length > 0 ? Math.round((blueDotCount / baseRows.length) * 100) : 0;
+  const broadParticipation = pctAbove50d >= 55 || (pctAbove50d >= 50 && pctAbove3Atr >= 60);
 
   // Assign rank, percentile, delta vs median, and ALPHA / STRONG / INLINE / WEAK role.
   let eligIdx = 0;
@@ -323,6 +368,11 @@ export function rankGroupAtrStrength(
         rankPct: null,
         groupMedian: med != null ? round2(med) : null,
         deltaVsMed: null,
+        groupPctAbove50d: pctAbove50d,
+        groupPctAbove3Atr: pctAbove3Atr,
+        groupBlueDotCount: blueDotCount,
+        groupBlueDotPct: blueDotPct,
+        groupBroadParticipation: broadParticipation,
         role: "INLINE",
       };
     }
@@ -358,6 +408,11 @@ export function rankGroupAtrStrength(
       rankPct,
       groupMedian: med != null ? round2(med) : null,
       deltaVsMed,
+      groupPctAbove50d: pctAbove50d,
+      groupPctAbove3Atr: pctAbove3Atr,
+      groupBlueDotCount: blueDotCount,
+      groupBlueDotPct: blueDotPct,
+      groupBroadParticipation: broadParticipation,
       role,
     };
   });
@@ -375,6 +430,10 @@ export function rankGroupAtrStrength(
       bottom: eligibleRows.length > 1 ? eligibleRows[eligibleRows.length - 1] : n > 1 ? rows[n - 1] : null,
       spread,
       pctAbove3Atr,
+      pctAbove50d,
+      blueDotCount,
+      blueDotPct,
+      broadParticipation,
       alphaCount: rows.filter((r) => r.role === "ALPHA").length,
       weakCount: rows.filter((r) => r.role === "WEAK").length,
       ohlcHydratedCount: rows.filter((r) => r.source === "ohlc").length,
@@ -449,16 +508,30 @@ export function buildAtrAlphaUniverse({
   for (const [layerKey, tks] of byLayerKey.entries()) {
     const L = layerMetaByKey.get(layerKey) || null;
     const ranked = rankGroupAtrStrength(tks, { stockMap, quotes, ohlcMap, lookback: lb });
+    const layerSt = L?.st || null;
+    const layerRank = L?.now != null ? Math.round(L.now) : null;
+    const strongGroup = layerSt === "lead" || layerSt === "emerg" || (layerRank != null && layerRank >= 70);
     for (const r of ranked.rows) {
+      const doubleTailwind = Boolean(
+        r.blueDot &&
+        (r.rs ?? 0) >= 85 &&
+        strongGroup &&
+        r.groupBroadParticipation &&
+        r.groupSize >= 3 &&
+        (r.role === "ALPHA" || r.role === "STRONG") &&
+        (r.s50 == null || r.s50 >= -2)
+      );
       all.push({
         ...r,
         theme: L?.theme || r.stock?.sector || "—",
         layer: L?.name || r.stock?.industry || "—",
         layerKey,
-        layerSt: L?.st || null,
-        layerRank: L?.now != null ? Math.round(L.now) : null,
+        layerSt,
+        layerRank,
         groupSpread: ranked.summary.spread,
         pctAbove3Atr: ranked.summary.pctAbove3Atr,
+        pctAbove50d: ranked.summary.pctAbove50d,
+        doubleTailwind,
       });
     }
   }
@@ -484,7 +557,17 @@ export function buildAtrAlphaUniverse({
       (b.rs ?? 0) - (a.rs ?? 0)
     );
 
-  // 2. Tight Power Leaders: high ATR↑Low AND pinned near period high (<= 1.5 ATR below high)
+  // 2. RS 🔵 × Group (Double Tailwind): RS Blue Dot leaders inside strong, broadly participating groups
+  const bluedot = all
+    .filter((r) => r.doubleTailwind)
+    .sort((a, b) =>
+      Number(b.blueDotFresh) - Number(a.blueDotFresh) ||
+      Number(b.role === "ALPHA") - Number(a.role === "ALPHA") ||
+      (b.rs ?? 0) - (a.rs ?? 0) ||
+      b.atrAboveLow - a.atrAboveLow
+    );
+
+  // 3. Tight Power Leaders: high ATR↑Low AND pinned near period high (<= 1.5 ATR below high)
   const minPowerAtr = lb === "1m" ? 2.5 : lb === "3m" ? 4.5 : lb === "6m" ? 5.5 : 6.0;
   const power = all
     .filter((r) =>
@@ -498,7 +581,7 @@ export function buildAtrAlphaUniverse({
       (a.atrBelowHigh ?? 99) - (b.atrBelowHigh ?? 99)
     );
 
-  // 3. Weak Peers: bottom-quartile laggards inside strong/leading layers (classic sympathy traps)
+  // 4. Weak Peers: bottom-quartile laggards inside strong/leading layers (classic sympathy traps)
   const weak = all
     .filter((r) =>
       r.role === "WEAK" &&
@@ -514,10 +597,12 @@ export function buildAtrAlphaUniverse({
     lookback: lb,
     all,
     alphas,
+    bluedot,
     power,
     weak,
     counts: {
       alphas: alphas.length,
+      bluedot: bluedot.length,
       power: power.length,
       weak: weak.length,
       all: all.length,

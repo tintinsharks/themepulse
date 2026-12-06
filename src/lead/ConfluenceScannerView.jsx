@@ -15,6 +15,7 @@ import {
   th,
 } from "./core.jsx";
 import { CONFLUENCE_MODES } from "./confluenceMath.js";
+import { getBlueDotInfo } from "./atrStrengthMath.js";
 
 const CONF_ACCENT = "#10b981";
 
@@ -305,12 +306,12 @@ export function ConfluenceScannerView({
                         >
                           {inWl ? "W" : "+W"}
                         </button>
-                        <FlagButton ticker={r.t} A={A} />
+                        <FlagButton t={r.t} A={A} />
                         <span style={{ fontFamily: MONO, fontWeight: 700, color: isSelected ? CONF_ACCENT : A.text }}>
                           {r.t}
                         </span>
                         <TierMark t={r.t} A={A} />
-                        <RslDot s={s} A={A} />
+                        <RslDot tip={getBlueDotInfo(s).tip} A={A} />
                         <EarningsBadge s={s} A={A} />
                       </div>
                     </td>

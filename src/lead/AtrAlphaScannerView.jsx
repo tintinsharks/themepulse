@@ -171,7 +171,7 @@ export function AtrAlphaScannerView({
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 5 }}>
           {ATR_SCAN_MODES.map(([k, label, tip]) => {
             const active = mode === k;
-            const colAcc = k === "weak" ? A.red : k === "power" ? "#fbbf24" : ATR_ACCENT;
+            const colAcc = k === "weak" ? A.red : k === "power" ? "#fbbf24" : k === "bluedot" ? "#38bdf8" : ATR_ACCENT;
             return (
               <button
                 key={k}
@@ -238,12 +238,13 @@ export function AtrAlphaScannerView({
           <table style={{ width: "100%", borderCollapse: "collapse" }}>
             <thead style={{ position: "sticky", top: 0, background: A.bgCard, zIndex: 1 }}>
               <tr>
-                {col("t", "Ticker", "Ticker symbol", "left")}
+                {col("t", "Ticker", "Ticker symbol (● = RS Blue Dot 52wH)", "left")}
                 <th style={{ ...th(A, "left"), padding: "5px 5px", fontSize: 10 }}>Role</th>
                 {col("atrAboveLow", `ATR↑${lookback.toUpperCase()}`, `ATR multiples above ${lookback.toUpperCase()} low`)}
                 {col("deltaVsMed", "vs Med", "ATR difference vs its own chain-layer median (positive = Group Alpha, negative = Weak peer)")}
                 {col("atrBelowHigh", "ATR↓Hi", `ATR multiples below ${lookback.toUpperCase()} high (lower = tighter to highs)`)}
                 {col("groupRank", "Grp #", "Rank inside its chain layer by ATR↑Low")}
+                {col("groupPctAbove50d", "Grp >50d", "Broad group participation: % of peers above 50d SMA + count of RS 🔵 peers")}
                 {col("chg", "Chg%")}
                 {col("rs", "RS")}
                 {col("adr", "ADR")}
@@ -290,12 +291,12 @@ export function AtrAlphaScannerView({
                         >
                           {inWl ? "W" : "+W"}
                         </button>
-                        <FlagButton ticker={r.t} A={A} />
+                        <FlagButton t={r.t} A={A} />
                         <span style={{ fontFamily: MONO, fontWeight: 700, color: isSel ? ATR_ACCENT : A.text }}>
                           {r.t}
                         </span>
                         <TierMark t={r.t} A={A} />
-                        <RslDot s={s} A={A} />
+                        <RslDot tip={r.blueDotTip} A={A} />
                         <EarningsBadge s={s} A={A} />
                       </div>
                     </td>
@@ -326,6 +327,17 @@ export function AtrAlphaScannerView({
                     </td>
                     <td style={std("right", { fontFamily: MONO, color: r.groupRank === 1 ? A.green : A.textMuted })}>
                       {r.groupRank != null ? `#${r.groupRank}/${r.groupSize}` : "PIN"}
+                    </td>
+                    <td
+                      title={`Broad group participation: ${r.groupPctAbove50d ?? "—"}% >50d SMA · ${r.groupPctAbove3Atr ?? "—"}% ≥3 ATR above low · ${r.groupBlueDotCount ?? 0} RS 🔵 peers`}
+                      style={std("right", { fontFamily: MONO, whiteSpace: "nowrap", color: (r.groupPctAbove50d ?? 0) >= 60 ? A.green : A.textDim })}
+                    >
+                      {r.groupPctAbove50d != null ? `${r.groupPctAbove50d}%` : "—"}
+                      {(r.groupBlueDotCount ?? 0) > 0 && (
+                        <span style={{ color: A.blue || "#3b82f6", marginLeft: 3, fontWeight: 700 }}>
+                          ●{r.groupBlueDotCount}
+                        </span>
+                      )}
                     </td>
                     <td style={std("right", { fontFamily: MONO, fontWeight: 600, color: pc(r.chg) })}>
                       {fmtSignedPct(r.chg)}
