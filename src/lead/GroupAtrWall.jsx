@@ -396,15 +396,17 @@ export function GroupAtrWall({
   maxCards = 36,
 }) {
   const [cols, setCols] = useState(defaultCols);
-  const [roleFilter, setRoleFilter] = useState("all"); // all | alpha | bluedot | tight | weak
+  const [roleFilter, setRoleFilter] = useState(() => ((ranked?.rows?.length ?? 0) > 20 ? "focus" : "all")); // focus | all | alpha | bluedot | tight | weak
   const [sortBy, setSortBy] = useState("atrDesc"); // atrDesc | weakAsc | nearHi | chg | rs
 
   const rows = useMemo(() => ranked?.rows || [], [ranked?.rows]);
   const summary = ranked?.summary || {};
+  const focusCount = useMemo(() => rows.filter((r) => r.role === "ALPHA" || r.blueDot).length, [rows]);
 
   const filtered = useMemo(() => {
     let list = rows;
-    if (roleFilter === "alpha") list = rows.filter((r) => r.role === "ALPHA");
+    if (roleFilter === "focus") list = rows.filter((r) => r.role === "ALPHA" || r.blueDot);
+    else if (roleFilter === "alpha") list = rows.filter((r) => r.role === "ALPHA");
     else if (roleFilter === "bluedot") list = rows.filter((r) => r.blueDot);
     else if (roleFilter === "weak") list = rows.filter((r) => r.role === "WEAK");
     else if (roleFilter === "tight") list = rows.filter((r) => r.atrBelowHigh != null && r.atrBelowHigh <= 2.0);
@@ -511,7 +513,8 @@ export function GroupAtrWall({
         {/* Right: Filters, Sort, Density, Copy */}
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 4 }}>
           {[
-            ["all", `All ${rows.length}`, A.cyan || "#38bdf8"],
+            ["focus", `👑/🔵 ${focusCount}`, "#38bdf8"],
+            ["all", `All ${rows.length}`, A.textDim],
             ["alpha", `👑 ${summary.alphaCount ?? 0}`, A.green],
             ["bluedot", `🔵 ${summary.blueDotCount ?? 0}`, "#38bdf8"],
             ["tight", "≤2 ATR↓Hi", "#fbbf24"],

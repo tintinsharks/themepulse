@@ -17,11 +17,10 @@ export const ATR_LOOKBACK_MAP = Object.fromEntries(
 );
 
 export const ATR_SCAN_MODES = [
-  ["alphas", "👑 Group Alphas", "Top-quartile volatility-normalized leaders (#1–#2 ATR↑Low) inside Leading/Emerging layers"],
-  ["bluedot", "🔵 RS × Group", "Double Tailwind: RS 🔵 leaders inside strong groups with broad participation (≥55% >50d or ≥60% ≥3 ATR)"],
-  ["power", "🚀 Tight Power", "Institutional trend perfection: ≥ 6.0 ATR above low AND ≤ 1.5 ATR below high"],
-  ["weak", "↓ Weak", "Bottom-quartile laggards far below their own group median ATR↑Low (avoid / pair-short)"],
-  ["all", "All Ranked", "Full liquid equity universe ranked by ATR multiples above period low"],
+  ["bluedot", "🔵 RS × Leaders", "Focus list: RS 🔵 Group Alphas (#1–#3, RS ≥ 90, ≤2 ATR↓Hi) inside strong groups with ≥60% >50d & ≥2 🔵 peers"],
+  ["alphas", "👑 Group Leaders", "Top #1–#2 volatility-normalized Group Alphas (RS ≥ 85, ≤2.5 ATR↓Hi) inside Leading/Emerging layers"],
+  ["power", "🚀 Tight Power", "Institutional trend perfection: Group Alpha, RS ≥ 90, ≥60% >50d group breadth, ≤1.0 ATR below high"],
+  ["weak", "↓ Weak", "Worst laggard (#last, ≤-3 ATR vs med) inside Leading/Emerging layers (avoid / contrast)"],
 ];
 
 /**
@@ -514,11 +513,14 @@ export function buildAtrAlphaUniverse({
     for (const r of ranked.rows) {
       const doubleTailwind = Boolean(
         r.blueDot &&
-        (r.rs ?? 0) >= 85 &&
+        (r.rs ?? 0) >= 90 &&
         strongGroup &&
-        r.groupBroadParticipation &&
+        r.groupPctAbove50d >= 60 &&
+        r.groupBlueDotCount >= 2 &&
         r.groupSize >= 3 &&
-        (r.role === "ALPHA" || r.role === "STRONG") &&
+        r.role === "ALPHA" &&
+        r.groupRank <= 3 &&
+        (r.atrBelowHigh == null || r.atrBelowHigh <= 2.0) &&
         (r.s50 == null || r.s50 >= -2)
       );
       all.push({
@@ -543,12 +545,14 @@ export function buildAtrAlphaUniverse({
     a.t.localeCompare(b.t)
   );
 
-  // 1. Group Alphas: #1/#2 ALPHA leaders inside Leading or Emerging layers (above 50d SMA)
+  // 1. Group Leaders: tight #1/#2 Group Alphas (RS >= 85, <= 2.5 ATR below high) in Leading/Emerging layers
   const alphas = all
     .filter((r) =>
       r.role === "ALPHA" &&
       r.groupRank <= 2 &&
       (r.layerSt === "lead" || r.layerSt === "emerg") &&
+      (r.rs ?? 0) >= 85 &&
+      (r.atrBelowHigh == null || r.atrBelowHigh <= 2.5) &&
       (r.s50 == null || r.s50 >= -2)
     )
     .sort((a, b) =>
@@ -557,36 +561,40 @@ export function buildAtrAlphaUniverse({
       (b.rs ?? 0) - (a.rs ?? 0)
     );
 
-  // 2. RS 🔵 × Group (Double Tailwind): RS Blue Dot leaders inside strong, broadly participating groups
+  // 2. RS 🔵 × Leaders (Focus List): RS Blue Dot Group Alphas (#1-#3, RS >= 90, tight to highs)
+  //    inside strong groups with broad participation (>=60% >50d SMA & >=2 RS Blue Dot peers)
   const bluedot = all
     .filter((r) => r.doubleTailwind)
     .sort((a, b) =>
       Number(b.blueDotFresh) - Number(a.blueDotFresh) ||
-      Number(b.role === "ALPHA") - Number(a.role === "ALPHA") ||
       (b.rs ?? 0) - (a.rs ?? 0) ||
       b.atrAboveLow - a.atrAboveLow
     );
 
-  // 3. Tight Power Leaders: high ATR↑Low AND pinned near period high (<= 1.5 ATR below high)
+  // 3. Tight Power Leaders: Group Alpha, RS >= 90, >=60% >50d breadth, pinned within <= 1.0 ATR of high
   const minPowerAtr = lb === "1m" ? 2.5 : lb === "3m" ? 4.5 : lb === "6m" ? 5.5 : 6.0;
   const power = all
     .filter((r) =>
+      r.role === "ALPHA" &&
       r.atrAboveLow >= minPowerAtr &&
       r.atrBelowHigh != null &&
-      r.atrBelowHigh <= 1.5 &&
-      (r.rs ?? 0) >= 80
+      r.atrBelowHigh <= 1.0 &&
+      (r.rs ?? 0) >= 90 &&
+      r.groupPctAbove50d >= 60
     )
     .sort((a, b) =>
       b.atrAboveLow - a.atrAboveLow ||
       (a.atrBelowHigh ?? 99) - (b.atrBelowHigh ?? 99)
     );
 
-  // 4. Weak Peers: bottom-quartile laggards inside strong/leading layers (classic sympathy traps)
+  // 4. Weak Peers: worst laggard (#last, <= -3 ATR vs median) inside Leading/Emerging layers
   const weak = all
     .filter((r) =>
       r.role === "WEAK" &&
-      r.groupSize >= 4 &&
-      (r.layerSt === "lead" || r.layerSt === "emerg" || (r.groupMedian ?? 0) >= 4.0)
+      r.groupRank === r.groupSize &&
+      r.groupSize >= 5 &&
+      (r.layerSt === "lead" || r.layerSt === "emerg") &&
+      (r.deltaVsMed ?? 0) <= -3.0
     )
     .sort((a, b) =>
       (a.deltaVsMed ?? 0) - (b.deltaVsMed ?? 0) ||

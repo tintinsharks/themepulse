@@ -120,7 +120,7 @@ function normTicker(x) {
 
 function defaultSortFor(k) {
   if (k === PIVOT30_SCAN || k === EP_SCAN || k === ONEIL_SCAN || k === CONFLUENCE_SCAN) return { k: "score", d: -1 };
-  if (k === ATR_SCAN) return { k: "atrAboveLow", d: -1 };
+  if (k === ATR_SCAN) return { k: "rs", d: -1 };
   if (k === INST13F_SCAN) return { k: "netPct", d: -1 };
   if (k === "s20") return { k: "ago", d: 1 };
   return { k: "gradeScore", d: -1 };
@@ -326,13 +326,19 @@ function ScannerPanel({
       const saved = localStorage.getItem("tp-atr-mode");
       if (VALID_ATR_MODES.has(saved)) return saved;
     } catch { /* ignore */ }
-    return "alphas";
+    return "bluedot";
   });
   const [atrLb, setAtrLb] = useState("12m");
   const switchAtrMode = (nextMode) => {
     setAtrMode(nextMode);
     try { localStorage.setItem("tp-atr-mode", nextMode); } catch { /* ignore */ }
-    setSort(nextMode === "weak" ? { k: "deltaVsMed", d: 1 } : { k: "atrAboveLow", d: -1 });
+    setSort(
+      nextMode === "weak"
+        ? { k: "deltaVsMed", d: 1 }
+        : nextMode === "bluedot"
+          ? { k: "rs", d: -1 }
+          : { k: "atrAboveLow", d: -1 }
+    );
   };
 
   // Power filters (inside existing filter strip — zero extra rows)
@@ -728,7 +734,7 @@ function ScannerPanel({
     if (scan === INST13F_SCAN) return inst13f.rows.slice(0, 80).map((r) => r.ticker);
     if (scan === ONEIL_SCAN) return (oneilPre[oneilMode]?.rows || []).slice(0, 80).map((r) => r.t);
     if (scan === CONFLUENCE_SCAN) return confluencePre.rows.slice(0, 80).map((r) => r.t);
-    if (scan === ATR_SCAN) return (atrPre[atrMode] || atrPre.alphas || []).slice(0, 80).map((r) => r.t);
+    if (scan === ATR_SCAN) return (atrPre[atrMode] || atrPre.bluedot || []).slice(0, 80).map((r) => r.t);
     const set = new Set();
     for (const [t, h] of Object.entries(pre)) {
       if (h[scan]) { set.add(t); continue; }
@@ -1218,7 +1224,7 @@ function ScannerPanel({
 
   const atrDisplayRows = useMemo(() => {
     if (scan !== ATR_SCAN) return [];
-    const base = atrLive[atrMode] || atrLive.alphas || [];
+    const base = atrLive[atrMode] || atrLive.bluedot || [];
     const out = [];
     for (const r of base) {
       const s = r.stock || stockMap?.[r.t];
@@ -1585,7 +1591,7 @@ function ScannerPanel({
           key={ATR_SCAN}
           type="button"
           onClick={() => pick(ATR_SCAN)}
-          title="ATR Alpha Studio: Volatility-normalized ATR multiples above 1M/3M/6M/12M low — ranks Group Alphas (👑) vs Weak Peers with 1-click Multi-Chart Wall"
+          title="ATR Alpha Focus: RS 🔵 Leaders inside broadly participating strong groups + Group Leaders with 1-click Multi-Chart Wall"
           style={{
             background: scan === ATR_SCAN ? `${ATR_ACCENT}20` : "transparent",
             border: `1px solid ${scan === ATR_SCAN ? ATR_ACCENT : A.border}`,
@@ -1602,7 +1608,7 @@ function ScannerPanel({
         >
           <span>👑 ATR Alpha</span>
           <span style={{ color: scan === ATR_SCAN ? ATR_ACCENT : A.textMuted, fontFamily: MONO, fontSize: 10.5, fontWeight: 500 }}>
-            {atrLive.counts.alphas}
+            {atrLive.counts.bluedot}
           </span>
         </button>
       </div>

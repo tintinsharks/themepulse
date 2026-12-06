@@ -55,6 +55,7 @@ import {
   isRowPullback50,
 } from "./gotoAnalysis.js";
 import { buildConfluenceScan } from "./confluenceMath.js";
+import { buildAtrAlphaUniverse, getBlueDotInfo } from "./atrStrengthMath.js";
 import BreakoutFollowThroughCard from "./BreakoutFollowThroughCard.jsx";
 import SignalAttributionCard from "./SignalAttributionCard.jsx";
 import WhyScoredPopover from "./WhyScoredPopover.jsx";
@@ -208,7 +209,7 @@ function matchesPreset(cur, target) {
 const CAT_TABS = [
   ["bo", "🔥", "Breakouts", "#fbbf24", "Any of the 4 breakouts: Zanger, Stockbee 4%, Stockbee $, Qullamaggie"],
   ["zanger", "⚡", "All Movers", "#4ade80", "Any breakout OR ZVR ≥ 1.5x volume surge with strong close"],
-  ["rsl", "🔵", "RS Leading", "#38bdf8", "RS line at a new 52-week high on a green close while basing 5–15% off highs"],
+  ["rsl", "🔵", "RS 🔵 Leaders", "#38bdf8", "RS 🔵 Group Leaders (RS ≥90, #1–#3 ATR Alpha, ≤2 ATR↓Hi) inside strong groups with ≥60% >50d & ≥2 🔵 peers (plus RS leading price)"],
   ["leaders", "⭐", "Core Leaders", "#f59e0b", "RS 90+ Tier Leaders in Leading theme layers"],
   ["all", "📋", "All Stocks", "#94a3b8", "Every stock matching the selected Base filter (including quiet consolidations)"],
   ["ext", "🌙", "Pre/Postmarket", "#c084fc", "Pre-market & after-hours movers with earnings flags and catalysts"],
@@ -937,6 +938,14 @@ export default function ZangerBriefSection({
     return m;
   }, [confluenceScan.rows]);
 
+  // Focused RS 🔵 × Group Leaders set (same Tier-1 engine as ATR Alpha Studio):
+  // RS 🔵 Group Alphas (#1–#3, RS ≥90, ≤2 ATR↓Hi) inside strong groups with ≥60% >50d & ≥2 🔵 peers.
+  const atrBlueDotSet = useMemo(() => {
+    if (!stockMap || !Object.keys(stockMap).length) return new Set();
+    const uni = buildAtrAlphaUniverse({ stockMap, layers, tickerLayer, lookback: "12m" });
+    return new Set(uni.bluedot.map((r) => r.t));
+  }, [stockMap, layers, tickerLayer]);
+
   // On-demand 30m OHLC scan: only fetches 30m bars when ORH or 30m is explicitly toggled ON
   // (up to 120 filtered stocks — 100% of the Go-To pool — with zero background fetch overhead).
   const pivot30Scan = useMemo(() => {
@@ -949,7 +958,7 @@ export default function ZangerBriefSection({
       if (baseFilter === "adr5liq" && !r.inAdr5Liq) return false;
       if (catTab === "bo" && !r.isBreakout) return false;
       if (catTab === "zanger" && !r.qualifiesZanger) return false;
-      if (catTab === "rsl" && !r.rsl) return false;
+      if (catTab === "rsl" && !(r.rsl || atrBlueDotSet.has(r.ticker))) return false;
       if (catTab === "leaders" && !(r.tier === "lead" && r.layerStatus === "lead")) return false;
       if (boFilter && !(r.breakoutTypes || []).includes(boFilter)) return false;
       if (only9M) {
@@ -1000,6 +1009,7 @@ export default function ZangerBriefSection({
     };
   }, [
     catTab,
+    atrBlueDotSet,
     baseFilter,
     boFilter,
     only9M,
@@ -1337,10 +1347,11 @@ export default function ZangerBriefSection({
 
   const movers = liveComputed ? liveComputed.movers : (snap?.zangerMovers || []);
   const universePool = liveComputed ? liveComputed.allScored : [...(snap?.zangerMovers || []), ...(snap?.onDeckRsl || [])];
+  const isRowBlueDot = (r) => Boolean(r?.rsl) || atrBlueDotSet.has(r?.ticker);
   const matchesTab = (r) => {
     if (catTab === "bo") return Boolean(r.isBreakout);
     if (catTab === "zanger") return Boolean(r.qualifiesZanger);
-    if (catTab === "rsl") return Boolean(r.rsl);
+    if (catTab === "rsl") return isRowBlueDot(r);
     if (catTab === "leaders") return r.tier === "lead" && r.layerStatus === "lead";
     return true;
   };
@@ -1360,7 +1371,7 @@ export default function ZangerBriefSection({
     zanger: liveComputed
       ? allPool.filter((r) => r.qualifiesZanger).length
       : (snap?.zangerMovers || []).length,
-    rsl: allPool.filter((r) => r.rsl).length,
+    rsl: allPool.filter(isRowBlueDot).length,
     leaders: allPool.filter((r) => r.tier === "lead" && r.layerStatus === "lead").length,
     all: allPool.length,
     ext: extMeta.count,
@@ -1472,7 +1483,7 @@ export default function ZangerBriefSection({
   const tabBaseRows = allPool.filter((r) => {
     if (catTab === "bo" && !r.isBreakout) return false;
     if (catTab === "zanger" && !r.qualifiesZanger) return false;
-    if (catTab === "rsl" && !r.rsl) return false;
+    if (catTab === "rsl" && !isRowBlueDot(r)) return false;
     if (catTab === "leaders" && !(r.tier === "lead" && r.layerStatus === "lead")) return false;
     if (boFilter && !(r.breakoutTypes || []).includes(boFilter)) return false;
     return true;
@@ -3247,7 +3258,7 @@ export default function ZangerBriefSection({
                           </span>
                         )}
                         <TierMark t={m.ticker} />
-                        <RslDot tip={m.rslTip} A={A} />
+                        <RslDot tip={m.rslTip || getBlueDotInfo(stockMap?.[m.ticker]).tip} A={A} />
                         {m.inAdr5Liq && (
                           <span
                             title="💧 ADR 5%+ Liquid — Mkt cap > $100M · ADR > 5% · 10D vol > 500K · > 200d SMA · 1W $vol > $300M"
