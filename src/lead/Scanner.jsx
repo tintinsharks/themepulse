@@ -244,6 +244,9 @@ function ScannerPanel({
   const [noHealth, setNoHealth] = useState(() => {
     try { return (localStorage.getItem("tp-no-health") ?? localStorage.getItem("tp-no-bio")) === "1"; } catch { return false; }
   });
+  const [hideFlagged, setHideFlagged] = useState(() => {
+    try { return localStorage.getItem("tp-scan-hide-flagged") === "1"; } catch { return false; }
+  });
 
   // 30m Pivot tab state
   const [pivotUniverse, setPivotUniverse] = useState(() => {
@@ -374,6 +377,14 @@ function ScannerPanel({
     return () => window.removeEventListener("tp-no-health", onSync);
   }, []);
 
+  const toggleHideFlagged = () => {
+    setHideFlagged((prev) => {
+      const next = !prev;
+      try { localStorage.setItem("tp-scan-hide-flagged", next ? "1" : "0"); } catch { /* ignore */ }
+      return next;
+    });
+  };
+
   const pick = (k) => {
     setScan(k);
     setSort(defaultSortFor(k));
@@ -382,9 +393,20 @@ function ScannerPanel({
 
   const profiles = useRvolProfiles();
   const flags = useFlags();
+  const flaggedSet = useMemo(() => {
+    const set = new Set();
+    for (const [t, v] of Object.entries(flags || {})) {
+      if (v?.c) {
+        const sym = normTicker(t);
+        if (sym) set.add(sym);
+      }
+    }
+    return set;
+  }, [flags]);
 
   const passesFilters = useCallback((s) => {
     if (!s?.ticker) return false;
+    if (hideFlagged && flaggedSet.has(normTicker(s.ticker))) return false;
     const L = tickerLayer?.[s.ticker];
     if (noHealth && isHealthcareItem({
       theme: L?.theme,
@@ -398,7 +420,7 @@ function ScannerPanel({
       if (adr < minAdr) return false;
     }
     return true;
-  }, [tickerLayer, noHealth, minAdr]);
+  }, [tickerLayer, noHealth, minAdr, hideFlagged, flaggedSet]);
 
   // User universe (Portfolio + Watchlist + Flagged)
   const { userTickers, pfSet, wlSet } = useMemo(() => {
@@ -443,6 +465,7 @@ function ScannerPanel({
 
   const normQuery = searchQuery.trim().toLowerCase();
   const matchesSearchAndLayer = useCallback((t, rowLayer = "") => {
+    if (hideFlagged && flaggedSet.has(normTicker(t))) return false;
     const L = tickerLayer?.[t];
     const s = stockMap?.[t];
     if (layerFilter) {
@@ -458,7 +481,7 @@ function ScannerPanel({
       if (!hay.includes(normQuery)) return false;
     }
     return true;
-  }, [tickerLayer, stockMap, layerFilter, normQuery]);
+  }, [tickerLayer, stockMap, layerFilter, normQuery, hideFlagged, flaggedSet]);
 
   const spyChg = indexQuotes?.SPY?.change ?? stockMap?.SPY?.change_pct ?? null;
   const qqqChg = indexQuotes?.QQQ?.change ?? stockMap?.QQQ?.change_pct ?? null;
@@ -1247,6 +1270,31 @@ function ScannerPanel({
     return out;
   }, [scan, atrLive, atrMode, stockMap, passesFilters, matchesSearchAndLayer, sort]);
 
+  const confluenceCounts = useMemo(() => {
+    const keep = (r) => passesFilters(r.stock || stockMap?.[r.t]);
+    const rowsF = (confluenceLive.rows || []).filter(keep);
+    return {
+      ...confluenceLive.counts,
+      apex: rowsF.filter((r) => r.conviction === "APEX").length,
+      dual: rowsF.filter((r) => r.isDualConfluence).length,
+      high: rowsF.filter((r) => r.conviction === "APEX" || r.conviction === "HIGH").length,
+      breakout: rowsF.filter((r) => r.hasActiveBreakout).length,
+      coiled: rowsF.filter((r) => r.isCoiled).length,
+      all: rowsF.length,
+    };
+  }, [confluenceLive.rows, confluenceLive.counts, stockMap, passesFilters]);
+
+  const atrCounts = useMemo(() => {
+    const cnt = (arr) => (arr || []).filter((r) => passesFilters(r.stock || stockMap?.[r.t])).length;
+    return {
+      bluedot: cnt(atrLive.bluedot),
+      alphas: cnt(atrLive.alphas),
+      power: cnt(atrLive.power),
+      weak: cnt(atrLive.weak),
+      all: cnt(atrLive.all),
+    };
+  }, [atrLive, stockMap, passesFilters]);
+
   const copyTickers = useMemo(
     () => (
       scan === PIVOT30_SCAN
@@ -1584,7 +1632,7 @@ function ScannerPanel({
         >
           <span>⚡ Confluence</span>
           <span style={{ color: scan === CONFLUENCE_SCAN ? CONFLUENCE_ACCENT : A.textMuted, fontFamily: MONO, fontSize: 10.5, fontWeight: 500 }}>
-            {confluenceLive.counts.apex ? `${confluenceLive.counts.apex}★·${confluenceLive.counts.dual}` : confluenceLive.counts.dual}
+            {confluenceCounts.apex ? `${confluenceCounts.apex}★·${confluenceCounts.dual}` : confluenceCounts.dual}
           </span>
         </button>
         <button
@@ -1608,7 +1656,7 @@ function ScannerPanel({
         >
           <span>👑 ATR Alpha</span>
           <span style={{ color: scan === ATR_SCAN ? ATR_ACCENT : A.textMuted, fontFamily: MONO, fontSize: 10.5, fontWeight: 500 }}>
-            {atrLive.counts.bluedot}
+            {atrCounts.bluedot}
           </span>
         </button>
       </div>
@@ -1760,6 +1808,24 @@ function ScannerPanel({
             }}
           >
             No Health
+          </button>
+          <button
+            type="button"
+            onClick={toggleHideFlagged}
+            title={`Hide all flagged tickers (${flaggedSet.size} currently flagged) across every Scanner tab so you only review unflagged names`}
+            style={{
+              background: hideFlagged ? "rgba(245,158,11,0.18)" : "transparent",
+              border: `1px solid ${hideFlagged ? "#f59e0b" : A.border}`,
+              color: hideFlagged ? "#f59e0b" : A.textDim,
+              borderRadius: 6,
+              padding: "2px 8px",
+              fontSize: 11,
+              fontWeight: hideFlagged ? 700 : 600,
+              cursor: "pointer",
+              whiteSpace: "nowrap",
+            }}
+          >
+            ⚑ Hide Flagged{flaggedSet.size > 0 ? ` (${flaggedSet.size})` : ""}
           </button>
           <AdrFilter A={A} value={minAdr} onChange={setMinAdr} />
         </div>
@@ -2606,7 +2672,7 @@ function ScannerPanel({
           A={A}
           mode={confluenceMode}
           onMode={switchConfluenceMode}
-          counts={confluenceLive.counts}
+          counts={confluenceCounts}
           rows={confluenceDisplayRows}
           clusters={confluenceLive.clusters}
           activeCluster={confluenceCluster}
@@ -2629,7 +2695,7 @@ function ScannerPanel({
           onMode={switchAtrMode}
           lookback={atrLb}
           onLookback={setAtrLb}
-          counts={atrLive.counts}
+          counts={atrCounts}
           rows={atrDisplayRows}
           sort={sort}
           onSort={(k) => setSort((p) => ({ k, d: p.k === k ? -p.d : (k === "t" || k === "layer" || k === "theme" || k === "groupRank" || k === "atrBelowHigh" ? 1 : -1) }))}
