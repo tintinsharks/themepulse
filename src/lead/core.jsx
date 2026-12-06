@@ -13,6 +13,8 @@ import {
   summarizeFlagCounts,
 } from "./cockpitFlagsMath.js";
 import { resolveGroupScoreOpts } from "./oneilMath.js";
+import { ATR_LOOKBACKS, rankGroupAtrStrength } from "./atrStrengthMath.js";
+import GroupAtrWall from "./GroupAtrWall.jsx";
 
 import {
   LEAD,
@@ -2493,18 +2495,102 @@ export function EarningsBadge({ s, badge: badgeIn = null, paper = false, style }
 // Every stock in one layer, shown in the Stocks box when a layer row is
 // clicked. Same columns as the Scanner plus vs-50d; ★ = fastest EPS grower.
 export function LayerMembers({ A, layer, tickers, stockMap, onTicker, chartTicker, keep, maxHeight = 560, onClose }) {
-  const [sort, setSort] = useState({ k: "thrust", d: -1 });
+  const [sort, setSort] = useState({ k: "atrAboveLow", d: -1 });
+  const [viewMode, setViewMode] = useState("table"); // "table" | "wall"
+  const [atrLb, setAtrLb] = useState("3m"); // "1m" | "3m" | "6m" | "12m"
+  const [ohlcMap, setOhlcMap] = useState(() => new Map());
+  const [ohlcLoading, setOhlcLoading] = useState(false);
+
   const list = useMemo(() => tickers.filter((t) => stockMap[t] && (!keep || keep(t))), [tickers, stockMap, keep]);
   const { quotes, at } = useScanQuotes(list, true);
   const profiles = useRvolProfiles();
+
+  // Hydrate daily OHLC via shared LRU ohlcStore for exact Wilder ATR(14) & 1M/3M/6M/12M lows
+  const listKey = useMemo(() => list.slice(0, 48).join(","), [list]);
+  useEffect(() => {
+    const syms = listKey ? listKey.split(",").filter(Boolean) : [];
+    if (!syms.length) return undefined;
+    // Seed immediately from any cached daily bars in ohlcStore
+    const seeded = new Map();
+    for (const tk of syms) {
+      const cached = ohlcStore.getCached(tk, "1d");
+      if (Array.isArray(cached) && cached.length) seeded.set(tk, cached);
+    }
+    setOhlcMap(seeded);
+
+    // Fetch missing daily bars on-demand (when Chart Wall is open or user selects 1M/3M/6M or sorts by ATR)
+    const shouldFetch = viewMode === "wall" || atrLb !== "12m" || sort.k === "atrAboveLow";
+    if (!shouldFetch) return undefined;
+
+    const ac = new AbortController();
+    let alive = true;
+    setOhlcLoading(true);
+    ohlcStore
+      .fetchBatch(syms, "1d", {
+        chunkSize: 24,
+        concurrency: 2,
+        signal: ac.signal,
+        onChunk: (patch) => {
+          if (!alive || !patch) return;
+          setOhlcMap((prev) => {
+            const next = new Map(prev);
+            for (const [tk, bars] of Object.entries(patch)) {
+              if (Array.isArray(bars) && bars.length) next.set(tk, bars);
+            }
+            return next;
+          });
+        },
+      })
+      .then((all) => {
+        if (!alive || !all) return;
+        setOhlcMap((prev) => {
+          const next = new Map(prev);
+          for (const [tk, bars] of Object.entries(all)) {
+            if (Array.isArray(bars) && bars.length) next.set(tk, bars);
+          }
+          return next;
+        });
+      })
+      .catch(() => { /* aborted or offline — falls back seamlessly to stock ATR proxy */ })
+      .finally(() => {
+        if (alive) setOhlcLoading(false);
+      });
+
+    return () => {
+      alive = false;
+      ac.abort();
+    };
+  }, [listKey, viewMode, atrLb, sort.k]);
+
+  const rankedAtr = useMemo(
+    () => rankGroupAtrStrength(list, { stockMap, quotes, ohlcMap, lookback: atrLb }),
+    [list, stockMap, quotes, ohlcMap, atrLb]
+  );
+
+  const atrByTicker = useMemo(() => {
+    const m = new Map();
+    for (const r of rankedAtr.rows) m.set(r.t, r);
+    return m;
+  }, [rankedAtr.rows]);
+
   const rows = useMemo(() => {
     const topEps = Math.max(-1, ...list.map((t) => stockMap[t]?.eps_rating ?? -1));
     const out = list.map((t) => {
       const s = stockMap[t], q = quotes.get(t);
       const zvr = zvrFor(s, q, profiles) ?? (s.rel_volume > 0 ? +s.rel_volume.toFixed(2) : null);
       const chg = q?.change ?? s.change_pct ?? null;
+      const ar = atrByTicker.get(t) || null;
       return {
         t, zvr, chg, thrust: stockThrust(chg, zvr, s.adr20 ?? s.adr_pct),
+        atrAboveLow: ar?.atrAboveLow ?? null,
+        atrBelowHigh: ar?.atrBelowHigh ?? null,
+        atrRole: ar?.role ?? null,
+        atrRank: ar?.groupRank ?? null,
+        atrDeltaMed: ar?.deltaVsMed ?? null,
+        atrProxy: Boolean(ar?.isProxy),
+        atrTip: ar
+          ? `${ar.atrAboveLow.toFixed(2)} ATR above ${atrLb.toUpperCase()} low ($${ar.low?.toFixed(2) ?? "—"}) · ${ar.atrBelowHigh != null ? `-${ar.atrBelowHigh.toFixed(1)} ATR below high · ` : ""}${ar.groupRank != null ? `#${ar.groupRank}/${ar.groupSize} in group` : "PINNED / low-ADR"} (${ar.deltaVsMed != null ? `${ar.deltaVsMed >= 0 ? "+" : ""}${ar.deltaVsMed.toFixed(1)} vs med` : "—"}) · ${ar.role}`
+          : "",
         r1w: s.return_1w, r1m: s.return_1m, r3m: s.return_3m,
         adr: s.adr20 ?? s.adr_pct, s50: s.sma50_pct, off: s.off_52w_high ?? s.pct_from_high,
         rs: s.rs_rank, eps: s.eps_rating ?? null, epsTip: s.eps_tip, epsAcc: s.eps_accel,
@@ -2520,7 +2606,8 @@ export function LayerMembers({ A, layer, tickers, stockMap, onTicker, chartTicke
       return (a - b) * d || x.t.localeCompare(y.t);
     });
     return out;
-  }, [list, quotes, profiles, sort, stockMap]);
+  }, [list, quotes, profiles, sort, stockMap, atrByTicker, atrLb]);
+
   const col = (k, label, title) => (
     <th key={k} style={{ ...th(A, "right"), cursor: "pointer", userSelect: "none", color: sort.k === k ? A.text : A.textMuted }} title={title}
       onClick={() => setSort((p) => ({ k, d: p.k === k ? -p.d : -1 }))}>{label}{sort.k === k ? (sort.d < 0 ? " ▼" : " ▲") : ""}</th>
@@ -2528,71 +2615,144 @@ export function LayerMembers({ A, layer, tickers, stockMap, onTicker, chartTicke
   const pct = (v, dg = 1) => (v == null ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(dg)}%`);
   const pc = (v) => (v == null ? A.textMuted : v >= 0 ? A.green : A.red);
   const b = layer.stats;
+  const pillStyle = (active, color) => ({
+    background: active ? `${color}20` : "transparent",
+    border: `1px solid ${active ? color : A.border}`,
+    color: active ? color : A.textMuted,
+    borderRadius: 5,
+    padding: "1.5px 6px",
+    fontSize: 9.5,
+    fontWeight: active ? 800 : 600,
+    fontFamily: MONO,
+    cursor: "pointer",
+  });
+
   return (
     <div>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, fontSize: 10, color: A.textMuted, marginBottom: 6 }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 6, fontSize: 10, color: A.textMuted, marginBottom: 6 }}>
         <div>
           <span style={{ color: statusColor(layer.st, A), fontWeight: 700 }}>{STATUS[layer.st].label}</span> · rank {layer.now}{b?.rsMed != null && <> · typical member RS {b.rsMed}</>}
           {" "}(<Delta v={layer.now - layer.w1} A={A} /> 1w, <Delta v={layer.now - layer.m1} A={A} /> 1m) · {layer.theme}
+          {rankedAtr.summary.median != null && (
+            <> · <span style={{ color: A.text }}>Med {rankedAtr.summary.median.toFixed(1)} ATR↑</span></>
+          )}
           {at && <> · live {at.toLocaleTimeString()}</>}
-          {" "}· ★ fastest EPS grower · ↑/↓ to step through
         </div>
-        {onClose && (
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 4, flexWrap: "wrap" }}>
+          <span style={{ fontSize: 9, fontFamily: MONO, color: A.textMuted }}>ATR↑LOW</span>
+          {ATR_LOOKBACKS.map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              onClick={(e) => { e.stopPropagation(); setAtrLb(id); }}
+              style={pillStyle(atrLb === id, A.green)}
+            >
+              {label}
+            </button>
+          ))}
+          <span style={{ color: A.border, margin: "0 1px" }}>|</span>
           <button
             type="button"
-            onClick={(e) => { e.stopPropagation(); onClose(); }}
-            title="Collapse layer"
-            style={{ background: "transparent", border: `1px solid ${A.border}`, color: A.textMuted, borderRadius: 6, padding: "2px 7px", fontSize: 10, cursor: "pointer", flexShrink: 0, transition: "border-color 140ms ease, color 140ms ease" }}
+            onClick={(e) => { e.stopPropagation(); setViewMode("table"); }}
+            style={pillStyle(viewMode === "table", A.cyan || "#38bdf8")}
           >
-            ✕
+            Table
           </button>
-        )}
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); setViewMode("wall"); }}
+            title="Open interactive Multi-Chart Group ATR Wall (candlesticks, EMA20/SMA50, support/resistance bands, Leader vs Weak ranking)"
+            style={pillStyle(viewMode === "wall", A.green)}
+          >
+            📊 Chart Wall
+          </button>
+          {onClose && (
+            <button
+              type="button"
+              onClick={(e) => { e.stopPropagation(); onClose(); }}
+              title="Collapse layer"
+              style={{ background: "transparent", border: `1px solid ${A.border}`, color: A.textMuted, borderRadius: 6, padding: "2px 7px", fontSize: 10, cursor: "pointer", flexShrink: 0, transition: "border-color 140ms ease, color 140ms ease" }}
+            >
+              ✕
+            </button>
+          )}
+        </div>
       </div>
-      <div style={{ overflowX: "auto", maxHeight, overflowY: "auto" }}>
-        <table style={{ width: "100%", borderCollapse: "collapse" }}>
-          <thead style={{ position: "sticky", top: 0, background: A.bg, zIndex: 1 }}>
-            <tr>
-              <th style={th(A)}>Ticker</th>
-              {col("zvr", "ZVR", "Zanger Volume Ratio vs 10-day intraday volume profile (falls back to EOD relative volume)")}{col("chg", "Chg")}{col("thrust", "Thrust", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
-              {col("r1w", "1W")}{col("r1m", "1M")}{col("r3m", "3M")}
-              {col("adr", "ADR")}{col("s50", "vs 50d")}{col("off", "Off high")}{col("rs", "RS")}{col("eps", "EPS", EPS_TIP)}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => {
-              const on = chartTicker === r.t;
-              return (
-              <tr
-                key={r.t}
-                data-nav={r.t}
-                className={on ? "tp-click-row tp-row-active" : "tp-click-row"}
-                onClick={() => onTicker(r.t)}
-                style={{
-                  cursor: "pointer",
-                  background: on ? A.bgHover : "transparent",
-                  boxShadow: on ? `inset 2px 0 0 ${A.green}` : "none",
-                }}
-              >
-                <td style={td(A)}><FlagButton t={r.t} A={A} /><span style={{ color: A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span><TierMark t={r.t} />
-                  {r.top && <span title="Fastest EPS grower in this layer" style={{ color: A.green, marginLeft: 4 }}>★</span>}
-                  {r.nh && <span title="Closed at a 20-session high" style={{ color: A.cyan, marginLeft: 4, fontSize: 10, fontFamily: MONO }}>NH</span>}</td>
-                <td style={{ ...td(A, "right"), color: r.zvr == null ? A.textMuted : r.zvr >= 2.0 ? "#fbbf24" : r.zvr >= 1.5 ? A.green : A.textDim, fontWeight: (r.zvr ?? 0) >= 1.5 ? 700 : 400, fontFamily: MONO }}>{r.zvr != null ? `${r.zvr.toFixed(2)}×` : "—"}</td>
-                <td style={{ ...td(A, "right"), color: pc(r.chg), fontWeight: 700 }}>{pct(r.chg, 2)}</td>
-                <td style={{ ...td(A, "right"), color: r.thrust == null ? A.textMuted : r.thrust > 0 ? A.green : r.thrust < 0 ? A.red : A.textMuted, fontWeight: r.thrust != null && Math.abs(r.thrust) >= 1.5 ? 700 : 500, fontFamily: MONO }}>{r.thrust != null ? `${r.thrust > 0 ? "+" : ""}${r.thrust.toFixed(1)}` : "—"}</td>
-                <td style={{ ...td(A, "right"), color: pc(r.r1w) }}>{pct(r.r1w)}</td>
-                <td style={{ ...td(A, "right"), color: pc(r.r1m) }}>{pct(r.r1m)}</td>
-                <td style={{ ...td(A, "right"), color: pc(r.r3m) }}>{pct(r.r3m)}</td>
-                <td style={td(A, "right")}>{r.adr == null ? "—" : `${r.adr.toFixed(1)}%`}</td>
-                <td style={{ ...td(A, "right"), color: pc(r.s50) }}>{pct(r.s50)}</td>
-                <td style={td(A, "right")}>{pct(r.off)}</td>
-                <td style={{ ...td(A, "right"), color: r.rs >= 90 ? A.green : r.rs >= 70 ? A.yellow : r.rs != null ? A.red : A.textMuted, fontWeight: 700 }}>{r.rs ?? "—"}</td>
-                <td title={r.epsTip || ""} style={{ ...td(A, "right"), color: r.eps >= 80 ? A.green : r.eps >= 50 ? A.yellow : r.eps != null ? A.red : A.textMuted }}>{r.eps ?? "—"}{r.epsAcc ? <span style={{ color: A.green, fontSize: 9.5 }}>▲</span> : null}</td>
+
+      {viewMode === "wall" ? (
+        <div style={{ maxHeight: Math.max(maxHeight, 680), overflowY: "auto", paddingRight: 2 }}>
+          <GroupAtrWall
+            A={A}
+            title={`${layer.theme} · ${layer.name}`}
+            ranked={rankedAtr}
+            lookback={atrLb}
+            onLookback={setAtrLb}
+            loading={ohlcLoading}
+            chartTicker={chartTicker}
+            onTicker={onTicker}
+          />
+        </div>
+      ) : (
+        <div style={{ overflowX: "auto", maxHeight, overflowY: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse" }}>
+            <thead style={{ position: "sticky", top: 0, background: A.bg, zIndex: 1 }}>
+              <tr>
+                <th style={th(A)}>Ticker</th>
+                {col("atrAboveLow", `ATR↑${atrLb.toUpperCase()}`, `Wilder ATR(14) multiples above ${atrLb.toUpperCase()} low — normalizes volatility to separate Group Alpha (👑) from Weak peers`)}
+                {col("zvr", "ZVR", "Zanger Volume Ratio vs 10-day intraday volume profile (falls back to EOD relative volume)")}{col("chg", "Chg")}{col("thrust", "Thrust", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
+                {col("r1w", "1W")}{col("r1m", "1M")}{col("r3m", "3M")}
+                {col("adr", "ADR")}{col("s50", "vs 50d")}{col("off", "Off high")}{col("rs", "RS")}{col("eps", "EPS", EPS_TIP)}
               </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {rows.map((r) => {
+                const on = chartTicker === r.t;
+                const atrCol = r.atrRole === "ALPHA" ? A.green : r.atrRole === "WEAK" ? A.red : (r.atrAboveLow ?? 0) >= 4 ? (A.cyan || "#38bdf8") : A.text;
+                return (
+                <tr
+                  key={r.t}
+                  data-nav={r.t}
+                  className={on ? "tp-click-row tp-row-active" : "tp-click-row"}
+                  onClick={() => onTicker(r.t)}
+                  style={{
+                    cursor: "pointer",
+                    background: on ? A.bgHover : "transparent",
+                    boxShadow: on ? `inset 2px 0 0 ${A.green}` : "none",
+                  }}
+                >
+                  <td style={td(A)}>
+                    <FlagButton t={r.t} A={A} />
+                    <span style={{ color: A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span>
+                    <TierMark t={r.t} />
+                    {r.atrRole === "ALPHA" && <span title={`Group Alpha (#${r.atrRank} ATR↑Low)`} style={{ marginLeft: 4, fontSize: 10 }}>👑</span>}
+                    {r.atrRole === "WEAK" && <span title={`Weak peer (#${r.atrRank} ATR↑Low — lagging group)`} style={{ marginLeft: 4, fontSize: 9, fontWeight: 800, fontFamily: MONO, color: A.red, background: `${A.red}18`, border: `1px solid ${A.red}44`, borderRadius: 3, padding: "0 3px" }}>WEAK</span>}
+                    {r.top && <span title="Fastest EPS grower in this layer" style={{ color: A.green, marginLeft: 4 }}>★</span>}
+                    {r.nh && <span title="Closed at a 20-session high" style={{ color: A.cyan, marginLeft: 4, fontSize: 10, fontFamily: MONO }}>NH</span>}
+                  </td>
+                  <td
+                    title={r.atrTip}
+                    style={{ ...td(A, "right"), color: atrCol, fontWeight: r.atrRole === "ALPHA" || r.atrRole === "WEAK" ? 800 : 600, fontFamily: MONO, whiteSpace: "nowrap" }}
+                  >
+                    {r.atrAboveLow != null ? `${r.atrAboveLow.toFixed(2)}${r.atrProxy ? "~" : ""}` : "—"}
+                  </td>
+                  <td style={{ ...td(A, "right"), color: r.zvr == null ? A.textMuted : r.zvr >= 2.0 ? "#fbbf24" : r.zvr >= 1.5 ? A.green : A.textDim, fontWeight: (r.zvr ?? 0) >= 1.5 ? 700 : 400, fontFamily: MONO }}>{r.zvr != null ? `${r.zvr.toFixed(2)}×` : "—"}</td>
+                  <td style={{ ...td(A, "right"), color: pc(r.chg), fontWeight: 700 }}>{pct(r.chg, 2)}</td>
+                  <td style={{ ...td(A, "right"), color: r.thrust == null ? A.textMuted : r.thrust > 0 ? A.green : r.thrust < 0 ? A.red : A.textMuted, fontWeight: r.thrust != null && Math.abs(r.thrust) >= 1.5 ? 700 : 500, fontFamily: MONO }}>{r.thrust != null ? `${r.thrust > 0 ? "+" : ""}${r.thrust.toFixed(1)}` : "—"}</td>
+                  <td style={{ ...td(A, "right"), color: pc(r.r1w) }}>{pct(r.r1w)}</td>
+                  <td style={{ ...td(A, "right"), color: pc(r.r1m) }}>{pct(r.r1m)}</td>
+                  <td style={{ ...td(A, "right"), color: pc(r.r3m) }}>{pct(r.r3m)}</td>
+                  <td style={td(A, "right")}>{r.adr == null ? "—" : `${r.adr.toFixed(1)}%`}</td>
+                  <td style={{ ...td(A, "right"), color: pc(r.s50) }}>{pct(r.s50)}</td>
+                  <td style={td(A, "right")}>{pct(r.off)}</td>
+                  <td style={{ ...td(A, "right"), color: r.rs >= 90 ? A.green : r.rs >= 70 ? A.yellow : r.rs != null ? A.red : A.textMuted, fontWeight: 700 }}>{r.rs ?? "—"}</td>
+                  <td title={r.epsTip || ""} style={{ ...td(A, "right"), color: r.eps >= 80 ? A.green : r.eps >= 50 ? A.yellow : r.eps != null ? A.red : A.textMuted }}>{r.eps ?? "—"}{r.epsAcc ? <span style={{ color: A.green, fontSize: 9.5 }}>▲</span> : null}</td>
+                </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   );
 }

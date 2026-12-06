@@ -26,6 +26,7 @@ import {
   isRowPullback50,
 } from "./gotoAnalysis.js";
 import { resolveGroupScoreOpts } from "./oneilMath.js";
+import { buildAtrAlphaUniverse } from "./atrStrengthMath.js";
 
 export const CONFLUENCE_MODES = [
   ["dual", "Dual Engine", "Both Theme/Layer Tail-Wind AND Breakout/Setup Engine firing simultaneously"],
@@ -160,6 +161,11 @@ export function buildConfluenceScan({
     }
   }
 
+  // 3b. Compute within-group volatility-normalized ATR Alpha vs Weak rankings (12M exact from lo52_lvl + adr20)
+  const atrByTicker = new Map();
+  const atrUniv = buildAtrAlphaUniverse({ stockMap, layers, tickerLayer, quotes, lookback: "12m", opts: { minDollarVol: 0, minPrice: 0 } });
+  for (const ar of atrUniv.all) atrByTicker.set(ar.t, ar);
+
   // 4. Score every candidate across Pillar A (Theme & Layer Tail-Wind) and Pillar B (Breakout & Setup Engine).
   const rows = [];
   let rolloverExcluded = 0;
@@ -264,6 +270,29 @@ export function buildConfluenceScan({
         pts: 8,
         tone: "cyan",
         tip: `Group clustering: ${countLbl} firing active setups/breakouts`,
+      });
+    }
+
+    const atrInfo = atrByTicker.get(r.ticker) || null;
+    if (atrInfo && atrInfo.role === "ALPHA" && atrInfo.groupRank <= 2 && atrInfo.groupSize >= 3) {
+      tailwindPts += 4;
+      signals.push({
+        id: "ATR_ALPHA",
+        group: "tailwind",
+        label: `👑 #${atrInfo.groupRank} ATR`,
+        pts: 4,
+        tone: "green",
+        tip: `Group ATR Alpha: #${atrInfo.groupRank}/${atrInfo.groupSize} in group (${atrInfo.atrAboveLow.toFixed(1)} ATR above low, ${atrInfo.deltaVsMed >= 0 ? "+" : ""}${atrInfo.deltaVsMed?.toFixed(1)} vs med)`,
+      });
+    } else if (atrInfo && atrInfo.role === "WEAK" && atrInfo.groupSize >= 4) {
+      tailwindPts -= 6;
+      signals.push({
+        id: "ATR_WEAK",
+        group: "tailwind",
+        label: `↓ WEAK`,
+        pts: -6,
+        tone: "red",
+        tip: `Group ATR Weak Peer: #${atrInfo.groupRank}/${atrInfo.groupSize} in group (${atrInfo.atrAboveLow.toFixed(1)} ATR above low, ${atrInfo.deltaVsMed?.toFixed(1)} vs med)`,
       });
     }
 

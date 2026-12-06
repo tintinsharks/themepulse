@@ -61,6 +61,11 @@ import {
   filterConfluenceMode,
 } from "./confluenceMath.js";
 import ConfluenceScannerView from "./ConfluenceScannerView.jsx";
+import {
+  ATR_SCAN_MODES,
+  buildAtrAlphaUniverse,
+} from "./atrStrengthMath.js";
+import AtrAlphaScannerView from "./AtrAlphaScannerView.jsx";
 
 // ── Scanner: Elite RS + 30m Pivot + EP/BGU + preset momentum & Stockbee scans
 const PIVOT30_SCAN = "pivot30";
@@ -100,7 +105,12 @@ const CONFLUENCE_ACCENT = "#10b981";
 const VALID_CONFLUENCE_MODES = new Set(CONFLUENCE_MODES.map(([k]) => k));
 const CONFLUENCE_MODE_NOTES = Object.fromEntries(CONFLUENCE_MODES.map(([k, , tip]) => [k, tip]));
 
-const VALID_SCANS = new Set([...ALL_SCANS.map(([k]) => k), PIVOT30_SCAN, EP_SCAN, INST13F_SCAN, ONEIL_SCAN, CONFLUENCE_SCAN]);
+const ATR_SCAN = "atralpha";
+const ATR_ACCENT = "#14b8a6";
+const VALID_ATR_MODES = new Set(ATR_SCAN_MODES.map(([k]) => k));
+const ATR_MODE_NOTES = Object.fromEntries(ATR_SCAN_MODES.map(([k, , tip]) => [k, tip]));
+
+const VALID_SCANS = new Set([...ALL_SCANS.map(([k]) => k), PIVOT30_SCAN, EP_SCAN, INST13F_SCAN, ONEIL_SCAN, CONFLUENCE_SCAN, ATR_SCAN]);
 const ELITE_IDS = new Set(ELITE_RS_SCANS.map(([k]) => k));
 
 function normTicker(x) {
@@ -110,6 +120,7 @@ function normTicker(x) {
 
 function defaultSortFor(k) {
   if (k === PIVOT30_SCAN || k === EP_SCAN || k === ONEIL_SCAN || k === CONFLUENCE_SCAN) return { k: "score", d: -1 };
+  if (k === ATR_SCAN) return { k: "atrAboveLow", d: -1 };
   if (k === INST13F_SCAN) return { k: "netPct", d: -1 };
   if (k === "s20") return { k: "ago", d: 1 };
   return { k: "gradeScore", d: -1 };
@@ -307,6 +318,21 @@ function ScannerPanel({
     setConfluenceCluster(null);
     try { localStorage.setItem("tp-confluence-mode", nextMode); } catch { /* ignore */ }
     setSort({ k: "score", d: -1 });
+  };
+
+  // ATR Alpha (Volatility-Normalized Group Leader vs Weak) tab state
+  const [atrMode, setAtrMode] = useState(() => {
+    try {
+      const saved = localStorage.getItem("tp-atr-mode");
+      if (VALID_ATR_MODES.has(saved)) return saved;
+    } catch { /* ignore */ }
+    return "alphas";
+  });
+  const [atrLb, setAtrLb] = useState("12m");
+  const switchAtrMode = (nextMode) => {
+    setAtrMode(nextMode);
+    try { localStorage.setItem("tp-atr-mode", nextMode); } catch { /* ignore */ }
+    setSort(nextMode === "weak" ? { k: "deltaVsMed", d: 1 } : { k: "atrAboveLow", d: -1 });
   };
 
   // Power filters (inside existing filter strip — zero extra rows)
@@ -685,12 +711,24 @@ function ScannerPanel({
     [stockMap, layers, tickerLayer, tiers, profiles, pipeline?.themes, confluenceOpts]
   );
 
+  const atrPre = useMemo(
+    () =>
+      buildAtrAlphaUniverse({
+        stockMap,
+        layers,
+        tickerLayer,
+        lookback: atrLb,
+      }),
+    [stockMap, layers, tickerLayer, atrLb]
+  );
+
   const live = useMemo(() => {
     if (scan === PIVOT30_SCAN) return pivotCandidates;
     if (scan === EP_SCAN) return epCandidates;
     if (scan === INST13F_SCAN) return inst13f.rows.slice(0, 80).map((r) => r.ticker);
     if (scan === ONEIL_SCAN) return (oneilPre[oneilMode]?.rows || []).slice(0, 80).map((r) => r.t);
     if (scan === CONFLUENCE_SCAN) return confluencePre.rows.slice(0, 80).map((r) => r.t);
+    if (scan === ATR_SCAN) return (atrPre[atrMode] || atrPre.alphas || []).slice(0, 80).map((r) => r.t);
     const set = new Set();
     for (const [t, h] of Object.entries(pre)) {
       if (h[scan]) { set.add(t); continue; }
@@ -716,7 +754,7 @@ function ScannerPanel({
       ) set.add(t);
     }
     return [...set];
-  }, [pre, scan, stockMap, pivotCandidates, epCandidates, inst13f.rows, oneilPre, oneilMode, confluencePre.rows]);
+  }, [pre, scan, stockMap, pivotCandidates, epCandidates, inst13f.rows, oneilPre, oneilMode, confluencePre.rows, atrPre, atrMode]);
 
   const { quotes, at } = useScanQuotes(live, true);
 
@@ -735,7 +773,7 @@ function ScannerPanel({
   }, [pre, quotes, stockMap, profiles, passesFilters]);
 
   const rows = useMemo(() => {
-    if (scan === PIVOT30_SCAN || scan === EP_SCAN || scan === INST13F_SCAN || scan === ONEIL_SCAN || scan === CONFLUENCE_SCAN) return [];
+    if (scan === PIVOT30_SCAN || scan === EP_SCAN || scan === INST13F_SCAN || scan === ONEIL_SCAN || scan === CONFLUENCE_SCAN || scan === ATR_SCAN) return [];
     const out = [];
     Object.values(stockMap || {}).forEach((s) => {
       if (!passesFilters(s)) return;
@@ -1166,6 +1204,43 @@ function ScannerPanel({
     return out;
   }, [scan, confluenceLive.rows, confluenceMode, confluenceCluster, stockMap, passesFilters, matchesSearchAndLayer, sort]);
 
+  const atrLive = useMemo(() => {
+    if (scan !== ATR_SCAN) return atrPre;
+    if (!quotes || quotes.size === 0) return atrPre;
+    return buildAtrAlphaUniverse({
+      stockMap,
+      layers,
+      tickerLayer,
+      quotes,
+      lookback: atrLb,
+    });
+  }, [scan, atrPre, quotes, stockMap, layers, tickerLayer, atrLb]);
+
+  const atrDisplayRows = useMemo(() => {
+    if (scan !== ATR_SCAN) return [];
+    const base = atrLive[atrMode] || atrLive.alphas || [];
+    const out = [];
+    for (const r of base) {
+      const s = r.stock || stockMap?.[r.t];
+      if (!passesFilters(s)) continue;
+      if (!matchesSearchAndLayer(r.t, `${r.theme} ${r.layer}`)) continue;
+      out.push(r);
+    }
+    const { k, d } = sort;
+    out.sort((a, b) => {
+      if (k === "t" || k === "layer" || k === "theme") {
+        return String(a[k] || "").localeCompare(String(b[k] || "")) * d || b.atrAboveLow - a.atrAboveLow || a.t.localeCompare(b.t);
+      }
+      const x = a[k];
+      const y = b[k];
+      if (x == null && y == null) return b.atrAboveLow - a.atrAboveLow || a.t.localeCompare(b.t);
+      if (x == null) return 1;
+      if (y == null) return -1;
+      return (x - y) * d || b.atrAboveLow - a.atrAboveLow || a.t.localeCompare(b.t);
+    });
+    return out;
+  }, [scan, atrLive, atrMode, stockMap, passesFilters, matchesSearchAndLayer, sort]);
+
   const copyTickers = useMemo(
     () => (
       scan === PIVOT30_SCAN
@@ -1178,9 +1253,11 @@ function ScannerPanel({
               ? oneilDisplayRows
               : scan === CONFLUENCE_SCAN
                 ? confluenceDisplayRows
-                : rows
+                : scan === ATR_SCAN
+                  ? atrDisplayRows
+                  : rows
     ).map((r) => r.t),
-    [scan, pivotDisplayRows, epDisplayRows, instDisplayRows, oneilDisplayRows, confluenceDisplayRows, rows]
+    [scan, pivotDisplayRows, epDisplayRows, instDisplayRows, oneilDisplayRows, confluenceDisplayRows, atrDisplayRows, rows]
   );
 
   const exportCsv = useCallback(() => {
@@ -1504,6 +1581,30 @@ function ScannerPanel({
             {confluenceLive.counts.apex ? `${confluenceLive.counts.apex}★·${confluenceLive.counts.dual}` : confluenceLive.counts.dual}
           </span>
         </button>
+        <button
+          key={ATR_SCAN}
+          type="button"
+          onClick={() => pick(ATR_SCAN)}
+          title="ATR Alpha Studio: Volatility-normalized ATR multiples above 1M/3M/6M/12M low — ranks Group Alphas (👑) vs Weak Peers with 1-click Multi-Chart Wall"
+          style={{
+            background: scan === ATR_SCAN ? `${ATR_ACCENT}20` : "transparent",
+            border: `1px solid ${scan === ATR_SCAN ? ATR_ACCENT : A.border}`,
+            color: scan === ATR_SCAN ? ATR_ACCENT : A.textDim,
+            borderRadius: 14,
+            padding: "3px 10px",
+            fontSize: 11,
+            fontWeight: scan === ATR_SCAN ? 700 : 600,
+            cursor: "pointer",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 5,
+          }}
+        >
+          <span>👑 ATR Alpha</span>
+          <span style={{ color: scan === ATR_SCAN ? ATR_ACCENT : A.textMuted, fontFamily: MONO, fontSize: 10.5, fontWeight: 500 }}>
+            {atrLive.counts.alphas}
+          </span>
+        </button>
       </div>
 
       {/* Row 2: Classic Momentum & Stockbee Scans */}
@@ -1543,7 +1644,9 @@ function ScannerPanel({
                   ? `O'Neil · ${ONEIL_MODE_NOTES[oneilMode] || "CAN SLIM Stock Surfacing"}`
                   : scan === CONFLUENCE_SCAN
                     ? `Confluence · ${CONFLUENCE_MODE_NOTES[confluenceMode] || "Theme Tail-Wind × Breakout & Setup Engine"}`
-                    : SCAN_NOTES[scan]}
+                    : scan === ATR_SCAN
+                      ? `ATR Alpha (${atrLb.toUpperCase()} Low) · ${ATR_MODE_NOTES[atrMode] || "Volatility-Normalized Group Leadership"}`
+                      : SCAN_NOTES[scan]}
           {" "}· <span style={{ color: "#fbbf24" }}>●</span> Elite RS (≥95)
           {" "}· <span style={{ color: A.blue || "#3b82f6" }}>●</span> RS line new 52w high before price
         </div>
@@ -2510,6 +2613,25 @@ function ScannerPanel({
           onTicker={onTicker}
           onLayer={onLayer}
           stockMap={stockMap}
+          wlSet={wlSet}
+          onToggleWatch={toggleWatchlist}
+        />
+      ) : scan === ATR_SCAN ? (
+        <AtrAlphaScannerView
+          A={A}
+          mode={atrMode}
+          onMode={switchAtrMode}
+          lookback={atrLb}
+          onLookback={setAtrLb}
+          counts={atrLive.counts}
+          rows={atrDisplayRows}
+          sort={sort}
+          onSort={(k) => setSort((p) => ({ k, d: p.k === k ? -p.d : (k === "t" || k === "layer" || k === "theme" || k === "groupRank" || k === "atrBelowHigh" ? 1 : -1) }))}
+          chartTicker={chartTicker}
+          onTicker={onTicker}
+          onLayer={onLayer}
+          stockMap={stockMap}
+          quotes={quotes}
           wlSet={wlSet}
           onToggleWatch={toggleWatchlist}
         />

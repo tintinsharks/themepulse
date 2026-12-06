@@ -73,11 +73,14 @@ npm run audit:taxonomy
 
 # Dual-Engine Confluence Scan CLI (Theme Tail-Wind × Breakout & Setup Engine; --offline, --mode apex|dual|breakout|coiled, --json)
 npm run scan:confluence
+
+# ATR Alpha Studio CLI (ATR multiples above 1M/3M/6M/12M low — Group Alphas vs Tight Power vs Weak Peers)
+npm run scan:atr
 ```
 
 ## Test Suite
 Node's built-in test runner (`node --test`) covers all pure math, API, and workflow modules in `test/*.test.js` with zero extra test dependencies:
-- **Core / Phase 1**: `leadMath.test.js`, `universeFilter.test.js`, `epBguMath.test.js`, `liveQuotes.test.js`, `liveApi.test.js`, `utils.test.js`, `zangerScan.test.js`, `dashboardCodec.test.js`, `confluenceMath.test.js`
+- **Core / Phase 1**: `leadMath.test.js`, `universeFilter.test.js`, `epBguMath.test.js`, `liveQuotes.test.js`, `liveApi.test.js`, `utils.test.js`, `zangerScan.test.js`, `dashboardCodec.test.js`, `confluenceMath.test.js`, `atrStrengthMath.test.js`
 - **Cockpit, Attribution & Alpha / Phase 2**: `focusCockpit.test.js`, `wheelTrades.test.js`, `signalLedgerMath.test.js`, `followThrough.test.js`, `pipelineAlpha.test.js`, `marketQuality.test.js`
 - **Views, Patterns & UX Power / Phase 3**: `commandPalette.test.js`, `patternMath.test.js`, `rsRotation.test.js`, `breadthChartMath.test.js`, `briefLive.test.js`, `briefWhy.test.js`, `gotoAnalysis.test.js`, `ibdSheetMath.test.js`, `nextLeadersMath.test.js`, `optionsMath.test.js`, `pivot30mMath.test.js`, `qqqMath.test.js`, `scannerMath.test.js`, `indicators.test.js`
 

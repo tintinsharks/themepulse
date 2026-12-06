@@ -25,6 +25,7 @@ import {
 import { analyze30mPivot } from "../lead/pivot30mMath.js";
 import { extract13fMetrics, format13fShares } from "../lead/inst13fMath.js";
 import { extractOneilProfile, getCachedOneilIndex, resolveGroupScoreOpts } from "../lead/oneilMath.js";
+import { computeAtrFromBars, computeAtrFromStock } from "../lead/atrStrengthMath.js";
 import { ErrorBoundary } from "./ErrorBoundary.jsx";
 import { DailyChartSVG } from "./DailyChartSVG.jsx";
 import { EarningsBox } from "./EarningsBox.jsx";
@@ -598,6 +599,13 @@ export function ChartPanelInline({
   );
   const dailyATR = useMemo(() => calcWilderATR(dailyBarsForMetrics, tradeSettings.atrLen), [dailyBarsForMetrics, tradeSettings.atrLen]);
   const riskEntry = c > 0 ? c : (dailyBarsForMetrics[dailyBarsForMetrics.length - 1]?.close ?? ohlcBars[ohlcBars.length - 1]?.close ?? null);
+  const atrStrength = useMemo(
+    () =>
+      (dailyBarsForMetrics.length >= 10
+        ? computeAtrFromBars(dailyBarsForMetrics, { livePrice: riskEntry })
+        : null) || computeAtrFromStock(stockInfo, liveQuote),
+    [dailyBarsForMetrics, riskEntry, stockInfo, liveQuote]
+  );
   const riskDayLow = l > 0 ? l : (dailyBarsForMetrics[dailyBarsForMetrics.length - 1]?.low ?? null);
   const riskPDL = useMemo(() => {
     if (!dailyBarsForMetrics.length) return null;
@@ -1810,6 +1818,46 @@ export function ChartPanelInline({
                       </span>
                     </span>
                   )}
+                  {atrStrength?.horizons && (() => {
+                    const h1 = atrStrength.horizons["1m"];
+                    const h3 = atrStrength.horizons["3m"];
+                    const h6 = atrStrength.horizons["6m"];
+                    const h12 = atrStrength.horizons["12m"];
+                    const primary = h3?.atrAboveLow ?? h12?.atrAboveLow ?? null;
+                    if (primary == null) return null;
+                    const pCol = primary >= 6 ? ARIA.green : primary >= 3 ? ARIA.cyan : primary < 1.5 ? ARIA.red : ARIA.textDim;
+                    const tip = [
+                      `Volatility-Normalized Strength (Wilder ATR14 $${atrStrength.atr?.toFixed(2) ?? "—"} · ${atrStrength.atrPct?.toFixed(1) ?? "—"}%)`,
+                      h1 ? `1M Low $${h1.low}: +${h1.atrAboveLow.toFixed(2)} ATR (${h1.atrBelowHigh != null ? `-${h1.atrBelowHigh.toFixed(1)}↓Hi` : "—"})` : null,
+                      h3 ? `3M Low $${h3.low}: +${h3.atrAboveLow.toFixed(2)} ATR (${h3.atrBelowHigh != null ? `-${h3.atrBelowHigh.toFixed(1)}↓Hi` : "—"})` : null,
+                      h6 ? `6M Low $${h6.low}: +${h6.atrAboveLow.toFixed(2)} ATR (${h6.atrBelowHigh != null ? `-${h6.atrBelowHigh.toFixed(1)}↓Hi` : "—"})` : null,
+                      h12 ? `12M Low $${h12.low}: +${h12.atrAboveLow.toFixed(2)} ATR (${h12.atrBelowHigh != null ? `-${h12.atrBelowHigh.toFixed(1)}↓Hi` : "—"})` : null,
+                    ].filter(Boolean).join("\n");
+                    return (
+                      <span
+                        title={tip}
+                        style={{
+                          fontSize: 9.5,
+                          fontFamily: MONO,
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 4,
+                          padding: "0.5px 5px",
+                          borderRadius: 4,
+                          background: `${pCol}16`,
+                          border: `1px solid ${pCol}44`,
+                          color: pCol,
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        <span style={{ color: ARIA.textMuted, fontWeight: 700 }}>ATR↑</span>
+                        {h1 && <span>1M <strong>{h1.atrAboveLow.toFixed(1)}</strong></span>}
+                        {h3 && <span>3M <strong>{h3.atrAboveLow.toFixed(1)}</strong></span>}
+                        {h6 && <span>6M <strong>{h6.atrAboveLow.toFixed(1)}</strong></span>}
+                        {h12 && <span>12M <strong>{h12.atrAboveLow.toFixed(1)}</strong></span>}
+                      </span>
+                    );
+                  })()}
                   <TierMark t={ticker} label />
                   {has9M && <span style={badgeStyle("#f59e0b")} title="Unusual institutional volume">9M</span>}
                   {!!stockInfo.two_day_tight && <span style={badgeStyle("#f472b6")} title="2-Days-Tight — last two closes within 1% + narrowing range, above the 50sma. Breakout candidate.">T2</span>}

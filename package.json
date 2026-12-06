@@ -12,6 +12,7 @@
     "scan:zanger": "node scripts/zanger-scan.mjs",
     "sync:sheet": "node scripts/sync-sheet-setups.mjs",
     "scan:confluence": "node scripts/confluence-scan.mjs",
+    "scan:atr": "node scripts/atr-alpha-scan.mjs",
     "audit:taxonomy": "node scripts/audit-taxonomy.mjs",
     "optimize:data": "node scripts/optimize-dashboard-data.mjs"
   },
