@@ -1,0 +1,643 @@
+{
+  "id": "brief-2026-12-07-intraday-1327",
+  "date": "2026-12-07",
+  "session": "intraday",
+  "label": "Intraday Scan #7 (Closing Bell) — 1:27 PM PT / 4:27 PM ET (Final Cumulative)",
+  "headline": "Closing-Bell Relief Bounce: SPY (-0.95%) & QQQ (-1.57%) Trim Losses as VIX Cools to 23.27; MMSI (+10.04%, 95% CR), DG (+1.01%) & IOT (+121 bps Save) Shine While DOCU Turns Red & ETON Closes -14.72%",
+  "regime": {
+    "status": "Under Pressure / Late-Day Relief Bounce",
+    "exposure": "20%–30%",
+    "breadthLeading": 7,
+    "breadthBreakingDown": 15,
+    "breadthRatio": "0.47:1",
+    "spy": {
+      "price": 721.14,
+      "changePct": -0.95,
+      "note": "Bounced +22 bps in final 48 mins (-1.17% -> -0.95%) on 6.72M vol; -$12.20 below 200d SMA"
+    },
+    "qqq": {
+      "price": 644.16,
+      "changePct": -1.57,
+      "note": "Bounced +25 bps into the close (-1.82% -> -1.57%) on 37.23M vol"
+    },
+    "iwm": {
+      "price": 271.44,
+      "changePct": -1.69,
+      "note": "Small caps stayed heavy near $270.90 LOD on 3.81M vol"
+    },
+    "summary": "A broad final-48-minute relief bounce lifted SPY (-0.95%, +22 bps), QQQ (-1.57%, +25 bps), NVDA ($130.87, +102 bps back above $130), MU (-6.80%, +102 bps), NTSK (-5.28%, +157 bps), and IOT ($42.15, +121 bps off $41.24 LOD) as VIX cooled to 23.27 (+7.38%). MMSI (+10.04%, 95% CR, $93 AH) and VEEV (+2.25%) delivered the cleanest institutional closes, while DG reversed +151 bps to close +1.01%. Outliers on the downside: DOCU (-0.36%, $87.96) broke its $88.50 trail stop and ETON (-14.72%, $61.54) briefly dipped to $60.44 below its $60.85 entry before closing +1.13% above cost."
+  },
+  "macroTape": {
+    "vix": {
+      "value": "23.27",
+      "change": "+7.38%",
+      "note": "Cooled -61 bps into the close from 23.88 at Scan #6 (HOD 24.71)"
+    },
+    "us10y": {
+      "value": "5.01%",
+      "change": "-0.8 bp",
+      "note": "Elevated at 5.01% ahead of tomorrow's FOMC (100% 25 bps hike priced)"
+    },
+    "wti": {
+      "value": "$83.49",
+      "change": "Firm",
+      "note": "Firm crude supporting hawkish Fed expectations"
+    },
+    "dxy": {
+      "value": "104.98",
+      "change": "Firm",
+      "note": "Strong dollar pressuring multinational mega-cap tech"
+    }
+  },
+  "breakouts": [
+    {
+      "ticker": "MOD",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "QMAG"
+      ],
+      "price": 189.06,
+      "chgPct": 32.59,
+      "zvr": 9.4,
+      "thrust": 30.6,
+      "cr": 3,
+      "rs": 95,
+      "layer": "Data Center Cooling / M&A",
+      "note": "Closed $189.06 (+32.59%, 9.41M vol; $190.80 AH) on Samsung $15B takeover talks (M&A arb)"
+    },
+    {
+      "ticker": "MMSI",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 91.09,
+      "chgPct": 10.04,
+      "zvr": 3,
+      "thrust": 30.1,
+      "cr": 95,
+      "rs": 89,
+      "layer": "Medical Devices / M&A",
+      "note": "BEST INSTITUTIONAL CLOSE: $91.09 (+10.04%, 95% CR, 1.87M vol, $93.00 AH) on $750M cash deal for BSX embolization coils"
+    },
+    {
+      "ticker": "ATEN",
+      "types": [
+        "ZANGER",
+        "SB4%"
+      ],
+      "price": 36.66,
+      "chgPct": 4.12,
+      "zvr": 3.4,
+      "thrust": 14,
+      "cr": 24,
+      "rs": 87,
+      "layer": "Networking / Security",
+      "note": "Bounced +119 bps into the close (+2.93% -> +4.12%, 3.42M vol; $37.00 AH)"
+    },
+    {
+      "ticker": "SHOP",
+      "types": [
+        "ZANGER",
+        "SB4%"
+      ],
+      "price": 147.02,
+      "chgPct": 3.78,
+      "zvr": 3.4,
+      "thrust": 12.9,
+      "cr": 3,
+      "rs": 85,
+      "layer": "E-Commerce Software",
+      "note": "Closed near LOD ($146.71) at $147.02 on 14.47M vol — weak closing range, avoid chasing"
+    },
+    {
+      "ticker": "VEEV",
+      "types": [
+        "ZANGER"
+      ],
+      "price": 280.92,
+      "chgPct": 2.25,
+      "zvr": 2.4,
+      "thrust": 5.4,
+      "cr": 70,
+      "rs": 87,
+      "layer": "Life Sciences Cloud",
+      "note": "CLEANEST SOFTWARE CLOSE: Held +2.25% ($280.92, 70% CR, 2.05M vol) well above $276.33 open"
+    },
+    {
+      "ticker": "S",
+      "types": [
+        "ZANGER",
+        "9M"
+      ],
+      "price": 32.22,
+      "chgPct": 1.03,
+      "zvr": 4.8,
+      "thrust": 4.9,
+      "cr": 20,
+      "rs": 94,
+      "layer": "Cybersecurity / EP",
+      "note": "Closed $32.22 (+1.03%) on massive 32.44M vol — held above $32.00 open despite cyber selloff"
+    },
+    {
+      "ticker": "TTAN",
+      "types": [
+        "ZANGER"
+      ],
+      "price": 77.92,
+      "chgPct": 1.09,
+      "zvr": 1.9,
+      "thrust": 2.1,
+      "cr": 19,
+      "rs": 85,
+      "layer": "Field Service SaaS",
+      "note": "Bounced +71 bps into the close (+0.38% -> +1.09%, 1.24M vol)"
+    },
+    {
+      "ticker": "DG",
+      "types": [
+        "ZANGER"
+      ],
+      "price": 139.56,
+      "chgPct": 1.01,
+      "zvr": 1.5,
+      "thrust": 1.5,
+      "cr": 70,
+      "rs": 83,
+      "layer": "Defensive Retail",
+      "note": "HUGE +151 bps CLOSING REVERSAL: Flipped from -0.50% to +1.01% ($139.56, 70% CR, 2.18M vol)"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "S",
+      "price": 32.22,
+      "chgPct": 1.03,
+      "zvr": 4.8,
+      "cr": 20,
+      "rs": 94,
+      "alerts": [
+        "VOL SURGE",
+        "SQUATTING"
+      ],
+      "note": "Closed +1.03% on 32.44M vol (held above $32.00 open); keep $31.50 trail stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "DOCU",
+      "price": 87.96,
+      "chgPct": -0.36,
+      "zvr": 2.8,
+      "cr": 7,
+      "rs": 88,
+      "alerts": [
+        "STOP TRIGGER",
+        "REVERSAL"
+      ],
+      "note": "Turned red into close (-123 bps to $87.96, 4.29M vol) — closed below $88.50 trail stop ($88.22 AH)"
+    },
+    {
+      "list": "PORT",
+      "ticker": "IOT",
+      "price": 42.15,
+      "chgPct": -2.02,
+      "zvr": 2.6,
+      "cr": 30,
+      "rs": 79,
+      "alerts": [
+        "CLOSING SAVE"
+      ],
+      "note": "Rallied +121 bps off $41.24 LOD (held $41.20 stop by 4 cents!) to close $42.15 on 5.54M vol"
+    },
+    {
+      "list": "PORT",
+      "ticker": "ULTA",
+      "price": 654.76,
+      "chgPct": -2.84,
+      "zvr": 1.6,
+      "cr": 5,
+      "rs": 81,
+      "alerts": [
+        "SUPPORT HOLD"
+      ],
+      "note": "Closed $654.76 (-2.84%, 714K vol) inside $649–$681.45 buy zone; bounced +1.12% AH to $662.06"
+    },
+    {
+      "list": "PORT",
+      "ticker": "AVAV",
+      "price": 99.59,
+      "chgPct": -4.3,
+      "zvr": 2.2,
+      "cr": 37,
+      "rs": 67,
+      "alerts": [
+        "DOWN ≥3%",
+        "ER 1d"
+      ],
+      "note": "Closed $99.59 (-4.30%, 1.43M vol), nudged to $100.30 AH — Tue Dec 8 AMC ER tomorrow"
+    },
+    {
+      "list": "PORT",
+      "ticker": "MU",
+      "price": 677.61,
+      "chgPct": -6.8,
+      "zvr": 3.2,
+      "cr": 84,
+      "rs": 83,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%",
+        "CLOSING BOUNCE"
+      ],
+      "note": "Rallied +102 bps into close (84% CR, 30.05M vol; +4.74% above $646.95 entry)"
+    },
+    {
+      "list": "PORT",
+      "ticker": "SNDK",
+      "price": 90.83,
+      "chgPct": -11.2,
+      "zvr": 5.1,
+      "cr": 46,
+      "rs": 78,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%"
+      ],
+      "note": "Bounced +61 bps into close on 116.05M vol (+1.11% vs $89.83 breakeven; $90.19 AH)"
+    },
+    {
+      "list": "PORT",
+      "ticker": "ETON",
+      "price": 61.54,
+      "chgPct": -14.72,
+      "zvr": 4.4,
+      "cr": 9,
+      "rs": 85,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%",
+        "URGENT STOP ALERT"
+      ],
+      "note": "Briefly dipped to $60.44 (below $60.85 entry!) before closing $61.54 (+1.13% cushion; 2.15M vol, $61.78 AH)"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "AMGN",
+      "price": 481.26,
+      "chgPct": -0.84,
+      "zvr": 1.4,
+      "cr": 44,
+      "rs": 88,
+      "alerts": [
+        "SUPPORT HOLD"
+      ],
+      "note": "Best defensive pharma close (-0.84%, 2.04M vol), cleanly defending $475 flat-base pivot"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "PANW",
+      "price": 455.14,
+      "chgPct": -2.48,
+      "zvr": 3,
+      "cr": 32,
+      "rs": 85,
+      "alerts": [
+        "RELIEF BOUNCE"
+      ],
+      "note": "Bounced +38 bps into close (9.13M vol) — strongest large-cap cyber close"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "NTSK",
+      "price": 34.96,
+      "chgPct": -5.28,
+      "zvr": 3.7,
+      "cr": 32,
+      "rs": 77,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%",
+        "CLOSING BOUNCE"
+      ],
+      "note": "Surged +157 bps off Power Hour lows to close $34.96 (13.64M vol)"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "FTNT",
+      "price": 168.39,
+      "chgPct": -5.53,
+      "zvr": 3,
+      "cr": 10,
+      "rs": 77,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%"
+      ],
+      "note": "Bounced +44 bps off lows (7.76M vol)"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "CRWD",
+      "price": 245.47,
+      "chgPct": -8.17,
+      "zvr": 3.6,
+      "cr": 8,
+      "rs": 73,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%",
+        "STOP ALERT"
+      ],
+      "note": "Bounced +40 bps off $243.50 LOD (12.33M vol)"
+    },
+    {
+      "list": "FLG",
+      "ticker": "NVDA",
+      "price": 130.87,
+      "chgPct": -5.77,
+      "zvr": 4.6,
+      "cr": 73,
+      "rs": 61,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%",
+        "CLOSING BOUNCE"
+      ],
+      "note": "Reclaimed $130 (+102 bps into close, 73% CR, 321.2M vol); $130.05 AH ahead of Wed 10-Q"
+    },
+    {
+      "list": "FLG",
+      "ticker": "TSLA",
+      "price": 368.12,
+      "chgPct": -10.34,
+      "zvr": 4,
+      "cr": 75,
+      "rs": 64,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%"
+      ],
+      "note": "Closed $368.12 (-10.34%, 65.5M vol; $366.54 AH) on SpaceX merger collapse"
+    }
+  ],
+  "layerUpdates": {
+    "summary": "7 Leading vs. 15 Breaking Down (0.47:1, improved from 6:16) — Final-48-minute relief bounce lifted SPY (-0.95%), QQQ (-1.57%), Semis (NVDA/MU +102 bps), Defensive Retail (DG +151 bps), and Cyber off lows, while MMSI (+10.04%) & VEEV (+2.25%) closed best.",
+    "rows": [
+      {
+        "layer": "Data Center Cooling / M&A",
+        "theme": "AI Infra M&A",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": 15,
+        "todayPct": 32.59,
+        "thrust": 30.6,
+        "leaders": [
+          "MOD"
+        ],
+        "note": "Closed +32.59% ($189.06, $190.80 AH) on Samsung $15B talks"
+      },
+      {
+        "layer": "Medical Devices / M&A",
+        "theme": "Healthcare",
+        "status": "Leading",
+        "rank": 97,
+        "delta1w": 12,
+        "todayPct": 10.04,
+        "thrust": 30.1,
+        "leaders": [
+          "MMSI"
+        ],
+        "note": "Closed near HOD ($91.09, 95% CR, $93 AH) on $750M BSX coil deal"
+      },
+      {
+        "layer": "Enterprise & E-Comm Software",
+        "theme": "Software",
+        "status": "Leading",
+        "rank": 89,
+        "delta1w": 5,
+        "todayPct": 1.56,
+        "thrust": 4.1,
+        "leaders": [
+          "VEEV",
+          "SHOP",
+          "TTAN",
+          "S",
+          "DOCU"
+        ],
+        "note": "VEEV (+2.25%) & TTAN (+1.09%, +71 bps) closed well; DOCU (-0.36%) turned red"
+      },
+      {
+        "layer": "Defensive & Specialty Retail",
+        "theme": "Consumer",
+        "status": "Weakening",
+        "rank": 76,
+        "delta1w": 0,
+        "todayPct": -0.6,
+        "thrust": -0.7,
+        "leaders": [
+          "DG",
+          "KR",
+          "ULTA"
+        ],
+        "note": "DG surged +151 bps to close +1.01%; KR flat (+0.03%); ULTA (-2.84%, $662 AH)"
+      },
+      {
+        "layer": "Cybersecurity (Large Cap)",
+        "theme": "Cyber",
+        "status": "Breaking Down",
+        "rank": 35,
+        "delta1w": -18,
+        "todayPct": -4.74,
+        "thrust": -12,
+        "leaders": [
+          "PANW",
+          "GEN",
+          "NTSK",
+          "FTNT",
+          "CRWD"
+        ],
+        "note": "Late bounce in NTSK (+157 bps), FTNT (+44 bps), CRWD (+40 bps), PANW (+38 bps)"
+      },
+      {
+        "layer": "AI Semis / Memory / Nuclear / EV",
+        "theme": "AI & Power",
+        "status": "Breaking Down",
+        "rank": 15,
+        "delta1w": -22,
+        "todayPct": -7.83,
+        "thrust": -24.1,
+        "leaders": [
+          "AVGO",
+          "NVDA",
+          "MU",
+          "TSLA",
+          "LEU",
+          "SNDK"
+        ],
+        "note": "NVDA ($130.87) & MU ($677.61) both bounced +102 bps into the closing bell"
+      }
+    ]
+  },
+  "intradayMovers": {
+    "baselineScan": false,
+    "scanTimePT": "1:27 PM PT",
+    "scanTimeET": "4:27 PM ET (Close)",
+    "scanNumber": 7,
+    "priorScansToday": 6,
+    "carryoverProgression": [
+      {
+        "ticker": "DG",
+        "scan1Pct": 0.89,
+        "scan6Pct": -0.5,
+        "scan7Pct": 1.01,
+        "deltaVsScan6Bps": 151,
+        "price": 139.56,
+        "volume": "2.18M",
+        "status": "Building / Accumulating",
+        "note": "Biggest closing-bell reversal (+151 bps, 70% CR)"
+      },
+      {
+        "ticker": "IOT",
+        "scan1Pct": 0.19,
+        "scan6Pct": -3.23,
+        "scan7Pct": -2.02,
+        "deltaVsScan6Bps": 121,
+        "price": 42.15,
+        "volume": "5.54M",
+        "status": "Building / Accumulating",
+        "note": "Held $41.20 stop by 4 cents and rallied +121 bps into close"
+      },
+      {
+        "ticker": "ATEN",
+        "scan1Pct": null,
+        "scan6Pct": 2.93,
+        "scan7Pct": 4.12,
+        "deltaVsScan6Bps": 119,
+        "price": 36.66,
+        "volume": "3.42M",
+        "status": "Building / Accumulating",
+        "note": "Bounced +119 bps into close ($37.00 AH)"
+      },
+      {
+        "ticker": "TTAN",
+        "scan1Pct": 2.41,
+        "scan6Pct": 0.38,
+        "scan7Pct": 1.09,
+        "deltaVsScan6Bps": 71,
+        "price": 77.92,
+        "volume": "1.24M",
+        "status": "Building / Accumulating",
+        "note": "Rebounded +71 bps off Power Hour lows"
+      },
+      {
+        "ticker": "MMSI",
+        "scan1Pct": null,
+        "scan6Pct": 10.1,
+        "scan7Pct": 10.04,
+        "deltaVsScan6Bps": -6,
+        "price": 91.09,
+        "volume": "1.87M",
+        "status": "Holding Tight",
+        "note": "95% CR close on $750M BSX coil deal; $93.00 (+2.1%) AH"
+      },
+      {
+        "ticker": "VEEV",
+        "scan1Pct": 2.97,
+        "scan6Pct": 2.3,
+        "scan7Pct": 2.25,
+        "deltaVsScan6Bps": -5,
+        "price": 280.92,
+        "volume": "2.05M",
+        "status": "Holding Tight",
+        "note": "Cleanest software close (70% CR)"
+      },
+      {
+        "ticker": "AMGN",
+        "scan1Pct": -0.24,
+        "scan6Pct": -0.97,
+        "scan7Pct": -0.84,
+        "deltaVsScan6Bps": 13,
+        "price": 481.26,
+        "volume": "2.04M",
+        "status": "Holding Tight",
+        "note": "Defended $475 flat-base pivot cleanly"
+      },
+      {
+        "ticker": "S",
+        "scan1Pct": 3.54,
+        "scan6Pct": 1.35,
+        "scan7Pct": 1.03,
+        "deltaVsScan6Bps": -32,
+        "price": 32.22,
+        "volume": "32.44M",
+        "status": "Holding Tight",
+        "note": "Held above $32.00 open on massive 32.4M vol"
+      },
+      {
+        "ticker": "DOCU",
+        "scan1Pct": 5.12,
+        "scan6Pct": 0.87,
+        "scan7Pct": -0.36,
+        "deltaVsScan6Bps": -123,
+        "price": 87.96,
+        "volume": "4.29M",
+        "status": "Fading / Reversing",
+        "note": "Turned red below $88.50 trail stop ($88.22 AH)"
+      },
+      {
+        "ticker": "MOD",
+        "scan1Pct": null,
+        "scan6Pct": 34.53,
+        "scan7Pct": 32.59,
+        "deltaVsScan6Bps": -194,
+        "price": 189.06,
+        "volume": "9.41M",
+        "status": "Fading / Reversing",
+        "note": "Closed $189.06 ($190.80 AH) on Samsung $15B talks"
+      }
+    ],
+    "freshThisHour": [
+      {
+        "ticker": "DG",
+        "price": 139.56,
+        "changePct": 1.01,
+        "open": 140,
+        "lod": 137,
+        "volume": "2.18M",
+        "direction": "Closing-Bell Reversal (+151 bps)",
+        "note": "Flipped from -0.50% at 3:12 PM ET to +1.01% close (70% CR) on defensive rotation"
+      },
+      {
+        "ticker": "DOCU",
+        "price": 87.96,
+        "changePct": -0.36,
+        "open": 89.74,
+        "lod": 87.58,
+        "volume": "4.29M",
+        "direction": "Closing Breakdown (-123 bps)",
+        "note": "Faded from +5.12% early peak to red close (-0.36%), breaching $88.50 trail stop"
+      }
+    ]
+  },
+  "leadingPulse": {
+    "breakouts": [
+      "MMSI ($91.09, +10.04%, 95% CR, 1.87M vol, $93.00 AH — Best institutional breakout close on $750M BSX coil deal)",
+      "VEEV ($280.92, +2.25%, 70% CR, 2.05M vol — Cleanest software close)",
+      "DG ($139.56, +1.01%, 70% CR, +151 bps closing-bell reversal)"
+    ],
+    "supportTests": [
+      "IOT ($42.15, -2.02%, 5.54M vol — Held $41.20 stop by 4 cents and rallied +121 bps into close)",
+      "AMGN ($481.26, -0.84%, 2.04M vol — Clean defense of $475 flat-base pivot)",
+      "S ($32.22, +1.03%, 32.44M vol — Held above $32.00 open) & ULTA ($654.76 close, $662.06 AH)"
+    ],
+    "stopAlerts": [
+      "ETON ($61.54, -14.72%, 2.15M vol — Briefly dipped to $60.44 below $60.85 entry; closed +1.13% above cost, $61.78 AH)",
+      "DOCU ($87.96, -0.36%, 4.29M vol — Closed below $88.50 trail stop; $88.22 AH)",
+      "AVAV ($99.59, -4.30% close; $100.30 AH — Tue Dec 8 AMC earnings tomorrow)",
+      "CRWD ($245.47, -8.17%) & SNDK ($90.83, -11.20%; $90.19 AH)"
+    ]
+  }
+}
