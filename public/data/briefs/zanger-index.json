@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-07-1521.json",
+  "latest": "zanger-2026-12-07-1636.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-07-1636",
+      "file": "zanger-2026-12-07-1636.json",
+      "date": "2026-12-07",
+      "et": "2026-12-07 16:36 ET",
+      "phase": "close",
+      "label": "2026-12-07 16:36 ET · CLOSING BELL WRAP",
+      "subject": "🏁 EOD Best Setups: NXST, STGW, COKE · 5 BO (2 NEW) · ⚠️ 8 DMG | SPY -0.9% QQQ -1.6% — 16:36 ET",
+      "breakoutCount": 5,
+      "moverCount": 7,
+      "decision": "NO",
+      "score": 29
+    },
     {
       "id": "zanger-2026-12-07-1521",
       "file": "zanger-2026-12-07-1521.json",
@@ -193,19 +206,6 @@
       "subject": "🏁 EOD Zanger Wrap: 30 BO (4 NEW) (TKO, SPHR, ANIP +27) · 32 Movers | SPY -1.5% QQQ -2.6% — 16:21 ET",
       "breakoutCount": 30,
       "moverCount": 32,
-      "decision": "NO",
-      "score": 49
-    },
-    {
-      "id": "zanger-2026-12-04-1536",
-      "file": "zanger-2026-12-04-1536.json",
-      "date": "2026-12-04",
-      "et": "2026-12-04 15:36 ET",
-      "phase": "midday",
-      "label": "2026-12-04 15:36 ET · INTRADAY UPDATE",
-      "subject": "🔥 Zanger: 30 BO (5 NEW) (HAE, REGN, NET +27) · 33 Movers | SPY -1.6% QQQ -2.6% — 15:36 ET",
-      "breakoutCount": 30,
-      "moverCount": 33,
       "decision": "NO",
       "score": 49
     }
