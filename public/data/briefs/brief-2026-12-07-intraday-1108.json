@@ -1,0 +1,598 @@
+{
+  "id": "brief-2026-12-07-intraday-1108",
+  "date": "2026-12-07",
+  "session": "intraday",
+  "label": "Intraday Scan #5 — 11:08 AM PT / 2:08 PM ET (Mid-Afternoon Cumulative)",
+  "headline": "QQQ (-1.80%) & SPY (-1.12%) Slide Into Final 2 Hours; S (+2.92%, 18.7M Vol) Surges & AVAV Bounces Back to Breakeven ($100.25), While ETON (-9.45%) & IOT (-2.70%) Flush",
+  "regime": {
+    "status": "Under Pressure / Late-Day Distribution Risk",
+    "exposure": "25%–35%",
+    "breadthLeading": 7,
+    "breadthBreakingDown": 15,
+    "breadthRatio": "0.47:1",
+    "spy": {
+      "price": 719.89,
+      "changePct": -1.12,
+      "note": "Slid -16 bps vs Scan #4 (-0.96% -> -1.12%); -$13.45 below 200d SMA"
+    },
+    "qqq": {
+      "price": 642.6,
+      "changePct": -1.8,
+      "note": "Slid -14 bps vs Scan #4 (-1.66% -> -1.80%) on 25.17M vol"
+    },
+    "iwm": {
+      "price": 271.8,
+      "changePct": -1.45,
+      "note": "Slid -18 bps vs Scan #4 (-1.27% -> -1.45%), near $271.56 LOD"
+    },
+    "summary": "Indexes weakened into the 2:00 PM ET hour (SPY -1.12%, QQQ -1.80%, IWM -1.45%) even as VIX cooled off its 24.71 peak to 23.62 (+9.00%). Standout relative strength: SentinelOne (S +2.92% on 18.73M vol, +82 bps in 43 mins) and TTAN (+1.52%, +29 bps) accelerated against the tape, and AVAV staged a +184 bps bounce right back to its $100.26 breakeven ahead of tomorrow's ER. Meanwhile, ETON (-9.45%), IOT (-2.70%, broke $42.50 pivot), FTNT (-5.55%, new LOD), and SHOP (faded -163 bps below open) flashed fresh afternoon weakness."
+  },
+  "macroTape": {
+    "vix": {
+      "value": "23.62",
+      "change": "+9.00%",
+      "note": "Cooled from 24.23 (HOD 24.71) despite SPY/QQQ sliding into 2:00 PM ET"
+    },
+    "us10y": {
+      "value": "5.01%",
+      "change": "-0.8 bp",
+      "note": "Steady at 5.01% ahead of tomorrow's FOMC (100% 25 bps hike priced)"
+    },
+    "wti": {
+      "value": "$83.49",
+      "change": "Firm",
+      "note": "Firm crude supporting hawkish Fed expectations"
+    },
+    "dxy": {
+      "value": "104.98",
+      "change": "Firm",
+      "note": "Strong dollar weighing on multinational mega-cap tech"
+    }
+  },
+  "breakouts": [
+    {
+      "ticker": "MOD",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "QMAG"
+      ],
+      "price": 194.7,
+      "chgPct": 36.55,
+      "zvr": 8.8,
+      "thrust": 32.2,
+      "cr": 27,
+      "rs": 95,
+      "layer": "Data Center Cooling / M&A",
+      "note": "Edged +54 bps higher to $194.70 (6.77M vol) on Samsung $15B acquisition talks (M&A arb)"
+    },
+    {
+      "ticker": "SHOP",
+      "types": [
+        "ZANGER",
+        "SB4%"
+      ],
+      "price": 148.01,
+      "chgPct": 4.48,
+      "zvr": 3.1,
+      "thrust": 13.9,
+      "cr": 0,
+      "rs": 86,
+      "layer": "E-Commerce Software",
+      "note": "Faded -163 bps vs Scan #4 to new LOD ($148.01, below $149 open) on 8.92M vol — avoid chasing"
+    },
+    {
+      "ticker": "S",
+      "types": [
+        "ZANGER",
+        "9M"
+      ],
+      "price": 32.82,
+      "chgPct": 2.92,
+      "zvr": 3.8,
+      "thrust": 11.1,
+      "cr": 55,
+      "rs": 94,
+      "layer": "Cybersecurity / EP",
+      "note": "STANDOUT ACCELERATION: +82 bps in last 43 mins (+2.10% -> +2.92%) on 18.73M vol while QQQ hit -1.80%"
+    },
+    {
+      "ticker": "DOCU",
+      "types": [
+        "ZANGER"
+      ],
+      "price": 89.94,
+      "chgPct": 1.88,
+      "zvr": 2.4,
+      "thrust": 4.5,
+      "cr": 34,
+      "rs": 89,
+      "layer": "Enterprise Software / EP",
+      "note": "Holding just above $89.74 open (2.37M vol) after testing $90"
+    },
+    {
+      "ticker": "VEEV",
+      "types": [
+        "ZANGER"
+      ],
+      "price": 279.56,
+      "chgPct": 1.76,
+      "zvr": 2.1,
+      "thrust": 3.7,
+      "cr": 60,
+      "rs": 86,
+      "layer": "Life Sciences Cloud",
+      "note": "Gave back Hour-4 pop (+2.58% -> +1.76%), still +1.17% above open"
+    },
+    {
+      "ticker": "TTAN",
+      "types": [
+        "ZANGER"
+      ],
+      "price": 78.26,
+      "chgPct": 1.52,
+      "zvr": 1.8,
+      "thrust": 2.7,
+      "cr": 21,
+      "rs": 85,
+      "layer": "Field Service SaaS",
+      "note": "Built +29 bps vs Scan #4 (+1.23% -> +1.52%) on 605K vol"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "S",
+      "price": 32.82,
+      "chgPct": 2.92,
+      "zvr": 3.8,
+      "cr": 55,
+      "rs": 94,
+      "alerts": [
+        "BO",
+        "VOL SURGE"
+      ],
+      "note": "Surged +82 bps to $32.82 on 18.73M vol; strongest institutional accumulation on the board; trail stop $31.50"
+    },
+    {
+      "list": "PORT",
+      "ticker": "DOCU",
+      "price": 89.94,
+      "chgPct": 1.88,
+      "zvr": 2.4,
+      "cr": 34,
+      "rs": 89,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Holding above $89.74 open on 2.37M vol; trail stop $88.50"
+    },
+    {
+      "list": "PORT",
+      "ticker": "ULTA",
+      "price": 663.42,
+      "chgPct": -1.55,
+      "zvr": 1.4,
+      "cr": 12,
+      "rs": 82,
+      "alerts": [
+        "SUPPORT HOLD"
+      ],
+      "note": "Flat vs Scan #4 ($663.42); holding inside $649–$681.45 buy zone"
+    },
+    {
+      "list": "PORT",
+      "ticker": "IOT",
+      "price": 41.86,
+      "chgPct": -2.7,
+      "zvr": 1.8,
+      "cr": 5,
+      "rs": 78,
+      "alerts": [
+        "PIVOT BREAK",
+        "NEW LOD"
+      ],
+      "note": "Flushed -158 bps below $42.50 pivot to new LOD $41.73 (2.41M vol); watch $41.20 stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "AVAV",
+      "price": 100.25,
+      "chgPct": -3.67,
+      "zvr": 1.9,
+      "cr": 49,
+      "rs": 67,
+      "alerts": [
+        "DOWN ≥3%",
+        "ER 1d",
+        "BOUNCE TO BE"
+      ],
+      "note": "Rallied +184 bps off Scan #4 (+$2.62 off LOD) right back to $100.26 breakeven — prime window to trim/exit before Tue Dec 8 AMC ER"
+    },
+    {
+      "list": "PORT",
+      "ticker": "ETON",
+      "price": 65.34,
+      "chgPct": -9.45,
+      "zvr": 2.5,
+      "cr": 10,
+      "rs": 90,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%",
+        "STOP ALERT"
+      ],
+      "note": "Flushed -157 bps to -9.45% (approaching $64.50 LOD); cushion vs $60.85 entry down to +7.38%"
+    },
+    {
+      "list": "PORT",
+      "ticker": "MU",
+      "price": 671.84,
+      "chgPct": -7.6,
+      "zvr": 3,
+      "cr": 64,
+      "rs": 82,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%"
+      ],
+      "note": "Steady near $672 on 21.6M vol (+3.85% vs $646.95 entry)"
+    },
+    {
+      "list": "PORT",
+      "ticker": "SNDK",
+      "price": 90.79,
+      "chgPct": -11.39,
+      "zvr": 4.7,
+      "cr": 45,
+      "rs": 78,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%"
+      ],
+      "note": "Edged +37 bps higher on 85.1M vol (+1.07% vs $89.83 breakeven; stop $80.35)"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "AMGN",
+      "price": 479.17,
+      "chgPct": -1.27,
+      "zvr": 1.2,
+      "cr": 26,
+      "rs": 87,
+      "alerts": [
+        "SUPPORT HOLD"
+      ],
+      "note": "Holding $479 cleanly above $475 flat-base pivot"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "PANW",
+      "price": 454.1,
+      "chgPct": -2.68,
+      "zvr": 2.7,
+      "cr": 28,
+      "rs": 85,
+      "alerts": [
+        "RELIEF BOUNCE"
+      ],
+      "note": "Steadily climbing off lows (-3.80% -> -3.30% -> -2.86% -> -2.68%) on 5.54M vol"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "FTNT",
+      "price": 168.35,
+      "chgPct": -5.55,
+      "zvr": 2.6,
+      "cr": 5,
+      "rs": 77,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%",
+        "NEW LOD"
+      ],
+      "note": "New LOD $167.61 (-5.55%, 4.19M vol); weakest large-cap cyber"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "CRWD",
+      "price": 247.05,
+      "chgPct": -7.58,
+      "zvr": 3.1,
+      "cr": 12,
+      "rs": 73,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%",
+        "STOP ALERT"
+      ],
+      "note": "Faded -35 bps vs Scan #4 on 8.06M vol"
+    },
+    {
+      "list": "FLG",
+      "ticker": "NVDA",
+      "price": 129.85,
+      "chgPct": -6.46,
+      "zvr": 4.1,
+      "cr": 56,
+      "rs": 60,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%"
+      ],
+      "note": "Slipped below $130 (-6.46%, 239.5M vol) ahead of Wed 10-Q deadline"
+    },
+    {
+      "list": "FLG",
+      "ticker": "TSLA",
+      "price": 366.77,
+      "chgPct": -10.69,
+      "zvr": 3.7,
+      "cr": 65,
+      "rs": 64,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%"
+      ],
+      "note": "Pinned near -10.7% on 53.6M vol after SpaceX merger talks collapsed"
+    }
+  ],
+  "layerUpdates": {
+    "summary": "7 Leading vs. 15 Breaking Down (0.47:1, down from 8:14) — S (+2.92%, 18.7M vol) & TTAN (+1.52%) accelerated against the 2 PM selloff while IOT (-2.70%), ETON (-9.45%), FTNT (-5.55%), and SHOP (below open) weakened.",
+    "rows": [
+      {
+        "layer": "Data Center Cooling / M&A",
+        "theme": "AI Infra M&A",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": 15,
+        "todayPct": 36.55,
+        "thrust": 32.2,
+        "leaders": [
+          "MOD"
+        ],
+        "note": "Edged higher to $194.70 on Samsung $15B takeover talks"
+      },
+      {
+        "layer": "Enterprise & E-Comm Software",
+        "theme": "Software",
+        "status": "Leading",
+        "rank": 95,
+        "delta1w": 9,
+        "todayPct": 2.51,
+        "thrust": 7.2,
+        "leaders": [
+          "S",
+          "SHOP",
+          "DOCU",
+          "VEEV",
+          "TTAN"
+        ],
+        "note": "S (+2.92%, +82 bps) & TTAN (+1.52%, +29 bps) built while SHOP (-163 bps) faded below open"
+      },
+      {
+        "layer": "Defensive & Specialty Retail",
+        "theme": "Consumer",
+        "status": "Weakening",
+        "rank": 76,
+        "delta1w": 0,
+        "todayPct": -0.4,
+        "thrust": -0.6,
+        "leaders": [
+          "KR",
+          "DG",
+          "ULTA"
+        ],
+        "note": "KR (+0.33%) steady, DG (+0.01%) flat, ULTA (-1.55%) holding $663"
+      },
+      {
+        "layer": "Biotech / Pharma",
+        "theme": "Healthcare",
+        "status": "Breaking Down",
+        "rank": 58,
+        "delta1w": -8,
+        "todayPct": -5.36,
+        "thrust": -9.5,
+        "leaders": [
+          "AMGN",
+          "ETON"
+        ],
+        "note": "Status flip to Breaking Down as ETON flushed to -9.45%; AMGN (-1.27%) still defending $475"
+      },
+      {
+        "layer": "Cybersecurity (Large Cap)",
+        "theme": "Cyber",
+        "status": "Breaking Down",
+        "rank": 36,
+        "delta1w": -18,
+        "todayPct": -4.5,
+        "thrust": -11.2,
+        "leaders": [
+          "PANW",
+          "NTSK",
+          "FTNT",
+          "CRWD",
+          "GEN"
+        ],
+        "note": "PANW (-2.68%) & NTSK (-5.09%) improved slightly while FTNT (-5.55%) hit new lows"
+      },
+      {
+        "layer": "AI Semis / Memory / Nuclear / EV",
+        "theme": "AI & Power",
+        "status": "Breaking Down",
+        "rank": 14,
+        "delta1w": -23,
+        "todayPct": -8.25,
+        "thrust": -25.8,
+        "leaders": [
+          "LEU",
+          "SNDK",
+          "TSLA",
+          "MU",
+          "NVDA",
+          "AVGO"
+        ],
+        "note": "NVDA slipped below $130 (-6.46%, 239.5M vol); LEU (-11.72%) & SNDK (-11.39%) pinned near lows"
+      }
+    ]
+  },
+  "intradayMovers": {
+    "baselineScan": false,
+    "scanTimePT": "11:08 AM PT",
+    "scanTimeET": "2:08 PM ET",
+    "scanNumber": 5,
+    "priorScansToday": 4,
+    "carryoverProgression": [
+      {
+        "ticker": "S",
+        "scan1Pct": 3.54,
+        "scan4Pct": 2.1,
+        "scan5Pct": 2.92,
+        "deltaVsScan4Bps": 82,
+        "price": 32.82,
+        "volume": "18.73M",
+        "status": "Building / Accumulating",
+        "note": "Standout 2 PM surge (+82 bps) on 18.7M vol while QQQ hit -1.80%"
+      },
+      {
+        "ticker": "MOD",
+        "scan1Pct": null,
+        "scan4Pct": 36.01,
+        "scan5Pct": 36.55,
+        "deltaVsScan4Bps": 54,
+        "price": 194.7,
+        "volume": "6.77M",
+        "status": "Building / Accumulating",
+        "note": "Edged +54 bps higher on Samsung $15B talks"
+      },
+      {
+        "ticker": "TTAN",
+        "scan1Pct": 2.41,
+        "scan4Pct": 1.23,
+        "scan5Pct": 1.52,
+        "deltaVsScan4Bps": 29,
+        "price": 78.26,
+        "volume": "605K",
+        "status": "Building / Accumulating",
+        "note": "Built +29 bps off Scan #4 cleanly"
+      },
+      {
+        "ticker": "KR",
+        "scan1Pct": 1.15,
+        "scan4Pct": 0.33,
+        "scan5Pct": 0.33,
+        "deltaVsScan4Bps": 0,
+        "price": 70.53,
+        "volume": "2.55M",
+        "status": "Holding Tight",
+        "note": "Unchanged at $70.53"
+      },
+      {
+        "ticker": "DOCU",
+        "scan1Pct": 5.12,
+        "scan4Pct": 2.07,
+        "scan5Pct": 1.88,
+        "deltaVsScan4Bps": -19,
+        "price": 89.94,
+        "volume": "2.37M",
+        "status": "Holding Tight",
+        "note": "Holding above $89.74 open"
+      },
+      {
+        "ticker": "DG",
+        "scan1Pct": 0.89,
+        "scan4Pct": 0.2,
+        "scan5Pct": 0.01,
+        "deltaVsScan4Bps": -19,
+        "price": 138.19,
+        "volume": "1.41M",
+        "status": "Holding Tight",
+        "note": "Flat on the session"
+      },
+      {
+        "ticker": "VEEV",
+        "scan1Pct": 2.97,
+        "scan4Pct": 2.58,
+        "scan5Pct": 1.76,
+        "deltaVsScan4Bps": -82,
+        "price": 279.56,
+        "volume": "955K",
+        "status": "Fading / Reversing",
+        "note": "Gave back Hour-4 pop; still +1.17% above open"
+      },
+      {
+        "ticker": "SHOP",
+        "scan1Pct": null,
+        "scan4Pct": 6.11,
+        "scan5Pct": 4.48,
+        "deltaVsScan4Bps": -163,
+        "price": 148.01,
+        "volume": "8.92M",
+        "status": "Fading / Reversing",
+        "note": "Faded -163 bps to new LOD below $149 open"
+      },
+      {
+        "ticker": "IOT",
+        "scan1Pct": 0.19,
+        "scan4Pct": -1.12,
+        "scan5Pct": -2.7,
+        "deltaVsScan4Bps": -158,
+        "price": 41.86,
+        "volume": "2.41M",
+        "status": "Fading / Reversing",
+        "note": "Broke $42.50 pivot to new LOD $41.73"
+      },
+      {
+        "ticker": "ULTA",
+        "scan1Pct": 0.62,
+        "scan4Pct": -1.55,
+        "scan5Pct": -1.55,
+        "deltaVsScan4Bps": 0,
+        "price": 663.42,
+        "volume": "336K",
+        "status": "Fading / Reversing",
+        "note": "Flat vs Scan #4 inside $649–$681.45 buy zone"
+      }
+    ],
+    "freshThisHour": [
+      {
+        "ticker": "AVAV",
+        "price": 100.25,
+        "changePct": -3.67,
+        "open": 101.6,
+        "lod": 97.63,
+        "volume": "674K",
+        "direction": "Reversal Bounce (+184 bps)",
+        "note": "Rallied +$2.62 off LOD right back to $100.26 breakeven ahead of Tue Dec 8 AMC earnings"
+      },
+      {
+        "ticker": "IOT",
+        "price": 41.86,
+        "changePct": -2.7,
+        "open": 42.72,
+        "lod": 41.73,
+        "volume": "2.41M",
+        "direction": "Pivot Breakdown (-158 bps)",
+        "note": "Broke cleanly below $42.50 pivot to new LOD $41.73"
+      }
+    ]
+  },
+  "leadingPulse": {
+    "breakouts": [
+      "S ($32.82, +2.92%, 18.73M vol — Surged +82 bps in last 43 mins while QQQ fell to -1.80%)",
+      "MOD ($194.70, +36.55%, 6.77M vol) & TTAN ($78.26, +1.52%, +29 bps) — Building into 2 PM",
+      "DOCU ($89.94, +1.88%) & VEEV ($279.56, +1.76%) — Holding above opening prices"
+    ],
+    "supportTests": [
+      "AVAV ($100.25, -3.67% — HUGE +184 bps bounce back to $100.26 breakeven ahead of Tue Dec 8 AMC ER)",
+      "AMGN ($479.17, -1.27% — defending $475 flat-base pivot)",
+      "ULTA ($663.42, -1.55% — holding inside $649–$681.45 buy zone)"
+    ],
+    "stopAlerts": [
+      "ETON ($65.34, -9.45%, 834K vol — flushed -157 bps toward $64.50 LOD; +7.38% cushion left vs $60.85)",
+      "IOT ($41.86, -2.70%, 2.41M vol — broke $42.50 pivot to new LOD $41.73; watch $41.20 stop)",
+      "FTNT ($168.35, -5.55%, new LOD $167.61) & NVDA ($129.85, -6.46%, 239.5M vol, below $130)",
+      "SHOP ($148.01, +4.48% — faded -163 bps below $149 open to new LOD)"
+    ]
+  }
+}
