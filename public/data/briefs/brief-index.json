@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-07-intraday-0701.json",
+  "latest": "brief-2026-12-07-intraday-0821.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-07-intraday-0821",
+      "date": "2026-12-07",
+      "session": "intraday",
+      "label": "Intraday Scan #2 — 8:21 AM PT / 11:21 AM ET (Cumulative)",
+      "file": "brief-2026-12-07-intraday-0821.json",
+      "regime": "Market Update"
+    },
     {
       "id": "brief-2026-12-07-intraday-0701",
       "date": "2026-12-07",
