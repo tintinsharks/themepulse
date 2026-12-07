@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-07-intraday-1327.json",
+  "latest": "brief-2026-12-07-pm.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-07-pm",
+      "date": "2026-12-07",
+      "session": "pm",
+      "label": "Postmarket Brief — Mon Dec 7, 2026 (6:15 PM ET)",
+      "file": "brief-2026-12-07-pm.json",
+      "regime": "Market Update"
+    },
     {
       "id": "brief-2026-12-07-intraday-1327",
       "date": "2026-12-07",
