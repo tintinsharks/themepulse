@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-07-1636",
-  "generatedAt": "2026-12-07T21:36:29.045Z",
+  "id": "zanger-2026-12-07-1821",
+  "generatedAt": "2026-12-07T23:21:41.817Z",
   "stamp": {
     "date": "2026-12-07",
-    "hhmm": "1636",
-    "pretty": "2026-12-07 16:36 ET",
-    "hours": 16,
-    "minutes": 36,
+    "hhmm": "1821",
+    "pretty": "2026-12-07 18:21 ET",
+    "hours": 18,
+    "minutes": 21,
     "day": 1
   },
   "clock": {
@@ -16,13 +16,13 @@
   },
   "mode": "Live Intraday (681 quotes from https://themepulse.vercel.app)",
   "phase": {
-    "id": "close",
-    "label": "CLOSING BELL WRAP",
-    "subtitle": "End-of-day breakout hold check & tomorrow's focus list",
-    "accent": "#a78bfa"
+    "id": "midday",
+    "label": "INTRADAY UPDATE",
+    "subtitle": "Fresh breakouts, volume flow & tape health check",
+    "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-07",
-  "subject": "🏁 EOD Best Setups: NXST, STGW, COKE · 5 BO (2 NEW) · ⚠️ 8 DMG | SPY -0.9% QQQ -1.6% — 16:36 ET",
+  "subject": "🎯 Best Setups: NXST, STGW, COKE · 5 BO · ⚠️ 8 DMG | SPY -0.9% QQQ -1.6% — 18:21 ET",
   "breakoutCount": 5,
   "moverCount": 7,
   "market": {
@@ -67,45 +67,45 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 720.83,
-        "change": -0.36,
-        "changePct": -0.05
+        "price": 721.172,
+        "change": -0.02,
+        "changePct": 0
       },
       {
         "name": "Nasdaq 100",
-        "price": 643.8,
-        "change": -0.36,
-        "changePct": -0.06
+        "price": 644.93,
+        "change": 0.77,
+        "changePct": 0.12
       },
       {
         "name": "Russell 2000",
-        "price": 271.29999,
-        "change": -0.14,
-        "changePct": -0.05
+        "price": 271.26,
+        "change": -0.18,
+        "changePct": -0.07
       },
       {
         "name": "Dow",
-        "price": 504.2099,
-        "change": -0.22,
-        "changePct": -0.04
+        "price": 504.2014,
+        "change": -0.23,
+        "changePct": -0.05
       },
       {
         "name": "Crude Oil",
-        "price": 81.31,
-        "change": -1.76,
-        "changePct": -2.1187
+        "price": 81.23,
+        "change": -0.36,
+        "changePct": -0.44123
       },
       {
         "name": "Gold",
-        "price": 3803.2,
-        "change": 19.9,
-        "changePct": 0.526
+        "price": 3814.1,
+        "change": 29.3,
+        "changePct": 0.77415
       },
       {
         "name": "BTC/USD",
-        "price": 47551.97,
-        "change": 1157.325,
-        "changePct": 2.49452
+        "price": 47977.15,
+        "change": 1582.505,
+        "changePct": 3.41096
       }
     ],
     "vix": {
@@ -179,7 +179,7 @@
   },
   "delta": {
     "hasPriorState": true,
-    "newBreakoutCount": 2,
+    "newBreakoutCount": 0,
     "fadedCount": 12,
     "fadedBreakouts": [
       {
@@ -311,7 +311,7 @@
         "list": "PORT",
         "theme": "Consumer",
         "chg": -3.11143,
-        "zvr": 0.89,
+        "zvr": 0.9,
         "cr": 2,
         "rs": 98,
         "tags": [
@@ -530,7 +530,7 @@
         "tier": "lead",
         "price": 61.54,
         "chg": -14.71729,
-        "volume": 2145784,
+        "volume": 2147576,
         "is9M": false,
         "dollarMove": -10.62,
         "fromOpen": -14.086276699706824,
@@ -558,7 +558,7 @@
         "inCoreBase": true,
         "reclaim50": false,
         "below50": false,
-        "score": 79,
+        "score": 79.1,
         "alphaPts": 2,
         "guiraoResistance": 72.66,
         "pivotGapPct": -15.3,
@@ -590,11 +590,11 @@
         "tier": "lead",
         "price": 8.1,
         "chg": -10.79295,
-        "volume": 6135536,
+        "volume": 6169274,
         "is9M": false,
         "dollarMove": -0.98,
         "fromOpen": -8.022483392948388,
-        "zvr": 2,
+        "zvr": 2.01,
         "cr": 26,
         "rs": 90,
         "eps": 17,
@@ -618,7 +618,7 @@
         "inCoreBase": true,
         "reclaim50": false,
         "below50": true,
-        "score": 59.3,
+        "score": 59.4,
         "alphaPts": 0,
         "guiraoResistance": 10.25,
         "pivotGapPct": -20.98,
@@ -650,7 +650,7 @@
         "tier": "lead",
         "price": 23.57,
         "chg": -10.27788,
-        "volume": 12031983,
+        "volume": 12048098,
         "is9M": true,
         "dollarMove": -2.7,
         "fromOpen": -13.599706744868033,
@@ -710,11 +710,11 @@
         "tier": "lead",
         "price": 65.47,
         "chg": -9.95736,
-        "volume": 2836987,
+        "volume": 2846305,
         "is9M": false,
         "dollarMove": -7.24,
         "fromOpen": -6.471428571428572,
-        "zvr": 1.07,
+        "zvr": 1.08,
         "cr": 16,
         "rs": 90,
         "eps": 83,
@@ -770,7 +770,7 @@
         "tier": "lead",
         "price": 110.47,
         "chg": -9.9307,
-        "volume": 4986286,
+        "volume": 5015515,
         "is9M": false,
         "dollarMove": -12.18,
         "fromOpen": -8.702479338842972,
@@ -798,7 +798,7 @@
         "inCoreBase": true,
         "reclaim50": false,
         "below50": true,
-        "score": 54.1,
+        "score": 54.2,
         "alphaPts": 6,
         "guiraoResistance": 139.92,
         "pivotGapPct": -21.05,
@@ -830,7 +830,7 @@
         "tier": "lead",
         "price": 208.74,
         "chg": -8.61171,
-        "volume": 4680635,
+        "volume": 4698012,
         "is9M": false,
         "dollarMove": -19.67,
         "fromOpen": -9.905477146186714,
@@ -890,7 +890,7 @@
         "tier": "lead",
         "price": 11.41,
         "chg": -8.5004,
-        "volume": 3673224,
+        "volume": 3675427,
         "is9M": false,
         "dollarMove": -1.06,
         "fromOpen": -6.8571428571428505,
@@ -950,11 +950,11 @@
         "tier": "lead",
         "price": 245.47,
         "chg": -8.17029,
-        "volume": 13682757,
+        "volume": 13716384,
         "is9M": true,
         "dollarMove": -21.84,
         "fromOpen": -8.454538673827106,
-        "zvr": 0.8,
+        "zvr": 0.81,
         "cr": 7,
         "rs": 95,
         "eps": 67,
@@ -1143,7 +1143,7 @@
         "chg": 0.85966,
         "fromOpen": 1.6522264759218253,
         "thrust": 0.1,
-        "zvr": 0.7,
+        "zvr": 0.71,
         "cr": 88,
         "rs": 92,
         "eps": 17,
@@ -1773,7 +1773,7 @@
         "chg": -3.11143,
         "fromOpen": -4.151753758052967,
         "thrust": -0.4,
-        "zvr": 0.89,
+        "zvr": 0.9,
         "cr": 2,
         "rs": 98,
         "eps": 29,
@@ -1956,7 +1956,7 @@
             "grade": "B",
             "aPlusScore": 57,
             "chg": 0.85966,
-            "zvr": 0.7,
+            "zvr": 0.71,
             "rs": 92,
             "isBreakout": false
           },
@@ -1988,7 +1988,7 @@
         "aPlusACount": 0,
         "pctGreen": 33,
         "avgChg": -1.5,
-        "avgZvr": 0.96,
+        "avgZvr": 0.97,
         "avgRs": 90,
         "avgScore": 25,
         "breakoutCount": 0,
@@ -2145,7 +2145,7 @@
             "grade": "C",
             "aPlusScore": 20,
             "chg": -8.17029,
-            "zvr": 0.8,
+            "zvr": 0.81,
             "rs": 95,
             "isBreakout": false
           }
@@ -2250,7 +2250,7 @@
             "grade": "C",
             "aPlusScore": 24,
             "chg": -3.11143,
-            "zvr": 0.89,
+            "zvr": 0.9,
             "rs": 98,
             "isBreakout": false
           }
@@ -2425,7 +2425,7 @@
         "aPlusACount": 0,
         "pctGreen": 0,
         "avgChg": -1.3,
-        "avgZvr": 0.97,
+        "avgZvr": 0.99,
         "avgRs": 80,
         "avgScore": 16,
         "breakoutCount": 0,
@@ -2472,7 +2472,7 @@
             "grade": "C",
             "aPlusScore": 13,
             "chg": -0.86708,
-            "zvr": 0.54,
+            "zvr": 0.58,
             "rs": 79,
             "isBreakout": false
           },
@@ -2481,7 +2481,7 @@
             "grade": "C",
             "aPlusScore": 12,
             "chg": -1.8381,
-            "zvr": 0.94,
+            "zvr": 0.95,
             "rs": 70,
             "isBreakout": false
           }
@@ -2720,7 +2720,7 @@
           "price": 50.45,
           "chg": 0.85966,
           "fromOpen": 1.6522264759218253,
-          "zvr": 0.7,
+          "zvr": 0.71,
           "cr": 88,
           "rs": 92,
           "eps": 17,
@@ -3083,7 +3083,7 @@
           "price": 50.45,
           "chg": 0.85966,
           "fromOpen": 1.6522264759218253,
-          "zvr": 0.7,
+          "zvr": 0.71,
           "cr": 88,
           "rs": 92,
           "eps": 17,
@@ -3148,7 +3148,7 @@
           "price": 79.25,
           "chg": -2.10006,
           "fromOpen": -3.3064909712054558,
-          "zvr": 1.06,
+          "zvr": 1.11,
           "cr": 1,
           "rs": 90,
           "eps": 43,
@@ -3675,6 +3675,42 @@
         "url": "https://finance.yahoo.com/markets/stocks/articles/32-rebound-beaten-down-cable-201116662.html"
       }
     ],
+    "RARE": [
+      {
+        "title": "Ultragenyxs founding CEO to depart, lead new gene therapy startup",
+        "source": "",
+        "date": "Today 12:17PM",
+        "url": "https://finance.yahoo.com/healthcare/articles/ultragenyx-founding-ceo-depart-lead-171700513.html"
+      },
+      {
+        "title": "Ultragenyx Announces Retirement of President and CEO Dr. Emil Kakkis",
+        "source": "",
+        "date": "08:30AM",
+        "url": "/news/430654/ultragenyx-announces-retirement-of-president-and-ceo-dr-emil-kakkis"
+      },
+      {
+        "title": "Ultragenyx to Participate at Investor Conferences in December",
+        "source": "",
+        "date": "Nov-24-26 04:05PM",
+        "url": "/news/427062/ultragenyx-to-participate-at-investor-conferences-in-december"
+      }
+    ],
+    "SONO": [
+      {
+        "title": "Sonos Announces Participation in Upcoming Conferences",
+        "source": "",
+        "date": "Dec-03-26 04:05PM",
+        "url": "https://www.businesswire.com/news/home/20261203992292/en/"
+      }
+    ],
+    "RGR": [
+      {
+        "title": "FTC Imposes Strict Board Restrictions on Beretta's 25% Stake in Rival Sturm Ruger",
+        "source": "",
+        "date": "Nov-25-26 12:22PM",
+        "url": "https://www.wsj.com/business/ftc-imposes-strict-board-restrictions-on-berettas-25-stake-in-rival-sturm-ruger-2d0cc315?mod=wsj_FV"
+      }
+    ],
     "REGN": [
       {
         "title": "Alvotech stock jumps after FDA approves JYELEI as interchangeable biosimilar",
@@ -3715,6 +3751,14 @@
         "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-market-wild-ride-nasdaq-nvidia-slash-losses-anthropic-higher?mod=IBD_FV"
       }
     ],
+    "GDYN": [
+      {
+        "title": "Grid Dynamics Awarded a 2026 AWS Partner Award",
+        "source": "",
+        "date": "Dec-02-26 08:15AM",
+        "url": "/news/429222/grid-dynamics-awarded-a-2026-aws-partner-award"
+      }
+    ],
     "BHVN": [
       {
         "title": "Biohaven Receives $350 Million Following Completion of SK Biopharmaceuticals Licensing Agreement",
@@ -3733,6 +3777,26 @@
         "source": "",
         "date": "Nov-30-26 12:40AM",
         "url": "https://finance.yahoo.com/healthcare/articles/biotech-stocks-more-doubled-p-054031803.html"
+      }
+    ],
+    "OKTA": [
+      {
+        "title": "Okta Stock: Unlock Potential For A Hefty Return Or To Purchase Shares At A Discount",
+        "source": "",
+        "date": "Dec-04-26 02:34PM",
+        "url": "https://www.investors.com/research/options/okta-stock-security-tech-markets-options-trade-strategy?mod=IBD_FV"
+      },
+      {
+        "title": "Five Security and Software Reports, Five Raised Outlooks This Week",
+        "source": "",
+        "date": "09:25AM",
+        "url": "/news/430256/five-security-and-software-reports-five-raised-outlooks-this-week"
+      },
+      {
+        "title": "Tech sector reverses into positive territory, as cybersecurity stocks take the lead",
+        "source": "",
+        "date": "Dec-03-26 09:50AM",
+        "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-nasdaq-s-p-500-cybersecruity-encryption-warning-jensen-huang-public-hearing/card/tech-sector-reverses-into-positive-territory-as-cybersecurity-stocks-take-the-lead-wr7exwINv0dF24W7rYTr?mod=mw_FV"
       }
     ],
     "U": [
@@ -3763,28 +3827,6 @@
         "url": "https://finance.yahoo.com/media-advertising/articles/stagwell-expands-owned-media-portfolio-164936785.html"
       }
     ],
-    "TPC": [
-      {
-        "title": "Lunda Construction Awarded $48.5 Million Bridge and Highway Construction Package for the I-494: Airport to Highway 169 Project 2",
-        "source": "",
-        "date": "Today 11:51AM",
-        "url": "/news/430787/lunda-construction-awarded-485-million-bridge-and-highway-construction-package-for-the-i-494-airport-to-highway-169-project-2"
-      },
-      {
-        "title": "Quanta Services, Tutor Perini Lead Infrastructure Stock Comeback After AI Sell-Off",
-        "source": "",
-        "date": "Dec-04-26 03:45PM",
-        "url": "https://www.investors.com/news/quanta-services-tutor-perini-sky-harbour-api-group-ai-data-centers?mod=IBD_FV"
-      }
-    ],
-    "RGR": [
-      {
-        "title": "FTC Imposes Strict Board Restrictions on Beretta's 25% Stake in Rival Sturm Ruger",
-        "source": "",
-        "date": "Nov-25-26 12:22PM",
-        "url": "https://www.wsj.com/business/ftc-imposes-strict-board-restrictions-on-berettas-25-stake-in-rival-sturm-ruger-2d0cc315?mod=wsj_FV"
-      }
-    ],
     "COKE": [
       {
         "title": "Coca-Cola Consolidated Appoints Josh Dorminy to Board of Directors",
@@ -3805,60 +3847,18 @@
         "url": "https://finance.yahoo.com/markets/article/legendary-investor-warren-buffett-dies-at-age-96-231642599.html"
       }
     ],
-    "RARE": [
+    "TPC": [
       {
-        "title": "Ultragenyxs founding CEO to depart, lead new gene therapy startup",
+        "title": "Lunda Construction Awarded $48.5 Million Bridge and Highway Construction Package for the I-494: Airport to Highway 169 Project 2",
         "source": "",
-        "date": "Today 12:17PM",
-        "url": "https://finance.yahoo.com/healthcare/articles/ultragenyx-founding-ceo-depart-lead-171700513.html"
+        "date": "Today 11:51AM",
+        "url": "/news/430787/lunda-construction-awarded-485-million-bridge-and-highway-construction-package-for-the-i-494-airport-to-highway-169-project-2"
       },
       {
-        "title": "Ultragenyx Announces Retirement of President and CEO Dr. Emil Kakkis",
+        "title": "Quanta Services, Tutor Perini Lead Infrastructure Stock Comeback After AI Sell-Off",
         "source": "",
-        "date": "08:30AM",
-        "url": "/news/430654/ultragenyx-announces-retirement-of-president-and-ceo-dr-emil-kakkis"
-      },
-      {
-        "title": "Ultragenyx to Participate at Investor Conferences in December",
-        "source": "",
-        "date": "Nov-24-26 04:05PM",
-        "url": "/news/427062/ultragenyx-to-participate-at-investor-conferences-in-december"
-      }
-    ],
-    "SONO": [
-      {
-        "title": "Sonos Announces Participation in Upcoming Conferences",
-        "source": "",
-        "date": "Dec-03-26 04:05PM",
-        "url": "https://www.businesswire.com/news/home/20261203992292/en/"
-      }
-    ],
-    "OKTA": [
-      {
-        "title": "Okta Stock: Unlock Potential For A Hefty Return Or To Purchase Shares At A Discount",
-        "source": "",
-        "date": "Dec-04-26 02:34PM",
-        "url": "https://www.investors.com/research/options/okta-stock-security-tech-markets-options-trade-strategy?mod=IBD_FV"
-      },
-      {
-        "title": "Five Security and Software Reports, Five Raised Outlooks This Week",
-        "source": "",
-        "date": "09:25AM",
-        "url": "/news/430256/five-security-and-software-reports-five-raised-outlooks-this-week"
-      },
-      {
-        "title": "Tech sector reverses into positive territory, as cybersecurity stocks take the lead",
-        "source": "",
-        "date": "Dec-03-26 09:50AM",
-        "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-nasdaq-s-p-500-cybersecruity-encryption-warning-jensen-huang-public-hearing/card/tech-sector-reverses-into-positive-territory-as-cybersecurity-stocks-take-the-lead-wr7exwINv0dF24W7rYTr?mod=mw_FV"
-      }
-    ],
-    "GDYN": [
-      {
-        "title": "Grid Dynamics Awarded a 2026 AWS Partner Award",
-        "source": "",
-        "date": "Dec-02-26 08:15AM",
-        "url": "/news/429222/grid-dynamics-awarded-a-2026-aws-partner-award"
+        "date": "Dec-04-26 03:45PM",
+        "url": "https://www.investors.com/news/quanta-services-tutor-perini-sky-harbour-api-group-ai-data-centers?mod=IBD_FV"
       }
     ]
   },
@@ -4079,7 +4079,7 @@
       "tier": null,
       "price": 217.32,
       "chg": 4.10539,
-      "volume": 486437,
+      "volume": 487716,
       "is9M": false,
       "dollarMove": 8.57,
       "fromOpen": 1.6630411900919295,
@@ -4129,72 +4129,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "LQDA",
-      "company": "Liquidia Corporation",
-      "theme": "Healthcare",
-      "themeId": "health",
-      "layer": "Biotech",
-      "layerStatus": "lead",
-      "layerRank": 89,
-      "layerFlags": [],
-      "tier": null,
-      "price": 62.9,
-      "chg": 2.35964,
-      "volume": 1985245,
-      "is9M": false,
-      "dollarMove": 1.45,
-      "fromOpen": 3.334976178741589,
-      "zvr": 1.25,
-      "cr": 97,
-      "rs": 91,
-      "eps": 89,
-      "epsTip": "EPS Rating 89 — last qtr +200% · prior qtr +200% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
-      "epsAccel": false,
-      "earningsDays": 62,
-      "earningsDisplay": "~2/8/2027",
-      "adr": 5.9,
-      "off52": -32.8,
-      "sma20Pct": 12.1,
-      "ext20Adr": 2.05,
-      "isFresh": false,
-      "emaStack": true,
-      "ppCount": 1,
-      "avgDollarVol": 260978276,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB$"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 59.3,
-      "alphaPts": -8,
-      "guiraoResistance": 64,
-      "pivotGapPct": -1.72,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": true,
-      "peadDoubleBeat": false,
-      "lastEpsSurprisePct": -375,
-      "lastRevenueSurprisePct": 5.19,
-      "positiveSurpriseStreak": 0,
-      "instNetChangePct": -15.244,
-      "udv20": 2.29,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": true,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "CHTR",
@@ -4208,7 +4144,7 @@
       "tier": null,
       "price": 160.02,
       "chg": 6.47415,
-      "volume": 4454965,
+      "volume": 4457750,
       "is9M": false,
       "dollarMove": 9.73,
       "fromOpen": 6.247925104574725,
@@ -4273,11 +4209,11 @@
       "tier": "lead",
       "price": 1035.23,
       "chg": 1.60869,
-      "volume": 1138699,
+      "volume": 1140431,
       "is9M": false,
       "dollarMove": 16.39,
       "fromOpen": 1.5020933219597854,
-      "zvr": 1.29,
+      "zvr": 1.3,
       "cr": 87,
       "rs": 92,
       "eps": 41,
@@ -4326,6 +4262,70 @@
       "isNewMover": false
     },
     {
+      "ticker": "LQDA",
+      "company": "Liquidia Corporation",
+      "theme": "Healthcare",
+      "themeId": "health",
+      "layer": "Biotech",
+      "layerStatus": "lead",
+      "layerRank": 89,
+      "layerFlags": [],
+      "tier": null,
+      "price": 62.9,
+      "chg": 2.35964,
+      "volume": 1986751,
+      "is9M": false,
+      "dollarMove": 1.45,
+      "fromOpen": 3.334976178741589,
+      "zvr": 1.25,
+      "cr": 97,
+      "rs": 91,
+      "eps": 89,
+      "epsTip": "EPS Rating 89 — last qtr +200% · prior qtr +200% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
+      "epsAccel": false,
+      "earningsDays": 62,
+      "earningsDisplay": "~2/8/2027",
+      "adr": 5.9,
+      "off52": -32.8,
+      "sma20Pct": 12.1,
+      "ext20Adr": 2.05,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 1,
+      "avgDollarVol": 260978276,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB$"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 59.3,
+      "alphaPts": -8,
+      "guiraoResistance": 64,
+      "pivotGapPct": -1.72,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": true,
+      "peadDoubleBeat": false,
+      "lastEpsSurprisePct": -375,
+      "lastRevenueSurprisePct": 5.19,
+      "positiveSurpriseStreak": 0,
+      "instNetChangePct": -15.244,
+      "udv20": 2.29,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": true,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
       "ticker": "BHVN",
       "company": "Biohaven Ltd.",
       "theme": "Healthcare",
@@ -4337,7 +4337,7 @@
       "tier": null,
       "price": 15.32,
       "chg": 6.24133,
-      "volume": 2514720,
+      "volume": 2515539,
       "is9M": false,
       "dollarMove": 0.9,
       "fromOpen": 4.1468388851121585,
@@ -4367,7 +4367,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 56.8,
+      "score": 56.9,
       "alphaPts": 0,
       "guiraoResistance": 16.49,
       "pivotGapPct": -7.1,
@@ -4401,11 +4401,11 @@
       "tier": "lead",
       "price": 85.56,
       "chg": 2.78712,
-      "volume": 2028735,
+      "volume": 2053477,
       "is9M": false,
       "dollarMove": 2.32,
       "fromOpen": 0.4284288984095497,
-      "zvr": 1.93,
+      "zvr": 1.95,
       "cr": 79,
       "rs": 99,
       "eps": 83,
@@ -4429,7 +4429,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 82.4,
+      "score": 82.6,
       "alphaPts": 6,
       "guiraoResistance": 90.87,
       "pivotGapPct": -5.84,
@@ -4449,7 +4449,7 @@
       "pipelineNews": [],
       "inAdr5Liq": true,
       "isNew": false,
-      "isNewMover": true
+      "isNewMover": false
     },
     {
       "ticker": "RARE",
@@ -4463,7 +4463,7 @@
       "tier": null,
       "price": 19.27,
       "chg": 2.39107,
-      "volume": 4934054,
+      "volume": 4934056,
       "is9M": false,
       "dollarMove": 0.45,
       "fromOpen": 7.53348214285714,
