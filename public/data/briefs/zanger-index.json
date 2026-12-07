@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-06-2147.json",
+  "latest": "zanger-2026-12-07-0911.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-07-0911",
+      "file": "zanger-2026-12-07-0911.json",
+      "date": "2026-12-07",
+      "et": "2026-12-07 09:11 ET",
+      "phase": "premarket",
+      "label": "2026-12-07 09:11 ET · PRE-MARKET BRIEF",
+      "subject": "☀️ Pre-Market Brief: 37 BO | S&P -0.4% NQ -1.0% — 09:11 ET",
+      "breakoutCount": 37,
+      "moverCount": 39,
+      "decision": "NO",
+      "score": 37
+    },
     {
       "id": "zanger-2026-12-06-2147",
       "file": "zanger-2026-12-06-2147.json",
@@ -195,19 +208,6 @@
       "moverCount": 45,
       "decision": "NO",
       "score": 55
-    },
-    {
-      "id": "zanger-2026-12-04-0941",
-      "file": "zanger-2026-12-04-0941.json",
-      "date": "2026-12-04",
-      "et": "2026-12-04 09:41 ET",
-      "phase": "open",
-      "label": "2026-12-04 09:41 ET · OPENING RANGE SCAN",
-      "subject": "🔔 Open Zanger: 31 BO (28 NEW) (INTA, PAYC, DUOL +28) · 50 Movers | SPY -0.7% QQQ -1.6% — 09:41 ET",
-      "breakoutCount": 31,
-      "moverCount": 50,
-      "decision": "CAUTION",
-      "score": 61
     }
   ]
 }
