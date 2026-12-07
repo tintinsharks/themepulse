@@ -12,7 +12,7 @@
   "px": 45.81,
   "layer": "Threat Operations",
   "peak": 56.11,
-  "last_seen": "2026-12-05",
+  "last_seen": "2026-12-07",
   "ondeck": false
  },
  "CDNA": {
@@ -20,7 +20,7 @@
   "px": 86.66,
   "layer": "Diagnostics",
   "peak": 86.66,
-  "last_seen": "2026-12-05",
+  "last_seen": "2026-12-07",
   "ondeck": true
  },
  "TWST": {
@@ -28,7 +28,7 @@
   "px": 120.67,
   "layer": "Diagnostics",
   "peak": 120.67,
-  "last_seen": "2026-12-05",
+  "last_seen": "2026-12-07",
   "ondeck": false
  },
  "MRNA": {
@@ -36,7 +36,7 @@
   "px": 212.08,
   "layer": "Oncology",
   "peak": 253.34,
-  "last_seen": "2026-12-05",
+  "last_seen": "2026-12-07",
   "ondeck": false
  },
  "TGTX": {
@@ -44,7 +44,7 @@
   "px": 63.99,
   "layer": "Oncology",
   "peak": 70.82,
-  "last_seen": "2026-12-05",
+  "last_seen": "2026-12-07",
   "ondeck": false
  },
  "OKTA": {
@@ -52,7 +52,7 @@
   "px": 206.28,
   "layer": "Platform + Endpoint",
   "peak": 239.18,
-  "last_seen": "2026-12-05",
+  "last_seen": "2026-12-07",
   "ondeck": false
  },
  "AMRX": {
@@ -61,7 +61,9 @@
   "layer": "Specialty Pharma",
   "peak": 21.74,
   "last_seen": "2026-12-01",
-  "ondeck": true
+  "ondeck": true,
+  "exited": "2026-12-07",
+  "exit_px": 22.99
  },
  "BHC": {
   "entered": "2026-11-24",
@@ -79,7 +81,9 @@
   "layer": "Providers + Facilities",
   "peak": 26.83,
   "last_seen": "2026-11-30",
-  "ondeck": true
+  "ondeck": true,
+  "exited": "2026-12-07",
+  "exit_px": 26.46
  },
  "ACHC": {
   "entered": "2026-11-24",
@@ -97,7 +101,9 @@
   "layer": "Specialty Pharma",
   "peak": 5.38,
   "last_seen": "2026-12-01",
-  "ondeck": true
+  "ondeck": true,
+  "exited": "2026-12-07",
+  "exit_px": 6.07
  },
  "MGNI": {
   "entered": "2026-11-25",
@@ -141,7 +147,9 @@
   "layer": "Providers + Facilities",
   "peak": 16.45,
   "last_seen": "2026-11-30",
-  "ondeck": true
+  "ondeck": true,
+  "exited": "2026-12-07",
+  "exit_px": 16.62
  },
  "RDWR": {
   "entered": "2026-12-01",
@@ -149,14 +157,16 @@
   "layer": "Cloud + Network Sec",
   "peak": 37.85,
   "last_seen": "2026-12-01",
-  "ondeck": false
+  "ondeck": false,
+  "exited": "2026-12-07",
+  "exit_px": 42.65
  },
  "ZS": {
   "entered": "2026-12-01",
   "px": 260.46,
   "layer": "Cloud + Network Sec",
   "peak": 302.75,
-  "last_seen": "2026-12-05",
+  "last_seen": "2026-12-07",
   "ondeck": false
  },
  "NET": {
@@ -164,7 +174,7 @@
   "px": 336.09,
   "layer": "Cloud + Network Sec",
   "peak": 384.01,
-  "last_seen": "2026-12-05",
+  "last_seen": "2026-12-07",
   "ondeck": true
  },
  "RPD": {
@@ -172,7 +182,7 @@
   "px": 17.19,
   "layer": "Threat Operations",
   "peak": 18.64,
-  "last_seen": "2026-12-05",
+  "last_seen": "2026-12-07",
   "ondeck": true
  },
  "LAES": {
@@ -196,7 +206,7 @@
   "px": 466.61,
   "layer": "Platform + Endpoint",
   "peak": 466.61,
-  "last_seen": "2026-12-05",
+  "last_seen": "2026-12-07",
   "ondeck": true
  }
 }
