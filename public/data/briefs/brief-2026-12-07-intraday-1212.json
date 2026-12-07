@@ -1,0 +1,629 @@
+{
+  "id": "brief-2026-12-07-intraday-1212",
+  "date": "2026-12-07",
+  "session": "intraday",
+  "label": "Intraday Scan #6 — 12:12 PM PT / 3:12 PM ET (Power Hour Cumulative)",
+  "headline": "Power Hour Distribution: ETON Plunges -14.25% Near Entry ($61.88) & Cyber/Software Fade (S, DOCU, TTAN, CRWD, NTSK), While MMSI (+10.10%, 98% CR) & VEEV (+2.30%) Lead",
+  "regime": {
+    "status": "Under Pressure / Power Hour Distribution",
+    "exposure": "20%–30%",
+    "breadthLeading": 6,
+    "breadthBreakingDown": 16,
+    "breadthRatio": "0.38:1",
+    "spy": {
+      "price": 719.55,
+      "changePct": -1.17,
+      "note": "Heavy near LOD ($718.94) on 5.11M vol; -$13.79 below 200d SMA"
+    },
+    "qqq": {
+      "price": 642.5,
+      "changePct": -1.82,
+      "note": "Pinned near lows (LOD $641.28) on 27.78M vol"
+    },
+    "iwm": {
+      "price": 271.31,
+      "changePct": -1.63,
+      "note": "Slid -18 bps to new LOD ($270.98) on 2.37M vol"
+    },
+    "summary": "Broad late-day selling hit Power Hour (SPY -1.17%, QQQ -1.82%, IWM -1.63% new LOD, VIX back up to 23.88 / +10.20%). Earlier software/cyber standouts faded hard (S -157 bps to +1.35%, DOCU -101 bps below open, TTAN -114 bps, CRWD -8.57%, NTSK -6.85%), and ETON flushed -480 bps to -14.25% ($61.88) with no company news. Bright spots: Merit Medical (MMSI +10.10%, 98% CR on $750M BSX coil deal), Veeva (VEEV +2.30%, +54 bps Power Hour push), and Amgen (AMGN -0.97%, +30 bps defense of $475 pivot)."
+  },
+  "macroTape": {
+    "vix": {
+      "value": "23.88",
+      "change": "+10.20%",
+      "note": "Ticked back up from 23.62 at Scan #5 (HOD 24.71)"
+    },
+    "us10y": {
+      "value": "5.01%",
+      "change": "-0.8 bp",
+      "note": "Elevated at 5.01% ahead of tomorrow's FOMC (100% 25 bps hike priced)"
+    },
+    "wti": {
+      "value": "$83.49",
+      "change": "Firm",
+      "note": "Firm crude supporting hawkish Fed expectations"
+    },
+    "dxy": {
+      "value": "104.98",
+      "change": "Firm",
+      "note": "Strong dollar pressuring multinational mega-cap tech"
+    }
+  },
+  "breakouts": [
+    {
+      "ticker": "MOD",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "QMAG"
+      ],
+      "price": 191.83,
+      "chgPct": 34.53,
+      "zvr": 9.1,
+      "thrust": 31.4,
+      "cr": 13,
+      "rs": 95,
+      "layer": "Data Center Cooling / M&A",
+      "note": "Eased -202 bps off 2 PM levels (7.28M vol) on Samsung $15B takeover talks (M&A arb)"
+    },
+    {
+      "ticker": "MMSI",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 91.14,
+      "chgPct": 10.1,
+      "zvr": 1.8,
+      "thrust": 18.2,
+      "cr": 98,
+      "rs": 88,
+      "layer": "Medical Devices / M&A",
+      "note": "FRESH POWER HOUR LEADER: Marched all day to new HOD $91.28 (98% CR, 1.14M vol) on $750M cash deal for BSX embolization coils"
+    },
+    {
+      "ticker": "SHOP",
+      "types": [
+        "ZANGER",
+        "SB4%"
+      ],
+      "price": 147.86,
+      "chgPct": 4.37,
+      "zvr": 3.2,
+      "thrust": 14,
+      "cr": 12,
+      "rs": 86,
+      "layer": "E-Commerce Software",
+      "note": "Pinned below $149 open (LOD $146.71, 10.14M vol) — avoid chasing"
+    },
+    {
+      "ticker": "ATEN",
+      "types": [
+        "ZANGER"
+      ],
+      "price": 36.24,
+      "chgPct": 2.93,
+      "zvr": 2.4,
+      "thrust": 7,
+      "cr": 4,
+      "rs": 86,
+      "layer": "Networking / Security",
+      "note": "Faded off $38.30 HOD to $36.15 LOD (2.40M vol) — squatting into Power Hour"
+    },
+    {
+      "ticker": "S",
+      "types": [
+        "ZANGER",
+        "9M"
+      ],
+      "price": 32.32,
+      "chgPct": 1.35,
+      "zvr": 4.1,
+      "thrust": 5.5,
+      "cr": 26,
+      "rs": 94,
+      "layer": "Cybersecurity / EP",
+      "note": "Faded -157 bps off 2:20 PM peak ($32.94) on 22.35M vol; still holding above $32.00 open"
+    },
+    {
+      "ticker": "VEEV",
+      "types": [
+        "ZANGER"
+      ],
+      "price": 281.06,
+      "chgPct": 2.3,
+      "zvr": 2.2,
+      "thrust": 5.1,
+      "cr": 72,
+      "rs": 87,
+      "layer": "Life Sciences Cloud",
+      "note": "STANDOUT POWER HOUR PUSH: Rallied +54 bps in last hour (+1.76% -> +2.30%, 1.10M vol) — cleanest software breakout"
+    },
+    {
+      "ticker": "DOCU",
+      "types": [
+        "ZANGER"
+      ],
+      "price": 89.05,
+      "chgPct": 0.87,
+      "zvr": 2.5,
+      "thrust": 2.2,
+      "cr": 16,
+      "rs": 89,
+      "layer": "Enterprise Software / EP",
+      "note": "Faded -101 bps below $89.74 open (2.65M vol); watch $88.50 trail stop"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "S",
+      "price": 32.32,
+      "chgPct": 1.35,
+      "zvr": 4.1,
+      "cr": 26,
+      "rs": 94,
+      "alerts": [
+        "VOL SURGE",
+        "SQUATTING"
+      ],
+      "note": "Gave back -157 bps off 2 PM surge on 22.35M vol; still above $32 open; keep $31.50 trail stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "DOCU",
+      "price": 89.05,
+      "chgPct": 0.87,
+      "zvr": 2.5,
+      "cr": 16,
+      "rs": 89,
+      "alerts": [
+        "SQUATTING"
+      ],
+      "note": "Faded -101 bps below $89.74 open (2.65M vol); defend $88.50 trail stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "ULTA",
+      "price": 656.37,
+      "chgPct": -2.6,
+      "zvr": 1.5,
+      "cr": 2,
+      "rs": 81,
+      "alerts": [
+        "NEW LOD",
+        "SUPPORT TEST"
+      ],
+      "note": "Faded -105 bps to new LOD $655.62 (407K vol); testing lower end of $649–$681.45 buy zone"
+    },
+    {
+      "list": "PORT",
+      "ticker": "IOT",
+      "price": 41.63,
+      "chgPct": -3.23,
+      "zvr": 2,
+      "cr": 13,
+      "rs": 77,
+      "alerts": [
+        "DOWN ≥3%",
+        "STOP TEST"
+      ],
+      "note": "Hit $41.24 LOD (4 cents above $41.20 stop) on 3.00M vol; honor $41.20 hard stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "AVAV",
+      "price": 99.35,
+      "chgPct": -4.53,
+      "zvr": 2.1,
+      "cr": 32,
+      "rs": 66,
+      "alerts": [
+        "DOWN ≥3%",
+        "ER 1d"
+      ],
+      "note": "Faded -86 bps off $100.25 breakeven bounce (837K vol) ahead of Tue Dec 8 AMC ER"
+    },
+    {
+      "list": "PORT",
+      "ticker": "ETON",
+      "price": 61.88,
+      "chgPct": -14.25,
+      "zvr": 3.8,
+      "cr": 8,
+      "rs": 86,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%",
+        "URGENT STOP ALERT"
+      ],
+      "note": "CRITICAL -480 bps FLUSH to $61.00 LOD (1.46M vol, no company news); cushion vs $60.85 entry down to +1.69% — protect breakeven"
+    },
+    {
+      "list": "PORT",
+      "ticker": "MU",
+      "price": 670.23,
+      "chgPct": -7.82,
+      "zvr": 3.1,
+      "cr": 58,
+      "rs": 82,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%"
+      ],
+      "note": "Drifted -22 bps on 24.27M vol (+3.60% vs $646.95 entry)"
+    },
+    {
+      "list": "PORT",
+      "ticker": "SNDK",
+      "price": 90.36,
+      "chgPct": -11.81,
+      "zvr": 4.9,
+      "cr": 37,
+      "rs": 77,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%"
+      ],
+      "note": "Slipped -42 bps on 94.31M vol (+0.59% above $89.83 breakeven; stop $80.35)"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "AMGN",
+      "price": 480.62,
+      "chgPct": -0.97,
+      "zvr": 1.3,
+      "cr": 39,
+      "rs": 88,
+      "alerts": [
+        "SUPPORT HOLD"
+      ],
+      "note": "Improved +30 bps into Power Hour (-1.27% -> -0.97%), cleanly defending $475 flat-base pivot"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "PANW",
+      "price": 453.28,
+      "chgPct": -2.86,
+      "zvr": 2.8,
+      "cr": 26,
+      "rs": 85,
+      "alerts": [
+        "HOLDING"
+      ],
+      "note": "Steadiest large-cap cyber (-2.86% on 6.12M vol)"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "FTNT",
+      "price": 167.61,
+      "chgPct": -5.97,
+      "zvr": 2.8,
+      "cr": 5,
+      "rs": 76,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%",
+        "NEW LOD"
+      ],
+      "note": "New LOD $166.85 (-5.97%, 4.75M vol)"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "NTSK",
+      "price": 34.38,
+      "chgPct": -6.85,
+      "zvr": 3.4,
+      "cr": 3,
+      "rs": 75,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%",
+        "NEW LOD"
+      ],
+      "note": "Flushed -176 bps to new LOD $34.30 (9.04M vol)"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "CRWD",
+      "price": 244.4,
+      "chgPct": -8.57,
+      "zvr": 3.4,
+      "cr": 4,
+      "rs": 72,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%",
+        "NEW LOD",
+        "STOP ALERT"
+      ],
+      "note": "Flushed -99 bps to new LOD $243.50 (9.02M vol)"
+    },
+    {
+      "list": "FLG",
+      "ticker": "NVDA",
+      "price": 129.39,
+      "chgPct": -6.79,
+      "zvr": 4.3,
+      "cr": 48,
+      "rs": 59,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%"
+      ],
+      "note": "Pinned below $130 (-6.79%, 259.3M vol) ahead of Wed 10-Q deadline"
+    },
+    {
+      "list": "FLG",
+      "ticker": "TSLA",
+      "price": 368.88,
+      "chgPct": -10.17,
+      "zvr": 3.8,
+      "cr": 80,
+      "rs": 65,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%"
+      ],
+      "note": "Bounced +52 bps off lows on 57.3M vol after SpaceX merger collapse"
+    }
+  ],
+  "layerUpdates": {
+    "summary": "6 Leading vs. 16 Breaking Down (0.38:1, down from 7:15) — Power Hour distribution hit Software/Cyber (S, DOCU, TTAN, CRWD, NTSK) and ETON (-14.25%), while MMSI (+10.10%) and VEEV (+2.30%) led.",
+    "rows": [
+      {
+        "layer": "Data Center Cooling / M&A",
+        "theme": "AI Infra M&A",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": 15,
+        "todayPct": 34.53,
+        "thrust": 31.4,
+        "leaders": [
+          "MOD"
+        ],
+        "note": "Eased to $191.83 (+34.53%) on Samsung $15B takeover talks"
+      },
+      {
+        "layer": "Medical Devices / M&A",
+        "theme": "Healthcare",
+        "status": "Leading",
+        "rank": 96,
+        "delta1w": 11,
+        "todayPct": 10.1,
+        "thrust": 18.2,
+        "leaders": [
+          "MMSI"
+        ],
+        "note": "Fresh breakout leader: MMSI +10.10% (98% CR) on $750M BSX coil acquisition"
+      },
+      {
+        "layer": "Enterprise & E-Comm Software",
+        "theme": "Software",
+        "status": "Weakening",
+        "rank": 88,
+        "delta1w": 4,
+        "todayPct": 1.85,
+        "thrust": 4.2,
+        "leaders": [
+          "VEEV",
+          "SHOP",
+          "S",
+          "DOCU",
+          "TTAN"
+        ],
+        "note": "Status flip to Weakening: VEEV (+2.30%) rallied into Power Hour, but S, DOCU, TTAN all faded >100 bps"
+      },
+      {
+        "layer": "Defensive & Specialty Retail",
+        "theme": "Consumer",
+        "status": "Weakening",
+        "rank": 72,
+        "delta1w": -2,
+        "todayPct": -0.99,
+        "thrust": -1.4,
+        "leaders": [
+          "KR",
+          "DG",
+          "ULTA"
+        ],
+        "note": "DG (-0.50%) turned red and ULTA (-2.60%) hit new LOD $655.62; KR (+0.14%) barely green"
+      },
+      {
+        "layer": "Cybersecurity (Large Cap)",
+        "theme": "Cyber",
+        "status": "Breaking Down",
+        "rank": 31,
+        "delta1w": -20,
+        "todayPct": -5.21,
+        "thrust": -13.5,
+        "leaders": [
+          "PANW",
+          "GEN",
+          "FTNT",
+          "NTSK",
+          "CRWD"
+        ],
+        "note": "Power Hour flush in CRWD (-8.57%), NTSK (-6.85%), FTNT (-5.97%) to new LODs"
+      },
+      {
+        "layer": "AI Semis / Memory / Nuclear / EV",
+        "theme": "AI & Power",
+        "status": "Breaking Down",
+        "rank": 13,
+        "delta1w": -24,
+        "todayPct": -8.38,
+        "thrust": -26.2,
+        "leaders": [
+          "SNDK",
+          "LEU",
+          "TSLA",
+          "MU",
+          "NVDA",
+          "AVGO"
+        ],
+        "note": "NVDA ($129.39, -6.79%) & SNDK (-11.81%) heavy; TSLA (-10.17%) & LEU (-11.22%) edged +50 bps off lows"
+      }
+    ]
+  },
+  "intradayMovers": {
+    "baselineScan": false,
+    "scanTimePT": "12:12 PM PT",
+    "scanTimeET": "3:12 PM ET",
+    "scanNumber": 6,
+    "priorScansToday": 5,
+    "carryoverProgression": [
+      {
+        "ticker": "VEEV",
+        "scan1Pct": 2.97,
+        "scan5Pct": 1.76,
+        "scan6Pct": 2.3,
+        "deltaVsScan5Bps": 54,
+        "price": 281.06,
+        "volume": "1.10M",
+        "status": "Building / Accumulating",
+        "note": "Standout Power Hour rally (+54 bps) — cleanest software breakout"
+      },
+      {
+        "ticker": "AMGN",
+        "scan1Pct": -0.24,
+        "scan5Pct": -1.27,
+        "scan6Pct": -0.97,
+        "deltaVsScan5Bps": 30,
+        "price": 480.62,
+        "volume": "1.04M",
+        "status": "Holding Tight",
+        "note": "Reclaimed $480 (+30 bps), cleanly defending $475 flat-base pivot"
+      },
+      {
+        "ticker": "SHOP",
+        "scan1Pct": null,
+        "scan5Pct": 4.48,
+        "scan6Pct": 4.37,
+        "deltaVsScan5Bps": -11,
+        "price": 147.86,
+        "volume": "10.14M",
+        "status": "Holding Tight",
+        "note": "Stabilized near $147.86 but still below $149 open"
+      },
+      {
+        "ticker": "KR",
+        "scan1Pct": 1.15,
+        "scan5Pct": 0.33,
+        "scan6Pct": 0.14,
+        "deltaVsScan5Bps": -19,
+        "price": 70.4,
+        "volume": "3.04M",
+        "status": "Holding Tight",
+        "note": "Barely green into Power Hour"
+      },
+      {
+        "ticker": "DG",
+        "scan1Pct": 0.89,
+        "scan5Pct": 0.01,
+        "scan6Pct": -0.5,
+        "deltaVsScan5Bps": -51,
+        "price": 137.48,
+        "volume": "1.72M",
+        "status": "Fading / Reversing",
+        "note": "Turned red (-0.50%)"
+      },
+      {
+        "ticker": "DOCU",
+        "scan1Pct": 5.12,
+        "scan5Pct": 1.88,
+        "scan6Pct": 0.87,
+        "deltaVsScan5Bps": -101,
+        "price": 89.05,
+        "volume": "2.65M",
+        "status": "Fading / Reversing",
+        "note": "Lost $89.74 open; watch $88.50 trail stop"
+      },
+      {
+        "ticker": "TTAN",
+        "scan1Pct": 2.41,
+        "scan5Pct": 1.52,
+        "scan6Pct": 0.38,
+        "deltaVsScan5Bps": -114,
+        "price": 77.37,
+        "volume": "759K",
+        "status": "Fading / Reversing",
+        "note": "Faded -114 bps to near $77.26 LOD"
+      },
+      {
+        "ticker": "S",
+        "scan1Pct": 3.54,
+        "scan5Pct": 2.92,
+        "scan6Pct": 1.35,
+        "deltaVsScan5Bps": -157,
+        "price": 32.32,
+        "volume": "22.35M",
+        "status": "Fading / Reversing",
+        "note": "Gave back 2 PM surge (-157 bps); still above $32 open"
+      },
+      {
+        "ticker": "MOD",
+        "scan1Pct": null,
+        "scan5Pct": 36.55,
+        "scan6Pct": 34.53,
+        "deltaVsScan5Bps": -202,
+        "price": 191.83,
+        "volume": "7.28M",
+        "status": "Fading / Reversing",
+        "note": "Eased -202 bps off 2 PM levels (M&A arb)"
+      },
+      {
+        "ticker": "IOT",
+        "scan1Pct": 0.19,
+        "scan5Pct": -2.7,
+        "scan6Pct": -3.23,
+        "deltaVsScan5Bps": -53,
+        "price": 41.63,
+        "volume": "3.00M",
+        "status": "Fading / Reversing",
+        "note": "Tested $41.24 LOD (right on $41.20 stop)"
+      }
+    ],
+    "freshThisHour": [
+      {
+        "ticker": "MMSI",
+        "price": 91.14,
+        "changePct": 10.1,
+        "open": 82.78,
+        "lod": 82.47,
+        "volume": "1.14M",
+        "direction": "Institutional Breakout (+10.10%, 98% CR)",
+        "note": "Marched all day to new HOD $91.28 on $750M cash deal for Boston Scientific's peripheral embolization coils (~$240M rev)"
+      },
+      {
+        "ticker": "ETON",
+        "price": 61.88,
+        "changePct": -14.25,
+        "open": 71.98,
+        "lod": 61,
+        "volume": "1.46M",
+        "direction": "Power Hour Flush (-480 bps)",
+        "note": "Plunged from -9.45% to -14.25% with no company news; only +1.69% above $60.85 entry"
+      }
+    ]
+  },
+  "leadingPulse": {
+    "breakouts": [
+      "MMSI ($91.14, +10.10%, 98% CR, 1.14M vol — Fresh institutional breakout on $750M BSX coil acquisition)",
+      "VEEV ($281.06, +2.30%, 72% CR, +54 bps in last hour — Cleanest software breakout into Power Hour)",
+      "MOD ($191.83, +34.53%, 7.28M vol — Samsung $15B takeover talks)"
+    ],
+    "supportTests": [
+      "AMGN ($480.62, -0.97% — Improved +30 bps, defending $475 flat-base pivot)",
+      "ULTA ($656.37, -2.60%, new LOD $655.62 — approaching $649 pivot)",
+      "S ($32.32, +1.35%, 22.35M vol — holding above $32.00 open after fading -157 bps)"
+    ],
+    "stopAlerts": [
+      "ETON ($61.88, -14.25%, 1.46M vol — CRITICAL -480 bps flush; +1.69% left vs $60.85 entry — protect breakeven)",
+      "IOT ($41.63, -3.23%, 3.00M vol — tested $41.24 LOD vs $41.20 stop)",
+      "AVAV ($99.35, -4.53% — faded -86 bps off breakeven bounce ahead of Tue Dec 8 AMC ER)",
+      "CRWD ($244.40, -8.57%), NTSK ($34.38, -6.85%), FTNT ($167.61, -5.97%) — Power Hour new LODs"
+    ]
+  }
+}
