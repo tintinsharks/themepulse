@@ -1,0 +1,642 @@
+{
+  "id": "brief-2026-12-07-am",
+  "date": "2026-12-07",
+  "session": "am",
+  "label": "Premarket Brief — Mon, Dec 7, 2026",
+  "headline": "NVDA (-5.79%, 10-Q Delay) & TSLA (-9.61%, SpaceX Merger Talks Ended) Drag QQQ (-1.20%) & AI Memory (SNDK -7.9%, MU -5.9%), While Cyber (GEN +2.2% 52W High, PANW +1.5%), Software (DOCU +1.8%, VEEV +1.0%), Retail (DG +0.9%, KR +0.5%) & Biotech (AMGN +0.8%, ETON +0.8% 52W Highs) Break Out",
+  "regime": {
+    "status": "Uptrend Under Pressure — Bifurcated Tape (AI/TSLA Liquidation vs. Non-AI Stage 2 Breakouts)",
+    "exposure": "35%-50%",
+    "spy": {
+      "price": 724.66,
+      "chgPct": -0.47,
+      "note": "Gapping -$3.42 lower, extending -$8.68 below $733.34 200d SMA (below 21d & 50d MAs)"
+    },
+    "qqq": {
+      "price": 646.55,
+      "chgPct": -1.2,
+      "note": "Gapping -$7.86 lower (below 21d, 50d & $663.10 200d SMAs) on NVDA (-5.8%) & TSLA (-9.6%)"
+    },
+    "iwm": {
+      "price": 274.98,
+      "chgPct": -0.3,
+      "note": "Outperforming QQQ by +90 bps premarket; holding above 21d & 50d MAs"
+    },
+    "breadth": "11 Leading vs 8 Breaking Down (1.38:1)"
+  },
+  "macroTape": [
+    {
+      "metric": "VIX",
+      "value": "21.78+ (Elevated)",
+      "change": "Elevated above 21.78 Fri close as QQQ gaps -1.20% ahead of Wed Dec 9 FOMC"
+    },
+    {
+      "metric": "US 10Y Yield",
+      "value": "5.02%",
+      "change": "+1 bp steady ahead of FOMC; keeps Software & IWM resilient vs chips"
+    },
+    {
+      "metric": "WTI Crude",
+      "value": "$83.49",
+      "change": "+0.41% (-3.87% 1M) — benign energy backdrop supports Retail/Consumer margins"
+    },
+    {
+      "metric": "DXY",
+      "value": "104.98",
+      "change": "+0.07% — holding near 21-month highs as ~88%-91% 25 bps Fed hike priced for Wed"
+    }
+  ],
+  "breakouts": [
+    {
+      "ticker": "GEN",
+      "types": [
+        "ZANGER",
+        "SB$"
+      ],
+      "price": 32.99,
+      "chgPct": 2.23,
+      "zvr": 2.8,
+      "thrust": 12.6,
+      "cr": 74,
+      "rs": 92,
+      "layer": "Cybersecurity",
+      "note": "Breaking out to NEW 52W HIGH ($32.99 vs $32.46) premarket (+13.02% vs $29.19 entry); 6.7% SI / 5.3 DTC."
+    },
+    {
+      "ticker": "DOCU",
+      "types": [
+        "QMAG",
+        "ZANGER",
+        "SB$"
+      ],
+      "price": 89.86,
+      "chgPct": 1.79,
+      "zvr": 4.2,
+      "thrust": 11.4,
+      "cr": 42,
+      "rs": 93,
+      "layer": "Enterprise Software",
+      "note": "Extending Fri +15.07% EP ahead of today's Wells Fargo Tech Conference presentation; inside $85.90-$90.20 zone."
+    },
+    {
+      "ticker": "PANW",
+      "types": [
+        "ZANGER",
+        "SB$"
+      ],
+      "price": 473.4,
+      "chgPct": 1.46,
+      "zvr": 2.6,
+      "thrust": 9.8,
+      "cr": 78,
+      "rs": 90,
+      "layer": "Cybersecurity",
+      "note": "389K PM vol (hit $486 early PM); knocking right on $474.29 52W high!"
+    },
+    {
+      "ticker": "VEEV",
+      "types": [
+        "ZANGER",
+        "SB$"
+      ],
+      "price": 277.5,
+      "chgPct": 1.01,
+      "zvr": 2.4,
+      "thrust": 8.2,
+      "cr": 97,
+      "rs": 86,
+      "layer": "Life Sciences Software",
+      "note": "Follow-through after Friday's massive +12.7% open-to-close gap-down reversal ($242.35 -> $274.73)."
+    },
+    {
+      "ticker": "DG",
+      "types": [
+        "ZANGER",
+        "SB$"
+      ],
+      "price": 139.32,
+      "chgPct": 0.85,
+      "zvr": 2.2,
+      "thrust": 7.4,
+      "cr": 75,
+      "rs": 86,
+      "layer": "Discount Retail",
+      "note": "3rd straight green session inside $135.50-$142.28 buy zone; 2.29% SI / 2.37 DTC."
+    },
+    {
+      "ticker": "AMGN",
+      "types": [
+        "ZANGER",
+        "SB$"
+      ],
+      "price": 489.02,
+      "chgPct": 0.76,
+      "zvr": 1.9,
+      "thrust": 7.1,
+      "cr": 82,
+      "rs": 90,
+      "layer": "Biotech / Pharma",
+      "note": "Clearing $488.53 to NEW 52W HIGH premarket (+2.95% above $475 flat-base pivot)."
+    },
+    {
+      "ticker": "ETON",
+      "types": [
+        "ZANGER",
+        "SB4%"
+      ],
+      "price": 72.7,
+      "chgPct": 0.75,
+      "zvr": 2.9,
+      "thrust": 6.9,
+      "cr": 90,
+      "rs": 99,
+      "layer": "Biotech",
+      "note": "Clearing $72.66 to NEW 52W HIGH premarket after Friday's +6.92% surge."
+    },
+    {
+      "ticker": "CRWD",
+      "types": [
+        "SB$"
+      ],
+      "price": 269.05,
+      "chgPct": 0.65,
+      "zvr": 2.3,
+      "thrust": 6.2,
+      "cr": 58,
+      "rs": 89,
+      "layer": "Cybersecurity",
+      "note": "268.5K PM vol; extending +3.48% above $260 pivot in Cyber counter-trend rally."
+    },
+    {
+      "ticker": "KR",
+      "types": [
+        "ZANGER",
+        "SB$"
+      ],
+      "price": 70.62,
+      "chgPct": 0.46,
+      "zvr": 2.8,
+      "thrust": 5.8,
+      "cr": 62,
+      "rs": 88,
+      "layer": "Defensive Retail",
+      "note": "Holding above $70 (+5.09% above $67.20 pivot; at top of 5% buy zone)."
+    },
+    {
+      "ticker": "IOT",
+      "types": [
+        "QMAG",
+        "ZANGER"
+      ],
+      "price": 43.2,
+      "chgPct": 0.42,
+      "zvr": 4.6,
+      "thrust": 5.5,
+      "cr": 88,
+      "rs": 89,
+      "layer": "Industrial IoT",
+      "note": "Holding cleanly +1.65% above $42.50 pivot; 8.23% SI / 9.09-10.09 DTC."
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "GEN / PANW / AMGN / ETON / DG / CRWD / KR",
+      "price": 32.99,
+      "chgPct": 2.23,
+      "zvr": 2.6,
+      "cr": 82,
+      "rs": 92,
+      "alerts": [
+        "BO",
+        "NEW 52W HIGHS"
+      ],
+      "note": "All green premarket vs QQQ -1.20%: GEN (+2.23% 52W high), PANW (+1.46% testing $474.29 high), DG (+0.85%), AMGN (+0.76% 52W high), ETON (+0.75% 52W high), CRWD (+0.65%), KR (+0.46%)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "DOCU / IOT / ULTA / S",
+      "price": 89.86,
+      "chgPct": 1.79,
+      "zvr": 4.5,
+      "cr": 78,
+      "rs": 91,
+      "alerts": [
+        "NEW DEC 4 COHORT GREEN"
+      ],
+      "note": "All Friday appends holding green PM: DOCU ($89.86, +1.79%), IOT ($43.20, +0.42%), ULTA ($675.00, +0.16%), S ($31.91, +0.06%, 500K PM vol)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "NTSK",
+      "price": 36.21,
+      "chgPct": -1.9,
+      "zvr": 2.2,
+      "cr": 85,
+      "rs": 87,
+      "alerts": [
+        "ORB TEST"
+      ],
+      "note": "144K PM vol; retesting $36.00 Day-1 ORB support after touching $38.00 early PM."
+    },
+    {
+      "list": "PORT",
+      "ticker": "SNDK / MU / AVGO",
+      "price": 94.34,
+      "chgPct": -7.93,
+      "zvr": 6.5,
+      "cr": 45,
+      "rs": 82,
+      "alerts": [
+        "GAP DOWN",
+        "PIVOT BREACH"
+      ],
+      "note": "AI chip/memory contagion from NVDA (-5.79%): SNDK ($94.34, -7.93%, 9.0M PM vol; still +5.0% vs $89.83 entry), MU ($684.42, -5.87%, <$725 pivot; +5.8% vs $646.95 entry), AVGO ($307.68, -3.00%, ER Wed Dec 9 AMC)."
+    },
+    {
+      "list": "FLG",
+      "ticker": "AVAV",
+      "price": 102.82,
+      "chgPct": -1.19,
+      "zvr": 1.4,
+      "cr": 2,
+      "rs": 78,
+      "alerts": [
+        "ER TOMORROW TUE AMC"
+      ],
+      "note": "Down to $102.82 (+2.55% cushion left vs $100.26 entry) ahead of Tue Dec 8 AMC earnings (+/-11.4% implied move) — decide trim/hold before tomorrow's close."
+    }
+  ],
+  "layerUpdates": {
+    "summary": "11 Leading vs 8 Breaking Down (1.38:1) — Sharp bifurcation as NVDA 10-Q delay (-5.8%) and TSLA/SpaceX merger collapse (-9.6%) crush AI Chips & Memory (SNDK -7.9%, MU -5.9%), while Cybersecurity (GEN, PANW, CRWD, S), Biotech (AMGN, ETON), Enterprise Software (DOCU, VEEV, IOT), and Retail (DG, KR, ULTA) print green breakouts.",
+    "rows": [
+      {
+        "layer": "Cybersecurity",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 100,
+        "delta1w": 12,
+        "todayPct": 1.2,
+        "thrust": 12.4,
+        "leaders": [
+          "GEN",
+          "PANW",
+          "CRWD",
+          "S"
+        ],
+        "note": "Unquestioned #1 sector: GEN (+2.23%) new 52W high, PANW (+1.46%) testing $474.29 high, CRWD (+0.65%) & S (+0.06%) green."
+      },
+      {
+        "layer": "Enterprise & Life Sciences Software",
+        "theme": "Software",
+        "status": "Leading",
+        "rank": 96,
+        "delta1w": 13,
+        "todayPct": 1.1,
+        "thrust": 8.6,
+        "leaders": [
+          "DOCU",
+          "VEEV",
+          "IOT",
+          "TTAN"
+        ],
+        "note": "DOCU (+1.79% ahead of Wells Fargo conf), VEEV (+1.01% reversal follow-through), and IOT (+0.42%) insulated from chip selloff."
+      },
+      {
+        "layer": "Specialty & Defensive Retail",
+        "theme": "Consumer",
+        "status": "Leading",
+        "rank": 96,
+        "delta1w": 10,
+        "todayPct": 0.6,
+        "thrust": 6.8,
+        "leaders": [
+          "DG",
+          "KR",
+          "ULTA"
+        ],
+        "note": "Steady defensive accumulation: DG (+0.85%), KR (+0.46%), ULTA (+0.16%)."
+      },
+      {
+        "layer": "Biotech & Specialty Pharma",
+        "theme": "Healthcare",
+        "status": "Leading",
+        "rank": 95,
+        "delta1w": 7,
+        "todayPct": 0.8,
+        "thrust": 5.9,
+        "leaders": [
+          "AMGN",
+          "ETON"
+        ],
+        "note": "Both AMGN ($489.02) and ETON ($72.70) clearing 52W highs premarket."
+      },
+      {
+        "layer": "AI Memory & Storage",
+        "theme": "AI Infra",
+        "status": "Breaking Down",
+        "rank": 48,
+        "delta1w": -28,
+        "todayPct": -6.9,
+        "thrust": -16.5,
+        "leaders": [
+          "SNDK",
+          "MU"
+        ],
+        "note": "Flipped Weakening -> Breaking Down premarket on NVDA 10-Q contagion: SNDK (-7.93%, 9.0M PM vol) & MU (-5.87%)."
+      },
+      {
+        "layer": "AI Chips & EV/Autonomy",
+        "theme": "Semis / EV",
+        "status": "Breaking Down",
+        "rank": 9,
+        "delta1w": -49,
+        "todayPct": -6.2,
+        "thrust": -29,
+        "leaders": [
+          "NVDA",
+          "AVGO",
+          "TSLA"
+        ],
+        "note": "NVDA (-5.79%, 22.6M PM vol) on delayed 10-Q/controls & DC questioning; TSLA (-9.61%, 6.6M PM vol) on ended SpaceX merger talks."
+      }
+    ]
+  },
+  "focusSetups": [
+    {
+      "ticker": "GEN",
+      "company": "Gen Digital Inc",
+      "theme": "Cyber / Endpoint Security",
+      "grade": "A+",
+      "stage": "Early Stage 2 Flat Base Breakout | W+D Aligned | RS New High",
+      "groupConfirm": "Confirmed (PANW +1.46%, CRWD +0.65%, S +0.06%)",
+      "liquidity": "$178M/day | SI 6.7% / 5.3 DTC",
+      "price": 32.99,
+      "pivot": 32.46,
+      "buyZoneMax": 34.08,
+      "support": "10d $31.20 / 21d $30.40 / 50d $29.30",
+      "stop": 30.19,
+      "adrPct": 2.6,
+      "rvol": 2.5,
+      "crPct": 74,
+      "catalyst": "Breaking out to new 52W high ($32.99 PM vs $32.46) leading Cybersecurity squeeze.",
+      "sourceUrl": "https://www.google.com/finance/quote/GEN:NASDAQ"
+    },
+    {
+      "ticker": "PANW",
+      "company": "Palo Alto Networks Inc",
+      "theme": "Cyber / Platform Security",
+      "grade": "A+",
+      "stage": "Stage 2 Base Breakout | Testing $474.29 52W High | RS New High",
+      "groupConfirm": "Confirmed (GEN +2.23%, CRWD +0.65%, S +0.06%)",
+      "liquidity": "$3.3B/day | Institutional Flagship",
+      "price": 473.4,
+      "pivot": 474.29,
+      "buyZoneMax": 498,
+      "support": "10d $458 / 21d $449 / 50d $435",
+      "stop": 441.09,
+      "adrPct": 2.8,
+      "rvol": 2.6,
+      "crPct": 78,
+      "catalyst": "Heavy 389K PM vol (hit $486 early PM); clearing $474.29 52W high on cyber flight-to-safety.",
+      "sourceUrl": "https://www.google.com/finance/quote/PANW:NASDAQ"
+    },
+    {
+      "ticker": "ULTA",
+      "company": "Ulta Beauty Inc",
+      "theme": "Consumer / Specialty Retail",
+      "grade": "A+",
+      "stage": "Early Stage 2 Cup-w-Handle | W+D Aligned | RS New High",
+      "groupConfirm": "Confirmed (DG +0.85%, KR +0.46%)",
+      "liquidity": "$602M/day | SI 5.01% / 6.38 DTC",
+      "price": 675,
+      "pivot": 649,
+      "buyZoneMax": 681.45,
+      "support": "10d $638 / 21d $624 / 50d $601",
+      "stop": 627.69,
+      "adrPct": 2.4,
+      "rvol": 3,
+      "crPct": 78,
+      "catalyst": "Holding tight inside $649-$681.45 buy zone after Q3 comps +5.8% & FY26 raise.",
+      "sourceUrl": "https://www.ulta.com/investor/news-events/press-releases/detail/239/ulta-beauty-announces-third-quarter-fiscal-2026-results-and"
+    },
+    {
+      "ticker": "AMGN",
+      "company": "Amgen Inc",
+      "theme": "Healthcare / Biotech-Pharma",
+      "grade": "A",
+      "stage": "Stage 2 Flat Base | New 52W High ($489.02 PM) | W+D Aligned",
+      "groupConfirm": "Confirmed (ETON +0.75% 52W high)",
+      "liquidity": "$636M/day | Defensive Mega-Cap",
+      "price": 489.02,
+      "pivot": 475,
+      "buyZoneMax": 498.75,
+      "support": "10d $476 / 21d $470 / 50d $454",
+      "stop": 454.79,
+      "adrPct": 1.9,
+      "rvol": 1.9,
+      "crPct": 82,
+      "catalyst": "Clearing $488.53 to new 52W high (+2.95% above $475 pivot) in defensive pharma rotation.",
+      "sourceUrl": "https://www.google.com/finance/quote/AMGN:NASDAQ"
+    },
+    {
+      "ticker": "DOCU",
+      "company": "DocuSign Inc",
+      "theme": "Software / Enterprise Software",
+      "grade": "A",
+      "stage": "Stage 2 Episodic Pivot | Day-2 Continuation | RS New High",
+      "groupConfirm": "Confirmed (VEEV +1.01%, IOT +0.42%)",
+      "liquidity": "$772M Fri vol | SI 6.19% / 5.2 DTC",
+      "price": 89.86,
+      "pivot": 85.9,
+      "buyZoneMax": 90.2,
+      "support": "Fri Close $88.28 / Open $87.69 / 50d $73.80",
+      "stop": 82.1,
+      "adrPct": 3.1,
+      "rvol": 4.2,
+      "crPct": 42,
+      "catalyst": "Day-2 EP continuation (+1.79% PM) ahead of today's Wells Fargo Tech Conference.",
+      "sourceUrl": "https://www.prnewswire.com/news-releases/docusign-announces-third-quarter-fiscal-2027-financial-results-company-increases-fiscal-year-2027-guidance-for-revenue-arr-and-iams-percentage-of-total-arr-302957313.html"
+    },
+    {
+      "ticker": "IOT",
+      "company": "Samsara Inc",
+      "theme": "Software / Industrial IoT",
+      "grade": "A",
+      "stage": "Stage 2 Earnings Pivot | W+D Aligned | High DTC Squeeze",
+      "groupConfirm": "Confirmed (DOCU +1.79%, VEEV +1.01%)",
+      "liquidity": "$450M Fri vol | SI 8.23% / 9.09-10.09 DTC",
+      "price": 43.2,
+      "pivot": 42.5,
+      "buyZoneMax": 44.63,
+      "support": "10d $41.30 / 21d $40.60 / 50d $40.80",
+      "stop": 40.01,
+      "adrPct": 3.8,
+      "rvol": 4.6,
+      "crPct": 88,
+      "catalyst": "Holding +1.65% above $42.50 pivot following Q3 rev +30% & FY27 raise.",
+      "sourceUrl": "https://www.businesswire.com/news/home/20261203344458/en/Samsara-Reports-Third-Quarter-Fiscal-Year-2027-Financial-Results"
+    },
+    {
+      "ticker": "DG",
+      "company": "Dollar General Corp",
+      "theme": "Consumer / Discount Retail",
+      "grade": "A-",
+      "stage": "Stage 2 Reversal Follow-Through | W+D Aligned",
+      "groupConfirm": "Confirmed (KR +0.46%, ULTA +0.16%)",
+      "liquidity": "$282M/day | SI 2.29% / 2.37 DTC",
+      "price": 139.32,
+      "pivot": 135.5,
+      "buyZoneMax": 142.28,
+      "support": "10d $132.50 / 21d $129.50 / 50d $125.00",
+      "stop": 128.5,
+      "adrPct": 2.5,
+      "rvol": 2.2,
+      "crPct": 75,
+      "catalyst": "3-day institutional defensive retail breakout (+0.85% PM).",
+      "sourceUrl": "https://www.google.com/finance/quote/DG:NYSE"
+    }
+  ],
+  "extendedMovers": [
+    {
+      "ticker": "TSLA",
+      "price": 371.18,
+      "chgPct": -9.61,
+      "vol": "6.64M",
+      "note": "Tesla & SpaceX ended merger talks over valuation/terms and dissolved special committee."
+    },
+    {
+      "ticker": "SNDK",
+      "price": 94.34,
+      "chgPct": -7.93,
+      "vol": "9.02M",
+      "note": "AI memory contagion on NVDA 10-Q delay; gapping below $96.50 pivot (+5.0% vs entry)."
+    },
+    {
+      "ticker": "MU",
+      "price": 684.42,
+      "chgPct": -5.87,
+      "vol": "2.08M",
+      "note": "Gapping below $725 HTF pivot on NVDA contagion (+5.8% vs $646.95 entry)."
+    },
+    {
+      "ticker": "NVDA",
+      "price": 130.77,
+      "chgPct": -5.79,
+      "vol": "22.56M",
+      "note": "Delayed 10-Q filing due to internal control weakness + CEO Jensen Huang DC questioning."
+    },
+    {
+      "ticker": "AVGO",
+      "price": 307.68,
+      "chgPct": -3,
+      "vol": "360K",
+      "note": "Sliding ahead of Wed Dec 9 AMC earnings (+/-8.6% implied) & FOMC."
+    },
+    {
+      "ticker": "GEN",
+      "price": 32.99,
+      "chgPct": 2.23,
+      "vol": "79.5K",
+      "note": "Breaking out to new 52W high ($32.99 vs $32.46) leading Cyber."
+    },
+    {
+      "ticker": "DOCU",
+      "price": 89.86,
+      "chgPct": 1.79,
+      "vol": "15.6K",
+      "note": "Day-2 EP continuation ahead of Wells Fargo Tech Conference."
+    },
+    {
+      "ticker": "PANW",
+      "price": 473.4,
+      "chgPct": 1.46,
+      "vol": "389K",
+      "note": "Heavy PM institutional bid testing $474.29 52W high."
+    },
+    {
+      "ticker": "VEEV",
+      "price": 277.5,
+      "chgPct": 1.01,
+      "vol": "2.2K",
+      "note": "Follow-through after Friday's +12.7% open-to-close gap-down reversal."
+    }
+  ],
+  "breakdowns": [
+    {
+      "ticker": "TSLA",
+      "price": 371.18,
+      "chgPct": -9.61,
+      "note": "SpaceX merger talks terminated; special committee dissolved (6.64M PM vol)."
+    },
+    {
+      "ticker": "SNDK",
+      "price": 94.34,
+      "chgPct": -7.93,
+      "note": "Slicing $96.50 pivot on 9.02M PM vol; watch $89.83 entry / $80.35 stop."
+    },
+    {
+      "ticker": "MU",
+      "price": 684.42,
+      "chgPct": -5.87,
+      "note": "Slicing $725 HTF pivot on 2.08M PM vol; watch 21d/50d support."
+    },
+    {
+      "ticker": "NVDA",
+      "price": 130.77,
+      "chgPct": -5.79,
+      "note": "22.56M PM vol; delayed 10-Q internal controls & Washington DC questioning."
+    },
+    {
+      "ticker": "AVGO",
+      "price": 307.68,
+      "chgPct": -3,
+      "note": "Extended breakdown below $320 pivot ahead of Wed Dec 9 AMC earnings."
+    }
+  ],
+  "radar": [
+    {
+      "date": "Mon, Dec 7 (Today)",
+      "event": "US Consumer Credit + DOCU at Wells Fargo Tech Conf + TOL Earnings (AMC)",
+      "impact": "First session under Nasdaq's new 23-hour trading day (launched Sun Dec 6 9 PM ET)."
+    },
+    {
+      "date": "Tue, Dec 8",
+      "event": "NFIB Small Business, US Trade Balance, FOMC Day 1 + AVAV (AMC, +/-11.4% implied), LULU, SNPS, AZO, OLLI Earnings",
+      "impact": "Flagged AVAV (Row 34, +2.55% cushion) reports tomorrow AMC."
+    },
+    {
+      "date": "Wed, Dec 9",
+      "event": "FOMC Rate Decision (2:00 PM ET, ~88%-91% 25 bps hike odds) + AVGO (AMC, +/-8.6% implied) & ADBE Earnings",
+      "impact": "Peak macro & AI earnings catalyst day of the week."
+    },
+    {
+      "date": "Thu, Dec 10",
+      "event": "US Nov CPI & Core CPI (8:30 AM ET), Jobless Claims + CIEN (BMO), COST & RH (AMC)",
+      "impact": "Key inflation release the morning after FOMC; CIEN tests opticals."
+    },
+    {
+      "date": "Fri, Dec 11",
+      "event": "No major US macro releases",
+      "impact": "Post-FOMC & post-CPI weekly settlement."
+    }
+  ],
+  "skipTraps": [
+    {
+      "ticker": "NVDA / TSLA",
+      "reason": "Active governance/10-Q delay (NVDA -5.8%, 22.6M PM vol) and broken merger catalyst (TSLA -9.6%) — never catch falling knives."
+    },
+    {
+      "ticker": "SNDK / MU / AVGO",
+      "reason": "AI chip/memory contagion gapping below pivots ahead of Wed Dec 9 FOMC & AVGO earnings — wait for base repair, no new buys."
+    },
+    {
+      "ticker": "AVAV (New Entries)",
+      "reason": "Reports tomorrow Tue Dec 8 AMC (+/-11.4% implied move) — binary event risk; manage existing Row 34 cushion only."
+    },
+    {
+      "ticker": "QXL / Speculative Quantum",
+      "reason": "Extreme retail volatility (+200%+ spikes) fails institutional liquidity & Stage 2 rules with VIX > 21."
+    }
+  ]
+}
