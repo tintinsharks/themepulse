@@ -1,0 +1,476 @@
+{
+  "id": "brief-2026-12-07-pm",
+  "date": "2026-12-07",
+  "session": "pm",
+  "label": "Postmarket Brief — Mon Dec 7, 2026 (6:15 PM ET)",
+  "headline": "2nd Straight Distribution Day (SPY -0.95%, QQQ -1.57%, IWM -1.69%) as NVDA & TSLA Drag Tech; MMSI Leads (+10.04% / +2.10% AH) & TOL Plunges -9.13% AH on Earnings",
+  "regime": {
+    "status": "Caution / Under Pressure",
+    "exposure": "20%–30% (Defensive)",
+    "breadth": "7 Leading vs. 15 Breaking Down (0.47:1)",
+    "indexes": [
+      {
+        "ticker": "SPY",
+        "close": 721.14,
+        "changePct": -0.95,
+        "note": "6.72M vol; -$12.20 below 200d SMA; S&P 500 -1.02% to 7,222.54 (2nd straight ~1%+ loss / distribution day)"
+      },
+      {
+        "ticker": "QQQ",
+        "close": 644.16,
+        "changePct": -1.57,
+        "note": "37.23M vol; Nasdaq Composite -1.49% to 23,826.04; semis & cyber hit hard"
+      },
+      {
+        "ticker": "IWM",
+        "close": 271.44,
+        "changePct": -1.69,
+        "note": "3.81M vol; Russell 2000 -1.7% to 2,725.26; broad small-cap weakness"
+      }
+    ]
+  },
+  "macroTape": [
+    {
+      "metric": "VIX",
+      "value": "23.27",
+      "change": "+7.38%",
+      "impact": "Off 24.71 HOD; elevated vol ahead of Wed FOMC & Thu CPI caps breakout follow-through"
+    },
+    {
+      "metric": "US 10Y Yield",
+      "value": "5.01%",
+      "change": "-0.8 bp",
+      "impact": "Hovering above 5.0% keeps multiples pressured on high-beta software & rate-sensitive housing (TOL -9.13% AH)"
+    },
+    {
+      "metric": "WTI Crude",
+      "value": "$83.49",
+      "change": "Elevated",
+      "impact": "Sustained $80+ crude complicates Thu CPI print and keeps Fed hawkish bias intact"
+    },
+    {
+      "metric": "DXY",
+      "value": "104.98",
+      "change": "Eased to 104.63 intraday",
+      "impact": "Firm dollar remains a mild headwind for multinational tech and commodities"
+    }
+  ],
+  "breakouts": [
+    {
+      "ticker": "MOD",
+      "close": 189.06,
+      "changePct": 32.59,
+      "ahPct": 0.92,
+      "vol": "9.41M",
+      "theme": "Thermal / Data Center Cooling",
+      "note": "Samsung $15B takeover talks — SKIP (M&A arb cap trap)"
+    },
+    {
+      "ticker": "MMSI",
+      "close": 91.09,
+      "changePct": 10.04,
+      "ahPct": 2.1,
+      "vol": "1.87M",
+      "theme": "MedTech / Medical Devices",
+      "note": "95% CR; $750M cash deal for BSX peripheral embolization coils (~$240M est. 2026 rev); top breakout"
+    },
+    {
+      "ticker": "ATEN",
+      "close": 36.66,
+      "changePct": 4.12,
+      "ahPct": 0.93,
+      "vol": "3.42M",
+      "theme": "Networking / Security",
+      "note": "Relative strength vs. collapsing cyber peers; extended above short-term pivot"
+    },
+    {
+      "ticker": "SHOP",
+      "close": 147.02,
+      "changePct": 3.78,
+      "ahPct": 0,
+      "vol": "High",
+      "theme": "E-Commerce Software",
+      "note": "3% CR — faded below $149 open; failed gap follow-through"
+    },
+    {
+      "ticker": "VEEV",
+      "close": 280.92,
+      "changePct": 2.25,
+      "ahPct": 0,
+      "vol": "2.05M",
+      "theme": "Life Sciences Cloud",
+      "note": "70% CR; institutional accumulation on a red tape; approaching $284.66 pivot"
+    },
+    {
+      "ticker": "TTAN",
+      "close": 77.92,
+      "changePct": 1.09,
+      "ahPct": 0,
+      "vol": "Normal",
+      "theme": "Field Service SaaS",
+      "note": "Quiet relative strength inside software"
+    },
+    {
+      "ticker": "S",
+      "close": 32.22,
+      "changePct": 1.03,
+      "ahPct": 0,
+      "vol": "32.44M",
+      "theme": "Cybersecurity",
+      "note": "20% CR on $1.05B vol; stood out vs. CRWD -8.17% / FTNT -5.53%"
+    },
+    {
+      "ticker": "DG",
+      "close": 139.56,
+      "changePct": 1.01,
+      "ahPct": 0,
+      "vol": "2.18M",
+      "theme": "Discount Retail",
+      "note": "70% CR; +151 bps Power Hour reversal approaching $140.64 pivot"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "ticker": "ETON",
+      "close": 61.54,
+      "changePct": -14.72,
+      "status": "ALERT — Breakdown",
+      "action": "Dipped to $60.44 below $60.85 entry on no company news; enforce stop discipline immediately"
+    },
+    {
+      "ticker": "DOCU",
+      "close": 87.96,
+      "changePct": -0.36,
+      "status": "ALERT — Trail Stop Broken",
+      "action": "Closed below $88.50 trailing stop; trim/exit per sell rules"
+    },
+    {
+      "ticker": "IOT",
+      "close": 42.15,
+      "changePct": -2.02,
+      "status": "Hold — Support Save",
+      "action": "+121 bps bounce off $41.24 LOD; watch $41.24 as firm line in the sand"
+    },
+    {
+      "ticker": "S",
+      "close": 32.22,
+      "changePct": 1.03,
+      "status": "Hold — Heavy Churn",
+      "action": "32.44M vol ($1.05B) but closed at 20% CR; hold only above intraday low"
+    },
+    {
+      "ticker": "AVAV",
+      "close": 99.59,
+      "changePct": -4.3,
+      "status": "Earnings Tomorrow AMC",
+      "action": "+0.71% AH to $100.30; +/-11.4% options-implied move Tue Dec 8 AMC — size down or hedge before close"
+    },
+    {
+      "ticker": "ULTA",
+      "close": 654.76,
+      "changePct": -2.84,
+      "status": "Watch / Hold",
+      "action": "Bounced +1.12% AH to $662.06; monitor support on 21d EMA"
+    }
+  ],
+  "layerUpdates": [
+    {
+      "direction": "Leading / Emerging",
+      "themes": "MedTech (MMSI), Life Sciences Cloud (VEEV), Large-Cap Biotech (AMGN), Discount/Grocery Retail (DG, KR)",
+      "detail": "Defensive healthcare and value retail absorbed institutional rotation while tech sold off."
+    },
+    {
+      "direction": "Breaking Down / Distribution",
+      "themes": "AI Semis & Memory (NVDA, MU, SNDK, CRDO), Cybersecurity (CRWD, FTNT, NTSK, PANW), AI Power/Industrials (ETN, VRT, BE), EV/Space (TSLA)",
+      "detail": "15 themes in Breaking Down vs. 7 Leading (0.47:1); JPMorgan target cuts hit AI power capex while NVDA 10-Q/House testimony and TSLA SpaceX fallout weighed on growth."
+    }
+  ],
+  "focusSetups": [
+    {
+      "ticker": "MMSI",
+      "company": "Merit Medical Systems",
+      "theme": "MedTech / Medical Devices",
+      "layer": "Leading",
+      "bucket": "Catalyst Breakout",
+      "grade": "A",
+      "close": 91.09,
+      "changePct": 10.04,
+      "ahPrice": 93,
+      "ahPct": 2.1,
+      "pivot": 91.5,
+      "buyCeiling": 96.08,
+      "stop": 84.71,
+      "dollarVol": "~$170M today / ~$60M avg",
+      "shortInterest": "7.08% float / 18.89 DTC (4.14M shs)",
+      "catalyst": "$750M cash deal for Boston Scientific peripheral embolization coils (~$240M est. 2026 rev); 95% CR",
+      "sourceUrl": "https://www.globenewswire.com/news-release/2026/12/07/3416174/0/en/merit-medical-announces-definitive-agreement-to-acquire-portfolio-of-peripheral-embolization-coils-from-boston-scientific.html"
+    },
+    {
+      "ticker": "VEEV",
+      "company": "Veeva Systems",
+      "theme": "Life Sciences Cloud",
+      "layer": "Leading",
+      "bucket": "Institutional Base Breakout",
+      "grade": "A-",
+      "close": 280.92,
+      "changePct": 2.25,
+      "ahPrice": 280.92,
+      "ahPct": 0,
+      "pivot": 284.66,
+      "buyCeiling": 298.89,
+      "stop": 261.26,
+      "dollarVol": "~$576M today / ~$310M avg",
+      "shortInterest": "2.67% float / 2.36 DTC (3.95M shs)",
+      "catalyst": "70% CR institutional accumulation on a red tape; clean Stage 2 pivot at $284.66",
+      "sourceUrl": "https://fintel.io/ss/us/veev"
+    },
+    {
+      "ticker": "AMGN",
+      "company": "Amgen",
+      "theme": "Large-Cap Biotech",
+      "layer": "Leading",
+      "bucket": "Flat Base Hold",
+      "grade": "A-",
+      "close": 481.26,
+      "changePct": -0.84,
+      "ahPrice": 481.26,
+      "ahPct": 0,
+      "pivot": 475,
+      "buyCeiling": 498.75,
+      "stop": 447.57,
+      "dollarVol": "~$980M today",
+      "shortInterest": "2.33% float / 5.94 DTC (12.59M shs)",
+      "catalyst": "Defensive flat-base hold above $475 pivot (52W high $488.53); institutional safe haven ahead of FOMC/CPI",
+      "sourceUrl": "https://fintel.io/ss/us/amgn"
+    },
+    {
+      "ticker": "DG",
+      "company": "Dollar General",
+      "theme": "Discount Retail",
+      "layer": "Emerging",
+      "bucket": "Power Hour Reversal / Base",
+      "grade": "B",
+      "close": 139.56,
+      "changePct": 1.01,
+      "ahPrice": 139.56,
+      "ahPct": 0,
+      "pivot": 140.64,
+      "buyCeiling": 147.67,
+      "stop": 129.79,
+      "dollarVol": "~$304M today",
+      "shortInterest": "Moderate",
+      "catalyst": "70% CR with +151 bps Power Hour reversal; approaching $140.64 pivot alongside KR ($70.32, +0.03%)",
+      "sourceUrl": "https://themepulse.vercel.app/?view=brief"
+    }
+  ],
+  "extendedMovers": [
+    {
+      "ticker": "TOL",
+      "regularClose": 144.64,
+      "regularPct": -0.63,
+      "ahPrice": 131.44,
+      "ahPct": -9.13,
+      "catalyst": "Q4 AMC earnings drop — rate-sensitive homebuilder warning"
+    },
+    {
+      "ticker": "MMSI",
+      "regularClose": 91.09,
+      "regularPct": 10.04,
+      "ahPrice": 93,
+      "ahPct": 2.1,
+      "catalyst": "Continued accumulation post-$750M BSX coil acquisition"
+    },
+    {
+      "ticker": "ULTA",
+      "regularClose": 654.76,
+      "regularPct": -2.84,
+      "ahPrice": 662.06,
+      "ahPct": 1.12,
+      "catalyst": "After-hours mean-reversion bounce"
+    },
+    {
+      "ticker": "ATEN",
+      "regularClose": 36.66,
+      "regularPct": 4.12,
+      "ahPrice": 37,
+      "ahPct": 0.93,
+      "catalyst": "Follow-through buying after +4.12% regular session"
+    },
+    {
+      "ticker": "MOD",
+      "regularClose": 189.06,
+      "regularPct": 32.59,
+      "ahPrice": 190.8,
+      "ahPct": 0.92,
+      "catalyst": "Samsung $15B takeover talks"
+    },
+    {
+      "ticker": "LEU",
+      "regularClose": 74.59,
+      "regularPct": -10.67,
+      "ahPrice": 75.15,
+      "ahPct": 0.75,
+      "catalyst": "Slight AH bounce after failed gap-up reversal from $86 open"
+    },
+    {
+      "ticker": "AVAV",
+      "regularClose": 99.59,
+      "regularPct": -4.3,
+      "ahPrice": 100.3,
+      "ahPct": 0.71,
+      "catalyst": "Positioning ahead of Tue Dec 8 AMC earnings (+/-11.4% implied)"
+    },
+    {
+      "ticker": "CRDO",
+      "regularClose": 94.99,
+      "regularPct": -7.1,
+      "ahPrice": 95.4,
+      "ahPct": 0.43,
+      "catalyst": "Minor AH stabilization after regular-session semi selloff"
+    },
+    {
+      "ticker": "NVDA",
+      "regularClose": 130.87,
+      "regularPct": -5.77,
+      "ahPrice": 130.05,
+      "ahPct": -0.58,
+      "catalyst": "10-Q delay (Wed deadline) + CEO Huang Thu House Intel testimony"
+    },
+    {
+      "ticker": "SNDK",
+      "regularClose": 90.83,
+      "regularPct": -11.2,
+      "ahPrice": 90.19,
+      "ahPct": -0.87,
+      "catalyst": "Heavy storage/memory distribution (116.05M vol)"
+    },
+    {
+      "ticker": "TSLA",
+      "regularClose": 368.12,
+      "regularPct": -10.34,
+      "ahPrice": 366.54,
+      "ahPct": -0.45,
+      "catalyst": "SpaceX merger talks collapsed"
+    }
+  ],
+  "breakdowns": [
+    {
+      "ticker": "ETON",
+      "close": 61.54,
+      "changePct": -14.72,
+      "note": "No company news; dipped to $60.44 below $60.85 entry"
+    },
+    {
+      "ticker": "SNDK",
+      "close": 90.83,
+      "changePct": -11.2,
+      "note": "116.05M vol distribution; -0.87% AH"
+    },
+    {
+      "ticker": "LEU",
+      "close": 74.59,
+      "changePct": -10.67,
+      "note": "Opened $86 on +10% rev guide raise, reversed hard"
+    },
+    {
+      "ticker": "TSLA",
+      "close": 368.12,
+      "changePct": -10.34,
+      "note": "65.46M vol on collapsed SpaceX merger talks"
+    },
+    {
+      "ticker": "BE",
+      "close": null,
+      "changePct": -9.66,
+      "note": "JPMorgan AI power capex target cuts"
+    },
+    {
+      "ticker": "VRT",
+      "close": null,
+      "changePct": -8.36,
+      "note": "JPMorgan AI power capex target cuts"
+    },
+    {
+      "ticker": "CRWD",
+      "close": 245.47,
+      "changePct": -8.17,
+      "note": "Cybersecurity sector breakdown"
+    },
+    {
+      "ticker": "CRDO",
+      "close": 94.99,
+      "changePct": -7.1,
+      "note": "8.07M vol AI connectivity selloff"
+    },
+    {
+      "ticker": "MU",
+      "close": 677.61,
+      "changePct": -6.8,
+      "note": "Closed at 84% CR off lows but still heavy red"
+    },
+    {
+      "ticker": "NVDA",
+      "close": 130.87,
+      "changePct": -5.77,
+      "note": "321.20M vol; 10-Q delay & House testimony overhang"
+    },
+    {
+      "ticker": "FTNT",
+      "close": 168.39,
+      "changePct": -5.53,
+      "note": "Cybersecurity distribution"
+    },
+    {
+      "ticker": "NTSK",
+      "close": 34.96,
+      "changePct": -5.28,
+      "note": "Cybersecurity distribution"
+    },
+    {
+      "ticker": "ETN",
+      "close": null,
+      "changePct": -3.71,
+      "note": "JPMorgan industrial/power capex cut"
+    }
+  ],
+  "radar": [
+    {
+      "date": "Tue Dec 8",
+      "events": "BMO: AZO, SAIL, OLLI | AMC: AVAV (+/-11.4% implied), SNPS, CASY, LULU, BRZE, GME"
+    },
+    {
+      "date": "Wed Dec 9",
+      "events": "FOMC Rate Decision (25 bps hike expected; 5% odds of 50 bps) | NVDA 10-Q deadline | BMO: CHWY, CPB | AMC: AVGO, ADBE, ORCL"
+    },
+    {
+      "date": "Thu Dec 10",
+      "events": "Nov CPI & Core CPI | NVDA CEO Jensen Huang closed-door House Intelligence Committee testimony | BMO: CIEN, UEC | AMC: COST, PL"
+    }
+  ],
+  "skipTraps": [
+    {
+      "ticker": "MOD",
+      "reason": "M&A arbitrage cap (+32.59% on Samsung $15B talks) — asymmetric downside if talks stall"
+    },
+    {
+      "ticker": "LEU",
+      "reason": "Textbook failed gap-up reversal ($86 open to $74.59 close, -10.67%)"
+    },
+    {
+      "ticker": "SHOP",
+      "reason": "3% closing range fade below $149 open — overhead supply"
+    },
+    {
+      "ticker": "NVDA",
+      "reason": "Binary Wed 10-Q deadline + Thu closed-door House testimony overhang"
+    },
+    {
+      "ticker": "TSLA",
+      "reason": "Event-driven SpaceX merger fallout (-10.34% on 65.46M vol)"
+    },
+    {
+      "ticker": "AVAV",
+      "reason": "Earnings tomorrow AMC (+/-11.4% implied) — no fresh pre-earnings entries"
+    }
+  ]
+}
