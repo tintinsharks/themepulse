@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-07-1331.json",
+  "latest": "zanger-2026-12-07-1521.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-07-1521",
+      "file": "zanger-2026-12-07-1521.json",
+      "date": "2026-12-07",
+      "et": "2026-12-07 15:21 ET",
+      "phase": "midday",
+      "label": "2026-12-07 15:21 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: PD, MGNI, SEZL · 5 BO (2 NEW) · ⚠️ 8 DMG | SPY -1.1% QQQ -1.7% — 15:21 ET",
+      "breakoutCount": 5,
+      "moverCount": 6,
+      "decision": "NO",
+      "score": 29
+    },
     {
       "id": "zanger-2026-12-07-1331",
       "file": "zanger-2026-12-07-1331.json",
@@ -195,19 +208,6 @@
       "moverCount": 33,
       "decision": "NO",
       "score": 49
-    },
-    {
-      "id": "zanger-2026-12-04-1431",
-      "file": "zanger-2026-12-04-1431.json",
-      "date": "2026-12-04",
-      "et": "2026-12-04 14:31 ET",
-      "phase": "midday",
-      "label": "2026-12-04 14:31 ET · INTRADAY UPDATE",
-      "subject": "🔥 Zanger: 20 BO (3 NEW) (BJRI, BOX, HROW +17) · 22 Movers | SPY -1.3% QQQ -2.2% — 14:31 ET",
-      "breakoutCount": 20,
-      "moverCount": 22,
-      "decision": "NO",
-      "score": 47
     }
   ]
 }
