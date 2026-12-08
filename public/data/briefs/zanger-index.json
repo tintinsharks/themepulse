@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-08-0931.json",
+  "latest": "zanger-2026-12-08-1011.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-08-1011",
+      "file": "zanger-2026-12-08-1011.json",
+      "date": "2026-12-08",
+      "et": "2026-12-08 10:11 ET",
+      "phase": "open",
+      "label": "2026-12-08 10:11 ET · OPENING RANGE SCAN",
+      "subject": "🔔 Open Best Setups: CRWD, PAYC, FROG · 16 BO (15 NEW) · ⚠️ 8 DMG | SPY +0.2% QQQ +0.5% — 10:11 ET",
+      "breakoutCount": 16,
+      "moverCount": 17,
+      "decision": "NO",
+      "score": 33
+    },
     {
       "id": "zanger-2026-12-08-0931",
       "file": "zanger-2026-12-08-0931.json",
@@ -195,19 +208,6 @@
       "moverCount": 39,
       "decision": "NO",
       "score": 37
-    },
-    {
-      "id": "zanger-2026-12-05-0557",
-      "file": "zanger-2026-12-05-0557.json",
-      "date": "2026-12-05",
-      "et": "2026-12-05 05:57 ET",
-      "phase": "midday",
-      "label": "2026-12-05 05:57 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: CALY, CBRL, INTA · 37 BO · ⚠️ 8 DMG | SPY -1.5% QQQ -2.6% — 05:57 ET",
-      "breakoutCount": 37,
-      "moverCount": 39,
-      "decision": "NO",
-      "score": 38
     }
   ]
 }
