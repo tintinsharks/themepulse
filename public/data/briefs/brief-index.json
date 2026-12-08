@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-08-intraday-1105.json",
+  "latest": "brief-2026-12-08-intraday-1208.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-08-intraday-1208",
+      "date": "2026-12-08",
+      "session": "intraday",
+      "label": "Intraday Scan #6 — Tue Dec 8, 2026 (12:08 PM PT / 3:08 PM ET · Power Hour)",
+      "file": "brief-2026-12-08-intraday-1208.json",
+      "regime": "Market Update"
+    },
     {
       "id": "brief-2026-12-08-intraday-1105",
       "date": "2026-12-08",
