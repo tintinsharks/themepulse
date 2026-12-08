@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-08-1636.json",
+  "latest": "zanger-2026-12-08-1846.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-08-1846",
+      "file": "zanger-2026-12-08-1846.json",
+      "date": "2026-12-08",
+      "et": "2026-12-08 18:46 ET",
+      "phase": "midday",
+      "label": "2026-12-08 18:46 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: FROG, ZETA, OKTA · 35 BO (1 NEW) · ⚠️ 8 DMG | SPY +0.4% QQQ +0.9% — 18:46 ET",
+      "breakoutCount": 35,
+      "moverCount": 35,
+      "decision": "NO",
+      "score": 41
+    },
     {
       "id": "zanger-2026-12-08-1636",
       "file": "zanger-2026-12-08-1636.json",
@@ -193,19 +206,6 @@
       "subject": "🏁 EOD Best Setups: NXST, STGW, COKE · 5 BO (2 NEW) · ⚠️ 8 DMG | SPY -0.9% QQQ -1.6% — 16:36 ET",
       "breakoutCount": 5,
       "moverCount": 7,
-      "decision": "NO",
-      "score": 29
-    },
-    {
-      "id": "zanger-2026-12-07-1521",
-      "file": "zanger-2026-12-07-1521.json",
-      "date": "2026-12-07",
-      "et": "2026-12-07 15:21 ET",
-      "phase": "midday",
-      "label": "2026-12-07 15:21 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: PD, MGNI, SEZL · 5 BO (2 NEW) · ⚠️ 8 DMG | SPY -1.1% QQQ -1.7% — 15:21 ET",
-      "breakoutCount": 5,
-      "moverCount": 6,
       "decision": "NO",
       "score": 29
     }
