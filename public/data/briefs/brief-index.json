@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-08-intraday-1328.json",
+  "latest": "brief-2026-12-08-pm.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-08-pm",
+      "date": "2026-12-08",
+      "session": "pm",
+      "label": "ThemePulse Postmarket Brief — 2026-12-08",
+      "file": "brief-2026-12-08-pm.json",
+      "regime": "Caution / Selective Cyber & Tech Rebound (20%-30% Defensive Exposure)"
+    },
     {
       "id": "brief-2026-12-08-intraday-1328",
       "date": "2026-12-08",
