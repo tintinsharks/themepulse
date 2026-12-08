@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-08T02:49",
- "universe": 2963,
+ "generated": "2026-12-08T13:16",
+ "universe": 2964,
  "in_layer": 2431,
  "layers": 161,
  "checks": [
@@ -88,22 +88,17 @@
   {
    "id": "stale_prices",
    "label": "Liquid names whose price history is behind 2026-12-07",
-   "count": 12,
+   "count": 7,
    "items": [
-    "ADEA",
     "AES",
     "CSIQ",
-    "HUBB",
     "HZO",
     "KDK",
     "LAC",
-    "SHEL",
     "TECH",
-    "UA",
-    "VAL",
-    "WLY"
+    "VAL"
    ],
-   "status": "warn",
+   "status": "ok",
    "note": ""
   }
  ]
