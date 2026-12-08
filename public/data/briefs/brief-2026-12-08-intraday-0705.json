@@ -1,0 +1,489 @@
+{
+  "id": "brief-2026-12-08-intraday-0705",
+  "date": "2026-12-08",
+  "session": "intraday",
+  "label": "Intraday Scan #1 — Tue Dec 8, 2026 (7:05 AM PT / 10:05 AM ET)",
+  "headline": "Cybersecurity Roars Back on SAIL Earnings (SAIL +6.34%, ATEN +5.70% New 52W Hi, CRWD +5.51%, S +4.25% New 52W Hi) While Small Caps (IWM -0.62%), AZO (-1.89%) & MU (-1.42%) Fade",
+  "regime": {
+    "status": "Caution / Selective Rotation",
+    "exposure": "20%–30% (Defensive / Selective)",
+    "breadth": "Mixed — SPY +0.29% & QQQ +0.50% off HODs while IWM -0.62% lags",
+    "indexes": [
+      {
+        "ticker": "SPY",
+        "price": 723.25,
+        "chgPct": 0.29,
+        "open": 722.86,
+        "hod": 725.81
+      },
+      {
+        "ticker": "QQQ",
+        "price": 647.39,
+        "chgPct": 0.5,
+        "open": 646.23,
+        "hod": 652.18
+      },
+      {
+        "ticker": "IWM",
+        "price": 269.76,
+        "chgPct": -0.62,
+        "open": 271.9,
+        "hod": 272.08
+      }
+    ]
+  },
+  "macroTape": [
+    {
+      "metric": "VIX",
+      "value": "22.42",
+      "change": "-3.61%"
+    },
+    {
+      "metric": "US 10Y",
+      "value": "5.02%",
+      "change": "+1 bp"
+    },
+    {
+      "metric": "WTI Crude",
+      "value": "$82.48",
+      "change": "+1.09%"
+    },
+    {
+      "metric": "DXY",
+      "value": "104.78",
+      "change": "+0.11%"
+    }
+  ],
+  "breakouts": [
+    {
+      "ticker": "SAIL",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 25.07,
+      "chgPct": 6.34,
+      "zvr": 4.2,
+      "thrust": 26.6,
+      "cr": 30,
+      "rs": 82,
+      "layer": "Cybersecurity",
+      "note": "2.78M vol (hit $26.59 HOD) on Q3'27 ARR $1.3B (+25% YoY), SaaS ARR +37%, AI ARR >$120M"
+    },
+    {
+      "ticker": "ATEN",
+      "types": [
+        "ZANGER",
+        "SB4%"
+      ],
+      "price": 38.75,
+      "chgPct": 5.7,
+      "zvr": 2.9,
+      "thrust": 16.5,
+      "cr": 89,
+      "rs": 91,
+      "layer": "Networking / Security",
+      "note": "NEW 52W HIGH ($39.03) on 201K vol; clean 89% CR breakout"
+    },
+    {
+      "ticker": "CRWD",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 259,
+      "chgPct": 5.51,
+      "zvr": 2.6,
+      "thrust": 14.3,
+      "cr": 76,
+      "rs": 84,
+      "layer": "Cybersecurity",
+      "note": "1.54M vol snapback from Mon -8.17% drop on SAIL sector sympathy"
+    },
+    {
+      "ticker": "S",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "9M"
+      ],
+      "price": 33.59,
+      "chgPct": 4.25,
+      "zvr": 3.1,
+      "thrust": 13.2,
+      "cr": 79,
+      "rs": 87,
+      "layer": "Cybersecurity",
+      "note": "NEW 52W HIGH ($33.97) on 1.20M vol; shaking off Mon churn"
+    },
+    {
+      "ticker": "DOCU",
+      "types": [
+        "SB$"
+      ],
+      "price": 90.36,
+      "chgPct": 2.72,
+      "zvr": 1.9,
+      "thrust": 5.2,
+      "cr": 80,
+      "rs": 85,
+      "layer": "Enterprise SaaS",
+      "note": "Reclaimed $88.50 trail stop (+3.4% from $87.41 open, 80% CR)"
+    },
+    {
+      "ticker": "ULTA",
+      "types": [
+        "SB$"
+      ],
+      "price": 670.9,
+      "chgPct": 2.46,
+      "zvr": 1.6,
+      "thrust": 3.9,
+      "cr": 92,
+      "rs": 83,
+      "layer": "Specialty Retail",
+      "note": "92% CR rebound off Mon pullback toward $672.32 HOD"
+    },
+    {
+      "ticker": "META",
+      "types": [
+        "SB$",
+        "QMAG"
+      ],
+      "price": 661.57,
+      "chgPct": 1.69,
+      "zvr": 2.1,
+      "thrust": 3.5,
+      "cr": 45,
+      "rs": 86,
+      "layer": "Mega-Cap Internet",
+      "note": "2.54M vol holding above $656.79 pivot (hit $669.30 HOD)"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "S",
+      "price": 33.59,
+      "chgPct": 4.25,
+      "zvr": 3.1,
+      "cr": 79,
+      "rs": 87,
+      "alerts": [
+        "BO",
+        "NEW 52W HI",
+        "VOL SURGE"
+      ],
+      "note": "Breaking out to new 52W high ($33.97) on 1.20M vol — hold & trail stop to $32.16 LOD"
+    },
+    {
+      "list": "PORT",
+      "ticker": "DOCU",
+      "price": 90.36,
+      "chgPct": 2.72,
+      "zvr": 1.9,
+      "cr": 80,
+      "rs": 85,
+      "alerts": [
+        "RECLAIM",
+        "80% CR"
+      ],
+      "note": "Strong +3.4% push from open back above $88.50 trail stop — hold with $87.08 LOD stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "IOT",
+      "price": 42.53,
+      "chgPct": 0.95,
+      "zvr": 1.4,
+      "cr": 39,
+      "rs": 84,
+      "alerts": [
+        "HOLD"
+      ],
+      "note": "Holding well above $41.24 support (hit $43.36 HOD)"
+    },
+    {
+      "list": "PORT",
+      "ticker": "ETON",
+      "price": 61.67,
+      "chgPct": 0.2,
+      "zvr": 2.2,
+      "cr": 100,
+      "rs": 79,
+      "alerts": [
+        "SHAKEOUT SAVE"
+      ],
+      "note": "Flushed to $59.32 (-3.6%) at open, reversed to green (100% CR) — keep $59.32 as hard stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "AVAV",
+      "price": 99.35,
+      "chgPct": -0.25,
+      "zvr": 0.8,
+      "cr": 28,
+      "rs": 68,
+      "alerts": [
+        "ER 0d (AMC TODAY)"
+      ],
+      "note": "Quiet ahead of AMC earnings (+/-13.05% implied move) — finalize sizing before 4 PM ET"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "ULTA",
+      "price": 670.9,
+      "chgPct": 2.46,
+      "zvr": 1.6,
+      "cr": 92,
+      "rs": 83,
+      "alerts": [
+        "STRONG BOUNCE"
+      ],
+      "note": "92% CR rebound off Mon pullback; watch $672.32 HOD"
+    },
+    {
+      "list": "FLG",
+      "ticker": "MMSI",
+      "price": 90.61,
+      "chgPct": -0.53,
+      "zvr": 0.9,
+      "cr": 16,
+      "rs": 86,
+      "alerts": [
+        "PIVOT RETEST"
+      ],
+      "note": "Digesting Mon +10.04% surge on light 61K vol; watch for reclaim of $91.50 pivot"
+    }
+  ],
+  "layerUpdates": {
+    "summary": "Cybersecurity & Networking flipped sharply higher on SAIL's Q3 ARR beat (+25% YoY), while Small Caps (IWM -0.62%), Auto/Discount Retail (AZO -1.89%, DG -2.12%), Memory (MU -1.42%), and Homebuilders (TOL -4.66%) rolled over.",
+    "rows": [
+      {
+        "layer": "Cybersecurity",
+        "theme": "Enterprise Software",
+        "status": "Rebounding / Flip",
+        "rank": 78,
+        "delta1w": -6,
+        "todayPct": 5.37,
+        "thrust": 18,
+        "leaders": [
+          "SAIL",
+          "CRWD",
+          "S"
+        ],
+        "note": "Sharp snapback led by SAIL (+6.34%), CRWD (+5.51%), and S (+4.25% new 52W hi)"
+      },
+      {
+        "layer": "Networking / Security",
+        "theme": "Tech Infrastructure",
+        "status": "Leading",
+        "rank": 94,
+        "delta1w": 7,
+        "todayPct": 5.7,
+        "thrust": 16.5,
+        "leaders": [
+          "ATEN"
+        ],
+        "note": "ATEN breaking out to new 52W high ($39.03) on strong volume"
+      },
+      {
+        "layer": "Mega-Cap Internet",
+        "theme": "Communications",
+        "status": "Leading",
+        "rank": 91,
+        "delta1w": 8,
+        "todayPct": 1.69,
+        "thrust": 5.8,
+        "leaders": [
+          "META"
+        ],
+        "note": "META holding above $656.79 pivot on 2.54M vol"
+      },
+      {
+        "layer": "Life Sciences Cloud / MedTech",
+        "theme": "Healthcare",
+        "status": "Holding Tight",
+        "rank": 93,
+        "delta1w": 6,
+        "todayPct": -0.16,
+        "thrust": 1.2,
+        "leaders": [
+          "VEEV",
+          "MMSI",
+          "AMGN"
+        ],
+        "note": "VEEV probed $286.50 above $284.66 pivot; MMSI & AMGN digesting on light vol"
+      },
+      {
+        "layer": "AI Semis & Memory",
+        "theme": "Semiconductors",
+        "status": "Breaking Down",
+        "rank": 26,
+        "delta1w": -15,
+        "todayPct": -0.7,
+        "thrust": -4.1,
+        "leaders": [
+          "NVDA",
+          "MU"
+        ],
+        "note": "Premarket chip bounce faded: NVDA flat (+0.03%), MU rolled over to -1.42%"
+      },
+      {
+        "layer": "Homebuilders & EV",
+        "theme": "Rate-Sensitive / Auto",
+        "status": "Breaking Down",
+        "rank": 22,
+        "delta1w": -16,
+        "todayPct": -3.9,
+        "thrust": -12.4,
+        "leaders": [
+          "TOL",
+          "TSLA"
+        ],
+        "note": "TOL -4.66% post-earnings; TSLA -3.13% on 7.78M vol"
+      }
+    ]
+  },
+  "intradayMovers": {
+    "baseline": "7:05 AM PT / 10:05 AM ET Baseline Scan #1",
+    "freshThisHour": [
+      {
+        "ticker": "SAIL",
+        "price": 25.07,
+        "chgPct": 6.34,
+        "fromOpenPct": -1.18,
+        "offHighPct": -5.74,
+        "vol": "2.78M",
+        "status": "Building / Volatile",
+        "note": "Q3'27 ARR $1.3B (+25% YoY), AI ARR >$120M — sparking broad cyber snapback"
+      },
+      {
+        "ticker": "ATEN",
+        "price": 38.75,
+        "chgPct": 5.7,
+        "fromOpenPct": 5.16,
+        "offHighPct": -0.72,
+        "vol": "201K",
+        "status": "Accumulating (New 52W Hi)",
+        "note": "89% CR breakout to $39.03 52W high"
+      },
+      {
+        "ticker": "CRWD",
+        "price": 259,
+        "chgPct": 5.51,
+        "fromOpenPct": 4.57,
+        "offHighPct": -1.48,
+        "vol": "1.54M",
+        "status": "Accumulating",
+        "note": "Strong cyber snapback off Mon -8.17% drop"
+      },
+      {
+        "ticker": "S",
+        "price": 33.59,
+        "chgPct": 4.25,
+        "fromOpenPct": 3.99,
+        "offHighPct": -1.12,
+        "vol": "1.20M",
+        "status": "Accumulating (New 52W Hi)",
+        "note": "Breaking out to $33.97 52W high"
+      },
+      {
+        "ticker": "DOCU",
+        "price": 90.36,
+        "chgPct": 2.72,
+        "fromOpenPct": 3.37,
+        "offHighPct": -0.92,
+        "vol": "260K",
+        "status": "Accumulating",
+        "note": "Reclaimed $88.50 trail stop decisively"
+      },
+      {
+        "ticker": "OLLI",
+        "price": 92.39,
+        "chgPct": -0.15,
+        "fromOpenPct": 5.44,
+        "offHighPct": 0,
+        "vol": "923K",
+        "status": "Massive Reversal",
+        "note": "Erased -6.0% earnings gap-down ($86.00 LOD to $92.39)"
+      }
+    ],
+    "fading": [
+      {
+        "ticker": "AZO",
+        "price": 3175.89,
+        "chgPct": -1.89,
+        "fromOpenPct": -4.85,
+        "note": "Failed Q1 earnings gap-up ($3,374.99 HOD to $3,175.89)"
+      },
+      {
+        "ticker": "MU",
+        "price": 668.51,
+        "chgPct": -1.42,
+        "fromOpenPct": -2.02,
+        "note": "Faded +1.50% premarket chip bounce"
+      },
+      {
+        "ticker": "DG",
+        "price": 136.6,
+        "chgPct": -2.12,
+        "fromOpenPct": -1.26,
+        "note": "Trading at LOD (0% CR) despite OLLI recovery"
+      },
+      {
+        "ticker": "TSLA",
+        "price": 356.58,
+        "chgPct": -3.13,
+        "fromOpenPct": -0.96,
+        "note": "7.78M vol extending Mon -10.34% breakdown"
+      },
+      {
+        "ticker": "TOL",
+        "price": 137.9,
+        "chgPct": -4.66,
+        "fromOpenPct": 0.12,
+        "note": "Post-earnings weakness after Q4 EPS miss"
+      }
+    ]
+  },
+  "leadingPulse": [
+    {
+      "ticker": "S",
+      "signal": "Breakout (New 52W High)",
+      "price": 33.59,
+      "detail": "Cleared $33.57 prior 52W high on 1.20M vol; trail stop $32.16"
+    },
+    {
+      "ticker": "ATEN",
+      "signal": "Breakout (New 52W High)",
+      "price": 38.75,
+      "detail": "New 52W high $39.03 (89% CR); extended for fresh buys, hold for existing"
+    },
+    {
+      "ticker": "VEEV",
+      "signal": "Pivot Test ($284.66)",
+      "price": 282.44,
+      "detail": "Probed $286.50 above $284.66 pivot; watch for volume reclaim >$284.66"
+    },
+    {
+      "ticker": "META",
+      "signal": "Holding Above Pivot ($656.79)",
+      "price": 661.57,
+      "detail": "2.54M vol holding buy zone ($656.79–$689.63)"
+    },
+    {
+      "ticker": "MMSI",
+      "signal": "Light-Vol Pivot Retest",
+      "price": 90.61,
+      "detail": "Light 61K vol pullback after Mon +10.04%; watch reclaim of $91.50"
+    },
+    {
+      "ticker": "AMGN",
+      "signal": "Tight Support Hold",
+      "price": 478.94,
+      "detail": "Quiet 92K vol hold above $475.00 flat-base pivot"
+    }
+  ]
+}
