@@ -1,0 +1,531 @@
+{
+  "id": "brief-2026-12-08-intraday-1105",
+  "date": "2026-12-08",
+  "session": "intraday",
+  "label": "Intraday Scan #5 — Tue Dec 8, 2026 (11:05 AM PT / 2:05 PM ET)",
+  "headline": "AVAV Surges to Fresh HOD (+3.05%, 100% CR) Ahead of AMC Earnings; META (+2.24%) & SAIL (+11.07%) Hold Strong While CRWD (+3.68%) & ULTA (+0.69%) Fade",
+  "regime": {
+    "status": "Caution / Mid-Afternoon Tech Hold & Small-Cap Bounce",
+    "exposure": "20%–30% (Defensive / Selective)",
+    "breadth": "SPY (+0.36%) & QQQ (+0.73%) holding afternoon gains as IWM (-0.29%) trims losses for 3rd straight hour; 10Y eases to 4.98%",
+    "indexes": [
+      {
+        "ticker": "SPY",
+        "price": 723.73,
+        "chgPct": 0.36,
+        "h7": 0.29,
+        "h8": -0.15,
+        "h9": 0.22,
+        "h10": 0.31
+      },
+      {
+        "ticker": "QQQ",
+        "price": 648.85,
+        "chgPct": 0.73,
+        "h7": 0.5,
+        "h8": 0.12,
+        "h9": 0.45,
+        "h10": 0.75
+      },
+      {
+        "ticker": "IWM",
+        "price": 270.64,
+        "chgPct": -0.29,
+        "h7": -0.62,
+        "h8": -0.86,
+        "h9": -0.74,
+        "h10": -0.45
+      }
+    ]
+  },
+  "macroTape": [
+    {
+      "metric": "VIX",
+      "value": "22.42",
+      "change": "-3.61%"
+    },
+    {
+      "metric": "US 10Y",
+      "value": "4.98%",
+      "change": "-2 bps"
+    },
+    {
+      "metric": "WTI Crude",
+      "value": "$82.40",
+      "change": "+0.99%"
+    },
+    {
+      "metric": "DXY",
+      "value": "104.82",
+      "change": "+0.17%"
+    }
+  ],
+  "breakouts": [
+    {
+      "ticker": "SAIL",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "9M"
+      ],
+      "price": 26.18,
+      "chgPct": 11.07,
+      "zvr": 6.4,
+      "thrust": 70.8,
+      "cr": 70,
+      "rs": 87,
+      "layer": "Cybersecurity",
+      "note": "HOLDING TIGHT (+6.34% -> +11.24% -> +11.14% -> +11.90% -> +11.07%, 17.26M vol, 70% CR)"
+    },
+    {
+      "ticker": "ATEN",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 39.13,
+      "chgPct": 6.74,
+      "zvr": 4.9,
+      "thrust": 33,
+      "cr": 62,
+      "rs": 95,
+      "layer": "Networking / Security",
+      "note": "EASING OFF $40.85 NEW 52W HI (2.15M vol, 62% CR); 2nd hour digesting surge"
+    },
+    {
+      "ticker": "CRWD",
+      "types": [
+        "SB$"
+      ],
+      "price": 254.5,
+      "chgPct": 3.68,
+      "zvr": 3.8,
+      "thrust": 14,
+      "cr": 45,
+      "rs": 87,
+      "layer": "Cybersecurity",
+      "note": "SQUATTING / FADING (-244 bps past hr from +6.12% to +3.68% on 8.05M vol, 45% CR)"
+    },
+    {
+      "ticker": "S",
+      "types": [
+        "ZANGER",
+        "9M"
+      ],
+      "price": 33.11,
+      "chgPct": 2.79,
+      "zvr": 4.1,
+      "thrust": 11.4,
+      "cr": 47,
+      "rs": 88,
+      "layer": "Cybersecurity",
+      "note": "EASING OFF $34.19 NEW 52W HI (10.77M vol, 47% CR) — keep $32.16 trail stop"
+    },
+    {
+      "ticker": "META",
+      "types": [
+        "SB$",
+        "QMAG"
+      ],
+      "price": 665.15,
+      "chgPct": 2.24,
+      "zvr": 2.6,
+      "thrust": 5.8,
+      "cr": 71,
+      "rs": 87,
+      "layer": "Mega-Cap Internet",
+      "note": "BUILDING (+1.40% -> +2.01% -> +2.13% -> +2.24%, 10.99M vol, 71% CR) above $656.79 pivot"
+    },
+    {
+      "ticker": "AVAV",
+      "types": [
+        "SB$"
+      ],
+      "price": 102.63,
+      "chgPct": 3.05,
+      "zvr": 1.6,
+      "thrust": 4.9,
+      "cr": 100,
+      "rs": 71,
+      "layer": "Defense / Drones",
+      "note": "SURGING TO FRESH HOD ($102.63, 100% CR, 666K vol) ahead of AMC earnings today"
+    },
+    {
+      "ticker": "IOT",
+      "types": [
+        "SB$"
+      ],
+      "price": 43.04,
+      "chgPct": 2.11,
+      "zvr": 2.3,
+      "thrust": 4.9,
+      "cr": 70,
+      "rs": 86,
+      "layer": "Industrial IoT SaaS",
+      "note": "HOLDING TIGHT (+2.04% -> +2.33% -> +2.11%, HOD $43.49, 1.78M vol, 70% CR)"
+    },
+    {
+      "ticker": "OLLI",
+      "types": [
+        "SB$"
+      ],
+      "price": 93.35,
+      "chgPct": 0.89,
+      "zvr": 3.6,
+      "thrust": 3.2,
+      "cr": 84,
+      "rs": 80,
+      "layer": "Off-Price Retail",
+      "note": "HOLDING RECLAIM (84% CR on 2.62M vol) after Q3 report"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "AVAV",
+      "price": 102.63,
+      "chgPct": 3.05,
+      "zvr": 1.6,
+      "cr": 100,
+      "rs": 71,
+      "alerts": [
+        "ER 0d (AMC TODAY)",
+        "FRESH HOD / 100% CR"
+      ],
+      "note": "Surged +116 bps this hour to $102.63 HOD (+/-13.05% implied) — finalize trim/hedge before 4 PM ET"
+    },
+    {
+      "list": "PORT",
+      "ticker": "S",
+      "price": 33.11,
+      "chgPct": 2.79,
+      "zvr": 4.1,
+      "cr": 47,
+      "rs": 88,
+      "alerts": [
+        "BO",
+        "SQUATTING / 47% CR"
+      ],
+      "note": "Pulled back off $34.19 52W hi on 10.77M vol — keep $32.16 trail stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "IOT",
+      "price": 43.04,
+      "chgPct": 2.11,
+      "zvr": 2.3,
+      "cr": 70,
+      "rs": 86,
+      "alerts": [
+        "HOLDING TIGHT",
+        "70% CR"
+      ],
+      "note": "Hit fresh $43.49 HOD; consolidating cleanly on 1.78M vol"
+    },
+    {
+      "list": "PORT",
+      "ticker": "ETON",
+      "price": 62.62,
+      "chgPct": 1.75,
+      "zvr": 2.6,
+      "cr": 79,
+      "rs": 81,
+      "alerts": [
+        "HOLDING TIGHT",
+        "79% CR"
+      ],
+      "note": "Holding morning reversal cleanly (417K vol) — keep $59.32 hard stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "DOCU",
+      "price": 88.84,
+      "chgPct": 1,
+      "zvr": 1.8,
+      "cr": 43,
+      "rs": 84,
+      "alerts": [
+        "WATCH $88.50"
+      ],
+      "note": "Hovering just $0.34 above $88.50 trail stop (1.28M vol) — monitor close"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "ULTA",
+      "price": 659.25,
+      "chgPct": 0.69,
+      "zvr": 1.6,
+      "cr": 25,
+      "rs": 82,
+      "alerts": [
+        "FADING (5TH HR)"
+      ],
+      "note": "5th straight hour easing (+2.46% -> +0.69%, 25% CR) off $674.23 HOD"
+    },
+    {
+      "list": "FLG",
+      "ticker": "MMSI",
+      "price": 89.9,
+      "chgPct": -1.31,
+      "zvr": 0.9,
+      "cr": 13,
+      "rs": 85,
+      "alerts": [
+        "LIGHT-VOL DIGEST"
+      ],
+      "note": "Flat under $90 on light 407K vol; wait for $91.50 reclaim"
+    }
+  ],
+  "layerUpdates": {
+    "summary": "Defense/Drones (AVAV +3.05% pre-ER) and Mega-Cap Internet (META +2.24%) built into mid-afternoon while Cybersecurity saw selective profit-taking (CRWD faded to +3.68%, S to +2.79%, SAIL holding +11.07%); Auto Parts & Homebuilders (AZO -5.50%, TOL -4.41%) stay broken.",
+    "rows": [
+      {
+        "layer": "Cybersecurity",
+        "theme": "Enterprise Software",
+        "status": "Leading / Profit-Taking",
+        "rank": 92,
+        "delta1w": 8,
+        "todayPct": 5.85,
+        "thrust": 32.1,
+        "leaders": [
+          "SAIL",
+          "CRWD",
+          "S"
+        ],
+        "note": "SAIL holding +11.07% (17.26M vol); CRWD (-244 bps) & S (-86 bps) squatting off highs"
+      },
+      {
+        "layer": "Networking / Security",
+        "theme": "Tech Infrastructure",
+        "status": "Leading",
+        "rank": 96,
+        "delta1w": 9,
+        "todayPct": 6.74,
+        "thrust": 33,
+        "leaders": [
+          "ATEN"
+        ],
+        "note": "Digesting $40.85 new 52W hi at +6.74% (62% CR)"
+      },
+      {
+        "layer": "Defense / Drones",
+        "theme": "Aerospace & Defense",
+        "status": "Emerging / Pre-ER Surge",
+        "rank": 74,
+        "delta1w": 5,
+        "todayPct": 3.05,
+        "thrust": 4.9,
+        "leaders": [
+          "AVAV"
+        ],
+        "note": "AVAV surging to $102.63 HOD (100% CR) ahead of tonight's Q2'27 report"
+      },
+      {
+        "layer": "Mega-Cap Internet / IoT SaaS",
+        "theme": "Tech / Software",
+        "status": "Leading",
+        "rank": 93,
+        "delta1w": 8,
+        "todayPct": 2.18,
+        "thrust": 5.4,
+        "leaders": [
+          "META",
+          "IOT"
+        ],
+        "note": "META (+2.24%, 71% CR) & IOT (+2.11%, 70% CR) showing cleanest afternoon holds"
+      },
+      {
+        "layer": "Auto Parts & Homebuilders",
+        "theme": "Consumer / Rates",
+        "status": "Breaking Down",
+        "rank": 15,
+        "delta1w": -19,
+        "todayPct": -4.96,
+        "thrust": -16.5,
+        "leaders": [
+          "AZO",
+          "TOL"
+        ],
+        "note": "AZO stuck at -5.50% (4% CR); TOL faded back to -4.41%"
+      }
+    ]
+  },
+  "intradayMovers": {
+    "carryoverProgression": [
+      {
+        "ticker": "SAIL",
+        "h7": "+6.34%",
+        "h8": "+11.24%",
+        "h9": "+11.14%",
+        "h10": "+11.90%",
+        "h11": "+11.07%",
+        "vol": "17.26M",
+        "status": "Holding Tight"
+      },
+      {
+        "ticker": "ATEN",
+        "h7": "+5.70%",
+        "h8": "+7.09%",
+        "h9": "+10.03%",
+        "h10": "+8.27%",
+        "h11": "+6.74%",
+        "vol": "2.15M",
+        "status": "Easing Off 52W Hi"
+      },
+      {
+        "ticker": "CRWD",
+        "h7": "+5.51%",
+        "h8": "+6.50%",
+        "h9": "+7.02%",
+        "h10": "+6.12%",
+        "h11": "+3.68%",
+        "vol": "8.05M",
+        "status": "Fading / Squatting"
+      },
+      {
+        "ticker": "S",
+        "h7": "+4.25%",
+        "h8": "+4.24%",
+        "h9": "+4.35%",
+        "h10": "+3.65%",
+        "h11": "+2.79%",
+        "vol": "10.77M",
+        "status": "Easing / Squatting"
+      },
+      {
+        "ticker": "META",
+        "h7": "+1.69%",
+        "h8": "+1.40%",
+        "h9": "+2.01%",
+        "h10": "+2.13%",
+        "h11": "+2.24%",
+        "vol": "10.99M",
+        "status": "Building / Accumulating"
+      },
+      {
+        "ticker": "IOT",
+        "h7": "+0.95%",
+        "h8": "+0.38%",
+        "h9": "+2.04%",
+        "h10": "+2.33%",
+        "h11": "+2.11%",
+        "vol": "1.78M",
+        "status": "Holding Tight"
+      },
+      {
+        "ticker": "ETON",
+        "h7": "+0.20%",
+        "h8": "+1.80%",
+        "h9": "+2.49%",
+        "h10": "+1.88%",
+        "h11": "+1.75%",
+        "vol": "417K",
+        "status": "Holding Tight"
+      }
+    ],
+    "freshThisHour": [
+      {
+        "ticker": "AVAV",
+        "price": 102.63,
+        "chgPct": 3.05,
+        "vol": "666K",
+        "status": "Surging to Fresh HOD (+116 bps)",
+        "note": "100% CR into AMC earnings (+/-13.05% implied)"
+      },
+      {
+        "ticker": "CRWV",
+        "price": 45.54,
+        "chgPct": 0.67,
+        "vol": "26.59M",
+        "status": "Holding Green",
+        "note": "Sustaining afternoon flip above $45.50"
+      },
+      {
+        "ticker": "NVDA",
+        "price": 130.98,
+        "chgPct": 0.08,
+        "vol": "148.56M",
+        "status": "Holding Green",
+        "note": "Hovering just above flatline ($130.87 prev close)"
+      }
+    ],
+    "fadedOrDropped": [
+      {
+        "ticker": "CRWD",
+        "h7": "+5.51%",
+        "h8": "+6.50%",
+        "h9": "+7.02%",
+        "h10": "+6.12%",
+        "h11": "+3.68%",
+        "note": "Dropped -244 bps in past hour to 45% CR"
+      },
+      {
+        "ticker": "ULTA",
+        "h7": "+2.46%",
+        "h8": "+1.96%",
+        "h9": "+1.53%",
+        "h10": "+1.03%",
+        "h11": "+0.69%",
+        "note": "5th straight hour fading (25% CR)"
+      },
+      {
+        "ticker": "AZO",
+        "h7": "-1.89%",
+        "h8": "-3.60%",
+        "h9": "-4.27%",
+        "h10": "-5.88%",
+        "h11": "-5.50%",
+        "note": "Stuck near LOD ($3,044.91) at 4% CR"
+      },
+      {
+        "ticker": "TOL",
+        "h7": "-4.66%",
+        "h8": "-5.21%",
+        "h9": "-4.65%",
+        "h10": "-3.99%",
+        "h11": "-4.41%",
+        "note": "Faded back down -42 bps"
+      }
+    ]
+  },
+  "leadingPulse": [
+    {
+      "ticker": "SAIL",
+      "signal": "Leading Hold (+11.07%)",
+      "price": 26.18,
+      "detail": "17.26M vol, 70% CR — strongest cyber institutional hold"
+    },
+    {
+      "ticker": "AVAV",
+      "signal": "Pre-ER Breakout (+3.05%)",
+      "price": 102.63,
+      "detail": "100% CR at $102.63 HOD — AMC earnings risk tonight"
+    },
+    {
+      "ticker": "META",
+      "signal": "Pivot Accumulation (+2.24%)",
+      "price": 665.15,
+      "detail": "3rd straight higher hour; 71% CR above $656.79 pivot"
+    },
+    {
+      "ticker": "IOT",
+      "signal": "Software Hold (+2.11%)",
+      "price": 43.04,
+      "detail": "70% CR on 1.78M vol after fresh $43.49 HOD"
+    },
+    {
+      "ticker": "AMGN",
+      "signal": "Tight Defensive Hold (+0.32%)",
+      "price": 482.82,
+      "detail": "82% CR holding well above $475 flat-base pivot"
+    },
+    {
+      "ticker": "CRWD",
+      "signal": "Squatting Alert (+3.68%)",
+      "price": 254.5,
+      "detail": "Gave back -244 bps in past hour (45% CR) — do not chase"
+    }
+  ]
+}
