@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-08-intraday-1208.json",
+  "latest": "brief-2026-12-08-intraday-1328.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-08-intraday-1328",
+      "date": "2026-12-08",
+      "session": "intraday",
+      "label": "Intraday Scan #7 — Tue Dec 8, 2026 (1:28 PM PT / 4:28 PM ET · Closing Bell)",
+      "file": "brief-2026-12-08-intraday-1328.json",
+      "regime": "Market Update"
+    },
     {
       "id": "brief-2026-12-08-intraday-1208",
       "date": "2026-12-08",
