@@ -1,0 +1,529 @@
+{
+  "id": "brief-2026-12-08-intraday-0806",
+  "date": "2026-12-08",
+  "session": "intraday",
+  "label": "Intraday Scan #2 — Tue Dec 8, 2026 (8:06 AM PT / 11:06 AM ET)",
+  "headline": "SPY Flips Red (-0.15%) & Semis Fade (NVDA -0.81%, MU -2.19%), While Cyber Leaders Accelerate (SAIL +11.24%, ATEN +7.09% New 52W Hi, CRWD +6.50%, S +4.24%) & OLLI/ETON Stage Huge Reversals",
+  "regime": {
+    "status": "Caution / Under Pressure",
+    "exposure": "20%–30% (Defensive / Selective)",
+    "breadth": "Narrowing — SPY flipped red (-0.15%), IWM -0.86%, only Cyber & selective Software/Healthcare holding green",
+    "indexes": [
+      {
+        "ticker": "SPY",
+        "price": 720.07,
+        "chgPct": -0.15,
+        "prevHourPct": 0.29,
+        "hod": 725.81,
+        "lod": 719.68
+      },
+      {
+        "ticker": "QQQ",
+        "price": 644.92,
+        "chgPct": 0.12,
+        "prevHourPct": 0.5,
+        "hod": 652.18,
+        "lod": 644.28
+      },
+      {
+        "ticker": "IWM",
+        "price": 269.1,
+        "chgPct": -0.86,
+        "prevHourPct": -0.62,
+        "hod": 272.08,
+        "lod": 269
+      }
+    ]
+  },
+  "macroTape": [
+    {
+      "metric": "VIX",
+      "value": "22.42",
+      "change": "-3.61%"
+    },
+    {
+      "metric": "US 10Y",
+      "value": "5.02%",
+      "change": "+1 bp"
+    },
+    {
+      "metric": "WTI Crude",
+      "value": "$82.48",
+      "change": "+1.09%"
+    },
+    {
+      "metric": "DXY",
+      "value": "104.78",
+      "change": "+0.11%"
+    }
+  ],
+  "breakouts": [
+    {
+      "ticker": "SAIL",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "9M"
+      ],
+      "price": 26.22,
+      "chgPct": 11.24,
+      "zvr": 5.4,
+      "thrust": 60.7,
+      "cr": 72,
+      "rs": 85,
+      "layer": "Cybersecurity",
+      "note": "BUILDING (+6.34% -> +11.24% on 9.54M vol, HOD $26.93) on Q3'27 ARR $1.3B (+25% YoY)"
+    },
+    {
+      "ticker": "ATEN",
+      "types": [
+        "ZANGER",
+        "SB4%"
+      ],
+      "price": 39.26,
+      "chgPct": 7.09,
+      "zvr": 3.8,
+      "thrust": 26.9,
+      "cr": 99,
+      "rs": 93,
+      "layer": "Networking / Security",
+      "note": "BUILDING (+5.70% -> +7.09%, NEW 52W HI $39.30, 99% CR, 963K vol)"
+    },
+    {
+      "ticker": "CRWD",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 261.44,
+      "chgPct": 6.5,
+      "zvr": 3.2,
+      "thrust": 20.8,
+      "cr": 91,
+      "rs": 86,
+      "layer": "Cybersecurity",
+      "note": "BUILDING (+5.51% -> +6.50% on 4.54M vol, 91% CR) — full institutional snapback"
+    },
+    {
+      "ticker": "S",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "9M"
+      ],
+      "price": 33.59,
+      "chgPct": 4.24,
+      "zvr": 3.6,
+      "thrust": 15.3,
+      "cr": 70,
+      "rs": 88,
+      "layer": "Cybersecurity",
+      "note": "HOLDING TIGHT (+4.25% -> +4.24%, NEW 52W HI $34.19, 5.99M vol)"
+    },
+    {
+      "ticker": "ULTA",
+      "types": [
+        "SB$"
+      ],
+      "price": 667.61,
+      "chgPct": 1.96,
+      "zvr": 1.7,
+      "thrust": 3.3,
+      "cr": 67,
+      "rs": 83,
+      "layer": "Specialty Retail",
+      "note": "HOLDING TIGHT (+2.46% -> +1.96%, HOD $674.23)"
+    },
+    {
+      "ticker": "ETON",
+      "types": [
+        "SB$"
+      ],
+      "price": 62.65,
+      "chgPct": 1.8,
+      "zvr": 2.4,
+      "thrust": 4.3,
+      "cr": 80,
+      "rs": 80,
+      "layer": "Specialty Pharma",
+      "note": "FRESH REVERSAL (+0.20% -> +1.80%, +5.6% off $59.32 LOD, HOD $63.49)"
+    },
+    {
+      "ticker": "META",
+      "types": [
+        "SB$",
+        "QMAG"
+      ],
+      "price": 659.73,
+      "chgPct": 1.4,
+      "zvr": 2.3,
+      "thrust": 3.2,
+      "cr": 32,
+      "rs": 86,
+      "layer": "Mega-Cap Internet",
+      "note": "HOLDING ABOVE PIVOT (+1.69% -> +1.40% on 7.23M vol; $656.79 pivot)"
+    },
+    {
+      "ticker": "OLLI",
+      "types": [
+        "SB$"
+      ],
+      "price": 93.7,
+      "chgPct": 1.26,
+      "zvr": 3.1,
+      "thrust": 3.9,
+      "cr": 94,
+      "rs": 79,
+      "layer": "Off-Price Retail",
+      "note": "FRESH REVERSAL (-0.15% -> +1.26%, +8.9% off $86.00 LOD, 1.71M vol, 94% CR)"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "S",
+      "price": 33.59,
+      "chgPct": 4.24,
+      "zvr": 3.6,
+      "cr": 70,
+      "rs": 88,
+      "alerts": [
+        "BO",
+        "NEW 52W HI",
+        "VOL SURGE"
+      ],
+      "note": "Hit $34.19 new 52W high on 5.99M vol; holding tight — trail stop to $32.16 LOD"
+    },
+    {
+      "list": "PORT",
+      "ticker": "ETON",
+      "price": 62.65,
+      "chgPct": 1.8,
+      "zvr": 2.4,
+      "cr": 80,
+      "rs": 80,
+      "alerts": [
+        "REVERSAL",
+        "80% CR"
+      ],
+      "note": "Extended shakeout reversal (+0.20% -> +1.80%, HOD $63.49) — raise stop to $59.32 LOD"
+    },
+    {
+      "list": "PORT",
+      "ticker": "DOCU",
+      "price": 89,
+      "chgPct": 1.18,
+      "zvr": 1.8,
+      "cr": 47,
+      "rs": 84,
+      "alerts": [
+        "HOLDING >$88.50"
+      ],
+      "note": "Pulled back from +2.72% ($91.20 HOD) as SPY went red, but still holding above $88.50 trail stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "IOT",
+      "price": 42.31,
+      "chgPct": 0.38,
+      "zvr": 1.5,
+      "cr": 22,
+      "rs": 84,
+      "alerts": [
+        "HOLD"
+      ],
+      "note": "Softened with SPY (+0.95% -> +0.38%), still above $41.24 support"
+    },
+    {
+      "list": "PORT",
+      "ticker": "AVAV",
+      "price": 99.47,
+      "chgPct": -0.12,
+      "zvr": 0.9,
+      "cr": 26,
+      "rs": 68,
+      "alerts": [
+        "ER 0d (AMC TODAY)"
+      ],
+      "note": "Flat ahead of AMC earnings (+/-13.05% implied move) — finalize sizing before 4 PM ET"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "ULTA",
+      "price": 667.61,
+      "chgPct": 1.96,
+      "zvr": 1.7,
+      "cr": 67,
+      "rs": 83,
+      "alerts": [
+        "HOLDING TIGHT"
+      ],
+      "note": "Holding +1.96% gain cleanly against a red SPY"
+    },
+    {
+      "list": "FLG",
+      "ticker": "MMSI",
+      "price": 90.52,
+      "chgPct": -0.63,
+      "zvr": 0.8,
+      "cr": 23,
+      "rs": 86,
+      "alerts": [
+        "LIGHT-VOL DIGEST"
+      ],
+      "note": "Quiet 134K vol digestion below $91.50 pivot; watch for afternoon reclaim"
+    }
+  ],
+  "layerUpdates": {
+    "summary": "Cybersecurity & Networking decoupled dramatically higher (SAIL +11.24%, ATEN +7.09%, CRWD +6.50%, S +4.24%) even as SPY flipped red (-0.15%) and AI Semis (NVDA -0.81%, MU -2.19%), Life Sciences Cloud (VEEV -1.85%), and Auto/Homebuilders (AZO -3.60%, TOL -5.21%) slid.",
+    "rows": [
+      {
+        "layer": "Cybersecurity",
+        "theme": "Enterprise Software",
+        "status": "Leading / Surging",
+        "rank": 88,
+        "delta1w": 4,
+        "todayPct": 7.33,
+        "thrust": 32.3,
+        "leaders": [
+          "SAIL",
+          "CRWD",
+          "S"
+        ],
+        "note": "Accelerating hour-over-hour on SAIL +11.24% (9.54M vol) & CRWD +6.50%"
+      },
+      {
+        "layer": "Networking / Security",
+        "theme": "Tech Infrastructure",
+        "status": "Leading",
+        "rank": 96,
+        "delta1w": 9,
+        "todayPct": 7.09,
+        "thrust": 26.9,
+        "leaders": [
+          "ATEN"
+        ],
+        "note": "ATEN surging to $39.30 new 52W high (99% CR)"
+      },
+      {
+        "layer": "Large-Cap Biotech",
+        "theme": "Healthcare",
+        "status": "Leading",
+        "rank": 91,
+        "delta1w": 5,
+        "todayPct": 0.23,
+        "thrust": 2.4,
+        "leaders": [
+          "AMGN"
+        ],
+        "note": "AMGN flipped green (+0.23%, 95% CR) while COGT plunged ~30% on FDA REMS"
+      },
+      {
+        "layer": "Life Sciences Cloud",
+        "theme": "Healthcare SaaS",
+        "status": "Weakening",
+        "rank": 79,
+        "delta1w": -2,
+        "todayPct": -1.85,
+        "thrust": -4.8,
+        "leaders": [
+          "VEEV"
+        ],
+        "note": "VEEV failed its $284.66 pivot breakout (+0.52% -> -1.85%, 1% CR)"
+      },
+      {
+        "layer": "AI Semis & Memory",
+        "theme": "Semiconductors",
+        "status": "Breaking Down",
+        "rank": 22,
+        "delta1w": -17,
+        "todayPct": -1.5,
+        "thrust": -9.2,
+        "leaders": [
+          "NVDA",
+          "MU",
+          "CRWV"
+        ],
+        "note": "Full fade: NVDA -0.81% (<$130), MU -2.19%, CRWV -1.08% (14.15M vol)"
+      },
+      {
+        "layer": "Homebuilders & EV",
+        "theme": "Rate-Sensitive / Auto",
+        "status": "Breaking Down",
+        "rank": 19,
+        "delta1w": -18,
+        "todayPct": -4.22,
+        "thrust": -14.8,
+        "leaders": [
+          "TOL",
+          "TSLA",
+          "AZO"
+        ],
+        "note": "TOL -5.21%, AZO -3.60%, TSLA -3.23% (15.50M vol)"
+      }
+    ]
+  },
+  "intradayMovers": {
+    "carryoverProgression": [
+      {
+        "ticker": "SAIL",
+        "h7": "+6.34%",
+        "h8": "+11.24%",
+        "vol": "9.54M",
+        "status": "Building / Accumulating",
+        "note": "72% CR; leading cyber squeeze"
+      },
+      {
+        "ticker": "ATEN",
+        "h7": "+5.70%",
+        "h8": "+7.09%",
+        "vol": "963K",
+        "status": "Building / Accumulating",
+        "note": "99% CR; new 52W high $39.30"
+      },
+      {
+        "ticker": "CRWD",
+        "h7": "+5.51%",
+        "h8": "+6.50%",
+        "vol": "4.54M",
+        "status": "Building / Accumulating",
+        "note": "91% CR; relentless snapback"
+      },
+      {
+        "ticker": "S",
+        "h7": "+4.25%",
+        "h8": "+4.24%",
+        "vol": "5.99M",
+        "status": "Holding Tight",
+        "note": "70% CR; new 52W high $34.19"
+      },
+      {
+        "ticker": "ULTA",
+        "h7": "+2.46%",
+        "h8": "+1.96%",
+        "vol": "114K",
+        "status": "Holding Tight",
+        "note": "67% CR; resilient vs red SPY"
+      },
+      {
+        "ticker": "META",
+        "h7": "+1.69%",
+        "h8": "+1.40%",
+        "vol": "7.23M",
+        "status": "Holding Tight",
+        "note": "Holding above $656.79 pivot"
+      },
+      {
+        "ticker": "DOCU",
+        "h7": "+2.72%",
+        "h8": "+1.18%",
+        "vol": "684K",
+        "status": "Mild Fade (Holding Support)",
+        "note": "Still above $88.50 trail stop"
+      }
+    ],
+    "freshThisHour": [
+      {
+        "ticker": "ETON",
+        "price": 62.65,
+        "chgPct": 1.8,
+        "vol": "227K",
+        "status": "Building / Reversal",
+        "note": "Flipped from +0.20% to +1.80% (+5.6% off $59.32 LOD, 80% CR)"
+      },
+      {
+        "ticker": "OLLI",
+        "price": 93.7,
+        "chgPct": 1.26,
+        "vol": "1.71M",
+        "status": "Building / Reversal",
+        "note": "Flipped green from -0.15% (+8.9% off $86.00 LOD, 94% CR)"
+      },
+      {
+        "ticker": "AMGN",
+        "price": 482.39,
+        "chgPct": 0.23,
+        "vol": "223K",
+        "status": "Building / Defensive Flip",
+        "note": "Flipped green from -0.48% (95% CR, HOD $482.65)"
+      }
+    ],
+    "fadedOrDropped": [
+      {
+        "ticker": "VEEV",
+        "h7": "+0.52%",
+        "h8": "-1.85%",
+        "note": "FAILED PIVOT BREAKOUT ($286.50 HOD to $275.78, 1% CR) — skip fresh entry"
+      },
+      {
+        "ticker": "AZO",
+        "h7": "-1.89%",
+        "h8": "-3.60%",
+        "note": "Deepening failed earnings gap-up ($3,374.99 HOD to $3,120.54)"
+      },
+      {
+        "ticker": "MU",
+        "h7": "-1.42%",
+        "h8": "-2.19%",
+        "note": "8.57M vol — accelerating lower"
+      },
+      {
+        "ticker": "NVDA",
+        "h7": "+0.03%",
+        "h8": "-0.81%",
+        "note": "70.95M vol — broke below $130"
+      },
+      {
+        "ticker": "CRWV",
+        "h7": "+0.38%",
+        "h8": "-1.08%",
+        "note": "14.15M vol — full fade from +5.15% PM financing spike"
+      },
+      {
+        "ticker": "TOL",
+        "h7": "-4.66%",
+        "h8": "-5.21%",
+        "note": "Fresh intraday lows ($136.81 LOD)"
+      }
+    ]
+  },
+  "leadingPulse": [
+    {
+      "ticker": "ATEN",
+      "signal": "Breakout Accelerating (New 52W High)",
+      "price": 39.26,
+      "detail": "99% CR at $39.30 HOD on 963K vol"
+    },
+    {
+      "ticker": "S",
+      "signal": "Breakout Holding (New 52W High)",
+      "price": 33.59,
+      "detail": "New 52W high $34.19 on 5.99M vol; trail stop $32.16"
+    },
+    {
+      "ticker": "AMGN",
+      "signal": "Defensive Reclaim",
+      "price": 482.39,
+      "detail": "Flipped green (95% CR) well above $475 flat-base pivot"
+    },
+    {
+      "ticker": "META",
+      "signal": "Pivot Hold",
+      "price": 659.73,
+      "detail": "Holding $656.79 pivot on 7.23M vol despite red SPY"
+    },
+    {
+      "ticker": "MMSI",
+      "signal": "Light-Vol Digestion",
+      "price": 90.52,
+      "detail": "Quiet 134K vol pullback; watch afternoon reclaim of $91.50"
+    },
+    {
+      "ticker": "VEEV",
+      "signal": "Failed Pivot Alert",
+      "price": 275.78,
+      "detail": "Rejected $284.66 pivot sharply (1% CR) — stand aside"
+    }
+  ]
+}
