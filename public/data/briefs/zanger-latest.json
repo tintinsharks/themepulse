@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-07-2151",
-  "generatedAt": "2026-12-08T02:51:55.204Z",
+  "id": "zanger-2026-12-07-2210",
+  "generatedAt": "2026-12-08T03:10:48.738Z",
   "stamp": {
     "date": "2026-12-07",
-    "hhmm": "2151",
-    "pretty": "2026-12-07 21:51 ET",
-    "hours": 21,
-    "minutes": 51,
+    "hhmm": "2210",
+    "pretty": "2026-12-07 22:10 ET",
+    "hours": 22,
+    "minutes": 10,
     "day": 1
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-08",
-  "subject": "🎯 Best Setups: NXST, MGNI, INSW · 13 BO (8 NEW) · ⚠️ 8 DMG | SPY -1.0% QQQ -1.6% — 21:51 ET",
+  "subject": "🎯 Best Setups: NXST, MGNI, INSW · 13 BO · ⚠️ 8 DMG | SPY -1.0% QQQ -1.6% — 22:10 ET",
   "breakoutCount": 13,
   "moverCount": 15,
   "market": {
@@ -91,21 +91,21 @@
       },
       {
         "name": "Crude Oil",
-        "price": 81.07,
-        "change": -0.52,
-        "changePct": -0.63733
+        "price": 81.22,
+        "change": -0.37,
+        "changePct": -0.45349
       },
       {
         "name": "Gold",
-        "price": 3809.8,
-        "change": 25,
-        "changePct": 0.66054
+        "price": 3808.5,
+        "change": 23.7,
+        "changePct": 0.62619
       },
       {
         "name": "BTC/USD",
-        "price": 46947.02,
-        "change": -454.707,
-        "changePct": -0.95926
+        "price": 46551.37,
+        "change": -850.357,
+        "changePct": -1.79394
       }
     ],
     "vix": {
@@ -179,7 +179,7 @@
   },
   "delta": {
     "hasPriorState": true,
-    "newBreakoutCount": 8,
+    "newBreakoutCount": 0,
     "fadedCount": 12,
     "fadedBreakouts": [
       {
@@ -4116,62 +4116,6 @@
     "fourOfFiveCount": 3
   },
   "headlines": {
-    "ZLAB": [
-      {
-        "title": "Zai Lab Receives U.S. FDA Breakthrough Therapy Designation for Zocilurtatug Pelitecan (Zoci), a DLL3-Targeting ADC, for Extrapulmonary Neuroendocrine Carcinomas With Disease Progression on or After Platinum-Based Chemotherapy",
-        "source": "",
-        "date": "Today 07:00AM",
-        "url": "https://www.businesswire.com/news/home/20261207654195/en/"
-      }
-    ],
-    "MGNI": [
-      {
-        "title": "Cheniere Energy and Roivant Sciences Set to Join S&P 500; Others to Join S&P MidCap 400 and S&P SmallCap 600",
-        "source": "",
-        "date": "Dec-04-26 05:59PM",
-        "url": "/news/430384/cheniere-energy-and-roivant-sciences-set-to-join-sp-500-others-to-join-sp-midcap-400-and-sp-smallcap-600"
-      },
-      {
-        "title": "Magnite's McLeggon: Small Businesses Are the Next CTV Wave",
-        "source": "",
-        "date": "Nov-29-26 02:23PM",
-        "url": "https://finance.yahoo.com/small-business/articles/magnite-mcleggon-small-businesses-next-192312668.html"
-      }
-    ],
-    "COKE": [
-      {
-        "title": "Coca-Cola Consolidated Appoints Josh Dorminy to Board of Directors",
-        "source": "",
-        "date": "Dec-02-26 04:05PM",
-        "url": "/news/429347/coca-cola-consolidated-appoints-josh-dorminy-to-board-of-directors"
-      },
-      {
-        "title": "Warren Buffett dies at age 96",
-        "source": "",
-        "date": "Dec-01-26 06:30PM",
-        "url": "https://finance.yahoo.com/markets/article/warren-buffett-dies-at-age-96-235037199.html"
-      },
-      {
-        "title": "Legendary investor Warren Buffett dies at age 96",
-        "source": "",
-        "date": "06:30PM",
-        "url": "https://finance.yahoo.com/markets/article/legendary-investor-warren-buffett-dies-at-age-96-231642599.html"
-      }
-    ],
-    "MMSI": [
-      {
-        "title": "Boston Scientific offloads peripheral embolization coils ahead of Penumbra buy",
-        "source": "",
-        "date": "Today 11:12AM",
-        "url": "https://finance.yahoo.com/healthcare/articles/boston-scientific-offloads-peripheral-embolization-161233987.html"
-      },
-      {
-        "title": "Merit Medical announces definitive agreement to acquire portfolio of peripheral embolization coils from Boston Scientific",
-        "source": "",
-        "date": "07:00AM",
-        "url": "/news/430528/merit-medical-announces-definitive-agreement-to-acquire-portfolio-of-peripheral-embolization-coils-from-boston-scientific"
-      }
-    ],
     "PD": [
       {
         "title": "PagerDuty to Present at the 2026 Raymond James Technology, Media, Telecom and Consumer Conference",
@@ -4190,54 +4134,6 @@
         "source": "",
         "date": "Dec-04-26 09:25AM",
         "url": "/news/430256/five-security-and-software-reports-five-raised-outlooks-this-week"
-      }
-    ],
-    "CELH": [
-      {
-        "title": "Retail Therapy: Consumer ETFs Slip But JMIA, SG, CELH Buck The Trend  M, STLA, DKS Stocks Drag",
-        "source": "",
-        "date": "Today 04:18AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/retail-therapy-consumer-etfs-slip-091805077.html"
-      },
-      {
-        "title": "CELH Stock Retreats As CFO Says Core Brand Wont Outgrow Category In 2027: Lets Start To See Growth",
-        "source": "",
-        "date": "Dec-02-26 04:26PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/celh-stock-retreats-cfo-says-212650942.html"
-      },
-      {
-        "title": "Celsius falls 3% as CFO tempers 2027 core brand growth outlook",
-        "source": "",
-        "date": "03:21PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/celsius-falls-3-cfo-tempers-202115804.html"
-      }
-    ],
-    "FRO": [
-      {
-        "title": "5 Oil Stocks to Watch as OPEC+ Leaves 2027 Wide Open",
-        "source": "",
-        "date": "Nov-30-26 11:00AM",
-        "url": "https://finance.yahoo.com/energy/articles/5-oil-stocks-watch-opec-160000612.html"
-      }
-    ],
-    "STGW": [
-      {
-        "title": "Stagwell (STGW) Vice Chairman David Sable Inducted into the AAF Advertising Hall of Fame",
-        "source": "",
-        "date": "Dec-04-26 10:00AM",
-        "url": "/news/430261/stagwell-stgw-vice-chairman-david-sable-inducted-into-the-aaf-advertising-hall-of-fame"
-      },
-      {
-        "title": "November Harvard Caps / Harris Poll: Economic Attitudes and Democratic Party Approval Jump Following Midterms as Voters Cite Inflation as the Top Driver of Vote Choice",
-        "source": "",
-        "date": "Dec-03-26 02:40PM",
-        "url": "/news/429913/november-harvard-caps-harris-poll-economic-attitudes-and-democratic-party-approval-jump-following-midterms-as-voters-cite-inflation-as-the-top-driver-of-vote-choice"
-      },
-      {
-        "title": "Stagwell Expands Owned Media Portfolio, Acquires Future B2B For $74M",
-        "source": "",
-        "date": "11:49AM",
-        "url": "https://finance.yahoo.com/media-advertising/articles/stagwell-expands-owned-media-portfolio-164936785.html"
       }
     ],
     "OKTA": [
@@ -4274,6 +4170,124 @@
         "url": "https://www.investors.com/news/quanta-services-tutor-perini-sky-harbour-api-group-ai-data-centers?mod=IBD_FV"
       }
     ],
+    "GDYN": [
+      {
+        "title": "Grid Dynamics Awarded a 2026 AWS Partner Award",
+        "source": "",
+        "date": "Dec-02-26 08:15AM",
+        "url": "/news/429222/grid-dynamics-awarded-a-2026-aws-partner-award"
+      }
+    ],
+    "ZLAB": [
+      {
+        "title": "Zai Lab Receives U.S. FDA Breakthrough Therapy Designation for Zocilurtatug Pelitecan (Zoci), a DLL3-Targeting ADC, for Extrapulmonary Neuroendocrine Carcinomas With Disease Progression on or After Platinum-Based Chemotherapy",
+        "source": "",
+        "date": "Today 07:00AM",
+        "url": "https://www.businesswire.com/news/home/20261207654195/en/"
+      }
+    ],
+    "STGW": [
+      {
+        "title": "Stagwell (STGW) Vice Chairman David Sable Inducted into the AAF Advertising Hall of Fame",
+        "source": "",
+        "date": "Dec-04-26 10:00AM",
+        "url": "/news/430261/stagwell-stgw-vice-chairman-david-sable-inducted-into-the-aaf-advertising-hall-of-fame"
+      },
+      {
+        "title": "November Harvard Caps / Harris Poll: Economic Attitudes and Democratic Party Approval Jump Following Midterms as Voters Cite Inflation as the Top Driver of Vote Choice",
+        "source": "",
+        "date": "Dec-03-26 02:40PM",
+        "url": "/news/429913/november-harvard-caps-harris-poll-economic-attitudes-and-democratic-party-approval-jump-following-midterms-as-voters-cite-inflation-as-the-top-driver-of-vote-choice"
+      },
+      {
+        "title": "Stagwell Expands Owned Media Portfolio, Acquires Future B2B For $74M",
+        "source": "",
+        "date": "11:49AM",
+        "url": "https://finance.yahoo.com/media-advertising/articles/stagwell-expands-owned-media-portfolio-164936785.html"
+      }
+    ],
+    "FRO": [
+      {
+        "title": "5 Oil Stocks to Watch as OPEC+ Leaves 2027 Wide Open",
+        "source": "",
+        "date": "Nov-30-26 11:00AM",
+        "url": "https://finance.yahoo.com/energy/articles/5-oil-stocks-watch-opec-160000612.html"
+      }
+    ],
+    "COKE": [
+      {
+        "title": "Coca-Cola Consolidated Appoints Josh Dorminy to Board of Directors",
+        "source": "",
+        "date": "Dec-02-26 04:05PM",
+        "url": "/news/429347/coca-cola-consolidated-appoints-josh-dorminy-to-board-of-directors"
+      },
+      {
+        "title": "Warren Buffett dies at age 96",
+        "source": "",
+        "date": "Dec-01-26 06:30PM",
+        "url": "https://finance.yahoo.com/markets/article/warren-buffett-dies-at-age-96-235037199.html"
+      },
+      {
+        "title": "Legendary investor Warren Buffett dies at age 96",
+        "source": "",
+        "date": "06:30PM",
+        "url": "https://finance.yahoo.com/markets/article/legendary-investor-warren-buffett-dies-at-age-96-231642599.html"
+      }
+    ],
+    "MMSI": [
+      {
+        "title": "Boston Scientific offloads peripheral embolization coils ahead of Penumbra buy",
+        "source": "",
+        "date": "Today 11:12AM",
+        "url": "https://finance.yahoo.com/healthcare/articles/boston-scientific-offloads-peripheral-embolization-161233987.html"
+      },
+      {
+        "title": "Merit Medical announces definitive agreement to acquire portfolio of peripheral embolization coils from Boston Scientific",
+        "source": "",
+        "date": "07:00AM",
+        "url": "/news/430528/merit-medical-announces-definitive-agreement-to-acquire-portfolio-of-peripheral-embolization-coils-from-boston-scientific"
+      }
+    ],
+    "REGN": [
+      {
+        "title": "Alvotech stock jumps after FDA approves JYELEI as interchangeable biosimilar",
+        "source": "",
+        "date": "Dec-04-26 09:05AM",
+        "url": "https://finance.yahoo.com/healthcare/articles/alvotech-stock-jumps-fda-approves-140507890.html"
+      },
+      {
+        "title": "Regeneron Pharmaceuticals Rises on Strong Q3 Earnings and Institutional Buying",
+        "source": "",
+        "date": "08:09AM",
+        "url": "https://finance.yahoo.com/healthcare/articles/regeneron-pharmaceuticals-rises-strong-q3-130945102.html"
+      },
+      {
+        "title": "Three US firms pay more than 50% of their corporate taxes to Ireland",
+        "source": "",
+        "date": "Dec-02-26 08:41AM",
+        "url": "https://finance.yahoo.com/economy/policy/articles/three-us-firms-pay-more-134100148.html"
+      }
+    ],
+    "CHTR": [
+      {
+        "title": "Charter Communications Inc. Cl A stock outperforms competitors on strong trading day",
+        "source": "",
+        "date": "Today 04:30PM",
+        "url": "https://www.marketwatch.com/data-news/charter-communications-inc-cl-a-stock-outperforms-competitors-on-strong-trading-day-4abd96df-2824b893ad07?mod=mw_FV"
+      },
+      {
+        "title": "CHA-CHING: REFER A FRIEND TO SPECTRUM INTERNET, GET $150. THEY GET $150, TOO.",
+        "source": "",
+        "date": "01:00PM",
+        "url": "/news/430798/cha-ching-refer-a-friend-to-spectrum-internet-get-150-they-get-150-too"
+      },
+      {
+        "title": "A 32% rebound in this beaten-down cable stock is a trade no one is taking about",
+        "source": "",
+        "date": "Dec-01-26 03:11PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/32-rebound-beaten-down-cable-201116662.html"
+      }
+    ],
     "SONO": [
       {
         "title": "Sonos Announces Participation in Upcoming Conferences",
@@ -4282,12 +4296,18 @@
         "url": "https://www.businesswire.com/news/home/20261203992292/en/"
       }
     ],
-    "GDYN": [
+    "MGNI": [
       {
-        "title": "Grid Dynamics Awarded a 2026 AWS Partner Award",
+        "title": "Cheniere Energy and Roivant Sciences Set to Join S&P 500; Others to Join S&P MidCap 400 and S&P SmallCap 600",
         "source": "",
-        "date": "Dec-02-26 08:15AM",
-        "url": "/news/429222/grid-dynamics-awarded-a-2026-aws-partner-award"
+        "date": "Dec-04-26 05:59PM",
+        "url": "/news/430384/cheniere-energy-and-roivant-sciences-set-to-join-sp-500-others-to-join-sp-midcap-400-and-sp-smallcap-600"
+      },
+      {
+        "title": "Magnite's McLeggon: Small Businesses Are the Next CTV Wave",
+        "source": "",
+        "date": "Nov-29-26 02:23PM",
+        "url": "https://finance.yahoo.com/small-business/articles/magnite-mcleggon-small-businesses-next-192312668.html"
       }
     ]
   },
@@ -4576,8 +4596,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "PD",
@@ -4642,8 +4662,74 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "NXST",
+      "company": "Nexstar Media Group, Inc.",
+      "theme": "Internet",
+      "themeId": "internet",
+      "layer": "Streaming / Media",
+      "layerStatus": "lead",
+      "layerRank": 93,
+      "layerFlags": [],
+      "tier": null,
+      "price": 217.32,
+      "chg": 4.10539,
+      "volume": 487716,
+      "is9M": false,
+      "dollarMove": 8.57,
+      "fromOpen": 1.6630411900919295,
+      "zvr": 1.36,
+      "cr": 73,
+      "rs": 87,
+      "eps": 38,
+      "epsTip": "EPS Rating 38 — last qtr +19% · prior qtr +58% · 3-yr median -80%/yr (incl. −20 for 2 down yr)",
+      "epsAccel": false,
+      "earningsDays": 56,
+      "earningsDisplay": "~2/3/2027",
+      "adr": 3.6,
+      "off52": -14.5,
+      "sma20Pct": 4.6,
+      "ext20Adr": 1.29,
+      "isFresh": true,
+      "emaStack": true,
+      "ppCount": 3,
+      "avgDollarVol": 80647455,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 65.1,
+      "alphaPts": -2,
+      "guiraoResistance": 221.85,
+      "pivotGapPct": -2.04,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": true,
+      "peadDoubleBeat": false,
+      "lastEpsSurprisePct": -1.98,
+      "lastRevenueSurprisePct": 3.09,
+      "positiveSurpriseStreak": 0,
+      "instNetChangePct": null,
+      "udv20": 1.66,
+      "insiderClusterBuy": false,
+      "shortFloat": 10.09,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "MMSI",
@@ -4707,8 +4793,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "INSW",
@@ -4769,337 +4855,6 @@
       "udv20": 1.39,
       "insiderClusterBuy": false,
       "shortFloat": 3.71,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "FRO",
-      "company": "Frontline Plc",
-      "theme": "Shipping",
-      "themeId": "shipping",
-      "layer": "Tankers",
-      "layerStatus": "lead",
-      "layerRank": 98,
-      "layerFlags": [],
-      "tier": "lead",
-      "price": 50.43,
-      "chg": 4.36672,
-      "volume": 3401844,
-      "is9M": false,
-      "dollarMove": 2.11,
-      "fromOpen": 2.209160924199427,
-      "zvr": 1.13,
-      "cr": 99,
-      "rs": 95,
-      "eps": 95,
-      "epsTip": "EPS Rating 95 — last qtr +200% · prior qtr +200% · 3-yr median -44%/yr (incl. −20 for 2 down yr)",
-      "epsAccel": false,
-      "earningsDays": 6,
-      "earningsDisplay": "~12/15/2026",
-      "adr": 3.4,
-      "off52": -15.6,
-      "sma20Pct": 8,
-      "ext20Adr": 2.35,
-      "isFresh": false,
-      "emaStack": false,
-      "ppCount": 0,
-      "avgDollarVol": 194648303,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 71.2,
-      "alphaPts": 2,
-      "guiraoResistance": 57.3,
-      "pivotGapPct": -11.99,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": false,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 7.06,
-      "lastRevenueSurprisePct": 0.26,
-      "positiveSurpriseStreak": 3,
-      "instNetChangePct": -9.685,
-      "udv20": 1.61,
-      "insiderClusterBuy": false,
-      "shortFloat": 2.48,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "ECO",
-      "company": "Okeanis Eco Tankers Corp.",
-      "theme": "Shipping",
-      "themeId": "shipping",
-      "layer": "Containers + Mixed",
-      "layerStatus": "weak",
-      "layerRank": 84,
-      "layerFlags": [
-        [
-          "spiky",
-          "Only 2 of the last 20 sessions at 80+ — a fresh spike, not established"
-        ],
-        [
-          "unconfirmed",
-          "Rank rising without volume/participation confirmation"
-        ]
-      ],
-      "tier": "lead",
-      "price": 84.42,
-      "chg": 5.2356,
-      "volume": 617882,
-      "is9M": false,
-      "dollarMove": 4.2,
-      "fromOpen": 3.0014641288433452,
-      "zvr": 1.01,
-      "cr": 98,
-      "rs": 98,
-      "eps": 97,
-      "epsTip": "EPS Rating 97 — last qtr +200% · prior qtr +200% · 3-yr median +2%/yr (incl. −10 for 1 down yr)",
-      "epsAccel": false,
-      "earningsDays": 53,
-      "earningsDisplay": "~1/31/2027",
-      "adr": 3.9,
-      "off52": -17.7,
-      "sma20Pct": 5.5,
-      "ext20Adr": 1.39,
-      "isFresh": true,
-      "emaStack": true,
-      "ppCount": 0,
-      "avgDollarVol": 69177630,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 62.4,
-      "alphaPts": 9,
-      "guiraoResistance": 93.91,
-      "pivotGapPct": -10.11,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": false,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 58.47,
-      "lastRevenueSurprisePct": 50.72,
-      "positiveSurpriseStreak": 12,
-      "instNetChangePct": 48.019,
-      "udv20": 1.52,
-      "insiderClusterBuy": false,
-      "shortFloat": 0.15,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "JOYY",
-      "company": "JOYY, Inc. Sponsored ADR Class A",
-      "theme": "Internet",
-      "themeId": "internet",
-      "layer": "Internet Content",
-      "layerStatus": "lag",
-      "layerRank": 12,
-      "layerFlags": [],
-      "tier": null,
-      "price": 80.51,
-      "chg": 2.27388,
-      "volume": 394773,
-      "is9M": false,
-      "dollarMove": 1.79,
-      "fromOpen": 1.2195121951219523,
-      "zvr": 1.34,
-      "cr": 81,
-      "rs": 78,
-      "eps": 54,
-      "epsTip": "EPS Rating 54 — last qtr -10% · prior qtr -97% · 3-yr median +90%/yr (incl. −10 for 1 down yr)",
-      "epsAccel": false,
-      "earningsDays": 75,
-      "earningsDisplay": "~2/22/2027",
-      "adr": 2.9,
-      "off52": -5.4,
-      "sma20Pct": 2.5,
-      "ext20Adr": 0.86,
-      "isFresh": true,
-      "emaStack": false,
-      "ppCount": 1,
-      "avgDollarVol": 22105148,
-      "rsl": true,
-      "rslTip": "RS line at a new 52-week high on a +2.3% close while price is -5.2% off its high — RS leading price",
-      "breakoutTypes": [
-        "SB$"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 54.3,
-      "alphaPts": 6,
-      "guiraoResistance": 83.9,
-      "pivotGapPct": -4.04,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": false,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 2.26,
-      "lastRevenueSurprisePct": 1.82,
-      "positiveSurpriseStreak": 3,
-      "instNetChangePct": null,
-      "udv20": 0.91,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "CELH",
-      "company": "Celsius Holdings, Inc.",
-      "theme": "Consumer",
-      "themeId": "consumer",
-      "layer": "Food + Beverages",
-      "layerStatus": "lag",
-      "layerRank": 79,
-      "layerFlags": [],
-      "tier": null,
-      "price": 35.69,
-      "chg": 5.4669,
-      "volume": 7991032,
-      "is9M": false,
-      "dollarMove": 1.85,
-      "fromOpen": 6.030897207367802,
-      "zvr": 1.05,
-      "cr": 97,
-      "rs": 81,
-      "eps": 36,
-      "epsTip": "EPS Rating 36 — last qtr -58% · prior qtr +120% · 3-yr median -62%/yr (incl. −20 for 2 down yr)",
-      "epsAccel": false,
-      "earningsDays": 55,
-      "earningsDisplay": "~2/2/2027",
-      "adr": 5.8,
-      "off52": -39.8,
-      "sma20Pct": 12.7,
-      "ext20Adr": 2.21,
-      "isFresh": false,
-      "emaStack": true,
-      "ppCount": 1,
-      "avgDollarVol": 220194729,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 49.8,
-      "alphaPts": 7,
-      "guiraoResistance": 35.77,
-      "pivotGapPct": -0.22,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": false,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 20.69,
-      "lastRevenueSurprisePct": 5.82,
-      "positiveSurpriseStreak": 1,
-      "instNetChangePct": null,
-      "udv20": 1.33,
-      "insiderClusterBuy": true,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": true,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "NXST",
-      "company": "Nexstar Media Group, Inc.",
-      "theme": "Internet",
-      "themeId": "internet",
-      "layer": "Streaming / Media",
-      "layerStatus": "lead",
-      "layerRank": 93,
-      "layerFlags": [],
-      "tier": null,
-      "price": 217.32,
-      "chg": 4.10539,
-      "volume": 487716,
-      "is9M": false,
-      "dollarMove": 8.57,
-      "fromOpen": 1.6630411900919295,
-      "zvr": 1.36,
-      "cr": 73,
-      "rs": 87,
-      "eps": 38,
-      "epsTip": "EPS Rating 38 — last qtr +19% · prior qtr +58% · 3-yr median -80%/yr (incl. −20 for 2 down yr)",
-      "epsAccel": false,
-      "earningsDays": 56,
-      "earningsDisplay": "~2/3/2027",
-      "adr": 3.6,
-      "off52": -14.5,
-      "sma20Pct": 4.6,
-      "ext20Adr": 1.29,
-      "isFresh": true,
-      "emaStack": true,
-      "ppCount": 3,
-      "avgDollarVol": 80647455,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%",
-        "SB$",
-        "QMAG"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 65.1,
-      "alphaPts": -2,
-      "guiraoResistance": 221.85,
-      "pivotGapPct": -2.04,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": true,
-      "peadDoubleBeat": false,
-      "lastEpsSurprisePct": -1.98,
-      "lastRevenueSurprisePct": 3.09,
-      "positiveSurpriseStreak": 0,
-      "instNetChangePct": null,
-      "udv20": 1.66,
-      "insiderClusterBuy": false,
-      "shortFloat": 10.09,
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
@@ -5241,6 +4996,143 @@
       "isNewMover": false
     },
     {
+      "ticker": "FRO",
+      "company": "Frontline Plc",
+      "theme": "Shipping",
+      "themeId": "shipping",
+      "layer": "Tankers",
+      "layerStatus": "lead",
+      "layerRank": 98,
+      "layerFlags": [],
+      "tier": "lead",
+      "price": 50.43,
+      "chg": 4.36672,
+      "volume": 3401844,
+      "is9M": false,
+      "dollarMove": 2.11,
+      "fromOpen": 2.209160924199427,
+      "zvr": 1.13,
+      "cr": 99,
+      "rs": 95,
+      "eps": 95,
+      "epsTip": "EPS Rating 95 — last qtr +200% · prior qtr +200% · 3-yr median -44%/yr (incl. −20 for 2 down yr)",
+      "epsAccel": false,
+      "earningsDays": 6,
+      "earningsDisplay": "~12/15/2026",
+      "adr": 3.4,
+      "off52": -15.6,
+      "sma20Pct": 8,
+      "ext20Adr": 2.35,
+      "isFresh": false,
+      "emaStack": false,
+      "ppCount": 0,
+      "avgDollarVol": 194648303,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB4%"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 71.2,
+      "alphaPts": 2,
+      "guiraoResistance": 57.3,
+      "pivotGapPct": -11.99,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": false,
+      "peadDoubleBeat": true,
+      "lastEpsSurprisePct": 7.06,
+      "lastRevenueSurprisePct": 0.26,
+      "positiveSurpriseStreak": 3,
+      "instNetChangePct": -9.685,
+      "udv20": 1.61,
+      "insiderClusterBuy": false,
+      "shortFloat": 2.48,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "ECO",
+      "company": "Okeanis Eco Tankers Corp.",
+      "theme": "Shipping",
+      "themeId": "shipping",
+      "layer": "Containers + Mixed",
+      "layerStatus": "weak",
+      "layerRank": 84,
+      "layerFlags": [
+        [
+          "spiky",
+          "Only 2 of the last 20 sessions at 80+ — a fresh spike, not established"
+        ],
+        [
+          "unconfirmed",
+          "Rank rising without volume/participation confirmation"
+        ]
+      ],
+      "tier": "lead",
+      "price": 84.42,
+      "chg": 5.2356,
+      "volume": 617882,
+      "is9M": false,
+      "dollarMove": 4.2,
+      "fromOpen": 3.0014641288433452,
+      "zvr": 1.01,
+      "cr": 98,
+      "rs": 98,
+      "eps": 97,
+      "epsTip": "EPS Rating 97 — last qtr +200% · prior qtr +200% · 3-yr median +2%/yr (incl. −10 for 1 down yr)",
+      "epsAccel": false,
+      "earningsDays": 53,
+      "earningsDisplay": "~1/31/2027",
+      "adr": 3.9,
+      "off52": -17.7,
+      "sma20Pct": 5.5,
+      "ext20Adr": 1.39,
+      "isFresh": true,
+      "emaStack": true,
+      "ppCount": 0,
+      "avgDollarVol": 69177630,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB4%"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 62.4,
+      "alphaPts": 9,
+      "guiraoResistance": 93.91,
+      "pivotGapPct": -10.11,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": false,
+      "peadDoubleBeat": true,
+      "lastEpsSurprisePct": 58.47,
+      "lastRevenueSurprisePct": 50.72,
+      "positiveSurpriseStreak": 12,
+      "instNetChangePct": 48.019,
+      "udv20": 1.52,
+      "insiderClusterBuy": false,
+      "shortFloat": 0.15,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
       "ticker": "LQDA",
       "company": "Liquidia Corporation",
       "theme": "Healthcare",
@@ -5375,6 +5267,134 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "JOYY",
+      "company": "JOYY, Inc. Sponsored ADR Class A",
+      "theme": "Internet",
+      "themeId": "internet",
+      "layer": "Internet Content",
+      "layerStatus": "lag",
+      "layerRank": 12,
+      "layerFlags": [],
+      "tier": null,
+      "price": 80.51,
+      "chg": 2.27388,
+      "volume": 394773,
+      "is9M": false,
+      "dollarMove": 1.79,
+      "fromOpen": 1.2195121951219523,
+      "zvr": 1.34,
+      "cr": 81,
+      "rs": 78,
+      "eps": 54,
+      "epsTip": "EPS Rating 54 — last qtr -10% · prior qtr -97% · 3-yr median +90%/yr (incl. −10 for 1 down yr)",
+      "epsAccel": false,
+      "earningsDays": 75,
+      "earningsDisplay": "~2/22/2027",
+      "adr": 2.9,
+      "off52": -5.4,
+      "sma20Pct": 2.5,
+      "ext20Adr": 0.86,
+      "isFresh": true,
+      "emaStack": false,
+      "ppCount": 1,
+      "avgDollarVol": 22105148,
+      "rsl": true,
+      "rslTip": "RS line at a new 52-week high on a +2.3% close while price is -5.2% off its high — RS leading price",
+      "breakoutTypes": [
+        "SB$"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 54.3,
+      "alphaPts": 6,
+      "guiraoResistance": 83.9,
+      "pivotGapPct": -4.04,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": false,
+      "peadDoubleBeat": true,
+      "lastEpsSurprisePct": 2.26,
+      "lastRevenueSurprisePct": 1.82,
+      "positiveSurpriseStreak": 3,
+      "instNetChangePct": null,
+      "udv20": 0.91,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "CELH",
+      "company": "Celsius Holdings, Inc.",
+      "theme": "Consumer",
+      "themeId": "consumer",
+      "layer": "Food + Beverages",
+      "layerStatus": "lag",
+      "layerRank": 79,
+      "layerFlags": [],
+      "tier": null,
+      "price": 35.69,
+      "chg": 5.4669,
+      "volume": 7991032,
+      "is9M": false,
+      "dollarMove": 1.85,
+      "fromOpen": 6.030897207367802,
+      "zvr": 1.05,
+      "cr": 97,
+      "rs": 81,
+      "eps": 36,
+      "epsTip": "EPS Rating 36 — last qtr -58% · prior qtr +120% · 3-yr median -62%/yr (incl. −20 for 2 down yr)",
+      "epsAccel": false,
+      "earningsDays": 55,
+      "earningsDisplay": "~2/2/2027",
+      "adr": 5.8,
+      "off52": -39.8,
+      "sma20Pct": 12.7,
+      "ext20Adr": 2.21,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 1,
+      "avgDollarVol": 220194729,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB4%"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 49.8,
+      "alphaPts": 7,
+      "guiraoResistance": 35.77,
+      "pivotGapPct": -0.22,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": false,
+      "peadDoubleBeat": true,
+      "lastEpsSurprisePct": 20.69,
+      "lastRevenueSurprisePct": 5.82,
+      "positiveSurpriseStreak": 1,
+      "instNetChangePct": null,
+      "udv20": 1.33,
+      "insiderClusterBuy": true,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": true,
       "isNew": false,
       "isNewMover": false
     },
