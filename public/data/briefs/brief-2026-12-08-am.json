@@ -1,0 +1,599 @@
+{
+  "id": "brief-2026-12-08-am",
+  "date": "2026-12-08",
+  "session": "am",
+  "label": "Premarket Brief — Tue Dec 8, 2026 (9:20 AM ET)",
+  "headline": "Pre-FOMC Relief Bounce (SPY +0.28%, QQQ +0.48%) Led by META (+2.24%) & Asia Chip Rebound; AZO Beats (+1.96%), While TOL (-6.66%) & OLLI (-5.98%) Slide on Earnings",
+  "regime": {
+    "status": "Caution / Under Pressure",
+    "exposure": "20%–30% (Defensive)",
+    "breadth": "7 Leading vs. 15 Breaking Down (0.47:1)",
+    "indexes": [
+      {
+        "ticker": "SPY",
+        "price": 723.18,
+        "chgPct": 0.28,
+        "prevClose": 721.14,
+        "note": "1.86% below 200d SMA ($734.81) after 2nd straight distribution day; pre-FOMC relief bounce"
+      },
+      {
+        "ticker": "QQQ",
+        "price": 647.24,
+        "chgPct": 0.48,
+        "prevClose": 644.16,
+        "note": "6.02% below 200d SMA ($685.40); lifted by overnight Asia chip rebound & META"
+      },
+      {
+        "ticker": "IWM",
+        "price": 272.03,
+        "chgPct": 0.22,
+        "prevClose": 271.44,
+        "note": "Modest bounce after Monday's -1.69% small-cap selloff"
+      }
+    ]
+  },
+  "macroTape": [
+    {
+      "metric": "VIX",
+      "value": "22.42",
+      "change": "-3.61%",
+      "impact": "Easing off Mon 23.26 close, but >20 vol ahead of Wed FOMC & Thu CPI caps breakout follow-through"
+    },
+    {
+      "metric": "US 10Y Yield",
+      "value": "5.02%",
+      "change": "+1 bp",
+      "impact": "Firm above 5.0% — directly pressuring rate-sensitive housing (TOL -6.66% PM) and long-duration software"
+    },
+    {
+      "metric": "WTI Crude",
+      "value": "$82.48",
+      "change": "+1.09%",
+      "impact": "Rebounding above $82 after Mon dip; keeps inflation vigilance elevated into Thu Nov CPI"
+    },
+    {
+      "metric": "DXY",
+      "value": "104.78",
+      "change": "+0.11%",
+      "impact": "Steady ahead of Wed FOMC (25 bps hike expected; 5% odds of 50 bps)"
+    }
+  ],
+  "breakouts": [
+    {
+      "ticker": "MMSI",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 92.1,
+      "chgPct": 1.11,
+      "zvr": 3.4,
+      "thrust": 34.1,
+      "cr": 95,
+      "rs": 86,
+      "layer": "MedTech / Devices",
+      "note": "Extending Mon +10.04% breakout (95% CR) on $750M BSX coil acquisition; 18.89 DTC squeeze fuel"
+    },
+    {
+      "ticker": "META",
+      "types": [
+        "SB$",
+        "QMAG"
+      ],
+      "price": 665.18,
+      "chgPct": 2.24,
+      "zvr": 2.6,
+      "thrust": 10.3,
+      "cr": 89,
+      "rs": 84,
+      "layer": "Mega-Cap Internet",
+      "note": "437K PM vol extending Mon +3.98% surge; self-funding AI capex from ad profits"
+    },
+    {
+      "ticker": "AZO",
+      "types": [
+        "SB$"
+      ],
+      "price": 3300.51,
+      "chgPct": 1.96,
+      "zvr": 2.2,
+      "thrust": 4.3,
+      "cr": 92,
+      "rs": 80,
+      "layer": "Auto Parts Retail",
+      "note": "Q1 BMO beat: EPS $37.51 vs $35.09 est., sales +7.2% to $5.0B, domestic SSS +3.5%"
+    },
+    {
+      "ticker": "VEEV",
+      "types": [
+        "QMAG"
+      ],
+      "price": 280.92,
+      "chgPct": 0,
+      "zvr": 1.8,
+      "thrust": 4.1,
+      "cr": 70,
+      "rs": 85,
+      "layer": "Life Sciences Cloud",
+      "note": "Hit $284.50 AH; clean Stage 2 pivot at $284.66 after Mon +2.25% accumulation"
+    },
+    {
+      "ticker": "ATEN",
+      "types": [
+        "SB4%"
+      ],
+      "price": 36.7,
+      "chgPct": 0.11,
+      "zvr": 2.1,
+      "thrust": 8.6,
+      "cr": 78,
+      "rs": 88,
+      "layer": "Networking / Security",
+      "note": "Holding Mon +4.12% gain vs. weak cyber peers; extended above short-term pivot"
+    },
+    {
+      "ticker": "S",
+      "types": [
+        "9M"
+      ],
+      "price": 32.2,
+      "chgPct": -0.06,
+      "zvr": 2.9,
+      "thrust": 3,
+      "cr": 20,
+      "rs": 83,
+      "layer": "Cybersecurity",
+      "note": "Mon 32.44M vol ($1.05B) standout vs. CRWD, but 20% CR signals churn; watch intraday low"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "ETON",
+      "price": 61.42,
+      "chgPct": -0.19,
+      "zvr": 3.1,
+      "cr": 18,
+      "rs": 79,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%"
+      ],
+      "note": "Plunged -14.72% Mon (dipped to $60.44 below $60.85 entry) on no news — enforce stop discipline"
+    },
+    {
+      "list": "PORT",
+      "ticker": "DOCU",
+      "price": 87.81,
+      "chgPct": -0.17,
+      "zvr": 1.4,
+      "cr": 15,
+      "rs": 82,
+      "alerts": [
+        "TRAIL STOP BROKEN"
+      ],
+      "note": "Trading below $88.50 trailing stop; trim/exit per sell rules"
+    },
+    {
+      "list": "PORT",
+      "ticker": "AVAV",
+      "price": 100.25,
+      "chgPct": 0.66,
+      "zvr": 1.3,
+      "cr": 42,
+      "rs": 68,
+      "alerts": [
+        "ER 0d (AMC)"
+      ],
+      "note": "Reports AMC today (EPS est. $0.46, +/-13.05% implied move) — trim or hedge before close"
+    },
+    {
+      "list": "PORT",
+      "ticker": "IOT",
+      "price": 42.17,
+      "chgPct": 0.05,
+      "zvr": 1.2,
+      "cr": 61,
+      "rs": 84,
+      "alerts": [
+        "SUPPORT SAVE"
+      ],
+      "note": "Bounced +121 bps off Mon $41.24 LOD; hold only above $41.24"
+    },
+    {
+      "list": "PORT",
+      "ticker": "S",
+      "price": 32.2,
+      "chgPct": -0.06,
+      "zvr": 2.9,
+      "cr": 20,
+      "rs": 83,
+      "alerts": [
+        "VOL SURGE",
+        "SQUATTING"
+      ],
+      "note": "32.44M vol Mon but 20% CR; watch for follow-through vs. churn"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "ULTA",
+      "price": 663.8,
+      "chgPct": 1.38,
+      "zvr": 1.1,
+      "cr": 40,
+      "rs": 81,
+      "alerts": [
+        "PM BOUNCE"
+      ],
+      "note": "Rebounding premarket after Mon -2.84% pullback; monitor 21d EMA"
+    },
+    {
+      "list": "FLG",
+      "ticker": "MMSI",
+      "price": 92.1,
+      "chgPct": 1.11,
+      "zvr": 3.4,
+      "cr": 95,
+      "rs": 86,
+      "alerts": [
+        "BO",
+        "VOL SURGE"
+      ],
+      "note": "Top Grade A leader holding above $91.50 breakout pivot in premarket"
+    }
+  ],
+  "layerUpdates": {
+    "summary": "7 Leading vs 15 Breaking Down (0.47:1) — Defensive healthcare (MedTech, Biotech, Life Sciences Cloud) and self-funded Mega-Cap Internet (META) lead while AI Semis, Cyber, Housing (TOL), and Value Retail (OLLI) face event volatility.",
+    "rows": [
+      {
+        "layer": "MedTech / Devices",
+        "theme": "Healthcare",
+        "status": "Leading",
+        "rank": 96,
+        "delta1w": 8,
+        "todayPct": 1.11,
+        "thrust": 12.4,
+        "leaders": [
+          "MMSI"
+        ],
+        "note": "Top rotation beneficiary on MMSI $750M BSX coil acquisition"
+      },
+      {
+        "layer": "Life Sciences Cloud",
+        "theme": "Healthcare SaaS",
+        "status": "Leading",
+        "rank": 92,
+        "delta1w": 5,
+        "todayPct": 0,
+        "thrust": 4.1,
+        "leaders": [
+          "VEEV"
+        ],
+        "note": "Institutional accumulation on red tape; VEEV coiled below $284.66 pivot"
+      },
+      {
+        "layer": "Large-Cap Biotech",
+        "theme": "Healthcare",
+        "status": "Leading",
+        "rank": 90,
+        "delta1w": 4,
+        "todayPct": -0.31,
+        "thrust": 2.8,
+        "leaders": [
+          "AMGN"
+        ],
+        "note": "Defensive parking spot holding above $475 flat-base pivot"
+      },
+      {
+        "layer": "Mega-Cap Internet",
+        "theme": "Communications",
+        "status": "Emerging",
+        "rank": 88,
+        "delta1w": 7,
+        "todayPct": 2.24,
+        "thrust": 9.8,
+        "leaders": [
+          "META"
+        ],
+        "note": "META decoupling from AI capex debt worries (+3.98% Mon, +2.24% PM)"
+      },
+      {
+        "layer": "Discount Retail",
+        "theme": "Consumer Defensive",
+        "status": "Weakening",
+        "rank": 74,
+        "delta1w": 2,
+        "todayPct": -3.36,
+        "thrust": -4.2,
+        "leaders": [
+          "DG",
+          "OLLI",
+          "KR"
+        ],
+        "note": "OLLI -5.98% PM on margin dip (-40 bps) & 1.1% comps — watch sympathy drag on DG (-0.75% PM)"
+      },
+      {
+        "layer": "Homebuilders",
+        "theme": "Rate-Sensitive",
+        "status": "Breaking Down",
+        "rank": 32,
+        "delta1w": -11,
+        "todayPct": -6.66,
+        "thrust": -14.5,
+        "leaders": [
+          "TOL"
+        ],
+        "note": "TOL -6.66% PM on Q4 EPS miss ($4.11 vs $4.90) with 10Y at 5.02%"
+      },
+      {
+        "layer": "AI Semis & Memory",
+        "theme": "Semiconductors",
+        "status": "Breaking Down",
+        "rank": 28,
+        "delta1w": -14,
+        "todayPct": 1.26,
+        "thrust": 3.1,
+        "leaders": [
+          "NVDA",
+          "MU",
+          "CRDO"
+        ],
+        "note": "Overnight Asia chip rebound (+1.02% NVDA, +1.50% MU), but Wed NVDA 10-Q & AVGO AMC loom"
+      },
+      {
+        "layer": "Cybersecurity",
+        "theme": "Enterprise Software",
+        "status": "Breaking Down",
+        "rank": 25,
+        "delta1w": -15,
+        "todayPct": 0.36,
+        "thrust": 0.8,
+        "leaders": [
+          "S",
+          "CRWD",
+          "SAIL"
+        ],
+        "note": "SAIL posted +25% ARR ($1.3B, AI ARR >$120M) BMO; sector still repairing Mon breakdown"
+      }
+    ]
+  },
+  "focusSetups": [
+    {
+      "ticker": "MMSI",
+      "company": "Merit Medical Systems",
+      "theme": "MedTech / Medical Devices",
+      "grade": "A",
+      "stageTag": "Early Stage 2 / W+D Aligned / Near 52W High ($94.85)",
+      "groupConfirm": "Confirmed — Healthcare/MedTech & Biotech leading defensive rotation (VEEV, AMGN)",
+      "price": 92.1,
+      "chgPct": 1.11,
+      "pivot": 91.5,
+      "buyCeiling": 96.08,
+      "stop": 84.71,
+      "dollarVol": "~$170M Mon / ~$60M avg",
+      "shortInterest": "7.08% float / 18.89 DTC (4.14M shs)",
+      "priorCr": "95%",
+      "catalyst": "$750M cash deal for BSX peripheral embolization coils (~$240M est. 2026 rev); holding above $91.50 pivot premarket",
+      "sourceUrl": "https://www.globenewswire.com/news-release/2026/12/07/3416174/0/en/merit-medical-announces-definitive-agreement-to-acquire-portfolio-of-peripheral-embolization-coils-from-boston-scientific.html"
+    },
+    {
+      "ticker": "META",
+      "company": "Meta Platforms",
+      "theme": "Mega-Cap Internet / AI Ad Tech",
+      "grade": "A",
+      "stageTag": "Stage 2 Reclaim / W+D Turning Up / RS Line Surge",
+      "groupConfirm": "Solo Mega-Cap Leader — decoupling from leveraged AI capex peers (NVDA, ORCL, CRWV)",
+      "price": 665.18,
+      "chgPct": 2.24,
+      "pivot": 656.79,
+      "buyCeiling": 689.63,
+      "stop": 615,
+      "dollarVol": ">$8B avg daily (437K PM shs)",
+      "shortInterest": "2.71%–3.41% float / 4.99–5.75 DTC",
+      "priorCr": "89%",
+      "catalyst": "Self-funded AI capex leader; +3.98% Mon on a -1.5% Nasdaq tape, extending +2.24% premarket",
+      "sourceUrl": "https://fintel.io/s/us/meta"
+    },
+    {
+      "ticker": "VEEV",
+      "company": "Veeva Systems",
+      "theme": "Life Sciences Cloud",
+      "grade": "A-",
+      "stageTag": "Stage 2 Base Breakout Setup / W+D Aligned",
+      "groupConfirm": "Confirmed — Healthcare/MedTech cohort leading (MMSI, AMGN)",
+      "price": 280.92,
+      "chgPct": 0,
+      "pivot": 284.66,
+      "buyCeiling": 298.89,
+      "stop": 261.26,
+      "dollarVol": "~$576M Mon / ~$310M avg",
+      "shortInterest": "2.67% float / 2.36 DTC (3.95M shs)",
+      "priorCr": "70%",
+      "catalyst": "Institutional accumulation on Mon red tape (hit $284.50 AH); actionable on volume breakout through $284.66",
+      "sourceUrl": "https://fintel.io/ss/us/veev"
+    },
+    {
+      "ticker": "AMGN",
+      "company": "Amgen",
+      "theme": "Large-Cap Biotech",
+      "grade": "A-",
+      "stageTag": "Stage 2 Flat Base Hold / Near 52W High ($488.53)",
+      "groupConfirm": "Confirmed — Defensive Healthcare leadership alongside MMSI & VEEV",
+      "price": 479.79,
+      "chgPct": -0.31,
+      "pivot": 475,
+      "buyCeiling": 498.75,
+      "stop": 447.57,
+      "dollarVol": "~$980M Mon",
+      "shortInterest": "2.33% float / 5.94 DTC (12.59M shs)",
+      "priorCr": "44%",
+      "catalyst": "High-liquidity defensive flat-base hold above $475 pivot ahead of Wed FOMC & Thu CPI",
+      "sourceUrl": "https://fintel.io/ss/us/amgn"
+    },
+    {
+      "ticker": "AZO",
+      "company": "AutoZone",
+      "theme": "Auto Parts Retail",
+      "grade": "B+",
+      "stageTag": "Post-Earnings Base Reclaim / Defensive Retail",
+      "groupConfirm": "Mixed — Strong DIY auto parts beat vs. discount retail drag (OLLI -5.98% PM)",
+      "price": 3300.51,
+      "chgPct": 1.96,
+      "pivot": 3350,
+      "buyCeiling": 3517.5,
+      "stop": 3070,
+      "dollarVol": "~$450M avg daily",
+      "shortInterest": "Low (~1.8% float)",
+      "priorCr": "92%",
+      "catalyst": "Q1 BMO beat: EPS $37.51 vs $35.09 est., sales +7.2% to $5.0B, domestic SSS +3.5%, 350 new stores planned",
+      "sourceUrl": "https://qz.com/autozone-earnings-beat-do-it-yourself-sales-120826"
+    },
+    {
+      "ticker": "DG",
+      "company": "Dollar General",
+      "theme": "Discount Retail",
+      "grade": "B",
+      "stageTag": "Base Repair / Power Hour Reversal",
+      "groupConfirm": "Caution — OLLI -5.98% PM creates sympathy headwind; wait for $140.64 confirmation",
+      "price": 138.51,
+      "chgPct": -0.75,
+      "pivot": 140.64,
+      "buyCeiling": 147.67,
+      "stop": 129.79,
+      "dollarVol": "~$304M Mon",
+      "shortInterest": "2.29% float / 2.37 DTC (5.02M shs)",
+      "priorCr": "70%",
+      "catalyst": "Mon +151 bps Power Hour reversal, but slipping -0.75% PM on OLLI sympathy; buy only on confirmed $140.64 breakout",
+      "sourceUrl": "https://fintel.io/ss/us/dg"
+    }
+  ],
+  "extendedMovers": [
+    {
+      "ticker": "META",
+      "price": 665.18,
+      "chgPct": 2.24,
+      "catalyst": "437K PM vol extending Mon +3.98% surge; self-funded AI capex leader"
+    },
+    {
+      "ticker": "AZO",
+      "price": 3300.51,
+      "chgPct": 1.96,
+      "catalyst": "Q1 BMO beat: EPS $37.51 vs $35.09 est., rev $5.0B (+7.2%), domestic SSS +3.5%"
+    },
+    {
+      "ticker": "CRWV",
+      "price": 46.07,
+      "chgPct": 1.86,
+      "catalyst": "Faded off $47.56 (+5.15%) high on Jane Street $3B equity/warrant deal ($60/sh + $95 warrants)"
+    },
+    {
+      "ticker": "MU",
+      "price": 688.29,
+      "chgPct": 1.5,
+      "catalyst": "1.04M PM vol bouncing with Asia memory peers (SK Hynix +2.9%)"
+    },
+    {
+      "ticker": "ULTA",
+      "price": 663.8,
+      "chgPct": 1.38,
+      "catalyst": "Mean-reversion bounce after Mon -2.84% pullback"
+    },
+    {
+      "ticker": "MMSI",
+      "price": 92.1,
+      "chgPct": 1.11,
+      "catalyst": "Holding above $91.50 breakout pivot post-$750M BSX coil deal"
+    },
+    {
+      "ticker": "NVDA",
+      "price": 132.21,
+      "chgPct": 1.02,
+      "catalyst": "15.47M PM vol relief bounce (still ~16% below 20d SMA $157.73) ahead of Wed 10-Q"
+    },
+    {
+      "ticker": "TOL",
+      "price": 135,
+      "chgPct": -6.66,
+      "catalyst": "Bounced off $129.90 low after Q4 EPS miss ($4.11 vs $4.90 est.) despite $3.63B rev beat"
+    },
+    {
+      "ticker": "OLLI",
+      "price": 87,
+      "chgPct": -5.98,
+      "catalyst": "317K PM vol; Q3 rev +10.8% ($680.2M) & EPS $0.80, but GM -40 bps (40.9%) & comps +1.1%"
+    },
+    {
+      "ticker": "TSLA",
+      "price": 362.65,
+      "chgPct": -1.49,
+      "catalyst": "1.57M PM vol extending Mon -10.34% drop on SpaceX fallout + today's SPCX lockup unlock"
+    }
+  ],
+  "breakdowns": [
+    {
+      "ticker": "TOL",
+      "price": 135,
+      "chgPct": -6.66,
+      "note": "Q4 EPS miss ($4.11 vs $4.90) with 10Y at 5.02% — homebuilder warning"
+    },
+    {
+      "ticker": "OLLI",
+      "price": 87,
+      "chgPct": -5.98,
+      "note": "Margin compression (-40 bps) & slower 1.1% comps hitting off-price retail"
+    },
+    {
+      "ticker": "TSLA",
+      "price": 362.65,
+      "chgPct": -1.49,
+      "note": "Extending Mon -10.34% breakdown on SpaceX merger collapse"
+    },
+    {
+      "ticker": "ETON",
+      "price": 61.42,
+      "chgPct": -0.19,
+      "note": "Following Mon -14.72% no-news breakdown below $60.85 entry"
+    }
+  ],
+  "radar": [
+    {
+      "date": "Tue Dec 8 (Today)",
+      "events": "BMO: AZO (Beat), OLLI (-5.98%), SAIL (ARR $1.3B, +25%) | SpaceX (SPCX) 180-day lockup expiry (~797.6M shs) | AMC: AVAV (+/-13.05% implied, EPS est. $0.46), SNPS, CASY, LULU, BRZE, GME"
+    },
+    {
+      "date": "Wed Dec 9",
+      "events": "FOMC Rate Decision (25 bps hike expected; 5% odds of 50 bps) | NVDA 10-Q filing deadline | BMO: CHWY, CPB | AMC: AVGO, ADBE, ORCL"
+    },
+    {
+      "date": "Thu Dec 10",
+      "events": "November CPI & Core CPI | NVDA CEO Jensen Huang closed-door House Intelligence Committee testimony | BMO: CIEN, UEC | AMC: COST, PL"
+    }
+  ],
+  "skipTraps": [
+    {
+      "ticker": "MOD",
+      "reason": "M&A arbitrage cap (+32.59% Mon on Samsung $15B talks) — asymmetric downside if talks stall"
+    },
+    {
+      "ticker": "AVAV",
+      "reason": "Reports AMC today with +/-13.05% options-implied move — no fresh pre-earnings entries"
+    },
+    {
+      "ticker": "CRWV",
+      "reason": "Dilutive $3B stock + warrant package ($60/sh + $95 warrants) fading off early +5% PM spike"
+    },
+    {
+      "ticker": "NVDA",
+      "reason": "~16% below 20d SMA ($157.73) with binary Wed 10-Q deadline & Thu House Intel testimony"
+    },
+    {
+      "ticker": "TSLA",
+      "reason": "Active breakdown (-10.34% Mon, -1.49% PM) with SpaceX merger collapse & lockup overhang"
+    },
+    {
+      "ticker": "TOL",
+      "reason": "Post-earnings drift risk after 16% EPS miss with 10Y yields above 5.0%"
+    }
+  ]
+}
