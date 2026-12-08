@@ -1,0 +1,556 @@
+{
+  "id": "brief-2026-12-08-intraday-1328",
+  "date": "2026-12-08",
+  "session": "intraday",
+  "label": "Intraday Scan #7 — Tue Dec 8, 2026 (1:28 PM PT / 4:28 PM ET · Closing Bell)",
+  "headline": "AVAV Closes +5.07% & Rockets +10.38% AH ($115.50) on Blowout Q2 Beat & Raised FY27 Guidance; SAIL (+11.12%), ATEN (+9.71%), CRWD (+4.79%) & S (+4.53%) Rip Into Close While AZO (-6.74%) & TOL (-5.48%) Dump",
+  "regime": {
+    "status": "Caution / Strong Tech & Cyber Close Ahead of FOMC",
+    "exposure": "20%–30% (Defensive / Selective)",
+    "breadth": "SPY (+0.45%) & QQQ (+0.84%) closed firm on Cyber/Networking surge while AI Semis (NVDA -0.72%, MU -1.93%) & IWM (-0.33%) lagged",
+    "indexes": [
+      {
+        "ticker": "SPY",
+        "price": 724.36,
+        "chgPct": 0.45,
+        "h7": 0.29,
+        "h8": -0.15,
+        "h9": 0.22,
+        "h10": 0.31,
+        "h11": 0.36,
+        "h12": 0.5
+      },
+      {
+        "ticker": "QQQ",
+        "price": 649.73,
+        "chgPct": 0.84,
+        "h7": 0.5,
+        "h8": 0.12,
+        "h9": 0.45,
+        "h10": 0.75,
+        "h11": 0.73,
+        "h12": 0.8
+      },
+      {
+        "ticker": "IWM",
+        "price": 270.49,
+        "chgPct": -0.33,
+        "h7": -0.62,
+        "h8": -0.86,
+        "h9": -0.74,
+        "h10": -0.45,
+        "h11": -0.29,
+        "h12": -0.32
+      }
+    ]
+  },
+  "macroTape": [
+    {
+      "metric": "VIX",
+      "value": "22.42",
+      "change": "-3.61%"
+    },
+    {
+      "metric": "US 10Y",
+      "value": "4.99%",
+      "change": "-2 bps"
+    },
+    {
+      "metric": "WTI Crude",
+      "value": "$82.40",
+      "change": "+0.99%"
+    },
+    {
+      "metric": "DXY",
+      "value": "104.82",
+      "change": "+0.17%"
+    }
+  ],
+  "breakouts": [
+    {
+      "ticker": "SAIL",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "9M"
+      ],
+      "price": 26.19,
+      "chgPct": 11.12,
+      "zvr": 7.2,
+      "thrust": 80.1,
+      "cr": 71,
+      "rs": 87,
+      "layer": "Cybersecurity",
+      "note": "CLOSED STRONG (+11.12%, 71% CR, 25.60M vol) — day's premier cyber breakout"
+    },
+    {
+      "ticker": "ATEN",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 40.22,
+      "chgPct": 9.71,
+      "zvr": 5.5,
+      "thrust": 53.4,
+      "cr": 86,
+      "rs": 95,
+      "layer": "Networking / Security",
+      "note": "FINAL-HR RIP (+278 bps to $40.22, 86% CR, 3.16M vol) near $40.85 new 52W hi"
+    },
+    {
+      "ticker": "S",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "9M"
+      ],
+      "price": 33.68,
+      "chgPct": 4.53,
+      "zvr": 5,
+      "thrust": 22.7,
+      "cr": 75,
+      "rs": 88,
+      "layer": "Cybersecurity",
+      "note": "FINAL-HR RIP (+171 bps to $33.68, 75% CR, 18.65M vol) near $34.19 52W hi"
+    },
+    {
+      "ticker": "CRWD",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 257.23,
+      "chgPct": 4.79,
+      "zvr": 4.5,
+      "thrust": 21.6,
+      "cr": 61,
+      "rs": 87,
+      "layer": "Cybersecurity",
+      "note": "LATE REBOUND (+140 bps into close on 12.36M vol, 61% CR) on Wedbush $300 PT"
+    },
+    {
+      "ticker": "AVAV",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 104.64,
+      "chgPct": 5.07,
+      "zvr": 2.4,
+      "thrust": 12.2,
+      "cr": 86,
+      "rs": 71,
+      "layer": "Defense / Drones",
+      "note": "CLOSED +5.07% (86% CR) & EXPLODED +10.38% AH ($115.50) on Q2 EPS $0.89 vs $0.42 & raised FY27 guide"
+    },
+    {
+      "ticker": "IOT",
+      "types": [
+        "SB$"
+      ],
+      "price": 43.37,
+      "chgPct": 2.89,
+      "zvr": 2.9,
+      "thrust": 8.4,
+      "cr": 81,
+      "rs": 86,
+      "layer": "Industrial IoT SaaS",
+      "note": "STRONG CLOSE (81% CR, 3.08M vol) after fresh $43.69 HOD"
+    },
+    {
+      "ticker": "META",
+      "types": [
+        "SB$",
+        "QMAG"
+      ],
+      "price": 660.62,
+      "chgPct": 1.54,
+      "zvr": 2.9,
+      "thrust": 4.5,
+      "cr": 38,
+      "rs": 87,
+      "layer": "Mega-Cap Internet",
+      "note": "HELD PIVOT ($660.62 vs $656.79 buy point on 16.60M vol) despite late trim"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "AVAV",
+      "price": 104.64,
+      "chgPct": 5.07,
+      "zvr": 2.4,
+      "cr": 86,
+      "rs": 71,
+      "alerts": [
+        "ER BEAT +10.38% AH ($115.50)",
+        "RAISED FY27 GUIDE"
+      ],
+      "note": "Blowout Q2: $0.89 EPS (vs $0.42), $549.5M rev, $1.2B bookings (2.2x B2B), $2.0B backlog — trading $115.50 AH (+10.38%)"
+    },
+    {
+      "list": "PORT",
+      "ticker": "S",
+      "price": 33.68,
+      "chgPct": 4.53,
+      "zvr": 5,
+      "cr": 75,
+      "rs": 88,
+      "alerts": [
+        "BO / FINAL-HR RIP",
+        "75% CR"
+      ],
+      "note": "Surged +171 bps in final hour on 18.65M vol (AH $33.77) — raise trail stop to $32.16"
+    },
+    {
+      "list": "PORT",
+      "ticker": "IOT",
+      "price": 43.37,
+      "chgPct": 2.89,
+      "zvr": 2.9,
+      "cr": 81,
+      "rs": 86,
+      "alerts": [
+        "STRONG CLOSE",
+        "81% CR"
+      ],
+      "note": "Closed firmly near $43.69 HOD on 3.08M vol"
+    },
+    {
+      "list": "PORT",
+      "ticker": "DOCU",
+      "price": 88.76,
+      "chgPct": 0.91,
+      "zvr": 2.1,
+      "cr": 41,
+      "rs": 84,
+      "alerts": [
+        "WATCH $88.50"
+      ],
+      "note": "Closed just $0.26 above $88.50 trail stop (2.51M vol) — keep tight alert tomorrow"
+    },
+    {
+      "list": "PORT",
+      "ticker": "ETON",
+      "price": 61.61,
+      "chgPct": 0.11,
+      "zvr": 2.8,
+      "cr": 55,
+      "rs": 81,
+      "alerts": [
+        "FADED TO FLAT"
+      ],
+      "note": "Gave back intraday gains into bell (681K vol) — still well above $59.32 hard stop"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "ULTA",
+      "price": 662.44,
+      "chgPct": 1.17,
+      "zvr": 1.8,
+      "cr": 41,
+      "rs": 82,
+      "alerts": [
+        "MODEST CLOSE"
+      ],
+      "note": "Stabilized in final 2 hrs (+1.17%, 41% CR on 703K vol)"
+    },
+    {
+      "list": "FLG",
+      "ticker": "MMSI",
+      "price": 89.42,
+      "chgPct": -1.83,
+      "zvr": 1,
+      "cr": 10,
+      "rs": 85,
+      "alerts": [
+        "WEAK CLOSE <$90"
+      ],
+      "note": "Slipped to 10% CR under $90 (603K vol); wait for $91.50 reclaim"
+    }
+  ],
+  "layerUpdates": {
+    "summary": "Cybersecurity (SAIL +11.12%, CRWD +4.79%, S +4.53%), Networking (ATEN +9.71%), and Defense/Drones (AVAV +5.07% close / +10.38% AH) closed with heavy institutional accumulation, while Auto Parts (AZO -6.74%), Homebuilders (TOL -5.48%), and AI Semis (NVDA -0.72%, MU -1.93%) finished weak.",
+    "rows": [
+      {
+        "layer": "Cybersecurity",
+        "theme": "Enterprise Software",
+        "status": "Leading / Closing Surge",
+        "rank": 96,
+        "delta1w": 10,
+        "todayPct": 6.81,
+        "thrust": 41.5,
+        "leaders": [
+          "SAIL",
+          "CRWD",
+          "S"
+        ],
+        "note": "All 3 ripped into the close (SAIL +11.12%, CRWD +4.79%, S +4.53%)"
+      },
+      {
+        "layer": "Networking / Security",
+        "theme": "Tech Infrastructure",
+        "status": "Leading / Closing Surge",
+        "rank": 98,
+        "delta1w": 11,
+        "todayPct": 9.71,
+        "thrust": 53.4,
+        "leaders": [
+          "ATEN"
+        ],
+        "note": "ATEN ripped +278 bps in final hr to $40.22 (86% CR, AH $40.43)"
+      },
+      {
+        "layer": "Defense / Drones",
+        "theme": "Aerospace & Defense",
+        "status": "Breakout / AH Surge",
+        "rank": 85,
+        "delta1w": 9,
+        "todayPct": 5.07,
+        "thrust": 12.2,
+        "leaders": [
+          "AVAV"
+        ],
+        "note": "AVAV +5.07% close & +10.38% AH ($115.50) on blowout Q2 & raised FY27 guidance"
+      },
+      {
+        "layer": "AI Semis & Cloud",
+        "theme": "Semiconductors",
+        "status": "Weakening",
+        "rank": 33,
+        "delta1w": -15,
+        "todayPct": -1.15,
+        "thrust": -4.1,
+        "leaders": [
+          "NVDA",
+          "MU",
+          "CRWV"
+        ],
+        "note": "NVDA closed <$130 (-0.72%, 228M vol); MU -1.93%; CRWV -0.80%"
+      },
+      {
+        "layer": "Auto Parts & Homebuilders",
+        "theme": "Consumer / Rates",
+        "status": "Breaking Down",
+        "rank": 12,
+        "delta1w": -22,
+        "todayPct": -6.11,
+        "thrust": -21,
+        "leaders": [
+          "AZO",
+          "TOL"
+        ],
+        "note": "AZO dumped to -6.74% (0% CR); TOL closed -5.48% (7% CR)"
+      }
+    ]
+  },
+  "intradayMovers": {
+    "carryoverProgression": [
+      {
+        "ticker": "SAIL",
+        "h7": "+6.34%",
+        "h8": "+11.24%",
+        "h9": "+11.14%",
+        "h10": "+11.90%",
+        "h11": "+11.07%",
+        "h12": "+10.44%",
+        "close": "+11.12%",
+        "vol": "25.60M",
+        "status": "Closed Strong"
+      },
+      {
+        "ticker": "ATEN",
+        "h7": "+5.70%",
+        "h8": "+7.09%",
+        "h9": "+10.03%",
+        "h10": "+8.27%",
+        "h11": "+6.74%",
+        "h12": "+6.93%",
+        "close": "+9.71%",
+        "vol": "3.16M",
+        "status": "Final-Hr Rip"
+      },
+      {
+        "ticker": "AVAV",
+        "h7": "-0.25%",
+        "h8": "-0.12%",
+        "h9": "+0.76%",
+        "h10": "+1.89%",
+        "h11": "+3.05%",
+        "h12": "+4.02%",
+        "close": "+5.07%",
+        "vol": "1.69M",
+        "status": "Exploded +10.38% AH"
+      },
+      {
+        "ticker": "CRWD",
+        "h7": "+5.51%",
+        "h8": "+6.50%",
+        "h9": "+7.02%",
+        "h10": "+6.12%",
+        "h11": "+3.68%",
+        "h12": "+3.39%",
+        "close": "+4.79%",
+        "vol": "12.36M",
+        "status": "Final-Hr Rebound"
+      },
+      {
+        "ticker": "S",
+        "h7": "+4.25%",
+        "h8": "+4.24%",
+        "h9": "+4.35%",
+        "h10": "+3.65%",
+        "h11": "+2.79%",
+        "h12": "+2.82%",
+        "close": "+4.53%",
+        "vol": "18.65M",
+        "status": "Final-Hr Rip"
+      },
+      {
+        "ticker": "IOT",
+        "h7": "+0.95%",
+        "h8": "+0.38%",
+        "h9": "+2.04%",
+        "h10": "+2.33%",
+        "h11": "+2.11%",
+        "h12": "+3.20%",
+        "close": "+2.89%",
+        "vol": "3.08M",
+        "status": "Strong Close (81% CR)"
+      },
+      {
+        "ticker": "META",
+        "h7": "+1.69%",
+        "h8": "+1.40%",
+        "h9": "+2.01%",
+        "h10": "+2.13%",
+        "h11": "+2.24%",
+        "h12": "+1.97%",
+        "close": "+1.54%",
+        "vol": "16.60M",
+        "status": "Held Pivot"
+      }
+    ],
+    "freshThisHour": [
+      {
+        "ticker": "AVAV",
+        "price": 115.5,
+        "chgPct": 10.38,
+        "vol": "1.69M (reg)",
+        "status": "After-Hours Earnings Breakout",
+        "note": "Closed +5.07% ($104.64) then surged +10.38% AH on Q2 beat & FY27 raise"
+      },
+      {
+        "ticker": "ATEN",
+        "price": 40.22,
+        "chgPct": 9.71,
+        "vol": "3.16M",
+        "status": "Final-Hr Surge (+278 bps)",
+        "note": "86% CR close right under $40.85 52W hi"
+      },
+      {
+        "ticker": "S",
+        "price": 33.68,
+        "chgPct": 4.53,
+        "vol": "18.65M",
+        "status": "Final-Hr Surge (+171 bps)",
+        "note": "75% CR close on massive 18.65M vol"
+      },
+      {
+        "ticker": "TSLA",
+        "price": 364.7,
+        "chgPct": -0.93,
+        "vol": "39.98M",
+        "status": "Final-Hr Recovery (+97 bps)",
+        "note": "Rallied off -4.01% morning low"
+      }
+    ],
+    "fadedOrDropped": [
+      {
+        "ticker": "AZO",
+        "h7": "-1.89%",
+        "h8": "-3.60%",
+        "h9": "-4.27%",
+        "h10": "-5.88%",
+        "h11": "-5.50%",
+        "h12": "-4.65%",
+        "close": "-6.74%",
+        "note": "Dumped -209 bps into bell (0% CR, $3,018.95)"
+      },
+      {
+        "ticker": "TOL",
+        "h7": "-4.66%",
+        "h8": "-5.21%",
+        "h9": "-4.65%",
+        "h10": "-3.99%",
+        "h11": "-4.41%",
+        "h12": "-4.56%",
+        "close": "-5.48%",
+        "note": "Closed near LOD ($136.71, 7% CR)"
+      },
+      {
+        "ticker": "OLLI",
+        "h7": "-0.15%",
+        "h8": "+1.26%",
+        "h9": "-0.24%",
+        "h10": "+1.37%",
+        "h11": "+0.89%",
+        "h12": "+1.56%",
+        "close": "+0.37%",
+        "note": "Gave back -119 bps in final hour"
+      },
+      {
+        "ticker": "CRWV",
+        "h7": "+0.38%",
+        "h8": "-1.08%",
+        "h9": "-0.55%",
+        "h10": "+0.60%",
+        "h11": "+0.67%",
+        "h12": "+0.01%",
+        "close": "-0.80%",
+        "note": "Faded back red (-81 bps) into bell"
+      }
+    ]
+  },
+  "leadingPulse": [
+    {
+      "ticker": "AVAV",
+      "signal": "Earnings Breakout (+5.07% / +10.38% AH)",
+      "price": 115.5,
+      "detail": "$0.89 EPS vs $0.42 est., $2.0B backlog, raised FY27 guidance — premier gap-up watch Wed"
+    },
+    {
+      "ticker": "SAIL",
+      "signal": "Leading Close (+11.12%)",
+      "price": 26.19,
+      "detail": "25.60M vol, 71% CR — sustained full-day institutional accumulation"
+    },
+    {
+      "ticker": "ATEN",
+      "signal": "Final-Hr Surge (+9.71%)",
+      "price": 40.22,
+      "detail": "86% CR on 3.16M vol — poised to clear $40.85 52W hi"
+    },
+    {
+      "ticker": "S",
+      "signal": "Breakout Close (+4.53%)",
+      "price": 33.68,
+      "detail": "75% CR on 18.65M vol — strong PORT leader"
+    },
+    {
+      "ticker": "IOT",
+      "signal": "Clean Close (+2.89%)",
+      "price": 43.37,
+      "detail": "81% CR on 3.08M vol after fresh $43.69 HOD"
+    },
+    {
+      "ticker": "NVDA",
+      "signal": "Closed <$130 (-0.72%)",
+      "price": 129.93,
+      "detail": "228M vol; DOJ/10-Q overhang keeps semis defensive into Wed FOMC"
+    }
+  ]
+}
