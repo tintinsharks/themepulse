@@ -28,7 +28,6 @@ import { extractOneilProfile, getCachedOneilIndex, resolveGroupScoreOpts } from 
 import { computeAtrFromBars, computeAtrFromStock } from "../lead/atrStrengthMath.js";
 import { ErrorBoundary } from "./ErrorBoundary.jsx";
 import { DailyChartSVG } from "./DailyChartSVG.jsx";
-import { DmiAdxSubPane } from "./DmiAdxSubPane.jsx";
 import { EarningsBox } from "./EarningsBox.jsx";
 import WhyScoredPopover from "../lead/WhyScoredPopover.jsx";
 import IndustryRankPopover from "../lead/IndustryRankPopover.jsx";
@@ -263,7 +262,7 @@ export function ChartPanelInline({
     });
   }, []);
   const [showDmi, setShowDmi] = useState(() => {
-    try { return localStorage.getItem("tp-chart-dmi") !== "0"; } catch { return true; }
+    try { return localStorage.getItem("tp-chart-dmi") === "1"; } catch { return false; }
   });
   const toggleShowDmi = useCallback(() => {
     setShowDmi((prev) => {
@@ -1201,7 +1200,7 @@ export function ChartPanelInline({
       })()}
 
       {/* SVG 30m/D/W Chart */}
-      <div style={{ height: tf === "30m" && pivot30?.ok ? 570 : 600, overflow: "hidden", flexShrink: 0 }}>
+      <div style={{ height: (tf === "30m" && pivot30?.ok ? 570 : 600) + (showDmi ? 54 : 0), overflow: "hidden", flexShrink: 0 }}>
         <ErrorBoundary>
           <DailyChartSVG
             ohlc={ohlcBars}
@@ -1219,6 +1218,7 @@ export function ChartPanelInline({
             onToggleLog={tf !== "30m" ? toggleLogScale : null}
             pivot30={tf === "30m" ? pivot30 : null}
             showCpr={tf === "30m" && showCpr}
+            showDmi={showDmi}
             stopLines={tf === "30m" ? [] : [
               ...(showTrade && riskScenarios ? [
                 { price: riskScenarios.tight?.stopPrice, color: "#ef4444", label: "0.5x", dashed: true },
@@ -1238,17 +1238,6 @@ export function ChartPanelInline({
           />
         </ErrorBoundary>
       </div>
-
-      {/* Dr. Charles Schaap Directional Movement (13, 8) + ADX Sub-Pane */}
-      {showDmi && ohlcBars && ohlcBars.length >= 25 && (
-        <DmiAdxSubPane
-          bars={ohlcBars}
-          dailyBars={dailyBarsForMetrics}
-          visibleCount={tf === "D" ? (dailyLookback === "8m" ? 168 : 315) : tf === "W" ? 120 : 120}
-          A={ARIA}
-          height={96}
-        />
-      )}
 
       {/* Compact 1-Line Risk / Shares Calculator — first row directly below the chart */}
       <div

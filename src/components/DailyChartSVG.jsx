@@ -9,6 +9,7 @@ import { ohlcStore, computeVcpSeries } from "../ohlcStore.js";
 import { useAriaTheme } from "../themeContext.js";
 import { computeRvolAtTime, formatEtTime } from "../lead/pivot30mMath.js";
 import { detectChartPatterns } from "../lead/patternMath.js";
+import { analyzeAdxcellenceBars, computeDmiAdx } from "../lead/adxcellenceMath.js";
 
 export { computeVcpSeries };
 
@@ -62,6 +63,122 @@ function fmtEtBarLabel(bar) {
   return bar.date || "";
 }
 
+// Build pixel-aligned DMI(13,8) + ADX geometry (lines, directional +DI/-DI shaded cloud,
+// reference levels, and visible slice for synced crosshair readout).
+function buildDmiPaneGeometry({ top, height, start, end, padL, bw, gap, dmiSeries, adxAnalysis }) {
+  if (!dmiSeries) return null;
+  const pdi = dmiSeries.plusDi.slice(start, end);
+  const mdi = dmiSeries.minusDi.slice(start, end);
+  const adx = dmiSeries.adx.slice(start, end);
+  const len = pdi.length;
+  if (!len) return null;
+
+  let maxVal = 38;
+  for (let i = 0; i < len; i++) {
+    if (pdi[i] != null && pdi[i] > maxVal) maxVal = pdi[i];
+    if (mdi[i] != null && mdi[i] > maxVal) maxVal = mdi[i];
+    if (adx[i] != null && adx[i] > maxVal) maxVal = adx[i];
+  }
+  const yMax = Math.min(75, Math.max(40, Math.ceil((maxVal + 4) / 10) * 10));
+  const innerTop = top + 14;
+  const innerH = Math.max(28, height - 18);
+  const xAt = (i) => padL + i * (bw + gap) + bw / 2;
+  const yAt = (v) => innerTop + (1 - Math.max(0, Math.min(yMax, v)) / yMax) * innerH;
+
+  const toPath = (arr) => {
+    let d = "";
+    for (let i = 0; i < len; i++) {
+      if (arr[i] == null) continue;
+      d += `${d ? "L" : "M"}${xAt(i).toFixed(1)},${yAt(arr[i]).toFixed(1)}`;
+    }
+    return d;
+  };
+
+  // Directional spread cloud polygons between +DI and -DI (green when +DI >= -DI, red otherwise),
+  // interpolating exact crossover points so green and red clouds meet cleanly without overlaps.
+  const cloudPolys = [];
+  let segType = null;
+  let segPts = [];
+  let prevSample = null;
+  const flushSeg = () => {
+    if (segType && segPts.length >= 2) {
+      const upper = segPts.map((pt) => `${pt.x.toFixed(1)},${pt.yP.toFixed(1)}`).join(" ");
+      const lower = [...segPts].reverse().map((pt) => `${pt.x.toFixed(1)},${pt.yM.toFixed(1)}`).join(" ");
+      cloudPolys.push({ type: segType, points: `${upper} ${lower}` });
+    }
+    segPts = [];
+  };
+  for (let i = 0; i < len; i++) {
+    const p = pdi[i];
+    const m = mdi[i];
+    if (p == null || m == null) {
+      flushSeg();
+      segType = null;
+      prevSample = null;
+      continue;
+    }
+    const t = p >= m ? "bull" : "bear";
+    const x = xAt(i);
+    const pt = { x, yP: yAt(p), yM: yAt(m) };
+    if (segType && t !== segType && prevSample) {
+      const d0 = prevSample.p - prevSample.m;
+      const d1 = p - m;
+      const denom = d0 - d1;
+      const frac = Math.abs(denom) > 1e-6 ? Math.max(0, Math.min(1, d0 / denom)) : 0.5;
+      const xCross = prevSample.x + frac * (x - prevSample.x);
+      const vCross = prevSample.p + frac * (p - prevSample.p);
+      const yCross = yAt(vCross);
+      const crossPt = { x: xCross, yP: yCross, yM: yCross };
+      segPts.push(crossPt);
+      flushSeg();
+      segType = t;
+      segPts = [crossPt, pt];
+    } else {
+      segType = t;
+      segPts.push(pt);
+    }
+    prevSample = { x, p, m };
+  }
+  flushSeg();
+
+  let lastIdx = -1;
+  for (let i = len - 1; i >= 0; i--) {
+    if (adx[i] != null || pdi[i] != null) {
+      lastIdx = i;
+      break;
+    }
+  }
+  const prevAdx = lastIdx > 0 ? adx[lastIdx - 1] : null;
+  const lastAdxVal = lastIdx >= 0 ? adx[lastIdx] : null;
+
+  return {
+    top,
+    height,
+    bottom: top + height,
+    innerTop,
+    innerH,
+    yMax,
+    yAt,
+    y15: yAt(15),
+    y25: yAt(25),
+    pdiPath: toPath(pdi),
+    mdiPath: toPath(mdi),
+    adxPath: toPath(adx),
+    cloudPolys,
+    pdiVis: pdi,
+    mdiVis: mdi,
+    adxVis: adx,
+    lastX: lastIdx >= 0 ? xAt(lastIdx) : null,
+    lastAdxY: lastAdxVal != null ? yAt(lastAdxVal) : null,
+    lastAdx: lastAdxVal,
+    lastAdxRising: lastAdxVal != null && prevAdx != null ? lastAdxVal >= prevAdx : null,
+    lastPdi: lastIdx >= 0 ? pdi[lastIdx] : null,
+    lastMdi: lastIdx >= 0 ? mdi[lastIdx] : null,
+    latest: dmiSeries.latest,
+    adxAnalysis,
+  };
+}
+
 export function DailyChartSVG({
   ohlc,
   quarters,
@@ -76,6 +193,7 @@ export function DailyChartSVG({
   onToggleLog = null,
   pivot30 = null,
   showCpr = false,
+  showDmi = false,
   stock = null,
   guiraoResistance = null,
 }) {
@@ -204,6 +322,22 @@ export function DailyChartSVG({
       }
     }
 
+    // Dr. Charles Schaap Directional Movement (13, 8) + ADX
+    const dmiSeries = ohlc.length >= 25 ? computeDmiAdx(ohlc, 13, 8) : null;
+    // Detect daily spacing (~1–3.5 calendar days/bar) so Weekly/30m charts plot native DMI without resampling
+    let adxAnalysis = null;
+    if (ohlc.length >= 35 && ohlc[0]?.date && ohlc[ohlc.length - 1]?.date) {
+      const sampleSpan = Math.min(20, ohlc.length - 1);
+      const t0 = Date.parse(`${ohlc[ohlc.length - 1 - sampleSpan].date}T00:00:00Z`);
+      const t1 = Date.parse(`${ohlc[ohlc.length - 1].date}T00:00:00Z`);
+      const daysPerBar = Number.isFinite(t0) && Number.isFinite(t1) && sampleSpan > 0
+        ? (t1 - t0) / (86400000 * sampleSpan)
+        : 0;
+      if (daysPerBar >= 0.8 && daysPerBar <= 3.5) {
+        adxAnalysis = analyzeAdxcellenceBars(ohlc);
+      }
+    }
+
     return {
       ema10: calcEMA(fullC, 10),
       ema20: calcEMA(fullC, 20),
@@ -217,6 +351,8 @@ export function DailyChartSVG({
       volMA20: calcSMA(fullV, 20),
       vcpScores,
       rsiVals,
+      dmiSeries,
+      adxAnalysis,
       totalBars: ohlc.length,
     };
   }, [ohlc]);
@@ -233,13 +369,15 @@ export function DailyChartSVG({
 
     const W = containerW, volH = 80, yAxisW = 48, pad = { l: 0, r: yAxisW, t: 16, b: 0 };
     const volGap = 6;
+    const dmiH = showDmi && volSubTab !== "dmi" && precomputed.dmiSeries ? 88 : 0;
+    const dmiGap = dmiH > 0 ? 8 : 0;
     // Price panel fills the available container height while reserving exact space
-    // for the legend row + optional RVol@T persistence strip (or daily RS legend).
+    // for the legend row + optional RVol@T persistence strip (or daily RS legend) + optional dedicated DMI pane.
     const hasRvolStrip = Boolean(isIntraday && volSubTab === "rvol" && rvolAtTime?.summary);
     const hasRsStrip = Boolean(!isIntraday && showRS);
     const footerReserve = 24 + (hasRvolStrip ? 26 : 0) + (hasRsStrip ? 18 : 0);
-    const priceH = Math.max(170, Math.min(900, (containerH || 380) - volH - volGap - pad.t - pad.b - footerReserve));
-    const totalH = priceH + volGap + volH + pad.t + pad.b;
+    const priceH = Math.max(170, Math.min(900, (containerH || 380) - volH - volGap - dmiH - dmiGap - pad.t - pad.b - footerReserve));
+    const totalH = priceH + volGap + volH + dmiGap + dmiH + pad.t + pad.b;
     const chartRight = W - pad.r;
     const barStep = (chartRight - pad.l) / bars.length;
     const gap = barStep >= 3.2 ? 1 : barStep >= 2 ? 0.6 : 0.4;
@@ -1119,6 +1257,34 @@ export function DailyChartSVG({
       }
     }
 
+    const dmiSubPane = volSubTab === "dmi" && precomputed.dmiSeries
+      ? buildDmiPaneGeometry({
+          top: volTop,
+          height: volH,
+          start,
+          end,
+          padL: pad.l,
+          bw,
+          gap,
+          dmiSeries: precomputed.dmiSeries,
+          adxAnalysis: !isIntraday ? precomputed.adxAnalysis : null,
+        })
+      : null;
+
+    const dmiBottomPane = dmiH > 0 && precomputed.dmiSeries
+      ? buildDmiPaneGeometry({
+          top: volTop + volH + dmiGap,
+          height: dmiH,
+          start,
+          end,
+          padL: pad.l,
+          bw,
+          gap,
+          dmiSeries: precomputed.dmiSeries,
+          adxAnalysis: !isIntraday ? precomputed.adxAnalysis : null,
+        })
+      : null;
+
     return {
       W, totalH, sepY, barCount: bars.length, totalBars: total, chartRight,
       rsLinePts, rsDots, rsCross, rsLabelY, rsEnd, rsBandTop, rsBandBot, divTint, rsPosD, rsNegD, rsZeroY,
@@ -1139,8 +1305,9 @@ export function DailyChartSVG({
       pMin, pMax, pRange, py, effectiveLog, padT: pad.t, padL: pad.l, priceH, violMarker,
       volTop, volH, y60, y40, rsiPathD, lastRsiX, lastRsiY, lastRsi,
       rsiOverboughtPathD, rsiOversoldPathD, rvolPane, rvolSlice,
+      dmiSubPane, dmiBottomPane,
     };
-  }, [ohlc, precomputed, quarters, visibleCount, endIdx, containerW, containerH, benchMap, owned, CH_ARIA, isIntraday, logScale, pivot30, showCpr, rvolAtTime, volSubTab, showRS, stock, guiraoResistance, patternResult]);
+  }, [ohlc, precomputed, quarters, visibleCount, endIdx, containerW, containerH, benchMap, owned, CH_ARIA, isIntraday, logScale, pivot30, showCpr, showDmi, rvolAtTime, volSubTab, showRS, stock, guiraoResistance, patternResult]);
 
   // Wheel zoom — LightweightCharts style: right edge stays pinned,
   // ~3 bars per wheel tick (deltaY normalized to ±1 for trackpad smoothness)
@@ -1196,6 +1363,237 @@ export function DailyChartSVG({
       </div>
     );
   }
+
+  const renderDmiPane = (pane, isDedicated) => {
+    if (!pane) return null;
+    const { padL, chartRight, bwPx, gapPx } = chartData;
+    const sepTop = pane.top;
+    const hi = hoverI != null && hoverI < pane.adxVis.length ? hoverI : null;
+    const dispAdx = hi != null ? pane.adxVis[hi] : pane.lastAdx;
+    const dispPdi = hi != null ? pane.pdiVis[hi] : pane.lastPdi;
+    const dispMdi = hi != null ? pane.mdiVis[hi] : pane.lastMdi;
+    const prevAdxH = hi != null && hi > 0 ? pane.adxVis[hi - 1] : null;
+    const dispRising = hi != null
+      ? (dispAdx != null && prevAdxH != null ? dispAdx >= prevAdxH : null)
+      : pane.lastAdxRising;
+    const adxColor = dispAdx != null && dispAdx >= 25
+      ? "#f59e0b"
+      : dispAdx != null && dispAdx >= 18
+        ? "#fbbf24"
+        : "#cbd5e1";
+    const hX = hi != null ? padL + hi * (bwPx + gapPx) + bwPx / 2 : null;
+    const hAdxY = hi != null && pane.adxVis[hi] != null ? pane.yAt(pane.adxVis[hi]) : null;
+    const hPdiY = hi != null && pane.pdiVis[hi] != null ? pane.yAt(pane.pdiVis[hi]) : null;
+    const hMdiY = hi != null && pane.mdiVis[hi] != null ? pane.yAt(pane.mdiVis[hi]) : null;
+    const liveAdxY = pane.lastAdxY;
+    const collides25 = liveAdxY != null && Math.abs(pane.y25 - liveAdxY) < 9;
+    const collides15 = liveAdxY != null && Math.abs(pane.y15 - liveAdxY) < 9;
+    const headerX = isDedicated ? 4 : (isIntraday ? 114 : 74);
+    const headerY = isDedicated ? sepTop + 11 : chartData.sepY + 11;
+    const adxSetup = pane.adxAnalysis;
+    const setupBadge = adxSetup?.primary === "ADXpress"
+      ? { label: "ADXpress", color: "#22c55e" }
+      : adxSetup?.primary === "ADXtender"
+        ? { label: "ADXtender", color: "#38bdf8" }
+        : null;
+    const mtfBadge = adxSetup?.mtfAligned ? "W→D" : null;
+    const badgeStr = [setupBadge?.label, mtfBadge].filter(Boolean).join(" · ");
+
+    return (
+      <g key={isDedicated ? "dmi_bottom" : "dmi_sub"}>
+        {isDedicated && (
+          <>
+            <rect
+              x={padL}
+              y={sepTop}
+              width={chartRight - padL}
+              height={pane.height}
+              fill={CH_ARIA.bgCard}
+              opacity={0.35}
+            />
+            <line
+              x1={0}
+              y1={sepTop}
+              x2={chartRight}
+              y2={sepTop}
+              stroke={CH_ARIA.borderLight}
+              strokeWidth={0.75}
+            />
+          </>
+        )}
+
+        {/* Directional spread cloud (+DI >= -DI green, -DI > +DI red) */}
+        {pane.cloudPolys.map((poly, idx) => (
+          <polygon
+            key={`dmic_${idx}`}
+            points={poly.points}
+            fill={poly.type === "bull" ? "#22c55e" : "#f87171"}
+            fillOpacity={poly.type === "bull" ? 0.14 : 0.12}
+          />
+        ))}
+
+        {/* Reference thresholds: 25 (active trend) & 15 (low-ADX compression floor) */}
+        <line
+          x1={padL}
+          y1={pane.y25}
+          x2={chartRight}
+          y2={pane.y25}
+          stroke="#f59e0b"
+          strokeWidth={0.6}
+          strokeDasharray="3,3"
+          opacity={0.45}
+        />
+        <line
+          x1={padL}
+          y1={pane.y15}
+          x2={chartRight}
+          y2={pane.y15}
+          stroke={CH_ARIA.textMuted}
+          strokeWidth={0.5}
+          strokeDasharray="2,3"
+          opacity={0.4}
+        />
+
+        {/* -DI(13) red dashed, +DI(13) green solid, ADX(8) bold amber */}
+        {pane.mdiPath && (
+          <path
+            d={pane.mdiPath}
+            fill="none"
+            stroke="#f87171"
+            strokeWidth={1.0}
+            strokeDasharray="2.5,2.5"
+            opacity={0.8}
+          />
+        )}
+        {pane.pdiPath && (
+          <path
+            d={pane.pdiPath}
+            fill="none"
+            stroke="#22c55e"
+            strokeWidth={1.35}
+            opacity={0.95}
+          />
+        )}
+        {pane.adxPath && (
+          <path
+            d={pane.adxPath}
+            fill="none"
+            stroke="#f59e0b"
+            strokeWidth={1.9}
+            strokeLinejoin="round"
+            opacity={0.98}
+          />
+        )}
+
+        {/* Latest ADX marker dot + right-axis value labels */}
+        {pane.lastX != null && liveAdxY != null && (
+          <circle
+            cx={pane.lastX}
+            cy={liveAdxY}
+            r={2.4}
+            fill="#f59e0b"
+            stroke={CH_ARIA.bg}
+            strokeWidth={0.7}
+          />
+        )}
+        {!collides25 && (
+          <text
+            x={chartRight + 4}
+            y={pane.y25 + 2.5}
+            fontSize={7}
+            fill="#f59e0b"
+            fontFamily="ui-monospace,monospace"
+            opacity={0.75}
+          >
+            25
+          </text>
+        )}
+        {!collides15 && (
+          <text
+            x={chartRight + 4}
+            y={pane.y15 + 2.5}
+            fontSize={7}
+            fill={CH_ARIA.textMuted}
+            fontFamily="ui-monospace,monospace"
+            opacity={0.75}
+          >
+            15
+          </text>
+        )}
+        {pane.lastAdx != null && liveAdxY != null && (
+          <text
+            x={chartRight + 4}
+            y={liveAdxY + 2.5}
+            fontSize={7.4}
+            fontWeight={800}
+            fill="#f59e0b"
+            fontFamily="ui-monospace,monospace"
+          >
+            {pane.lastAdx.toFixed(1)}
+          </text>
+        )}
+
+        {/* Hover-synced curve markers */}
+        {hX != null && hMdiY != null && (
+          <circle cx={hX} cy={hMdiY} r={2} fill="#f87171" stroke={CH_ARIA.bg} strokeWidth={0.6} pointerEvents="none" />
+        )}
+        {hX != null && hPdiY != null && (
+          <circle cx={hX} cy={hPdiY} r={2.2} fill="#22c55e" stroke={CH_ARIA.bg} strokeWidth={0.6} pointerEvents="none" />
+        )}
+        {hX != null && hAdxY != null && (
+          <circle cx={hX} cy={hAdxY} r={2.6} fill="#f59e0b" stroke={CH_ARIA.bg} strokeWidth={0.7} pointerEvents="none" />
+        )}
+
+        {/* Live / hover-synced header readout */}
+        <text
+          x={headerX}
+          y={headerY}
+          fontSize={7.8}
+          fontFamily="ui-monospace,monospace"
+          style={{ userSelect: "none" }}
+          pointerEvents="none"
+        >
+          {isDedicated && (
+            <tspan fill="#f59e0b" fontWeight={800}>{"DMI(13,8)  "}</tspan>
+          )}
+          <tspan fill={CH_ARIA.textMuted}>{"ADX "}</tspan>
+          <tspan fill={adxColor} fontWeight={800}>
+            {dispAdx != null ? dispAdx.toFixed(1) : "—"}
+          </tspan>
+          {dispRising != null && (
+            <tspan fill={dispRising ? "#22c55e" : "#f87171"} fontWeight={800}>
+              {dispRising ? "↑" : "↓"}
+            </tspan>
+          )}
+          <tspan fill={CH_ARIA.textMuted}>{"  +DI "}</tspan>
+          <tspan fill="#22c55e" fontWeight={700}>
+            {dispPdi != null ? dispPdi.toFixed(1) : "—"}
+          </tspan>
+          <tspan fill={CH_ARIA.textMuted}>{"  -DI "}</tspan>
+          <tspan fill="#f87171" fontWeight={700}>
+            {dispMdi != null ? dispMdi.toFixed(1) : "—"}
+          </tspan>
+        </text>
+
+        {/* Active ADXpress / ADXtender + W→D alignment tag on right */}
+        {badgeStr && (
+          <text
+            x={chartRight - 6}
+            y={headerY}
+            textAnchor="end"
+            fontSize={7.6}
+            fontWeight={800}
+            fontFamily="ui-monospace,monospace"
+            fill={setupBadge?.color || "#fbbf24"}
+            style={{ userSelect: "none" }}
+            pointerEvents="none"
+          >
+            {badgeStr}
+          </text>
+        )}
+      </g>
+    );
+  };
 
   return (
     <div ref={containerRef} style={{ width: "100%", height: "100%", padding: "0 4px" }}>
@@ -1275,7 +1673,7 @@ export function DailyChartSVG({
           const bx = left ? Math.min(cx + 10, chartData.chartRight - tw - 4) : Math.max(4, cx - 10 - tw);
           return (
             <g pointerEvents="none">
-              <line x1={cx} y1={chartData.padT} x2={cx} y2={chartData.volTop + chartData.volH} stroke={CH_ARIA.textDim} strokeWidth={0.7} strokeDasharray="3,3" opacity={0.55} />
+              <line x1={cx} y1={chartData.padT} x2={cx} y2={chartData.dmiBottomPane ? chartData.dmiBottomPane.bottom : chartData.volTop + chartData.volH} stroke={CH_ARIA.textDim} strokeWidth={0.7} strokeDasharray="3,3" opacity={0.55} />
               <line x1={chartData.padL} y1={cy} x2={chartData.chartRight} y2={cy} stroke={CH_ARIA.textDim} strokeWidth={0.6} strokeDasharray="3,3" opacity={0.4} />
               <circle cx={cx} cy={cy} r={2.6} fill={up ? "#2bb886" : "#f87171"} stroke={CH_ARIA.bg} strokeWidth={0.8} />
               <rect x={bx} y={chartData.padT + 2} width={tw} height={15} rx={3} fill={CH_ARIA.bg} opacity={0.94} stroke={CH_ARIA.borderLight} strokeWidth={0.6} />
@@ -1411,7 +1809,9 @@ export function DailyChartSVG({
             </>
           );
         })()}
-        {/* Indicator pane tab toggles (RVol@T on 30m + Vol + RSI) */}
+        {volSubTab === "dmi" && chartData.dmiSubPane && renderDmiPane(chartData.dmiSubPane, false)}
+        {chartData.dmiBottomPane && renderDmiPane(chartData.dmiBottomPane, true)}
+        {/* Indicator pane tab toggles (RVol@T on 30m + Vol + RSI + DMI) */}
         {isIntraday && (
           <text x={4} y={chartData.sepY + 11} fontSize={8} fontFamily="ui-monospace,monospace" fontWeight={700}
             fill={volSubTab === "rvol" ? "#fb923c" : "#4a4a5a"}
@@ -1429,6 +1829,15 @@ export function DailyChartSVG({
           fill={volSubTab === "rsi" ? "#60a5fa" : "#4a4a5a"}
           style={{ cursor: "pointer", userSelect: "none" }}
           onMouseDown={(e) => { e.stopPropagation(); setVolSubTab("rsi"); }}>RSI</text>
+        {precomputed?.dmiSeries && (
+          <text x={isIntraday ? 88 : 48} y={chartData.sepY + 11} fontSize={8} fontFamily="ui-monospace,monospace" fontWeight={700}
+            fill={volSubTab === "dmi" ? "#f59e0b" : "#4a4a5a"}
+            style={{ cursor: "pointer", userSelect: "none" }}
+            onMouseDown={(e) => { e.stopPropagation(); setVolSubTab("dmi"); }}>
+            <title>Dr. Charles Schaap DMI(13, 8) + ADX: shaded +DI/-DI directional cloud, bold amber ADX, 15/25 trend thresholds</title>
+            DMI
+          </text>
+        )}
         {chartData.erMarkers}
         {stopLines.map((sl, i) => {
           if (!sl?.price || sl.price <= 0) return null;
