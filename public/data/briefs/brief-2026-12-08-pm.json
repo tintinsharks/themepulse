@@ -1,0 +1,303 @@
+{
+  "id": "brief-2026-12-08-pm",
+  "date": "2026-12-08",
+  "session": "pm",
+  "regime": {
+    "posture": "Caution / Selective Cyber & Tech Rebound (20%-30% Defensive Exposure)",
+    "spy": {
+      "close": 724.36,
+      "chgPct": 0.45,
+      "ah": 723.42,
+      "vs200dPct": -1.7
+    },
+    "qqq": {
+      "close": 649.73,
+      "chgPct": 0.84,
+      "ah": 648.92,
+      "vs200dPct": -5.9
+    },
+    "iwm": {
+      "close": 270.49,
+      "chgPct": -0.33,
+      "ah": 270.4
+    },
+    "macro": {
+      "vix": 22.42,
+      "vixChgPct": -3.61,
+      "us10y": 5.01,
+      "wti": 82.13,
+      "wtiChgPct": 0.66,
+      "dxy": 104.7,
+      "dxyChgPct": 0.05
+    },
+    "catalyst": "Wed Dec 9 FOMC (2:00 PM ET, ~95% 25 bps hike odds, dot plot & Warsh presser) + Thu Dec 10 Nov CPI"
+  },
+  "breakouts": [
+    {
+      "ticker": "SAIL",
+      "company": "SailPoint, Inc.",
+      "theme": "Cyber",
+      "layer": "Identity + Access",
+      "grade": "A",
+      "price": 26.19,
+      "chgPct": 11.12,
+      "ahPrice": 26.02,
+      "volM": 25.6,
+      "dollarVolM": 670,
+      "crPct": 71,
+      "pivot": 26.93,
+      "stop": 24.36,
+      "shortFloatPct": 29.63,
+      "dtc": 5.08,
+      "catalyst": "Q3 FY27 ARR $1.3B (+25% YoY), AI ARR >$120M; gap-up continuation"
+    },
+    {
+      "ticker": "ATEN",
+      "company": "A10 Networks",
+      "theme": "Cyber",
+      "layer": "Cloud + Network Sec",
+      "grade": "A",
+      "price": 40.22,
+      "chgPct": 9.71,
+      "ahPrice": 40.43,
+      "volM": 3.16,
+      "dollarVolM": 127,
+      "crPct": 86,
+      "pivot": 40.85,
+      "stop": 37.4,
+      "catalyst": "New 52W high ($40.85); +278 bps final-hour surge"
+    },
+    {
+      "ticker": "AVAV",
+      "company": "AeroVironment",
+      "theme": "Defense",
+      "layer": "Drones + Autonomous",
+      "grade": "A+",
+      "price": 104.64,
+      "chgPct": 5.07,
+      "ahPrice": 119.76,
+      "ahChgPct": 14.44,
+      "volM": 1.69,
+      "dollarVolM": 177,
+      "crPct": 86,
+      "pivot": 105.65,
+      "stop": 97.32,
+      "shortFloatPct": 14.67,
+      "dtc": 6.3,
+      "catalyst": "Q2 FY27 EPS $0.89 vs $0.42 est (+47c), rev $549.5M (+16% YoY), $1.2B bookings (2.2x B2B), raised FY27 guide"
+    },
+    {
+      "ticker": "SNPS",
+      "company": "Synopsys",
+      "theme": "Software",
+      "layer": "EDA + Silicon IP",
+      "grade": "B+",
+      "price": 419.81,
+      "chgPct": 4.98,
+      "ahPrice": 445,
+      "ahChgPct": 6,
+      "volM": 2.53,
+      "dollarVolM": 1062,
+      "catalyst": "Record Q4 rev $2.612B, record ~$14B backlog (+$3B QoQ), FY27 rev guide $11.15B"
+    },
+    {
+      "ticker": "CRWD",
+      "company": "CrowdStrike",
+      "theme": "Cyber",
+      "layer": "Platform + Endpoint",
+      "grade": "B+",
+      "price": 257.23,
+      "chgPct": 4.79,
+      "volM": 12.36,
+      "dollarVolM": 3179,
+      "crPct": 61,
+      "catalyst": "SAIL sympathy rally & Wedbush $300 PT"
+    },
+    {
+      "ticker": "S",
+      "company": "SentinelOne",
+      "theme": "Cyber",
+      "layer": "Platform + Endpoint",
+      "grade": "A",
+      "price": 33.68,
+      "chgPct": 4.53,
+      "ahPrice": 33.77,
+      "volM": 18.65,
+      "dollarVolM": 628,
+      "crPct": 75,
+      "pivot": 34.19,
+      "stop": 32.16,
+      "shortFloatPct": 9.07,
+      "dtc": 3.38,
+      "catalyst": "New 52W high ($34.19); Cyber sympathy leader"
+    },
+    {
+      "ticker": "IOT",
+      "company": "Samsara",
+      "theme": "Software",
+      "layer": "Industrial IoT + Cloud",
+      "grade": "A-",
+      "price": 43.37,
+      "chgPct": 2.89,
+      "ahPrice": 43.1,
+      "volM": 3.08,
+      "dollarVolM": 134,
+      "crPct": 81,
+      "pivot": 43.69,
+      "stop": 40.33,
+      "catalyst": "Tight institutional accumulation near HOD ($43.69)"
+    },
+    {
+      "ticker": "META",
+      "company": "Meta Platforms",
+      "theme": "Internet",
+      "layer": "Mega-Cap AI + Social",
+      "grade": "B+",
+      "price": 660.62,
+      "chgPct": 1.54,
+      "ahPrice": 659.2,
+      "volM": 16.6,
+      "dollarVolM": 10966,
+      "crPct": 38,
+      "pivot": 656.79,
+      "stop": 614.38,
+      "catalyst": "Held above $656.79 pivot while NVDA/TSLA lagged"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "ticker": "AVAV",
+      "bucket": "PORT",
+      "close": 104.64,
+      "chgPct": 5.07,
+      "ah": 119.76,
+      "ahChgPct": 14.44,
+      "status": "Episodic Pivot — raise stop / trim into Wed open strength"
+    },
+    {
+      "ticker": "S",
+      "bucket": "PORT",
+      "close": 33.68,
+      "chgPct": 4.53,
+      "crPct": 75,
+      "stop": 32.16,
+      "status": "New 52W high ($34.19); hold with $32.16 trail"
+    },
+    {
+      "ticker": "IOT",
+      "bucket": "PORT",
+      "close": 43.37,
+      "chgPct": 2.89,
+      "crPct": 81,
+      "stop": 40.33,
+      "status": "Constructive close near HOD ($43.69); hold"
+    },
+    {
+      "ticker": "DOCU",
+      "bucket": "PORT",
+      "close": 88.76,
+      "chgPct": 0.91,
+      "crPct": 41,
+      "stop": 88.5,
+      "status": "Tight leash — $0.26 above $88.50 trail stop into FOMC"
+    },
+    {
+      "ticker": "ETON",
+      "bucket": "PORT",
+      "close": 61.61,
+      "chgPct": 0.11,
+      "crPct": 55,
+      "stop": 59.32,
+      "status": "Faded off $63.49 HOD; well above $59.32 stop"
+    },
+    {
+      "ticker": "ULTA",
+      "bucket": "WATCH",
+      "close": 662.44,
+      "chgPct": 1.17,
+      "crPct": 41,
+      "status": "Constructive hold on 703K vol"
+    },
+    {
+      "ticker": "MMSI",
+      "bucket": "FLG",
+      "close": 89.42,
+      "chgPct": -1.83,
+      "crPct": 10,
+      "status": "Weak 10% CR close; stay sidelined"
+    }
+  ],
+  "layerUpdates": {
+    "surging": [
+      {
+        "layer": "Cyber · Identity + Access",
+        "leaders": [
+          "SAIL (+11.12%)"
+        ],
+        "note": "AI identity ARR inflection & 29.6% short float squeeze"
+      },
+      {
+        "layer": "Cyber · Cloud + Network Sec",
+        "leaders": [
+          "ATEN (+9.71%)",
+          "FTNT (+8-9%)"
+        ],
+        "note": "New 52W highs with strong closing ranges"
+      },
+      {
+        "layer": "Cyber · Platform + Endpoint",
+        "leaders": [
+          "CRWD (+4.79%)",
+          "S (+4.53%)"
+        ],
+        "note": "Broad institutional sympathy accumulation"
+      },
+      {
+        "layer": "Defense · Drones + Autonomous",
+        "leaders": [
+          "AVAV (+5.07% reg / +14.44% AH)"
+        ],
+        "note": "2.2x book-to-bill & $2.0B funded backlog"
+      },
+      {
+        "layer": "Software · EDA + Silicon IP",
+        "leaders": [
+          "SNPS (+4.98% reg / +6.00% AH)"
+        ],
+        "note": "Record $14B backlog (+$3B QoQ)"
+      }
+    ],
+    "breakingDown": [
+      {
+        "layer": "Consumer · Auto Retail",
+        "laggards": [
+          "AZO (-6.74%, 0% CR)"
+        ],
+        "note": "Failed premarket gap-up (-10.5% off HOD)"
+      },
+      {
+        "layer": "Industrials · Homebuilders",
+        "laggards": [
+          "TOL (-5.48%, 7% CR)"
+        ],
+        "note": "5.01% US 10Y yield pressure + Q4 EPS miss"
+      },
+      {
+        "layer": "Consumer · Athletic Apparel",
+        "laggards": [
+          "LULU (-0.79% reg / -7.20% AH)"
+        ],
+        "note": "New 52W low AH; exiting footwear category"
+      },
+      {
+        "layer": "Semiconductors · AI GPUs / Memory",
+        "laggards": [
+          "NVDA (-0.72%)",
+          "MU (-1.93%)"
+        ],
+        "note": "NVDA Dec 9 10-Q deadline & DOJ overhang"
+      }
+    ]
+  },
+  "watchlist1Line": "AVAV,SAIL,ATEN,S,IOT,SNPS,CRWD,META,AMGN,ULTA,DOCU,ETON,OLLI"
+}
