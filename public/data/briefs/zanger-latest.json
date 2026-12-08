@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-07-2210",
-  "generatedAt": "2026-12-08T03:10:48.738Z",
+  "id": "zanger-2026-12-07-2229",
+  "generatedAt": "2026-12-08T03:29:09.086Z",
   "stamp": {
     "date": "2026-12-07",
-    "hhmm": "2210",
-    "pretty": "2026-12-07 22:10 ET",
+    "hhmm": "2229",
+    "pretty": "2026-12-07 22:29 ET",
     "hours": 22,
-    "minutes": 10,
+    "minutes": 29,
     "day": 1
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-08",
-  "subject": "🎯 Best Setups: NXST, MGNI, INSW · 13 BO · ⚠️ 8 DMG | SPY -1.0% QQQ -1.6% — 22:10 ET",
+  "subject": "🎯 Best Setups: NXST, MGNI, INSW · 13 BO · ⚠️ 8 DMG | SPY -1.0% QQQ -1.6% — 22:29 ET",
   "breakoutCount": 13,
   "moverCount": 15,
   "market": {
@@ -91,21 +91,21 @@
       },
       {
         "name": "Crude Oil",
-        "price": 81.22,
-        "change": -0.37,
-        "changePct": -0.45349
+        "price": 81.25,
+        "change": -0.34,
+        "changePct": -0.41672
       },
       {
         "name": "Gold",
-        "price": 3808.5,
-        "change": 23.7,
-        "changePct": 0.62619
+        "price": 3810,
+        "change": 25.2,
+        "changePct": 0.66582
       },
       {
         "name": "BTC/USD",
-        "price": 46551.37,
-        "change": -850.357,
-        "changePct": -1.79394
+        "price": 46897.77,
+        "change": -503.957,
+        "changePct": -1.06316
       }
     ],
     "vix": {
@@ -4116,6 +4116,78 @@
     "fourOfFiveCount": 3
   },
   "headlines": {
+    "GDYN": [
+      {
+        "title": "Grid Dynamics Awarded a 2026 AWS Partner Award",
+        "source": "",
+        "date": "Dec-02-26 08:15AM",
+        "url": "/news/429222/grid-dynamics-awarded-a-2026-aws-partner-award"
+      }
+    ],
+    "COKE": [
+      {
+        "title": "Coca-Cola Consolidated Appoints Josh Dorminy to Board of Directors",
+        "source": "",
+        "date": "Dec-02-26 04:05PM",
+        "url": "/news/429347/coca-cola-consolidated-appoints-josh-dorminy-to-board-of-directors"
+      },
+      {
+        "title": "Warren Buffett dies at age 96",
+        "source": "",
+        "date": "Dec-01-26 06:30PM",
+        "url": "https://finance.yahoo.com/markets/article/warren-buffett-dies-at-age-96-235037199.html"
+      },
+      {
+        "title": "Legendary investor Warren Buffett dies at age 96",
+        "source": "",
+        "date": "06:30PM",
+        "url": "https://finance.yahoo.com/markets/article/legendary-investor-warren-buffett-dies-at-age-96-231642599.html"
+      }
+    ],
+    "SONO": [
+      {
+        "title": "Sonos Announces Participation in Upcoming Conferences",
+        "source": "",
+        "date": "Dec-03-26 04:05PM",
+        "url": "https://www.businesswire.com/news/home/20261203992292/en/"
+      }
+    ],
+    "FRO": [
+      {
+        "title": "5 Oil Stocks to Watch as OPEC+ Leaves 2027 Wide Open",
+        "source": "",
+        "date": "Nov-30-26 11:00AM",
+        "url": "https://finance.yahoo.com/energy/articles/5-oil-stocks-watch-opec-160000612.html"
+      }
+    ],
+    "ZLAB": [
+      {
+        "title": "Zai Lab Receives U.S. FDA Breakthrough Therapy Designation for Zocilurtatug Pelitecan (Zoci), a DLL3-Targeting ADC, for Extrapulmonary Neuroendocrine Carcinomas With Disease Progression on or After Platinum-Based Chemotherapy",
+        "source": "",
+        "date": "Today 07:00AM",
+        "url": "https://www.businesswire.com/news/home/20261207654195/en/"
+      }
+    ],
+    "REGN": [
+      {
+        "title": "Alvotech stock jumps after FDA approves JYELEI as interchangeable biosimilar",
+        "source": "",
+        "date": "Dec-04-26 09:05AM",
+        "url": "https://finance.yahoo.com/healthcare/articles/alvotech-stock-jumps-fda-approves-140507890.html"
+      },
+      {
+        "title": "Regeneron Pharmaceuticals Rises on Strong Q3 Earnings and Institutional Buying",
+        "source": "",
+        "date": "08:09AM",
+        "url": "https://finance.yahoo.com/healthcare/articles/regeneron-pharmaceuticals-rises-strong-q3-130945102.html"
+      },
+      {
+        "title": "Three US firms pay more than 50% of their corporate taxes to Ireland",
+        "source": "",
+        "date": "Dec-02-26 08:41AM",
+        "url": "https://finance.yahoo.com/economy/policy/articles/three-us-firms-pay-more-134100148.html"
+      }
+    ],
     "PD": [
       {
         "title": "PagerDuty to Present at the 2026 Raymond James Technology, Media, Telecom and Consumer Conference",
@@ -4134,6 +4206,74 @@
         "source": "",
         "date": "Dec-04-26 09:25AM",
         "url": "/news/430256/five-security-and-software-reports-five-raised-outlooks-this-week"
+      }
+    ],
+    "STGW": [
+      {
+        "title": "Stagwell (STGW) Vice Chairman David Sable Inducted into the AAF Advertising Hall of Fame",
+        "source": "",
+        "date": "Dec-04-26 10:00AM",
+        "url": "/news/430261/stagwell-stgw-vice-chairman-david-sable-inducted-into-the-aaf-advertising-hall-of-fame"
+      },
+      {
+        "title": "November Harvard Caps / Harris Poll: Economic Attitudes and Democratic Party Approval Jump Following Midterms as Voters Cite Inflation as the Top Driver of Vote Choice",
+        "source": "",
+        "date": "Dec-03-26 02:40PM",
+        "url": "/news/429913/november-harvard-caps-harris-poll-economic-attitudes-and-democratic-party-approval-jump-following-midterms-as-voters-cite-inflation-as-the-top-driver-of-vote-choice"
+      },
+      {
+        "title": "Stagwell Expands Owned Media Portfolio, Acquires Future B2B For $74M",
+        "source": "",
+        "date": "11:49AM",
+        "url": "https://finance.yahoo.com/media-advertising/articles/stagwell-expands-owned-media-portfolio-164936785.html"
+      }
+    ],
+    "MGNI": [
+      {
+        "title": "Cheniere Energy and Roivant Sciences Set to Join S&P 500; Others to Join S&P MidCap 400 and S&P SmallCap 600",
+        "source": "",
+        "date": "Dec-04-26 05:59PM",
+        "url": "/news/430384/cheniere-energy-and-roivant-sciences-set-to-join-sp-500-others-to-join-sp-midcap-400-and-sp-smallcap-600"
+      },
+      {
+        "title": "Magnite's McLeggon: Small Businesses Are the Next CTV Wave",
+        "source": "",
+        "date": "Nov-29-26 02:23PM",
+        "url": "https://finance.yahoo.com/small-business/articles/magnite-mcleggon-small-businesses-next-192312668.html"
+      }
+    ],
+    "MMSI": [
+      {
+        "title": "Boston Scientific offloads peripheral embolization coils ahead of Penumbra buy",
+        "source": "",
+        "date": "Today 11:12AM",
+        "url": "https://finance.yahoo.com/healthcare/articles/boston-scientific-offloads-peripheral-embolization-161233987.html"
+      },
+      {
+        "title": "Merit Medical announces definitive agreement to acquire portfolio of peripheral embolization coils from Boston Scientific",
+        "source": "",
+        "date": "07:00AM",
+        "url": "/news/430528/merit-medical-announces-definitive-agreement-to-acquire-portfolio-of-peripheral-embolization-coils-from-boston-scientific"
+      }
+    ],
+    "CHTR": [
+      {
+        "title": "Charter Communications Inc. Cl A stock outperforms competitors on strong trading day",
+        "source": "",
+        "date": "Today 04:30PM",
+        "url": "https://www.marketwatch.com/data-news/charter-communications-inc-cl-a-stock-outperforms-competitors-on-strong-trading-day-4abd96df-2824b893ad07?mod=mw_FV"
+      },
+      {
+        "title": "CHA-CHING: REFER A FRIEND TO SPECTRUM INTERNET, GET $150. THEY GET $150, TOO.",
+        "source": "",
+        "date": "01:00PM",
+        "url": "/news/430798/cha-ching-refer-a-friend-to-spectrum-internet-get-150-they-get-150-too"
+      },
+      {
+        "title": "A 32% rebound in this beaten-down cable stock is a trade no one is taking about",
+        "source": "",
+        "date": "Dec-01-26 03:11PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/32-rebound-beaten-down-cable-201116662.html"
       }
     ],
     "OKTA": [
@@ -4168,146 +4308,6 @@
         "source": "",
         "date": "Dec-04-26 03:45PM",
         "url": "https://www.investors.com/news/quanta-services-tutor-perini-sky-harbour-api-group-ai-data-centers?mod=IBD_FV"
-      }
-    ],
-    "GDYN": [
-      {
-        "title": "Grid Dynamics Awarded a 2026 AWS Partner Award",
-        "source": "",
-        "date": "Dec-02-26 08:15AM",
-        "url": "/news/429222/grid-dynamics-awarded-a-2026-aws-partner-award"
-      }
-    ],
-    "ZLAB": [
-      {
-        "title": "Zai Lab Receives U.S. FDA Breakthrough Therapy Designation for Zocilurtatug Pelitecan (Zoci), a DLL3-Targeting ADC, for Extrapulmonary Neuroendocrine Carcinomas With Disease Progression on or After Platinum-Based Chemotherapy",
-        "source": "",
-        "date": "Today 07:00AM",
-        "url": "https://www.businesswire.com/news/home/20261207654195/en/"
-      }
-    ],
-    "STGW": [
-      {
-        "title": "Stagwell (STGW) Vice Chairman David Sable Inducted into the AAF Advertising Hall of Fame",
-        "source": "",
-        "date": "Dec-04-26 10:00AM",
-        "url": "/news/430261/stagwell-stgw-vice-chairman-david-sable-inducted-into-the-aaf-advertising-hall-of-fame"
-      },
-      {
-        "title": "November Harvard Caps / Harris Poll: Economic Attitudes and Democratic Party Approval Jump Following Midterms as Voters Cite Inflation as the Top Driver of Vote Choice",
-        "source": "",
-        "date": "Dec-03-26 02:40PM",
-        "url": "/news/429913/november-harvard-caps-harris-poll-economic-attitudes-and-democratic-party-approval-jump-following-midterms-as-voters-cite-inflation-as-the-top-driver-of-vote-choice"
-      },
-      {
-        "title": "Stagwell Expands Owned Media Portfolio, Acquires Future B2B For $74M",
-        "source": "",
-        "date": "11:49AM",
-        "url": "https://finance.yahoo.com/media-advertising/articles/stagwell-expands-owned-media-portfolio-164936785.html"
-      }
-    ],
-    "FRO": [
-      {
-        "title": "5 Oil Stocks to Watch as OPEC+ Leaves 2027 Wide Open",
-        "source": "",
-        "date": "Nov-30-26 11:00AM",
-        "url": "https://finance.yahoo.com/energy/articles/5-oil-stocks-watch-opec-160000612.html"
-      }
-    ],
-    "COKE": [
-      {
-        "title": "Coca-Cola Consolidated Appoints Josh Dorminy to Board of Directors",
-        "source": "",
-        "date": "Dec-02-26 04:05PM",
-        "url": "/news/429347/coca-cola-consolidated-appoints-josh-dorminy-to-board-of-directors"
-      },
-      {
-        "title": "Warren Buffett dies at age 96",
-        "source": "",
-        "date": "Dec-01-26 06:30PM",
-        "url": "https://finance.yahoo.com/markets/article/warren-buffett-dies-at-age-96-235037199.html"
-      },
-      {
-        "title": "Legendary investor Warren Buffett dies at age 96",
-        "source": "",
-        "date": "06:30PM",
-        "url": "https://finance.yahoo.com/markets/article/legendary-investor-warren-buffett-dies-at-age-96-231642599.html"
-      }
-    ],
-    "MMSI": [
-      {
-        "title": "Boston Scientific offloads peripheral embolization coils ahead of Penumbra buy",
-        "source": "",
-        "date": "Today 11:12AM",
-        "url": "https://finance.yahoo.com/healthcare/articles/boston-scientific-offloads-peripheral-embolization-161233987.html"
-      },
-      {
-        "title": "Merit Medical announces definitive agreement to acquire portfolio of peripheral embolization coils from Boston Scientific",
-        "source": "",
-        "date": "07:00AM",
-        "url": "/news/430528/merit-medical-announces-definitive-agreement-to-acquire-portfolio-of-peripheral-embolization-coils-from-boston-scientific"
-      }
-    ],
-    "REGN": [
-      {
-        "title": "Alvotech stock jumps after FDA approves JYELEI as interchangeable biosimilar",
-        "source": "",
-        "date": "Dec-04-26 09:05AM",
-        "url": "https://finance.yahoo.com/healthcare/articles/alvotech-stock-jumps-fda-approves-140507890.html"
-      },
-      {
-        "title": "Regeneron Pharmaceuticals Rises on Strong Q3 Earnings and Institutional Buying",
-        "source": "",
-        "date": "08:09AM",
-        "url": "https://finance.yahoo.com/healthcare/articles/regeneron-pharmaceuticals-rises-strong-q3-130945102.html"
-      },
-      {
-        "title": "Three US firms pay more than 50% of their corporate taxes to Ireland",
-        "source": "",
-        "date": "Dec-02-26 08:41AM",
-        "url": "https://finance.yahoo.com/economy/policy/articles/three-us-firms-pay-more-134100148.html"
-      }
-    ],
-    "CHTR": [
-      {
-        "title": "Charter Communications Inc. Cl A stock outperforms competitors on strong trading day",
-        "source": "",
-        "date": "Today 04:30PM",
-        "url": "https://www.marketwatch.com/data-news/charter-communications-inc-cl-a-stock-outperforms-competitors-on-strong-trading-day-4abd96df-2824b893ad07?mod=mw_FV"
-      },
-      {
-        "title": "CHA-CHING: REFER A FRIEND TO SPECTRUM INTERNET, GET $150. THEY GET $150, TOO.",
-        "source": "",
-        "date": "01:00PM",
-        "url": "/news/430798/cha-ching-refer-a-friend-to-spectrum-internet-get-150-they-get-150-too"
-      },
-      {
-        "title": "A 32% rebound in this beaten-down cable stock is a trade no one is taking about",
-        "source": "",
-        "date": "Dec-01-26 03:11PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/32-rebound-beaten-down-cable-201116662.html"
-      }
-    ],
-    "SONO": [
-      {
-        "title": "Sonos Announces Participation in Upcoming Conferences",
-        "source": "",
-        "date": "Dec-03-26 04:05PM",
-        "url": "https://www.businesswire.com/news/home/20261203992292/en/"
-      }
-    ],
-    "MGNI": [
-      {
-        "title": "Cheniere Energy and Roivant Sciences Set to Join S&P 500; Others to Join S&P MidCap 400 and S&P SmallCap 600",
-        "source": "",
-        "date": "Dec-04-26 05:59PM",
-        "url": "/news/430384/cheniere-energy-and-roivant-sciences-set-to-join-sp-500-others-to-join-sp-midcap-400-and-sp-smallcap-600"
-      },
-      {
-        "title": "Magnite's McLeggon: Small Businesses Are the Next CTV Wave",
-        "source": "",
-        "date": "Nov-29-26 02:23PM",
-        "url": "https://finance.yahoo.com/small-business/articles/magnite-mcleggon-small-businesses-next-192312668.html"
       }
     ]
   },
