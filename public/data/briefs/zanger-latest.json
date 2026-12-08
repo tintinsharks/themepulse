@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-07-2229",
-  "generatedAt": "2026-12-08T03:29:09.086Z",
+  "id": "zanger-2026-12-07-2336",
+  "generatedAt": "2026-12-08T04:36:07.562Z",
   "stamp": {
     "date": "2026-12-07",
-    "hhmm": "2229",
-    "pretty": "2026-12-07 22:29 ET",
-    "hours": 22,
-    "minutes": 29,
+    "hhmm": "2336",
+    "pretty": "2026-12-07 23:36 ET",
+    "hours": 23,
+    "minutes": 36,
     "day": 1
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-08",
-  "subject": "🎯 Best Setups: NXST, MGNI, INSW · 13 BO · ⚠️ 8 DMG | SPY -1.0% QQQ -1.6% — 22:29 ET",
+  "subject": "🎯 Best Setups: NXST, MGNI, INSW · 13 BO · ⚠️ 8 DMG | SPY -1.0% QQQ -1.6% — 23:36 ET",
   "breakoutCount": 13,
   "moverCount": 15,
   "market": {
@@ -91,21 +91,21 @@
       },
       {
         "name": "Crude Oil",
-        "price": 81.25,
-        "change": -0.34,
-        "changePct": -0.41672
+        "price": 81.27,
+        "change": -0.32,
+        "changePct": -0.3922
       },
       {
         "name": "Gold",
-        "price": 3810,
-        "change": 25.2,
-        "changePct": 0.66582
+        "price": 3797.3,
+        "change": 12.5,
+        "changePct": 0.33027
       },
       {
         "name": "BTC/USD",
-        "price": 46897.77,
-        "change": -503.957,
-        "changePct": -1.06316
+        "price": 47149.1,
+        "change": -252.627,
+        "changePct": -0.53295
       }
     ],
     "vix": {
@@ -4116,50 +4116,6 @@
     "fourOfFiveCount": 3
   },
   "headlines": {
-    "GDYN": [
-      {
-        "title": "Grid Dynamics Awarded a 2026 AWS Partner Award",
-        "source": "",
-        "date": "Dec-02-26 08:15AM",
-        "url": "/news/429222/grid-dynamics-awarded-a-2026-aws-partner-award"
-      }
-    ],
-    "COKE": [
-      {
-        "title": "Coca-Cola Consolidated Appoints Josh Dorminy to Board of Directors",
-        "source": "",
-        "date": "Dec-02-26 04:05PM",
-        "url": "/news/429347/coca-cola-consolidated-appoints-josh-dorminy-to-board-of-directors"
-      },
-      {
-        "title": "Warren Buffett dies at age 96",
-        "source": "",
-        "date": "Dec-01-26 06:30PM",
-        "url": "https://finance.yahoo.com/markets/article/warren-buffett-dies-at-age-96-235037199.html"
-      },
-      {
-        "title": "Legendary investor Warren Buffett dies at age 96",
-        "source": "",
-        "date": "06:30PM",
-        "url": "https://finance.yahoo.com/markets/article/legendary-investor-warren-buffett-dies-at-age-96-231642599.html"
-      }
-    ],
-    "SONO": [
-      {
-        "title": "Sonos Announces Participation in Upcoming Conferences",
-        "source": "",
-        "date": "Dec-03-26 04:05PM",
-        "url": "https://www.businesswire.com/news/home/20261203992292/en/"
-      }
-    ],
-    "FRO": [
-      {
-        "title": "5 Oil Stocks to Watch as OPEC+ Leaves 2027 Wide Open",
-        "source": "",
-        "date": "Nov-30-26 11:00AM",
-        "url": "https://finance.yahoo.com/energy/articles/5-oil-stocks-watch-opec-160000612.html"
-      }
-    ],
     "ZLAB": [
       {
         "title": "Zai Lab Receives U.S. FDA Breakthrough Therapy Designation for Zocilurtatug Pelitecan (Zoci), a DLL3-Targeting ADC, for Extrapulmonary Neuroendocrine Carcinomas With Disease Progression on or After Platinum-Based Chemotherapy",
@@ -4188,6 +4144,58 @@
         "url": "https://finance.yahoo.com/economy/policy/articles/three-us-firms-pay-more-134100148.html"
       }
     ],
+    "SONO": [
+      {
+        "title": "Sonos Announces Participation in Upcoming Conferences",
+        "source": "",
+        "date": "Dec-03-26 04:05PM",
+        "url": "https://www.businesswire.com/news/home/20261203992292/en/"
+      }
+    ],
+    "TPC": [
+      {
+        "title": "Lunda Construction Awarded $48.5 Million Bridge and Highway Construction Package for the I-494: Airport to Highway 169 Project 2",
+        "source": "",
+        "date": "Today 11:51AM",
+        "url": "/news/430787/lunda-construction-awarded-485-million-bridge-and-highway-construction-package-for-the-i-494-airport-to-highway-169-project-2"
+      },
+      {
+        "title": "Quanta Services, Tutor Perini Lead Infrastructure Stock Comeback After AI Sell-Off",
+        "source": "",
+        "date": "Dec-04-26 03:45PM",
+        "url": "https://www.investors.com/news/quanta-services-tutor-perini-sky-harbour-api-group-ai-data-centers?mod=IBD_FV"
+      }
+    ],
+    "FRO": [
+      {
+        "title": "5 Oil Stocks to Watch as OPEC+ Leaves 2027 Wide Open",
+        "source": "",
+        "date": "Nov-30-26 11:00AM",
+        "url": "https://finance.yahoo.com/energy/articles/5-oil-stocks-watch-opec-160000612.html"
+      }
+    ],
+    "GDYN": [
+      {
+        "title": "Grid Dynamics Awarded a 2026 AWS Partner Award",
+        "source": "",
+        "date": "Dec-02-26 08:15AM",
+        "url": "/news/429222/grid-dynamics-awarded-a-2026-aws-partner-award"
+      }
+    ],
+    "MMSI": [
+      {
+        "title": "Boston Scientific offloads peripheral embolization coils ahead of Penumbra buy",
+        "source": "",
+        "date": "Today 11:12AM",
+        "url": "https://finance.yahoo.com/healthcare/articles/boston-scientific-offloads-peripheral-embolization-161233987.html"
+      },
+      {
+        "title": "Merit Medical announces definitive agreement to acquire portfolio of peripheral embolization coils from Boston Scientific",
+        "source": "",
+        "date": "07:00AM",
+        "url": "/news/430528/merit-medical-announces-definitive-agreement-to-acquire-portfolio-of-peripheral-embolization-coils-from-boston-scientific"
+      }
+    ],
     "PD": [
       {
         "title": "PagerDuty to Present at the 2026 Raymond James Technology, Media, Telecom and Consumer Conference",
@@ -4208,26 +4216,6 @@
         "url": "/news/430256/five-security-and-software-reports-five-raised-outlooks-this-week"
       }
     ],
-    "STGW": [
-      {
-        "title": "Stagwell (STGW) Vice Chairman David Sable Inducted into the AAF Advertising Hall of Fame",
-        "source": "",
-        "date": "Dec-04-26 10:00AM",
-        "url": "/news/430261/stagwell-stgw-vice-chairman-david-sable-inducted-into-the-aaf-advertising-hall-of-fame"
-      },
-      {
-        "title": "November Harvard Caps / Harris Poll: Economic Attitudes and Democratic Party Approval Jump Following Midterms as Voters Cite Inflation as the Top Driver of Vote Choice",
-        "source": "",
-        "date": "Dec-03-26 02:40PM",
-        "url": "/news/429913/november-harvard-caps-harris-poll-economic-attitudes-and-democratic-party-approval-jump-following-midterms-as-voters-cite-inflation-as-the-top-driver-of-vote-choice"
-      },
-      {
-        "title": "Stagwell Expands Owned Media Portfolio, Acquires Future B2B For $74M",
-        "source": "",
-        "date": "11:49AM",
-        "url": "https://finance.yahoo.com/media-advertising/articles/stagwell-expands-owned-media-portfolio-164936785.html"
-      }
-    ],
     "MGNI": [
       {
         "title": "Cheniere Energy and Roivant Sciences Set to Join S&P 500; Others to Join S&P MidCap 400 and S&P SmallCap 600",
@@ -4240,20 +4228,6 @@
         "source": "",
         "date": "Nov-29-26 02:23PM",
         "url": "https://finance.yahoo.com/small-business/articles/magnite-mcleggon-small-businesses-next-192312668.html"
-      }
-    ],
-    "MMSI": [
-      {
-        "title": "Boston Scientific offloads peripheral embolization coils ahead of Penumbra buy",
-        "source": "",
-        "date": "Today 11:12AM",
-        "url": "https://finance.yahoo.com/healthcare/articles/boston-scientific-offloads-peripheral-embolization-161233987.html"
-      },
-      {
-        "title": "Merit Medical announces definitive agreement to acquire portfolio of peripheral embolization coils from Boston Scientific",
-        "source": "",
-        "date": "07:00AM",
-        "url": "/news/430528/merit-medical-announces-definitive-agreement-to-acquire-portfolio-of-peripheral-embolization-coils-from-boston-scientific"
       }
     ],
     "CHTR": [
@@ -4276,6 +4250,26 @@
         "url": "https://finance.yahoo.com/markets/stocks/articles/32-rebound-beaten-down-cable-201116662.html"
       }
     ],
+    "COKE": [
+      {
+        "title": "Coca-Cola Consolidated Appoints Josh Dorminy to Board of Directors",
+        "source": "",
+        "date": "Dec-02-26 04:05PM",
+        "url": "/news/429347/coca-cola-consolidated-appoints-josh-dorminy-to-board-of-directors"
+      },
+      {
+        "title": "Warren Buffett dies at age 96",
+        "source": "",
+        "date": "Dec-01-26 06:30PM",
+        "url": "https://finance.yahoo.com/markets/article/warren-buffett-dies-at-age-96-235037199.html"
+      },
+      {
+        "title": "Legendary investor Warren Buffett dies at age 96",
+        "source": "",
+        "date": "06:30PM",
+        "url": "https://finance.yahoo.com/markets/article/legendary-investor-warren-buffett-dies-at-age-96-231642599.html"
+      }
+    ],
     "OKTA": [
       {
         "title": "Okta Stock: Unlock Potential For A Hefty Return Or To Purchase Shares At A Discount",
@@ -4296,18 +4290,24 @@
         "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-nasdaq-s-p-500-cybersecruity-encryption-warning-jensen-huang-public-hearing/card/tech-sector-reverses-into-positive-territory-as-cybersecurity-stocks-take-the-lead-wr7exwINv0dF24W7rYTr?mod=mw_FV"
       }
     ],
-    "TPC": [
+    "STGW": [
       {
-        "title": "Lunda Construction Awarded $48.5 Million Bridge and Highway Construction Package for the I-494: Airport to Highway 169 Project 2",
+        "title": "Stagwell (STGW) Vice Chairman David Sable Inducted into the AAF Advertising Hall of Fame",
         "source": "",
-        "date": "Today 11:51AM",
-        "url": "/news/430787/lunda-construction-awarded-485-million-bridge-and-highway-construction-package-for-the-i-494-airport-to-highway-169-project-2"
+        "date": "Dec-04-26 10:00AM",
+        "url": "/news/430261/stagwell-stgw-vice-chairman-david-sable-inducted-into-the-aaf-advertising-hall-of-fame"
       },
       {
-        "title": "Quanta Services, Tutor Perini Lead Infrastructure Stock Comeback After AI Sell-Off",
+        "title": "November Harvard Caps / Harris Poll: Economic Attitudes and Democratic Party Approval Jump Following Midterms as Voters Cite Inflation as the Top Driver of Vote Choice",
         "source": "",
-        "date": "Dec-04-26 03:45PM",
-        "url": "https://www.investors.com/news/quanta-services-tutor-perini-sky-harbour-api-group-ai-data-centers?mod=IBD_FV"
+        "date": "Dec-03-26 02:40PM",
+        "url": "/news/429913/november-harvard-caps-harris-poll-economic-attitudes-and-democratic-party-approval-jump-following-midterms-as-voters-cite-inflation-as-the-top-driver-of-vote-choice"
+      },
+      {
+        "title": "Stagwell Expands Owned Media Portfolio, Acquires Future B2B For $74M",
+        "source": "",
+        "date": "11:49AM",
+        "url": "https://finance.yahoo.com/media-advertising/articles/stagwell-expands-owned-media-portfolio-164936785.html"
       }
     ]
   },
