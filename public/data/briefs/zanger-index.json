@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-08-1326.json",
+  "latest": "zanger-2026-12-08-1411.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-08-1411",
+      "file": "zanger-2026-12-08-1411.json",
+      "date": "2026-12-08",
+      "et": "2026-12-08 14:11 ET",
+      "phase": "midday",
+      "label": "2026-12-08 14:11 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: FROG, OKTA, SG · 38 BO (7 NEW) · ⚠️ 8 DMG | SPY +0.4% QQQ +0.8% — 14:11 ET",
+      "breakoutCount": 38,
+      "moverCount": 40,
+      "decision": "NO",
+      "score": 41
+    },
     {
       "id": "zanger-2026-12-08-1326",
       "file": "zanger-2026-12-08-1326.json",
@@ -195,19 +208,6 @@
       "moverCount": 9,
       "decision": "NO",
       "score": 31
-    },
-    {
-      "id": "zanger-2026-12-07-1131",
-      "file": "zanger-2026-12-07-1131.json",
-      "date": "2026-12-07",
-      "et": "2026-12-07 11:31 ET",
-      "phase": "midday",
-      "label": "2026-12-07 11:31 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: PD, SEZL, IBTA · 8 BO (2 NEW) · ⚠️ 8 DMG | SPY -1.0% QQQ -1.7% — 11:31 ET",
-      "breakoutCount": 8,
-      "moverCount": 10,
-      "decision": "NO",
-      "score": 30
     }
   ]
 }
