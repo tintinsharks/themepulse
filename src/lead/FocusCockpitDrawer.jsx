@@ -23,18 +23,27 @@ import {
 } from "../components/TradeAlerts.jsx";
 import {
   CopyTickersBtn,
+  EPS_TIP,
   EarningsBadge,
   FLAG_ORDER,
   FlagButton,
   FlaggedTab,
+  LayerLink,
   MONO,
   SetupGradePill,
   TierCtx,
   TierMark,
   WatchlistPortfolioTab,
+  closingRange,
   computeRiskPosition,
+  etClock,
   evalSetupGrade,
+  expectedVolAt,
   flagHex,
+  readZvrSnap,
+  rthMinute,
+  sessionElapsedFrac,
+  stockThrust,
   td,
   th,
   useFlags,
@@ -48,6 +57,7 @@ import {
   filterByFlag,
   flagRowHighlight,
   getFlagColor,
+  resolveLayerName,
   summarizeFlagCounts,
 } from "./cockpitFlagsMath.js";
 import {
@@ -130,7 +140,7 @@ function FlagFilterBar({ A, totalCount, counts, value, onChange }) {
 }
 
 // ── Tab 1: Focus ⚡ ──────────────────────────────────────────────────────────
-function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, active, onInspectGrade }) {
+function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer, active, onInspectGrade }) {
   const [focus, setFocus] = useLocalStorageList("themepulse-focus");
   const tiers = useContext(TierCtx);
   const flags = useFlags();
@@ -139,6 +149,7 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, active, onI
   const profiles = useRvolProfiles();
   const rsRot = useJson("/data/rs_rotation.json");
   const { quotes, at } = useScanQuotes(focus, active);
+  const [sort, setSort] = useState({ k: "thrust", d: -1 });
   const [input, setInput] = useState("");
   const [copiedTicker, setCopiedTicker] = useState(null);
   const copyTimerRef = useRef(null);
@@ -201,16 +212,35 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, active, onI
     [flags, focus]
   );
 
+  const clock = etClock();
+  const snap = useMemo(() => { if (clock.rth) return null; void quotes; return readZvrSnap(); }, [clock.rth, quotes]);
+  const snapOk = !clock.rth && snap?.date === clock.session && snap?.z;
+  const frac = sessionElapsedFrac();
+  const rm = rthMinute();
+
   const rows = useMemo(() => {
     const oneilIx = getCachedOneilIndex(stockMap);
     return (focus || []).map((t) => {
       const s = stockMap?.[t] || {};
       const q = quotes.get(t);
-      const px = q?.rthPrice ?? q?.price ?? s.px_live ?? s.close ?? s.price ?? null;
+      const L = tickerLayer?.[t];
+      const c0 = s.close || s.price;
+      const px = q?.rthPrice ?? q?.price ?? s.px_live ?? c0 ?? null;
+      const hiLvl = s.hi52_lvl ?? (c0 && s.off_52w_high != null ? c0 / (1 + s.off_52w_high / 100) : null);
+      const hi = Math.max(hiLvl || 0, q?.yearHigh || 0) || null;
+      const avg10 = (s.last_bar_date && s.last_bar_date === clock.session && s.avg_vol_10d_prior) || s.avg_vol_10d || s.avg_volume_raw;
+      let zvr = null;
+      if (snapOk && snap.z[t] != null) zvr = snap.z[t];
+      else if (q?.volume != null) {
+        const exp = expectedVolAt(profiles?.p?.[t], rm);
+        zvr = exp ? +(q.volume / exp).toFixed(2) : avg10 ? +(q.volume / (avg10 * frac)).toFixed(2) : null;
+      }
+      if (zvr == null) {
+        zvr = zvrFor(s.ticker ? s : { ...s, ticker: t }, q, profiles) ?? (s.rel_volume > 0 ? s.rel_volume : null);
+      }
       const chg = q?.change ?? (q?.previousClose && px ? (px / q.previousClose - 1) * 100 : s.chg_live ?? s.change_pct ?? null);
-      const zvr = zvrFor(s.ticker ? s : { ...s, ticker: t }, q, profiles) ?? (s.rel_volume > 0 ? s.rel_volume : null);
-      const rs = s.rs_rank ?? null;
       const adr = s.adr20 ?? s.adr_pct ?? null;
+      const rs = s.rs_rank ?? null;
       const lod = q?.dayLow ?? q?.low ?? s.day_low ?? null;
       const pos = px > 0 && lod > 0 && lod < px
         ? computeRiskPosition({ entry: px, stop: lod, riskUsd: riskUsd || 500, adrPct: adr })
@@ -227,21 +257,44 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, active, onI
           })
         : "";
       const oneil = s.ticker ? evaluateOneilSellSignals(s, q, oneilIx) : { flags: [], severity: "ok", hold8w: false };
-      const gradeEval = evalSetupGrade({ s, q, layer: tickerLayer?.[t], tiers, profiles, stockMap, tickerLayer, rsLayers: rsRot?.layers });
+      const gradeEval = evalSetupGrade({ s, q, layer: L, tiers, profiles, stockMap, tickerLayer, rsLayers: rsRot?.layers });
+      const flagColor = getFlagColor(flags, t);
       return {
         t, s, q, px, chg, zvr, rs, adr, lod, pos, plan,
-        armed: alertsByTicker.get(t) || [],
-        flagColor: getFlagColor(flags, t),
-        oneil,
+        riskPct: pos?.riskPct ?? null,
+        flagColor,
+        flag: flagColor ? FLAG_ORDER.indexOf(flagColor) : FLAG_ORDER.length,
         gradeEval,
+        gradeScore: gradeEval?.score ?? null,
+        thrust: stockThrust(chg, zvr, adr),
+        fromOpen: q?.open && px ? (px / q.open - 1) * 100 : null,
+        cr: closingRange(q, s),
+        offHi: hi && px ? (px / hi - 1) * 100 : (s.off_52w_high ?? null),
+        eps: s.eps_rating ?? null,
+        epsTip: s.eps_tip,
+        epsAcc: s.eps_accel,
+        layer: resolveLayerName(L, s),
+        layerSt: L?.st || null,
+        armed: alertsByTicker.get(t) || [],
+        oneil,
       };
     });
-  }, [focus, stockMap, tickerLayer, tiers, quotes, profiles, rsRot, riskUsd, alertsByTicker, flags]);
+  }, [focus, stockMap, tickerLayer, tiers, quotes, profiles, rsRot, riskUsd, alertsByTicker, flags, clock.session, snapOk, snap, rm, frac]);
 
-  const visibleRows = useMemo(
-    () => filterByFlag(rows, flags, flagFilter, (r) => r.t),
-    [rows, flags, flagFilter]
-  );
+  const visibleRows = useMemo(() => {
+    const filtered = filterByFlag(rows, flags, flagFilter, (r) => r.t);
+    const { k, d } = sort;
+    return [...filtered].sort((a, b) => {
+      const x = a[k], y = b[k];
+      if (x == null && y == null) return a.t.localeCompare(b.t);
+      if (x == null) return 1;
+      if (y == null) return -1;
+      if (typeof x === "string" || typeof y === "string") {
+        return (String(x).localeCompare(String(y)) * d) || a.t.localeCompare(b.t);
+      }
+      return ((x - y) * d) || a.t.localeCompare(b.t);
+    });
+  }, [rows, flags, flagFilter, sort]);
 
   const handleCopy = (row) => {
     if (!row.plan) return;
@@ -272,6 +325,21 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, active, onI
       addAlert({ id: `${row.t}:orh:live`, ticker: row.t, type: "orh", price: null, note: "ORH Break" });
     }
   };
+
+  const thCompact = (align = "left") => ({ ...th(A, align), padding: "5px 6px" });
+  const tdCompact = (align = "left") => ({ ...td(A, align), padding: "5px 6px", fontSize: 11.5 });
+  const col = (k, label, align = "right", title) => (
+    <th
+      style={{ ...thCompact(align), cursor: "pointer", userSelect: "none", color: sort.k === k ? A.text : A.textMuted }}
+      title={title}
+      onClick={() => setSort((p) => ({
+        k,
+        d: p.k === k ? -p.d : (k === "flag" || k === "layer" || k === "riskPct" ? 1 : -1),
+      }))}
+    >
+      {label}{sort.k === k ? (sort.d < 0 ? " ▼" : " ▲") : ""}
+    </th>
+  );
 
   return (
     <div>
@@ -359,16 +427,22 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, active, onI
       ) : (
         <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse" }}>
-            <thead>
+            <thead style={{ background: A.bgCard || A.bg }}>
               <tr>
-                <th style={th(A, "left")}>Ticker</th>
-                <th style={th(A, "right")}>Price</th>
-                <th style={th(A, "right")}>Chg%</th>
-                <th style={th(A, "right")}>ZVR</th>
-                <th style={th(A, "left")} title="Setup Quality Grade (A+/A/B/C · 0–100) — click any badge for breakdown">Grade</th>
-                <th style={th(A, "right")}>RS</th>
-                <th style={th(A, "right")} title="Today's Low (LOD) stop and distance from current price">LOD Stop / Risk%</th>
-                <th style={th(A, "right")}>Actions</th>
+                {col("flag", "Ticker", "left", "Click to group by flag colour")}
+                {col("zvr", "ZVR", "right", "Relative volume at time: today's volume ÷ the stock's average volume by this time of day. 1.00 = normal pace. After hours: the last value from the session")}
+                {col("gradeScore", "Grade", "left", "Setup Quality Grade (A+/A/B/C · 0–100) — click any badge for breakdown")}
+                {col("chg", "Chg")}
+                {col("thrust", "Thrust", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
+                {col("fromOpen", "From open")}
+                {col("cr", "CR%", "right", "Closing Range — where price sits in today's low-to-high range")}
+                {col("adr", "ADR")}
+                {col("offHi", "Off high")}
+                {col("rs", "RS")}
+                {col("eps", "EPS", "right", EPS_TIP)}
+                {col("layer", "Layer", "left", "Sort by Theme / Industry Layer")}
+                {col("riskPct", "LOD / Risk%", "right", "Today's Low (LOD) stop and distance from current price — click to sort by tightest risk%")}
+                <th style={thCompact("right")}>Act</th>
               </tr>
             </thead>
             <tbody>
@@ -381,6 +455,7 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, active, onI
                   <tr
                     key={r.t}
                     data-nav={r.t}
+                    className={isSelected ? "tp-click-row tp-row-active" : "tp-click-row"}
                     onClick={() => onTicker?.(r.t)}
                     style={{
                       cursor: "pointer",
@@ -388,7 +463,7 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, active, onI
                       boxShadow: hl.boxShadow,
                     }}
                   >
-                    <td style={td(A)}>
+                    <td style={tdCompact()}>
                       <FlagButton t={r.t} A={A} />
                       <span style={{ color: A.text, fontWeight: 700, fontFamily: MONO }}>{r.t}</span>
                       <TierMark t={r.t} />
@@ -417,24 +492,42 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, active, onI
                         );
                       })}
                     </td>
-                    <td style={{ ...td(A, "right"), color: A.text, fontWeight: 600 }}>
-                      {fmtPx(r.px)}
+                    <td style={{ ...tdCompact("right"), color: r.zvr >= 1.5 ? A.green : r.zvr >= 1 ? A.text : A.textMuted, fontWeight: r.zvr >= 1.5 ? 700 : 400 }}>
+                      {r.zvr == null ? "—" : r.zvr.toFixed(2)}
                     </td>
-                    <td style={{ ...td(A, "right"), color: r.chg == null ? A.textMuted : r.chg >= 0 ? A.green : A.red, fontWeight: 700 }}>
-                      {fmtPct(r.chg, 2)}
-                    </td>
-                    <td style={{ ...td(A, "right"), color: r.zvr == null ? A.textMuted : r.zvr >= 2 ? A.yellow : r.zvr >= 1.3 ? A.green : A.textDim, fontWeight: (r.zvr ?? 0) >= 1.3 ? 700 : 400 }}>
-                      {r.zvr == null ? "—" : `${r.zvr.toFixed(2)}×`}
-                    </td>
-                    <td style={td(A)}>
+                    <td style={tdCompact("left")}>
                       <SetupGradePill A={A} evalObj={r.gradeEval} onInspect={onInspectGrade} />
                     </td>
-                    <td style={{ ...td(A, "right"), color: r.rs == null ? A.textMuted : r.rs >= 90 ? A.green : r.rs >= 70 ? A.yellow : A.red, fontWeight: 700 }}>
+                    <td title={r.px != null ? `Price ${fmtPx(r.px)}` : ""} style={{ ...tdCompact("right"), color: (r.chg ?? 0) >= 0 ? A.green : A.red, fontWeight: 600 }}>
+                      {fmtPct(r.chg, 2)}
+                    </td>
+                    <td style={{ ...tdCompact("right"), color: r.thrust == null ? A.textMuted : r.thrust > 0 ? A.green : r.thrust < 0 ? A.red : A.textMuted, fontWeight: r.thrust != null && Math.abs(r.thrust) >= 1.5 ? 700 : 500, fontFamily: MONO }}>
+                      {r.thrust != null ? `${r.thrust > 0 ? "+" : ""}${r.thrust.toFixed(1)}` : "—"}
+                    </td>
+                    <td style={{ ...tdCompact("right"), color: (r.fromOpen ?? 0) >= 0 ? A.green : A.red, fontWeight: 700 }}>
+                      {fmtPct(r.fromOpen, 2)}
+                    </td>
+                    <td style={{ ...tdCompact("right"), color: r.cr == null ? A.textMuted : r.cr >= 75 ? A.green : r.cr >= 50 ? A.yellow : A.red, fontWeight: 600 }}>
+                      {r.cr == null ? "—" : `${r.cr}%`}
+                    </td>
+                    <td style={tdCompact("right")}>
+                      {r.adr == null ? "—" : `${r.adr.toFixed(1)}%`}
+                    </td>
+                    <td style={tdCompact("right")}>
+                      {fmtPct(r.offHi, 1)}
+                    </td>
+                    <td style={{ ...tdCompact("right"), color: r.rs >= 90 ? A.green : r.rs >= 70 ? A.yellow : r.rs != null ? A.red : A.textMuted }}>
                       {r.rs ?? "—"}
                     </td>
-                    <td style={{ ...td(A, "right") }}>
+                    <td title={r.epsTip || ""} style={{ ...tdCompact("right"), color: r.eps >= 80 ? A.green : r.eps >= 50 ? A.yellow : r.eps != null ? A.red : A.textMuted }}>
+                      {r.eps ?? "—"}{r.epsAcc ? <span style={{ color: A.green, fontSize: 9.5 }}>▲</span> : null}
+                    </td>
+                    <td style={{ ...tdCompact(), fontSize: 11, maxWidth: 130, overflow: "hidden", textOverflow: "ellipsis" }}>
+                      <LayerLink r={r} A={A} onLayer={onLayer} />
+                    </td>
+                    <td style={{ ...tdCompact("right"), whiteSpace: "nowrap" }}>
                       {r.pos ? (
-                        <span title={`LOD $${r.pos.stop.toFixed(2)} · ${r.pos.shares} sh ($${r.pos.positionUsd.toLocaleString()}) · +2R $${r.pos.target2R.toFixed(2)}`}>
+                        <span title={`Price ${fmtPx(r.px)} · LOD $${r.pos.stop.toFixed(2)} · ${r.pos.shares} sh ($${r.pos.positionUsd.toLocaleString()}) · +2R $${r.pos.target2R.toFixed(2)}`}>
                           <span style={{ color: A.textDim }}>{fmtPx(r.pos.stop)}</span>{" "}
                           <span style={{ color: r.pos.exceedsAdr ? A.yellow : A.red, fontWeight: 700 }}>
                             -{r.pos.riskPct.toFixed(1)}%
@@ -444,7 +537,7 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, active, onI
                         <span style={{ color: A.textMuted }}>{fmtPx(r.lod)}</span>
                       ) : "—"}
                     </td>
-                    <td style={td(A, "right")} onClick={(e) => e.stopPropagation()}>
+                    <td style={tdCompact("right")} onClick={(e) => e.stopPropagation()}>
                       <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
                         <button
                           type="button"
@@ -1486,6 +1579,7 @@ export function FocusCockpitDrawer({
           tickerLayer={tickerLayer}
           onTicker={onTicker}
           chartTicker={chartTicker}
+          onLayer={onLayer}
           active={open && tab === "focus"}
           onInspectGrade={setWhyEval}
         />
