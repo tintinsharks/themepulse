@@ -8,6 +8,7 @@ import {
   resampleDailyToWeekly,
   evaluateAdxpress,
   evaluateAdxtender,
+  detectDmiChartSetups,
   analyzeAdxcellenceBars,
   buildAdxcellenceUniverse,
 } from "../src/lead/adxcellenceMath.js";
@@ -158,6 +159,26 @@ test("resampleDailyToWeekly builds clean ISO-week bars and analyzeAdxcellenceBar
   const analysis = analyzeAdxcellenceBars(bars);
   assert.ok(analysis?.dailyDmi?.adx > 20);
   assert.ok(analysis?.weeklyDmi?.adx > 20, "Weekly resampled DMI(13,8) should compute cleanly");
+});
+
+test("detectDmiChartSetups labels triggered ADXpress (XP) and ADXtender (XT) bars with debouncing", () => {
+  const pressBars = buildAdxpressSeries();
+  const pressMarkers = detectDmiChartSetups(pressBars);
+  assert.ok(pressMarkers.some((m) => m.type === "ADXpress" && m.shortTag === "XP" && m.status === "TRIGGERED"),
+    `Expected TRIGGERED XP marker, got: ${JSON.stringify(pressMarkers)}`);
+  assert.ok(pressMarkers.every((m) => m.summary && m.stop > 0 && m.trigger > 0));
+
+  const tendBars = buildAdxtenderSeries();
+  const tendMarkers = detectDmiChartSetups(tendBars);
+  assert.ok(tendMarkers.some((m) => m.type === "ADXtender" && m.shortTag === "XT" && m.status === "TRIGGERED"),
+    `Expected TRIGGERED XT marker, got: ${JSON.stringify(tendMarkers)}`);
+
+  // Verify cooldown debouncing prevents adjacent same-type marker spam
+  for (let i = 1; i < pressMarkers.length; i++) {
+    if (pressMarkers[i].type === pressMarkers[i - 1].type) {
+      assert.ok(pressMarkers[i].index - pressMarkers[i - 1].index > 6);
+    }
+  }
 });
 
 test("smoke test: buildAdxcellenceUniverse screens real public/dashboard_data.json broader momentum universe (RS>=70, $20M+, >50d)", () => {

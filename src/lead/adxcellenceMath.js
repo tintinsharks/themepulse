@@ -187,28 +187,29 @@ export function resampleDailyToWeekly(dailyBars) {
   return weeks;
 }
 
-/**
- * Dr. Charles Schaap ADXpress™ Long Setup (Early Momentum Emergence):
- * 1. Price makes a 20-bar high (within last 1-6 bars)
- * 2. +DMI makes a crossover high (+DMI > -DMI & local high)
- * 3. +DMI pivot low / floor stays above 25 (rejects <25 false starts)
- * 4. ADX is above 15 and rising
- * 5. Price makes a 2-to-5 bar pause near the 5 or 10 SMA
- * 6. Trigger on pivot low reversal (up), stop below pause pivot low
- */
-export function evaluateAdxpress(bars, dmiIn = null) {
+function buildBarEvalContext(bars, dmiIn = null) {
   if (!Array.isArray(bars) || bars.length < 30) return null;
   const dmi = dmiIn || computeDmiAdx(bars, 13, 8);
   if (!dmi) return null;
-
-  const n = bars.length;
-  const last = n - 1;
   const closes = bars.map((b) => Number(b.close));
   const highs = bars.map((b) => Number(b.high));
   const lows = bars.map((b) => Number(b.low));
-  const sma5 = computeSma(closes, 5);
-  const sma10 = computeSma(closes, 10);
-  const sma50 = computeSma(closes, 50);
+  return {
+    bars,
+    dmi,
+    closes,
+    highs,
+    lows,
+    sma5: computeSma(closes, 5),
+    sma10: computeSma(closes, 10),
+    ema20: computeEma(closes, 20),
+    sma50: computeSma(closes, 50),
+  };
+}
+
+function evaluateAdxpressAt(ctx, last) {
+  if (!ctx || last < 29 || last >= ctx.bars.length) return null;
+  const { dmi, closes, highs, lows, sma5, sma10, sma50 } = ctx;
 
   const curClose = closes[last];
   const curHigh = highs[last];
@@ -343,26 +344,23 @@ export function evaluateAdxpress(bars, dmiIn = null) {
 }
 
 /**
- * Dr. Charles Schaap ADXtender™ Long Setup (Pullback Continuation in Established Trend):
- * 1. Price makes a new high and ADX rises above 25 (established power trend)
- * 2. Price retraces down near the 20 EMA
- * 3. ADX turns down during the price retracement
- * 4. -DMI does NOT cross +DMI on the retracement
- * 5. Enter long on pivot low reversal (up) + +DMI turning up / new high
- * 6. Stop-loss below the pullback price pivot low
+ * Dr. Charles Schaap ADXpress™ Long Setup (Early Momentum Emergence):
+ * 1. Price makes a 20-bar high (within last 1-6 bars)
+ * 2. +DMI makes a crossover high (+DMI > -DMI & local high)
+ * 3. +DMI pivot low / floor stays above 25 (rejects <25 false starts)
+ * 4. ADX is above 15 and rising
+ * 5. Price makes a 2-to-5 bar pause near the 5 or 10 SMA
+ * 6. Trigger on pivot low reversal (up), stop below pause pivot low
  */
-export function evaluateAdxtender(bars, dmiIn = null) {
-  if (!Array.isArray(bars) || bars.length < 35) return null;
-  const dmi = dmiIn || computeDmiAdx(bars, 13, 8);
-  if (!dmi) return null;
+export function evaluateAdxpress(bars, dmiIn = null) {
+  const ctx = buildBarEvalContext(bars, dmiIn);
+  if (!ctx) return null;
+  return evaluateAdxpressAt(ctx, bars.length - 1);
+}
 
-  const n = bars.length;
-  const last = n - 1;
-  const closes = bars.map((b) => Number(b.close));
-  const highs = bars.map((b) => Number(b.high));
-  const lows = bars.map((b) => Number(b.low));
-  const ema20 = computeEma(closes, 20);
-  const sma50 = computeSma(closes, 50);
+function evaluateAdxtenderAt(ctx, last) {
+  if (!ctx || last < 34 || last >= ctx.bars.length) return null;
+  const { dmi, closes, highs, lows, ema20, sma50 } = ctx;
 
   const curClose = closes[last];
   const curHigh = highs[last];
@@ -484,6 +482,92 @@ export function evaluateAdxtender(bars, dmiIn = null) {
     dist20EmaAtr: round1(dist20EmaAtr),
     score,
   };
+}
+
+/**
+ * Dr. Charles Schaap ADXtender™ Long Setup (Pullback Continuation in Established Trend):
+ * 1. Price makes a new high and ADX rises above 25 (established power trend)
+ * 2. Price retraces down near the 20 EMA
+ * 3. ADX turns down during the price retracement
+ * 4. -DMI does NOT cross +DMI on the retracement
+ * 5. Enter long on pivot low reversal (up) + +DMI turning up / new high
+ * 6. Stop-loss below the pullback price pivot low
+ */
+export function evaluateAdxtender(bars, dmiIn = null) {
+  if (!Array.isArray(bars) || bars.length < 35) return null;
+  const ctx = buildBarEvalContext(bars, dmiIn);
+  if (!ctx) return null;
+  return evaluateAdxtenderAt(ctx, bars.length - 1);
+}
+
+/**
+ * Fast O(N) historical scanner for labeling Dr. Charles Schaap setups directly on the DMI(13,8) chart.
+ * Emits debounced TRIGGERED ADXpress ("XP") and ADXtender ("XT") entry markers across the series,
+ * plus live COILED ("XP*" / "XT*") markers on the latest 2 bars so emerging setups are visible immediately.
+ */
+export function detectDmiChartSetups(bars, dmiIn = null, { cooldownBars = 6 } = {}) {
+  const ctx = buildBarEvalContext(bars, dmiIn);
+  if (!ctx) return [];
+  const n = bars.length;
+  const out = [];
+  const lastIdxByType = { ADXpress: -999, ADXtender: -999 };
+
+  for (let i = 29; i < n; i++) {
+    const isLiveEdge = i >= n - 2;
+    const p = evaluateAdxpressAt(ctx, i);
+    const t = i >= 34 ? evaluateAdxtenderAt(ctx, i) : null;
+
+    const candidates = [];
+    if (p?.matched && (p.status === "TRIGGERED" || isLiveEdge)) candidates.push(p);
+    if (t?.matched && (t.status === "TRIGGERED" || isLiveEdge)) candidates.push(t);
+    if (!candidates.length) continue;
+
+    candidates.sort((a, b) =>
+      Number(b.status === "TRIGGERED") - Number(a.status === "TRIGGERED") ||
+      b.score - a.score
+    );
+    const pick = candidates[0];
+    const prevSameIdx = lastIdxByType[pick.type];
+
+    // If a COILED setup at n-2 upgrades to TRIGGERED at n-1, replace the coiled marker with the trigger bar
+    if (i - prevSameIdx <= cooldownBars) {
+      const prevEntry = out.length && out[out.length - 1].type === pick.type ? out[out.length - 1] : null;
+      if (prevEntry && prevEntry.status === "COILED" && pick.status === "TRIGGERED") {
+        out.pop();
+      } else {
+        continue;
+      }
+    }
+
+    lastIdxByType[pick.type] = i;
+    const isPress = pick.type === "ADXpress";
+    const baseTag = isPress ? "XP" : "XT";
+    const shortTag = pick.status === "TRIGGERED" ? baseTag : `${baseTag}*`;
+    const dateLabel = bars[i]?.date || "";
+    const riskTxt = pick.riskPct != null ? ` (-${pick.riskPct}%)` : "";
+    const summary = isPress
+      ? `ADXpress ${pick.status} (${dateLabel}) · Early momentum emergence: ADX ${pick.adx}↑, +DI ${pick.plusDi}, -DI ${pick.minusDi} · Trig $${pick.trigger} / Stop $${pick.stop}${riskTxt}`
+      : `ADXtender ${pick.status} (${dateLabel}) · 20 EMA pullback continuation: Peak ADX ${pick.peakAdx}→${pick.adx}, +DI ${pick.plusDi} > -DI ${pick.minusDi} · Trig $${pick.trigger} / Stop $${pick.stop}${riskTxt}`;
+
+    out.push({
+      index: i,
+      date: dateLabel,
+      type: pick.type,
+      shortTag,
+      status: pick.status,
+      score: pick.score,
+      trigger: pick.trigger,
+      stop: pick.stop,
+      riskPct: pick.riskPct,
+      adx: pick.adx,
+      peakAdx: pick.peakAdx ?? null,
+      plusDi: pick.plusDi,
+      minusDi: pick.minusDi,
+      summary,
+    });
+  }
+
+  return out;
 }
 
 /**

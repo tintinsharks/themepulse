@@ -9,7 +9,7 @@ import { ohlcStore, computeVcpSeries } from "../ohlcStore.js";
 import { useAriaTheme } from "../themeContext.js";
 import { computeRvolAtTime, formatEtTime } from "../lead/pivot30mMath.js";
 import { detectChartPatterns } from "../lead/patternMath.js";
-import { analyzeAdxcellenceBars, computeDmiAdx } from "../lead/adxcellenceMath.js";
+import { analyzeAdxcellenceBars, computeDmiAdx, detectDmiChartSetups } from "../lead/adxcellenceMath.js";
 
 export { computeVcpSeries };
 
@@ -65,7 +65,7 @@ function fmtEtBarLabel(bar) {
 
 // Build pixel-aligned DMI(13,8) + ADX geometry (lines, directional +DI/-DI shaded cloud,
 // reference levels, and visible slice for synced crosshair readout).
-function buildDmiPaneGeometry({ top, height, start, end, padL, bw, gap, dmiSeries, adxAnalysis }) {
+function buildDmiPaneGeometry({ top, height, start, end, padL, chartRight, bw, gap, dmiSeries, adxAnalysis, dmiSetups }) {
   if (!dmiSeries) return null;
   const pdi = dmiSeries.plusDi.slice(start, end);
   const mdi = dmiSeries.minusDi.slice(start, end);
@@ -151,6 +151,52 @@ function buildDmiPaneGeometry({ top, height, start, end, padL, bw, gap, dmiSerie
   const prevAdx = lastIdx > 0 ? adx[lastIdx - 1] : null;
   const lastAdxVal = lastIdx >= 0 ? adx[lastIdx] : null;
 
+  // Project visible ADXpress ("XP") and ADXtender ("XT") setup markers with horizontal collision guard
+  const setupByVisIdx = {};
+  const visibleRaw = [];
+  if (Array.isArray(dmiSetups) && dmiSetups.length) {
+    for (const s of dmiSetups) {
+      if (s.index < start || s.index >= end) continue;
+      const visIdx = s.index - start;
+      const adxVal = adx[visIdx];
+      if (adxVal == null) continue;
+      const x = xAt(visIdx);
+      const adxY = yAt(adxVal);
+      const pillW = s.shortTag.length > 2 ? 22 : 18;
+      const pillH = 11;
+      const preferAbove = adxY - innerTop >= 18;
+      const pillCenterY = preferAbove
+        ? Math.max(innerTop + pillH / 2 + 1, adxY - 12)
+        : Math.min(top + height - pillH / 2 - 2, adxY + 12);
+      const maxX = (chartRight ?? (padL + len * (bw + gap))) - pillW / 2 - 2;
+      const pillX = Math.max(padL + pillW / 2 + 2, Math.min(maxX, x));
+      const marker = {
+        ...s,
+        visIdx,
+        x,
+        adxY,
+        pillX,
+        pillY: pillCenterY,
+        pillW,
+        pillH,
+        color: s.type === "ADXpress" ? "#22c55e" : "#38bdf8",
+      };
+      setupByVisIdx[visIdx] = marker;
+      visibleRaw.push(marker);
+    }
+  }
+  // Keep right-to-left (most recent setups win when zoomed way out) with 24px spacing
+  const setupMarkers = [];
+  let lastKeptX = Infinity;
+  for (let i = visibleRaw.length - 1; i >= 0; i--) {
+    const m = visibleRaw[i];
+    if (lastKeptX - m.pillX >= 24) {
+      setupMarkers.push(m);
+      lastKeptX = m.pillX;
+    }
+  }
+  setupMarkers.reverse();
+
   return {
     top,
     height,
@@ -168,6 +214,8 @@ function buildDmiPaneGeometry({ top, height, start, end, padL, bw, gap, dmiSerie
     pdiVis: pdi,
     mdiVis: mdi,
     adxVis: adx,
+    setupMarkers,
+    setupByVisIdx,
     lastX: lastIdx >= 0 ? xAt(lastIdx) : null,
     lastAdxY: lastAdxVal != null ? yAt(lastAdxVal) : null,
     lastAdx: lastAdxVal,
@@ -322,8 +370,9 @@ export function DailyChartSVG({
       }
     }
 
-    // Dr. Charles Schaap Directional Movement (13, 8) + ADX
+    // Dr. Charles Schaap Directional Movement (13, 8) + ADX + historical setup markers (XP / XT)
     const dmiSeries = ohlc.length >= 25 ? computeDmiAdx(ohlc, 13, 8) : null;
+    const dmiSetups = dmiSeries && ohlc.length >= 30 ? detectDmiChartSetups(ohlc, dmiSeries) : [];
     // Detect daily spacing (~1–3.5 calendar days/bar) so Weekly/30m charts plot native DMI without resampling
     let adxAnalysis = null;
     if (ohlc.length >= 35 && ohlc[0]?.date && ohlc[ohlc.length - 1]?.date) {
@@ -352,6 +401,7 @@ export function DailyChartSVG({
       vcpScores,
       rsiVals,
       dmiSeries,
+      dmiSetups,
       adxAnalysis,
       totalBars: ohlc.length,
     };
@@ -1264,10 +1314,12 @@ export function DailyChartSVG({
           start,
           end,
           padL: pad.l,
+          chartRight,
           bw,
           gap,
           dmiSeries: precomputed.dmiSeries,
           adxAnalysis: !isIntraday ? precomputed.adxAnalysis : null,
+          dmiSetups: precomputed.dmiSetups,
         })
       : null;
 
@@ -1278,12 +1330,32 @@ export function DailyChartSVG({
           start,
           end,
           padL: pad.l,
+          chartRight,
           bw,
           gap,
           dmiSeries: precomputed.dmiSeries,
           adxAnalysis: !isIntraday ? precomputed.adxAnalysis : null,
+          dmiSetups: precomputed.dmiSetups,
         })
       : null;
+
+    // Matching subtle ▲ markers under the exact price candles when DMI is visible
+    const activeDmiPane = dmiBottomPane || dmiSubPane;
+    const dmiCandleMarkers = activeDmiPane?.setupMarkers?.length
+      ? activeDmiPane.setupMarkers.map((m) => {
+          const b = bars[m.visIdx];
+          if (!b) return null;
+          const yLow = Math.min(pad.t + priceH - 6, py(b.low) + 5);
+          return {
+            key: `dmicm_${m.index}`,
+            x: m.x,
+            y: yLow,
+            color: m.color,
+            coiled: m.status === "COILED",
+            summary: m.summary,
+          };
+        }).filter(Boolean)
+      : [];
 
     return {
       W, totalH, sepY, barCount: bars.length, totalBars: total, chartRight,
@@ -1305,7 +1377,7 @@ export function DailyChartSVG({
       pMin, pMax, pRange, py, effectiveLog, padT: pad.t, padL: pad.l, priceH, violMarker,
       volTop, volH, y60, y40, rsiPathD, lastRsiX, lastRsiY, lastRsi,
       rsiOverboughtPathD, rsiOversoldPathD, rvolPane, rvolSlice,
-      dmiSubPane, dmiBottomPane,
+      dmiSubPane, dmiBottomPane, dmiCandleMarkers,
     };
   }, [ohlc, precomputed, quarters, visibleCount, endIdx, containerW, containerH, benchMap, owned, CH_ARIA, isIntraday, logScale, pivot30, showCpr, showDmi, rvolAtTime, volSubTab, showRS, stock, guiraoResistance, patternResult]);
 
@@ -1391,13 +1463,24 @@ export function DailyChartSVG({
     const headerX = isDedicated ? 4 : (isIntraday ? 114 : 74);
     const headerY = isDedicated ? sepTop + 11 : chartData.sepY + 11;
     const adxSetup = pane.adxAnalysis;
-    const setupBadge = adxSetup?.primary === "ADXpress"
-      ? { label: "ADXpress", color: "#22c55e" }
-      : adxSetup?.primary === "ADXtender"
-        ? { label: "ADXtender", color: "#38bdf8" }
-        : null;
-    const mtfBadge = adxSetup?.mtfAligned ? "W→D" : null;
-    const badgeStr = [setupBadge?.label, mtfBadge].filter(Boolean).join(" · ");
+    const primaryType = adxSetup?.primary?.type || null;
+    const hoveredSetup = hi != null
+      ? (pane.setupByVisIdx?.[hi] || pane.setupByVisIdx?.[hi - 1] || pane.setupByVisIdx?.[hi + 1] || null)
+      : null;
+    const setupBadge = hoveredSetup
+      ? {
+          label: `${hoveredSetup.type} ${hoveredSetup.status}${hoveredSetup.stop ? ` · Stop $${hoveredSetup.stop}` : ""}${hoveredSetup.riskPct != null ? ` (-${hoveredSetup.riskPct}%)` : ""}`,
+          color: hoveredSetup.color,
+        }
+      : primaryType === "ADXpress"
+        ? { label: `ADXpress ${adxSetup.primary.status === "COILED" ? "COILED" : ""}`.trim(), color: "#22c55e" }
+        : primaryType === "ADXtender"
+          ? { label: `ADXtender ${adxSetup.primary.status === "COILED" ? "COILED" : ""}`.trim(), color: "#38bdf8" }
+          : null;
+    const mtfBadge = !hoveredSetup && adxSetup?.isFractal ? (adxSetup.fractalTag || "W→D") : null;
+    const badgeStr = hoveredSetup
+      ? setupBadge.label
+      : [setupBadge?.label, mtfBadge].filter(Boolean).join(" · ");
 
     return (
       <g key={isDedicated ? "dmi_bottom" : "dmi_sub"}>
@@ -1533,6 +1616,73 @@ export function DailyChartSVG({
           </text>
         )}
 
+        {/* Labeled ADXpress (XP) & ADXtender (XT) setup markers directly on the DMI(13,8) pane */}
+        {(pane.setupMarkers || []).map((m) => {
+          const isHovered = hoveredSetup && hoveredSetup.index === m.index;
+          const isCoiled = m.status === "COILED";
+          const stemY1 = m.pillY < m.adxY ? m.pillY + m.pillH / 2 : m.pillY - m.pillH / 2;
+          return (
+            <g key={`dmis_${m.index}`} style={{ cursor: "default" }}>
+              <title>{m.summary}</title>
+              <line
+                x1={m.x}
+                y1={pane.innerTop}
+                x2={m.x}
+                y2={pane.bottom - 2}
+                stroke={m.color}
+                strokeWidth={isHovered ? 0.9 : 0.6}
+                strokeDasharray="2,2"
+                opacity={isHovered ? 0.55 : 0.24}
+                pointerEvents="none"
+              />
+              <line
+                x1={m.x}
+                y1={m.adxY}
+                x2={m.pillX}
+                y2={stemY1}
+                stroke={m.color}
+                strokeWidth={0.9}
+                opacity={0.85}
+                pointerEvents="none"
+              />
+              <circle
+                cx={m.x}
+                cy={m.adxY}
+                r={isHovered ? 3.2 : 2.3}
+                fill={m.color}
+                stroke={CH_ARIA.bg}
+                strokeWidth={0.7}
+                pointerEvents="none"
+              />
+              <rect
+                x={m.pillX - m.pillW / 2}
+                y={m.pillY - m.pillH / 2}
+                width={m.pillW}
+                height={m.pillH}
+                rx={2.5}
+                fill={CH_ARIA.bg}
+                fillOpacity={0.94}
+                stroke={m.color}
+                strokeWidth={isHovered ? 1.25 : 0.85}
+                strokeDasharray={isCoiled ? "2,1.5" : undefined}
+              />
+              <text
+                x={m.pillX}
+                y={m.pillY + 2.6}
+                textAnchor="middle"
+                fontSize={7.1}
+                fontWeight={800}
+                fontFamily="ui-monospace,monospace"
+                fill={m.color}
+                style={{ userSelect: "none" }}
+                pointerEvents="none"
+              >
+                {m.shortTag}
+              </text>
+            </g>
+          );
+        })}
+
         {/* Hover-synced curve markers */}
         {hX != null && hMdiY != null && (
           <circle cx={hX} cy={hMdiY} r={2} fill="#f87171" stroke={CH_ARIA.bg} strokeWidth={0.6} pointerEvents="none" />
@@ -1575,8 +1725,8 @@ export function DailyChartSVG({
           </tspan>
         </text>
 
-        {/* Active ADXpress / ADXtender + W→D alignment tag on right */}
-        {badgeStr && (
+        {/* Active / hovered ADXpress / ADXtender callout or compact XP/XT legend on right */}
+        {badgeStr ? (
           <text
             x={chartRight - 6}
             y={headerY}
@@ -1590,7 +1740,22 @@ export function DailyChartSVG({
           >
             {badgeStr}
           </text>
-        )}
+        ) : (pane.setupMarkers?.length > 0 && (
+          <text
+            x={chartRight - 6}
+            y={headerY}
+            textAnchor="end"
+            fontSize={7.2}
+            fontFamily="ui-monospace,monospace"
+            style={{ userSelect: "none" }}
+            pointerEvents="none"
+          >
+            <tspan fill="#22c55e" fontWeight={800}>XP</tspan>
+            <tspan fill={CH_ARIA.textMuted}>{" ADXpress  "}</tspan>
+            <tspan fill="#38bdf8" fontWeight={800}>XT</tspan>
+            <tspan fill={CH_ARIA.textMuted}>{" ADXtender"}</tspan>
+          </text>
+        ))}
       </g>
     );
   };
@@ -1645,6 +1810,18 @@ export function DailyChartSVG({
           </>
         )}
         {chartData.candleElements}
+        {chartData.dmiCandleMarkers?.map((cm) => (
+          <polygon
+            key={cm.key}
+            points={`${cm.x},${cm.y - 2.5} ${cm.x - 3.2},${cm.y + 3} ${cm.x + 3.2},${cm.y + 3}`}
+            fill={cm.coiled ? "none" : cm.color}
+            stroke={cm.color}
+            strokeWidth={cm.coiled ? 1 : 0.6}
+            opacity={0.92}
+          >
+            <title>{cm.summary}</title>
+          </polygon>
+        ))}
         {chartData.orElements}
         {chartData.pivotElements}
         {chartData.guiraoPivotEl}
