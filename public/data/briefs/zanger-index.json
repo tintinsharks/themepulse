@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-08-1111.json",
+  "latest": "zanger-2026-12-08-1211.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-08-1211",
+      "file": "zanger-2026-12-08-1211.json",
+      "date": "2026-12-08",
+      "et": "2026-12-08 12:11 ET",
+      "phase": "midday",
+      "label": "2026-12-08 12:11 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: CRWD, FROG, SG · 34 BO (7 NEW) · ⚠️ 8 DMG | SPY +0.2% QQQ +0.5% — 12:11 ET",
+      "breakoutCount": 34,
+      "moverCount": 35,
+      "decision": "NO",
+      "score": 40
+    },
     {
       "id": "zanger-2026-12-08-1111",
       "file": "zanger-2026-12-08-1111.json",
@@ -195,19 +208,6 @@
       "moverCount": 18,
       "decision": "NO",
       "score": 41
-    },
-    {
-      "id": "zanger-2026-12-07-0911",
-      "file": "zanger-2026-12-07-0911.json",
-      "date": "2026-12-07",
-      "et": "2026-12-07 09:11 ET",
-      "phase": "premarket",
-      "label": "2026-12-07 09:11 ET · PRE-MARKET BRIEF",
-      "subject": "☀️ Pre-Market Brief: 37 BO | S&P -0.4% NQ -1.0% — 09:11 ET",
-      "breakoutCount": 37,
-      "moverCount": 39,
-      "decision": "NO",
-      "score": 37
     }
   ]
 }
