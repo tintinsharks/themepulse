@@ -1,15 +1,18 @@
 {
- "generated": "2026-12-07T02:46",
- "universe": 2966,
- "in_layer": 2438,
+ "generated": "2026-12-08T02:49",
+ "universe": 2963,
+ "in_layer": 2431,
  "layers": 161,
  "checks": [
   {
    "id": "dead_curated",
    "label": "Curated layer tickers missing from the universe",
-   "count": 0,
-   "items": [],
-   "status": "ok",
+   "count": 2,
+   "items": [
+    "Adtech:DV",
+    "Diagnostics:PSNL"
+   ],
+   "status": "warn",
    "note": "acquired / renamed / delisted, or a new listing not yet ingested"
   },
   {
@@ -41,7 +44,7 @@
   {
    "id": "untagged",
    "label": "Liquid (\u2265$25M/day) non-REITs with no theme tag",
-   "count": 13,
+   "count": 14,
    "items": [
     "SKHY",
     "CBRS",
@@ -50,12 +53,13 @@
     "SUNB",
     "MMED",
     "JCPB",
-    "FDXF",
     "JMUB",
-    "QNT",
+    "FDXF",
     "BSP",
+    "QNT",
+    "MBGL",
     "FRVO",
-    "MBGL"
+    "HTHT"
    ],
    "status": "warn",
    "note": ""
@@ -83,17 +87,23 @@
   },
   {
    "id": "stale_prices",
-   "label": "Liquid names whose price history is behind 2026-12-04",
-   "count": 6,
+   "label": "Liquid names whose price history is behind 2026-12-07",
+   "count": 12,
    "items": [
-    "DV",
+    "ADEA",
+    "AES",
+    "CSIQ",
+    "HUBB",
     "HZO",
+    "KDK",
     "LAC",
-    "PSNL",
+    "SHEL",
     "TECH",
-    "VAL"
+    "UA",
+    "VAL",
+    "WLY"
    ],
-   "status": "ok",
+   "status": "warn",
    "note": ""
   }
  ]
