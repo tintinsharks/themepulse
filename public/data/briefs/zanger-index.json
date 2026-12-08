@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-07-2336.json",
+  "latest": "zanger-2026-12-08-0817.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-08-0817",
+      "file": "zanger-2026-12-08-0817.json",
+      "date": "2026-12-08",
+      "et": "2026-12-08 08:17 ET",
+      "phase": "premarket",
+      "label": "2026-12-08 08:17 ET · PRE-MARKET BRIEF",
+      "subject": "☀️ Pre-Market Brief: 6 Gappers · 1 On Deck | S&P 0.0% NQ +0.6% — 08:17 ET",
+      "breakoutCount": 13,
+      "moverCount": 15,
+      "decision": "NO",
+      "score": 34
+    },
     {
       "id": "zanger-2026-12-07-2336",
       "file": "zanger-2026-12-07-2336.json",
@@ -191,19 +204,6 @@
       "phase": "midday",
       "label": "2026-12-05 00:47 ET · INTRADAY UPDATE",
       "subject": "🎯 Best Setups: CALY, CBRL, INTA · 37 BO · ⚠️ 8 DMG | SPY -1.5% QQQ -2.6% — 00:47 ET",
-      "breakoutCount": 37,
-      "moverCount": 39,
-      "decision": "NO",
-      "score": 38
-    },
-    {
-      "id": "zanger-2026-12-04-2344",
-      "file": "zanger-2026-12-04-2344.json",
-      "date": "2026-12-04",
-      "et": "2026-12-04 23:44 ET",
-      "phase": "midday",
-      "label": "2026-12-04 23:44 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: CALY, CBRL, INTA · 37 BO · ⚠️ 8 DMG | SPY -1.5% QQQ -2.6% — 23:44 ET",
       "breakoutCount": 37,
       "moverCount": 39,
       "decision": "NO",

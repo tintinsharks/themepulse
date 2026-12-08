@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-08T04:36:07.562Z",
-  "et": "2026-12-07 23:36 ET",
-  "date": "2026-12-07",
-  "phase": "midday",
-  "mode": "Live Intraday (658 quotes from https://themepulse.vercel.app)",
+  "generatedAt": "2026-12-08T13:17:29.803Z",
+  "et": "2026-12-08 08:17 ET",
+  "date": "2026-12-08",
+  "phase": "premarket",
+  "mode": "Live Intraday (656 quotes from https://themepulse.vercel.app)",
   "pipelineDate": "2026-12-08",
   "links": {
     "pullback": "https://themepulse.vercel.app/?view=brief&preset=pullback",
@@ -66,7 +66,7 @@
           "tags": [
             "8W"
           ],
-          "topHeadline": null
+          "topHeadline": "Appian to Present in Upcoming Investor Conferences"
         },
         {
           "ticker": "ZETA",
@@ -91,7 +91,7 @@
             "8W",
             "PP2"
           ],
-          "topHeadline": null
+          "topHeadline": "Zeta Global to Acquire Tealium, Strengthening Its Intelligent AI Infrastructure and Advancing Enterprise Data Sovereignty for the Agentic Era"
         },
         {
           "ticker": "RGR",
@@ -248,7 +248,7 @@
           "tags": [
             "PP2"
           ],
-          "topHeadline": "Cheniere Energy and Roivant Sciences Set to Join S&P 500; Others to Join S&P MidCap 400 and S&P SmallCap 600"
+          "topHeadline": "Magnite To Acquire Yospace, Expanding Its Connected TV Advertising Technology Capabilities"
         },
         {
           "ticker": "NXST",
@@ -327,7 +327,7 @@
             "2DT",
             "PP2"
           ],
-          "topHeadline": null
+          "topHeadline": "Bull of the Day: Unity Software (U)"
         },
         {
           "ticker": "SONO",
@@ -352,7 +352,7 @@
             "8W",
             "PP3"
           ],
-          "topHeadline": "Sonos Announces Participation in Upcoming Conferences"
+          "topHeadline": null
         },
         {
           "ticker": "TPC",
@@ -374,7 +374,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "tags": [],
-          "topHeadline": "Lunda Construction Awarded $48.5 Million Bridge and Highway Construction Package for the I-494: Airport to Highway 169 Project 2"
+          "topHeadline": null
         },
         {
           "ticker": "PRCH",
@@ -505,7 +505,7 @@
             "2DT",
             "PP3"
           ],
-          "topHeadline": null
+          "topHeadline": "Ibotta to Participate in Upcoming Investor Conferences"
         },
         {
           "ticker": "COTY",
@@ -580,7 +580,7 @@
             "2DT",
             "PP2"
           ],
-          "topHeadline": "Stagwell (STGW) Vice Chairman David Sable Inducted into the AAF Advertising Hall of Fame"
+          "topHeadline": null
         },
         {
           "ticker": "AMC",
@@ -630,266 +630,10 @@
             "2DT",
             "8W"
           ],
-          "topHeadline": null
+          "topHeadline": "Life Time prices $407M public offering of 8.5M shares [12/8/2026 3:52 AM]"
         }
       ]
     }
   },
-  "goTo": {
-    "totalMatched": 72,
-    "gradeCounts": {
-      "A+": 1,
-      "A": 2,
-      "B": 5,
-      "C": 64
-    },
-    "url": "https://themepulse.vercel.app/?view=brief&preset=goto",
-    "quickCopy": "MGNI,NXST,INSW,STGW,GDYN,SONO,U,TPC,PRCH,COKE",
-    "topClusters": [
-      {
-        "theme": "Internet",
-        "count": 6,
-        "aPlusACount": 2,
-        "avgChg": 1.51,
-        "why": "Concentrated in Adtech (2) & Gaming (2) · Leading rotation (rank 93) · 1 breakout, avg +1.5%, 6 w/ multi-day PP accumulation."
-      },
-      {
-        "theme": "Software",
-        "count": 20,
-        "aPlusACount": 0,
-        "avgChg": -1.42,
-        "why": "Concentrated in Application Software (5) & IT Services (5) · Leading rotation (rank 92) · avg -1.4%, 10 w/ multi-day PP accumulation · News drivers: contract / product catalysts."
-      },
-      {
-        "theme": "Consumer",
-        "count": 23,
-        "aPlusACount": 0,
-        "avgChg": -1.55,
-        "why": "Concentrated in Restaurants + QSR (6) & Luxury + Apparel (4) · Leading rotation (rank 89) · avg -1.6%, 16 w/ multi-day PP accumulation."
-      },
-      {
-        "theme": "Cyber",
-        "count": 4,
-        "aPlusACount": 0,
-        "avgChg": -6.27,
-        "why": "Concentrated in Platform + Endpoint (3) & Threat Operations (1) · Leading rotation (rank 100) · avg -6.3%, 4/4 EMA-stacked · News drivers: AI / cloud / security demand."
-      },
-      {
-        "theme": "Infra Build",
-        "count": 6,
-        "aPlusACount": 0,
-        "avgChg": -1.45,
-        "why": "Concentrated in E&C / Heavy Civil (2) & Construction (1) · avg -1.4%, 3 w/ multi-day PP accumulation · News drivers: AI / cloud / security demand, contract / product catalysts."
-      }
-    ],
-    "topPicks": [
-      {
-        "ticker": "MGNI",
-        "grade": "A+",
-        "aPlusScore": 88,
-        "thrust": 3.1,
-        "rs": 96,
-        "eps": 94,
-        "chg": 4.81635,
-        "fromOpen": 2.40352064996614,
-        "zvr": 2.76,
-        "cr": 54,
-        "adr": 4.3,
-        "off52": -1.9,
-        "theme": "Internet",
-        "layer": "Adtech",
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "topHeadline": "Cheniere Energy and Roivant Sciences Set to Join S&P 500; Others to Join S&P MidCap 400 and S&P SmallCap 600"
-      },
-      {
-        "ticker": "NXST",
-        "grade": "A",
-        "aPlusScore": 78,
-        "thrust": 1.6,
-        "rs": 87,
-        "eps": 38,
-        "chg": 4.10539,
-        "fromOpen": 1.6630411900919295,
-        "zvr": 1.36,
-        "cr": 73,
-        "adr": 3.6,
-        "off52": -14.5,
-        "theme": "Internet",
-        "layer": "Streaming / Media",
-        "breakoutTypes": [
-          "SB4%",
-          "SB$",
-          "QMAG"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "topHeadline": null
-      },
-      {
-        "ticker": "INSW",
-        "grade": "A",
-        "aPlusScore": 69,
-        "thrust": 1.1,
-        "rs": 95,
-        "eps": 95,
-        "chg": 2.69376,
-        "fromOpen": 1.5420560747663625,
-        "zvr": 1.54,
-        "cr": 66,
-        "adr": 3.8,
-        "off52": -14,
-        "theme": "Shipping",
-        "layer": "Tankers",
-        "breakoutTypes": [
-          "SB$",
-          "QMAG"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "topHeadline": null
-      },
-      {
-        "ticker": "STGW",
-        "grade": "B",
-        "aPlusScore": 60,
-        "thrust": 0,
-        "rs": 95,
-        "eps": 31,
-        "chg": 0.17452,
-        "fromOpen": -0.04353504571178446,
-        "zvr": 0.76,
-        "cr": 80,
-        "adr": 4.6,
-        "off52": -6.4,
-        "theme": "Internet",
-        "layer": "Adtech",
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "topHeadline": "Stagwell (STGW) Vice Chairman David Sable Inducted into the AAF Advertising Hall of Fame"
-      },
-      {
-        "ticker": "GDYN",
-        "grade": "B",
-        "aPlusScore": 58,
-        "thrust": 0.1,
-        "rs": 97,
-        "eps": 43,
-        "chg": 0.54054,
-        "fromOpen": 0.16829350387075337,
-        "zvr": 0.63,
-        "cr": 45,
-        "adr": 4.8,
-        "off52": -2.5,
-        "theme": "Software",
-        "layer": "IT Services",
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "topHeadline": "Grid Dynamics Awarded a 2026 AWS Partner Award"
-      },
-      {
-        "ticker": "SONO",
-        "grade": "B",
-        "aPlusScore": 54,
-        "thrust": 0.6,
-        "rs": 85,
-        "eps": 2,
-        "chg": 2.86641,
-        "fromOpen": 2.977801840822969,
-        "zvr": 1.03,
-        "cr": 66,
-        "adr": 5.1,
-        "off52": -4,
-        "theme": "Consumer",
-        "layer": "Retail",
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "topHeadline": "Sonos Announces Participation in Upcoming Conferences"
-      },
-      {
-        "ticker": "U",
-        "grade": "B",
-        "aPlusScore": 54,
-        "thrust": 0.1,
-        "rs": 89,
-        "eps": 17,
-        "chg": 0.85966,
-        "fromOpen": 1.6522264759218253,
-        "zvr": 0.71,
-        "cr": 88,
-        "adr": 5.7,
-        "off52": -7,
-        "theme": "Internet",
-        "layer": "Gaming",
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "topHeadline": null
-      },
-      {
-        "ticker": "TPC",
-        "grade": "B",
-        "aPlusScore": 51,
-        "thrust": 0.2,
-        "rs": 91,
-        "eps": 71,
-        "chg": 0.82468,
-        "fromOpen": 2.5155279503105588,
-        "zvr": 0.86,
-        "cr": 98,
-        "adr": 4.4,
-        "off52": -3.2,
-        "theme": "Infra Build",
-        "layer": "E&C / Heavy Civil",
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "topHeadline": "Lunda Construction Awarded $48.5 Million Bridge and Highway Construction Package for the I-494: Airport to Highway 169 Project 2"
-      },
-      {
-        "ticker": "PRCH",
-        "grade": "C",
-        "aPlusScore": 48,
-        "thrust": 0,
-        "rs": 97,
-        "eps": 25,
-        "chg": 0,
-        "fromOpen": 0.8833100883310019,
-        "zvr": 0.68,
-        "cr": 42,
-        "adr": 5,
-        "off52": -4.2,
-        "theme": "Software",
-        "layer": "Application Software",
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "topHeadline": null
-      },
-      {
-        "ticker": "COKE",
-        "grade": "C",
-        "aPlusScore": 39,
-        "thrust": 0,
-        "rs": 84,
-        "eps": 66,
-        "chg": 0.29791,
-        "fromOpen": -1.2093188689311751,
-        "zvr": 0.67,
-        "cr": 55,
-        "adr": 4,
-        "off52": -1.2,
-        "theme": "Consumer",
-        "layer": "Food + Beverages",
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "topHeadline": "Coca-Cola Consolidated Appoints Josh Dorminy to Board of Directors"
-      }
-    ]
-  }
+  "goTo": null
 }
