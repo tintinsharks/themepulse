@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-08-1011.json",
+  "latest": "zanger-2026-12-08-1111.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-08-1111",
+      "file": "zanger-2026-12-08-1111.json",
+      "date": "2026-12-08",
+      "et": "2026-12-08 11:11 ET",
+      "phase": "midday",
+      "label": "2026-12-08 11:11 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: CRWD, FROG, APPN · 24 BO (11 NEW) · ⚠️ 8 DMG | SPY -0.1% QQQ +0.1% — 11:11 ET",
+      "breakoutCount": 24,
+      "moverCount": 27,
+      "decision": "NO",
+      "score": 32
+    },
     {
       "id": "zanger-2026-12-08-1011",
       "file": "zanger-2026-12-08-1011.json",
@@ -191,19 +204,6 @@
       "phase": "premarket",
       "label": "2026-12-07 09:11 ET · PRE-MARKET BRIEF",
       "subject": "☀️ Pre-Market Brief: 37 BO | S&P -0.4% NQ -1.0% — 09:11 ET",
-      "breakoutCount": 37,
-      "moverCount": 39,
-      "decision": "NO",
-      "score": 37
-    },
-    {
-      "id": "zanger-2026-12-06-2147",
-      "file": "zanger-2026-12-06-2147.json",
-      "date": "2026-12-06",
-      "et": "2026-12-06 21:47 ET",
-      "phase": "midday",
-      "label": "2026-12-06 21:47 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: CALY, CBRL, INTA · 37 BO · ⚠️ 8 DMG | SPY -1.5% QQQ -2.6% — 21:47 ET",
       "breakoutCount": 37,
       "moverCount": 39,
       "decision": "NO",
