@@ -66,6 +66,12 @@ import {
   buildAtrAlphaUniverse,
 } from "./atrStrengthMath.js";
 import AtrAlphaScannerView from "./AtrAlphaScannerView.jsx";
+import {
+  ADX_MODES,
+  buildAdxcellenceUniverse,
+} from "./adxcellenceMath.js";
+import AdxcellenceScannerView from "./AdxcellenceScannerView.jsx";
+import { ohlcStore } from "../ohlcStore.js";
 
 // ── Scanner: Elite RS + 30m Pivot + EP/BGU + preset momentum & Stockbee scans
 const PIVOT30_SCAN = "pivot30";
@@ -110,7 +116,12 @@ const ATR_ACCENT = "#14b8a6";
 const VALID_ATR_MODES = new Set(ATR_SCAN_MODES.map(([k]) => k));
 const ATR_MODE_NOTES = Object.fromEntries(ATR_SCAN_MODES.map(([k, , tip]) => [k, tip]));
 
-const VALID_SCANS = new Set([...ALL_SCANS.map(([k]) => k), PIVOT30_SCAN, EP_SCAN, INST13F_SCAN, ONEIL_SCAN, CONFLUENCE_SCAN, ATR_SCAN]);
+const ADX_SCAN = "adxcellence";
+const ADX_ACCENT = "#f59e0b";
+const VALID_ADX_MODES = new Set(ADX_MODES.map(([k]) => k));
+const ADX_MODE_NOTES = Object.fromEntries(ADX_MODES.map(([k, , tip]) => [k, tip]));
+
+const VALID_SCANS = new Set([...ALL_SCANS.map(([k]) => k), PIVOT30_SCAN, EP_SCAN, INST13F_SCAN, ONEIL_SCAN, CONFLUENCE_SCAN, ATR_SCAN, ADX_SCAN]);
 const ELITE_IDS = new Set(ELITE_RS_SCANS.map(([k]) => k));
 
 function normTicker(x) {
@@ -119,7 +130,7 @@ function normTicker(x) {
 }
 
 function defaultSortFor(k) {
-  if (k === PIVOT30_SCAN || k === EP_SCAN || k === ONEIL_SCAN || k === CONFLUENCE_SCAN) return { k: "score", d: -1 };
+  if (k === PIVOT30_SCAN || k === EP_SCAN || k === ONEIL_SCAN || k === CONFLUENCE_SCAN || k === ADX_SCAN) return { k: "score", d: -1 };
   if (k === ATR_SCAN) return { k: "rs", d: -1 };
   if (k === INST13F_SCAN) return { k: "netPct", d: -1 };
   if (k === "s20") return { k: "ago", d: 1 };
@@ -343,6 +354,22 @@ function ScannerPanel({
           : { k: "atrAboveLow", d: -1 }
     );
   };
+
+  // ADXcellence (Dr. Charles Schaap ADXpress + ADXtender + W->D Fractal) tab state
+  const [adxMode, setAdxMode] = useState(() => {
+    try {
+      const saved = localStorage.getItem("tp-adx-mode");
+      if (VALID_ADX_MODES.has(saved)) return saved;
+    } catch { /* ignore */ }
+    return "all";
+  });
+  const switchAdxMode = (nextMode) => {
+    setAdxMode(nextMode);
+    try { localStorage.setItem("tp-adx-mode", nextMode); } catch { /* ignore */ }
+    setSort({ k: "score", d: -1 });
+  };
+  const [adxOhlcMap, setAdxOhlcMap] = useState(() => new Map());
+  const [adxHydrating, setAdxHydrating] = useState(false);
 
   // Power filters (inside existing filter strip — zero extra rows)
   const [searchQuery, setSearchQuery] = useState("");
@@ -751,6 +778,51 @@ function ScannerPanel({
     [stockMap, layers, tickerLayer, atrLb]
   );
 
+  const adxPre = useMemo(
+    () =>
+      buildAdxcellenceUniverse({
+        stockMap,
+        layers,
+        tickerLayer,
+        ohlcMap: adxOhlcMap,
+      }),
+    [stockMap, layers, tickerLayer, adxOhlcMap]
+  );
+
+  const adxHydrateKey = useMemo(() => (adxPre.hydrateTickers || []).join(","), [adxPre.hydrateTickers]);
+
+  // Stream exact daily OHLC bars for ADXcellence candidates ONLY when the tab is active
+  // (cached via ohlcStore LRU — zero overhead on other Scanner tabs).
+  useEffect(() => {
+    if (scan !== ADX_SCAN || !adxHydrateKey) return undefined;
+    const list = adxHydrateKey.split(",").filter(Boolean);
+    if (!list.length) return undefined;
+    let alive = true;
+    const ctrl = new AbortController();
+    setAdxHydrating(true);
+    ohlcStore
+      .fetchBatch(list, "1d", {
+        chunkSize: 24,
+        concurrency: 2,
+        signal: ctrl.signal,
+        onChunk: (chunkMap) => {
+          if (!alive || !chunkMap?.size) return;
+          setAdxOhlcMap((prev) => {
+            const next = new Map(prev);
+            for (const [k, v] of chunkMap.entries()) next.set(k, v);
+            return next;
+          });
+        },
+      })
+      .finally(() => {
+        if (alive) setAdxHydrating(false);
+      });
+    return () => {
+      alive = false;
+      ctrl.abort();
+    };
+  }, [scan, adxHydrateKey]);
+
   const live = useMemo(() => {
     if (scan === PIVOT30_SCAN) return pivotCandidates;
     if (scan === EP_SCAN) return epCandidates;
@@ -758,6 +830,7 @@ function ScannerPanel({
     if (scan === ONEIL_SCAN) return (oneilPre[oneilMode]?.rows || []).slice(0, 80).map((r) => r.t);
     if (scan === CONFLUENCE_SCAN) return confluencePre.rows.slice(0, 80).map((r) => r.t);
     if (scan === ATR_SCAN) return (atrPre[atrMode] || atrPre.bluedot || []).slice(0, 80).map((r) => r.t);
+    if (scan === ADX_SCAN) return (adxPre[adxMode] || adxPre.all || []).slice(0, 80).map((r) => r.t);
     const set = new Set();
     for (const [t, h] of Object.entries(pre)) {
       if (h[scan]) { set.add(t); continue; }
@@ -783,7 +856,7 @@ function ScannerPanel({
       ) set.add(t);
     }
     return [...set];
-  }, [pre, scan, stockMap, pivotCandidates, epCandidates, inst13f.rows, oneilPre, oneilMode, confluencePre.rows, atrPre, atrMode]);
+  }, [pre, scan, stockMap, pivotCandidates, epCandidates, inst13f.rows, oneilPre, oneilMode, confluencePre.rows, atrPre, atrMode, adxPre, adxMode]);
 
   const { quotes, at } = useScanQuotes(live, true);
 
@@ -802,7 +875,7 @@ function ScannerPanel({
   }, [pre, quotes, stockMap, profiles, passesFilters]);
 
   const rows = useMemo(() => {
-    if (scan === PIVOT30_SCAN || scan === EP_SCAN || scan === INST13F_SCAN || scan === ONEIL_SCAN || scan === CONFLUENCE_SCAN || scan === ATR_SCAN) return [];
+    if (scan === PIVOT30_SCAN || scan === EP_SCAN || scan === INST13F_SCAN || scan === ONEIL_SCAN || scan === CONFLUENCE_SCAN || scan === ATR_SCAN || scan === ADX_SCAN) return [];
     const out = [];
     Object.values(stockMap || {}).forEach((s) => {
       if (!passesFilters(s)) return;
@@ -1295,6 +1368,55 @@ function ScannerPanel({
     };
   }, [atrLive, stockMap, passesFilters]);
 
+  const adxLive = useMemo(() => {
+    if (scan !== ADX_SCAN) return adxPre;
+    if (!quotes || quotes.size === 0) return adxPre;
+    return buildAdxcellenceUniverse({
+      stockMap,
+      layers,
+      tickerLayer,
+      quotes,
+      ohlcMap: adxOhlcMap,
+    });
+  }, [scan, adxPre, quotes, stockMap, layers, tickerLayer, adxOhlcMap]);
+
+  const adxDisplayRows = useMemo(() => {
+    if (scan !== ADX_SCAN) return [];
+    const base = adxLive[adxMode] || adxLive.all || [];
+    const out = [];
+    for (const r of base) {
+      const s = r.stock || stockMap?.[r.t];
+      if (!passesFilters(s)) continue;
+      if (!matchesSearchAndLayer(r.t, `${r.theme} ${r.layer}`)) continue;
+      out.push(r);
+    }
+    const { k, d } = sort;
+    out.sort((a, b) => {
+      if (k === "t" || k === "layer" || k === "theme") {
+        return String(a[k] || "").localeCompare(String(b[k] || "")) * d || b.score - a.score || a.t.localeCompare(b.t);
+      }
+      const x = a[k];
+      const y = b[k];
+      if (x == null && y == null) return b.score - a.score || a.t.localeCompare(b.t);
+      if (x == null) return 1;
+      if (y == null) return -1;
+      return (x - y) * d || b.score - a.score || (b.rs ?? 0) - (a.rs ?? 0) || a.t.localeCompare(b.t);
+    });
+    return out;
+  }, [scan, adxLive, adxMode, stockMap, passesFilters, matchesSearchAndLayer, sort]);
+
+  const adxCounts = useMemo(() => {
+    const cnt = (arr) => (arr || []).filter((r) => passesFilters(r.stock || stockMap?.[r.t])).length;
+    const allF = (adxLive.all || []).filter((r) => passesFilters(r.stock || stockMap?.[r.t]));
+    return {
+      all: allF.length,
+      adxpress: cnt(adxLive.adxpress),
+      adxtender: cnt(adxLive.adxtender),
+      fractal: cnt(adxLive.fractal),
+      verified: allF.filter((r) => r.source === "ohlc").length,
+    };
+  }, [adxLive, stockMap, passesFilters]);
+
   const copyTickers = useMemo(
     () => (
       scan === PIVOT30_SCAN
@@ -1309,13 +1431,15 @@ function ScannerPanel({
                 ? confluenceDisplayRows
                 : scan === ATR_SCAN
                   ? atrDisplayRows
-                  : rows
+                  : scan === ADX_SCAN
+                    ? adxDisplayRows
+                    : rows
     ).map((r) => r.t),
-    [scan, pivotDisplayRows, epDisplayRows, instDisplayRows, oneilDisplayRows, confluenceDisplayRows, atrDisplayRows, rows]
+    [scan, pivotDisplayRows, epDisplayRows, instDisplayRows, oneilDisplayRows, confluenceDisplayRows, atrDisplayRows, adxDisplayRows, rows]
   );
 
   const exportCsv = useCallback(() => {
-    const src = scan === PIVOT30_SCAN ? pivotDisplayRows : scan === EP_SCAN ? epDisplayRows : [];
+    const src = scan === PIVOT30_SCAN ? pivotDisplayRows : scan === EP_SCAN ? epDisplayRows : scan === ADX_SCAN ? adxDisplayRows : [];
     if (!src.length) return;
     const lines = ["Ticker,Setup,Entry/Trigger,Stop,Risk%"];
     for (const r of src) {
@@ -1326,6 +1450,9 @@ function ScannerPanel({
       if (scan === PIVOT30_SCAN) {
         setup = r.badge || r.state || "";
         entryVal = r.entry ?? null;
+      } else if (scan === ADX_SCAN) {
+        setup = `${r.type} ${r.status}${r.fractalTag ? ` (${r.fractalTag})` : ""}`;
+        entryVal = r.trigger ?? null;
       } else if (epMode === "live") {
         setup = [r.kind, r.status].filter(Boolean).join(" ");
         entryVal = r.px ?? null;
@@ -1361,7 +1488,7 @@ function ScannerPanel({
     setCsvCopied(true);
     if (csvTimerRef.current) clearTimeout(csvTimerRef.current);
     csvTimerRef.current = setTimeout(() => setCsvCopied(false), 1800);
-  }, [scan, epMode, pivotDisplayRows, epDisplayRows]);
+  }, [scan, epMode, pivotDisplayRows, epDisplayRows, adxDisplayRows]);
 
   const col = (k, label, title, align = "right") => (
     <th
@@ -1455,7 +1582,7 @@ function ScannerPanel({
       }
       right={
         <div style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-          {(scan === PIVOT30_SCAN || scan === EP_SCAN) && (
+          {(scan === PIVOT30_SCAN || scan === EP_SCAN || scan === ADX_SCAN) && (
             <button
               type="button"
               onClick={exportCsv}
@@ -1659,6 +1786,30 @@ function ScannerPanel({
             {atrCounts.bluedot}
           </span>
         </button>
+        <button
+          key={ADX_SCAN}
+          type="button"
+          onClick={() => pick(ADX_SCAN)}
+          title="Dr. Charles Schaap ADXcellence Studio: ADXpress (early momentum emergence) & ADXtender (20 EMA continuation) with exact Wilder DMI(13,8) + Weekly→Daily fractal alignment"
+          style={{
+            background: scan === ADX_SCAN ? `${ADX_ACCENT}20` : "transparent",
+            border: `1px solid ${scan === ADX_SCAN ? ADX_ACCENT : A.border}`,
+            color: scan === ADX_SCAN ? ADX_ACCENT : A.textDim,
+            borderRadius: 14,
+            padding: "3px 10px",
+            fontSize: 11,
+            fontWeight: scan === ADX_SCAN ? 700 : 600,
+            cursor: "pointer",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 5,
+          }}
+        >
+          <span>📈 ADXcellence</span>
+          <span style={{ color: scan === ADX_SCAN ? ADX_ACCENT : A.textMuted, fontFamily: MONO, fontSize: 10.5, fontWeight: 500 }}>
+            {adxCounts.all}
+          </span>
+        </button>
       </div>
 
       {/* Row 2: Classic Momentum & Stockbee Scans */}
@@ -1700,7 +1851,9 @@ function ScannerPanel({
                     ? `Confluence · ${CONFLUENCE_MODE_NOTES[confluenceMode] || "Theme Tail-Wind × Breakout & Setup Engine"}`
                     : scan === ATR_SCAN
                       ? `ATR Alpha (${atrLb.toUpperCase()} Low) · ${ATR_MODE_NOTES[atrMode] || "Volatility-Normalized Group Leadership"}`
-                      : SCAN_NOTES[scan]}
+                      : scan === ADX_SCAN
+                        ? `ADXcellence DMI(13,8) · ${ADX_MODE_NOTES[adxMode] || "Dr. Charles Schaap ADXpress & ADXtender"}`
+                        : SCAN_NOTES[scan]}
           {" "}· <span style={{ color: "#fbbf24" }}>●</span> Elite RS (≥95)
           {" "}· <span style={{ color: A.blue || "#3b82f6" }}>●</span> RS line new 52w high before price
         </div>
@@ -2704,6 +2857,25 @@ function ScannerPanel({
           onLayer={onLayer}
           stockMap={stockMap}
           quotes={quotes}
+          wlSet={wlSet}
+          onToggleWatch={toggleWatchlist}
+        />
+      ) : scan === ADX_SCAN ? (
+        <AdxcellenceScannerView
+          A={A}
+          mode={adxMode}
+          onMode={switchAdxMode}
+          counts={adxCounts}
+          rows={adxDisplayRows}
+          sort={sort}
+          onSort={(k) => setSort((p) => ({ k, d: p.k === k ? -p.d : (k === "t" || k === "layer" || k === "theme" || k === "riskPct" ? 1 : -1) }))}
+          hydrating={adxHydrating}
+          hydratedCount={adxOhlcMap.size}
+          hydrateTotal={adxOhlcMap.size + (adxPre.hydrateTickers?.length || 0)}
+          chartTicker={chartTicker}
+          onTicker={onTicker}
+          onLayer={onLayer}
+          stockMap={stockMap}
           wlSet={wlSet}
           onToggleWatch={toggleWatchlist}
         />

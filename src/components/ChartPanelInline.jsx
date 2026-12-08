@@ -28,6 +28,7 @@ import { extractOneilProfile, getCachedOneilIndex, resolveGroupScoreOpts } from 
 import { computeAtrFromBars, computeAtrFromStock } from "../lead/atrStrengthMath.js";
 import { ErrorBoundary } from "./ErrorBoundary.jsx";
 import { DailyChartSVG } from "./DailyChartSVG.jsx";
+import { DmiAdxSubPane } from "./DmiAdxSubPane.jsx";
 import { EarningsBox } from "./EarningsBox.jsx";
 import WhyScoredPopover from "../lead/WhyScoredPopover.jsx";
 import IndustryRankPopover from "../lead/IndustryRankPopover.jsx";
@@ -258,6 +259,16 @@ export function ChartPanelInline({
     setLogScale((prev) => {
       const next = !prev;
       try { localStorage.setItem("themepulse-chart-log", next ? "1" : "0"); } catch {}
+      return next;
+    });
+  }, []);
+  const [showDmi, setShowDmi] = useState(() => {
+    try { return localStorage.getItem("tp-chart-dmi") !== "0"; } catch { return true; }
+  });
+  const toggleShowDmi = useCallback(() => {
+    setShowDmi((prev) => {
+      const next = !prev;
+      try { localStorage.setItem("tp-chart-dmi", next ? "1" : "0"); } catch {}
       return next;
     });
   }, []);
@@ -1228,6 +1239,17 @@ export function ChartPanelInline({
         </ErrorBoundary>
       </div>
 
+      {/* Dr. Charles Schaap Directional Movement (13, 8) + ADX Sub-Pane */}
+      {showDmi && ohlcBars && ohlcBars.length >= 25 && (
+        <DmiAdxSubPane
+          bars={ohlcBars}
+          dailyBars={dailyBarsForMetrics}
+          visibleCount={tf === "D" ? (dailyLookback === "8m" ? 168 : 315) : tf === "W" ? 120 : 120}
+          A={ARIA}
+          height={96}
+        />
+      )}
+
       {/* Compact 1-Line Risk / Shares Calculator — first row directly below the chart */}
       <div
         style={{
@@ -1709,6 +1731,24 @@ export function ChartPanelInline({
               LOG
             </button>
           )}
+          <button
+            type="button"
+            onClick={toggleShowDmi}
+            title={showDmi ? "Hide Dr. Charles Schaap Directional Movement(13,8) + ADX sub-pane" : "Show Dr. Charles Schaap Directional Movement(13,8) + ADX sub-pane (ADXpress / ADXtender)"}
+            style={{
+              fontSize: 10,
+              fontFamily: MONO,
+              padding: "2px 6px",
+              borderRadius: 4,
+              cursor: "pointer",
+              background: showDmi ? "rgba(245,158,11,0.16)" : "transparent",
+              border: `1px solid ${showDmi ? "#f59e0b" : ARIA.border}`,
+              color: showDmi ? "#f59e0b" : ARIA.textMuted,
+              fontWeight: 700,
+            }}
+          >
+            DMI
+          </button>
           <button onClick={() => setShowTrade(prev => !prev)}
             style={{ fontSize: 10.5, padding: "2px 7px", borderRadius: 4, cursor: "pointer", background: showTrade ? "#0d9163" : "transparent", border: "1px solid #0d9163", color: showTrade ? "#fff" : "#0d9163", fontWeight: 600 }}>
             TRADE

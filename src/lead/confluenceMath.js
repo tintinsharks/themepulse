@@ -27,6 +27,7 @@ import {
 } from "./gotoAnalysis.js";
 import { resolveGroupScoreOpts } from "./oneilMath.js";
 import { buildAtrAlphaUniverse } from "./atrStrengthMath.js";
+import { evaluateAdxcellenceProxy } from "./adxcellenceMath.js";
 
 export const CONFLUENCE_MODES = [
   ["dual", "Dual Engine", "Both Theme/Layer Tail-Wind AND Breakout/Setup Engine firing simultaneously"],
@@ -380,6 +381,21 @@ export function buildConfluenceScan({
         pts: gradePts,
         tone: ap.grade === "A+" ? "green" : ap.grade === "A" ? "amber" : "cyan",
         tip: ap.tip || `A+ Setup Grade ${ap.grade} (${ap.score}/100)`,
+      });
+    }
+
+    const adxSetup = s ? evaluateAdxcellenceProxy(s) : null;
+    if (adxSetup) {
+      setupPts += 4;
+      signals.push({
+        id: adxSetup.type === "ADXpress" ? "ADXPRESS" : "ADXTENDER",
+        group: "setup",
+        label: adxSetup.type === "ADXpress" ? "🚀 ADXpress" : "🎯 ADXtender",
+        pts: 4,
+        tone: adxSetup.type === "ADXpress" ? "green" : "cyan",
+        tip: adxSetup.type === "ADXpress"
+          ? `Dr. Schaap ADXpress emergence: 20d high + tight pause near 5/10d SMA (est stop $${adxSetup.stop}, -${adxSetup.riskPct}%)`
+          : `Dr. Schaap ADXtender continuation: established trend pulling back near 20 EMA on light vol (est stop $${adxSetup.stop}, -${adxSetup.riskPct}%)`,
       });
     }
 

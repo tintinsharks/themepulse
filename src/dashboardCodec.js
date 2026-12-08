@@ -27,7 +27,6 @@ export const UNUSED_STOCK_KEYS = new Set([
   "rsl_vs_hi",
   "dist_200sma_atrx",
   "trend_base",
-  "ema8_pct",
   "ema_open",
   "cml_green",
   "cml_r2",
