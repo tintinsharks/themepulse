@@ -118,6 +118,8 @@ function sanitizePresetConfig(raw, fallback = DEFAULT_GOTO_PRESET) {
     only9M: Boolean(raw.only9M),
     onlyOrh: Boolean(raw.onlyOrh),
     only30m: Boolean(raw.only30m),
+    onlyRvolBull: Boolean(raw.onlyRvolBull),
+    onlyRvolBear: Boolean(raw.onlyRvolBear),
     onlyNear52w: raw.onlyNear52w == null ? fallback.onlyNear52w : Boolean(raw.onlyNear52w),
     onlyFresh: raw.onlyFresh == null ? fallback.onlyFresh : Boolean(raw.onlyFresh),
     onlyEmaStack: Boolean(raw.onlyEmaStack),
@@ -184,6 +186,8 @@ function matchesPreset(cur, target) {
     cur.only9M === Boolean(target.only9M) &&
     cur.onlyOrh === Boolean(target.onlyOrh) &&
     cur.only30m === Boolean(target.only30m) &&
+    cur.onlyRvolBull === Boolean(target.onlyRvolBull) &&
+    cur.onlyRvolBear === Boolean(target.onlyRvolBear) &&
     cur.onlyNear52w === Boolean(target.onlyNear52w) &&
     cur.onlyFresh === Boolean(target.onlyFresh) &&
     cur.onlyEmaStack === Boolean(target.onlyEmaStack) &&
@@ -312,6 +316,8 @@ export default function ZangerBriefSection({
   const [only9M, setOnly9M] = useState(() => loadGotoPreset().only9M); // secondary filter: day share volume >= 8.9M
   const [onlyOrh, setOnlyOrh] = useState(() => loadGotoPreset().onlyOrh); // secondary filter: 30m Opening Range High breakout
   const [only30m, setOnly30m] = useState(() => loadGotoPreset().only30m); // secondary filter: triggered 30-Minute Pivot
+  const [onlyRvolBull, setOnlyRvolBull] = useState(() => loadGotoPreset().onlyRvolBull); // secondary filter: 30m RVol@T high Cum %ile + green 2x-4x bars
+  const [onlyRvolBear, setOnlyRvolBear] = useState(() => loadGotoPreset().onlyRvolBear); // secondary filter: 30m RVol@T high Cum %ile + red 2x-4x bars
   const [onlyNear52w, setOnlyNear52w] = useState(() => {
     try {
       const saved = localStorage.getItem("tp-brief-near52w");
@@ -463,6 +469,8 @@ export default function ZangerBriefSection({
     setOnly9M(preset.only9M);
     setOnlyOrh(preset.onlyOrh);
     setOnly30m(preset.only30m);
+    setOnlyRvolBull(Boolean(preset.onlyRvolBull));
+    setOnlyRvolBear(Boolean(preset.onlyRvolBear));
     setOnlyNear52w(preset.onlyNear52w);
     setOnlyFresh(Boolean(preset.onlyFresh));
     setOnlyEmaStack(Boolean(preset.onlyEmaStack));
@@ -501,6 +509,8 @@ export default function ZangerBriefSection({
     only9M,
     onlyOrh,
     only30m,
+    onlyRvolBull,
+    onlyRvolBear,
     onlyNear52w,
     onlyFresh,
     onlyEmaStack,
@@ -564,6 +574,8 @@ export default function ZangerBriefSection({
     only9M,
     onlyOrh,
     only30m,
+    onlyRvolBull,
+    onlyRvolBear,
     onlyNear52w,
     onlyFresh,
     onlyEmaStack,
@@ -584,7 +596,7 @@ export default function ZangerBriefSection({
     epsOnly,
     cleanOnly,
   }), [
-    catTab, baseFilter, boFilter, only9M, onlyOrh, only30m, onlyNear52w,
+    catTab, baseFilter, boFilter, only9M, onlyOrh, only30m, onlyRvolBull, onlyRvolBear, onlyNear52w,
     onlyFresh, onlyEmaStack, onlyEarly, onlyPullback, only2dt, only8w, onlyVsSpy, onlyPp, onlyConfluence, minDollarVol,
     noHealth, themeFilter, excludedThemes, minAdr, minZvr, minRs, epsOnly, cleanOnly,
   ]);
@@ -946,10 +958,10 @@ export default function ZangerBriefSection({
     return new Set(uni.bluedot.map((r) => r.t));
   }, [stockMap, layers, tickerLayer]);
 
-  // On-demand 30m OHLC scan: only fetches 30m bars when ORH or 30m is explicitly toggled ON
+  // On-demand 30m OHLC scan: only fetches 30m bars when ORH, 30m, RVol↑, or RVol↓ is explicitly toggled ON
   // (up to 120 filtered stocks — 100% of the Go-To pool — with zero background fetch overhead).
   const pivot30Scan = useMemo(() => {
-    if (catTab === "ext" || (!onlyOrh && !only30m)) {
+    if (catTab === "ext" || (!onlyOrh && !only30m && !onlyRvolBull && !onlyRvolBear)) {
       return { key: "", total: 0, scanned: 0, cap: BARS30_ACTIVE_MAX };
     }
     const raw = liveComputed ? liveComputed.allScored : [...(snap?.zangerMovers || []), ...(snap?.onDeckRsl || [])];
@@ -997,10 +1009,55 @@ export default function ZangerBriefSection({
       return true;
     });
     const cap = BARS30_ACTIVE_MAX;
-    const picked = pool
-      .slice()
-      .sort((a, b) => (stockThrust(b.chg, b.zvr, b.adr) ?? -999) - (stockThrust(a.chg, a.zvr, a.adr) ?? -999) || (b.rs ?? 0) - (a.rs ?? 0))
-      .slice(0, cap);
+    const bullRank = (r) => {
+      const isGreen = (r.chg ?? 0) >= 0 ? 1 : 0;
+      const z = typeof r.zvr === "number" && Number.isFinite(r.zvr) ? r.zvr : 0;
+      const thr = stockThrust(r.chg, r.zvr, r.adr);
+      const posThr = thr != null && thr > 0 ? thr : 0;
+      return isGreen * 1000 + z * 25 + posThr * 10;
+    };
+    const bearRank = (r) => {
+      const isRed = (r.chg ?? 0) <= 0 ? 1 : 0;
+      const z = typeof r.zvr === "number" && Number.isFinite(r.zvr) ? r.zvr : 0;
+      const thr = stockThrust(r.chg, r.zvr, r.adr);
+      const negThr = thr != null && thr < 0 ? -thr : 0;
+      return isRed * 1000 + z * 25 + negThr * 10;
+    };
+    let picked;
+    if (onlyRvolBull && onlyRvolBear) {
+      const half = Math.floor(cap / 2);
+      const topBull = pool.slice().sort((a, b) => bullRank(b) - bullRank(a) || (b.rs ?? 0) - (a.rs ?? 0)).slice(0, half);
+      const topBear = pool.slice().sort((a, b) => bearRank(b) - bearRank(a) || (b.rs ?? 0) - (a.rs ?? 0)).slice(0, cap - half);
+      const seen = new Set();
+      picked = [];
+      for (const r of [...topBull, ...topBear]) {
+        if (!seen.has(r.ticker)) {
+          seen.add(r.ticker);
+          picked.push(r);
+        }
+      }
+      if (picked.length < cap) {
+        const rest = pool
+          .filter((r) => !seen.has(r.ticker))
+          .sort((a, b) => (b.zvr ?? 0) - (a.zvr ?? 0) || (b.rs ?? 0) - (a.rs ?? 0));
+        picked.push(...rest.slice(0, cap - picked.length));
+      }
+    } else if (onlyRvolBear && !onlyRvolBull) {
+      picked = pool
+        .slice()
+        .sort((a, b) => bearRank(b) - bearRank(a) || (b.rs ?? 0) - (a.rs ?? 0))
+        .slice(0, cap);
+    } else if (onlyRvolBull && !onlyRvolBear) {
+      picked = pool
+        .slice()
+        .sort((a, b) => bullRank(b) - bullRank(a) || (b.rs ?? 0) - (a.rs ?? 0))
+        .slice(0, cap);
+    } else {
+      picked = pool
+        .slice()
+        .sort((a, b) => (stockThrust(b.chg, b.zvr, b.adr) ?? -999) - (stockThrust(a.chg, a.zvr, a.adr) ?? -999) || (b.rs ?? 0) - (a.rs ?? 0))
+        .slice(0, cap);
+    }
     return {
       key: picked.map((r) => r.ticker).join(","),
       total: pool.length,
@@ -1027,6 +1084,8 @@ export default function ZangerBriefSection({
     minDollarVol,
     onlyOrh,
     only30m,
+    onlyRvolBull,
+    onlyRvolBear,
     minZvr,
     minRs,
     minAdr,
@@ -1470,6 +1529,37 @@ export default function ZangerBriefSection({
     return Boolean(q?.orh > 0 && px > q.orh && (q?.change ?? r?.chg ?? 0) > 0);
   };
   const isRow30m = (r) => pivot30ByTicker.get(r?.ticker)?.pivot?.state === "TRIGGERED";
+  const getRowRvolSurge = (r) => pivot30ByTicker.get(r?.ticker)?.rvolSurge || null;
+  const isRowRvolBull = (r) => {
+    const rs = getRowRvolSurge(r);
+    return Boolean(rs?.active && rs.direction === "bull");
+  };
+  const isRowRvolBear = (r) => {
+    const rs = getRowRvolSurge(r);
+    return Boolean(rs?.active && rs.direction === "bear");
+  };
+  const any30mFilter = onlyOrh || only30m || onlyRvolBull || onlyRvolBear;
+  const toggleRvolBull = () => {
+    setOnlyRvolBull((prev) => {
+      const next = !prev;
+      if (next) setMoverSort({ k: "rvolSurge", d: -1 });
+      return next;
+    });
+  };
+  const toggleRvolBear = () => {
+    setOnlyRvolBear((prev) => {
+      const next = !prev;
+      if (next) {
+        if (catTab === "bo" || catTab === "zanger") {
+          setCatTab("all");
+          setBoFilter(null);
+          try { localStorage.setItem("tp-brief-cat", "all"); } catch { /* ignore */ }
+        }
+        setMoverSort({ k: "rvolSurge", d: -1 });
+      }
+      return next;
+    });
+  };
   const isRowNear52w = (r) => typeof r?.off52 === "number" && Number.isFinite(r.off52) && r.off52 >= -15;
   const isRowFresh = (r) => {
     if (r?.isFresh != null) return Boolean(r.isFresh);
@@ -1528,6 +1618,8 @@ export default function ZangerBriefSection({
   const count9M = tabBaseRows.filter(isRow9M).length;
   const countOrh = syncFilteredRows.filter(isRowOrh).length;
   const count30m = syncFilteredRows.filter(isRow30m).length;
+  const countRvolBull = syncFilteredRows.filter(isRowRvolBull).length;
+  const countRvolBear = syncFilteredRows.filter(isRowRvolBear).length;
   const countNear52w = tabBaseRows.filter(isRowNear52w).length;
   const countFresh = tabBaseRows.filter(isRowFresh).length;
   const countEmaStack = tabBaseRows.filter(isRowEmaStack).length;
@@ -1542,6 +1634,12 @@ export default function ZangerBriefSection({
   const filteredNoTheme = syncFilteredNoTheme.filter((r) => {
     if (onlyOrh && !isRowOrh(r)) return false;
     if (only30m && !isRow30m(r)) return false;
+    if (onlyRvolBull && onlyRvolBear) {
+      if (!isRowRvolBull(r) && !isRowRvolBear(r)) return false;
+    } else {
+      if (onlyRvolBull && !isRowRvolBull(r)) return false;
+      if (onlyRvolBear && !isRowRvolBear(r)) return false;
+    }
     return true;
   });
 
@@ -1664,10 +1762,15 @@ export default function ZangerBriefSection({
         const t1Score = tier1ByTicker.get(r.ticker)?.confluenceScore ?? 0;
         return cScore > 0 || t1Score > 0 ? cScore * 10 + t1Score : -1;
       }
+      if (k === "rvolSurge") {
+        const rs = getRowRvolSurge(r);
+        return rs?.active ? rs.score : -1;
+      }
       if (k === "aplus") return aPlusByTicker.get(r.ticker)?.score ?? 0;
       if (k === "sig") {
         return (r.breakoutTypes?.length || 0) * 10
           + (isRow30m(r) ? 6 : 0)
+          + (isRowRvolBull(r) || isRowRvolBear(r) ? 5 : 0)
           + (isRowOrh(r) ? 3 : 0)
           + (getRowPpCount(r) >= 2 ? 2 : 0)
           + (r.isNew ? 5 : 0)
@@ -2769,6 +2872,20 @@ export default function ZangerBriefSection({
                 >
                   30m{(only30m || count30m > 0) && <> <span style={{ opacity: 0.75 }}>{count30m}</span></>}
                 </button>
+                <button
+                  onClick={toggleRvolBull}
+                  title="On-demand 30m RVol@T Bull Surge: high Cum %ile (≥80th) + green 2×–4× RVol bars · auto-opens 30m RVol@T chart"
+                  style={{ ...chipStyle(onlyRvolBull, "#22c55e"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  RVol↑{(onlyRvolBull || countRvolBull > 0) && <> <span style={{ opacity: 0.75 }}>{countRvolBull}</span></>}
+                </button>
+                <button
+                  onClick={toggleRvolBear}
+                  title="On-demand 30m RVol@T Bear Distribution: high Cum %ile (≥80th) + red 2×–4× RVol bars (switches to All Stocks if on Breakouts/All Movers) · auto-opens 30m RVol@T chart"
+                  style={{ ...chipStyle(onlyRvolBear, "#f87171"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  RVol↓{(onlyRvolBear || countRvolBear > 0) && <> <span style={{ opacity: 0.75 }}>{countRvolBear}</span></>}
+                </button>
                 {(isRedSpyTape || onlyVsSpy) && (
                   <button
                     onClick={() => setOnlyVsSpy((v) => !v)}
@@ -2784,9 +2901,9 @@ export default function ZangerBriefSection({
                   <span style={{ fontSize: 9.5, fontFamily: MONO, color: A.textMuted }}>
                     30m… ({pivot30Scan.scanned})
                   </span>
-                ) : (onlyOrh || only30m) && pivot30Scan.total > pivot30Scan.scanned ? (
+                ) : any30mFilter && pivot30Scan.total > pivot30Scan.scanned ? (
                   <span
-                    title={`Checked 30m intraday bars for the top ${pivot30Scan.scanned} of ${pivot30Scan.total} matching stocks (ranked by live Thrust). Narrow BASE, ADR, or Themes to scan 100%.`}
+                    title={`Checked 30m intraday bars for the top ${pivot30Scan.scanned} of ${pivot30Scan.total} matching stocks${onlyRvolBear && !onlyRvolBull ? " (ranked by red volume pace)" : onlyRvolBull && onlyRvolBear ? " (60 bull + 60 bear by volume pace)" : onlyRvolBull ? " (ranked by green volume pace)" : " (ranked by live Thrust)"}. Narrow BASE, ADR, or Themes to scan 100%.`}
                     style={{ fontSize: 9.5, fontFamily: MONO, color: A.textMuted }}
                   >
                     top {pivot30Scan.scanned}/{pivot30Scan.total} checked
@@ -2816,13 +2933,27 @@ export default function ZangerBriefSection({
                 >
                   30m{(only30m || count30m > 0) && <> <span style={{ opacity: 0.75 }}>{count30m}</span></>}
                 </button>
+                <button
+                  onClick={toggleRvolBull}
+                  title="On-demand 30m RVol@T Bull Surge: high Cum %ile (≥80th) + green 2×–4× RVol bars · auto-opens 30m RVol@T chart"
+                  style={{ ...chipStyle(onlyRvolBull, "#22c55e"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  RVol↑{(onlyRvolBull || countRvolBull > 0) && <> <span style={{ opacity: 0.75 }}>{countRvolBull}</span></>}
+                </button>
+                <button
+                  onClick={toggleRvolBear}
+                  title="On-demand 30m RVol@T Bear Distribution: high Cum %ile (≥80th) + red 2×–4× RVol bars · auto-opens 30m RVol@T chart"
+                  style={{ ...chipStyle(onlyRvolBear, "#f87171"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  RVol↓{(onlyRvolBear || countRvolBear > 0) && <> <span style={{ opacity: 0.75 }}>{countRvolBear}</span></>}
+                </button>
                 {bars30Loading ? (
                   <span style={{ fontSize: 9.5, fontFamily: MONO, color: A.textMuted }}>
                     30m… ({pivot30Scan.scanned})
                   </span>
-                ) : (onlyOrh || only30m) && pivot30Scan.total > pivot30Scan.scanned ? (
+                ) : any30mFilter && pivot30Scan.total > pivot30Scan.scanned ? (
                   <span
-                    title={`Checked 30m intraday bars for the top ${pivot30Scan.scanned} of ${pivot30Scan.total} matching stocks (ranked by live Thrust). Narrow BASE, ADR, or Themes to scan 100%.`}
+                    title={`Checked 30m intraday bars for the top ${pivot30Scan.scanned} of ${pivot30Scan.total} matching stocks${onlyRvolBear && !onlyRvolBull ? " (ranked by red volume pace)" : onlyRvolBull && onlyRvolBear ? " (60 bull + 60 bear by volume pace)" : onlyRvolBull ? " (ranked by green volume pace)" : " (ranked by live Thrust)"}. Narrow BASE, ADR, or Themes to scan 100%.`}
                     style={{ fontSize: 9.5, fontFamily: MONO, color: A.textMuted }}
                   >
                     top {pivot30Scan.scanned}/{pivot30Scan.total} checked
@@ -3191,6 +3322,13 @@ export default function ZangerBriefSection({
                   const p30 = pivot30ByTicker.get(m.ticker);
                   const rowOrh = p30?.openingRange?.status === "ORH_BO";
                   const row30m = p30?.pivot?.state === "TRIGGERED";
+                  const rvolS = p30?.rvolSurge?.active ? p30.rvolSurge : null;
+                  const rvolIsBull = rvolS?.direction === "bull";
+                  const rvolBarsTxt = rvolS?.barRvols?.length
+                    ? rvolS.barRvols.map((v) => `${v.toFixed(1)}×`).join(" → ")
+                    : rvolS?.barRvol != null
+                      ? `${rvolS.barRvol.toFixed(1)}×`
+                      : "";
                   const open30m = (e) => {
                     e.stopPropagation();
                     onTicker && onTicker(m.ticker);
@@ -3202,15 +3340,18 @@ export default function ZangerBriefSection({
                   const p30Tip = row30m && p30?.pivot
                     ? `30m Pivot TRIGGERED · Entry $${p30.pivot.entry?.toFixed(2)} · Stop $${p30.pivot.stop?.toFixed(2)}${p30.pivot.riskPct != null ? ` (-${p30.pivot.riskPct.toFixed(1)}%)` : ""}${p30.pivot.target2R != null ? ` · +2R $${p30.pivot.target2R.toFixed(2)}` : ""}${p30.pivot.rMultipleNow != null ? ` · ${p30.pivot.rMultipleNow >= 0 ? "+" : ""}${p30.pivot.rMultipleNow.toFixed(1)}R` : ""} — click to open 30m chart`
                     : "";
+                  const rvolTip = rvolS
+                    ? `RVol@T ${rvolIsBull ? "Bull Surge" : "Bear Distribution"} (${rvolS.strength === "strong" ? "STRONG" : "ACTIVE"}${rvolS.stepping ? " · stepping" : ""}${rvolS.cumRising ? " · Cum↗" : ""}) · Cum ${rvolS.cumPctileLabel} %ile (${rvolS.cumRvol != null ? `${rvolS.cumRvol.toFixed(1)}×` : "—"}) · ${rvolS.streak} ${rvolIsBull ? "green" : "red"} 30m bar${rvolS.streak === 1 ? "" : "s"} in 2–4× (${rvolBarsTxt}) · ${rvolIsBull ? `Up Vol ${rvolS.upVolPct ?? "—"}%` : `Dn Vol ${rvolS.dnVolPct ?? "—"}%`} · ${rvolS.daysAvg}d avg — click to open 30m RVol@T chart`
+                    : "";
                   return (
                   <tr
                     key={m.ticker}
                     data-nav={m.ticker}
-                    data-nav-tf={onlyOrh || only30m ? "30m" : undefined}
+                    data-nav-tf={any30mFilter ? "30m" : undefined}
                     className="tp-click-row"
                     onClick={() => {
                       onTicker && onTicker(m.ticker);
-                      if (onlyOrh || only30m) {
+                      if (any30mFilter) {
                         try { window.dispatchEvent(new CustomEvent("tp-chart-tf", { detail: "30m" })); } catch { /* ignore */ }
                       }
                     }}
@@ -3255,6 +3396,31 @@ export default function ZangerBriefSection({
                             style={{ fontSize: 9, fontWeight: 800, fontFamily: MONO, padding: "0.5px 3px", lineHeight: 1.15, borderRadius: 3, background: "rgba(34,211,238,0.16)", color: "#22d3ee", border: "1px solid rgba(34,211,238,0.6)", cursor: "pointer", marginLeft: 2 }}
                           >
                             ORH
+                          </span>
+                        )}
+                        {rvolS && (
+                          <span
+                            onClick={open30m}
+                            title={rvolTip}
+                            style={{
+                              fontSize: 9,
+                              fontWeight: 800,
+                              fontFamily: MONO,
+                              padding: "0.5px 3.5px",
+                              lineHeight: 1.15,
+                              borderRadius: 3,
+                              background: rvolIsBull ? "rgba(34,197,94,0.18)" : "rgba(248,113,113,0.18)",
+                              color: rvolIsBull ? "#22c55e" : "#f87171",
+                              border: `1px solid ${rvolIsBull ? "rgba(34,197,94,0.65)" : "rgba(248,113,113,0.65)"}`,
+                              cursor: "pointer",
+                              marginLeft: 2,
+                              whiteSpace: "nowrap",
+                            }}
+                          >
+                            {rvolIsBull ? "RVol↑" : "RVol↓"}
+                            {rvolS.streak >= 2 ? `${rvolS.streak}b` : ""}
+                            {rvolS.stepping ? (rvolIsBull ? "▲" : "▼") : ""}
+                            {rvolS.cumPctile != null ? ` ${rvolS.cumPctile}%` : ""}
                           </span>
                         )}
                         <TierMark t={m.ticker} />

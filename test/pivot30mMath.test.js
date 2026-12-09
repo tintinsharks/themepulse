@@ -9,6 +9,7 @@ import {
   analyze30mPivot,
   score30mSetup,
   computeRvolAtTime,
+  detectRvolAtTimeSurge,
 } from "../src/lead/pivot30mMath.js";
 import ohlcHandler from "../api/ohlc.js";
 import { createToken } from "../api/auth.js";
@@ -741,3 +742,90 @@ test("computeSessionVwap, analyze30mPivot, and score30mSetup compute session VWA
   );
   assert.ok(dryVwapScore.score > baseScore.score, `${dryVwapScore.score} > ${baseScore.score}`);
 });
+
+test("detectRvolAtTimeSurge detects bull (green 2x-4x) and bear (red 2x-4x) high cumulative percentile surges", () => {
+  // Build 1 partial day0 + 5 completed prior sessions (avg slot vol = 1000 each slot)
+  const history = [
+    ...makeSessionBars("2026-11-10", [{ o: 100, h: 101, l: 99, c: 100.5, v: 50000 }]),
+    ...["2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17"].flatMap((d, di) =>
+      makeSessionBars(d, [
+        { o: 100, h: 101, l: 99, c: 100.5, v: 800 + di * 100 },
+        { o: 100.5, h: 101.2, l: 100, c: 100.8, v: 800 + di * 100 },
+        { o: 100.8, h: 101.5, l: 100.4, c: 101.1, v: 800 + di * 100 },
+        { o: 101.1, h: 101.8, l: 100.8, c: 101.3, v: 800 + di * 100 },
+      ])
+    ),
+  ];
+
+  // 1) Bullish stepping 3-bar green 2x-4x cluster (2.5x -> 3.1x -> 3.8x) at 100th %ile
+  const bullToday = makeSessionBars("2026-11-18", [
+    { o: 101, h: 102, l: 100.8, c: 101.8, v: 2500 },
+    { o: 101.8, h: 103.2, l: 101.7, c: 103.0, v: 3100 },
+    { o: 103.0, h: 104.8, l: 102.9, c: 104.6, v: 3800 },
+  ]);
+  const bullBars = [...history, ...bullToday];
+  const bullRvol = computeRvolAtTime(bullBars);
+  const bullSurge = detectRvolAtTimeSurge(bullRvol);
+  assert.equal(bullSurge.active, true);
+  assert.equal(bullSurge.direction, "bull");
+  assert.equal(bullSurge.strength, "strong");
+  assert.equal(bullSurge.streak, 3);
+  assert.equal(bullSurge.stepping, true);
+  assert.equal(bullSurge.cumRising, true);
+  assert.equal(bullSurge.cumPctile, 100);
+  assert.deepEqual(bullSurge.barRvols, [2.5, 3.1, 3.8]);
+  assert.equal(bullSurge.upVolPct, 100);
+  assert.ok(bullSurge.score > 90, `bullSurge.score=${bullSurge.score}`);
+
+  // Attached automatically onto analyze30mPivot
+  const bullPivot = analyze30mPivot(bullBars, { livePrice: 104.6 });
+  assert.equal(bullPivot.rvolSurge?.active, true);
+  assert.equal(bullPivot.rvolSurge?.direction, "bull");
+  assert.equal(bullPivot.rvolSurge?.streak, 3);
+
+  // 2) Opposite condition: Bearish stepping 3-bar red 2x-4x cluster at 100th %ile
+  const bearToday = makeSessionBars("2026-11-18", [
+    { o: 104.0, h: 104.2, l: 102.5, c: 102.6, v: 2400 },
+    { o: 102.6, h: 102.8, l: 100.8, c: 101.0, v: 3000 },
+    { o: 101.0, h: 101.2, l: 98.8, c: 99.0, v: 3700 },
+  ]);
+  const bearPivot = analyze30mPivot([...history, ...bearToday], { livePrice: 99.0 });
+  assert.equal(bearPivot.rvolSurge?.active, true);
+  assert.equal(bearPivot.rvolSurge?.direction, "bear");
+  assert.equal(bearPivot.rvolSurge?.strength, "strong");
+  assert.equal(bearPivot.rvolSurge?.streak, 3);
+  assert.equal(bearPivot.rvolSurge?.stepping, true);
+  assert.equal(bearPivot.rvolSurge?.dnVolPct, 100);
+  assert.deepEqual(bearPivot.rvolSurge?.barRvols, [2.4, 3, 3.7]);
+
+  // 3) Newly opened forming quiet bar preserves prior 2x-4x streak, while heavy opposite reversal invalidates it
+  const formingToday = [
+    ...bullToday,
+    ...makeSessionBars("2026-11-18", [{ o: 104.6, h: 104.9, l: 104.4, c: 104.5, v: 400 }], 3),
+  ];
+  const formingSurge = detectRvolAtTimeSurge(computeRvolAtTime([...history, ...formingToday]));
+  assert.equal(formingSurge.active, true);
+  assert.equal(formingSurge.direction, "bull");
+  assert.equal(formingSurge.streak, 3);
+
+  const reversedToday = [
+    ...bullToday,
+    ...makeSessionBars("2026-11-18", [{ o: 104.6, h: 104.7, l: 102.0, c: 102.2, v: 1500 }], 3),
+  ];
+  const reversedSurge = detectRvolAtTimeSurge(computeRvolAtTime([...history, ...reversedToday]));
+  assert.equal(reversedSurge.active, false);
+
+  // 4) Rejects climax >4.5x blowoff spikes and low cumulative percentile sessions
+  const climaxToday = makeSessionBars("2026-11-18", [
+    { o: 101, h: 106, l: 101, c: 105.5, v: 7000 },
+  ]);
+  assert.equal(detectRvolAtTimeSurge(computeRvolAtTime([...history, ...climaxToday])).active, false);
+
+  const lowPctToday = makeSessionBars("2026-11-18", [
+    { o: 101, h: 102, l: 100.8, c: 101.8, v: 500 },
+    { o: 101.8, h: 102.2, l: 101.6, c: 102.0, v: 600 },
+    { o: 102.0, h: 102.4, l: 101.8, c: 102.2, v: 700 },
+  ]);
+  assert.equal(detectRvolAtTimeSurge(computeRvolAtTime([...history, ...lowPctToday])).active, false);
+});
+

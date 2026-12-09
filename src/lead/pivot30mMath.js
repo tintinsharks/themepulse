@@ -685,6 +685,8 @@ export function analyze30mPivot(bars30m, opts = {}) {
     summary = `Opening range breakout above $${openingRange.orh.toFixed(2)}; no active pullback pivot.`;
   }
 
+  const rvolSurge = detectRvolAtTimeSurge(rvolData);
+
   return {
     ok: true,
     lastPrice,
@@ -696,6 +698,8 @@ export function analyze30mPivot(bars30m, opts = {}) {
     pivot,
     openingRange,
     floorPivots,
+    rvolAtTime: rvolData,
+    rvolSurge,
     summary,
   };
 }
@@ -1024,3 +1028,159 @@ export function computeRvolAtTime(bars30m, opts = {}) {
     },
   };
 }
+
+/**
+ * Detect sustained RVol@T directional accumulation ("bull": green 2x–4x bars at high Cum %ile)
+ * or distribution ("bear": red 2x–4x bars at high Cum %ile) on the most recent RTH session.
+ *
+ * Tolerates a newly opened forming bar at the right edge if the immediately prior bar completed
+ * a qualifying 2x–4x surge and the forming bar has not reversed on heavy volume (>= 1.2x).
+ *
+ * @param {ReturnType<typeof computeRvolAtTime>} rvolData
+ * @param {{ minCumPctile?: number, minBarRvol?: number, maxBarRvol?: number, minDays?: number, minDirVolPct?: number }} [opts]
+ */
+export function detectRvolAtTimeSurge(rvolData, opts = {}) {
+  const {
+    minCumPctile = 80,
+    minBarRvol = 2.0,
+    maxBarRvol = 4.5,
+    minDays = 3,
+    minDirVolPct = 55,
+  } = opts;
+
+  const summary = rvolData?.summary || null;
+  const upVolPct = summary?.upVolPct ?? null;
+  const dnVolPct = upVolPct != null ? 100 - upVolPct : null;
+  const base = {
+    active: false,
+    direction: null,
+    strength: null,
+    streak: 0,
+    sessionZoneBars: 0,
+    stepping: false,
+    cumRising: false,
+    cumPctile: summary?.cumPctile ?? null,
+    cumPctileLabel: summary?.cumPctileLabel ?? "—",
+    cumRvol: summary?.cumRvol ?? null,
+    barRvol: summary?.barRvol ?? null,
+    barRvols: [],
+    upVolPct,
+    dnVolPct,
+    daysAvg: summary?.daysAvg ?? 0,
+    anchorBarIdx: null,
+    streakStartIdx: null,
+    score: 0,
+  };
+
+  if (!rvolData || !rvolData.ok || !summary || !Array.isArray(rvolData.bars) || !rvolData.bars.length) {
+    return base;
+  }
+  if ((summary.daysAvg ?? 0) < minDays) return base;
+  if (summary.cumPctile == null || summary.cumPctile < minCumPctile) return base;
+
+  // Locate the most recent RTH session present in rvolData.bars.
+  let latestDate = null;
+  for (let i = rvolData.bars.length - 1; i >= 0; i--) {
+    const b = rvolData.bars[i];
+    if (b?.inScope && b.date) {
+      latestDate = b.date;
+      break;
+    }
+  }
+  if (!latestDate) return base;
+
+  const todayBars = [];
+  for (let i = 0; i < rvolData.bars.length; i++) {
+    const b = rvolData.bars[i];
+    if (b?.inScope && b.date === latestDate && b.rvolBar != null && b.pctRank != null) {
+      todayBars.push({ idx: i, ...b });
+    }
+  }
+  if (!todayBars.length) return base;
+
+  const inZone = (b) => b.rvolBar >= minBarRvol && b.rvolBar <= maxBarRvol;
+  const lastPos = todayBars.length - 1;
+  const last = todayBars[lastPos];
+
+  let anchorPos = -1;
+  if (inZone(last)) {
+    anchorPos = lastPos;
+  } else if (lastPos >= 1) {
+    const prev = todayBars[lastPos - 1];
+    const oppositeHeavy = last.isUp !== prev.isUp && last.rvolBar >= 1.2;
+    // Allow a brand-new / quiet forming bar while preserving the just-completed 2x-4x surge bar.
+    if (inZone(prev) && last.rvolBar < minBarRvol && !oppositeHeavy) {
+      anchorPos = lastPos - 1;
+    }
+  }
+  if (anchorPos < 0) return base;
+
+  const anchor = todayBars[anchorPos];
+  const wantUp = Boolean(anchor.isUp);
+  const direction = wantUp ? "bull" : "bear";
+
+  // Count consecutive same-direction bars in the 2x-4x band ending at anchorPos.
+  let streakStartPos = anchorPos;
+  while (
+    streakStartPos > 0 &&
+    Boolean(todayBars[streakStartPos - 1].isUp) === wantUp &&
+    inZone(todayBars[streakStartPos - 1])
+  ) {
+    streakStartPos--;
+  }
+  const streak = anchorPos - streakStartPos + 1;
+  const barRvols = [];
+  for (let p = streakStartPos; p <= anchorPos; p++) {
+    barRvols.push(todayBars[p].rvolBar);
+  }
+
+  let sessionZoneBars = 0;
+  for (const b of todayBars) {
+    if (Boolean(b.isUp) === wantUp && inZone(b)) sessionZoneBars++;
+  }
+
+  const stepping = streak >= 2 && todayBars[anchorPos].rvolBar > todayBars[anchorPos - 1].rvolBar;
+  const cumRising =
+    anchorPos >= 1 &&
+    todayBars[anchorPos].rvolCum != null &&
+    todayBars[anchorPos - 1].rvolCum != null &&
+    todayBars[anchorPos].rvolCum > todayBars[anchorPos - 1].rvolCum;
+
+  const dirVolPct = wantUp ? upVolPct : dnVolPct;
+  if (dirVolPct != null && dirVolPct < minDirVolPct) return base;
+
+  const multiBar = streak >= 2 || sessionZoneBars >= 2;
+  const singleBarConfirmed =
+    streak === 1 &&
+    (todayBars.length <= 2 ||
+      (summary.cumPctile >= Math.max(minCumPctile, 85) &&
+        (dirVolPct == null || dirVolPct >= 60)));
+
+  if (!multiBar && !singleBarConfirmed) return base;
+
+  const strength = streak >= 2 ? "strong" : "active";
+  const pctScore = summary.cumPctile * 0.5;
+  const streakScore = Math.min(streak, 4) * 12;
+  const stepScore = stepping ? 10 : 0;
+  const cumScore = cumRising ? 5 : 0;
+  const dirScore = dirVolPct != null ? Math.max(0, (dirVolPct - 50) * 0.2) : 0;
+  const depthScore = Math.min(Math.max(anchor.rvolBar - minBarRvol, 0), 2.0) * 3;
+  const score = Math.round((pctScore + streakScore + stepScore + cumScore + dirScore + depthScore) * 10) / 10;
+
+  return {
+    ...base,
+    active: true,
+    direction,
+    strength,
+    streak,
+    sessionZoneBars,
+    stepping,
+    cumRising,
+    barRvol: anchor.rvolBar,
+    barRvols,
+    anchorBarIdx: anchor.idx,
+    streakStartIdx: todayBars[streakStartPos].idx,
+    score,
+  };
+}
+

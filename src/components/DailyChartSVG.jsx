@@ -7,7 +7,7 @@
 import React, { useEffect, useState, useMemo, useCallback } from "react";
 import { ohlcStore, computeVcpSeries } from "../ohlcStore.js";
 import { useAriaTheme } from "../themeContext.js";
-import { computeRvolAtTime, formatEtTime } from "../lead/pivot30mMath.js";
+import { computeRvolAtTime, detectRvolAtTimeSurge, formatEtTime } from "../lead/pivot30mMath.js";
 import { detectChartPatterns } from "../lead/patternMath.js";
 import { analyzeAdxcellenceBars, computeDmiAdx, detectDmiChartSetups } from "../lead/adxcellenceMath.js";
 
@@ -265,6 +265,10 @@ export function DailyChartSVG({
   const rvolAtTime = useMemo(
     () => (isIntraday && ohlc?.length ? computeRvolAtTime(ohlc) : null),
     [isIntraday, ohlc]
+  );
+  const rvolSurge = useMemo(
+    () => (rvolAtTime ? detectRvolAtTimeSurge(rvolAtTime) : null),
+    [rvolAtTime]
   );
 
   // Geometric pattern & exact pivot detection — Daily (D) charts with >= 25 bars only
@@ -1174,11 +1178,21 @@ export function DailyChartSVG({
           const yVal = rvolY(rv.logBar);
           const yTop = Math.min(y1x, yVal);
           const hBar = Math.max(1, Math.abs(yVal - y1x));
+          const gIdx = start + i;
+          const inSurgeStreak = Boolean(
+            rvolSurge?.active &&
+            rvolSurge.streakStartIdx != null &&
+            rvolSurge.anchorBarIdx != null &&
+            gIdx >= rvolSurge.streakStartIdx &&
+            gIdx <= rvolSurge.anchorBarIdx
+          );
           const colColor = rv.isUp ? "#22c55e" : "#f87171";
-          const colOp = rv.rvolBar >= 2.0 ? 0.96 : rv.rvolBar >= 1.0 ? 0.65 : 0.28;
+          const colOp = inSurgeStreak ? 1.0 : rv.rvolBar >= 2.0 ? 0.96 : rv.rvolBar >= 1.0 ? 0.65 : 0.28;
           rvolBarElements.push(
             <rect key={`rvb_${i}`} x={x} y={yTop} width={bw} height={hBar}
-              fill={colColor} opacity={colOp} rx={0.4} />
+              fill={colColor} opacity={colOp} rx={0.4}
+              stroke={inSurgeStreak ? (rv.isUp ? "#86efac" : "#fca5a5") : "none"}
+              strokeWidth={inSurgeStreak ? 1 : 0} />
           );
         }
         if (rv.logCum != null && rv.rvolCum != null) {
@@ -1379,7 +1393,7 @@ export function DailyChartSVG({
       rsiOverboughtPathD, rsiOversoldPathD, rvolPane, rvolSlice,
       dmiSubPane, dmiBottomPane, dmiCandleMarkers,
     };
-  }, [ohlc, precomputed, quarters, visibleCount, endIdx, containerW, containerH, benchMap, owned, CH_ARIA, isIntraday, logScale, pivot30, showCpr, showDmi, rvolAtTime, volSubTab, showRS, stock, guiraoResistance, patternResult]);
+  }, [ohlc, precomputed, quarters, visibleCount, endIdx, containerW, containerH, benchMap, owned, CH_ARIA, isIntraday, logScale, pivot30, showCpr, showDmi, rvolAtTime, rvolSurge, volSubTab, showRS, stock, guiraoResistance, patternResult]);
 
   // Wheel zoom — LightweightCharts style: right edge stays pinned,
   // ~3 bars per wheel tick (deltaY normalized to ±1 for trackpad smoothness)
@@ -2108,6 +2122,29 @@ export function DailyChartSVG({
             borderTop: `1px solid ${CH_ARIA.border}`,
           }}>
             <span style={{ color: "#fb923c", fontWeight: 800 }}>RVol@T</span>
+            {rvolSurge?.active && (() => {
+              const bull = rvolSurge.direction === "bull";
+              const col = bull ? "#22c55e" : "#f87171";
+              const barsTxt = rvolSurge.barRvols?.length
+                ? rvolSurge.barRvols.map((v) => `${v.toFixed(1)}×`).join(" → ")
+                : "";
+              return (
+                <span
+                  title={`RVol@T ${bull ? "Bull Surge" : "Bear Distribution"} (${rvolSurge.strength === "strong" ? "STRONG" : "ACTIVE"}${rvolSurge.stepping ? " · stepping" : ""}) · Cum ${rvolSurge.cumPctileLabel} %ile · ${rvolSurge.streak} ${bull ? "green" : "red"} bar${rvolSurge.streak === 1 ? "" : "s"} in 2–4×${barsTxt ? ` (${barsTxt})` : ""}`}
+                  style={{
+                    color: col,
+                    background: bull ? "rgba(34,197,94,0.16)" : "rgba(248,113,113,0.16)",
+                    border: `1px solid ${bull ? "rgba(34,197,94,0.55)" : "rgba(248,113,113,0.55)"}`,
+                    borderRadius: 3,
+                    padding: "0.5px 4px",
+                    fontWeight: 800,
+                    letterSpacing: 0.2,
+                  }}
+                >
+                  {bull ? "▲" : "▼"} {rvolSurge.streak}b 2–4×{rvolSurge.stepping ? (bull ? " ↗" : " ↘") : ""} {bull ? "SURGE" : "DISTRIB"}
+                </span>
+              );
+            })()}
             <span title="Cumulative volume so far today ÷ average cumulative volume by this time of day">
               Cum <strong style={{ color: "#fb923c" }}>{s.cumRvol != null ? `${s.cumRvol.toFixed(2)}×` : "—"}</strong>
             </span>

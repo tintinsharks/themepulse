@@ -28,7 +28,7 @@ const INTRADAY = {
   "1m": { path: "1min", bars: 390, lookback: 4 },
   "5m": { path: "5min", bars: 78, lookback: 4 },
   "15m": { path: "15min", bars: 26, lookback: 6 },
-  "30m": { path: "30min", bars: 65, lookback: 10, chartBars: 310, chartLookback: 36 },
+  "30m": { path: "30min", bars: 290, lookback: 34, chartBars: 310, chartLookback: 36 },
 };
 
 // FMP intraday timestamps are "YYYY-MM-DD HH:MM:SS" in America/New_York
