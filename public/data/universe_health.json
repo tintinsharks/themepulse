@@ -1,16 +1,15 @@
 {
- "generated": "2026-12-08T13:16",
- "universe": 2964,
- "in_layer": 2431,
+ "generated": "2026-12-09T00:00",
+ "universe": 2960,
+ "in_layer": 2424,
  "layers": 161,
  "checks": [
   {
    "id": "dead_curated",
    "label": "Curated layer tickers missing from the universe",
-   "count": 2,
+   "count": 1,
    "items": [
-    "Adtech:DV",
-    "Diagnostics:PSNL"
+    "Oil Field Equipment:VAL"
    ],
    "status": "warn",
    "note": "acquired / renamed / delisted, or a new listing not yet ingested"
@@ -44,7 +43,7 @@
   {
    "id": "untagged",
    "label": "Liquid (\u2265$25M/day) non-REITs with no theme tag",
-   "count": 14,
+   "count": 13,
    "items": [
     "SKHY",
     "CBRS",
@@ -55,11 +54,10 @@
     "JCPB",
     "JMUB",
     "FDXF",
-    "BSP",
     "QNT",
+    "BSP",
     "MBGL",
-    "FRVO",
-    "HTHT"
+    "FRVO"
    ],
    "status": "warn",
    "note": ""
@@ -87,16 +85,15 @@
   },
   {
    "id": "stale_prices",
-   "label": "Liquid names whose price history is behind 2026-12-07",
-   "count": 7,
+   "label": "Liquid names whose price history is behind 2026-12-08",
+   "count": 6,
    "items": [
     "AES",
     "CSIQ",
-    "HZO",
+    "HTZ",
     "KDK",
     "LAC",
-    "TECH",
-    "VAL"
+    "TECH"
    ],
    "status": "ok",
    "note": ""

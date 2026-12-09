@@ -11,8 +11,8 @@
   "entered": "2026-11-24",
   "px": 45.81,
   "layer": "Threat Operations",
-  "peak": 56.11,
-  "last_seen": "2026-12-08",
+  "peak": 57.54,
+  "last_seen": "2026-12-09",
   "ondeck": false
  },
  "CDNA": {
@@ -20,7 +20,7 @@
   "px": 86.66,
   "layer": "Diagnostics",
   "peak": 86.66,
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "ondeck": true
  },
  "TWST": {
@@ -28,7 +28,7 @@
   "px": 120.67,
   "layer": "Diagnostics",
   "peak": 120.67,
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "ondeck": false
  },
  "MRNA": {
@@ -52,7 +52,7 @@
   "px": 206.28,
   "layer": "Platform + Endpoint",
   "peak": 239.18,
-  "last_seen": "2026-12-07",
+  "last_seen": "2026-12-09",
   "ondeck": false
  },
  "AMRX": {
@@ -111,7 +111,9 @@
   "layer": "Adtech",
   "peak": 28.31,
   "last_seen": "2026-12-03",
-  "ondeck": false
+  "ondeck": false,
+  "exited": "2026-12-09",
+  "exit_px": 30.91
  },
  "PUBM": {
   "entered": "2026-11-25",
@@ -119,7 +121,9 @@
   "layer": "Adtech",
   "peak": 20.7,
   "last_seen": "2026-12-03",
-  "ondeck": false
+  "ondeck": false,
+  "exited": "2026-12-09",
+  "exit_px": 23.15
  },
  "INTA": {
   "entered": "2026-11-25",
@@ -152,21 +156,19 @@
   "exit_px": 16.62
  },
  "RDWR": {
-  "entered": "2026-12-01",
-  "px": 37.85,
+  "entered": "2026-12-09",
+  "px": 43.21,
   "layer": "Cloud + Network Sec",
-  "peak": 37.85,
-  "last_seen": "2026-12-01",
-  "ondeck": false,
-  "exited": "2026-12-07",
-  "exit_px": 42.65
+  "peak": 43.21,
+  "last_seen": "2026-12-09",
+  "ondeck": true
  },
  "ZS": {
   "entered": "2026-12-01",
   "px": 260.46,
   "layer": "Cloud + Network Sec",
   "peak": 302.75,
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "ondeck": false
  },
  "NET": {
@@ -181,8 +183,8 @@
   "entered": "2026-12-02",
   "px": 17.19,
   "layer": "Threat Operations",
-  "peak": 18.64,
-  "last_seen": "2026-12-07",
+  "peak": 19.35,
+  "last_seen": "2026-12-09",
   "ondeck": true
  },
  "LAES": {
@@ -213,24 +215,24 @@
   "entered": "2026-12-08",
   "px": 32.22,
   "layer": "Platform + Endpoint",
-  "peak": 32.22,
-  "last_seen": "2026-12-08",
+  "peak": 33.68,
+  "last_seen": "2026-12-09",
   "ondeck": true
  },
  "DHT": {
   "entered": "2026-12-08",
   "px": 22.91,
   "layer": "Tankers",
-  "peak": 22.91,
-  "last_seen": "2026-12-08",
+  "peak": 23.06,
+  "last_seen": "2026-12-09",
   "ondeck": true
  },
  "FRO": {
   "entered": "2026-12-08",
   "px": 50.43,
   "layer": "Tankers",
-  "peak": 50.43,
-  "last_seen": "2026-12-08",
+  "peak": 51.58,
+  "last_seen": "2026-12-09",
   "ondeck": false
  }
 }
