@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-09-intraday-1318.json",
+  "latest": "brief-2026-12-09-pm.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-09-pm",
+      "date": "2026-12-09",
+      "session": "pm",
+      "label": "ThemePulse Postmarket Brief — 2026-12-09",
+      "file": "brief-2026-12-09-pm.json",
+      "regime": "Caution / Selective Exposure (20%-35%) — Day 2 Rally Attempt (No FTD Yet)"
+    },
     {
       "id": "brief-2026-12-09-intraday-1318",
       "date": "2026-12-09",
@@ -711,14 +719,6 @@
       "session": "intraday",
       "label": "Intraday Brief — Nov 23, 2026 (11:00 AM PT)",
       "file": "brief-2026-11-23-intraday-1100.json",
-      "regime": "Day 1 Rally Hold / Selective Stage 2 Breakouts (45%–55% Exposure)"
-    },
-    {
-      "id": "brief-2026-11-23-intraday-1010",
-      "date": "2026-11-23",
-      "session": "intraday",
-      "label": "Intraday Brief — Nov 23, 2026 (10:10 AM PT)",
-      "file": "brief-2026-11-23-intraday-1010.json",
       "regime": "Day 1 Rally Hold / Selective Stage 2 Breakouts (45%–55% Exposure)"
     }
   ]
