@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-08-1939.json",
+  "latest": "zanger-2026-12-08-2027.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-08-2027",
+      "file": "zanger-2026-12-08-2027.json",
+      "date": "2026-12-08",
+      "et": "2026-12-08 20:27 ET",
+      "phase": "midday",
+      "label": "2026-12-08 20:27 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: APPN, FROG, PRCH · 49 BO · ⚠️ 8 DMG | SPY +0.4% QQQ +0.9% — 20:27 ET",
+      "breakoutCount": 49,
+      "moverCount": 49,
+      "decision": "NO",
+      "score": 40
+    },
     {
       "id": "zanger-2026-12-08-1939",
       "file": "zanger-2026-12-08-1939.json",
@@ -191,19 +204,6 @@
       "phase": "midday",
       "label": "2026-12-07 22:29 ET · INTRADAY UPDATE",
       "subject": "🎯 Best Setups: NXST, MGNI, INSW · 13 BO · ⚠️ 8 DMG | SPY -1.0% QQQ -1.6% — 22:29 ET",
-      "breakoutCount": 13,
-      "moverCount": 15,
-      "decision": "NO",
-      "score": 26
-    },
-    {
-      "id": "zanger-2026-12-07-2210",
-      "file": "zanger-2026-12-07-2210.json",
-      "date": "2026-12-07",
-      "et": "2026-12-07 22:10 ET",
-      "phase": "midday",
-      "label": "2026-12-07 22:10 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: NXST, MGNI, INSW · 13 BO · ⚠️ 8 DMG | SPY -1.0% QQQ -1.6% — 22:10 ET",
       "breakoutCount": 13,
       "moverCount": 15,
       "decision": "NO",

@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-08-1939",
-  "generatedAt": "2026-12-09T00:39:33.475Z",
+  "id": "zanger-2026-12-08-2027",
+  "generatedAt": "2026-12-09T01:27:28.135Z",
   "stamp": {
     "date": "2026-12-08",
-    "hhmm": "1939",
-    "pretty": "2026-12-08 19:39 ET",
-    "hours": 19,
-    "minutes": 39,
+    "hhmm": "2027",
+    "pretty": "2026-12-08 20:27 ET",
+    "hours": 20,
+    "minutes": 27,
     "day": 2
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-09",
-  "subject": "🎯 Best Setups: APPN, FROG, PRCH · 49 BO · ⚠️ 8 DMG | SPY +0.4% QQQ +0.9% — 19:39 ET",
+  "subject": "🎯 Best Setups: APPN, FROG, PRCH · 49 BO · ⚠️ 8 DMG | SPY +0.4% QQQ +0.9% — 20:27 ET",
   "breakoutCount": 49,
   "moverCount": 49,
   "market": {
@@ -67,45 +67,45 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 722.63013,
-        "change": -1.73,
-        "changePct": -0.24
+        "price": 722.1505,
+        "change": -2.21,
+        "changePct": -0.31
       },
       {
         "name": "Nasdaq 100",
-        "price": 648.38,
-        "change": -1.35,
-        "changePct": -0.21
+        "price": 647.13,
+        "change": -2.6,
+        "changePct": -0.4
       },
       {
         "name": "Russell 2000",
-        "price": 270.03,
-        "change": -0.46,
-        "changePct": -0.17
+        "price": 269.9495,
+        "change": -0.54,
+        "changePct": -0.2
       },
       {
         "name": "Dow",
-        "price": 506.29,
-        "change": -1.23,
-        "changePct": -0.24
+        "price": 506.16,
+        "change": -1.36,
+        "changePct": -0.27
       },
       {
         "name": "Crude Oil",
-        "price": 82.1,
-        "change": -0.19,
-        "changePct": -0.23089
+        "price": 82.25,
+        "change": -0.04,
+        "changePct": -0.04860858
       },
       {
         "name": "Gold",
-        "price": 3791,
-        "change": -6.1,
-        "changePct": -0.16065
+        "price": 3780.7,
+        "change": -16.4,
+        "changePct": -0.43191
       },
       {
         "name": "BTC/USD",
-        "price": 47436.07,
-        "change": 141.687,
-        "changePct": 0.29959
+        "price": 47394.85,
+        "change": 100.467,
+        "changePct": 0.21243
       }
     ],
     "vix": {
@@ -4000,54 +4000,6 @@
     "fourOfFiveCount": 0
   },
   "headlines": {
-    "AKAM": [
-      {
-        "title": "Akamai Technologies Inc. stock outperforms competitors on strong trading day",
-        "source": "",
-        "date": "Today 04:30PM",
-        "url": "https://www.marketwatch.com/data-news/akamai-technologies-inc-stock-outperforms-competitors-on-strong-trading-day-3db9e5ba-6c9d38f4a40c?mod=mw_FV"
-      },
-      {
-        "title": "Insiders Are Buying These 3 Large Cap Stocks",
-        "source": "",
-        "date": "03:12PM",
-        "url": "/news/431509/insiders-are-buying-these-3-large-cap-stocks"
-      },
-      {
-        "title": "Production AI Scaling, Real-Time Edge Analytics, and Cloud Migrations Drive Global Adoption of Akamai Cloud",
-        "source": "",
-        "date": "Dec-07-26 06:30AM",
-        "url": "/news/430485/production-ai-scaling-real-time-edge-analytics-and-cloud-migrations-drive-global-adoption-of-akamai-cloud"
-      }
-    ],
-    "ELF": [
-      {
-        "title": "Bull of the Day: e.l.f. Beauty (ELF)",
-        "source": "",
-        "date": "Dec-02-26 05:13AM",
-        "url": "/news/429041/bull-of-the-day-elf-beauty-elf"
-      }
-    ],
-    "WLY": [
-      {
-        "title": "Wiley Misses On EPS But AI Licensing And Research Strength Force A Higher AI Target As Learning Lags",
-        "source": "",
-        "date": "Today 12:21PM",
-        "url": "/news/431360/wiley-misses-on-eps-but-ai-licensing-and-research-strength-force-a-higher-ai-target-as-learning-lags"
-      },
-      {
-        "title": "Wiley stock rises 2% on revenue beat, solid FY2027 outlook",
-        "source": "",
-        "date": "09:58AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/wiley-stock-rises-2-revenue-145836953.html"
-      },
-      {
-        "title": "John Wiley & Sons: Fiscal Q2 Earnings Snapshot",
-        "source": "",
-        "date": "07:38AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/john-wiley-sons-fiscal-q2-123826996.html"
-      }
-    ],
     "ATEN": [
       {
         "title": "A10 Networks Supports Post-quantum Readiness for Mission-critical Applications",
@@ -4066,6 +4018,26 @@
         "source": "",
         "date": "07:50AM",
         "url": "/news/429633/a10-networks-announces-pricing-of-1525-million-offering-of-common-stock"
+      }
+    ],
+    "AKAM": [
+      {
+        "title": "Akamai Technologies Inc. stock outperforms competitors on strong trading day",
+        "source": "",
+        "date": "Today 04:30PM",
+        "url": "https://www.marketwatch.com/data-news/akamai-technologies-inc-stock-outperforms-competitors-on-strong-trading-day-3db9e5ba-6c9d38f4a40c?mod=mw_FV"
+      },
+      {
+        "title": "Insiders Are Buying These 3 Large Cap Stocks",
+        "source": "",
+        "date": "03:12PM",
+        "url": "/news/431509/insiders-are-buying-these-3-large-cap-stocks"
+      },
+      {
+        "title": "Production AI Scaling, Real-Time Edge Analytics, and Cloud Migrations Drive Global Adoption of Akamai Cloud",
+        "source": "",
+        "date": "Dec-07-26 06:30AM",
+        "url": "/news/430485/production-ai-scaling-real-time-edge-analytics-and-cloud-migrations-drive-global-adoption-of-akamai-cloud"
       }
     ],
     "OKTA": [
@@ -4088,46 +4060,24 @@
         "url": "https://www.investors.com/research/options/okta-stock-security-tech-markets-options-trade-strategy?mod=IBD_FV"
       }
     ],
-    "APPN": [
+    "AMC": [
       {
-        "title": "Appian to Present in Upcoming Investor Conferences",
+        "title": "AMC CEO Threatens Legal Action Against Robinhood And 16 Other Exchanges Over Unauthorized Meme Coin",
         "source": "",
-        "date": "Dec-01-26 04:05PM",
-        "url": "/news/428793/appian-to-present-in-upcoming-investor-conferences"
-      }
-    ],
-    "QLYS": [
-      {
-        "title": "Cybersecurity Stocks Surge: What's Driving the Positivity?",
-        "source": "",
-        "date": "Dec-04-26 10:15AM",
-        "url": "/news/430287/cybersecurity-stocks-surge-whats-driving-the-positivity"
+        "date": "Dec-07-26 02:53AM",
+        "url": "https://finance.yahoo.com/markets/crypto/articles/amc-ceo-threatens-legal-action-075346084.html"
       },
       {
-        "title": "Here's how to find value in cybersecurity stocks after a strong year",
+        "title": "Fight over tokenized stocks heats up as AMC asks SEC to require opt-in process",
         "source": "",
-        "date": "Nov-25-26 07:30AM",
-        "url": "https://www.marketwatch.com/story/heres-how-to-find-value-in-cybersecurity-stocks-after-a-strong-year-7fbe1f80?mod=mw_FV"
-      }
-    ],
-    "RBRK": [
-      {
-        "title": "Rubrik Virtual Vault Expands Immutable Cyber Recovery Across Software-Defined Environments on Infrastructure of Choice",
-        "source": "",
-        "date": "Today 04:05PM",
-        "url": "https://www.businesswire.com/news/home/20261208316772/en/"
+        "date": "Dec-02-26 12:20PM",
+        "url": "https://finance.yahoo.com/markets/crypto/articles/fight-over-tokenized-stocks-heats-172012490.html"
       },
       {
-        "title": "Cybersecurity Stocks Have Their Own Vulnerabilities",
+        "title": "Airtel Mobile Commerce leads Panmure Liberums FTSE reshuffle forecast",
         "source": "",
-        "date": "Dec-07-26 05:30AM",
-        "url": "https://www.wsj.com/finance/stocks/cybersecurity-stocks-have-their-own-vulnerabilities-e6e64ab8?mod=wsj_FV"
-      },
-      {
-        "title": "Five Security and Software Reports, Five Raised Outlooks This Week",
-        "source": "",
-        "date": "Dec-04-26 09:25AM",
-        "url": "/news/430256/five-security-and-software-reports-five-raised-outlooks-this-week"
+        "date": "Nov-30-26 07:30AM",
+        "url": "https://finance.yahoo.com/markets/world-indices/articles/airtel-mobile-commerce-leads-panmure-123000913.html"
       }
     ],
     "SG": [
@@ -4150,24 +4100,68 @@
         "url": "https://www.nrn.com/fast-casual/sweetgreen-launches-parks-and-recreation-collab-for-nbc-s-centennial"
       }
     ],
-    "UNFI": [
+    "RBRK": [
       {
-        "title": "UNFI earnings analysis: questions answered and next catalysts",
+        "title": "Rubrik Virtual Vault Expands Immutable Cyber Recovery Across Software-Defined Environments on Infrastructure of Choice",
         "source": "",
-        "date": "Today 03:00PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/unfi-earnings-analysis-questions-answered-200016503.html"
+        "date": "Today 04:05PM",
+        "url": "https://www.businesswire.com/news/home/20261208316772/en/"
       },
       {
-        "title": "UNFI believes it is on the cusp of returning to growth",
+        "title": "Cybersecurity Stocks Have Their Own Vulnerabilities",
         "source": "",
-        "date": "12:15PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/unfi-believes-cusp-returning-growth-171500855.html"
+        "date": "Dec-07-26 05:30AM",
+        "url": "https://www.wsj.com/finance/stocks/cybersecurity-stocks-have-their-own-vulnerabilities-e6e64ab8?mod=wsj_FV"
       },
       {
-        "title": "UNFI Stock Jumps As Q1 Earnings Beat Estimates, Company Reaffirms FY27 Outlook",
+        "title": "Five Security and Software Reports, Five Raised Outlooks This Week",
         "source": "",
-        "date": "11:35AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/unfi-stock-jumps-q1-earnings-163527690.html"
+        "date": "Dec-04-26 09:25AM",
+        "url": "/news/430256/five-security-and-software-reports-five-raised-outlooks-this-week"
+      }
+    ],
+    "WLY": [
+      {
+        "title": "Wiley Misses On EPS But AI Licensing And Research Strength Force A Higher AI Target As Learning Lags",
+        "source": "",
+        "date": "Today 12:21PM",
+        "url": "/news/431360/wiley-misses-on-eps-but-ai-licensing-and-research-strength-force-a-higher-ai-target-as-learning-lags"
+      },
+      {
+        "title": "Wiley stock rises 2% on revenue beat, solid FY2027 outlook",
+        "source": "",
+        "date": "09:58AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/wiley-stock-rises-2-revenue-145836953.html"
+      },
+      {
+        "title": "John Wiley & Sons: Fiscal Q2 Earnings Snapshot",
+        "source": "",
+        "date": "07:38AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/john-wiley-sons-fiscal-q2-123826996.html"
+      }
+    ],
+    "ELF": [
+      {
+        "title": "Bull of the Day: e.l.f. Beauty (ELF)",
+        "source": "",
+        "date": "Dec-02-26 05:13AM",
+        "url": "/news/429041/bull-of-the-day-elf-beauty-elf"
+      }
+    ],
+    "U": [
+      {
+        "title": "Bull of the Day: Unity Software (U)",
+        "source": "",
+        "date": "Dec-03-26 03:30AM",
+        "url": "/news/429508/bull-of-the-day-unity-software-u"
+      }
+    ],
+    "APPN": [
+      {
+        "title": "Appian to Present in Upcoming Investor Conferences",
+        "source": "",
+        "date": "Dec-01-26 04:05PM",
+        "url": "/news/428793/appian-to-present-in-upcoming-investor-conferences"
       }
     ],
     "ZETA": [
@@ -4190,14 +4184,6 @@
         "url": "/news/429112/athena-by-zeta-helps-enterprises-turn-holiday-shopping-intelligence-into-action-as-client-ai-usage-grows-371-year-over-year"
       }
     ],
-    "U": [
-      {
-        "title": "Bull of the Day: Unity Software (U)",
-        "source": "",
-        "date": "Dec-03-26 03:30AM",
-        "url": "/news/429508/bull-of-the-day-unity-software-u"
-      }
-    ],
     "SAIL": [
       {
         "title": "Stock market today: Dow, S&P 500, Nasdaq rebound as software stocks climb, with Fed in focus",
@@ -4218,24 +4204,38 @@
         "url": "/news/431325/sailpoints-ai-and-saas-momentum-accelerates-but-an-in-line-quarter-misses-the-whisper-as-total-arr-growth-stalls-near-25"
       }
     ],
-    "AMC": [
+    "UNFI": [
       {
-        "title": "AMC CEO Threatens Legal Action Against Robinhood And 16 Other Exchanges Over Unauthorized Meme Coin",
+        "title": "UNFI earnings analysis: questions answered and next catalysts",
         "source": "",
-        "date": "Dec-07-26 02:53AM",
-        "url": "https://finance.yahoo.com/markets/crypto/articles/amc-ceo-threatens-legal-action-075346084.html"
+        "date": "Today 03:00PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/unfi-earnings-analysis-questions-answered-200016503.html"
       },
       {
-        "title": "Fight over tokenized stocks heats up as AMC asks SEC to require opt-in process",
+        "title": "UNFI believes it is on the cusp of returning to growth",
         "source": "",
-        "date": "Dec-02-26 12:20PM",
-        "url": "https://finance.yahoo.com/markets/crypto/articles/fight-over-tokenized-stocks-heats-172012490.html"
+        "date": "12:15PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/unfi-believes-cusp-returning-growth-171500855.html"
       },
       {
-        "title": "Airtel Mobile Commerce leads Panmure Liberums FTSE reshuffle forecast",
+        "title": "UNFI Stock Jumps As Q1 Earnings Beat Estimates, Company Reaffirms FY27 Outlook",
         "source": "",
-        "date": "Nov-30-26 07:30AM",
-        "url": "https://finance.yahoo.com/markets/world-indices/articles/airtel-mobile-commerce-leads-panmure-123000913.html"
+        "date": "11:35AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/unfi-stock-jumps-q1-earnings-163527690.html"
+      }
+    ],
+    "QLYS": [
+      {
+        "title": "Cybersecurity Stocks Surge: What's Driving the Positivity?",
+        "source": "",
+        "date": "Dec-04-26 10:15AM",
+        "url": "/news/430287/cybersecurity-stocks-surge-whats-driving-the-positivity"
+      },
+      {
+        "title": "Here's how to find value in cybersecurity stocks after a strong year",
+        "source": "",
+        "date": "Nov-25-26 07:30AM",
+        "url": "https://www.marketwatch.com/story/heres-how-to-find-value-in-cybersecurity-stocks-after-a-strong-year-7fbe1f80?mod=mw_FV"
       }
     ]
   },
