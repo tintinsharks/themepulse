@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-09-intraday-0918.json",
+  "latest": "brief-2026-12-09-intraday-1030.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-09-intraday-1030",
+      "date": "2026-12-09",
+      "session": "intraday",
+      "label": "Intraday Scan #4 — Wed Dec 9, 2026 (10:30 AM PT / 1:30 PM ET · 30 Min Pre-FOMC)",
+      "file": "brief-2026-12-09-intraday-1030.json",
+      "regime": "Market Update"
+    },
     {
       "id": "brief-2026-12-09-intraday-0918",
       "date": "2026-12-09",
@@ -712,14 +720,6 @@
       "label": "Nov 23, 2026 — Premarket Brief",
       "file": "brief-2026-11-23-am.json",
       "regime": "Day 1 Attempted Rally — Disciplined / Selective"
-    },
-    {
-      "id": "brief-2026-11-22-pm",
-      "date": "2026-11-22",
-      "session": "pm",
-      "label": "Nov 22, 2026 — Weekend / Monday Prep (Test)",
-      "file": "brief-2026-11-22-pm.json",
-      "regime": "Market in Correction — Defensive"
     }
   ]
 }
