@@ -1,0 +1,624 @@
+{
+  "id": "brief-2026-12-09-intraday-1107",
+  "date": "2026-12-09",
+  "session": "intraday",
+  "label": "Intraday Scan #5 — Wed Dec 9, 2026 (11:07 AM PT / 2:07 PM ET · Immediate Post-FOMC)",
+  "headline": "Hawkish 2027 Dot Plot (4.6% Median vs. 4.1%) Flips QQQ (-0.07%) & IWM (-0.17%) Red & Sends SPY to -0.42%: AVAV (+30.51%), CHWY (+30.04%), MBX (+57.85%) & MU (+9.73%) Shrug Off Fed While MSFT (-4.28%) & DOCU (-3.95%) Hit Fresh LODs",
+  "regime": {
+    "status": "Defensive / Post-FOMC Hawkish Shock (Warsh Presser Ahead at 2:30 PM ET)",
+    "exposure": "15%–25% (Hold Fire Through 2:30 PM ET Warsh Presser; Respect All Stop Breaches)",
+    "breadth": "Deteriorating Post-FOMC — FOMC hiked +25 bps to 4.00%–4.25% (12-0) but raised 2027 median dot to 4.6% from 4.1% (17/18 see higher rates, 8 see two more hikes); SPY dropped to -0.42% ($721.30, new LOD $720.26), QQQ (-0.07%) & IWM (-0.17%) flipped red, SMH pared gains to +0.90%",
+    "indexes": [
+      {
+        "ticker": "SPY",
+        "price": 721.3,
+        "chgPct": -0.42,
+        "open": 722.22,
+        "hod": 727.64
+      },
+      {
+        "ticker": "QQQ",
+        "price": 649.27,
+        "chgPct": -0.07,
+        "open": 646.68,
+        "hod": 655.39
+      },
+      {
+        "ticker": "IWM",
+        "price": 270.04,
+        "chgPct": -0.17,
+        "open": 270.54,
+        "hod": 273.3
+      }
+    ]
+  },
+  "macroTape": [
+    {
+      "metric": "VIX",
+      "value": "21.45",
+      "change": "-1.74% (2:00 PM ET print)"
+    },
+    {
+      "metric": "US 10Y",
+      "value": "4.97%",
+      "change": "-5 bps (pre-dot plot repricing)"
+    },
+    {
+      "metric": "WTI Crude",
+      "value": "$82.31",
+      "change": "+0.02%"
+    },
+    {
+      "metric": "DXY",
+      "value": "104.76",
+      "change": "+0.04%"
+    }
+  ],
+  "breakouts": [
+    {
+      "ticker": "MBX",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 77.33,
+      "chgPct": 57.85,
+      "zvr": 9.8,
+      "thrust": 566.9,
+      "cr": 84,
+      "rs": 89,
+      "layer": "Biotech / Obesity",
+      "note": "REBOUNDING POST-FOMC (+55.83% -> +59.50% -> +56.84% -> +55.67% -> +57.85%, 5.83M vol, 84% CR) — zero Fed sensitivity"
+    },
+    {
+      "ticker": "AVAV",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 136.57,
+      "chgPct": 30.51,
+      "zvr": 8.9,
+      "thrust": 271.5,
+      "cr": 91,
+      "rs": 86,
+      "layer": "Defense / Drones",
+      "note": "PORT ROCK-SOLID (+29.40% -> +31.07% -> +29.59% -> +30.47% -> +30.51%, 6.03M vol, 91% CR) — shrugged off hawkish dots above $134.50 stop"
+    },
+    {
+      "ticker": "CHWY",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "9M"
+      ],
+      "price": 26.75,
+      "chgPct": 30.04,
+      "zvr": 8.4,
+      "thrust": 252.3,
+      "cr": 82,
+      "rs": 81,
+      "layer": "E-Commerce / Pet Retail",
+      "note": "RECLAIMED +30% (+26.63% -> +28.97% -> +29.65% -> +28.43% -> +30.04%, 30.79M vol, 82% CR) — institutional bid unbothered by Fed"
+    },
+    {
+      "ticker": "NAVN",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 33.74,
+      "chgPct": 17.34,
+      "zvr": 5.7,
+      "thrust": 98.8,
+      "cr": 57,
+      "rs": 86,
+      "layer": "Enterprise Travel SaaS",
+      "note": "MODEST COOLING (+20.47% -> +18.61% -> +18.38% -> +18.90% -> +17.34%, 7.96M vol, 57% CR) — still well above $33.10 open"
+    },
+    {
+      "ticker": "MU",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "9M"
+      ],
+      "price": 729.87,
+      "chgPct": 9.73,
+      "zvr": 5.1,
+      "thrust": 49.6,
+      "cr": 87,
+      "rs": 88,
+      "layer": "Memory / AI Semis",
+      "note": "EXTENDED POST-FOMC (+9.64% -> +9.73%, 30.24M vol, 87% CR) — strongest mega-cap semi on CHIPS Act buyback unlock"
+    },
+    {
+      "ticker": "SNPS",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 447.26,
+      "chgPct": 6.54,
+      "zvr": 3.4,
+      "thrust": 22.2,
+      "cr": 71,
+      "rs": 83,
+      "layer": "EDA / Semis",
+      "note": "FIRMED POST-FOMC (+5.96% -> +6.49% -> +8.45% -> +6.34% -> +6.54%, 2.43M vol, 71% CR) — resilient vs. red QQQ"
+    },
+    {
+      "ticker": "OLLI",
+      "types": [
+        "ZANGER"
+      ],
+      "price": 94.9,
+      "chgPct": 2.19,
+      "zvr": 1.8,
+      "thrust": 3.9,
+      "cr": 67,
+      "rs": 79,
+      "layer": "Discount Retail",
+      "note": "HOLDING STEADY (+3.50% -> +2.26% -> +2.53% -> +2.46% -> +2.19%, 1.08M vol, 67% CR) — defensive relative strength"
+    },
+    {
+      "ticker": "SPCX",
+      "types": [
+        "9M"
+      ],
+      "price": 137.09,
+      "chgPct": 1.45,
+      "zvr": 2.6,
+      "thrust": 3.8,
+      "cr": 74,
+      "rs": 77,
+      "layer": "Space / Aerospace",
+      "note": "TRIMMED SLIGHTLY (+2.60% -> +2.41% -> +0.80% -> +2.03% -> +1.45%, 73.85M vol, 74% CR) — holding upper range"
+    },
+    {
+      "ticker": "CE",
+      "types": [
+        "SB$"
+      ],
+      "price": 46.31,
+      "chgPct": 1.94,
+      "zvr": 1.9,
+      "thrust": 3.7,
+      "cr": 29,
+      "rs": 72,
+      "layer": "Specialty Chemicals",
+      "note": "FADING POST-FOMC (+3.74% -> +3.13% -> +2.60% -> +1.94%, 1.25M vol, 29% CR) — rate-sensitive pullback"
+    },
+    {
+      "ticker": "NVDA",
+      "types": [
+        "9M"
+      ],
+      "price": 131.47,
+      "chgPct": 1.24,
+      "zvr": 1.6,
+      "thrust": 2,
+      "cr": 38,
+      "rs": 62,
+      "layer": "AI Semiconductors",
+      "note": "PARED GAINS POST-FOMC (+1.96% -> +2.72% -> +2.01% -> +1.78% -> +1.24%, 141.1M vol) — awaiting 5:30 PM ET 10-Q filing"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "AVAV",
+      "price": 136.57,
+      "chgPct": 30.51,
+      "zvr": 8.9,
+      "cr": 91,
+      "rs": 86,
+      "alerts": [
+        "BO",
+        "VOL SURGE",
+        "POST-FOMC ROCK"
+      ],
+      "note": "Unfazed by hawkish dot plot (+30.47% -> +30.51%, 6.03M vol, 91% CR) — hold cleanly above $134.50 raised trail stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "ETON",
+      "price": 62.32,
+      "chgPct": 1.15,
+      "zvr": 1.5,
+      "cr": 21,
+      "rs": 84,
+      "alerts": [
+        "HOLDING ABOVE STOP"
+      ],
+      "note": "Steady post-FOMC (+1.18% -> +1.15%, 307K light vol) — remains $0.70 above $61.62 LOD trail stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "IOT",
+      "price": 42.26,
+      "chgPct": -2.56,
+      "zvr": 1.3,
+      "cr": 12,
+      "rs": 84,
+      "alerts": [
+        "DRIFTING LOWER"
+      ],
+      "note": "Slipped slightly post-FOMC (-2.28% -> -2.56%, 1.36M vol, 12% CR) — still well above $40.33 stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "S",
+      "price": 32.33,
+      "chgPct": -4.01,
+      "zvr": 2.9,
+      "cr": 18,
+      "rs": 85,
+      "alerts": [
+        "WHIPSAW AT $32.16 STOP",
+        "DOWN >=4%"
+      ],
+      "note": "Bounced off $32.10 LOD back above $32.16 (-4.60% -> -4.01%, 5.70M vol, 18% CR) — prior stop break triggered; keep tight risk control"
+    },
+    {
+      "list": "PORT",
+      "ticker": "DOCU",
+      "price": 85.25,
+      "chgPct": -3.95,
+      "zvr": 1.6,
+      "cr": 0,
+      "rs": 82,
+      "alerts": [
+        "FRESH LOD",
+        "DEEP STOP VIOLATION (<$88.50)"
+      ],
+      "note": "Plunged to fresh LOD post-FOMC (-3.44% -> -3.95%, $85.25 LOD, 952K vol, 0% CR) — now $3.25 below $88.50 stop; enforce stop/trim"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "AMGN",
+      "price": 479.92,
+      "chgPct": -0.25,
+      "zvr": 1.1,
+      "cr": 29,
+      "rs": 88,
+      "alerts": [
+        "DIPPED RED POST-FOMC"
+      ],
+      "note": "Slipped marginally red (+0.09% -> -0.25%, 506K vol) on hawkish dots — still tight under $488.53 52W hi"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "META",
+      "price": 647.52,
+      "chgPct": -1.98,
+      "zvr": 1.6,
+      "cr": 16,
+      "rs": 85,
+      "alerts": [
+        "BELOW $656.79 PIVOT"
+      ],
+      "note": "Held weak (-1.91% -> -1.98%, 5.21M vol) well below pivot — stay aside"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "ULTA",
+      "price": 647.85,
+      "chgPct": -2.2,
+      "zvr": 1.1,
+      "cr": 14,
+      "rs": 81,
+      "alerts": [
+        "WEAK"
+      ],
+      "note": "Faded post-FOMC (-1.85% -> -2.20%, 283K vol) — remain off active buy watch"
+    },
+    {
+      "list": "FLG",
+      "ticker": "SAIL",
+      "price": 24.4,
+      "chgPct": -6.83,
+      "zvr": 4.4,
+      "cr": 56,
+      "rs": 75,
+      "alerts": [
+        "DOWN >=3%",
+        "STOP VIOLATION"
+      ],
+      "note": "Pinned near $24.40 on heavy 15.97M vol — remains deep stop violation"
+    },
+    {
+      "list": "FLG",
+      "ticker": "ATEN",
+      "price": 37.12,
+      "chgPct": -7.7,
+      "zvr": 4.4,
+      "cr": 37,
+      "rs": 84,
+      "alerts": [
+        "DOWN >=7%",
+        "DILUTION TRAP"
+      ],
+      "note": "Heavy offering overhang (-7.70%, 1.68M vol) on 2nd equity offering in a week"
+    }
+  ],
+  "layerUpdates": {
+    "summary": "10 Leading vs. 20 Breaking Down — Hawkish 2027 FOMC dot plot (4.6% median vs. 4.1% prior) flipped QQQ (-0.07%) & IWM (-0.17%) red and pushed SPY to -0.42%; high-catalyst leaders in Biotech (MBX +57.85%), Defense (AVAV +30.51%), E-Commerce (CHWY +30.04%), and Memory (MU +9.73%) completely shrugged off the Fed, while Mega-Cap/Legacy SaaS (MSFT -4.28%, ADBE -4.87%, DOCU -3.95%) hit fresh LODs.",
+    "rows": [
+      {
+        "layer": "Biotech / Obesity",
+        "theme": "Healthcare",
+        "status": "Leading",
+        "rank": 98,
+        "delta1w": 14,
+        "todayPct": 22.8,
+        "thrust": 88.4,
+        "leaders": [
+          "MBX",
+          "ETON",
+          "AMGN"
+        ],
+        "note": "MBX surged back to +57.85% (84% CR) post-FOMC; ETON (+1.15%) steady; AMGN (-0.25%) mild dip"
+      },
+      {
+        "layer": "Defense / Drones",
+        "theme": "Aerospace & Defense",
+        "status": "Leading / Resilient",
+        "rank": 97,
+        "delta1w": 12,
+        "todayPct": 12.05,
+        "thrust": 49.2,
+        "leaders": [
+          "AVAV"
+        ],
+        "note": "AVAV (+30.51%, 6.03M vol, 91% CR) completely unbothered by hawkish dot plot"
+      },
+      {
+        "layer": "Semiconductors / Memory / EDA",
+        "theme": "AI Infrastructure",
+        "status": "Leading / Selective",
+        "rank": 89,
+        "delta1w": 12,
+        "todayPct": 2.15,
+        "thrust": 20.6,
+        "leaders": [
+          "MU",
+          "SNPS",
+          "SMH",
+          "NVDA",
+          "AVGO"
+        ],
+        "note": "MU (+9.73%, 30.2M vol, 87% CR) & SNPS (+6.54%) extended post-FOMC while SMH (+0.90%) & NVDA (+1.24%) pared gains"
+      },
+      {
+        "layer": "E-Commerce / Discount Retail",
+        "theme": "Consumer",
+        "status": "Selective Strength",
+        "rank": 76,
+        "delta1w": 6,
+        "todayPct": 5.1,
+        "thrust": 13.8,
+        "leaders": [
+          "CHWY",
+          "OLLI"
+        ],
+        "note": "CHWY reclaimed +30.04% (30.8M vol, 82% CR) post-FOMC; OLLI (+2.19%) steady"
+      },
+      {
+        "layer": "Quantum Computing",
+        "theme": "Frontier Tech",
+        "status": "Mixed / Rate-Watch",
+        "rank": 55,
+        "delta1w": -9,
+        "todayPct": -0.12,
+        "thrust": -2.4,
+        "leaders": [
+          "IONQ",
+          "RGTI"
+        ],
+        "note": "IONQ (+0.48%, 19.5M vol) & RGTI (-0.73%, 18.3M vol) holding midday ranges so far"
+      },
+      {
+        "layer": "Cybersecurity",
+        "theme": "Enterprise Software",
+        "status": "Breaking Down",
+        "rank": 46,
+        "delta1w": -27,
+        "todayPct": -4.95,
+        "thrust": -28.8,
+        "leaders": [
+          "ATEN",
+          "SAIL",
+          "S",
+          "CRWD"
+        ],
+        "note": "Heavy group damage: ATEN (-7.70%), SAIL (-6.83%), S (-4.01% whipsaw at $32.16 stop), CRWD (-3.21%)"
+      },
+      {
+        "layer": "Mega-Cap / Legacy SaaS",
+        "theme": "Software & Internet",
+        "status": "Breaking Down",
+        "rank": 16,
+        "delta1w": -20,
+        "todayPct": -3.78,
+        "thrust": -27.4,
+        "leaders": [
+          "MSFT",
+          "ADBE",
+          "DOCU",
+          "META"
+        ],
+        "note": "Fresh LODs post-FOMC: MSFT (-4.28%, 3% CR), ADBE (-4.87%, 2% CR pre-AMC ER), DOCU (-3.95%, 0% CR)"
+      }
+    ]
+  },
+  "intradayMovers": {
+    "baseline": "7:24 AM -> 8:18 AM -> 9:18 AM -> 10:30 AM -> 11:07 AM PT Cumulative Progression (Scan #5 · Immediate Post-FOMC)",
+    "carryoverProgression": [
+      {
+        "ticker": "MBX",
+        "progression": "+55.83% -> +59.50% -> +56.84% -> +55.67% -> +57.85%",
+        "price": 77.33,
+        "vol": "5.83M",
+        "cr": 84,
+        "status": "Rebounding Post-FOMC",
+        "note": "Shrugged off hawkish dot plot; climbed back to 84% CR"
+      },
+      {
+        "ticker": "AVAV",
+        "progression": "+29.40% -> +31.07% -> +29.59% -> +30.47% -> +30.51%",
+        "price": 136.57,
+        "vol": "6.03M",
+        "cr": 91,
+        "status": "Rock-Solid (PORT)",
+        "note": "91% CR on 6.03M vol — zero post-FOMC flinch above $134.50 stop"
+      },
+      {
+        "ticker": "CHWY",
+        "progression": "+26.63% -> +28.97% -> +29.65% -> +28.43% -> +30.04%",
+        "price": 26.75,
+        "vol": "30.79M",
+        "cr": 82,
+        "status": "Reclaimed +30%",
+        "note": "Rallied back above +30% on 30.8M vol right through the Fed release"
+      },
+      {
+        "ticker": "MU",
+        "progression": "+9.64% -> +9.73%",
+        "price": 729.87,
+        "vol": "30.24M",
+        "cr": 87,
+        "status": "Building / Extending",
+        "note": "Extended gains post-FOMC (87% CR, 30.2M vol) on CHIPS Act buyback unlock"
+      },
+      {
+        "ticker": "SNPS",
+        "progression": "+5.96% -> +6.49% -> +8.45% -> +6.34% -> +6.54%",
+        "price": 447.26,
+        "vol": "2.43M",
+        "cr": 71,
+        "status": "Firming Post-FOMC",
+        "note": "Ticked higher against red QQQ"
+      },
+      {
+        "ticker": "OLLI",
+        "progression": "+3.50% -> +2.26% -> +2.53% -> +2.46% -> +2.19%",
+        "price": 94.9,
+        "vol": "1.08M",
+        "cr": 67,
+        "status": "Holding Steady",
+        "note": "Defensive upper-range hold"
+      },
+      {
+        "ticker": "SPCX",
+        "progression": "+2.60% -> +2.41% -> +0.80% -> +2.03% -> +1.45%",
+        "price": 137.09,
+        "vol": "73.85M",
+        "cr": 74,
+        "status": "Holding Upper Range",
+        "note": "Modest post-FOMC trim, still 74% CR"
+      }
+    ],
+    "freshThisHour": [
+      {
+        "ticker": "FOMC / MACRO",
+        "price": 721.3,
+        "chgPct": -0.42,
+        "fromOpenPct": -0.13,
+        "offHighPct": -0.87,
+        "vol": "SPY",
+        "status": "Hawkish Dot Plot Shock",
+        "note": "Fed hiked +25 bps to 4.00%–4.25% (12-0) & raised 2027 median dot to 4.6% from 4.1% (17/18 higher); SPY/QQQ/IWM all red ahead of 2:30 PM ET Warsh presser"
+      }
+    ],
+    "fading": [
+      {
+        "ticker": "NAVN",
+        "price": 33.74,
+        "chgPct": 17.34,
+        "fromOpenPct": 1.93,
+        "note": "Cooled slightly (+18.90% -> +17.34%, 57% CR) on hawkish rate path"
+      },
+      {
+        "ticker": "CE",
+        "price": 46.31,
+        "chgPct": 1.94,
+        "fromOpenPct": 0.04,
+        "note": "Rate-sensitive fade (+2.60% -> +1.94%, 29% CR) back to open"
+      },
+      {
+        "ticker": "NVDA",
+        "price": 131.47,
+        "chgPct": 1.24,
+        "fromOpenPct": 1.16,
+        "note": "Pared gains (+1.78% -> +1.24%, 38% CR, 141.1M vol) post-FOMC; watching 5:30 PM ET 10-Q deadline"
+      },
+      {
+        "ticker": "DOCU",
+        "price": 85.25,
+        "chgPct": -3.95,
+        "fromOpenPct": -3.56,
+        "note": "FRESH LOD (-3.44% -> -3.95%, 0% CR) — $3.25 below $88.50 stop"
+      },
+      {
+        "ticker": "MSFT",
+        "price": 456.46,
+        "chgPct": -4.28,
+        "fromOpenPct": -2,
+        "note": "FRESH LOD (-3.72% -> -4.28%, 12.6M vol, 3% CR) — EU Azure scrutiny + hawkish Fed"
+      },
+      {
+        "ticker": "ADBE",
+        "price": 209.85,
+        "chgPct": -4.87,
+        "fromOpenPct": -3.67,
+        "note": "Pinned at LOD (-4.71% -> -4.87%, 2% CR) heading into AMC earnings"
+      }
+    ]
+  },
+  "leadingPulse": [
+    {
+      "ticker": "MU",
+      "signal": "Post-FOMC Relative Strength Standout (87% CR)",
+      "price": 729.87,
+      "detail": "+9.73% on 30.24M vol — actually extended gains after hawkish 2027 dot plot; #1 institutional semi watch after Warsh presser"
+    },
+    {
+      "ticker": "AVAV",
+      "signal": "PORT Post-FOMC Rock (91% CR)",
+      "price": 136.57,
+      "detail": "+30.51% on 6.03M vol — zero flinch on Fed release; hold cleanly above $134.50 raised trail stop"
+    },
+    {
+      "ticker": "CHWY",
+      "signal": "Reclaimed +30% Through Fed Volatility (82% CR)",
+      "price": 26.75,
+      "detail": "+30.04% on 30.79M vol — strong institutional accumulation ignoring rate shock"
+    },
+    {
+      "ticker": "DOCU",
+      "signal": "FRESH LOD / DEEP STOP VIOLATION (<$88.50)",
+      "price": 85.25,
+      "detail": "-3.95% (0% CR, 952K vol) — $3.25 below $88.50 stop; enforce stop/trim strictly"
+    },
+    {
+      "ticker": "S",
+      "signal": "WHIPSAW AT $32.16 STOP (-4.01%)",
+      "price": 32.33,
+      "detail": "Broke $32.16 to $32.10 LOD then bounced to $32.33 on 5.70M vol (18% CR) — honor stop/risk rules strictly"
+    },
+    {
+      "ticker": "MSFT",
+      "signal": "Mega-Cap Breakdown Drag (-4.28%)",
+      "price": 456.46,
+      "detail": "Fresh LOD $456.02 (12.62M vol, 3% CR) — primary drag on SPY/QQQ post-FOMC"
+    }
+  ]
+}
