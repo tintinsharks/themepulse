@@ -1,0 +1,668 @@
+{
+  "id": "brief-2026-12-09-intraday-1211",
+  "date": "2026-12-09",
+  "session": "intraday",
+  "label": "Intraday Scan #6 — Wed Dec 9, 2026 (12:11 PM PT / 3:11 PM ET · Power Hour / Post-Warsh Presser)",
+  "headline": "V-Shaped Rebound Off Warsh Presser Lows Flips IWM Green (+0.24%) & Lifts SMH (+1.41%): AVAV (+35.15%), MBX (+62.89% 52W Hi), SNPS (+9.37%) & OLLI (+3.62%) Surge Into Power Hour While DOCU (-4.68%) & IOT (-3.07%) Hit Fresh LODs",
+  "regime": {
+    "status": "Defensive / Post-Warsh V-Rebound (49 Min to Close · AVGO/ADBE AMC ER & NVDA 5:30 PM 10-Q Ahead)",
+    "exposure": "15%–25% (Hold Fire on New Longs Until Close; Enforce Portfolio Stop Rules)",
+    "breadth": "Improving Off Presser Lows (12 Leading vs. 18 Breaking Down) — Chair Warsh called Q4 growth 'quite strong' and inflation 'Job One'; SPY bounced from -0.97% ($716.71 LOD) to -0.51%, QQQ recovered from -0.63% ($644.94 LOD) to -0.05%, IWM flipped green (+0.24%), SMH jumped to +1.41%",
+    "indexes": [
+      {
+        "ticker": "SPY",
+        "price": 720.66,
+        "chgPct": -0.51,
+        "open": 722.22,
+        "hod": 727.64,
+        "lod": 716.71
+      },
+      {
+        "ticker": "QQQ",
+        "price": 649.39,
+        "chgPct": -0.05,
+        "open": 646.68,
+        "hod": 655.39,
+        "lod": 644.94
+      },
+      {
+        "ticker": "IWM",
+        "price": 271.14,
+        "chgPct": 0.24,
+        "open": 270.54,
+        "hod": 273.3,
+        "lod": 268.42
+      }
+    ]
+  },
+  "macroTape": [
+    {
+      "metric": "VIX",
+      "value": "21.93",
+      "change": "+0.46% (eased off 22.86 presser spike)"
+    },
+    {
+      "metric": "US 10Y",
+      "value": "5.00%",
+      "change": "-1 bp (2Y +2.7 bps to 4.85%; flattest 2s-10s in 2 yrs)"
+    },
+    {
+      "metric": "WTI Crude",
+      "value": "$82.31",
+      "change": "+0.02%"
+    },
+    {
+      "metric": "DXY",
+      "value": "105.12",
+      "change": "+0.40%"
+    }
+  ],
+  "breakouts": [
+    {
+      "ticker": "MBX",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 79.8,
+      "chgPct": 62.89,
+      "zvr": 10.4,
+      "thrust": 654.1,
+      "cr": 98,
+      "rs": 91,
+      "layer": "Biotech / Obesity",
+      "note": "SURGING TO 52W HI (+55.83% -> +59.50% -> +56.84% -> +55.67% -> +57.85% -> +62.89%, H $80.06, 6.33M vol, 98% CR)"
+    },
+    {
+      "ticker": "AVAV",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 141.43,
+      "chgPct": 35.15,
+      "zvr": 9.6,
+      "thrust": 337.4,
+      "cr": 96,
+      "rs": 89,
+      "layer": "Defense / Drones",
+      "note": "PORT MONSTER POWER HOUR SURGE (+29.40% -> +31.07% -> +29.59% -> +30.47% -> +30.51% -> +35.15%, fresh HOD $142.25, 6.98M vol, 96% CR) — raise trail stop to $138.00"
+    },
+    {
+      "ticker": "CHWY",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "9M"
+      ],
+      "price": 25.79,
+      "chgPct": 25.32,
+      "zvr": 8.8,
+      "thrust": 222.8,
+      "cr": 49,
+      "rs": 80,
+      "layer": "E-Commerce / Pet Retail",
+      "note": "POWER HOUR PROFIT-TAKING (+26.63% -> +28.97% -> +29.65% -> +28.43% -> +30.04% -> +25.32%, 35.48M vol, 49% CR)"
+    },
+    {
+      "ticker": "NAVN",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 33.88,
+      "chgPct": 17.83,
+      "zvr": 6.1,
+      "thrust": 108.8,
+      "cr": 62,
+      "rs": 86,
+      "layer": "Enterprise Travel SaaS",
+      "note": "FIRMING POST-PRESSER (+20.47% -> +18.61% -> +18.38% -> +18.90% -> +17.34% -> +17.83%, 9.33M vol, 62% CR)"
+    },
+    {
+      "ticker": "MU",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "9M"
+      ],
+      "price": 727.52,
+      "chgPct": 9.39,
+      "zvr": 5.4,
+      "thrust": 50.7,
+      "cr": 84,
+      "rs": 88,
+      "layer": "Memory / AI Semis",
+      "note": "HOLDING HIGH (+9.64% -> +9.73% -> +9.39%, 37.39M vol, 84% CR) — cleanly bounced off $719.17 presser dip"
+    },
+    {
+      "ticker": "SNPS",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 459.14,
+      "chgPct": 9.37,
+      "zvr": 3.8,
+      "thrust": 35.6,
+      "cr": 88,
+      "rs": 85,
+      "layer": "EDA / Semis",
+      "note": "POWER HOUR BREAKOUT (+5.96% -> +6.49% -> +8.45% -> +6.34% -> +6.54% -> +9.37%, 2.86M vol, 88% CR)"
+    },
+    {
+      "ticker": "OLLI",
+      "types": [
+        "ZANGER"
+      ],
+      "price": 96.23,
+      "chgPct": 3.62,
+      "zvr": 2.1,
+      "thrust": 7.6,
+      "cr": 88,
+      "rs": 81,
+      "layer": "Discount Retail",
+      "note": "POWER HOUR BREAKOUT (+3.50% -> +2.26% -> +2.53% -> +2.46% -> +2.19% -> +3.62%, fresh HOD $96.91, 1.37M vol, 88% CR)"
+    },
+    {
+      "ticker": "SPCX",
+      "types": [
+        "9M"
+      ],
+      "price": 138.45,
+      "chgPct": 2.46,
+      "zvr": 2.9,
+      "thrust": 7.1,
+      "cr": 90,
+      "rs": 79,
+      "layer": "Space / Aerospace",
+      "note": "REBOUNDING TO HOD (+2.60% -> +2.41% -> +0.80% -> +2.03% -> +1.45% -> +2.46%, 86.89M vol, 90% CR)"
+    },
+    {
+      "ticker": "IONQ",
+      "types": [
+        "9M"
+      ],
+      "price": 31.7,
+      "chgPct": 2.09,
+      "zvr": 2.5,
+      "thrust": 5.2,
+      "cr": 44,
+      "rs": 74,
+      "layer": "Quantum Computing",
+      "note": "QUANTUM POWER HOUR REVERSAL (+0.48% -> +2.09%, 22.17M vol, 44% CR) — snapped higher with IWM green flip"
+    },
+    {
+      "ticker": "CE",
+      "types": [
+        "SB$"
+      ],
+      "price": 46.54,
+      "chgPct": 2.4,
+      "zvr": 2,
+      "thrust": 4.8,
+      "cr": 38,
+      "rs": 73,
+      "layer": "Specialty Chemicals",
+      "note": "REBOUNDING (+3.74% -> +3.13% -> +2.60% -> +1.94% -> +2.40%, 1.59M vol, 38% CR)"
+    },
+    {
+      "ticker": "RGTI",
+      "types": [
+        "9M"
+      ],
+      "price": 11.16,
+      "chgPct": 1.97,
+      "zvr": 2.3,
+      "thrust": 4.5,
+      "cr": 57,
+      "rs": 73,
+      "layer": "Quantum Computing",
+      "note": "QUANTUM GREEN FLIP (-0.73% -> +1.97%, 21.95M vol, 57% CR) — Power Hour risk-on turn"
+    },
+    {
+      "ticker": "NVDA",
+      "types": [
+        "9M"
+      ],
+      "price": 131.35,
+      "chgPct": 1.15,
+      "zvr": 1.7,
+      "thrust": 2,
+      "cr": 35,
+      "rs": 62,
+      "layer": "AI Semiconductors",
+      "note": "HOLDING MODEST GREEN (+1.96% -> +2.72% -> +2.01% -> +1.78% -> +1.24% -> +1.15%, 166.75M vol) — awaiting 5:30 PM ET 10-Q filing"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "AVAV",
+      "price": 141.43,
+      "chgPct": 35.15,
+      "zvr": 9.6,
+      "cr": 96,
+      "rs": 89,
+      "alerts": [
+        "BO",
+        "POWER HOUR SURGE",
+        "RAISE STOP TO $138.00"
+      ],
+      "note": "Monster Power Hour surge (+30.51% -> +35.15%, fresh HOD $142.25, 6.98M vol, 96% CR) — raise trail stop from $134.50 to $138.00"
+    },
+    {
+      "list": "PORT",
+      "ticker": "ETON",
+      "price": 62.48,
+      "chgPct": 1.4,
+      "zvr": 1.5,
+      "cr": 26,
+      "rs": 84,
+      "alerts": [
+        "REBOUNDING ABOVE STOP"
+      ],
+      "note": "Firmed off presser dip (+1.15% -> +1.40%, 356K vol, 26% CR) — $0.86 above $61.62 trail stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "IOT",
+      "price": 42.04,
+      "chgPct": -3.07,
+      "zvr": 1.5,
+      "cr": 9,
+      "rs": 83,
+      "alerts": [
+        "NEW DOWN >=3% ALERT",
+        "FRESH LOD"
+      ],
+      "note": "Hit fresh LOD $41.90 (-2.56% -> -3.07%, 1.82M vol, 9% CR) — still $1.71 above $40.33 stop; watch close closely"
+    },
+    {
+      "list": "PORT",
+      "ticker": "S",
+      "price": 32.37,
+      "chgPct": -3.89,
+      "zvr": 3.1,
+      "cr": 21,
+      "rs": 85,
+      "alerts": [
+        "POST-STOP WHIPSAW",
+        "DOWN >=3%"
+      ],
+      "note": "Holding slightly above $32.16 (-4.01% -> -3.89%, 7.46M vol, 21% CR) after earlier break to $32.10 LOD — maintain strict stop discipline"
+    },
+    {
+      "list": "PORT",
+      "ticker": "DOCU",
+      "price": 84.61,
+      "chgPct": -4.68,
+      "zvr": 1.9,
+      "cr": 8,
+      "rs": 81,
+      "alerts": [
+        "DEEPENED FRESH LOD",
+        "SEVERE STOP VIOLATION (<$88.50)"
+      ],
+      "note": "Deepened to fresh LOD $84.29 (-3.95% -> -4.68%, 1.27M vol, 8% CR) — now $3.89 below $88.50 stop; enforce stop/trim strictly"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "AMGN",
+      "price": 480.67,
+      "chgPct": -0.09,
+      "zvr": 1.2,
+      "cr": 36,
+      "rs": 88,
+      "alerts": [
+        "CLAWED BACK NEAR FLAT"
+      ],
+      "note": "Recovered post-presser (-0.25% -> -0.09%, 675K vol) — remains tight under $488.53 52W hi"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "META",
+      "price": 648.14,
+      "chgPct": -1.89,
+      "zvr": 1.8,
+      "cr": 36,
+      "rs": 85,
+      "alerts": [
+        "BELOW $656.79 PIVOT"
+      ],
+      "note": "Bounced off $639.75 presser LOD (-1.98% -> -1.89%, 7.06M vol) — still well below pivot; stay aside"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "ULTA",
+      "price": 650.28,
+      "chgPct": -1.84,
+      "zvr": 1.2,
+      "cr": 24,
+      "rs": 81,
+      "alerts": [
+        "WEAK"
+      ],
+      "note": "Mild bounce (-2.20% -> -1.84%, 354K vol) — remain off active buy watch"
+    },
+    {
+      "list": "FLG",
+      "ticker": "SAIL",
+      "price": 24.34,
+      "chgPct": -7.06,
+      "zvr": 4.6,
+      "cr": 52,
+      "rs": 75,
+      "alerts": [
+        "DOWN >=7%",
+        "STOP VIOLATION"
+      ],
+      "note": "Heavy 17.64M vol (-6.83% -> -7.06%) — remains deep stop violation"
+    },
+    {
+      "list": "FLG",
+      "ticker": "ATEN",
+      "price": 37.53,
+      "chgPct": -6.67,
+      "zvr": 4.6,
+      "cr": 53,
+      "rs": 84,
+      "alerts": [
+        "DOWN >=6%",
+        "DILUTION TRAP"
+      ],
+      "note": "Slight bounce off lows (-7.70% -> -6.67%, 1.94M vol) — still trapped by 2nd equity offering in a week"
+    }
+  ],
+  "layerUpdates": {
+    "summary": "12 Leading vs. 18 Breaking Down — Equities staged a V-shaped rebound off 2:30–2:35 PM ET Warsh presser lows, flipping IWM green (+0.24%) and lifting SMH (+1.41%). Biotech (MBX +62.89% 52W hi), Defense (AVAV +35.15%), Semis/EDA (MU +9.39%, SNPS +9.37%), Discount Retail (OLLI +3.62%), Space (SPCX +2.46%), and Quantum (IONQ +2.09%, RGTI +1.97%) led Power Hour strength, while Mega-Cap/Legacy SaaS (MSFT -4.36%, ADBE -5.38%, DOCU -4.68%) and Cybersecurity (SAIL -7.06%, ATEN -6.67%, S -3.89%, CRWD -3.34%) stayed under heavy pressure.",
+    "rows": [
+      {
+        "layer": "Biotech / Obesity",
+        "theme": "Healthcare",
+        "status": "Leading / Expanding",
+        "rank": 99,
+        "delta1w": 15,
+        "todayPct": 24.9,
+        "thrust": 95.2,
+        "leaders": [
+          "MBX",
+          "ETON",
+          "AMGN"
+        ],
+        "note": "MBX surged to +62.89% (H $80.06 52W hi, 98% CR); ETON (+1.40%) firmed; AMGN (-0.09%) clawed back near flat"
+      },
+      {
+        "layer": "Defense / Drones",
+        "theme": "Aerospace & Defense",
+        "status": "Leading / Accelerating",
+        "rank": 98,
+        "delta1w": 13,
+        "todayPct": 14.1,
+        "thrust": 58.6,
+        "leaders": [
+          "AVAV"
+        ],
+        "note": "AVAV exploded to +35.15% (fresh HOD $142.25, 6.98M vol, 96% CR) in Power Hour"
+      },
+      {
+        "layer": "Semiconductors / Memory / EDA",
+        "theme": "AI Infrastructure",
+        "status": "Leading / Rebounding",
+        "rank": 92,
+        "delta1w": 14,
+        "todayPct": 2.95,
+        "thrust": 28.4,
+        "leaders": [
+          "MU",
+          "SNPS",
+          "SMH",
+          "NVDA",
+          "AVGO"
+        ],
+        "note": "SMH jumped to +1.41%; SNPS broke out to +9.37% (88% CR); MU held +9.39% (84% CR); AVGO flipped slightly red (-0.06%) pre-AMC ER"
+      },
+      {
+        "layer": "Space / Discount Retail",
+        "theme": "Selective Strength",
+        "status": "Breaking Out",
+        "rank": 80,
+        "delta1w": 8,
+        "todayPct": 3.04,
+        "thrust": 14.7,
+        "leaders": [
+          "OLLI",
+          "SPCX",
+          "CHWY"
+        ],
+        "note": "OLLI broke out to fresh HOD (+3.62%, 88% CR) & SPCX rebounded to +2.46% (90% CR), offsetting CHWY profit-taking (+30.04% -> +25.32%)"
+      },
+      {
+        "layer": "Quantum Computing",
+        "theme": "Frontier Tech",
+        "status": "Power Hour Reversal",
+        "rank": 64,
+        "delta1w": -4,
+        "todayPct": 2.03,
+        "thrust": 9.7,
+        "leaders": [
+          "IONQ",
+          "RGTI"
+        ],
+        "note": "Both snapped green in Power Hour alongside IWM: IONQ (+2.09%, 22.2M vol) & RGTI (+1.97%, 22.0M vol)"
+      },
+      {
+        "layer": "Cybersecurity",
+        "theme": "Enterprise Software",
+        "status": "Breaking Down",
+        "rank": 44,
+        "delta1w": -28,
+        "todayPct": -5.24,
+        "thrust": -30.1,
+        "leaders": [
+          "SAIL",
+          "ATEN",
+          "S",
+          "CRWD"
+        ],
+        "note": "Persistent group distribution: SAIL (-7.06%), ATEN (-6.67%), S (-3.89%), CRWD (-3.34%)"
+      },
+      {
+        "layer": "Mega-Cap / Legacy SaaS",
+        "theme": "Software & Internet",
+        "status": "Breaking Down",
+        "rank": 14,
+        "delta1w": -22,
+        "todayPct": -4.08,
+        "thrust": -31.2,
+        "leaders": [
+          "ADBE",
+          "DOCU",
+          "MSFT",
+          "IOT",
+          "META"
+        ],
+        "note": "Fresh LODs across software: ADBE (-5.38% pre-AMC ER), DOCU (-4.68%), MSFT (-4.36%), IOT (-3.07%)"
+      }
+    ]
+  },
+  "intradayMovers": {
+    "baseline": "7:24 AM -> 8:18 AM -> 9:18 AM -> 10:30 AM -> 11:07 AM -> 12:11 PM PT Cumulative Progression (Scan #6 · Power Hour / Post-Warsh Presser)",
+    "carryoverProgression": [
+      {
+        "ticker": "MBX",
+        "progression": "+55.83% -> +59.50% -> +56.84% -> +55.67% -> +57.85% -> +62.89%",
+        "price": 79.8,
+        "vol": "6.33M",
+        "cr": 98,
+        "status": "Surging to 52W Hi",
+        "note": "Exploded to $80.06 52W hi (98% CR) into Power Hour"
+      },
+      {
+        "ticker": "AVAV",
+        "progression": "+29.40% -> +31.07% -> +29.59% -> +30.47% -> +30.51% -> +35.15%",
+        "price": 141.43,
+        "vol": "6.98M",
+        "cr": 96,
+        "status": "Monster Power Hour Surge (PORT)",
+        "note": "Fresh HOD $142.25 on 6.98M vol (96% CR) — raise trail stop to $138.00"
+      },
+      {
+        "ticker": "SNPS",
+        "progression": "+5.96% -> +6.49% -> +8.45% -> +6.34% -> +6.54% -> +9.37%",
+        "price": 459.14,
+        "vol": "2.86M",
+        "cr": 88,
+        "status": "Power Hour Breakout",
+        "note": "Jumped +2.83% in the last hour to 88% CR"
+      },
+      {
+        "ticker": "MU",
+        "progression": "+9.64% -> +9.73% -> +9.39%",
+        "price": 727.52,
+        "vol": "37.39M",
+        "cr": 84,
+        "status": "Holding High",
+        "note": "Cleanly bounced off $719.17 presser dip on 37.4M vol"
+      },
+      {
+        "ticker": "OLLI",
+        "progression": "+3.50% -> +2.26% -> +2.53% -> +2.46% -> +2.19% -> +3.62%",
+        "price": 96.23,
+        "vol": "1.37M",
+        "cr": 88,
+        "status": "Power Hour Breakout",
+        "note": "Fresh HOD $96.91 (88% CR)"
+      },
+      {
+        "ticker": "SPCX",
+        "progression": "+2.60% -> +2.41% -> +0.80% -> +2.03% -> +1.45% -> +2.46%",
+        "price": 138.45,
+        "vol": "86.89M",
+        "cr": 90,
+        "status": "Rebounding to HOD",
+        "note": "Snapped back to 90% CR on 86.9M vol"
+      },
+      {
+        "ticker": "NAVN",
+        "progression": "+20.47% -> +18.61% -> +18.38% -> +18.90% -> +17.34% -> +17.83%",
+        "price": 33.88,
+        "vol": "9.33M",
+        "cr": 62,
+        "status": "Firming",
+        "note": "Stabilized post-presser above $33.10 open"
+      }
+    ],
+    "freshThisHour": [
+      {
+        "ticker": "IWM / SMH",
+        "price": 271.14,
+        "chgPct": 0.24,
+        "fromOpenPct": 0.22,
+        "offHighPct": -0.79,
+        "vol": "Indexes",
+        "status": "V-Shaped Presser Rebound",
+        "note": "IWM flipped green (-0.68% LOD -> +0.24%) and SMH surged (+0.53% dip -> +1.41%) after Chair Warsh highlighted 'quite strong' Q4 growth"
+      },
+      {
+        "ticker": "IONQ / RGTI",
+        "price": 31.7,
+        "chgPct": 2.09,
+        "fromOpenPct": 1.85,
+        "offHighPct": -4.2,
+        "vol": "22.2M / 22.0M",
+        "status": "Quantum Power Hour Green Flip",
+        "note": "IONQ (+0.48% -> +2.09%) and RGTI (-0.73% -> +1.97%) reversed sharply higher with small-cap risk-on turn"
+      }
+    ],
+    "fading": [
+      {
+        "ticker": "CHWY",
+        "price": 25.79,
+        "chgPct": 25.32,
+        "fromOpenPct": 3.2,
+        "note": "Power Hour profit-taking (+30.04% -> +25.32%, 35.5M vol, CR dropped from 82% to 49%)"
+      },
+      {
+        "ticker": "DOCU",
+        "price": 84.61,
+        "chgPct": -4.68,
+        "fromOpenPct": -4.28,
+        "note": "DEEPENED FRESH LOD (-3.95% -> -4.68%, $84.29 LOD, 8% CR) — now $3.89 below $88.50 stop"
+      },
+      {
+        "ticker": "IOT",
+        "price": 42.04,
+        "chgPct": -3.07,
+        "fromOpenPct": -2.95,
+        "note": "NEW DOWN >=3% ALERT (-2.56% -> -3.07%, fresh LOD $41.90, 9% CR) — still $1.71 above $40.33 stop"
+      },
+      {
+        "ticker": "ADBE",
+        "price": 208.72,
+        "chgPct": -5.38,
+        "fromOpenPct": -4.19,
+        "note": "Fresh LOD $207.36 (-4.87% -> -5.38%, 5.32M vol, 12% CR) heading into AMC earnings"
+      },
+      {
+        "ticker": "MSFT",
+        "price": 456.1,
+        "chgPct": -4.36,
+        "fromOpenPct": -2.08,
+        "note": "Fresh LOD $453.81 (-4.28% -> -4.36%, 15.72M vol, 13% CR) — primary mega-cap drag"
+      },
+      {
+        "ticker": "AVGO",
+        "price": 311.85,
+        "chgPct": -0.06,
+        "fromOpenPct": -0.35,
+        "note": "Flipped slightly red (+0.24% -> -0.06%, 13.24M vol) into AMC earnings"
+      }
+    ]
+  },
+  "leadingPulse": [
+    {
+      "ticker": "AVAV",
+      "signal": "PORT Monster Power Hour Surge (96% CR)",
+      "price": 141.43,
+      "detail": "+35.15% on 6.98M vol (fresh HOD $142.25) — textbook institutional accumulation; raise trail stop from $134.50 to $138.00"
+    },
+    {
+      "ticker": "MBX",
+      "signal": "52-Week High Power Hour Acceleration (98% CR)",
+      "price": 79.8,
+      "detail": "+62.89% on 6.33M vol (H $80.06) — zero rate sensitivity; extended for fresh chases"
+    },
+    {
+      "ticker": "SNPS",
+      "signal": "Power Hour Semi/EDA Breakout (88% CR)",
+      "price": 459.14,
+      "detail": "+9.37% on 2.86M vol — surged +2.83% in the last hour; watch closing range into the bell"
+    },
+    {
+      "ticker": "MU",
+      "signal": "Institutional Semi Anchor Holding High (84% CR)",
+      "price": 727.52,
+      "detail": "+9.39% on 37.39M vol — absorbed Warsh presser dip ($719.17) cleanly; #1 semi watch into close"
+    },
+    {
+      "ticker": "DOCU",
+      "signal": "SEVERE STOP VIOLATION / DEEPENED LOD (-4.68%)",
+      "price": 84.61,
+      "detail": "Fresh LOD $84.29 (8% CR) — now $3.89 below $88.50 stop; enforce stop/trim before close"
+    },
+    {
+      "ticker": "IOT",
+      "signal": "NEW PORT DOWN >=3% ALERT (-3.07%)",
+      "price": 42.04,
+      "detail": "Fresh LOD $41.90 (1.82M vol, 9% CR) — still $1.71 above $40.33 stop; monitor closing tape closely"
+    }
+  ]
+}
