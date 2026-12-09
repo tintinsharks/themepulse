@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-09-0947.json",
+  "latest": "zanger-2026-12-09-1031.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-09-1031",
+      "file": "zanger-2026-12-09-1031.json",
+      "date": "2026-12-09",
+      "et": "2026-12-09 10:31 ET",
+      "phase": "open",
+      "label": "2026-12-09 10:31 ET · OPENING RANGE SCAN",
+      "subject": "🔔 Open Best Setups: FLYW, UPBD, DXC · 20 BO (11 NEW) · ⚠️ 8 DMG | SPY -0.0% QQQ +0.2% — 10:31 ET",
+      "breakoutCount": 20,
+      "moverCount": 21,
+      "decision": "NO",
+      "score": 40
+    },
     {
       "id": "zanger-2026-12-09-0947",
       "file": "zanger-2026-12-09-0947.json",
@@ -195,19 +208,6 @@
       "moverCount": 9,
       "decision": "NO",
       "score": 40
-    },
-    {
-      "id": "zanger-2026-12-08-0817",
-      "file": "zanger-2026-12-08-0817.json",
-      "date": "2026-12-08",
-      "et": "2026-12-08 08:17 ET",
-      "phase": "premarket",
-      "label": "2026-12-08 08:17 ET · PRE-MARKET BRIEF",
-      "subject": "☀️ Pre-Market Brief: 6 Gappers · 1 On Deck | S&P 0.0% NQ +0.6% — 08:17 ET",
-      "breakoutCount": 13,
-      "moverCount": 15,
-      "decision": "NO",
-      "score": 34
     }
   ]
 }
