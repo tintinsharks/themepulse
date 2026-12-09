@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-09-1031.json",
+  "latest": "zanger-2026-12-09-1126.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-09-1126",
+      "file": "zanger-2026-12-09-1126.json",
+      "date": "2026-12-09",
+      "et": "2026-12-09 11:26 ET",
+      "phase": "midday",
+      "label": "2026-12-09 11:26 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: PCOR, FLYW, GDYN · 12 BO (1 NEW) · ⚠️ 8 DMG | SPY +0.1% QQQ +0.5% — 11:26 ET",
+      "breakoutCount": 12,
+      "moverCount": 12,
+      "decision": "NO",
+      "score": 39
+    },
     {
       "id": "zanger-2026-12-09-1031",
       "file": "zanger-2026-12-09-1031.json",
@@ -195,19 +208,6 @@
       "moverCount": 17,
       "decision": "NO",
       "score": 33
-    },
-    {
-      "id": "zanger-2026-12-08-0931",
-      "file": "zanger-2026-12-08-0931.json",
-      "date": "2026-12-08",
-      "et": "2026-12-08 09:31 ET",
-      "phase": "open",
-      "label": "2026-12-08 09:31 ET · OPENING RANGE SCAN",
-      "subject": "🔔 Open Best Setups: OKTA, CRWD, PCOR · 5 BO (4 NEW) | SPY +0.2% QQQ +0.4% — 09:31 ET",
-      "breakoutCount": 5,
-      "moverCount": 9,
-      "decision": "NO",
-      "score": 40
     }
   ]
 }
