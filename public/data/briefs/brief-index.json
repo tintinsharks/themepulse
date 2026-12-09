@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-08-pm.json",
+  "latest": "brief-2026-12-09-am.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-09-am",
+      "date": "2026-12-09",
+      "session": "am",
+      "label": "Premarket Brief — Wed Dec 9, 2026 (FOMC Day)",
+      "file": "brief-2026-12-09-am.json",
+      "regime": "Caution / Defensive FOMC Posture (20%-30% Exposure — No New Pre-2PM Chases)"
+    },
     {
       "id": "brief-2026-12-08-pm",
       "date": "2026-12-08",
