@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-08-1918",
-  "generatedAt": "2026-12-09T00:18:53.760Z",
+  "id": "zanger-2026-12-08-1939",
+  "generatedAt": "2026-12-09T00:39:33.475Z",
   "stamp": {
     "date": "2026-12-08",
-    "hhmm": "1918",
-    "pretty": "2026-12-08 19:18 ET",
+    "hhmm": "1939",
+    "pretty": "2026-12-08 19:39 ET",
     "hours": 19,
-    "minutes": 18,
+    "minutes": 39,
     "day": 2
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-09",
-  "subject": "🎯 Best Setups: APPN, FROG, PRCH · 49 BO · ⚠️ 8 DMG | SPY +0.4% QQQ +0.9% — 19:18 ET",
+  "subject": "🎯 Best Setups: APPN, FROG, PRCH · 49 BO · ⚠️ 8 DMG | SPY +0.4% QQQ +0.9% — 19:39 ET",
   "breakoutCount": 49,
   "moverCount": 49,
   "market": {
@@ -67,45 +67,45 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 725.54,
-        "change": 1.18,
-        "changePct": 0.16
+        "price": 722.63013,
+        "change": -1.73,
+        "changePct": -0.24
       },
       {
         "name": "Nasdaq 100",
-        "price": 647.18,
-        "change": -2.55,
-        "changePct": -0.39
+        "price": 648.38,
+        "change": -1.35,
+        "changePct": -0.21
       },
       {
         "name": "Russell 2000",
-        "price": 269.7985,
-        "change": -0.69,
-        "changePct": -0.26
+        "price": 270.03,
+        "change": -0.46,
+        "changePct": -0.17
       },
       {
         "name": "Dow",
-        "price": 505.8952,
-        "change": -1.62,
-        "changePct": -0.32
+        "price": 506.29,
+        "change": -1.23,
+        "changePct": -0.24
       },
       {
         "name": "Crude Oil",
-        "price": 82.15,
-        "change": -0.14,
-        "changePct": -0.17013
+        "price": 82.1,
+        "change": -0.19,
+        "changePct": -0.23089
       },
       {
         "name": "Gold",
-        "price": 3777.3,
-        "change": -19.8,
-        "changePct": -0.52145
+        "price": 3791,
+        "change": -6.1,
+        "changePct": -0.16065
       },
       {
         "name": "BTC/USD",
-        "price": 47402.58,
-        "change": 0.853,
-        "changePct": 0.00179951
+        "price": 47436.07,
+        "change": 141.687,
+        "changePct": 0.29959
       }
     ],
     "vix": {
@@ -219,7 +219,7 @@
         "theme": "Shipping",
         "prevChg": 2.69376,
         "chg": 1.1965,
-        "cr": 95,
+        "cr": 93,
         "reason": "dropped from breakout"
       },
       {
@@ -1419,44 +1419,6 @@
         "headlines": []
       },
       {
-        "ticker": "INSW",
-        "company": "International Seaways, Inc.",
-        "theme": "Shipping",
-        "layer": "Tankers",
-        "layerStatus": "lead",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 69,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (69/100) · Tape 27/50 (Thr +6, CR +13, Grn +8) · Struct 28/50 (RS +15, EMA/Fresh +6, PP/BO +4, Theme +3) · Group +10 (Layer RS 98 (+4), Ind RS 82 (+3), #3/41 (+3)) · Fund EPS 95 +2 · Alpha +2 (UDV +2)",
-        "price": 109.95,
-        "chg": 1.1965,
-        "fromOpen": 2.1745190967382255,
-        "thrust": 0.6,
-        "zvr": 1.72,
-        "cr": 95,
-        "rs": 95,
-        "eps": 95,
-        "adr": 3.6,
-        "off52": -12.9,
-        "sma20Pct": 7,
-        "isFresh": true,
-        "emaStack": false,
-        "ppCount": 2,
-        "avgDollarVol": 79596398,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 58,
-        "earningsDisplay": "~2/6/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
         "ticker": "AMC",
         "company": "AMC Entertainment Holdings, Inc.",
         "theme": "Internet",
@@ -1580,6 +1542,44 @@
         "rsl": false,
         "earningsDays": 74,
         "earningsDisplay": "~2/22/2027",
+        "topHeadline": null,
+        "topHeadlineSource": null,
+        "topHeadlineUrl": null,
+        "headlines": []
+      },
+      {
+        "ticker": "INSW",
+        "company": "International Seaways, Inc.",
+        "theme": "Shipping",
+        "layer": "Tankers",
+        "layerStatus": "lead",
+        "tier": "lead",
+        "grade": "A",
+        "aPlusScore": 68,
+        "gradeTone": "cyan",
+        "aPlusTip": "A (68/100) · Tape 26/50 (Thr +6, CR +12, Grn +8) · Struct 28/50 (RS +15, EMA/Fresh +6, PP/BO +4, Theme +3) · Group +10 (Layer RS 98 (+4), Ind RS 82 (+3), #3/41 (+3)) · Fund EPS 95 +2 · Alpha +2 (UDV +2)",
+        "price": 109.95,
+        "chg": 1.1965,
+        "fromOpen": 2.1745190967382255,
+        "thrust": 0.6,
+        "zvr": 1.72,
+        "cr": 93,
+        "rs": 95,
+        "eps": 95,
+        "adr": 3.6,
+        "off52": -12.9,
+        "sma20Pct": 7,
+        "isFresh": true,
+        "emaStack": false,
+        "ppCount": 2,
+        "avgDollarVol": 79596398,
+        "breakoutTypes": [],
+        "isBreakout": false,
+        "qualifiesZanger": false,
+        "inAdr5Liq": false,
+        "rsl": false,
+        "earningsDays": 58,
+        "earningsDisplay": "~2/6/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
         "topHeadlineUrl": null,
@@ -4000,26 +4000,6 @@
     "fourOfFiveCount": 0
   },
   "headlines": {
-    "UNFI": [
-      {
-        "title": "UNFI earnings analysis: questions answered and next catalysts",
-        "source": "",
-        "date": "Today 03:00PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/unfi-earnings-analysis-questions-answered-200016503.html"
-      },
-      {
-        "title": "UNFI believes it is on the cusp of returning to growth",
-        "source": "",
-        "date": "12:15PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/unfi-believes-cusp-returning-growth-171500855.html"
-      },
-      {
-        "title": "UNFI Stock Jumps As Q1 Earnings Beat Estimates, Company Reaffirms FY27 Outlook",
-        "source": "",
-        "date": "11:35AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/unfi-stock-jumps-q1-earnings-163527690.html"
-      }
-    ],
     "AKAM": [
       {
         "title": "Akamai Technologies Inc. stock outperforms competitors on strong trading day",
@@ -4048,14 +4028,6 @@
         "url": "/news/429041/bull-of-the-day-elf-beauty-elf"
       }
     ],
-    "APPN": [
-      {
-        "title": "Appian to Present in Upcoming Investor Conferences",
-        "source": "",
-        "date": "Dec-01-26 04:05PM",
-        "url": "/news/428793/appian-to-present-in-upcoming-investor-conferences"
-      }
-    ],
     "WLY": [
       {
         "title": "Wiley Misses On EPS But AI Licensing And Research Strength Force A Higher AI Target As Learning Lags",
@@ -4074,40 +4046,6 @@
         "source": "",
         "date": "07:38AM",
         "url": "https://finance.yahoo.com/markets/stocks/articles/john-wiley-sons-fiscal-q2-123826996.html"
-      }
-    ],
-    "SAIL": [
-      {
-        "title": "Stock market today: Dow, S&P 500, Nasdaq rebound as software stocks climb, with Fed in focus",
-        "source": "",
-        "date": "Today 04:07PM",
-        "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
-      },
-      {
-        "title": "SailPoint earnings analysis: questions answered and next catalysts",
-        "source": "",
-        "date": "03:21PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/sailpoint-earnings-analysis-questions-answered-202148620.html"
-      },
-      {
-        "title": "SailPoint's AI And SaaS Momentum Accelerates, But An In-Line Quarter Misses The Whisper As Total ARR Growth Stalls Near 25%",
-        "source": "",
-        "date": "10:51AM",
-        "url": "/news/431325/sailpoints-ai-and-saas-momentum-accelerates-but-an-in-line-quarter-misses-the-whisper-as-total-arr-growth-stalls-near-25"
-      }
-    ],
-    "QLYS": [
-      {
-        "title": "Cybersecurity Stocks Surge: What's Driving the Positivity?",
-        "source": "",
-        "date": "Dec-04-26 10:15AM",
-        "url": "/news/430287/cybersecurity-stocks-surge-whats-driving-the-positivity"
-      },
-      {
-        "title": "Here's how to find value in cybersecurity stocks after a strong year",
-        "source": "",
-        "date": "Nov-25-26 07:30AM",
-        "url": "https://www.marketwatch.com/story/heres-how-to-find-value-in-cybersecurity-stocks-after-a-strong-year-7fbe1f80?mod=mw_FV"
       }
     ],
     "ATEN": [
@@ -4130,46 +4068,6 @@
         "url": "/news/429633/a10-networks-announces-pricing-of-1525-million-offering-of-common-stock"
       }
     ],
-    "ZETA": [
-      {
-        "title": "Zeta Global Completes Acquisition of Tealium",
-        "source": "",
-        "date": "Today 04:05PM",
-        "url": "https://www.businesswire.com/news/home/20261208686949/en/"
-      },
-      {
-        "title": "Zeta Global to Acquire Tealium, Strengthening Its Intelligent AI Infrastructure and Advancing Enterprise Data Sovereignty for the Agentic Era",
-        "source": "",
-        "date": "Dec-02-26 03:05PM",
-        "url": "/news/429374/zeta-global-to-acquire-tealium-strengthening-its-intelligent-ai-infrastructure-and-advancing-enterprise-data-sovereignty-for-the-agentic-era"
-      },
-      {
-        "title": "Athena by Zeta Helps Enterprises Turn Holiday Shopping Intelligence into Action as Client AI Usage Grows 371% Year Over Year",
-        "source": "",
-        "date": "07:05AM",
-        "url": "/news/429112/athena-by-zeta-helps-enterprises-turn-holiday-shopping-intelligence-into-action-as-client-ai-usage-grows-371-year-over-year"
-      }
-    ],
-    "AMC": [
-      {
-        "title": "AMC CEO Threatens Legal Action Against Robinhood And 16 Other Exchanges Over Unauthorized Meme Coin",
-        "source": "",
-        "date": "Dec-07-26 02:53AM",
-        "url": "https://finance.yahoo.com/markets/crypto/articles/amc-ceo-threatens-legal-action-075346084.html"
-      },
-      {
-        "title": "Fight over tokenized stocks heats up as AMC asks SEC to require opt-in process",
-        "source": "",
-        "date": "Dec-02-26 12:20PM",
-        "url": "https://finance.yahoo.com/markets/crypto/articles/fight-over-tokenized-stocks-heats-172012490.html"
-      },
-      {
-        "title": "Airtel Mobile Commerce leads Panmure Liberums FTSE reshuffle forecast",
-        "source": "",
-        "date": "Nov-30-26 07:30AM",
-        "url": "https://finance.yahoo.com/markets/world-indices/articles/airtel-mobile-commerce-leads-panmure-123000913.html"
-      }
-    ],
     "OKTA": [
       {
         "title": "SailPoint stock jumps after earnings, lifting cybersecurity stocks as valuations come under fire",
@@ -4188,6 +4086,28 @@
         "source": "",
         "date": "Dec-04-26 02:34PM",
         "url": "https://www.investors.com/research/options/okta-stock-security-tech-markets-options-trade-strategy?mod=IBD_FV"
+      }
+    ],
+    "APPN": [
+      {
+        "title": "Appian to Present in Upcoming Investor Conferences",
+        "source": "",
+        "date": "Dec-01-26 04:05PM",
+        "url": "/news/428793/appian-to-present-in-upcoming-investor-conferences"
+      }
+    ],
+    "QLYS": [
+      {
+        "title": "Cybersecurity Stocks Surge: What's Driving the Positivity?",
+        "source": "",
+        "date": "Dec-04-26 10:15AM",
+        "url": "/news/430287/cybersecurity-stocks-surge-whats-driving-the-positivity"
+      },
+      {
+        "title": "Here's how to find value in cybersecurity stocks after a strong year",
+        "source": "",
+        "date": "Nov-25-26 07:30AM",
+        "url": "https://www.marketwatch.com/story/heres-how-to-find-value-in-cybersecurity-stocks-after-a-strong-year-7fbe1f80?mod=mw_FV"
       }
     ],
     "RBRK": [
@@ -4210,14 +4130,6 @@
         "url": "/news/430256/five-security-and-software-reports-five-raised-outlooks-this-week"
       }
     ],
-    "U": [
-      {
-        "title": "Bull of the Day: Unity Software (U)",
-        "source": "",
-        "date": "Dec-03-26 03:30AM",
-        "url": "/news/429508/bull-of-the-day-unity-software-u"
-      }
-    ],
     "SG": [
       {
         "title": "Inspire's new CEO, Cracker Barrel's positive comps, and Sweetgreen's turnaround strategy",
@@ -4236,6 +4148,94 @@
         "source": "",
         "date": "Dec-03-26 05:32PM",
         "url": "https://www.nrn.com/fast-casual/sweetgreen-launches-parks-and-recreation-collab-for-nbc-s-centennial"
+      }
+    ],
+    "UNFI": [
+      {
+        "title": "UNFI earnings analysis: questions answered and next catalysts",
+        "source": "",
+        "date": "Today 03:00PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/unfi-earnings-analysis-questions-answered-200016503.html"
+      },
+      {
+        "title": "UNFI believes it is on the cusp of returning to growth",
+        "source": "",
+        "date": "12:15PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/unfi-believes-cusp-returning-growth-171500855.html"
+      },
+      {
+        "title": "UNFI Stock Jumps As Q1 Earnings Beat Estimates, Company Reaffirms FY27 Outlook",
+        "source": "",
+        "date": "11:35AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/unfi-stock-jumps-q1-earnings-163527690.html"
+      }
+    ],
+    "ZETA": [
+      {
+        "title": "Zeta Global Completes Acquisition of Tealium",
+        "source": "",
+        "date": "Today 04:05PM",
+        "url": "https://www.businesswire.com/news/home/20261208686949/en/"
+      },
+      {
+        "title": "Zeta Global to Acquire Tealium, Strengthening Its Intelligent AI Infrastructure and Advancing Enterprise Data Sovereignty for the Agentic Era",
+        "source": "",
+        "date": "Dec-02-26 03:05PM",
+        "url": "/news/429374/zeta-global-to-acquire-tealium-strengthening-its-intelligent-ai-infrastructure-and-advancing-enterprise-data-sovereignty-for-the-agentic-era"
+      },
+      {
+        "title": "Athena by Zeta Helps Enterprises Turn Holiday Shopping Intelligence into Action as Client AI Usage Grows 371% Year Over Year",
+        "source": "",
+        "date": "07:05AM",
+        "url": "/news/429112/athena-by-zeta-helps-enterprises-turn-holiday-shopping-intelligence-into-action-as-client-ai-usage-grows-371-year-over-year"
+      }
+    ],
+    "U": [
+      {
+        "title": "Bull of the Day: Unity Software (U)",
+        "source": "",
+        "date": "Dec-03-26 03:30AM",
+        "url": "/news/429508/bull-of-the-day-unity-software-u"
+      }
+    ],
+    "SAIL": [
+      {
+        "title": "Stock market today: Dow, S&P 500, Nasdaq rebound as software stocks climb, with Fed in focus",
+        "source": "",
+        "date": "Today 04:07PM",
+        "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+      },
+      {
+        "title": "SailPoint earnings analysis: questions answered and next catalysts",
+        "source": "",
+        "date": "03:21PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/sailpoint-earnings-analysis-questions-answered-202148620.html"
+      },
+      {
+        "title": "SailPoint's AI And SaaS Momentum Accelerates, But An In-Line Quarter Misses The Whisper As Total ARR Growth Stalls Near 25%",
+        "source": "",
+        "date": "10:51AM",
+        "url": "/news/431325/sailpoints-ai-and-saas-momentum-accelerates-but-an-in-line-quarter-misses-the-whisper-as-total-arr-growth-stalls-near-25"
+      }
+    ],
+    "AMC": [
+      {
+        "title": "AMC CEO Threatens Legal Action Against Robinhood And 16 Other Exchanges Over Unauthorized Meme Coin",
+        "source": "",
+        "date": "Dec-07-26 02:53AM",
+        "url": "https://finance.yahoo.com/markets/crypto/articles/amc-ceo-threatens-legal-action-075346084.html"
+      },
+      {
+        "title": "Fight over tokenized stocks heats up as AMC asks SEC to require opt-in process",
+        "source": "",
+        "date": "Dec-02-26 12:20PM",
+        "url": "https://finance.yahoo.com/markets/crypto/articles/fight-over-tokenized-stocks-heats-172012490.html"
+      },
+      {
+        "title": "Airtel Mobile Commerce leads Panmure Liberums FTSE reshuffle forecast",
+        "source": "",
+        "date": "Nov-30-26 07:30AM",
+        "url": "https://finance.yahoo.com/markets/world-indices/articles/airtel-mobile-commerce-leads-panmure-123000913.html"
       }
     ]
   },
@@ -5543,7 +5543,7 @@
       "dollarMove": 0.88,
       "fromOpen": 6.309751434034405,
       "zvr": 1.39,
-      "cr": 96,
+      "cr": 97,
       "rs": 97,
       "eps": 91,
       "epsTip": "EPS Rating 91 — last qtr +200% · prior qtr +200% · 3-yr median -100%/yr",
@@ -5569,7 +5569,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 64.6,
+      "score": 64.7,
       "alphaPts": 6,
       "guiraoResistance": 11.47,
       "pivotGapPct": -3.05,
@@ -5752,7 +5752,7 @@
       "dollarMove": 18.11,
       "fromOpen": 6.449693137437218,
       "zvr": 1.54,
-      "cr": 96,
+      "cr": 97,
       "rs": 76,
       "eps": 71,
       "epsTip": "EPS Rating 71 — last qtr -2% · prior qtr +14% · 3-yr median +64%/yr (incl. −10 for 1 down yr)",
@@ -5778,7 +5778,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 62.7,
+      "score": 62.8,
       "alphaPts": 9,
       "guiraoResistance": 286.88,
       "pivotGapPct": -0.24,
