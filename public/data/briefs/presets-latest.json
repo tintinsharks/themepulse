@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-09T01:27:28.135Z",
-  "et": "2026-12-08 20:27 ET",
-  "date": "2026-12-08",
-  "phase": "midday",
+  "generatedAt": "2026-12-09T14:06:50.983Z",
+  "et": "2026-12-09 09:06 ET",
+  "date": "2026-12-09",
+  "phase": "premarket",
   "mode": "Live Intraday (641 quotes from https://themepulse.vercel.app)",
   "pipelineDate": "2026-12-09",
   "links": {
@@ -70,7 +70,7 @@
             "2DT",
             "PP5"
           ],
-          "topHeadline": null
+          "topHeadline": "4 Top Rated Stocks to Watch After a Record Black Friday: ANF, KSS, HAS, WWW"
         },
         {
           "ticker": "BLMN",
@@ -362,7 +362,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "tags": [],
-          "topHeadline": "Bull of the Day: e.l.f. Beauty (ELF)"
+          "topHeadline": null
         },
         {
           "ticker": "RBRK",
@@ -386,7 +386,7 @@
           "tags": [
             "8W"
           ],
-          "topHeadline": "Rubrik Virtual Vault Expands Immutable Cyber Recovery Across Software-Defined Environments on Infrastructure of Choice"
+          "topHeadline": null
         },
         {
           "ticker": "ZETA",
@@ -414,7 +414,7 @@
             "PP2",
             "BO"
           ],
-          "topHeadline": "Zeta Global Completes Acquisition of Tealium"
+          "topHeadline": null
         },
         {
           "ticker": "RSKD",
@@ -500,7 +500,7 @@
           "tags": [
             "2DT"
           ],
-          "topHeadline": null
+          "topHeadline": "Abercrombie downgrade stands despite investor optimism, says Jefferies"
         },
         {
           "ticker": "GEO",
@@ -524,7 +524,7 @@
           "tags": [
             "2DT"
           ],
-          "topHeadline": null
+          "topHeadline": "The GEO Group Announces New Management Contract for Aurora ICE Processing Center in Colorado"
         },
         {
           "ticker": "AMC",
@@ -549,7 +549,7 @@
             "2DT",
             "PP4"
           ],
-          "topHeadline": "AMC CEO Threatens Legal Action Against Robinhood And 16 Other Exchanges Over Unauthorized Meme Coin"
+          "topHeadline": null
         },
         {
           "ticker": "WWW",
@@ -574,7 +574,7 @@
             "2DT",
             "PP5"
           ],
-          "topHeadline": null
+          "topHeadline": "4 Top Rated Stocks to Watch After a Record Black Friday: ANF, KSS, HAS, WWW"
         },
         {
           "ticker": "ENR",
@@ -655,271 +655,5 @@
       ]
     }
   },
-  "goTo": {
-    "totalMatched": 67,
-    "gradeCounts": {
-      "A+": 2,
-      "A": 13,
-      "B": 12,
-      "C": 40
-    },
-    "url": "https://themepulse.vercel.app/?view=brief&preset=goto",
-    "quickCopy": "OKTA,APPN,PRCH,FROG,ELF,ZETA,RBRK,RSKD,AMC,NIQ",
-    "topClusters": [
-      {
-        "theme": "Software",
-        "count": 20,
-        "aPlusACount": 7,
-        "avgChg": 1.9,
-        "why": "Concentrated in Application Software (5) & IT Services (5) · Leading rotation (rank 97) · 6 breakouts, avg +1.9%, 10 w/ multi-day PP accumulation · News drivers: AI / cloud / security demand."
-      },
-      {
-        "theme": "Cyber",
-        "count": 3,
-        "aPlusACount": 3,
-        "avgChg": 6.76,
-        "why": "Concentrated in Platform + Endpoint (2) & Cloud + Network Sec (1) · Leading rotation (rank 100) · 1 breakout, avg +6.8%, 3/3 EMA-stacked · News drivers: AI / cloud / security demand."
-      },
-      {
-        "theme": "Consumer",
-        "count": 20,
-        "aPlusACount": 3,
-        "avgChg": -0.38,
-        "why": "Concentrated in Restaurants + QSR (5) & Luxury + Apparel (4) · Leading rotation (rank 89) · 1 breakout, avg -0.4%, 15 w/ multi-day PP accumulation."
-      },
-      {
-        "theme": "Internet",
-        "count": 6,
-        "aPlusACount": 1,
-        "avgChg": 1.43,
-        "why": "Concentrated in Gaming (2) & Streaming / Media (2) · Leading rotation (rank 95) · avg +1.4%, 6 w/ multi-day PP accumulation."
-      },
-      {
-        "theme": "AI Infra",
-        "count": 4,
-        "aPlusACount": 0,
-        "avgChg": 0.58,
-        "why": "Concentrated in Networking + Components (3) & Compute Hardware (1) · avg +0.6%, 3/4 EMA-stacked."
-      }
-    ],
-    "topPicks": [
-      {
-        "ticker": "OKTA",
-        "grade": "A+",
-        "aPlusScore": 86,
-        "thrust": 1,
-        "rs": 98,
-        "eps": 88,
-        "chg": 7.05663,
-        "fromOpen": 6.353512278697893,
-        "zvr": 1.03,
-        "cr": 60,
-        "adr": 7.6,
-        "off52": -8.8,
-        "theme": "Cyber",
-        "layer": "Platform + Endpoint",
-        "breakoutTypes": [
-          "SB4%"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "topHeadline": "SailPoint stock jumps after earnings, lifting cybersecurity stocks as valuations come under fire"
-      },
-      {
-        "ticker": "APPN",
-        "grade": "A+",
-        "aPlusScore": 81,
-        "thrust": 1.2,
-        "rs": 96,
-        "eps": 17,
-        "chg": 5.69785,
-        "fromOpen": 5.560704355885071,
-        "zvr": 1.24,
-        "cr": 87,
-        "adr": 6.1,
-        "off52": -3.1,
-        "theme": "Software",
-        "layer": "Infrastructure Software",
-        "breakoutTypes": [
-          "SB4%",
-          "SB$"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "topHeadline": "Appian to Present in Upcoming Investor Conferences"
-      },
-      {
-        "ticker": "PRCH",
-        "grade": "A",
-        "aPlusScore": 79,
-        "thrust": 1.5,
-        "rs": 98,
-        "eps": 25,
-        "chg": 5.11521,
-        "fromOpen": 4.393592677345515,
-        "zvr": 1.46,
-        "cr": 90,
-        "adr": 5.1,
-        "off52": -0.6,
-        "theme": "Software",
-        "layer": "Application Software",
-        "breakoutTypes": [
-          "SB4%",
-          "SB$",
-          "QMAG"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "topHeadline": null
-      },
-      {
-        "ticker": "FROG",
-        "grade": "A",
-        "aPlusScore": 79,
-        "thrust": 1.3,
-        "rs": 95,
-        "eps": 12,
-        "chg": 7.61836,
-        "fromOpen": 6.641146621561478,
-        "zvr": 1.19,
-        "cr": 92,
-        "adr": 7.2,
-        "off52": -2.3,
-        "theme": "Software",
-        "layer": "DevOps + Observability",
-        "breakoutTypes": [
-          "SB4%"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "topHeadline": null
-      },
-      {
-        "ticker": "ELF",
-        "grade": "A",
-        "aPlusScore": 77,
-        "thrust": 0.5,
-        "rs": 95,
-        "eps": 40,
-        "chg": 2.83042,
-        "fromOpen": 3.062761506276157,
-        "zvr": 0.82,
-        "cr": 98,
-        "adr": 4.8,
-        "off52": -4,
-        "theme": "Consumer",
-        "layer": "Staples + Personal Care",
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "topHeadline": "Bull of the Day: e.l.f. Beauty (ELF)"
-      },
-      {
-        "ticker": "ZETA",
-        "grade": "A",
-        "aPlusScore": 75,
-        "thrust": 0.8,
-        "rs": 95,
-        "eps": 44,
-        "chg": 4.74061,
-        "fromOpen": 4.1197391819798534,
-        "zvr": 1.14,
-        "cr": 70,
-        "adr": 7.1,
-        "off52": -9.5,
-        "theme": "Software",
-        "layer": "Analytics",
-        "breakoutTypes": [
-          "SB4%"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "topHeadline": "Zeta Global Completes Acquisition of Tealium"
-      },
-      {
-        "ticker": "RBRK",
-        "grade": "A",
-        "aPlusScore": 74,
-        "thrust": 0.9,
-        "rs": 93,
-        "eps": 6,
-        "chg": 8.43668,
-        "fromOpen": 7.550727240079014,
-        "zvr": 0.76,
-        "cr": 85,
-        "adr": 7.5,
-        "off52": -14.4,
-        "theme": "Cyber",
-        "layer": "Cloud + Network Sec",
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "topHeadline": "Rubrik Virtual Vault Expands Immutable Cyber Recovery Across Software-Defined Environments on Infrastructure of Choice"
-      },
-      {
-        "ticker": "RSKD",
-        "grade": "A",
-        "aPlusScore": 72,
-        "thrust": 1.1,
-        "rs": 98,
-        "eps": 17,
-        "chg": 5.28338,
-        "fromOpen": 5.486044273339763,
-        "zvr": 1.19,
-        "cr": 98,
-        "adr": 5.5,
-        "off52": -1.5,
-        "theme": "Software",
-        "layer": "Application Software",
-        "breakoutTypes": [
-          "SB4%"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "topHeadline": null
-      },
-      {
-        "ticker": "AMC",
-        "grade": "A",
-        "aPlusScore": 69,
-        "thrust": 0.1,
-        "rs": 93,
-        "eps": 12,
-        "chg": 0.92025,
-        "fromOpen": 1.8575851393188847,
-        "zvr": 0.79,
-        "cr": 95,
-        "adr": 6.8,
-        "off52": -12.7,
-        "theme": "Internet",
-        "layer": "Streaming / Media",
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "topHeadline": "AMC CEO Threatens Legal Action Against Robinhood And 16 Other Exchanges Over Unauthorized Meme Coin"
-      },
-      {
-        "ticker": "NIQ",
-        "grade": "A",
-        "aPlusScore": 68,
-        "thrust": 1.3,
-        "rs": 90,
-        "eps": 6,
-        "chg": 6.00402,
-        "fromOpen": 3.914390312588001,
-        "zvr": 1.1,
-        "cr": 99,
-        "adr": 5.2,
-        "off52": -14.3,
-        "theme": "Software",
-        "layer": "IT Services",
-        "breakoutTypes": [
-          "SB4%"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "topHeadline": null
-      }
-    ]
-  }
+  "goTo": null
 }

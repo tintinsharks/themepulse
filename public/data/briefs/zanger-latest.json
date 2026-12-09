@@ -1,34 +1,34 @@
 {
-  "id": "zanger-2026-12-08-2027",
-  "generatedAt": "2026-12-09T01:27:28.135Z",
+  "id": "zanger-2026-12-09-0906",
+  "generatedAt": "2026-12-09T14:06:50.983Z",
   "stamp": {
-    "date": "2026-12-08",
-    "hhmm": "2027",
-    "pretty": "2026-12-08 20:27 ET",
-    "hours": 20,
-    "minutes": 27,
-    "day": 2
+    "date": "2026-12-09",
+    "hhmm": "0906",
+    "pretty": "2026-12-09 09:06 ET",
+    "hours": 9,
+    "minutes": 6,
+    "day": 3
   },
   "clock": {
     "rth": false,
-    "today": "2026-12-08",
+    "today": "2026-12-09",
     "session": "2026-12-08"
   },
   "mode": "Live Intraday (641 quotes from https://themepulse.vercel.app)",
   "phase": {
-    "id": "midday",
-    "label": "INTRADAY UPDATE",
-    "subtitle": "Fresh breakouts, volume flow & tape health check",
-    "accent": "#4ade80"
+    "id": "premarket",
+    "label": "PRE-MARKET BRIEF",
+    "subtitle": "Overnight futures, pre-market gappers & today's watchlist focus",
+    "accent": "#fbbf24"
   },
   "pipelineDate": "2026-12-09",
-  "subject": "🎯 Best Setups: APPN, FROG, PRCH · 49 BO · ⚠️ 8 DMG | SPY +0.4% QQQ +0.9% — 20:27 ET",
+  "subject": "☀️ Pre-Market Brief: 6 Gappers | S&P -0.2% NQ -0.4% — 09:06 ET",
   "breakoutCount": 49,
   "moverCount": 49,
   "market": {
     "decision": "NO",
-    "score": 40,
-    "positionSize": "MINIMAL",
+    "score": 38,
+    "positionSize": "NONE",
     "regime": "Downtrend",
     "indices": [
       {
@@ -67,55 +67,55 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 722.1505,
-        "change": -2.21,
-        "changePct": -0.31
-      },
-      {
-        "name": "Nasdaq 100",
-        "price": 647.13,
-        "change": -2.6,
-        "changePct": -0.4
-      },
-      {
-        "name": "Russell 2000",
-        "price": 269.9495,
-        "change": -0.54,
+        "price": 722.9,
+        "change": -1.46,
         "changePct": -0.2
       },
       {
+        "name": "Nasdaq 100",
+        "price": 647.19,
+        "change": -2.54,
+        "changePct": -0.39
+      },
+      {
+        "name": "Russell 2000",
+        "price": 270.41,
+        "change": -0.08,
+        "changePct": -0.03
+      },
+      {
         "name": "Dow",
-        "price": 506.16,
-        "change": -1.36,
-        "changePct": -0.27
+        "price": 506.20001,
+        "change": -1.32,
+        "changePct": -0.26
       },
       {
         "name": "Crude Oil",
-        "price": 82.25,
-        "change": -0.04,
-        "changePct": -0.04860858
+        "price": 82.99,
+        "change": 0.7,
+        "changePct": 0.85065
       },
       {
         "name": "Gold",
-        "price": 3780.7,
-        "change": -16.4,
-        "changePct": -0.43191
+        "price": 3802.3,
+        "change": 5.2,
+        "changePct": 0.13695
       },
       {
         "name": "BTC/USD",
-        "price": 47394.85,
-        "change": 100.467,
-        "changePct": 0.21243
+        "price": 49685.37,
+        "change": 2390.987,
+        "changePct": 5.05554
       }
     ],
     "vix": {
-      "price": 21.83,
-      "change": -6.15,
+      "price": 21.82,
+      "change": -0.05,
       "label": "Normal"
     },
     "tnx": {
-      "price": 5,
-      "change": -0.04
+      "price": 4.98,
+      "change": -0.42
     },
     "sectors": {
       "positive": 4,
@@ -171,119 +171,22 @@
       "label": "Event risk!"
     },
     "commentary": [
-      "Market Quality 40/100 (NO · MINIMAL size · Downtrend). Defensive tape — capital preservation mode; avoid forcing breakouts.",
+      "Market Quality 38/100 (NO · NONE size · Downtrend). Defensive tape — capital preservation mode; avoid forcing breakouts.",
       "Index action: SPY +0.45% (CR 77%) · QQQ +0.86% (CR 70%) · IWM -0.35% (CR 49%) · DIA +0.61% (CR 93%). QQQ leading vs IWM lagging. Buyers are in control near session highs.",
       "Breadth & rotation: 54% of liquid leaders green intraday (341↑ / 295↓); 4/11 sectors positive (leaders: XLC +1.7%, XLK +1.5%; laggards: XLB -1.1%, XLU -1.0%); 49% of stocks >50MA; Stockbee 4% movers 62↑ vs 320↓ (T2108 40.4%).",
-      "Tape & risk: VIX 21.83 (-6.2%) — normal volatility · 10Y yield 5.00% (-0.0%) · FOMC TODAY (Event risk!) · Breakout hold rate 44/84 (52%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 49 breakouts firing against a weak tape — demand top RS/CR and tight risk."
+      "Tape & risk: VIX 21.82 (-0.1%) — normal volatility · 10Y yield 4.98% (-0.4%) · FOMC TODAY (Event risk!) · ⚠️ 8 RS 90+ leaders hit hard on volume · 49 breakouts firing against a weak tape — demand top RS/CR and tight risk."
     ]
   },
   "delta": {
-    "hasPriorState": true,
+    "hasPriorState": false,
     "newBreakoutCount": 0,
-    "fadedCount": 12,
-    "fadedBreakouts": [
-      {
-        "ticker": "ZLAB",
-        "theme": "Healthcare",
-        "prevChg": 5.62606,
-        "chg": 0.84101,
-        "cr": 56,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "PD",
-        "theme": "Software",
-        "prevChg": 8.62291,
-        "chg": 2.42891,
-        "cr": 79,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "NXST",
-        "theme": "Internet",
-        "prevChg": 4.10539,
-        "chg": -0.26689,
-        "cr": 25,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "MMSI",
-        "theme": "Healthcare",
-        "prevChg": 10.03866,
-        "chg": -1.83335,
-        "cr": 10,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "INSW",
-        "theme": "Shipping",
-        "prevChg": 2.69376,
-        "chg": 1.1965,
-        "cr": 93,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "FRO",
-        "theme": "Shipping",
-        "prevChg": 4.36672,
-        "chg": 2.28039,
-        "cr": 95,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "ECO",
-        "theme": "Shipping",
-        "prevChg": 5.2356,
-        "chg": 3.05615,
-        "cr": 99,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "LQDA",
-        "theme": "Healthcare",
-        "prevChg": 2.35964,
-        "chg": 1.44674,
-        "cr": 56,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "BHVN",
-        "theme": "Healthcare",
-        "prevChg": 6.24133,
-        "chg": -6.59269,
-        "cr": 9,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "JOYY",
-        "theme": "Internet",
-        "prevChg": 2.27388,
-        "chg": 0.11179,
-        "cr": 57,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "CELH",
-        "theme": "Consumer",
-        "prevChg": 5.4669,
-        "chg": -1.65312,
-        "cr": 65,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "HUM",
-        "theme": "Healthcare",
-        "prevChg": 2.09093,
-        "chg": -1.50388,
-        "cr": 32,
-        "reason": "dropped from breakout"
-      }
-    ],
+    "fadedCount": 0,
+    "fadedBreakouts": [],
     "holdRate": {
       "holding": 44,
       "active": 49,
-      "totalToday": 84,
-      "pct": 52
+      "totalToday": 49,
+      "pct": 90
     }
   },
   "portfolioAlerts": {
@@ -1037,1568 +940,7 @@
     ]
   },
   "onDeckRsl": [],
-  "goToAnalysis": {
-    "totalMatched": 67,
-    "gradeCounts": {
-      "A+": 2,
-      "A": 13,
-      "B": 12,
-      "C": 40
-    },
-    "leaders": [
-      {
-        "ticker": "OKTA",
-        "company": "Okta, Inc.",
-        "theme": "Cyber",
-        "layer": "Platform + Endpoint",
-        "layerStatus": "lead",
-        "tier": "lead",
-        "grade": "A+",
-        "aPlusScore": 86,
-        "gradeTone": "good",
-        "aPlusTip": "A+ (86/100) · Tape 22/50 (Thr +9, CR +5, Grn +8) · Struct 44/50 (RS +16, EMA/Fresh +14, PP/BO +8, Cyber×3 +6) · Group +10 (Layer RS 100 (+4), Ind RS 89 (+3), #3/85 (+3)) · Fund EPS 88 +2 · Alpha +8 (PEAD +6, UDV +2)",
-        "price": 223.47,
-        "chg": 7.05663,
-        "fromOpen": 6.353512278697893,
-        "thrust": 1,
-        "zvr": 1.03,
-        "cr": 60,
-        "rs": 98,
-        "eps": 88,
-        "adr": 7.6,
-        "off52": -8.8,
-        "sma20Pct": 11.4,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 2,
-        "avgDollarVol": 953076886,
-        "breakoutTypes": [
-          "SB4%"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "inAdr5Liq": true,
-        "rsl": false,
-        "earningsDays": 74,
-        "earningsDisplay": "~2/22/2027",
-        "topHeadline": "SailPoint stock jumps after earnings, lifting cybersecurity stocks as valuations come under fire",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "https://finance.yahoo.com/markets/stocks/article/sailpoint-stock-jumps-after-earnings-lifting-cybersecurity-stocks-as-valuations-come-under-fire-151631318.html",
-        "headlines": [
-          {
-            "title": "SailPoint stock jumps after earnings, lifting cybersecurity stocks as valuations come under fire",
-            "source": "",
-            "date": "Today 10:16AM",
-            "url": "https://finance.yahoo.com/markets/stocks/article/sailpoint-stock-jumps-after-earnings-lifting-cybersecurity-stocks-as-valuations-come-under-fire-151631318.html"
-          },
-          {
-            "title": "Barndoor Adopts Cross App Access, Available on the Okta Integration Network",
-            "source": "",
-            "date": "07:00AM",
-            "url": "/news/431004/barndoor-adopts-cross-app-access-available-on-the-okta-integration-network"
-          }
-        ]
-      },
-      {
-        "ticker": "APPN",
-        "company": "Appian Corporation",
-        "theme": "Software",
-        "layer": "Infrastructure Software",
-        "layerStatus": "lag",
-        "tier": "lead",
-        "grade": "A+",
-        "aPlusScore": 81,
-        "gradeTone": "good",
-        "aPlusTip": "A+ (81/100) · Tape 30/50 (Thr +11, CR +11, Grn +8) · Struct 40/50 (RS +15, EMA/Fresh +14, PP/BO +6, Software×14 +5) · Group +3 (Ind RS 89 (+3)) · Alpha +8 (PEAD +6, UDV +2)",
-        "price": 56.95,
-        "chg": 5.69785,
-        "fromOpen": 5.560704355885071,
-        "thrust": 1.2,
-        "zvr": 1.24,
-        "cr": 87,
-        "rs": 96,
-        "eps": 17,
-        "adr": 6.1,
-        "off52": -3.1,
-        "sma20Pct": 4.2,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 55837374,
-        "breakoutTypes": [
-          "SB4%",
-          "SB$"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 54,
-        "earningsDisplay": "~2/2/2027",
-        "topHeadline": "Appian to Present in Upcoming Investor Conferences",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "/news/428793/appian-to-present-in-upcoming-investor-conferences",
-        "headlines": [
-          {
-            "title": "Appian to Present in Upcoming Investor Conferences",
-            "source": "",
-            "date": "Dec-01-26 04:05PM",
-            "url": "/news/428793/appian-to-present-in-upcoming-investor-conferences"
-          }
-        ]
-      },
-      {
-        "ticker": "PRCH",
-        "company": "Porch Group, Inc.",
-        "theme": "Software",
-        "layer": "Application Software",
-        "layerStatus": "lag",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 79,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (79/100) · Tape 34/50 (Thr +14, CR +12, Grn +8) · Struct 43/50 (RS +16, EMA/Fresh +14, PP/BO +8, Software×14 +5) · Alpha +2 (Overhead -4, PEAD +6)",
-        "price": 22.81,
-        "chg": 5.11521,
-        "fromOpen": 4.393592677345515,
-        "thrust": 1.5,
-        "zvr": 1.46,
-        "cr": 90,
-        "rs": 98,
-        "eps": 25,
-        "adr": 5.1,
-        "off52": -0.6,
-        "sma20Pct": 6.3,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 1,
-        "avgDollarVol": 39517706,
-        "breakoutTypes": [
-          "SB4%",
-          "SB$",
-          "QMAG"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 46,
-        "earningsDisplay": "~1/25/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "FROG",
-        "company": "JFrog Ltd.",
-        "theme": "Software",
-        "layer": "DevOps + Observability",
-        "layerStatus": "lead",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 79,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (79/100) · Tape 32/50 (Thr +12, CR +12, Grn +8) · Struct 43/50 (RS +15, EMA/Fresh +14, PP/BO +6, Software×14 +8) · Group +2 (Layer RS 97 (+4), #69/124 (-2)) · Alpha +2 (Overhead -4, PEAD +6)",
-        "price": 119.79,
-        "chg": 7.61836,
-        "fromOpen": 6.641146621561478,
-        "thrust": 1.3,
-        "zvr": 1.19,
-        "cr": 92,
-        "rs": 95,
-        "eps": 12,
-        "adr": 7.2,
-        "off52": -2.3,
-        "sma20Pct": 7.8,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 1,
-        "avgDollarVol": 251803678,
-        "breakoutTypes": [
-          "SB4%"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "inAdr5Liq": true,
-        "rsl": false,
-        "earningsDays": 55,
-        "earningsDisplay": "~2/3/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "ELF",
-        "company": "e.l.f. Beauty, Inc.",
-        "theme": "Consumer",
-        "layer": "Staples + Personal Care",
-        "layerStatus": "lead",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 77,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (77/100) · Tape 27/50 (Thr +5, CR +14, Grn +8) · Struct 37/50 (RS +15, EMA/Fresh +14, PP/BO +0, Consumer×7 +8) · Group +7 (Layer RS 89 (+4), Ind RS 96 (+3)) · Alpha +6 (PEAD +6)",
-        "price": 123.16,
-        "chg": 2.83042,
-        "fromOpen": 3.062761506276157,
-        "thrust": 0.5,
-        "zvr": 0.82,
-        "cr": 98,
-        "rs": 95,
-        "eps": 40,
-        "adr": 4.8,
-        "off52": -4,
-        "sma20Pct": 6.8,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 169780955,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 54,
-        "earningsDisplay": "~2/2/2027",
-        "topHeadline": "Bull of the Day: e.l.f. Beauty (ELF)",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "/news/429041/bull-of-the-day-elf-beauty-elf",
-        "headlines": [
-          {
-            "title": "Bull of the Day: e.l.f. Beauty (ELF)",
-            "source": "",
-            "date": "Dec-02-26 05:13AM",
-            "url": "/news/429041/bull-of-the-day-elf-beauty-elf"
-          }
-        ]
-      },
-      {
-        "ticker": "ZETA",
-        "company": "Zeta Global Holdings Corp.",
-        "theme": "Software",
-        "layer": "Analytics",
-        "layerStatus": "lag",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 75,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (75/100) · Tape 23/50 (Thr +7, CR +8, Grn +8) · Struct 42/50 (RS +15, EMA/Fresh +14, PP/BO +8, Software×14 +5) · Group +4 (Layer RS 85 (+4)) · Alpha +6 (PEAD +6)",
-        "price": 35.13,
-        "chg": 4.74061,
-        "fromOpen": 4.1197391819798534,
-        "thrust": 0.8,
-        "zvr": 1.14,
-        "cr": 70,
-        "rs": 95,
-        "eps": 44,
-        "adr": 7.1,
-        "off52": -9.5,
-        "sma20Pct": 1.8,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 2,
-        "avgDollarVol": 197475709,
-        "breakoutTypes": [
-          "SB4%"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "inAdr5Liq": true,
-        "rsl": false,
-        "earningsDays": 53,
-        "earningsDisplay": "~2/1/2027",
-        "topHeadline": "Zeta Global Completes Acquisition of Tealium",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "https://www.businesswire.com/news/home/20261208686949/en/",
-        "headlines": [
-          {
-            "title": "Zeta Global Completes Acquisition of Tealium",
-            "source": "",
-            "date": "Today 04:05PM",
-            "url": "https://www.businesswire.com/news/home/20261208686949/en/"
-          },
-          {
-            "title": "Zeta Global to Acquire Tealium, Strengthening Its Intelligent AI Infrastructure and Advancing Enterprise Data Sovereignty for the Agentic Era",
-            "source": "",
-            "date": "Dec-02-26 03:05PM",
-            "url": "/news/429374/zeta-global-to-acquire-tealium-strengthening-its-intelligent-ai-infrastructure-and-advancing-enterprise-data-sovereignty-for-the-agentic-era"
-          }
-        ]
-      },
-      {
-        "ticker": "RBRK",
-        "company": "Rubrik, Inc.",
-        "theme": "Cyber",
-        "layer": "Cloud + Network Sec",
-        "layerStatus": "lead",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 74,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (74/100) · Tape 27/50 (Thr +8, CR +11, Grn +8) · Struct 36/50 (RS +14, EMA/Fresh +14, PP/BO +2, Cyber×3 +6) · Group +5 (Layer RS 99 (+4), Ind RS 89 (+3), #56/85 (-2)) · Alpha +6 (PEAD +6)",
-        "price": 119.79,
-        "chg": 8.43668,
-        "fromOpen": 7.550727240079014,
-        "thrust": 0.9,
-        "zvr": 0.76,
-        "cr": 85,
-        "rs": 93,
-        "eps": 6,
-        "adr": 7.5,
-        "off52": -14.4,
-        "sma20Pct": 8.2,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 1,
-        "avgDollarVol": 421013293,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": true,
-        "rsl": false,
-        "earningsDays": -11,
-        "earningsDisplay": "~11/29/2026",
-        "topHeadline": "Rubrik Virtual Vault Expands Immutable Cyber Recovery Across Software-Defined Environments on Infrastructure of Choice",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "https://www.businesswire.com/news/home/20261208316772/en/",
-        "headlines": [
-          {
-            "title": "Rubrik Virtual Vault Expands Immutable Cyber Recovery Across Software-Defined Environments on Infrastructure of Choice",
-            "source": "",
-            "date": "Today 04:05PM",
-            "url": "https://www.businesswire.com/news/home/20261208316772/en/"
-          },
-          {
-            "title": "Cybersecurity Stocks Have Their Own Vulnerabilities",
-            "source": "",
-            "date": "Dec-07-26 05:30AM",
-            "url": "https://www.wsj.com/finance/stocks/cybersecurity-stocks-have-their-own-vulnerabilities-e6e64ab8?mod=wsj_FV"
-          }
-        ]
-      },
-      {
-        "ticker": "RSKD",
-        "company": "Riskified Ltd.",
-        "theme": "Software",
-        "layer": "Application Software",
-        "layerStatus": "lag",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 72,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (72/100) · Tape 32/50 (Thr +10, CR +14, Grn +8) · Struct 39/50 (RS +16, EMA/Fresh +14, PP/BO +4, Software×14 +5) · Fund 2Q EPS Decel -3 · Alpha +4 (Overhead -4, PEAD +6, UDV +2)",
-        "price": 10.96,
-        "chg": 5.28338,
-        "fromOpen": 5.486044273339763,
-        "thrust": 1.1,
-        "zvr": 1.19,
-        "cr": 98,
-        "rs": 98,
-        "eps": 17,
-        "adr": 5.5,
-        "off52": -1.5,
-        "sma20Pct": 9.5,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 25203542,
-        "breakoutTypes": [
-          "SB4%"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 60,
-        "earningsDisplay": "~2/8/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "AMC",
-        "company": "AMC Entertainment Holdings, Inc.",
-        "theme": "Internet",
-        "layer": "Streaming / Media",
-        "layerStatus": "lead",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 69,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (69/100) · Tape 22/50 (Thr +1, CR +13, Grn +8) · Struct 40/50 (RS +14, EMA/Fresh +14, PP/BO +6, Internet×4 +6) · Group +5 (Layer RS 95 (+4), Ind RS 95 (+3), #22/29 (-2)) · Alpha +2 (PEAD +6, Distrib -4)",
-        "price": 3.29,
-        "chg": 0.92025,
-        "fromOpen": 1.8575851393188847,
-        "thrust": 0.1,
-        "zvr": 0.79,
-        "cr": 95,
-        "rs": 93,
-        "eps": 12,
-        "adr": 6.8,
-        "off52": -12.7,
-        "sma20Pct": 5.5,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 4,
-        "avgDollarVol": 74054123,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": true,
-        "rsl": false,
-        "earningsDays": 40,
-        "earningsDisplay": "~1/19/2027",
-        "topHeadline": "AMC CEO Threatens Legal Action Against Robinhood And 16 Other Exchanges Over Unauthorized Meme Coin",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "https://finance.yahoo.com/markets/crypto/articles/amc-ceo-threatens-legal-action-075346084.html",
-        "headlines": [
-          {
-            "title": "AMC CEO Threatens Legal Action Against Robinhood And 16 Other Exchanges Over Unauthorized Meme Coin",
-            "source": "",
-            "date": "Dec-07-26 02:53AM",
-            "url": "https://finance.yahoo.com/markets/crypto/articles/amc-ceo-threatens-legal-action-075346084.html"
-          },
-          {
-            "title": "Fight over tokenized stocks heats up as AMC asks SEC to require opt-in process",
-            "source": "",
-            "date": "Dec-02-26 12:20PM",
-            "url": "https://finance.yahoo.com/markets/crypto/articles/fight-over-tokenized-stocks-heats-172012490.html"
-          }
-        ]
-      },
-      {
-        "ticker": "NIQ",
-        "company": "NIQ Global Intelligence Plc",
-        "theme": "Software",
-        "layer": "IT Services",
-        "layerStatus": "weak",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 68,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (68/100) · Tape 34/50 (Thr +12, CR +14, Grn +8) · Struct 30/50 (RS +13, EMA/Fresh +6, PP/BO +6, Software×14 +5) · Group +1 (Layer RS 79 (+2), Ind RS 78 (+1), #31/47 (-2)) · Fund 2Q EPS Decel -3 · Alpha +6 (PEAD +6)",
-        "price": 18.45,
-        "chg": 6.00402,
-        "fromOpen": 3.914390312588001,
-        "thrust": 1.3,
-        "zvr": 1.1,
-        "cr": 99,
-        "rs": 90,
-        "eps": 6,
-        "adr": 5.2,
-        "off52": -14.3,
-        "sma20Pct": 3.8,
-        "isFresh": true,
-        "emaStack": false,
-        "ppCount": 1,
-        "avgDollarVol": 24557350,
-        "breakoutTypes": [
-          "SB4%"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 58,
-        "earningsDisplay": "~2/6/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "CRWD",
-        "company": "CrowdStrike Holdings, Inc.",
-        "theme": "Cyber",
-        "layer": "Platform + Endpoint",
-        "layerStatus": "lead",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 68,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (68/100) · Tape 20/50 (Thr +6, CR +6, Grn +8) · Struct 35/50 (RS +15, EMA/Fresh +14, PP/BO +0, Cyber×3 +6) · Group +7 (Layer RS 100 (+4), Ind RS 89 (+3)) · Alpha +6 (PEAD +6)",
-        "price": 257.23,
-        "chg": 4.79081,
-        "fromOpen": 3.851588679397633,
-        "thrust": 0.6,
-        "zvr": 0.78,
-        "cr": 61,
-        "rs": 95,
-        "eps": 67,
-        "adr": 6.6,
-        "off52": -10.4,
-        "sma20Pct": 10.4,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 2738478512,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": true,
-        "rsl": false,
-        "earningsDays": 74,
-        "earningsDisplay": "~2/22/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "INSW",
-        "company": "International Seaways, Inc.",
-        "theme": "Shipping",
-        "layer": "Tankers",
-        "layerStatus": "lead",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 68,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (68/100) · Tape 26/50 (Thr +6, CR +12, Grn +8) · Struct 28/50 (RS +15, EMA/Fresh +6, PP/BO +4, Theme +3) · Group +10 (Layer RS 98 (+4), Ind RS 82 (+3), #3/41 (+3)) · Fund EPS 95 +2 · Alpha +2 (UDV +2)",
-        "price": 109.95,
-        "chg": 1.1965,
-        "fromOpen": 2.1745190967382255,
-        "thrust": 0.6,
-        "zvr": 1.72,
-        "cr": 93,
-        "rs": 95,
-        "eps": 95,
-        "adr": 3.6,
-        "off52": -12.9,
-        "sma20Pct": 7,
-        "isFresh": true,
-        "emaStack": false,
-        "ppCount": 2,
-        "avgDollarVol": 79596398,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 58,
-        "earningsDisplay": "~2/6/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "SG",
-        "company": "Sweetgreen, Inc.",
-        "theme": "Consumer",
-        "layer": "Restaurants + QSR",
-        "layerStatus": "lead",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 68,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (68/100) · Tape 14/50 (Thr +1, CR +5, Grn +8) · Struct 43/50 (RS +15, EMA/Fresh +14, PP/BO +6, Consumer×7 +8) · Group +7 (Layer RS 88 (+4), Ind RS 85 (+3)) · Alpha +4 (PEAD +4)",
-        "price": 13.5,
-        "chg": 0.82151,
-        "fromOpen": 1.8099547511312153,
-        "thrust": 0.1,
-        "zvr": 0.79,
-        "cr": 56,
-        "rs": 97,
-        "eps": 29,
-        "adr": 6.5,
-        "off52": -6.8,
-        "sma20Pct": 6.2,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 4,
-        "avgDollarVol": 66789924,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": true,
-        "rsl": false,
-        "earningsDays": 54,
-        "earningsDisplay": "~2/2/2027",
-        "topHeadline": "Inspire's new CEO, Cracker Barrel's positive comps, and Sweetgreen's turnaround strategy",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "https://www.nrn.com/restaurant-executives/inspire-s-new-ceo-cracker-barrel-s-positive-comps-and-sweetgreen-s-turnaround-strategy",
-        "headlines": [
-          {
-            "title": "Inspire's new CEO, Cracker Barrel's positive comps, and Sweetgreen's turnaround strategy",
-            "source": "",
-            "date": "Dec-07-26 02:45PM",
-            "url": "https://www.nrn.com/restaurant-executives/inspire-s-new-ceo-cracker-barrel-s-positive-comps-and-sweetgreen-s-turnaround-strategy"
-          },
-          {
-            "title": "Retail Therapy: Consumer ETFs Slip But JMIA, SG, CELH Buck The Trend  M, STLA, DKS Stocks Drag",
-            "source": "",
-            "date": "04:18AM",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/retail-therapy-consumer-etfs-slip-091805077.html"
-          }
-        ]
-      },
-      {
-        "ticker": "SONO",
-        "company": "Sonos, Inc.",
-        "theme": "Consumer",
-        "layer": "Retail",
-        "layerStatus": "weak",
-        "tier": null,
-        "grade": "A",
-        "aPlusScore": 67,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (67/100) · Tape 26/50 (Thr +9, CR +9, Grn +8) · Struct 42/50 (RS +13, EMA/Fresh +14, PP/BO +10, Consumer×7 +5) · Fund 2Q EPS Decel -3 · Alpha +2 (Overhead -4, PEAD +6)",
-        "price": 19.84,
-        "chg": 4.31125,
-        "fromOpen": 3.3333333333333437,
-        "thrust": 1,
-        "zvr": 1.24,
-        "cr": 76,
-        "rs": 89,
-        "eps": 2,
-        "adr": 5.1,
-        "off52": -1.1,
-        "sma20Pct": 10.1,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 3,
-        "avgDollarVol": 34506726,
-        "breakoutTypes": [
-          "SB4%"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 46,
-        "earningsDisplay": "~1/25/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "IOT",
-        "company": "Samsara Inc.",
-        "theme": "Software",
-        "layer": "AI Agents + Apps",
-        "layerStatus": "lag",
-        "tier": null,
-        "grade": "A",
-        "aPlusScore": 66,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (66/100) · Tape 22/50 (Thr +4, CR +10, Grn +8) · Struct 33/50 (RS +8, EMA/Fresh +14, PP/BO +6, Software×14 +5) · Group +1 (Layer RS 9 (-2), Ind RS 89 (+3)) · Fund EPS 90 +2 · Alpha +8 (PEAD +6, UDV +2)",
-        "price": 43.37,
-        "chg": 2.89442,
-        "fromOpen": 3.2619047619047548,
-        "thrust": 0.4,
-        "zvr": 0.73,
-        "cr": 81,
-        "rs": 75,
-        "eps": 90,
-        "adr": 5.4,
-        "off52": -4.9,
-        "sma20Pct": 6.8,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 3,
-        "avgDollarVol": 185102014,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": true,
-        "rsl": false,
-        "earningsDays": -3,
-        "earningsDisplay": "~12/7/2026",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "INTA",
-        "company": "Intapp, Inc.",
-        "theme": "Software",
-        "layer": "Vertical SaaS",
-        "layerStatus": "lead",
-        "tier": "lead",
-        "grade": "B",
-        "aPlusScore": 64,
-        "gradeTone": "amber",
-        "aPlusTip": "B (64/100) · Tape 20/50 (Thr +4, CR +8, Grn +8) · Struct 40/50 (RS +14, EMA/Fresh +14, PP/BO +4, Software×14 +8) · Group +2 (Layer RS 90 (+4), #77/124 (-2)) · Alpha +2 (Overhead -4, PEAD +6)",
-        "price": 48.49,
-        "chg": 1.82696,
-        "fromOpen": 2.9467963143815723,
-        "thrust": 0.4,
-        "zvr": 0.91,
-        "cr": 70,
-        "rs": 93,
-        "eps": 12,
-        "adr": 4.5,
-        "off52": -2,
-        "sma20Pct": 6.2,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 2,
-        "avgDollarVol": 32409896,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 61,
-        "earningsDisplay": "~2/9/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "TDC",
-        "company": "Teradata Corporation",
-        "theme": "Software",
-        "layer": "Data Platforms",
-        "layerStatus": "weak",
-        "tier": null,
-        "grade": "B",
-        "aPlusScore": 63,
-        "gradeTone": "amber",
-        "aPlusTip": "B (63/100) · Tape 18/50 (Thr +4, CR +6, Grn +8) · Struct 32/50 (RS +11, EMA/Fresh +14, PP/BO +2, Software×14 +5) · Group +5 (Layer RS 76 (+2), Ind RS 89 (+3)) · Fund EPS 99 +2 · Alpha +6 (PEAD +6)",
-        "price": 36.06,
-        "chg": 2.21088,
-        "fromOpen": 1.5774647887323967,
-        "thrust": 0.4,
-        "zvr": 0.76,
-        "cr": 64,
-        "rs": 84,
-        "eps": 99,
-        "adr": 4.3,
-        "off52": -13.7,
-        "sma20Pct": 1.5,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 1,
-        "avgDollarVol": 69607441,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 53,
-        "earningsDisplay": "~2/1/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "U",
-        "company": "Unity Software Inc.",
-        "theme": "Internet",
-        "layer": "Gaming",
-        "layerStatus": "lag",
-        "tier": "lead",
-        "grade": "B",
-        "aPlusScore": 60,
-        "gradeTone": "amber",
-        "aPlusTip": "B (60/100) · Tape 26/50 (Thr +6, CR +12, Grn +8) · Struct 34/50 (RS +13, EMA/Fresh +14, PP/BO +4, Internet×4 +3) · Group -2 (#70/124 (-2)) · Alpha +2 (PEAD +6, Distrib -4)",
-        "price": 52.31,
-        "chg": 3.68949,
-        "fromOpen": 1.1798839458413868,
-        "thrust": 0.6,
-        "zvr": 0.86,
-        "cr": 92,
-        "rs": 90,
-        "eps": 17,
-        "adr": 5.6,
-        "off52": -3.6,
-        "sma20Pct": 4.5,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 2,
-        "avgDollarVol": 574623431,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": true,
-        "rsl": false,
-        "earningsDays": 54,
-        "earningsDisplay": "~2/2/2027",
-        "topHeadline": "Bull of the Day: Unity Software (U)",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "/news/429508/bull-of-the-day-unity-software-u",
-        "headlines": [
-          {
-            "title": "Bull of the Day: Unity Software (U)",
-            "source": "",
-            "date": "Dec-03-26 03:30AM",
-            "url": "/news/429508/bull-of-the-day-unity-software-u"
-          }
-        ]
-      },
-      {
-        "ticker": "ACN",
-        "company": "Accenture plc",
-        "theme": "Software",
-        "layer": "IT Services",
-        "layerStatus": "weak",
-        "tier": null,
-        "grade": "B",
-        "aPlusScore": 59,
-        "gradeTone": "amber",
-        "aPlusTip": "B (59/100) · Tape 16/50 (Thr +3, CR +5, Grn +8) · Struct 34/50 (RS +11, EMA/Fresh +14, PP/BO +4, Software×14 +5) · Group +3 (Layer RS 79 (+2), Ind RS 78 (+1)) · Alpha +6 (PEAD +6)",
-        "price": 251.95,
-        "chg": 1.61323,
-        "fromOpen": 1.7198918002341523,
-        "thrust": 0.3,
-        "zvr": 0.83,
-        "cr": 59,
-        "rs": 84,
-        "eps": 52,
-        "adr": 4.2,
-        "off52": -13.4,
-        "sma20Pct": 4.7,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 2,
-        "avgDollarVol": 1592349357,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 7,
-        "earningsDisplay": "12/17/2026",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "AGYS",
-        "company": "Agilysys, Inc.",
-        "theme": "Software",
-        "layer": "Vertical SaaS",
-        "layerStatus": "lead",
-        "tier": null,
-        "grade": "B",
-        "aPlusScore": 58,
-        "gradeTone": "amber",
-        "aPlusTip": "B (58/100) · Tape 26/50 (Thr +5, CR +13, Grn +8) · Struct 20/50 (RS +6, EMA/Fresh +6, PP/BO +0, Software×14 +8) · Group +4 (Layer RS 90 (+4)) · Fund EPS 94 +2 · Alpha +6 (PEAD +6)",
-        "price": 117.98,
-        "chg": 2.37765,
-        "fromOpen": 2.6225372939590263,
-        "thrust": 0.5,
-        "zvr": 0.86,
-        "cr": 95,
-        "rs": 68,
-        "eps": 94,
-        "adr": 3.9,
-        "off52": -8.8,
-        "sma20Pct": -0.4,
-        "isFresh": true,
-        "emaStack": false,
-        "ppCount": 0,
-        "avgDollarVol": 32286136,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 44,
-        "earningsDisplay": "~1/23/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      }
-    ],
-    "allGradedCount": 67,
-    "themeClusters": [
-      {
-        "theme": "Software",
-        "count": 20,
-        "aPlusCount": 1,
-        "aCount": 6,
-        "aPlusACount": 7,
-        "pctGreen": 70,
-        "avgChg": 1.9,
-        "avgZvr": 1.06,
-        "avgRs": 91,
-        "avgScore": 50,
-        "breakoutCount": 6,
-        "pp2Count": 10,
-        "emaStackCount": 18,
-        "rotationStatus": "lead",
-        "rankNow": 97,
-        "rankDelta1w": null,
-        "subLayers": [
-          {
-            "name": "Application Software",
-            "count": 5
-          },
-          {
-            "name": "IT Services",
-            "count": 5
-          },
-          {
-            "name": "Vertical SaaS",
-            "count": 4
-          }
-        ],
-        "driverTags": [
-          "AI / cloud / security demand"
-        ],
-        "catalysts": [
-          {
-            "ticker": "APPN",
-            "title": "Appian to Present in Upcoming Investor Conferences",
-            "source": "",
-            "date": "Dec-01-26 04:05PM",
-            "url": "/news/428793/appian-to-present-in-upcoming-investor-conferences"
-          },
-          {
-            "ticker": "ZETA",
-            "title": "Zeta Global Completes Acquisition of Tealium",
-            "source": "",
-            "date": "Today 04:05PM",
-            "url": "https://www.businesswire.com/news/home/20261208686949/en/"
-          },
-          {
-            "ticker": "ZETA",
-            "title": "Zeta Global to Acquire Tealium, Strengthening Its Intelligent AI Infrastructure and Advancing Enterprise Data Sovereignty for the Agentic Era",
-            "source": "",
-            "date": "Dec-02-26 03:05PM",
-            "url": "/news/429374/zeta-global-to-acquire-tealium-strengthening-its-intelligent-ai-infrastructure-and-advancing-enterprise-data-sovereignty-for-the-agentic-era"
-          }
-        ],
-        "why": "Concentrated in Application Software (5) & IT Services (5) · Leading rotation (rank 97) · 6 breakouts, avg +1.9%, 10 w/ multi-day PP accumulation · News drivers: AI / cloud / security demand.",
-        "aiWhy": null,
-        "topTickers": [
-          {
-            "ticker": "APPN",
-            "grade": "A+",
-            "aPlusScore": 81,
-            "chg": 5.69785,
-            "zvr": 1.24,
-            "rs": 96,
-            "isBreakout": true
-          },
-          {
-            "ticker": "PRCH",
-            "grade": "A",
-            "aPlusScore": 79,
-            "chg": 5.11521,
-            "zvr": 1.46,
-            "rs": 98,
-            "isBreakout": true
-          },
-          {
-            "ticker": "FROG",
-            "grade": "A",
-            "aPlusScore": 79,
-            "chg": 7.61836,
-            "zvr": 1.19,
-            "rs": 95,
-            "isBreakout": true
-          },
-          {
-            "ticker": "ZETA",
-            "grade": "A",
-            "aPlusScore": 75,
-            "chg": 4.74061,
-            "zvr": 1.14,
-            "rs": 95,
-            "isBreakout": true
-          },
-          {
-            "ticker": "RSKD",
-            "grade": "A",
-            "aPlusScore": 72,
-            "chg": 5.28338,
-            "zvr": 1.19,
-            "rs": 98,
-            "isBreakout": true
-          }
-        ]
-      },
-      {
-        "theme": "Cyber",
-        "count": 3,
-        "aPlusCount": 1,
-        "aCount": 2,
-        "aPlusACount": 3,
-        "pctGreen": 100,
-        "avgChg": 6.76,
-        "avgZvr": 0.86,
-        "avgRs": 95,
-        "avgScore": 76,
-        "breakoutCount": 1,
-        "pp2Count": 1,
-        "emaStackCount": 3,
-        "rotationStatus": "lead",
-        "rankNow": 100,
-        "rankDelta1w": null,
-        "subLayers": [
-          {
-            "name": "Platform + Endpoint",
-            "count": 2
-          },
-          {
-            "name": "Cloud + Network Sec",
-            "count": 1
-          }
-        ],
-        "driverTags": [
-          "AI / cloud / security demand"
-        ],
-        "catalysts": [
-          {
-            "ticker": "OKTA",
-            "title": "SailPoint stock jumps after earnings, lifting cybersecurity stocks as valuations come under fire",
-            "source": "",
-            "date": "Today 10:16AM",
-            "url": "https://finance.yahoo.com/markets/stocks/article/sailpoint-stock-jumps-after-earnings-lifting-cybersecurity-stocks-as-valuations-come-under-fire-151631318.html"
-          },
-          {
-            "ticker": "OKTA",
-            "title": "Barndoor Adopts Cross App Access, Available on the Okta Integration Network",
-            "source": "",
-            "date": "07:00AM",
-            "url": "/news/431004/barndoor-adopts-cross-app-access-available-on-the-okta-integration-network"
-          },
-          {
-            "ticker": "RBRK",
-            "title": "Rubrik Virtual Vault Expands Immutable Cyber Recovery Across Software-Defined Environments on Infrastructure of Choice",
-            "source": "",
-            "date": "Today 04:05PM",
-            "url": "https://www.businesswire.com/news/home/20261208316772/en/"
-          }
-        ],
-        "why": "Concentrated in Platform + Endpoint (2) & Cloud + Network Sec (1) · Leading rotation (rank 100) · 1 breakout, avg +6.8%, 3/3 EMA-stacked · News drivers: AI / cloud / security demand.",
-        "aiWhy": null,
-        "topTickers": [
-          {
-            "ticker": "OKTA",
-            "grade": "A+",
-            "aPlusScore": 86,
-            "chg": 7.05663,
-            "zvr": 1.03,
-            "rs": 98,
-            "isBreakout": true
-          },
-          {
-            "ticker": "RBRK",
-            "grade": "A",
-            "aPlusScore": 74,
-            "chg": 8.43668,
-            "zvr": 0.76,
-            "rs": 93,
-            "isBreakout": false
-          },
-          {
-            "ticker": "CRWD",
-            "grade": "A",
-            "aPlusScore": 68,
-            "chg": 4.79081,
-            "zvr": 0.78,
-            "rs": 95,
-            "isBreakout": false
-          }
-        ]
-      },
-      {
-        "theme": "Consumer",
-        "count": 20,
-        "aPlusCount": 0,
-        "aCount": 3,
-        "aPlusACount": 3,
-        "pctGreen": 35,
-        "avgChg": -0.38,
-        "avgZvr": 1.02,
-        "avgRs": 91,
-        "avgScore": 35,
-        "breakoutCount": 1,
-        "pp2Count": 15,
-        "emaStackCount": 17,
-        "rotationStatus": "lead",
-        "rankNow": 89,
-        "rankDelta1w": null,
-        "subLayers": [
-          {
-            "name": "Restaurants + QSR",
-            "count": 5
-          },
-          {
-            "name": "Luxury + Apparel",
-            "count": 4
-          },
-          {
-            "name": "Staples + Personal Care",
-            "count": 4
-          }
-        ],
-        "driverTags": [],
-        "catalysts": [
-          {
-            "ticker": "ELF",
-            "title": "Bull of the Day: e.l.f. Beauty (ELF)",
-            "source": "",
-            "date": "Dec-02-26 05:13AM",
-            "url": "/news/429041/bull-of-the-day-elf-beauty-elf"
-          },
-          {
-            "ticker": "SG",
-            "title": "Inspire's new CEO, Cracker Barrel's positive comps, and Sweetgreen's turnaround strategy",
-            "source": "",
-            "date": "Dec-07-26 02:45PM",
-            "url": "https://www.nrn.com/restaurant-executives/inspire-s-new-ceo-cracker-barrel-s-positive-comps-and-sweetgreen-s-turnaround-strategy"
-          },
-          {
-            "ticker": "SG",
-            "title": "Retail Therapy: Consumer ETFs Slip But JMIA, SG, CELH Buck The Trend  M, STLA, DKS Stocks Drag",
-            "source": "",
-            "date": "04:18AM",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/retail-therapy-consumer-etfs-slip-091805077.html"
-          }
-        ],
-        "why": "Concentrated in Restaurants + QSR (5) & Luxury + Apparel (4) · Leading rotation (rank 89) · 1 breakout, avg -0.4%, 15 w/ multi-day PP accumulation.",
-        "aiWhy": null,
-        "topTickers": [
-          {
-            "ticker": "ELF",
-            "grade": "A",
-            "aPlusScore": 77,
-            "chg": 2.83042,
-            "zvr": 0.82,
-            "rs": 95,
-            "isBreakout": false
-          },
-          {
-            "ticker": "SG",
-            "grade": "A",
-            "aPlusScore": 68,
-            "chg": 0.82151,
-            "zvr": 0.79,
-            "rs": 97,
-            "isBreakout": false
-          },
-          {
-            "ticker": "SONO",
-            "grade": "A",
-            "aPlusScore": 67,
-            "chg": 4.31125,
-            "zvr": 1.24,
-            "rs": 89,
-            "isBreakout": true
-          },
-          {
-            "ticker": "WWW",
-            "grade": "B",
-            "aPlusScore": 57,
-            "chg": 0.77393,
-            "zvr": 0.91,
-            "rs": 92,
-            "isBreakout": false
-          },
-          {
-            "ticker": "SBH",
-            "grade": "B",
-            "aPlusScore": 54,
-            "chg": 2.98255,
-            "zvr": 1.12,
-            "rs": 81,
-            "isBreakout": false
-          }
-        ]
-      },
-      {
-        "theme": "Internet",
-        "count": 6,
-        "aPlusCount": 0,
-        "aCount": 1,
-        "aPlusACount": 1,
-        "pctGreen": 67,
-        "avgChg": 1.43,
-        "avgZvr": 0.95,
-        "avgRs": 86,
-        "avgScore": 44,
-        "breakoutCount": 0,
-        "pp2Count": 6,
-        "emaStackCount": 6,
-        "rotationStatus": "lead",
-        "rankNow": 95,
-        "rankDelta1w": null,
-        "subLayers": [
-          {
-            "name": "Gaming",
-            "count": 2
-          },
-          {
-            "name": "Streaming / Media",
-            "count": 2
-          },
-          {
-            "name": "Adtech",
-            "count": 1
-          }
-        ],
-        "driverTags": [],
-        "catalysts": [
-          {
-            "ticker": "AMC",
-            "title": "AMC CEO Threatens Legal Action Against Robinhood And 16 Other Exchanges Over Unauthorized Meme Coin",
-            "source": "",
-            "date": "Dec-07-26 02:53AM",
-            "url": "https://finance.yahoo.com/markets/crypto/articles/amc-ceo-threatens-legal-action-075346084.html"
-          },
-          {
-            "ticker": "AMC",
-            "title": "Fight over tokenized stocks heats up as AMC asks SEC to require opt-in process",
-            "source": "",
-            "date": "Dec-02-26 12:20PM",
-            "url": "https://finance.yahoo.com/markets/crypto/articles/fight-over-tokenized-stocks-heats-172012490.html"
-          },
-          {
-            "ticker": "U",
-            "title": "Bull of the Day: Unity Software (U)",
-            "source": "",
-            "date": "Dec-03-26 03:30AM",
-            "url": "/news/429508/bull-of-the-day-unity-software-u"
-          }
-        ],
-        "why": "Concentrated in Gaming (2) & Streaming / Media (2) · Leading rotation (rank 95) · avg +1.4%, 6 w/ multi-day PP accumulation.",
-        "aiWhy": null,
-        "topTickers": [
-          {
-            "ticker": "AMC",
-            "grade": "A",
-            "aPlusScore": 69,
-            "chg": 0.92025,
-            "zvr": 0.79,
-            "rs": 93,
-            "isBreakout": false
-          },
-          {
-            "ticker": "U",
-            "grade": "B",
-            "aPlusScore": 60,
-            "chg": 3.68949,
-            "zvr": 0.86,
-            "rs": 90,
-            "isBreakout": false
-          },
-          {
-            "ticker": "PENN",
-            "grade": "C",
-            "aPlusScore": 48,
-            "chg": 3.14875,
-            "zvr": 1.06,
-            "rs": 79,
-            "isBreakout": false
-          },
-          {
-            "ticker": "TTWO",
-            "grade": "C",
-            "aPlusScore": 46,
-            "chg": 2.2454,
-            "zvr": 0.56,
-            "rs": 72,
-            "isBreakout": false
-          },
-          {
-            "ticker": "STGW",
-            "grade": "C",
-            "aPlusScore": 21,
-            "chg": -1.1324,
-            "zvr": 0.99,
-            "rs": 95,
-            "isBreakout": false
-          }
-        ]
-      },
-      {
-        "theme": "AI Infra",
-        "count": 4,
-        "aPlusCount": 0,
-        "aCount": 0,
-        "aPlusACount": 0,
-        "pctGreen": 75,
-        "avgChg": 0.58,
-        "avgZvr": 0.85,
-        "avgRs": 77,
-        "avgScore": 35,
-        "breakoutCount": 0,
-        "pp2Count": 0,
-        "emaStackCount": 3,
-        "rotationStatus": "lag",
-        "rankNow": 86,
-        "rankDelta1w": null,
-        "subLayers": [
-          {
-            "name": "Networking + Components",
-            "count": 3
-          },
-          {
-            "name": "Compute Hardware",
-            "count": 1
-          }
-        ],
-        "driverTags": [],
-        "catalysts": [],
-        "why": "Concentrated in Networking + Components (3) & Compute Hardware (1) · avg +0.6%, 3/4 EMA-stacked.",
-        "aiWhy": null,
-        "topTickers": [
-          {
-            "ticker": "ANET",
-            "grade": "C",
-            "aPlusScore": 45,
-            "chg": 1.26569,
-            "zvr": 1.01,
-            "rs": 88,
-            "isBreakout": false
-          },
-          {
-            "ticker": "APH",
-            "grade": "C",
-            "aPlusScore": 38,
-            "chg": 1.05056,
-            "zvr": 0.83,
-            "rs": 61,
-            "isBreakout": false
-          },
-          {
-            "ticker": "BMI",
-            "grade": "C",
-            "aPlusScore": 38,
-            "chg": 0.12812,
-            "zvr": 0.91,
-            "rs": 77,
-            "isBreakout": false
-          },
-          {
-            "ticker": "HPQ",
-            "grade": "C",
-            "aPlusScore": 17,
-            "chg": -0.12808,
-            "zvr": 0.66,
-            "rs": 80,
-            "isBreakout": false
-          }
-        ]
-      },
-      {
-        "theme": "Defense",
-        "count": 2,
-        "aPlusCount": 0,
-        "aCount": 0,
-        "aPlusACount": 0,
-        "pctGreen": 50,
-        "avgChg": 0.62,
-        "avgZvr": 0.68,
-        "avgRs": 73,
-        "avgScore": 32,
-        "breakoutCount": 0,
-        "pp2Count": 2,
-        "emaStackCount": 2,
-        "rotationStatus": "emerg",
-        "rankNow": 94,
-        "rankDelta1w": null,
-        "subLayers": [
-          {
-            "name": "Aerospace & Defense",
-            "count": 1
-          },
-          {
-            "name": "Aerospace Aftermarket",
-            "count": 1
-          }
-        ],
-        "driverTags": [],
-        "catalysts": [],
-        "why": "Concentrated in Aerospace & Defense (1) & Aerospace Aftermarket (1) · Emerging rotation (rank 94) · avg +0.6%, 2 w/ multi-day PP accumulation.",
-        "aiWhy": null,
-        "topTickers": [
-          {
-            "ticker": "LOAR",
-            "grade": "C",
-            "aPlusScore": 48,
-            "chg": 2.03733,
-            "zvr": 0.72,
-            "rs": 62,
-            "isBreakout": false
-          },
-          {
-            "ticker": "RAL",
-            "grade": "C",
-            "aPlusScore": 15,
-            "chg": -0.7917,
-            "zvr": 0.63,
-            "rs": 83,
-            "isBreakout": false
-          }
-        ]
-      },
-      {
-        "theme": "Infra Build",
-        "count": 4,
-        "aPlusCount": 0,
-        "aCount": 0,
-        "aPlusACount": 0,
-        "pctGreen": 50,
-        "avgChg": 0.2,
-        "avgZvr": 0.84,
-        "avgRs": 84,
-        "avgScore": 23,
-        "breakoutCount": 0,
-        "pp2Count": 1,
-        "emaStackCount": 4,
-        "rotationStatus": "lag",
-        "rankNow": 69,
-        "rankDelta1w": null,
-        "subLayers": [
-          {
-            "name": "E&C / Heavy Civil",
-            "count": 2
-          },
-          {
-            "name": "Construction",
-            "count": 1
-          },
-          {
-            "name": "Electrical + Fire/Safety",
-            "count": 1
-          }
-        ],
-        "driverTags": [],
-        "catalysts": [],
-        "why": "Concentrated in E&C / Heavy Civil (2) & Construction (1) · avg +0.2%, 4/4 EMA-stacked.",
-        "aiWhy": null,
-        "topTickers": [
-          {
-            "ticker": "TREX",
-            "grade": "B",
-            "aPlusScore": 51,
-            "chg": 0.88646,
-            "zvr": 1.26,
-            "rs": 85,
-            "isBreakout": false
-          },
-          {
-            "ticker": "TPC",
-            "grade": "C",
-            "aPlusScore": 14,
-            "chg": -0.44431,
-            "zvr": 0.74,
-            "rs": 89,
-            "isBreakout": false
-          },
-          {
-            "ticker": "FLR",
-            "grade": "C",
-            "aPlusScore": 13,
-            "chg": 0.53518,
-            "zvr": 0.85,
-            "rs": 68,
-            "isBreakout": false
-          },
-          {
-            "ticker": "ENR",
-            "grade": "C",
-            "aPlusScore": 13,
-            "chg": -0.18505,
-            "zvr": 0.5,
-            "rs": 92,
-            "isBreakout": false
-          }
-        ]
-      },
-      {
-        "theme": "Fintech",
-        "count": 4,
-        "aPlusCount": 0,
-        "aCount": 0,
-        "aPlusACount": 0,
-        "pctGreen": 25,
-        "avgChg": -0.39,
-        "avgZvr": 0.7,
-        "avgRs": 79,
-        "avgScore": 21,
-        "breakoutCount": 0,
-        "pp2Count": 3,
-        "emaStackCount": 3,
-        "rotationStatus": "lag",
-        "rankNow": 81,
-        "rankDelta1w": null,
-        "subLayers": [
-          {
-            "name": "Payments",
-            "count": 4
-          }
-        ],
-        "driverTags": [],
-        "catalysts": [],
-        "why": "Concentrated in Payments (4) · avg -0.4%, 3 w/ multi-day PP accumulation.",
-        "aiWhy": null,
-        "topTickers": [
-          {
-            "ticker": "TOST",
-            "grade": "C",
-            "aPlusScore": 38,
-            "chg": 0.02878526,
-            "zvr": 0.76,
-            "rs": 74,
-            "isBreakout": false
-          },
-          {
-            "ticker": "FLYW",
-            "grade": "C",
-            "aPlusScore": 21,
-            "chg": -1.04471,
-            "zvr": 0.63,
-            "rs": 95,
-            "isBreakout": false
-          },
-          {
-            "ticker": "GPN",
-            "grade": "C",
-            "aPlusScore": 13,
-            "chg": -0.49067,
-            "zvr": 0.71,
-            "rs": 80,
-            "isBreakout": false
-          },
-          {
-            "ticker": "XYZ",
-            "grade": "C",
-            "aPlusScore": 11,
-            "chg": -0.03852575,
-            "zvr": 0.68,
-            "rs": 65,
-            "isBreakout": false
-          }
-        ]
-      }
-    ],
-    "unexcludedThemes": [
-      "Shipping"
-    ],
-    "newsTargets": [
-      "OKTA",
-      "APPN",
-      "PRCH",
-      "FROG",
-      "ELF",
-      "ZETA",
-      "RBRK",
-      "SG",
-      "AMC",
-      "U",
-      "ANET",
-      "APH",
-      "LOAR",
-      "RAL"
-    ]
-  },
+  "goToAnalysis": null,
   "presetScreens": {
     "pullback": {
       "id": "pullback",
@@ -2673,7 +1015,7 @@
             "2DT",
             "PP5"
           ],
-          "topHeadline": null
+          "topHeadline": "4 Top Rated Stocks to Watch After a Record Black Friday: ANF, KSS, HAS, WWW"
         },
         {
           "ticker": "BLMN",
@@ -3053,7 +1395,7 @@
           "is2dt": false,
           "is8w": false,
           "tags": [],
-          "topHeadline": "Bull of the Day: e.l.f. Beauty (ELF)"
+          "topHeadline": null
         },
         {
           "ticker": "RBRK",
@@ -3085,7 +1427,7 @@
           "tags": [
             "8W"
           ],
-          "topHeadline": "Rubrik Virtual Vault Expands Immutable Cyber Recovery Across Software-Defined Environments on Infrastructure of Choice"
+          "topHeadline": null
         },
         {
           "ticker": "ZETA",
@@ -3121,7 +1463,7 @@
             "PP2",
             "BO"
           ],
-          "topHeadline": "Zeta Global Completes Acquisition of Tealium"
+          "topHeadline": null
         },
         {
           "ticker": "RSKD",
@@ -3231,7 +1573,7 @@
           "tags": [
             "2DT"
           ],
-          "topHeadline": null
+          "topHeadline": "Abercrombie downgrade stands despite investor optimism, says Jefferies"
         },
         {
           "ticker": "GEO",
@@ -3263,7 +1605,7 @@
           "tags": [
             "2DT"
           ],
-          "topHeadline": null
+          "topHeadline": "The GEO Group Announces New Management Contract for Aurora ICE Processing Center in Colorado"
         },
         {
           "ticker": "AMC",
@@ -3296,7 +1638,7 @@
             "2DT",
             "PP4"
           ],
-          "topHeadline": "AMC CEO Threatens Legal Action Against Robinhood And 16 Other Exchanges Over Unauthorized Meme Coin"
+          "topHeadline": null
         },
         {
           "ticker": "WWW",
@@ -3329,7 +1671,7 @@
             "2DT",
             "PP5"
           ],
-          "topHeadline": null
+          "topHeadline": "4 Top Rated Stocks to Watch After a Record Black Friday: ANF, KSS, HAS, WWW"
         },
         {
           "ticker": "ENR",
@@ -3453,27 +1795,21 @@
         "company": "Appian Corporation",
         "theme": "Software",
         "layer": "Infrastructure Software",
-        "layerStatus": "lag",
         "tier": "lead",
         "grade": "A+",
         "aPlusScore": 81,
-        "gradeTone": "good",
-        "aPlusTip": "A+ (81/100) · Tape 30/50 (Thr +11, CR +11, Grn +8) · Struct 40/50 (RS +15, EMA/Fresh +14, PP/BO +6, Software×14 +5) · Group +3 (Ind RS 89 (+3)) · Alpha +8 (PEAD +6, UDV +2)",
+        "thrust": 1.2,
         "price": 56.95,
         "chg": 5.69785,
         "fromOpen": 5.560704355885071,
-        "thrust": 1.2,
         "zvr": 1.24,
         "cr": 87,
         "rs": 96,
         "eps": 17,
+        "epsAccel": false,
         "adr": 6.1,
         "off52": -3.1,
-        "sma20Pct": 4.2,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 55837374,
+        "sma20Pct": 4.18,
         "breakoutTypes": [
           "SB4%",
           "SB$"
@@ -3481,20 +1817,14 @@
         "isBreakout": true,
         "qualifiesZanger": true,
         "inAdr5Liq": false,
-        "rsl": false,
         "earningsDays": 54,
-        "earningsDisplay": "~2/2/2027",
-        "topHeadline": "Appian to Present in Upcoming Investor Conferences",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "/news/428793/appian-to-present-in-upcoming-investor-conferences",
-        "headlines": [
-          {
-            "title": "Appian to Present in Upcoming Investor Conferences",
-            "source": "",
-            "date": "Dec-01-26 04:05PM",
-            "url": "/news/428793/appian-to-present-in-upcoming-investor-conferences"
-          }
+        "is2dt": false,
+        "is8w": true,
+        "tags": [
+          "8W",
+          "BO"
         ],
+        "topHeadline": "Appian to Present in Upcoming Investor Conferences",
         "stopPx": 52.96,
         "vsSpy": 5.3,
         "layerRs": 69,
@@ -3504,14 +1834,13 @@
         "isOrh": false,
         "hasUpcomingEr": false,
         "screens": [
-          "Go-To",
           "Early",
           "BO"
         ],
         "confluenceScore": 5,
         "confluenceTags": [
           "SURGING",
-          "3× SCR",
+          "2× SCR",
           "TAPE",
           "FRESH",
           "CATALYST"
@@ -3523,40 +1852,35 @@
         "company": "JFrog Ltd.",
         "theme": "Software",
         "layer": "DevOps + Observability",
-        "layerStatus": "lead",
         "tier": "lead",
         "grade": "A",
         "aPlusScore": 79,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (79/100) · Tape 32/50 (Thr +12, CR +12, Grn +8) · Struct 43/50 (RS +15, EMA/Fresh +14, PP/BO +6, Software×14 +8) · Group +2 (Layer RS 97 (+4), #69/124 (-2)) · Alpha +2 (Overhead -4, PEAD +6)",
+        "thrust": 1.3,
         "price": 119.79,
         "chg": 7.61836,
         "fromOpen": 6.641146621561478,
-        "thrust": 1.3,
         "zvr": 1.19,
         "cr": 92,
         "rs": 95,
         "eps": 12,
+        "epsAccel": false,
         "adr": 7.2,
         "off52": -2.3,
-        "sma20Pct": 7.8,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 1,
-        "avgDollarVol": 251803678,
+        "sma20Pct": 7.85,
         "breakoutTypes": [
           "SB4%"
         ],
         "isBreakout": true,
         "qualifiesZanger": true,
         "inAdr5Liq": true,
-        "rsl": false,
         "earningsDays": 55,
-        "earningsDisplay": "~2/3/2027",
+        "is2dt": false,
+        "is8w": true,
+        "tags": [
+          "8W",
+          "BO"
+        ],
         "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": [],
         "stopPx": 111.4,
         "vsSpy": 7.2,
         "layerRs": 97,
@@ -3566,81 +1890,16 @@
         "isOrh": false,
         "hasUpcomingEr": false,
         "screens": [
-          "Go-To",
           "Early",
           "BO"
         ],
         "confluenceScore": 5,
         "confluenceTags": [
           "SURGING",
-          "3× SCR",
+          "2× SCR",
           "TAPE",
           "FRESH",
-          "CLUSTER"
-        ],
-        "isCoil": false
-      },
-      {
-        "ticker": "PRCH",
-        "company": "Porch Group, Inc.",
-        "theme": "Software",
-        "layer": "Application Software",
-        "layerStatus": "lag",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 79,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (79/100) · Tape 34/50 (Thr +14, CR +12, Grn +8) · Struct 43/50 (RS +16, EMA/Fresh +14, PP/BO +8, Software×14 +5) · Alpha +2 (Overhead -4, PEAD +6)",
-        "price": 22.81,
-        "chg": 5.11521,
-        "fromOpen": 4.393592677345515,
-        "thrust": 1.5,
-        "zvr": 1.46,
-        "cr": 90,
-        "rs": 98,
-        "eps": 25,
-        "adr": 5.1,
-        "off52": -0.6,
-        "sma20Pct": 6.3,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 1,
-        "avgDollarVol": 39517706,
-        "breakoutTypes": [
-          "SB4%",
-          "SB$",
-          "QMAG"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 46,
-        "earningsDisplay": "~1/25/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": [],
-        "stopPx": 21.21,
-        "vsSpy": 4.7,
-        "layerRs": 55,
-        "roc2": 39,
-        "roc2Mark": "↗",
-        "isSurgingLayer": true,
-        "isOrh": false,
-        "hasUpcomingEr": false,
-        "screens": [
-          "Go-To",
-          "Early",
-          "BO"
-        ],
-        "confluenceScore": 5,
-        "confluenceTags": [
-          "SURGING",
-          "3× SCR",
-          "TAPE",
-          "FRESH",
-          "CLUSTER"
+          "GROUP"
         ],
         "isCoil": false
       },
@@ -3649,53 +1908,36 @@
         "company": "Zeta Global Holdings Corp.",
         "theme": "Software",
         "layer": "Analytics",
-        "layerStatus": "lag",
         "tier": "lead",
         "grade": "A",
         "aPlusScore": 75,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (75/100) · Tape 23/50 (Thr +7, CR +8, Grn +8) · Struct 42/50 (RS +15, EMA/Fresh +14, PP/BO +8, Software×14 +5) · Group +4 (Layer RS 85 (+4)) · Alpha +6 (PEAD +6)",
+        "thrust": 0.8,
         "price": 35.13,
         "chg": 4.74061,
         "fromOpen": 4.1197391819798534,
-        "thrust": 0.8,
         "zvr": 1.14,
         "cr": 70,
         "rs": 95,
         "eps": 44,
+        "epsAccel": false,
         "adr": 7.1,
         "off52": -9.5,
-        "sma20Pct": 1.8,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 2,
-        "avgDollarVol": 197475709,
+        "sma20Pct": 1.83,
         "breakoutTypes": [
           "SB4%"
         ],
         "isBreakout": true,
         "qualifiesZanger": true,
         "inAdr5Liq": true,
-        "rsl": false,
         "earningsDays": 53,
-        "earningsDisplay": "~2/1/2027",
-        "topHeadline": "Zeta Global Completes Acquisition of Tealium",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "https://www.businesswire.com/news/home/20261208686949/en/",
-        "headlines": [
-          {
-            "title": "Zeta Global Completes Acquisition of Tealium",
-            "source": "",
-            "date": "Today 04:05PM",
-            "url": "https://www.businesswire.com/news/home/20261208686949/en/"
-          },
-          {
-            "title": "Zeta Global to Acquire Tealium, Strengthening Its Intelligent AI Infrastructure and Advancing Enterprise Data Sovereignty for the Agentic Era",
-            "source": "",
-            "date": "Dec-02-26 03:05PM",
-            "url": "/news/429374/zeta-global-to-acquire-tealium-strengthening-its-intelligent-ai-infrastructure-and-advancing-enterprise-data-sovereignty-for-the-agentic-era"
-          }
+        "is2dt": false,
+        "is8w": true,
+        "tags": [
+          "8W",
+          "PP2",
+          "BO"
         ],
+        "topHeadline": null,
         "stopPx": 32.67,
         "vsSpy": 4.3,
         "layerRs": 85,
@@ -3705,61 +1947,111 @@
         "isOrh": false,
         "hasUpcomingEr": false,
         "screens": [
-          "Go-To",
           "Early",
           "BO"
         ],
         "confluenceScore": 5,
         "confluenceTags": [
           "SURGING",
-          "3× SCR",
+          "2× SCR",
           "TAPE",
+          "FRESH",
+          "GROUP"
+        ],
+        "isCoil": false
+      },
+      {
+        "ticker": "OKTA",
+        "company": "Okta, Inc.",
+        "theme": "Cyber",
+        "layer": "Platform + Endpoint",
+        "tier": "lead",
+        "grade": "A+",
+        "aPlusScore": 88,
+        "thrust": 1,
+        "price": 223.47,
+        "chg": 7.05663,
+        "fromOpen": 6.353512278697893,
+        "zvr": 1.03,
+        "cr": 60,
+        "rs": 98,
+        "eps": 88,
+        "epsAccel": false,
+        "adr": 7.6,
+        "off52": -8.8,
+        "sma20Pct": 11.4,
+        "breakoutTypes": [
+          "SB4%"
+        ],
+        "isBreakout": true,
+        "qualifiesZanger": true,
+        "inAdr5Liq": true,
+        "earningsDays": 74,
+        "is2dt": false,
+        "is8w": false,
+        "tags": [
+          "PP2",
+          "BO"
+        ],
+        "topHeadline": "SailPoint stock jumps after earnings, lifting cybersecurity stocks as valuations come under fire",
+        "stopPx": 207.83,
+        "vsSpy": 6.6,
+        "layerRs": 100,
+        "roc2": 1,
+        "roc2Mark": "▲",
+        "isSurgingLayer": true,
+        "isOrh": false,
+        "hasUpcomingEr": false,
+        "screens": [
+          "Early",
+          "BO"
+        ],
+        "confluenceScore": 4,
+        "confluenceTags": [
+          "SURGING",
+          "2× SCR",
           "FRESH",
           "CATALYST"
         ],
         "isCoil": false
       },
       {
-        "ticker": "RSKD",
-        "company": "Riskified Ltd.",
+        "ticker": "PRCH",
+        "company": "Porch Group, Inc.",
         "theme": "Software",
         "layer": "Application Software",
-        "layerStatus": "lag",
         "tier": "lead",
         "grade": "A",
-        "aPlusScore": 72,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (72/100) · Tape 32/50 (Thr +10, CR +14, Grn +8) · Struct 39/50 (RS +16, EMA/Fresh +14, PP/BO +4, Software×14 +5) · Fund 2Q EPS Decel -3 · Alpha +4 (Overhead -4, PEAD +6, UDV +2)",
-        "price": 10.96,
-        "chg": 5.28338,
-        "fromOpen": 5.486044273339763,
-        "thrust": 1.1,
-        "zvr": 1.19,
-        "cr": 98,
+        "aPlusScore": 79,
+        "thrust": 1.5,
+        "price": 22.81,
+        "chg": 5.11521,
+        "fromOpen": 4.393592677345515,
+        "zvr": 1.46,
+        "cr": 90,
         "rs": 98,
-        "eps": 17,
-        "adr": 5.5,
-        "off52": -1.5,
-        "sma20Pct": 9.5,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 25203542,
+        "eps": 25,
+        "epsAccel": false,
+        "adr": 5.1,
+        "off52": -0.6,
+        "sma20Pct": 6.25,
         "breakoutTypes": [
-          "SB4%"
+          "SB4%",
+          "SB$",
+          "QMAG"
         ],
         "isBreakout": true,
         "qualifiesZanger": true,
         "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 60,
-        "earningsDisplay": "~2/8/2027",
+        "earningsDays": 46,
+        "is2dt": false,
+        "is8w": false,
+        "tags": [
+          "BO"
+        ],
         "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": [],
-        "stopPx": 10.19,
-        "vsSpy": 4.8,
+        "stopPx": 21.21,
+        "vsSpy": 4.7,
         "layerRs": 55,
         "roc2": 39,
         "roc2Mark": "↗",
@@ -3767,22 +2059,72 @@
         "isOrh": false,
         "hasUpcomingEr": false,
         "screens": [
-          "Go-To",
           "Early",
           "BO"
         ],
-        "confluenceScore": 5,
+        "confluenceScore": 4,
         "confluenceTags": [
           "SURGING",
-          "3× SCR",
+          "2× SCR",
           "TAPE",
-          "FRESH",
-          "CLUSTER"
+          "FRESH"
         ],
         "isCoil": false
       }
     ],
     "coiledWatch": [
+      {
+        "ticker": "WWW",
+        "company": "Wolverine World Wide, Inc.",
+        "theme": "Consumer",
+        "layer": "Luxury + Apparel",
+        "tier": "lead",
+        "grade": "B",
+        "aPlusScore": 57,
+        "thrust": 0.2,
+        "price": 24.74,
+        "chg": 0.77393,
+        "fromOpen": 0.40584415584414835,
+        "zvr": 0.91,
+        "cr": 46,
+        "rs": 92,
+        "eps": 86,
+        "epsAccel": false,
+        "adr": 4.5,
+        "off52": -8.2,
+        "sma20Pct": -0.52,
+        "breakoutTypes": [],
+        "isBreakout": false,
+        "qualifiesZanger": false,
+        "inAdr5Liq": false,
+        "earningsDays": 61,
+        "is2dt": true,
+        "is8w": false,
+        "tags": [
+          "2DT",
+          "PP5"
+        ],
+        "topHeadline": "4 Top Rated Stocks to Watch After a Record Black Friday: ANF, KSS, HAS, WWW",
+        "stopPx": 23.01,
+        "vsSpy": 0.3,
+        "layerRs": 25,
+        "roc2": -11,
+        "roc2Mark": "▼",
+        "isSurgingLayer": false,
+        "isOrh": false,
+        "hasUpcomingEr": false,
+        "screens": [
+          "Tight Bases",
+          "Pullback"
+        ],
+        "confluenceScore": 3,
+        "confluenceTags": [
+          "2× SCR",
+          "FRESH",
+          "CATALYST"
+        ],
+        "isCoil": true
+      },
       {
         "ticker": "FTDR",
         "company": "Frontdoor, Inc.",
@@ -3828,116 +2170,11 @@
           "Tight Bases",
           "Pullback"
         ],
-        "confluenceScore": 4,
+        "confluenceScore": 3,
         "confluenceTags": [
           "ROC²↗",
           "2× SCR",
-          "FRESH",
-          "CLUSTER"
-        ],
-        "isCoil": true
-      },
-      {
-        "ticker": "ENR",
-        "company": "Energizer Holdings, Inc.",
-        "theme": "Infra Build",
-        "layer": "Electrical + Fire/Safety",
-        "tier": "lead",
-        "grade": "C",
-        "aPlusScore": 15,
-        "thrust": 0,
-        "price": 26.97,
-        "chg": -0.18505,
-        "fromOpen": -0.6263817243920444,
-        "zvr": 0.5,
-        "cr": 75,
-        "rs": 92,
-        "eps": 41,
-        "epsAccel": false,
-        "adr": 4.2,
-        "off52": -7.8,
-        "sma20Pct": -0.05,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "earningsDays": 52,
-        "is2dt": true,
-        "is8w": false,
-        "tags": [
-          "2DT",
-          "PP3"
-        ],
-        "topHeadline": null,
-        "stopPx": 25.08,
-        "vsSpy": -0.6,
-        "layerRs": 34,
-        "roc2": -13,
-        "roc2Mark": "↘",
-        "isSurgingLayer": false,
-        "isOrh": false,
-        "hasUpcomingEr": false,
-        "screens": [
-          "Tight Bases",
-          "Pullback"
-        ],
-        "confluenceScore": 3,
-        "confluenceTags": [
-          "2× SCR",
-          "FRESH",
-          "CLUSTER"
-        ],
-        "isCoil": true
-      },
-      {
-        "ticker": "WWW",
-        "company": "Wolverine World Wide, Inc.",
-        "theme": "Consumer",
-        "layer": "Luxury + Apparel",
-        "tier": "lead",
-        "grade": "B",
-        "aPlusScore": 57,
-        "thrust": 0.2,
-        "price": 24.74,
-        "chg": 0.77393,
-        "fromOpen": 0.40584415584414835,
-        "zvr": 0.91,
-        "cr": 46,
-        "rs": 92,
-        "eps": 86,
-        "epsAccel": false,
-        "adr": 4.5,
-        "off52": -8.2,
-        "sma20Pct": -0.52,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "earningsDays": 61,
-        "is2dt": true,
-        "is8w": false,
-        "tags": [
-          "2DT",
-          "PP5"
-        ],
-        "topHeadline": null,
-        "stopPx": 23.01,
-        "vsSpy": 0.3,
-        "layerRs": 25,
-        "roc2": -11,
-        "roc2Mark": "▼",
-        "isSurgingLayer": false,
-        "isOrh": false,
-        "hasUpcomingEr": false,
-        "screens": [
-          "Tight Bases",
-          "Pullback"
-        ],
-        "confluenceScore": 3,
-        "confluenceTags": [
-          "2× SCR",
-          "FRESH",
-          "CLUSTER"
+          "FRESH"
         ],
         "isCoil": true
       },
@@ -3989,142 +2226,73 @@
         "confluenceTags": [
           "2× SCR",
           "FRESH",
-          "CLUSTER"
+          "EPS 75+"
+        ],
+        "isCoil": true
+      },
+      {
+        "ticker": "ENR",
+        "company": "Energizer Holdings, Inc.",
+        "theme": "Infra Build",
+        "layer": "Electrical + Fire/Safety",
+        "tier": "lead",
+        "grade": "C",
+        "aPlusScore": 15,
+        "thrust": 0,
+        "price": 26.97,
+        "chg": -0.18505,
+        "fromOpen": -0.6263817243920444,
+        "zvr": 0.5,
+        "cr": 75,
+        "rs": 92,
+        "eps": 41,
+        "epsAccel": false,
+        "adr": 4.2,
+        "off52": -7.8,
+        "sma20Pct": -0.05,
+        "breakoutTypes": [],
+        "isBreakout": false,
+        "qualifiesZanger": false,
+        "inAdr5Liq": false,
+        "earningsDays": 52,
+        "is2dt": true,
+        "is8w": false,
+        "tags": [
+          "2DT",
+          "PP3"
+        ],
+        "topHeadline": null,
+        "stopPx": 25.08,
+        "vsSpy": -0.6,
+        "layerRs": 34,
+        "roc2": -13,
+        "roc2Mark": "↘",
+        "isSurgingLayer": false,
+        "isOrh": false,
+        "hasUpcomingEr": false,
+        "screens": [
+          "Tight Bases",
+          "Pullback"
+        ],
+        "confluenceScore": 2,
+        "confluenceTags": [
+          "2× SCR",
+          "FRESH"
         ],
         "isCoil": true
       }
     ],
-    "quickCopy": "APPN,FROG,PRCH,ZETA,RSKD,FTDR,ENR,WWW,FIGS",
+    "quickCopy": "APPN,FROG,ZETA,OKTA,PRCH,WWW,FTDR,FIGS,ENR",
     "tier1Count": 5,
-    "fiveOfFiveCount": 5,
-    "fourOfFiveCount": 0
+    "fiveOfFiveCount": 3,
+    "fourOfFiveCount": 2
   },
   "headlines": {
-    "ATEN": [
-      {
-        "title": "A10 Networks Supports Post-quantum Readiness for Mission-critical Applications",
-        "source": "",
-        "date": "Dec-04-26 09:00AM",
-        "url": "https://www.businesswire.com/news/home/20261204476988/en/"
-      },
-      {
-        "title": "A10 Networks stock falls after pricing $152.5M share offering",
-        "source": "",
-        "date": "Dec-03-26 09:25AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/a10-networks-stock-falls-pricing-142548552.html"
-      },
-      {
-        "title": "A10 Networks Announces Pricing of $152.5 Million Offering of Common Stock",
-        "source": "",
-        "date": "07:50AM",
-        "url": "/news/429633/a10-networks-announces-pricing-of-1525-million-offering-of-common-stock"
-      }
-    ],
-    "AKAM": [
-      {
-        "title": "Akamai Technologies Inc. stock outperforms competitors on strong trading day",
-        "source": "",
-        "date": "Today 04:30PM",
-        "url": "https://www.marketwatch.com/data-news/akamai-technologies-inc-stock-outperforms-competitors-on-strong-trading-day-3db9e5ba-6c9d38f4a40c?mod=mw_FV"
-      },
-      {
-        "title": "Insiders Are Buying These 3 Large Cap Stocks",
-        "source": "",
-        "date": "03:12PM",
-        "url": "/news/431509/insiders-are-buying-these-3-large-cap-stocks"
-      },
-      {
-        "title": "Production AI Scaling, Real-Time Edge Analytics, and Cloud Migrations Drive Global Adoption of Akamai Cloud",
-        "source": "",
-        "date": "Dec-07-26 06:30AM",
-        "url": "/news/430485/production-ai-scaling-real-time-edge-analytics-and-cloud-migrations-drive-global-adoption-of-akamai-cloud"
-      }
-    ],
-    "OKTA": [
-      {
-        "title": "SailPoint stock jumps after earnings, lifting cybersecurity stocks as valuations come under fire",
-        "source": "",
-        "date": "Today 10:16AM",
-        "url": "https://finance.yahoo.com/markets/stocks/article/sailpoint-stock-jumps-after-earnings-lifting-cybersecurity-stocks-as-valuations-come-under-fire-151631318.html"
-      },
-      {
-        "title": "Barndoor Adopts Cross App Access, Available on the Okta Integration Network",
-        "source": "",
-        "date": "07:00AM",
-        "url": "/news/431004/barndoor-adopts-cross-app-access-available-on-the-okta-integration-network"
-      },
-      {
-        "title": "Okta Stock: Unlock Potential For A Hefty Return Or To Purchase Shares At A Discount",
-        "source": "",
-        "date": "Dec-04-26 02:34PM",
-        "url": "https://www.investors.com/research/options/okta-stock-security-tech-markets-options-trade-strategy?mod=IBD_FV"
-      }
-    ],
-    "AMC": [
-      {
-        "title": "AMC CEO Threatens Legal Action Against Robinhood And 16 Other Exchanges Over Unauthorized Meme Coin",
-        "source": "",
-        "date": "Dec-07-26 02:53AM",
-        "url": "https://finance.yahoo.com/markets/crypto/articles/amc-ceo-threatens-legal-action-075346084.html"
-      },
-      {
-        "title": "Fight over tokenized stocks heats up as AMC asks SEC to require opt-in process",
-        "source": "",
-        "date": "Dec-02-26 12:20PM",
-        "url": "https://finance.yahoo.com/markets/crypto/articles/fight-over-tokenized-stocks-heats-172012490.html"
-      },
-      {
-        "title": "Airtel Mobile Commerce leads Panmure Liberums FTSE reshuffle forecast",
-        "source": "",
-        "date": "Nov-30-26 07:30AM",
-        "url": "https://finance.yahoo.com/markets/world-indices/articles/airtel-mobile-commerce-leads-panmure-123000913.html"
-      }
-    ],
-    "SG": [
-      {
-        "title": "Inspire's new CEO, Cracker Barrel's positive comps, and Sweetgreen's turnaround strategy",
-        "source": "",
-        "date": "Dec-07-26 02:45PM",
-        "url": "https://www.nrn.com/restaurant-executives/inspire-s-new-ceo-cracker-barrel-s-positive-comps-and-sweetgreen-s-turnaround-strategy"
-      },
-      {
-        "title": "Retail Therapy: Consumer ETFs Slip But JMIA, SG, CELH Buck The Trend  M, STLA, DKS Stocks Drag",
-        "source": "",
-        "date": "04:18AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/retail-therapy-consumer-etfs-slip-091805077.html"
-      },
-      {
-        "title": "Sweetgreen launches 'Parks and Recreation' collab for NBC's centennial",
-        "source": "",
-        "date": "Dec-03-26 05:32PM",
-        "url": "https://www.nrn.com/fast-casual/sweetgreen-launches-parks-and-recreation-collab-for-nbc-s-centennial"
-      }
-    ],
-    "RBRK": [
-      {
-        "title": "Rubrik Virtual Vault Expands Immutable Cyber Recovery Across Software-Defined Environments on Infrastructure of Choice",
-        "source": "",
-        "date": "Today 04:05PM",
-        "url": "https://www.businesswire.com/news/home/20261208316772/en/"
-      },
-      {
-        "title": "Cybersecurity Stocks Have Their Own Vulnerabilities",
-        "source": "",
-        "date": "Dec-07-26 05:30AM",
-        "url": "https://www.wsj.com/finance/stocks/cybersecurity-stocks-have-their-own-vulnerabilities-e6e64ab8?mod=wsj_FV"
-      },
-      {
-        "title": "Five Security and Software Reports, Five Raised Outlooks This Week",
-        "source": "",
-        "date": "Dec-04-26 09:25AM",
-        "url": "/news/430256/five-security-and-software-reports-five-raised-outlooks-this-week"
-      }
-    ],
     "WLY": [
       {
         "title": "Wiley Misses On EPS But AI Licensing And Research Strength Force A Higher AI Target As Learning Lags",
         "source": "",
-        "date": "Today 12:21PM",
+        "date": "Dec-08-26 12:21PM",
         "url": "/news/431360/wiley-misses-on-eps-but-ai-licensing-and-research-strength-force-a-higher-ai-target-as-learning-lags"
       },
       {
@@ -4140,55 +2308,87 @@
         "url": "https://finance.yahoo.com/markets/stocks/articles/john-wiley-sons-fiscal-q2-123826996.html"
       }
     ],
-    "ELF": [
+    "WWW": [
       {
-        "title": "Bull of the Day: e.l.f. Beauty (ELF)",
+        "title": "4 Top Rated Stocks to Watch After a Record Black Friday: ANF, KSS, HAS, WWW",
         "source": "",
-        "date": "Dec-02-26 05:13AM",
-        "url": "/news/429041/bull-of-the-day-elf-beauty-elf"
+        "date": "Nov-30-26 01:06PM",
+        "url": "/news/428043/4-top-rated-stocks-to-watch-after-a-record-black-friday-anf-kss-has-www"
       }
     ],
-    "U": [
+    "ANF": [
       {
-        "title": "Bull of the Day: Unity Software (U)",
+        "title": "Abercrombie downgrade stands despite investor optimism, says Jefferies",
         "source": "",
-        "date": "Dec-03-26 03:30AM",
-        "url": "/news/429508/bull-of-the-day-unity-software-u"
-      }
-    ],
-    "APPN": [
-      {
-        "title": "Appian to Present in Upcoming Investor Conferences",
-        "source": "",
-        "date": "Dec-01-26 04:05PM",
-        "url": "/news/428793/appian-to-present-in-upcoming-investor-conferences"
-      }
-    ],
-    "ZETA": [
-      {
-        "title": "Zeta Global Completes Acquisition of Tealium",
-        "source": "",
-        "date": "Today 04:05PM",
-        "url": "https://www.businesswire.com/news/home/20261208686949/en/"
+        "date": "Dec-08-26 01:15PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/abercrombie-downgrade-stands-despite-investor-181500155.html"
       },
       {
-        "title": "Zeta Global to Acquire Tealium, Strengthening Its Intelligent AI Infrastructure and Advancing Enterprise Data Sovereignty for the Agentic Era",
+        "title": "Abercrombie & Fitch Celebrates the Holidays with Mika Abdalla and Josh Heuston",
         "source": "",
-        "date": "Dec-02-26 03:05PM",
-        "url": "/news/429374/zeta-global-to-acquire-tealium-strengthening-its-intelligent-ai-infrastructure-and-advancing-enterprise-data-sovereignty-for-the-agentic-era"
+        "date": "Dec-03-26 08:00AM",
+        "url": "/news/429671/abercrombie-fitch-celebrates-the-holidays-with-mika-abdalla-and-josh-heuston"
       },
       {
-        "title": "Athena by Zeta Helps Enterprises Turn Holiday Shopping Intelligence into Action as Client AI Usage Grows 371% Year Over Year",
+        "title": "Pay Less For Exposure To Retailer Abercrombie & Fitch With Long Call Options",
         "source": "",
-        "date": "07:05AM",
-        "url": "/news/429112/athena-by-zeta-helps-enterprises-turn-holiday-shopping-intelligence-into-action-as-client-ai-usage-grows-371-year-over-year"
+        "date": "Dec-02-26 11:40AM",
+        "url": "https://www.investors.com/research/options/abercrombie-fitch-stock-anf-retail-apparel-markets-options-trade-strategy-investing?mod=IBD_FV"
+      }
+    ],
+    "ATEN": [
+      {
+        "title": "A10 Networks Announces Pricing of $100.0 Million Offering of Common Stock",
+        "source": "",
+        "date": "Today 06:38AM",
+        "url": "/news/431597/a10-networks-announces-pricing-of-1000-million-offering-of-common-stock"
+      },
+      {
+        "title": "A10 Networks Supports Post-quantum Readiness for Mission-critical Applications",
+        "source": "",
+        "date": "Dec-04-26 09:00AM",
+        "url": "https://www.businesswire.com/news/home/20261204476988/en/"
+      },
+      {
+        "title": "A10 Networks stock falls after pricing $152.5M share offering",
+        "source": "",
+        "date": "Dec-03-26 09:25AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/a10-networks-stock-falls-pricing-142548552.html"
+      }
+    ],
+    "QLYS": [
+      {
+        "title": "Cybersecurity Stocks Surge: What's Driving the Positivity?",
+        "source": "",
+        "date": "Dec-04-26 10:15AM",
+        "url": "/news/430287/cybersecurity-stocks-surge-whats-driving-the-positivity"
+      }
+    ],
+    "OKTA": [
+      {
+        "title": "SailPoint stock jumps after earnings, lifting cybersecurity stocks as valuations come under fire",
+        "source": "",
+        "date": "Dec-08-26 10:16AM",
+        "url": "https://finance.yahoo.com/markets/stocks/article/sailpoint-stock-jumps-after-earnings-lifting-cybersecurity-stocks-as-valuations-come-under-fire-151631318.html"
+      },
+      {
+        "title": "Barndoor Adopts Cross App Access, Available on the Okta Integration Network",
+        "source": "",
+        "date": "07:00AM",
+        "url": "/news/431004/barndoor-adopts-cross-app-access-available-on-the-okta-integration-network"
+      },
+      {
+        "title": "Okta Stock: Unlock Potential For A Hefty Return Or To Purchase Shares At A Discount",
+        "source": "",
+        "date": "Dec-04-26 02:34PM",
+        "url": "https://www.investors.com/research/options/okta-stock-security-tech-markets-options-trade-strategy?mod=IBD_FV"
       }
     ],
     "SAIL": [
       {
         "title": "Stock market today: Dow, S&P 500, Nasdaq rebound as software stocks climb, with Fed in focus",
         "source": "",
-        "date": "Today 04:07PM",
+        "date": "Dec-08-26 04:07PM",
         "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
       },
       {
@@ -4204,11 +2404,39 @@
         "url": "/news/431325/sailpoints-ai-and-saas-momentum-accelerates-but-an-in-line-quarter-misses-the-whisper-as-total-arr-growth-stalls-near-25"
       }
     ],
+    "APPN": [
+      {
+        "title": "Appian to Present in Upcoming Investor Conferences",
+        "source": "",
+        "date": "Dec-01-26 04:05PM",
+        "url": "/news/428793/appian-to-present-in-upcoming-investor-conferences"
+      }
+    ],
+    "AKAM": [
+      {
+        "title": "Akamai Technologies Inc. stock outperforms competitors on strong trading day",
+        "source": "",
+        "date": "Dec-08-26 04:30PM",
+        "url": "https://www.marketwatch.com/data-news/akamai-technologies-inc-stock-outperforms-competitors-on-strong-trading-day-3db9e5ba-6c9d38f4a40c?mod=mw_FV"
+      },
+      {
+        "title": "Insiders Are Buying These 3 Large Cap Stocks",
+        "source": "",
+        "date": "03:12PM",
+        "url": "/news/431509/insiders-are-buying-these-3-large-cap-stocks"
+      },
+      {
+        "title": "Production AI Scaling, Real-Time Edge Analytics, and Cloud Migrations Drive Global Adoption of Akamai Cloud",
+        "source": "",
+        "date": "Dec-07-26 06:30AM",
+        "url": "/news/430485/production-ai-scaling-real-time-edge-analytics-and-cloud-migrations-drive-global-adoption-of-akamai-cloud"
+      }
+    ],
     "UNFI": [
       {
         "title": "UNFI earnings analysis: questions answered and next catalysts",
         "source": "",
-        "date": "Today 03:00PM",
+        "date": "Dec-08-26 03:00PM",
         "url": "https://finance.yahoo.com/markets/stocks/articles/unfi-earnings-analysis-questions-answered-200016503.html"
       },
       {
@@ -4224,18 +2452,12 @@
         "url": "https://finance.yahoo.com/markets/stocks/articles/unfi-stock-jumps-q1-earnings-163527690.html"
       }
     ],
-    "QLYS": [
+    "GEO": [
       {
-        "title": "Cybersecurity Stocks Surge: What's Driving the Positivity?",
+        "title": "The GEO Group Announces New Management Contract for Aurora ICE Processing Center in Colorado",
         "source": "",
-        "date": "Dec-04-26 10:15AM",
-        "url": "/news/430287/cybersecurity-stocks-surge-whats-driving-the-positivity"
-      },
-      {
-        "title": "Here's how to find value in cybersecurity stocks after a strong year",
-        "source": "",
-        "date": "Nov-25-26 07:30AM",
-        "url": "https://www.marketwatch.com/story/heres-how-to-find-value-in-cybersecurity-stocks-after-a-strong-year-7fbe1f80?mod=mw_FV"
+        "date": "Dec-07-26 06:55AM",
+        "url": "/news/430543/the-geo-group-announces-new-management-contract-for-aurora-ice-processing-center-in-colorado"
       }
     ]
   },
