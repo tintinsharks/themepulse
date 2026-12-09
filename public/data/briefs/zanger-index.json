@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-09-1516.json",
+  "latest": "zanger-2026-12-09-1626.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-09-1626",
+      "file": "zanger-2026-12-09-1626.json",
+      "date": "2026-12-09",
+      "et": "2026-12-09 16:26 ET",
+      "phase": "close",
+      "label": "2026-12-09 16:26 ET · CLOSING BELL WRAP",
+      "subject": "🏁 EOD Best Setups: PCOR, GCT, LOAR · 26 BO (12 NEW) · ⚠️ 8 DMG | SPY +0.0% QQQ +0.6% — 16:26 ET",
+      "breakoutCount": 26,
+      "moverCount": 27,
+      "decision": "NO",
+      "score": 41
+    },
     {
       "id": "zanger-2026-12-09-1516",
       "file": "zanger-2026-12-09-1516.json",
@@ -195,19 +208,6 @@
       "moverCount": 36,
       "decision": "NO",
       "score": 42
-    },
-    {
-      "id": "zanger-2026-12-08-1411",
-      "file": "zanger-2026-12-08-1411.json",
-      "date": "2026-12-08",
-      "et": "2026-12-08 14:11 ET",
-      "phase": "midday",
-      "label": "2026-12-08 14:11 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: FROG, OKTA, SG · 38 BO (7 NEW) · ⚠️ 8 DMG | SPY +0.4% QQQ +0.8% — 14:11 ET",
-      "breakoutCount": 38,
-      "moverCount": 40,
-      "decision": "NO",
-      "score": 41
     }
   ]
 }
