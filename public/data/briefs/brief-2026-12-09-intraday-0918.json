@@ -1,0 +1,611 @@
+{
+  "id": "brief-2026-12-09-intraday-0918",
+  "date": "2026-12-09",
+  "session": "intraday",
+  "label": "Intraday Scan #3 — Wed Dec 9, 2026 (9:18 AM PT / 12:18 PM ET)",
+  "headline": "SPY Flips Red (-0.22%) & VIX Snaps Back to 21.82 Pre-FOMC; SNPS (+8.45%) & CHWY (+29.65%, 99% CR) Defy Tape While Quantum Flips Red & S Hits $32.16 Stop",
+  "regime": {
+    "status": "Defensive / Pre-FOMC Risk-Off Repricing",
+    "exposure": "15%–25% (No Pre-2:00 PM ET Chases; Enforce Stops Strictly)",
+    "breadth": "Deteriorating — SPY flipped RED (-0.22%, $722.80), QQQ (+0.13%) & IWM (+0.26%) gave back nearly all morning gains, and VIX surged from 20.61 LOD back to flat (21.82, -0.05%)",
+    "indexes": [
+      {
+        "ticker": "SPY",
+        "price": 722.8,
+        "chgPct": -0.22,
+        "open": 722.22,
+        "hod": 727.64
+      },
+      {
+        "ticker": "QQQ",
+        "price": 650.57,
+        "chgPct": 0.13,
+        "open": 646.68,
+        "hod": 655.39
+      },
+      {
+        "ticker": "IWM",
+        "price": 271.19,
+        "chgPct": 0.26,
+        "open": 270.54,
+        "hod": 273.3
+      }
+    ]
+  },
+  "macroTape": [
+    {
+      "metric": "VIX",
+      "value": "21.82",
+      "change": "-0.05% (surged off 20.61 LOD)"
+    },
+    {
+      "metric": "US 10Y",
+      "value": "4.98%",
+      "change": "-4.5 bps"
+    },
+    {
+      "metric": "WTI Crude",
+      "value": "$82.31",
+      "change": "+0.02%"
+    },
+    {
+      "metric": "DXY",
+      "value": "104.76",
+      "change": "+0.04%"
+    }
+  ],
+  "breakouts": [
+    {
+      "ticker": "MBX",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 76.84,
+      "chgPct": 56.84,
+      "zvr": 9.4,
+      "thrust": 534.3,
+      "cr": 81,
+      "rs": 89,
+      "layer": "Biotech / Obesity",
+      "note": "HOLDING HIGH (+55.83% -> +59.50% -> +56.84%, $80.06 new 52W hi, 4.46M vol, 81% CR) on Phase 1 obesity drug MBX 4291"
+    },
+    {
+      "ticker": "AVAV",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 135.6,
+      "chgPct": 29.59,
+      "zvr": 8,
+      "thrust": 236.7,
+      "cr": 85,
+      "rs": 86,
+      "layer": "Defense / Drones",
+      "note": "PORT HOLDING STRONG (+29.40% -> +31.07% -> +29.59%, hit $138.10 HOD, 4.79M vol, 85% CR) — cleanly above $134.50 raised trail stop"
+    },
+    {
+      "ticker": "CHWY",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "9M"
+      ],
+      "price": 26.67,
+      "chgPct": 29.65,
+      "zvr": 7.9,
+      "thrust": 234.2,
+      "cr": 99,
+      "rs": 81,
+      "layer": "E-Commerce / Pet Retail",
+      "note": "ACCELERATING (+26.63% -> +28.97% -> +29.65%, $26.70 HOD, 22.20M vol, 99% CR) — relentless institutional accumulation against red tape"
+    },
+    {
+      "ticker": "NAVN",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 34.04,
+      "chgPct": 18.38,
+      "zvr": 5.3,
+      "thrust": 97.4,
+      "cr": 68,
+      "rs": 86,
+      "layer": "Enterprise Travel SaaS",
+      "note": "HOLDING TIGHT (+20.47% -> +18.61% -> +18.38%, 6.38M vol, 68% CR) — tight sideways flag under $34.93 52W high"
+    },
+    {
+      "ticker": "SNPS",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 455.3,
+      "chgPct": 8.45,
+      "zvr": 3.4,
+      "thrust": 28.7,
+      "cr": 92,
+      "rs": 83,
+      "layer": "EDA / Semis",
+      "note": "ACCELERATING (+5.96% -> +6.49% -> +8.45%, 1.87M vol, broke cleanly above $451.00 open) — standout midday RS leader on $14B backlog"
+    },
+    {
+      "ticker": "CE",
+      "types": [
+        "SB$"
+      ],
+      "price": 46.85,
+      "chgPct": 3.13,
+      "zvr": 2,
+      "thrust": 6.3,
+      "cr": 49,
+      "rs": 72,
+      "layer": "Specialty Chemicals",
+      "note": "HOLDING (+3.74% -> +3.13%, 876K vol, 49% CR) — holding Investor Day >15% EPS CAGR & >10% FCF CAGR targets"
+    },
+    {
+      "ticker": "OLLI",
+      "types": [
+        "ZANGER"
+      ],
+      "price": 95.22,
+      "chgPct": 2.53,
+      "zvr": 1.6,
+      "thrust": 4,
+      "cr": 73,
+      "rs": 79,
+      "layer": "Discount Retail",
+      "note": "FIRMING (+3.50% -> +2.26% -> +2.53%, 656K vol, 73% CR) — quietly holding upper range against fading indexes"
+    },
+    {
+      "ticker": "NVDA",
+      "types": [
+        "9M"
+      ],
+      "price": 132.47,
+      "chgPct": 2.01,
+      "zvr": 1.6,
+      "thrust": 3.2,
+      "cr": 59,
+      "rs": 62,
+      "layer": "AI Semiconductors",
+      "note": "COOLING OFF HOD (+1.96% -> +2.72% -> +2.01%, 119.54M vol, 59% CR) — still awaiting today's Rule 12b-25 10-Q filing"
+    },
+    {
+      "ticker": "ETON",
+      "types": [
+        "ZANGER"
+      ],
+      "price": 62.75,
+      "chgPct": 1.85,
+      "zvr": 1.6,
+      "thrust": 3,
+      "cr": 35,
+      "rs": 84,
+      "layer": "Specialty Pharma",
+      "note": "PORT FADING OFF HOD (+4.58% -> +3.03% -> +1.85%, 254K vol, 35% CR) — light-vol fade, still above $61.62 LOD trail stop"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "AVAV",
+      "price": 135.6,
+      "chgPct": 29.59,
+      "zvr": 8,
+      "cr": 85,
+      "rs": 86,
+      "alerts": [
+        "BO",
+        "VOL SURGE",
+        "HOLDING +29.6%"
+      ],
+      "note": "Hit $138.10 HOD and holding cleanly at $135.60 (4.79M vol, 85% CR) above $134.50 raised trail stop into 2 PM FOMC"
+    },
+    {
+      "list": "PORT",
+      "ticker": "ETON",
+      "price": 62.75,
+      "chgPct": 1.85,
+      "zvr": 1.6,
+      "cr": 35,
+      "rs": 84,
+      "alerts": [
+        "FADING OFF HOD"
+      ],
+      "note": "Cooled +4.58% -> +3.03% -> +1.85% on light 254K vol; still green and above $61.62 LOD trail stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "IOT",
+      "price": 42.61,
+      "chgPct": -1.75,
+      "zvr": 1.1,
+      "cr": 32,
+      "rs": 84,
+      "alerts": [
+        "DRIFTING"
+      ],
+      "note": "Drifted -1.33% -> -1.20% -> -1.75% (855K vol, 32% CR) — still well above $40.33 stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "DOCU",
+      "price": 86.31,
+      "chgPct": -2.76,
+      "zvr": 1.3,
+      "cr": 0,
+      "rs": 82,
+      "alerts": [
+        "STOP VIOLATION (<$88.50)",
+        "AT LOD (0% CR)"
+      ],
+      "note": "Deepened loss -1.49% -> -1.87% -> -2.76% ($86.30 LOD, 623K vol) — clear break below $88.50 trail stop; honor stop/trim rule"
+    },
+    {
+      "list": "PORT",
+      "ticker": "S",
+      "price": 32.22,
+      "chgPct": -4.35,
+      "zvr": 2.4,
+      "cr": 4,
+      "rs": 85,
+      "alerts": [
+        "HIT $32.16 STOP!",
+        "DOWN >=4%"
+      ],
+      "note": "Touched $32.16 LOD trail stop exactly (-2.58% -> -3.38% -> -4.35%, 4.07M vol, 4% CR) — critical alert: enforce stop/trim on break"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "AMGN",
+      "price": 480.35,
+      "chgPct": -0.16,
+      "zvr": 1,
+      "cr": 33,
+      "rs": 88,
+      "alerts": [
+        "FLAT / LIGHT VOL"
+      ],
+      "note": "Slipped marginally red (+0.85% -> +0.23% -> -0.16%, 335K vol) just below $488.53 52W high"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "META",
+      "price": 645.23,
+      "chgPct": -2.33,
+      "zvr": 1.5,
+      "cr": 0,
+      "rs": 85,
+      "alerts": [
+        "BREAKING LOWER",
+        "0% CR AT LOD"
+      ],
+      "note": "Steadily selling off (-0.44% -> -1.12% -> -2.33%, 3.59M vol) after losing $656.79 pivot — stay aside"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "ULTA",
+      "price": 646.94,
+      "chgPct": -2.34,
+      "zvr": 1,
+      "cr": 10,
+      "rs": 81,
+      "alerts": [
+        "NEAR LOD (10% CR)"
+      ],
+      "note": "Pinned near $644.41 session low (-0.23% -> -2.34% -> -2.34%, 186K vol) — off active buy watch"
+    },
+    {
+      "list": "FLG",
+      "ticker": "SAIL",
+      "price": 24.38,
+      "chgPct": -6.91,
+      "zvr": 4.2,
+      "cr": 55,
+      "rs": 75,
+      "alerts": [
+        "DOWN >=3%",
+        "STOP VIOLATION"
+      ],
+      "note": "Bounced slightly off $23.70 LOD (-7.94% -> -6.91%, 12.72M vol) — remains deep stop violation"
+    },
+    {
+      "list": "FLG",
+      "ticker": "ATEN",
+      "price": 37.56,
+      "chgPct": -6.61,
+      "zvr": 3.9,
+      "cr": 55,
+      "rs": 84,
+      "alerts": [
+        "DOWN >=3%",
+        "DILUTION TRAP"
+      ],
+      "note": "Rolled back over (-5.99% -> -4.97% -> -6.61%, 1.32M vol) on 2nd equity offering in a week"
+    }
+  ],
+  "layerUpdates": {
+    "summary": "10 Leading vs. 18 Breaking Down — Pre-FOMC de-risking accelerated as SPY flipped red (-0.22%) and VIX snapped back to 21.82. Only elite catalysts (SNPS +8.45%, CHWY +29.65%, AVAV +29.59%, MBX +56.84%) held institutional bids while Quantum reversed fully red and Cybersecurity/Mega-Cap Tech broke lower.",
+    "rows": [
+      {
+        "layer": "Biotech / Obesity",
+        "theme": "Healthcare",
+        "status": "Leading",
+        "rank": 97,
+        "delta1w": 13,
+        "todayPct": 22.8,
+        "thrust": 86.4,
+        "leaders": [
+          "MBX",
+          "ETON",
+          "AMGN"
+        ],
+        "note": "MBX (+56.84%, 81% CR) holding high; ETON (+1.85%) & AMGN (-0.16%) drifting on light volume"
+      },
+      {
+        "layer": "Defense / Drones",
+        "theme": "Aerospace & Defense",
+        "status": "Leading",
+        "rank": 95,
+        "delta1w": 10,
+        "todayPct": 11.2,
+        "thrust": 43.8,
+        "leaders": [
+          "AVAV"
+        ],
+        "note": "AVAV (+29.59%, 85% CR) consolidating near $138.10 HOD above $134.50 raised stop"
+      },
+      {
+        "layer": "Semiconductors / EDA",
+        "theme": "AI Infrastructure",
+        "status": "Leading / Divergent",
+        "rank": 87,
+        "delta1w": 10,
+        "todayPct": 1.63,
+        "thrust": 15.2,
+        "leaders": [
+          "SNPS",
+          "SMH",
+          "NVDA",
+          "AVGO"
+        ],
+        "note": "SNPS (+8.45%, 1.87M vol) accelerating sharply; SMH (+1.63%), NVDA (+2.01%) & AVGO (+0.18% pre-AMC ER) cooled off HODs"
+      },
+      {
+        "layer": "E-Commerce / Discount Retail",
+        "theme": "Consumer",
+        "status": "Selective Strength",
+        "rank": 74,
+        "delta1w": 5,
+        "todayPct": 4.9,
+        "thrust": 12.1,
+        "leaders": [
+          "CHWY",
+          "OLLI"
+        ],
+        "note": "CHWY (+29.65%, 99% CR, 22.2M vol) & OLLI (+2.53%, 73% CR) bucking broad retail weakness (ULTA -2.34%)"
+      },
+      {
+        "layer": "Quantum Computing",
+        "theme": "Frontier Tech",
+        "status": "Reversing / Red",
+        "rank": 54,
+        "delta1w": -9,
+        "todayPct": -0.87,
+        "thrust": -7.4,
+        "leaders": [
+          "IONQ",
+          "RGTI"
+        ],
+        "note": "Full intraday reversal into the red: IONQ +5.38% -> +2.80% -> -0.23% (16.1M vol, 8% CR); RGTI +4.57% -> +1.37% -> -1.51% (15.0M vol, 8% CR)"
+      },
+      {
+        "layer": "Cybersecurity",
+        "theme": "Enterprise Software",
+        "status": "Breaking Down",
+        "rank": 51,
+        "delta1w": -23,
+        "todayPct": -4.45,
+        "thrust": -24.8,
+        "leaders": [
+          "SAIL",
+          "ATEN",
+          "S",
+          "CRWD"
+        ],
+        "note": "S (-4.35%, 4.07M vol) touched $32.16 stop; ATEN (-6.61%) rolled back over; SAIL (-6.91%) & CRWD (-2.63%) heavy"
+      },
+      {
+        "layer": "Mega-Cap / Legacy SaaS",
+        "theme": "Software & Internet",
+        "status": "Breaking Down",
+        "rank": 22,
+        "delta1w": -15,
+        "todayPct": -3.12,
+        "thrust": -19,
+        "leaders": [
+          "META",
+          "DOCU",
+          "ADBE"
+        ],
+        "note": "META (-2.33%, 0% CR), DOCU (-2.76%, 0% CR) & ADBE (-4.52%, 5% CR pre-AMC ER) all pinned at session lows"
+      }
+    ]
+  },
+  "intradayMovers": {
+    "baseline": "7:24 AM -> 8:18 AM -> 9:18 AM PT Cumulative Progression (Scan #3)",
+    "carryoverProgression": [
+      {
+        "ticker": "SNPS",
+        "progression": "+5.96% (7:24 AM) -> +6.49% (8:18 AM) -> +8.45% (9:18 AM)",
+        "price": 455.3,
+        "vol": "1.87M",
+        "cr": 92,
+        "status": "Accelerating (RS Leader)",
+        "note": "Broke cleanly above $451.00 open while SPY flipped red; standout midday institutional bid"
+      },
+      {
+        "ticker": "CHWY",
+        "progression": "+26.63% -> +28.97% -> +29.65%",
+        "price": 26.67,
+        "vol": "22.20M",
+        "cr": 99,
+        "status": "Accelerating",
+        "note": "New HOD $26.70 at 99% CR — relentless institutional accumulation against fading tape"
+      },
+      {
+        "ticker": "AVAV",
+        "progression": "+29.40% -> +31.07% -> +29.59%",
+        "price": 135.6,
+        "vol": "4.79M",
+        "cr": 85,
+        "status": "Holding Strong (PORT)",
+        "note": "Hit $138.10 HOD; holding cleanly above $134.50 raised trail stop"
+      },
+      {
+        "ticker": "MBX",
+        "progression": "+55.83% -> +59.50% -> +56.84%",
+        "price": 76.84,
+        "vol": "4.46M",
+        "cr": 81,
+        "status": "Holding High",
+        "note": "Consolidating upper range after $80.06 new 52W high"
+      },
+      {
+        "ticker": "NAVN",
+        "progression": "+20.47% -> +18.61% -> +18.38%",
+        "price": 34.04,
+        "vol": "6.38M",
+        "cr": 68,
+        "status": "Holding Tight",
+        "note": "Tight sideways flag under $34.93 52W high"
+      },
+      {
+        "ticker": "CE",
+        "progression": "N/A -> +3.74% -> +3.13%",
+        "price": 46.85,
+        "vol": "876K",
+        "cr": 49,
+        "status": "Holding",
+        "note": "Holding majority of Investor Day breakout gains"
+      },
+      {
+        "ticker": "OLLI",
+        "progression": "+3.50% -> +2.26% -> +2.53%",
+        "price": 95.22,
+        "vol": "656K",
+        "cr": 73,
+        "status": "Firming",
+        "note": "Quietly firmed back up to 73% CR against fading market"
+      },
+      {
+        "ticker": "NVDA",
+        "progression": "+1.96% -> +2.72% -> +2.01%",
+        "price": 132.47,
+        "vol": "119.54M",
+        "cr": 59,
+        "status": "Cooling Off HOD",
+        "note": "Gave back midday pop; still awaiting today's 10-Q filing"
+      }
+    ],
+    "freshThisHour": [],
+    "fading": [
+      {
+        "ticker": "IONQ",
+        "price": 30.98,
+        "chgPct": -0.23,
+        "fromOpenPct": 0.52,
+        "note": "Flipped RED (+5.38% -> +2.80% -> -0.23%, 16.08M vol, 8% CR) — complete UK contract pop reversal"
+      },
+      {
+        "ticker": "RGTI",
+        "price": 10.78,
+        "chgPct": -1.51,
+        "fromOpenPct": -1.15,
+        "note": "Flipped RED (+4.57% -> +1.37% -> -1.51%, 14.97M vol, 8% CR) — full heavy-vol fade"
+      },
+      {
+        "ticker": "SPCX",
+        "price": 136.2,
+        "chgPct": 0.8,
+        "fromOpenPct": 2.15,
+        "note": "Faded +2.60% -> +2.41% -> +0.80% (58.04M vol, 63% CR) on lockup overhang"
+      },
+      {
+        "ticker": "ETON",
+        "price": 62.75,
+        "chgPct": 1.85,
+        "fromOpenPct": 1.18,
+        "note": "Cooled +4.58% -> +3.03% -> +1.85% (254K vol, 35% CR) — still above $61.62 stop"
+      },
+      {
+        "ticker": "S",
+        "price": 32.22,
+        "chgPct": -4.35,
+        "fromOpenPct": -2.78,
+        "note": "HIT $32.16 STOP (-2.58% -> -3.38% -> -4.35%, 4.07M vol, 4% CR)"
+      },
+      {
+        "ticker": "DOCU",
+        "price": 86.31,
+        "chgPct": -2.76,
+        "fromOpenPct": -2.65,
+        "note": "Deepened stop violation (-1.49% -> -1.87% -> -2.76%, $86.30 LOD, 0% CR)"
+      },
+      {
+        "ticker": "META",
+        "price": 645.23,
+        "chgPct": -2.33,
+        "fromOpenPct": -2.01,
+        "note": "Breaking lower (-0.44% -> -1.12% -> -2.33%, 3.59M vol, 0% CR) after losing $656.79 pivot"
+      }
+    ]
+  },
+  "leadingPulse": [
+    {
+      "ticker": "SNPS",
+      "signal": "Midday RS Breakout Leader",
+      "price": 455.3,
+      "detail": "+8.45% (1.87M vol, 92% CR) — broke cleanly above $451.00 open while SPY turned red; top post-FOMC focus"
+    },
+    {
+      "ticker": "CHWY",
+      "signal": "Relentless Accumulation (99% CR)",
+      "price": 26.67,
+      "detail": "+29.65% on 22.20M vol at $26.70 HOD — strongest institutional demand on the board"
+    },
+    {
+      "ticker": "AVAV",
+      "signal": "PORT Holding Above Raised Stop",
+      "price": 135.6,
+      "detail": "+29.59% (85% CR, 4.79M vol) — holding cleanly above $134.50 raised trail stop after hitting $138.10 HOD"
+    },
+    {
+      "ticker": "S",
+      "signal": "CRITICAL STOP ALERT ($32.16)",
+      "price": 32.22,
+      "detail": "-4.35% (4% CR, 4.07M vol) — touched $32.16 LOD trail stop exactly; honor stop / trim on break"
+    },
+    {
+      "ticker": "DOCU",
+      "signal": "Stop Violation Deepening",
+      "price": 86.31,
+      "detail": "-2.76% ($86.30 LOD, 0% CR) — firmly below $88.50 trail stop; enforce stop/trim rule"
+    },
+    {
+      "ticker": "META",
+      "signal": "Breakdown Below Pivot (0% CR)",
+      "price": 645.23,
+      "detail": "-2.33% (3.59M vol, 0% CR) — accelerating lower below $656.79 pivot; stand aside"
+    }
+  ]
+}
