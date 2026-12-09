@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-08-1846.json",
+  "latest": "zanger-2026-12-08-1903.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-08-1903",
+      "file": "zanger-2026-12-08-1903.json",
+      "date": "2026-12-08",
+      "et": "2026-12-08 19:03 ET",
+      "phase": "midday",
+      "label": "2026-12-08 19:03 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: APPN, FROG, PRCH · 49 BO (14 NEW) · ⚠️ 8 DMG | SPY +0.4% QQQ +0.9% — 19:03 ET",
+      "breakoutCount": 49,
+      "moverCount": 49,
+      "decision": "NO",
+      "score": 40
+    },
     {
       "id": "zanger-2026-12-08-1846",
       "file": "zanger-2026-12-08-1846.json",
@@ -191,19 +204,6 @@
       "phase": "midday",
       "label": "2026-12-07 18:21 ET · INTRADAY UPDATE",
       "subject": "🎯 Best Setups: NXST, STGW, COKE · 5 BO · ⚠️ 8 DMG | SPY -0.9% QQQ -1.6% — 18:21 ET",
-      "breakoutCount": 5,
-      "moverCount": 7,
-      "decision": "NO",
-      "score": 29
-    },
-    {
-      "id": "zanger-2026-12-07-1636",
-      "file": "zanger-2026-12-07-1636.json",
-      "date": "2026-12-07",
-      "et": "2026-12-07 16:36 ET",
-      "phase": "close",
-      "label": "2026-12-07 16:36 ET · CLOSING BELL WRAP",
-      "subject": "🏁 EOD Best Setups: NXST, STGW, COKE · 5 BO (2 NEW) · ⚠️ 8 DMG | SPY -0.9% QQQ -1.6% — 16:36 ET",
       "breakoutCount": 5,
       "moverCount": 7,
       "decision": "NO",
