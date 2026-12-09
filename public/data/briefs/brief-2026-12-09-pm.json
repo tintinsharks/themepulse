@@ -1,0 +1,568 @@
+{
+  "id": "brief-2026-12-09-pm",
+  "date": "2026-12-09",
+  "session": "pm",
+  "regime": {
+    "posture": "Caution / Selective Exposure (20%-35%) — Day 2 Rally Attempt (No FTD Yet)",
+    "spy": {
+      "close": 724.75,
+      "chgPct": 0.05,
+      "open": 722.22,
+      "high": 727.64,
+      "low": 714.55,
+      "sma10": 729.37,
+      "sma21": 731.63,
+      "vs21dPct": -0.94,
+      "sma50": 751.28,
+      "vs50dPct": -3.53
+    },
+    "qqq": {
+      "close": 653.69,
+      "chgPct": 0.61,
+      "open": 646.68,
+      "high": 655.39,
+      "low": 641.4,
+      "sma10": 655.35,
+      "sma21": 657.5,
+      "vs21dPct": -0.58,
+      "sma50": 692.87,
+      "vs50dPct": -5.65
+    },
+    "iwm": {
+      "close": 272.44,
+      "chgPct": 0.74,
+      "open": 270.54,
+      "high": 273.3,
+      "low": 268.42,
+      "sma10": 273.55,
+      "sma21": 272.43,
+      "vs21dPct": 0.01,
+      "sma50": 275.55,
+      "vs50dPct": -1.13
+    },
+    "smh": {
+      "close": 435.76,
+      "chgPct": 3.04,
+      "crPct": 98
+    },
+    "breadth": {
+      "leadingLayers": 16,
+      "breakingDownLayers": 14
+    },
+    "macro": {
+      "vix": 20.8,
+      "vixChgPct": -4.72,
+      "us10y": 5,
+      "us10yChgBps": -1,
+      "us2y": 4.85,
+      "wti": 82.31,
+      "wtiChgPct": 0.02,
+      "dxy": 105.12,
+      "dxyChgPct": 0.4
+    },
+    "catalyst": "Unanimous 25 bps FOMC hike to 4.00%-4.25% under Chair Warsh (2+ hikes projected in 2027); Thu Dec 10 8:30 AM ET Nov CPI next"
+  },
+  "breakouts": [
+    {
+      "ticker": "MBX",
+      "company": "MBX Biosciences",
+      "theme": "Healthcare",
+      "layer": "Biotech Clinical Catalysts",
+      "grade": "B",
+      "price": 80.38,
+      "chgPct": 64.07,
+      "volM": 7.71,
+      "dollarVolM": 620,
+      "crPct": 94,
+      "catalyst": "Premarket clinical gap-up held 94% closing range all session (extended — do not chase)"
+    },
+    {
+      "ticker": "AVAV",
+      "company": "AeroVironment",
+      "theme": "Defense",
+      "layer": "Drones + Autonomous",
+      "grade": "A+",
+      "price": 140.05,
+      "chgPct": 33.84,
+      "ahPrice": 139.27,
+      "volM": 8.66,
+      "dollarVolM": 1213,
+      "crPct": 89,
+      "pivot": 105.65,
+      "stop": 138,
+      "shortFloatPct": 14.99,
+      "dtc": 6.19,
+      "catalyst": "Q2 FY27 EPS $0.89 vs $0.42 est, $1.2B bookings (2.2x B2B), raised FY27 guide; massive short-squeeze EP continuation"
+    },
+    {
+      "ticker": "CHWY",
+      "company": "Chewy Inc",
+      "theme": "Consumer",
+      "layer": "Pet E-Commerce",
+      "grade": "B+",
+      "price": 26.38,
+      "chgPct": 28.25,
+      "volM": 43.47,
+      "dollarVolM": 1147,
+      "crPct": 69,
+      "catalyst": "Q3 sales +8.3% to $3.38B plus $1.25B buyback expansion; decoupled sharply from WOOF (-24.3%)"
+    },
+    {
+      "ticker": "NAVN",
+      "company": "Navan Inc",
+      "theme": "Software",
+      "layer": "Travel & Expense Cloud",
+      "grade": "B",
+      "price": 33.84,
+      "chgPct": 17.7,
+      "volM": 12.33,
+      "dollarVolM": 417,
+      "crPct": 61,
+      "catalyst": "Earnings gap-up continuation on heavy volume"
+    },
+    {
+      "ticker": "MU",
+      "company": "Micron Technology",
+      "theme": "Semiconductors",
+      "layer": "AI Memory + HBM",
+      "grade": "A-",
+      "price": 739.08,
+      "chgPct": 11.11,
+      "ahPrice": 741.23,
+      "ahChgPct": 0.29,
+      "volM": 49.87,
+      "dollarVolM": 36858,
+      "crPct": 99,
+      "pivot": 741.23,
+      "stop": 687.34,
+      "shortFloatPct": 2.12,
+      "dtc": 0.73,
+      "catalyst": "Reclaimed 10d ($695.87) & 21d ($706.24) SMAs on 99% CR leading SMH (+3.04%); boosted by NVDA 10-Q & AVGO AH"
+    },
+    {
+      "ticker": "SNPS",
+      "company": "Synopsys Inc",
+      "theme": "Software",
+      "layer": "EDA + Silicon IP",
+      "grade": "A",
+      "price": 457.33,
+      "chgPct": 8.94,
+      "volM": 4.46,
+      "dollarVolM": 2040,
+      "crPct": 85,
+      "pivot": 460,
+      "stop": 425.32,
+      "shortFloatPct": 3.31,
+      "dtc": 5.12,
+      "catalyst": "Post-earnings gap follow-through reclaiming 50d SMA ($453.76) on record $2.612B Q4 rev & ~$14B backlog"
+    },
+    {
+      "ticker": "FEIM",
+      "company": "Frequency Electronics",
+      "theme": "Defense",
+      "layer": "Precision Timing + Space",
+      "grade": "B+",
+      "price": 60.74,
+      "chgPct": 5.47,
+      "ahPrice": 74.3,
+      "ahChgPct": 22.32,
+      "catalyst": "Q2 FY27 rev +35% YoY to $23.1M, EPS $0.46 (vs $0.18), record 56% GM & 27% OM"
+    },
+    {
+      "ticker": "OLLI",
+      "company": "Ollie's Bargain Outlet",
+      "theme": "Consumer",
+      "layer": "Discount + Value Retail",
+      "grade": "A",
+      "price": 96.43,
+      "chgPct": 3.83,
+      "volM": 2.33,
+      "dollarVolM": 225,
+      "crPct": 88,
+      "pivot": 97.12,
+      "stop": 89.68,
+      "shortFloatPct": 11.84,
+      "dtc": 4.67,
+      "catalyst": "Clean Stage-2 accumulation above 10d/21d/50d SMAs ($93.92/$94.11/$91.48) pressing $97.12 pivot; 11.84% SI"
+    },
+    {
+      "ticker": "LULU",
+      "company": "Lululemon Athletica",
+      "theme": "Consumer",
+      "layer": "Athletic Apparel",
+      "grade": "B",
+      "price": 99.64,
+      "chgPct": 3.66,
+      "volM": 12.22,
+      "dollarVolM": 1218,
+      "crPct": 99,
+      "catalyst": "Huge red-to-green reversal from -3.35% open ($92.90) to +3.66% close on 99% CR"
+    },
+    {
+      "ticker": "AVGO",
+      "company": "Broadcom Inc",
+      "theme": "Semiconductors",
+      "layer": "AI Custom Silicon + Networking",
+      "grade": "A",
+      "price": 316.37,
+      "chgPct": 1.39,
+      "ahPrice": 330.05,
+      "ahChgPct": 4.32,
+      "volM": 36.89,
+      "dollarVolM": 11671,
+      "crPct": 85,
+      "pivot": 331,
+      "stop": 294.22,
+      "shortFloatPct": 1.1,
+      "dtc": 1.95,
+      "catalyst": "Q4 FY26 rev $35.4B (+97% YoY), EPS $3.91, AI semi rev $22.3B (+245% YoY), Q1 rev guide $38.7B, +11% div hike, $20B buyback"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "ticker": "AVAV",
+      "bucket": "PORT",
+      "close": 140.05,
+      "chgPct": 33.84,
+      "ah": 139.27,
+      "status": "HOLD / TRAIL — Monster +33.8% EP; hold above $138 trail stop, trim 1/3 into strength"
+    },
+    {
+      "ticker": "ETON",
+      "bucket": "PORT",
+      "close": 62.86,
+      "chgPct": 2.03,
+      "status": "HOLD — Constructive green close on FOMC day"
+    },
+    {
+      "ticker": "IOT",
+      "bucket": "PORT",
+      "close": 41.72,
+      "chgPct": -3.8,
+      "status": "WATCH STOP — Pulled back to $1.39 above $40.33 hard stop; Software/Cyber drag"
+    },
+    {
+      "ticker": "S",
+      "bucket": "PORT",
+      "close": 32.11,
+      "chgPct": -4.66,
+      "status": "STOP BREACHED — Formal closing breach below $32.16 stop; trim/exit on open per discipline"
+    },
+    {
+      "ticker": "DOCU",
+      "bucket": "PORT",
+      "close": 84.32,
+      "chgPct": -5,
+      "status": "STOP BREACHED — Closed $4.18 below $88.50 stop; cut exposure on software rollover"
+    },
+    {
+      "ticker": "AMGN",
+      "bucket": "WATCH",
+      "close": 481.92,
+      "chgPct": 0.17,
+      "status": "COILED — Tight action above 10d/21d/50d SMAs ($476.60/$466.37/$448.81), 1.4% below $488.53 52W high"
+    },
+    {
+      "ticker": "ULTA",
+      "bucket": "WATCH",
+      "close": 657.96,
+      "chgPct": -0.69,
+      "status": "CONSOLIDATING — Mild digestion above $649 handle pivot"
+    },
+    {
+      "ticker": "META",
+      "bucket": "WATCH",
+      "close": 651.17,
+      "chgPct": -1.43,
+      "status": "PULLBACK — Slipped back under $656.79 pivot; needs reclaim"
+    },
+    {
+      "ticker": "ATEN",
+      "bucket": "FLG",
+      "close": 37.61,
+      "chgPct": -6.49,
+      "status": "DILUTION BREAK — $100M registered direct offering at $35.00 broke breakout momentum"
+    },
+    {
+      "ticker": "SAIL",
+      "bucket": "FLG",
+      "close": 23.94,
+      "chgPct": -8.59,
+      "status": "STOP HIT — Failed Dec 8 breakout; tripped $24.36 tracker stop"
+    }
+  ],
+  "layerUpdates": [
+    {
+      "layer": "Semiconductors · AI Memory & Custom Silicon",
+      "direction": "Surging",
+      "leaders": "SMH +3.04% (98% CR), MU +11.11%, AVGO +4.32% AH, NVDA +2.12% AH",
+      "note": "NVDA 10-Q overhang cleared (zero restatements) + AVGO $38.7B Q1 guide reignited AI hardware rotation"
+    },
+    {
+      "layer": "Defense · Drones & Precision Timing",
+      "direction": "Surging",
+      "leaders": "AVAV +33.84%, FEIM +22.32% AH",
+      "note": "Back-to-back earnings blowouts with high short interest fueling institutional squeeze"
+    },
+    {
+      "layer": "Software · EDA + Silicon IP",
+      "direction": "Surging",
+      "leaders": "SNPS +8.94% (reclaimed 50d SMA)",
+      "note": "Decoupled completely from Enterprise SaaS via $14B semiconductor design backlog"
+    },
+    {
+      "layer": "Consumer · Value & Specialty Retail",
+      "direction": "Bifurcated / Selective",
+      "leaders": "CHWY +28.25%, OLLI +3.83%, LULU +3.66% reversal",
+      "note": "Strong cash-flow/buyback winners surging while WOOF (-24.3%) & OXM (-19.5% AH) cratered"
+    },
+    {
+      "layer": "Software · Enterprise SaaS & Cybersecurity",
+      "direction": "Breaking Down",
+      "leaders": "ADBE -5.66%/-5.72% AH, SAIL -8.59%, RBRK -8.53%, ATEN -6.49%, DOCU -5.00%, S -4.66%",
+      "note": "Sharp rotation out of software/cyber into AI hardware; AI-disruption fears hammered ADBE post-close"
+    }
+  ],
+  "focusSetups": [
+    {
+      "ticker": "OLLI",
+      "company": "Ollie's Bargain Outlet",
+      "theme": "Consumer · Discount + Value Retail",
+      "grade": "A",
+      "stage": "Stage 2 Base / RS Line Leading",
+      "price": 96.43,
+      "pivot": 97.12,
+      "buyZone": "$97.12 - $101.98",
+      "stop": 89.68,
+      "dollarVolM": 225,
+      "shortInterest": "11.84% / 4.67 DTC",
+      "plan": "Buy clean break above $97.12 HOD pivot on 1.5x+ volume if Nov CPI does not derail tape; tight 7% risk to $89.68."
+    },
+    {
+      "ticker": "SNPS",
+      "company": "Synopsys Inc",
+      "theme": "Software · EDA + Silicon IP",
+      "grade": "A",
+      "stage": "Stage 1->2 Turnaround / 50d SMA Reclaim",
+      "price": 457.33,
+      "pivot": 460,
+      "buyZone": "$460.00 - $483.00",
+      "stop": 425.32,
+      "dollarVolM": 2040,
+      "shortInterest": "3.31% / 5.12 DTC",
+      "plan": "Strongest software chart after reclaiming 50d SMA ($453.76) on $2.04B dollar vol; enter on opening range break >$460 or tight test of 50d."
+    },
+    {
+      "ticker": "AVGO",
+      "company": "Broadcom Inc",
+      "theme": "Semiconductors · AI Custom Silicon",
+      "grade": "A",
+      "stage": "Postmarket Earnings EP / 21d Reclaim",
+      "price": 316.37,
+      "ahPrice": 330.05,
+      "pivot": 331,
+      "buyZone": "$331.00 - $347.55 (watch 50d $335.03)",
+      "stop": 294.22,
+      "dollarVolM": 11671,
+      "shortInterest": "1.10% / 1.95 DTC",
+      "plan": "Wait for post-CPI open; enter 5-min ORH break above $331.00/$335.03 (50d SMA) with stop at intraday low (max -7%)."
+    },
+    {
+      "ticker": "MU",
+      "company": "Micron Technology",
+      "theme": "Semiconductors · AI Memory + HBM",
+      "grade": "A-",
+      "stage": "21d Reclaim / Under 50d ($832.88)",
+      "price": 739.08,
+      "ahPrice": 741.23,
+      "pivot": 741.23,
+      "buyZone": "$741.23 - $778.29",
+      "stop": 687.34,
+      "dollarVolM": 36858,
+      "shortInterest": "2.12% / 0.73 DTC",
+      "plan": "Massive $36.8B liquidity & 99% CR; treat as tactical semi momentum play above $741.23 with NVDA/AVGO tailwind, mindful of overhead 50d."
+    },
+    {
+      "ticker": "AMGN",
+      "company": "Amgen Inc",
+      "theme": "Healthcare · Large-Cap Biotech",
+      "grade": "A-",
+      "stage": "Stage 2 Flat Base / Defensive Leader",
+      "price": 481.92,
+      "pivot": 488.53,
+      "buyZone": "$488.53 - $512.96",
+      "stop": 448.19,
+      "dollarVolM": 857,
+      "shortInterest": "2.49% / 4.80 DTC",
+      "plan": "Already logged Dec 2 (deduped in tracker); defensive anchor 1.4% below $488.53 52W high if CPI prints hot."
+    }
+  ],
+  "extendedMovers": [
+    {
+      "ticker": "FEIM",
+      "session": "AH",
+      "close": 60.74,
+      "ahPrice": 74.3,
+      "ahChgPct": 22.32,
+      "catalyst": "Q2 FY27 rev +35% to $23.1M, EPS $0.46 vs $0.18, record 56% GM"
+    },
+    {
+      "ticker": "AVGO",
+      "session": "AH",
+      "close": 316.37,
+      "ahPrice": 330.05,
+      "ahChgPct": 4.32,
+      "catalyst": "Q4 rev $35.4B (+97%), AI semi $22.3B (+245%), Q1 guide $38.7B, +11% div, $20B buyback"
+    },
+    {
+      "ticker": "NVDA",
+      "session": "AH",
+      "close": 132.82,
+      "ahPrice": 135.63,
+      "ahChgPct": 2.12,
+      "catalyst": "Filed delayed Q3 10-Q at 4:41 PM ET with zero restatements ($115.8B rev / $65.3B NI unchanged)"
+    },
+    {
+      "ticker": "RBRK",
+      "session": "AH",
+      "close": 109.57,
+      "ahPrice": 111.27,
+      "ahChgPct": 1.55,
+      "catalyst": "Modest AH bounce after -8.53% regular-session software drop"
+    },
+    {
+      "ticker": "ADBE",
+      "session": "AH",
+      "close": 208.1,
+      "ahPrice": 196.2,
+      "ahChgPct": -5.72,
+      "catalyst": "Q4 rev $6.87B / EPS $6.38 under new CEO Anil Chakravarthy sold off on AI disruption fears"
+    },
+    {
+      "ticker": "OXM",
+      "session": "AH",
+      "close": 21.74,
+      "ahPrice": 17.51,
+      "ahChgPct": -19.46,
+      "catalyst": "Q3 net sales -4.4% to $293.8M; slashed FY26 outlook to $0.80-$1.00 adj EPS"
+    }
+  ],
+  "breakdowns": [
+    {
+      "ticker": "WOOF",
+      "close": 1.8,
+      "chgPct": -24.26,
+      "volM": 20.67,
+      "reason": "Cut 2026 net sales outlook; severe distribution"
+    },
+    {
+      "ticker": "PLAB",
+      "close": 19.5,
+      "chgPct": -22.92,
+      "volM": 7.92,
+      "reason": "Q4 EPS drop triggered heavy gap-down liquidation"
+    },
+    {
+      "ticker": "OXM",
+      "close": 21.74,
+      "ahPrice": 17.51,
+      "ahChgPct": -19.46,
+      "reason": "FY26 guidance cut in after-hours"
+    },
+    {
+      "ticker": "SAIL",
+      "close": 23.94,
+      "chgPct": -8.59,
+      "reason": "Failed Dec 8 breakout; tripped $24.36 stop"
+    },
+    {
+      "ticker": "RBRK",
+      "close": 109.57,
+      "chgPct": -8.53,
+      "reason": "Heavy software distribution"
+    },
+    {
+      "ticker": "ATEN",
+      "close": 37.61,
+      "chgPct": -6.49,
+      "volM": 2.73,
+      "reason": "$100M registered direct offering at $35.00"
+    },
+    {
+      "ticker": "ADBE",
+      "close": 208.1,
+      "chgPct": -5.66,
+      "ahPrice": 196.2,
+      "ahChgPct": -5.72,
+      "reason": "AI disruption selloff compounded post-earnings"
+    },
+    {
+      "ticker": "DOCU",
+      "close": 84.32,
+      "chgPct": -5,
+      "reason": "Breached $88.50 portfolio stop"
+    },
+    {
+      "ticker": "S",
+      "close": 32.11,
+      "chgPct": -4.66,
+      "reason": "Formal closing breach below $32.16 portfolio stop"
+    }
+  ],
+  "radar": [
+    {
+      "date": "Thu Dec 10, 8:30 AM ET",
+      "event": "November CPI & Weekly Jobless Claims",
+      "impact": "HIGH — Key volatility gate after Warsh's hawkish 25 bps hike"
+    },
+    {
+      "date": "Thu Dec 10, BMO",
+      "event": "Earnings: CIEN, BIRK, UEC, LOVE",
+      "impact": "Optical networking (CIEN) & uranium (UEC) theme read-throughs"
+    },
+    {
+      "date": "Thu Dec 10, AMC",
+      "event": "Earnings: COST, RH, PL, MITK",
+      "impact": "Warehouse retail benchmark (COST) & space/satellite (PL)"
+    },
+    {
+      "date": "Tue Dec 15, 8:30 AM ET",
+      "event": "November PPI",
+      "impact": "HIGH — Wholesale inflation check before year-end"
+    },
+    {
+      "date": "Wed Dec 16, 8:30 AM ET",
+      "event": "November Advance Monthly Retail Sales",
+      "impact": "HIGH — Consumer health check for OLLI/CHWY/ULTA/LULU"
+    }
+  ],
+  "skipTraps": [
+    "Chasing vertical +20% to +64% extensions (MBX +64.1%, AVAV +33.8%, CHWY +28.3%, FEIM +22.3% AH) — wait for 3-5 day tight flags or intraday higher lows.",
+    "Bottom-fishing broken software/retail gaps (ADBE -5.7% AH, OXM -19.5% AH, WOOF -24.3%, PLAB -22.9%) — institutional distribution takes weeks to clear.",
+    "Holding breached portfolio stops (S below $32.16, DOCU below $88.50) hoping for a bounce — enforce O'Neil 7%-8% loss-cutting rules.",
+    "Sizing up aggressively before Thursday's 8:30 AM ET November CPI print while SPY/QQQ remain below their 21d & 50d SMAs without a Follow-Through Day."
+  ],
+  "trackerUpdate": {
+    "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1E9Qzmq4pt5V1VFVA8few-OZJfOn6VUeZmGR6BtoRRhY/edit",
+    "addedSetups": [
+      "OLLI (A)",
+      "SNPS (A)",
+      "MU (A-)",
+      "AVGO (A)"
+    ],
+    "dedupedSetups": [
+      "AVAV (logged Dec 8)",
+      "AMGN (logged Dec 2)"
+    ],
+    "backfilled10D": {
+      "A": 182.74,
+      "COGT": 26.19,
+      "PRCH": 23.87,
+      "DLTR": 145.84,
+      "DKS": 139.67,
+      "AMTM": 24.59
+    },
+    "dailySessionLogRow": 8
+  },
+  "tradingViewWatchlist": "AVGO,OLLI,SNPS,MU,AMGN,AVAV,NVDA,FEIM,CHWY,LULU,ETON,ULTA,META,IOT,S,DOCU,ADBE,SAIL,ATEN"
+}
