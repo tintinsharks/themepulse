@@ -1,0 +1,685 @@
+{
+  "id": "brief-2026-12-09-intraday-1318",
+  "date": "2026-12-09",
+  "session": "intraday",
+  "label": "Intraday Scan #7 — Wed Dec 9, 2026 (1:18 PM PT / 4:18 PM ET · Closing Bell & Early AH)",
+  "headline": "Closing-Bell Rip Flips SPY Green (+0.05%), Lifts QQQ (+0.61%) & IWM (+0.74%) and Sends SMH to +3.04% & MU to +11.13% (99% CR): AVGO (+0.54% AH) Beats on $22.3B AI Sales & $20B Buyback While ADBE Plunges -7.10% AH; PORT S (-4.66%) & DOCU (-5.00%) Close Below Stops",
+  "regime": {
+    "status": "Post-FOMC Closing-Bell Reversal (All Indexes Green; VIX Crushed -4.72% to 20.80)",
+    "exposure": "20%–35% Selective (Constructive Closing Reversal in Semis/Small-Caps; Enforce Software Stop Breaches)",
+    "breadth": "Sharp Closing-Bell Improvement (16 Leading vs. 14 Breaking Down) — SPY ripped from -1.07% (3:30 PM) to +0.05% ($724.75), QQQ surged to +0.61% ($653.69), IWM led at +0.74% ($272.44), SMH exploded to +3.04% ($435.76, 98% CR), and VIX dropped -4.72% to 20.80",
+    "indexes": [
+      {
+        "ticker": "SPY",
+        "price": 724.75,
+        "chgPct": 0.05,
+        "open": 722.22,
+        "hod": 727.64,
+        "lod": 714.55
+      },
+      {
+        "ticker": "QQQ",
+        "price": 653.69,
+        "chgPct": 0.61,
+        "open": 646.68,
+        "hod": 655.39,
+        "lod": 641.4
+      },
+      {
+        "ticker": "IWM",
+        "price": 272.44,
+        "chgPct": 0.74,
+        "open": 270.54,
+        "hod": 273.3,
+        "lod": 268.42
+      }
+    ]
+  },
+  "macroTape": [
+    {
+      "metric": "VIX",
+      "value": "20.80",
+      "change": "-4.72% (crushed off 23.33 high)"
+    },
+    {
+      "metric": "US 10Y",
+      "value": "5.00%",
+      "change": "-1 bp (2Y +2.7 bps to 4.85%; flattest 2s-10s in 2 yrs)"
+    },
+    {
+      "metric": "WTI Crude",
+      "value": "$82.31",
+      "change": "+0.02%"
+    },
+    {
+      "metric": "DXY",
+      "value": "105.12",
+      "change": "+0.40%"
+    }
+  ],
+  "breakouts": [
+    {
+      "ticker": "MBX",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 80.38,
+      "chgPct": 64.07,
+      "zvr": 10.8,
+      "thrust": 692,
+      "cr": 94,
+      "rs": 92,
+      "layer": "Biotech / Obesity",
+      "note": "CLOSED NEAR 52W HI (+55.83% -> +59.50% -> +56.84% -> +55.67% -> +57.85% -> +62.89% -> +64.07%, H $81.49, 7.71M vol, 94% CR; $81.18 AH)"
+    },
+    {
+      "ticker": "AVAV",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 140.05,
+      "chgPct": 33.84,
+      "zvr": 9.8,
+      "thrust": 331.6,
+      "cr": 89,
+      "rs": 89,
+      "layer": "Defense / Drones",
+      "note": "PORT INSTITUTIONAL WINNER (+29.40% -> +31.07% -> +29.59% -> +30.47% -> +30.51% -> +35.15% -> +33.84%, 8.18M vol, 89% CR) — closed cleanly above $138.00 raised stop"
+    },
+    {
+      "ticker": "CHWY",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "9M"
+      ],
+      "price": 26.38,
+      "chgPct": 28.25,
+      "zvr": 9.1,
+      "thrust": 257.1,
+      "cr": 69,
+      "rs": 81,
+      "layer": "E-Commerce / Pet Retail",
+      "note": "REBOUNDED INTO CLOSE (+25.32% -> +28.25%, 43.47M vol, CR recovered 49% -> 69%) on Q3 beat & +$1.25B buyback"
+    },
+    {
+      "ticker": "NAVN",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 33.84,
+      "chgPct": 17.7,
+      "zvr": 6.3,
+      "thrust": 111.5,
+      "cr": 61,
+      "rs": 86,
+      "layer": "Enterprise Travel SaaS",
+      "note": "HELD UPPER RANGE (+20.47% -> +18.61% -> +18.38% -> +18.90% -> +17.34% -> +17.83% -> +17.70%, 12.33M vol, 61% CR)"
+    },
+    {
+      "ticker": "MU",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "9M"
+      ],
+      "price": 739.08,
+      "chgPct": 11.13,
+      "zvr": 5.8,
+      "thrust": 64.6,
+      "cr": 99,
+      "rs": 90,
+      "layer": "Memory / AI Semis",
+      "note": "CLOSING-BELL EXPLOSION (+9.64% -> +9.73% -> +9.39% -> +11.13%, H $739.76, 48.05M vol, 99% CR) on CHIPS Act buyback unlock"
+    },
+    {
+      "ticker": "SNPS",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 457.33,
+      "chgPct": 8.94,
+      "zvr": 4,
+      "thrust": 35.8,
+      "cr": 85,
+      "rs": 85,
+      "layer": "EDA / Semis",
+      "note": "STRONG CLOSE (+5.96% -> +6.49% -> +8.45% -> +6.34% -> +6.54% -> +9.37% -> +8.94%, 4.33M vol, 85% CR)"
+    },
+    {
+      "ticker": "IONQ",
+      "types": [
+        "9M"
+      ],
+      "price": 32.17,
+      "chgPct": 3.61,
+      "zvr": 2.8,
+      "thrust": 10.1,
+      "cr": 63,
+      "rs": 75,
+      "layer": "Quantum Computing",
+      "note": "SURGED INTO CLOSE (+0.48% -> +2.09% -> +3.61%, 31.29M vol, 63% CR) alongside IWM (+0.74%)"
+    },
+    {
+      "ticker": "OLLI",
+      "types": [
+        "ZANGER"
+      ],
+      "price": 96.43,
+      "chgPct": 3.83,
+      "zvr": 2.4,
+      "thrust": 9.2,
+      "cr": 88,
+      "rs": 82,
+      "layer": "Discount Retail",
+      "note": "FRESH HOD CLOSE (+3.50% -> +2.26% -> +2.53% -> +2.46% -> +2.19% -> +3.62% -> +3.83%, H $97.12, 2.24M vol, 88% CR)"
+    },
+    {
+      "ticker": "RGTI",
+      "types": [
+        "9M"
+      ],
+      "price": 11.3,
+      "chgPct": 3.29,
+      "zvr": 2.6,
+      "thrust": 8.6,
+      "cr": 74,
+      "rs": 74,
+      "layer": "Quantum Computing",
+      "note": "ACCELERATED INTO CLOSE (-0.73% -> +1.97% -> +3.29%, 24.70M vol, 74% CR)"
+    },
+    {
+      "ticker": "CE",
+      "types": [
+        "SB$"
+      ],
+      "price": 46.84,
+      "chgPct": 3.1,
+      "zvr": 2.2,
+      "thrust": 6.8,
+      "cr": 49,
+      "rs": 73,
+      "layer": "Specialty Chemicals",
+      "note": "LATE-DAY REBOUND (+1.94% -> +2.40% -> +3.10%, 2.06M vol) on Investor Day targets"
+    },
+    {
+      "ticker": "SPCX",
+      "types": [
+        "9M"
+      ],
+      "price": 137.98,
+      "chgPct": 2.11,
+      "zvr": 3.1,
+      "thrust": 6.5,
+      "cr": 84,
+      "rs": 79,
+      "layer": "Space / Aerospace",
+      "note": "SOLID CLOSE (+2.60% -> +2.41% -> +0.80% -> +2.03% -> +1.45% -> +2.46% -> +2.11%, 102.70M vol, 84% CR)"
+    },
+    {
+      "ticker": "NVDA",
+      "types": [
+        "9M"
+      ],
+      "price": 132.82,
+      "chgPct": 2.28,
+      "zvr": 1.9,
+      "thrust": 4.3,
+      "cr": 72,
+      "rs": 64,
+      "layer": "AI Semiconductors",
+      "note": "CLOSING-BELL POP (+1.15% -> +2.28%, 196.37M vol, 72% CR; $132.42 AH) ahead of 5:30 PM ET 10-Q deadline"
+    },
+    {
+      "ticker": "AVGO",
+      "types": [
+        "9M"
+      ],
+      "price": 316.37,
+      "chgPct": 1.39,
+      "zvr": 2.1,
+      "thrust": 2.9,
+      "cr": 85,
+      "rs": 76,
+      "layer": "AI Semiconductors",
+      "note": "AMC ER BEAT: Closed +1.39% (27.88M vol, 85% CR), +0.54% AH ($318.07) on $22.3B Q4 AI semi rev (+245% YoY) & $20B buyback"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "AVAV",
+      "price": 140.05,
+      "chgPct": 33.84,
+      "zvr": 9.8,
+      "cr": 89,
+      "rs": 89,
+      "alerts": [
+        "BO",
+        "CLOSING WINNER",
+        "TRAIL STOP $138.00"
+      ],
+      "note": "Closed +33.84% on 8.18M vol (89% CR; $139.21 AH) — hold cleanly above $138.00 raised trail stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "ETON",
+      "price": 62.86,
+      "chgPct": 2.03,
+      "zvr": 1.6,
+      "cr": 38,
+      "rs": 84,
+      "alerts": [
+        "FIRMED INTO CLOSE"
+      ],
+      "note": "Closed +2.03% (+1.40% -> +2.03%, 533K vol) — $1.24 above $61.62 trail stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "IOT",
+      "price": 41.72,
+      "chgPct": -3.8,
+      "zvr": 1.8,
+      "cr": 12,
+      "rs": 82,
+      "alerts": [
+        "DOWN >=3%",
+        "FRESH LOD CLOSE"
+      ],
+      "note": "Deepened into close (-3.07% -> -3.80%, LOD $41.48, 2.42M vol, 12% CR) — now $1.39 above $40.33 stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "S",
+      "price": 32.11,
+      "chgPct": -4.66,
+      "zvr": 3.5,
+      "cr": 3,
+      "rs": 84,
+      "alerts": [
+        "CLOSED BELOW $32.16 STOP",
+        "DOWN >=4%"
+      ],
+      "note": "Closed at $32.11 (LOD $32.07, 10.14M vol, 3% CR; $32.26 AH) — formal closing stop breach below $32.16"
+    },
+    {
+      "list": "PORT",
+      "ticker": "DOCU",
+      "price": 84.32,
+      "chgPct": -5,
+      "zvr": 2.2,
+      "cr": 15,
+      "rs": 80,
+      "alerts": [
+        "CLOSED -5.00%",
+        "SEVERE STOP VIOLATION (<$88.50)"
+      ],
+      "note": "Closed $4.18 below $88.50 stop (LOD $83.56, 2.28M vol; $84.86 AH) — deep stop breach"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "AMGN",
+      "price": 481.92,
+      "chgPct": 0.17,
+      "zvr": 1.4,
+      "cr": 48,
+      "rs": 88,
+      "alerts": [
+        "FLIPPED GREEN AT CLOSE"
+      ],
+      "note": "Closed green (-0.09% -> +0.17%, 1.48M vol) — tight coiled setup under $488.53 52W hi"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "ULTA",
+      "price": 657.96,
+      "chgPct": -0.69,
+      "zvr": 1.3,
+      "cr": 56,
+      "rs": 82,
+      "alerts": [
+        "LATE REBOUND"
+      ],
+      "note": "Rallied late (-1.84% -> -0.69%, 572K vol) — stabilizing"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "META",
+      "price": 651.17,
+      "chgPct": -1.43,
+      "zvr": 1.9,
+      "cr": 50,
+      "rs": 85,
+      "alerts": [
+        "BELOW $656.79 PIVOT"
+      ],
+      "note": "Recovered off $639.75 LOD (-1.89% -> -1.43%, 8.64M vol) — still below pivot"
+    },
+    {
+      "list": "FLG",
+      "ticker": "ATEN",
+      "price": 37.61,
+      "chgPct": -6.49,
+      "zvr": 4.7,
+      "cr": 56,
+      "rs": 84,
+      "alerts": [
+        "DOWN >=6%",
+        "DILUTION TRAP"
+      ],
+      "note": "Closed -6.49% (2.73M vol) on 2nd equity offering in a week"
+    },
+    {
+      "list": "FLG",
+      "ticker": "SAIL",
+      "price": 23.94,
+      "chgPct": -8.59,
+      "zvr": 5.1,
+      "cr": 19,
+      "rs": 74,
+      "alerts": [
+        "DOWN >=8%",
+        "STOP VIOLATION"
+      ],
+      "note": "Heavy closing distribution (-7.06% -> -8.59%, 21.79M vol, 19% CR)"
+    }
+  ],
+  "layerUpdates": {
+    "summary": "16 Leading vs. 14 Breaking Down — A fierce final-30-minute closing rip flipped SPY green (+0.05%), lifted QQQ (+0.61%) & IWM (+0.74%), crushed VIX (-4.72% to 20.80), and drove SMH (+3.04%, 98% CR) and MU (+11.13%, 99% CR) to closing-bell highs; after hours, AVGO (+0.54% AH) beat on $22.3B AI sales + $20B buyback while ADBE (-5.66% close, -7.10% AH) deepened software pain.",
+    "rows": [
+      {
+        "layer": "Biotech / Obesity",
+        "theme": "Healthcare",
+        "status": "Leading / Expanding",
+        "rank": 99,
+        "delta1w": 15,
+        "todayPct": 25.4,
+        "thrust": 98.5,
+        "leaders": [
+          "MBX",
+          "ETON",
+          "AMGN"
+        ],
+        "note": "MBX closed +64.07% (94% CR, $81.18 AH); ETON (+2.03%) firmed; AMGN (+0.17%) flipped green at close"
+      },
+      {
+        "layer": "Defense / Drones",
+        "theme": "Aerospace & Defense",
+        "status": "Leading",
+        "rank": 98,
+        "delta1w": 13,
+        "todayPct": 13.6,
+        "thrust": 56.2,
+        "leaders": [
+          "AVAV"
+        ],
+        "note": "AVAV closed +33.84% (8.18M vol, 89% CR) cleanly above $138.00 raised trail stop"
+      },
+      {
+        "layer": "Semiconductors / Memory / EDA",
+        "theme": "AI Infrastructure",
+        "status": "Leading / Closing Surge",
+        "rank": 96,
+        "delta1w": 16,
+        "todayPct": 4.35,
+        "thrust": 42.1,
+        "leaders": [
+          "MU",
+          "SNPS",
+          "SMH",
+          "NVDA",
+          "AVGO"
+        ],
+        "note": "SMH exploded to +3.04% (98% CR); MU ripped to +11.13% (99% CR); SNPS +8.94%; NVDA +2.28%; AVGO +1.39% (+0.54% AH on $22.3B AI rev & $20B buyback)"
+      },
+      {
+        "layer": "Consumer / Space",
+        "theme": "Selective Strength",
+        "status": "Leading",
+        "rank": 82,
+        "delta1w": 9,
+        "todayPct": 4.2,
+        "thrust": 18.4,
+        "leaders": [
+          "CHWY",
+          "OLLI",
+          "SPCX"
+        ],
+        "note": "CHWY rebounded to +28.25% (69% CR), OLLI closed +3.83% (fresh HOD, 88% CR), SPCX +2.11% (84% CR)"
+      },
+      {
+        "layer": "Quantum Computing",
+        "theme": "Frontier Tech",
+        "status": "Strong Closing Reversal",
+        "rank": 70,
+        "delta1w": -2,
+        "todayPct": 3.45,
+        "thrust": 15.2,
+        "leaders": [
+          "IONQ",
+          "RGTI"
+        ],
+        "note": "Both accelerated into the bell: IONQ (+3.61%, 31.3M vol) & RGTI (+3.29%, 24.7M vol)"
+      },
+      {
+        "layer": "Cybersecurity",
+        "theme": "Enterprise Software",
+        "status": "Breaking Down",
+        "rank": 40,
+        "delta1w": -30,
+        "todayPct": -5.99,
+        "thrust": -36.5,
+        "leaders": [
+          "SAIL",
+          "ATEN",
+          "S",
+          "CRWD"
+        ],
+        "note": "Heavy closing distribution: SAIL (-8.59%, 21.8M vol), ATEN (-6.49%), S (-4.66% closed below $32.16 stop), CRWD (-4.22%)"
+      },
+      {
+        "layer": "Mega-Cap / Legacy SaaS",
+        "theme": "Software & Internet",
+        "status": "Breaking Down / AH Shock",
+        "rank": 12,
+        "delta1w": -24,
+        "todayPct": -4.45,
+        "thrust": -35.8,
+        "leaders": [
+          "ADBE",
+          "DOCU",
+          "MSFT",
+          "IOT",
+          "META"
+        ],
+        "note": "ADBE (-5.66% close) plunged -7.10% AH ($193.32) post-ER; DOCU (-5.00%), MSFT (-3.98%), IOT (-3.80%) all closed weak"
+      }
+    ]
+  },
+  "intradayMovers": {
+    "baseline": "7:24 AM -> 8:18 AM -> 9:18 AM -> 10:30 AM -> 11:07 AM -> 12:11 PM -> 1:18 PM PT Final Cumulative Progression (Scan #7 · Closing Bell)",
+    "carryoverProgression": [
+      {
+        "ticker": "MBX",
+        "progression": "+55.83% -> +59.50% -> +56.84% -> +55.67% -> +57.85% -> +62.89% -> +64.07%",
+        "price": 80.38,
+        "vol": "7.71M",
+        "cr": 94,
+        "status": "Closed Near 52W Hi",
+        "note": "Hit $81.49 52W hi, closed 94% CR ($81.18 AH)"
+      },
+      {
+        "ticker": "AVAV",
+        "progression": "+29.40% -> +31.07% -> +29.59% -> +30.47% -> +30.51% -> +35.15% -> +33.84%",
+        "price": 140.05,
+        "vol": "8.18M",
+        "cr": 89,
+        "status": "Closed Strong (PORT)",
+        "note": "89% CR on 8.18M vol — cleanly above $138.00 raised stop"
+      },
+      {
+        "ticker": "CHWY",
+        "progression": "+26.63% -> +28.97% -> +29.65% -> +28.43% -> +30.04% -> +25.32% -> +28.25%",
+        "price": 26.38,
+        "vol": "43.47M",
+        "cr": 69,
+        "status": "Rebounded Into Close",
+        "note": "Bounced +2.93% in final 49 min (CR back to 69%)"
+      },
+      {
+        "ticker": "MU",
+        "progression": "+9.64% -> +9.73% -> +9.39% -> +11.13%",
+        "price": 739.08,
+        "vol": "48.05M",
+        "cr": 99,
+        "status": "Closing-Bell Rip",
+        "note": "99% CR on 48.1M vol — #1 institutional semi close"
+      },
+      {
+        "ticker": "SNPS",
+        "progression": "+5.96% -> +6.49% -> +8.45% -> +6.34% -> +6.54% -> +9.37% -> +8.94%",
+        "price": 457.33,
+        "vol": "4.33M",
+        "cr": 85,
+        "status": "Strong Close",
+        "note": "85% CR on 4.33M vol"
+      },
+      {
+        "ticker": "OLLI",
+        "progression": "+3.50% -> +2.26% -> +2.53% -> +2.46% -> +2.19% -> +3.62% -> +3.83%",
+        "price": 96.43,
+        "vol": "2.24M",
+        "cr": 88,
+        "status": "Fresh HOD Close",
+        "note": "H $97.12, closed 88% CR"
+      },
+      {
+        "ticker": "IONQ / RGTI",
+        "progression": "IONQ +0.48% -> +2.09% -> +3.61% | RGTI -0.73% -> +1.97% -> +3.29%",
+        "price": 32.17,
+        "vol": "31.3M / 24.7M",
+        "cr": 63,
+        "status": "Accelerated Into Close",
+        "note": "Both finished strong with IWM (+0.74%)"
+      }
+    ],
+    "freshThisHour": [
+      {
+        "ticker": "AVGO (AMC ER)",
+        "price": 316.37,
+        "chgPct": 1.39,
+        "fromOpenPct": 1.54,
+        "offHighPct": -0.53,
+        "vol": "27.88M",
+        "status": "Beat + $20B Buyback (+0.54% AH)",
+        "note": "Q4 AI semi revenue $22.3B (+245% YoY vs. $21.7B guide) + $20B buyback through Dec 2027; trading $318.07 AH"
+      },
+      {
+        "ticker": "ADBE (AMC ER)",
+        "price": 208.1,
+        "chgPct": -5.66,
+        "fromOpenPct": -4.48,
+        "offHighPct": -4.78,
+        "vol": "8.37M",
+        "status": "Plunging -7.10% AH ($193.32)",
+        "note": "Posted Q4 rev $6.87B (+11% YoY), GAAP EPS $4.80, FY27 rev target $27.9B–$28.1B — sold off sharply to $193.32 AH"
+      },
+      {
+        "ticker": "SMH / INDEXES",
+        "price": 435.76,
+        "chgPct": 3.04,
+        "fromOpenPct": 3.22,
+        "offHighPct": -0.08,
+        "vol": "6.32M",
+        "status": "Closing-Bell Rip",
+        "note": "SMH surged +1.63% in final 49 min to 98% CR; SPY flipped green (+0.05%), QQQ +0.61%, IWM +0.74%, VIX -4.72%"
+      }
+    ],
+    "fading": [
+      {
+        "ticker": "S",
+        "price": 32.11,
+        "chgPct": -4.66,
+        "fromOpenPct": -3.11,
+        "note": "CLOSED BELOW $32.16 STOP (-3.89% -> -4.66%, LOD $32.07, 10.14M vol, 3% CR)"
+      },
+      {
+        "ticker": "DOCU",
+        "price": 84.32,
+        "chgPct": -5,
+        "fromOpenPct": -4.62,
+        "note": "CLOSED -5.00% (-4.68% -> -5.00%, LOD $83.56) — $4.18 below $88.50 stop"
+      },
+      {
+        "ticker": "IOT",
+        "price": 41.72,
+        "chgPct": -3.8,
+        "fromOpenPct": -2.98,
+        "note": "Deepened into close (-3.07% -> -3.80%, LOD $41.48, 12% CR) — $1.39 above $40.33 stop"
+      },
+      {
+        "ticker": "SAIL",
+        "price": 23.94,
+        "chgPct": -8.59,
+        "fromOpenPct": -2.13,
+        "note": "Heavy closing distribution (-7.06% -> -8.59%, 21.79M vol, 19% CR)"
+      },
+      {
+        "ticker": "CRWD",
+        "price": 246.37,
+        "chgPct": -4.22,
+        "fromOpenPct": -0.61,
+        "note": "Slipped further into close (-3.34% -> -4.22%, 8.77M vol)"
+      }
+    ]
+  },
+  "leadingPulse": [
+    {
+      "ticker": "MU",
+      "signal": "#1 Closing-Bell Semi Standout (99% CR)",
+      "price": 739.08,
+      "detail": "+11.13% on 48.05M vol (H $739.76) — textbook institutional accumulation; top tomorrow-open follow-through watch"
+    },
+    {
+      "ticker": "AVAV",
+      "signal": "PORT Monster Winner Closed Above $138 Stop (89% CR)",
+      "price": 140.05,
+      "detail": "+33.84% on 8.18M vol — hold cleanly with $138.00 raised trail stop"
+    },
+    {
+      "ticker": "AVGO",
+      "signal": "AMC AI Beat + $20B Buyback (+0.54% AH)",
+      "price": 316.37,
+      "detail": "Q4 AI semi rev $22.3B (+245% YoY) + $20B buyback — key semi sentiment tailwind for tomorrow's open"
+    },
+    {
+      "ticker": "AMGN",
+      "signal": "WATCH Flipped Green at Close (+0.17%)",
+      "price": 481.92,
+      "detail": "Quietly reversed red-to-green on 1.48M vol — tight coiled setup under $488.53 52W hi"
+    },
+    {
+      "ticker": "S & DOCU",
+      "signal": "PORT CLOSING STOP BREACHES (-4.66% / -5.00%)",
+      "price": 32.11,
+      "detail": "S closed at $32.11 (below $32.16 stop, 3% CR) and DOCU closed at $84.32 ($4.18 below $88.50 stop); IOT (-3.80%) sits $1.39 above $40.33 stop"
+    },
+    {
+      "ticker": "ADBE",
+      "signal": "Post-ER After-Hours Plunge (-7.10% AH to $193.32)",
+      "price": 208.1,
+      "detail": "Closed -5.66% then dropped another -7.10% AH despite $6.87B Q4 rev — major software sympathy overhang for tomorrow"
+    }
+  ]
+}
