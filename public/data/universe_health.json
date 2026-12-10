@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-10T03:57",
- "universe": 2961,
- "in_layer": 2429,
+ "generated": "2026-12-10T16:54",
+ "universe": 2959,
+ "in_layer": 2417,
  "layers": 161,
  "checks": [
   {
@@ -51,10 +51,10 @@
     "VYLR",
     "SUNB",
     "MMED",
-    "JCPB",
     "JMUB",
-    "FDXF",
+    "JCPB",
     "QNT",
+    "FDXF",
     "BSP",
     "FRVO",
     "MBGL"
@@ -85,12 +85,11 @@
   },
   {
    "id": "stale_prices",
-   "label": "Liquid names whose price history is behind 2026-12-09",
-   "count": 8,
+   "label": "Liquid names whose price history is behind 2026-12-10",
+   "count": 7,
    "items": [
     "AES",
     "CSIQ",
-    "CWH",
     "HTZ",
     "KDK",
     "LAC",

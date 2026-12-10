@@ -36,7 +36,7 @@
   "px": 212.08,
   "layer": "Oncology",
   "peak": 253.34,
-  "last_seen": "2026-12-07",
+  "last_seen": "2026-12-10",
   "ondeck": false
  },
  "TGTX": {
@@ -44,7 +44,7 @@
   "px": 63.99,
   "layer": "Oncology",
   "peak": 70.82,
-  "last_seen": "2026-12-07",
+  "last_seen": "2026-12-10",
   "ondeck": false
  },
  "OKTA": {
@@ -192,18 +192,16 @@
   "px": 3.01,
   "layer": "Platform + Endpoint",
   "peak": 3.72,
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-10",
   "ondeck": false
  },
  "QLYS": {
-  "entered": "2026-12-04",
-  "px": 243.7,
+  "entered": "2026-12-10",
+  "px": 235.21,
   "layer": "Threat Operations",
-  "peak": 243.7,
-  "last_seen": "2026-12-04",
-  "ondeck": false,
-  "exited": "2026-12-10",
-  "exit_px": 242.1
+  "peak": 235.21,
+  "last_seen": "2026-12-10",
+  "ondeck": true
  },
  "PANW": {
   "entered": "2026-12-04",
