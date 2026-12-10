@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-10-0055",
-  "generatedAt": "2026-12-10T05:55:30.205Z",
+  "id": "zanger-2026-12-10-0921",
+  "generatedAt": "2026-12-10T14:21:58.680Z",
   "stamp": {
     "date": "2026-12-10",
-    "hhmm": "0055",
-    "pretty": "2026-12-10 00:55 ET",
-    "hours": 0,
-    "minutes": 55,
+    "hhmm": "0921",
+    "pretty": "2026-12-10 09:21 ET",
+    "hours": 9,
+    "minutes": 21,
     "day": 4
   },
   "clock": {
@@ -16,19 +16,19 @@
   },
   "mode": "Live Intraday (650 quotes from https://themepulse.vercel.app)",
   "phase": {
-    "id": "midday",
-    "label": "INTRADAY UPDATE",
-    "subtitle": "Fresh breakouts, volume flow & tape health check",
-    "accent": "#4ade80"
+    "id": "premarket",
+    "label": "PRE-MARKET BRIEF",
+    "subtitle": "Overnight futures, pre-market gappers & today's watchlist focus",
+    "accent": "#fbbf24"
   },
   "pipelineDate": "2026-12-10",
-  "subject": "🎯 Best Setups: VAC, WWW, FTDR · 37 BO · ⚠️ 8 DMG | SPY +0.1% QQQ +0.6% — 00:55 ET",
+  "subject": "☀️ Pre-Market Brief: 6 Gappers | S&P -1.1% NQ -1.4% — 09:21 ET",
   "breakoutCount": 37,
   "moverCount": 40,
   "market": {
     "decision": "NO",
-    "score": 42,
-    "positionSize": "MINIMAL",
+    "score": 34,
+    "positionSize": "NONE",
     "regime": "Downtrend",
     "indices": [
       {
@@ -67,55 +67,55 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 723.7444,
-        "change": -1.01,
-        "changePct": -0.14
+        "price": 716.99847,
+        "change": -7.75,
+        "changePct": -1.07
       },
       {
         "name": "Nasdaq 100",
-        "price": 651.9672,
-        "change": -1.72,
-        "changePct": -0.26
+        "price": 644.851,
+        "change": -8.84,
+        "changePct": -1.35
       },
       {
         "name": "Russell 2000",
-        "price": 271.9201,
-        "change": -0.56,
-        "changePct": -0.21
+        "price": 269.36,
+        "change": -3.12,
+        "changePct": -1.15
       },
       {
         "name": "Dow",
-        "price": 506.86,
-        "change": -0.74,
-        "changePct": -0.15
+        "price": 501.6,
+        "change": -6,
+        "changePct": -1.18
       },
       {
         "name": "Crude Oil",
-        "price": 82.1,
-        "change": 0.09,
-        "changePct": 0.10974
+        "price": 82.84,
+        "change": 0.83,
+        "changePct": 1.01207
       },
       {
         "name": "Gold",
-        "price": 3803.1,
-        "change": 1.3,
-        "changePct": 0.03419433
+        "price": 3793.1,
+        "change": -8.7,
+        "changePct": -0.22884
       },
       {
         "name": "BTC/USD",
-        "price": 48657.78,
-        "change": -1768.47,
-        "changePct": -3.50704
+        "price": 48349.01,
+        "change": -2077.24,
+        "changePct": -4.11936
       }
     ],
     "vix": {
-      "price": 20.73,
-      "change": -5.04,
+      "price": 21.98,
+      "change": 6.03,
       "label": "Normal"
     },
     "tnx": {
-      "price": 4.94,
-      "change": -1.36
+      "price": 4.95,
+      "change": 0.32
     },
     "sectors": {
       "positive": 5,
@@ -171,10 +171,10 @@
       "label": "Event risk!"
     },
     "commentary": [
-      "Market Quality 42/100 (NO · MINIMAL size · Downtrend). Defensive tape — capital preservation mode; avoid forcing breakouts.",
+      "Market Quality 34/100 (NO · NONE size · Downtrend). Defensive tape — capital preservation mode; avoid forcing breakouts.",
       "Index action: SPY +0.05% (CR 78%) · QQQ +0.61% (CR 88%) · IWM +0.74% (CR 83%) · DIA +0.02% (CR 71%). IWM leading vs DIA lagging. Buyers are in control near session highs.",
       "Breadth & rotation: 51% of liquid leaders green intraday (330↑ / 314↓); 5/11 sectors positive (leaders: XLB +1.3%, XLI +1.1%; laggards: XLV -0.7%, XLP -0.6%); 49% of stocks >50MA; Stockbee 4% movers 320↑ vs 87↓ (T2108 42.8%).",
-      "Tape & risk: VIX 20.73 (-5.0%) — normal volatility · 10Y yield 4.94% (-1.4%) · FOMC TODAY (Event risk!) · Breakout hold rate 33/37 (89%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 37 breakouts firing against a weak tape — demand top RS/CR and tight risk."
+      "Tape & risk: VIX 21.98 (+6.0%) — normal volatility · 10Y yield 4.95% (+0.3%) · FOMC TODAY (Event risk!) · Breakout hold rate 33/37 (89%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 37 breakouts firing against a weak tape — demand top RS/CR and tight risk."
     ]
   },
   "delta": {
@@ -976,1573 +976,7 @@
     ]
   },
   "onDeckRsl": [],
-  "goToAnalysis": {
-    "totalMatched": 76,
-    "gradeCounts": {
-      "A+": 1,
-      "A": 10,
-      "B": 8,
-      "C": 57
-    },
-    "leaders": [
-      {
-        "ticker": "AMC",
-        "company": "AMC Entertainment Holdings, Inc.",
-        "theme": "Internet",
-        "layer": "Streaming / Media",
-        "layerStatus": "lead",
-        "tier": "lead",
-        "grade": "A+",
-        "aPlusScore": 91,
-        "gradeTone": "good",
-        "aPlusTip": "A+ (91/100) · Tape 35/50 (Thr +16, CR +11, Grn +8) · Struct 49/50 (RS +15, EMA/Fresh +14, PP/BO +12, Internet×5 +8) · Group +5 (Layer RS 96 (+4), Ind RS 95 (+3), #20/29 (-2)) · Alpha +2 (PEAD +6, Distrib -4)",
-        "price": 3.57,
-        "chg": 8.51064,
-        "fromOpen": 8.841463414634143,
-        "thrust": 1.7,
-        "zvr": 1.47,
-        "cr": 85,
-        "rs": 95,
-        "eps": 12,
-        "adr": 7.2,
-        "off52": -5.3,
-        "sma20Pct": 14.3,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 5,
-        "avgDollarVol": 79302136,
-        "breakoutTypes": [
-          "SB4%",
-          "QMAG"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "inAdr5Liq": true,
-        "rsl": false,
-        "earningsDays": 39,
-        "earningsDisplay": "~1/19/2027",
-        "topHeadline": "AMC CEO Threatens Legal Action Against Robinhood And 16 Other Exchanges Over Unauthorized Meme Coin",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "https://finance.yahoo.com/markets/crypto/articles/amc-ceo-threatens-legal-action-075346084.html",
-        "headlines": [
-          {
-            "title": "AMC CEO Threatens Legal Action Against Robinhood And 16 Other Exchanges Over Unauthorized Meme Coin",
-            "source": "",
-            "date": "Dec-07-26 02:53AM",
-            "url": "https://finance.yahoo.com/markets/crypto/articles/amc-ceo-threatens-legal-action-075346084.html"
-          },
-          {
-            "title": "Fight over tokenized stocks heats up as AMC asks SEC to require opt-in process",
-            "source": "",
-            "date": "Dec-02-26 12:20PM",
-            "url": "https://finance.yahoo.com/markets/crypto/articles/fight-over-tokenized-stocks-heats-172012490.html"
-          }
-        ]
-      },
-      {
-        "ticker": "VAC",
-        "company": "Marriott Vacations Worldwide Corporation",
-        "theme": "Internet",
-        "layer": "Sports Betting",
-        "layerStatus": "lag",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 73,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (73/100) · Tape 47/50 (Thr +28, CR +11, Grn +8) · Struct 44/50 (RS +15, EMA/Fresh +14, PP/BO +10, Internet×5 +5) · Group -4 (Layer RS 19 (-2), Ind RS 15 (-2)) · Alpha -4 (Overhead -4) · Extended -10",
-        "price": 120.66,
-        "chg": 10.50462,
-        "fromOpen": 4.775963876345957,
-        "thrust": 8.9,
-        "zvr": 3.14,
-        "cr": 84,
-        "rs": 95,
-        "eps": 20,
-        "adr": 3.7,
-        "off52": -8.1,
-        "sma20Pct": 7.4,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 2,
-        "avgDollarVol": 45623719,
-        "breakoutTypes": [
-          "ZANGER",
-          "SB4%",
-          "SB$",
-          "QMAG"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 53,
-        "earningsDisplay": "~2/2/2027",
-        "topHeadline": "Marriott Vacations Worldwide Corporation Announces Increased Quarterly Cash Dividend",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "/news/432013/marriott-vacations-worldwide-corporation-announces-increased-quarterly-cash-dividend",
-        "headlines": [
-          {
-            "title": "Marriott Vacations Worldwide Corporation Announces Increased Quarterly Cash Dividend",
-            "source": "",
-            "date": "Dec-09-26 05:32PM",
-            "url": "/news/432013/marriott-vacations-worldwide-corporation-announces-increased-quarterly-cash-dividend"
-          },
-          {
-            "title": "Marriott Vacations Stock Has Doubled This Year With a New Way to Sell Timeshares",
-            "source": "",
-            "date": "03:03PM",
-            "url": "https://www.barrons.com/articles/marriott-vacations-stock-timeshare-growth-14581c37?mod=bar_FV"
-          }
-        ]
-      },
-      {
-        "ticker": "WWW",
-        "company": "Wolverine World Wide, Inc.",
-        "theme": "Consumer",
-        "layer": "Luxury + Apparel",
-        "layerStatus": "lag",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 71,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (71/100) · Tape 26/50 (Thr +5, CR +13, Grn +8) · Struct 39/50 (RS +14, EMA/Fresh +14, PP/BO +6, Consumer×6 +5) · Group -4 (Layer RS 33 (-2), Ind RS 12 (-2)) · Fund EPS 86 +2 · Alpha +8 (PEAD +6, UDV +2)",
-        "price": 25.26,
-        "chg": 2.10186,
-        "fromOpen": 2.0193861066235774,
-        "thrust": 0.5,
-        "zvr": 1.06,
-        "cr": 94,
-        "rs": 93,
-        "eps": 86,
-        "adr": 4.5,
-        "off52": -6.3,
-        "sma20Pct": 0.8,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 5,
-        "avgDollarVol": 28409771,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 60,
-        "earningsDisplay": "~2/9/2027",
-        "topHeadline": "4 Top Rated Stocks to Watch After a Record Black Friday: ANF, KSS, HAS, WWW",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "/news/428043/4-top-rated-stocks-to-watch-after-a-record-black-friday-anf-kss-has-www",
-        "headlines": [
-          {
-            "title": "4 Top Rated Stocks to Watch After a Record Black Friday: ANF, KSS, HAS, WWW",
-            "source": "",
-            "date": "Nov-30-26 01:06PM",
-            "url": "/news/428043/4-top-rated-stocks-to-watch-after-a-record-black-friday-anf-kss-has-www"
-          }
-        ]
-      },
-      {
-        "ticker": "RGR",
-        "company": "Sturm, Ruger & Company, Inc.",
-        "theme": "Defense",
-        "layer": "Weapons + Munitions",
-        "layerStatus": "emerg",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 70,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (70/100) · Tape 31/50 (Thr +10, CR +13, Grn +8) · Struct 33/50 (RS +14, EMA/Fresh +14, PP/BO +2, Defense×3 +3) · Group +2 (Layer RS 77 (+2)) · Alpha +4 (Overhead -4, PEAD +6, UDV +2)",
-        "price": 53.04,
-        "chg": 4.73934,
-        "fromOpen": 5.405405405405395,
-        "thrust": 1.1,
-        "zvr": 0.91,
-        "cr": 97,
-        "rs": 93,
-        "eps": 30,
-        "adr": 3.9,
-        "off52": -2.7,
-        "sma20Pct": 2.9,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 1,
-        "avgDollarVol": 22048410,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 45,
-        "earningsDisplay": "~1/25/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "U",
-        "company": "Unity Software Inc.",
-        "theme": "Internet",
-        "layer": "Gaming",
-        "layerStatus": "lag",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 69,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (69/100) · Tape 28/50 (Thr +7, CR +13, Grn +8) · Struct 37/50 (RS +14, EMA/Fresh +14, PP/BO +4, Internet×5 +5) · Group -2 (#63/124 (-2)) · Alpha +6 (PEAD +6)",
-        "price": 54.15,
-        "chg": 3.51749,
-        "fromOpen": 2.169811320754711,
-        "thrust": 0.8,
-        "zvr": 1.2,
-        "cr": 94,
-        "rs": 93,
-        "eps": 17,
-        "adr": 5.6,
-        "off52": -0.3,
-        "sma20Pct": 7.7,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 2,
-        "avgDollarVol": 592426359,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": true,
-        "rsl": false,
-        "earningsDays": 53,
-        "earningsDisplay": "~2/2/2027",
-        "topHeadline": "3 Top Ranked Stocks Making New Highs (U, LNG, NUE)",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "/news/431886/3-top-ranked-stocks-making-new-highs-u-lng-nue",
-        "headlines": [
-          {
-            "title": "3 Top Ranked Stocks Making New Highs (U, LNG, NUE)",
-            "source": "",
-            "date": "Dec-09-26 12:26PM",
-            "url": "/news/431886/3-top-ranked-stocks-making-new-highs-u-lng-nue"
-          },
-          {
-            "title": "Bull of the Day: Unity Software (U)",
-            "source": "",
-            "date": "Dec-03-26 03:30AM",
-            "url": "/news/429508/bull-of-the-day-unity-software-u"
-          }
-        ]
-      },
-      {
-        "ticker": "FTDR",
-        "company": "Frontdoor, Inc.",
-        "theme": "Consumer",
-        "layer": "Staples + Personal Care",
-        "layerStatus": "lead",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 68,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (68/100) · Tape 24/50 (Thr +3, CR +13, Grn +8) · Struct 40/50 (RS +14, EMA/Fresh +14, PP/BO +4, Consumer×6 +8) · Group +2 (Layer RS 90 (+4), Ind RS 35 (-2)) · Alpha +2 (PEAD +6, Distrib -4)",
-        "price": 95.68,
-        "chg": 1.62507,
-        "fromOpen": 0.9815303430079192,
-        "thrust": 0.3,
-        "zvr": 0.71,
-        "cr": 94,
-        "rs": 92,
-        "eps": 71,
-        "adr": 3.5,
-        "off52": -7.2,
-        "sma20Pct": 1.7,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 2,
-        "avgDollarVol": 65767179,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 53,
-        "earningsDisplay": "~2/2/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "LOAR",
-        "company": "Loar Holdings Inc.",
-        "theme": "Defense",
-        "layer": "Aerospace Aftermarket",
-        "layerStatus": "lag",
-        "tier": null,
-        "grade": "A",
-        "aPlusScore": 67,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (67/100) · Tape 31/50 (Thr +10, CR +13, Grn +8) · Struct 34/50 (RS +7, EMA/Fresh +14, PP/BO +10, Defense×3 +3) · Alpha +2 (PEAD +6, Distrib -4)",
-        "price": 74.72,
-        "chg": 4.3284,
-        "fromOpen": 2.552841065056266,
-        "thrust": 1.1,
-        "zvr": 1.04,
-        "cr": 96,
-        "rs": 70,
-        "eps": 72,
-        "adr": 4.2,
-        "off52": -9.4,
-        "sma20Pct": 6.6,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 3,
-        "avgDollarVol": 72707493,
-        "breakoutTypes": [
-          "SB4%"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 53,
-        "earningsDisplay": "~2/2/2027",
-        "topHeadline": "Tenax to Sue Air Industries Over Attempt to Stop Merger, Seeks Over $20M in Damages",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "https://finance.yahoo.com/markets/stocks/articles/tenax-sue-air-industries-over-191811019.html",
-        "headlines": [
-          {
-            "title": "Tenax to Sue Air Industries Over Attempt to Stop Merger, Seeks Over $20M in Damages",
-            "source": "",
-            "date": "Dec-02-26 02:18PM",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/tenax-sue-air-industries-over-191811019.html"
-          }
-        ]
-      },
-      {
-        "ticker": "PCOR",
-        "company": "Procore Technologies, Inc.",
-        "theme": "Software",
-        "layer": "Vertical SaaS",
-        "layerStatus": "lead",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 66,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (66/100) · Tape 16/50 (Thr +1, CR +7, Grn +8) · Struct 40/50 (RS +14, EMA/Fresh +14, PP/BO +6, Software×4 +6) · Group +4 (Layer RS 93 (+4)) · Alpha +6 (PEAD +6)",
-        "price": 79.59,
-        "chg": 0.37836,
-        "fromOpen": 0.5749668288367982,
-        "thrust": 0.1,
-        "zvr": 0.75,
-        "cr": 66,
-        "rs": 92,
-        "eps": 43,
-        "adr": 3.8,
-        "off52": -4.1,
-        "sma20Pct": 3.4,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 4,
-        "avgDollarVol": 240124133,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 47,
-        "earningsDisplay": "~1/27/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "HPQ",
-        "company": "HP Inc.",
-        "theme": "AI Infra",
-        "layer": "Compute Hardware",
-        "layerStatus": "lead",
-        "tier": null,
-        "grade": "A",
-        "aPlusScore": 66,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (66/100) · Tape 23/50 (Thr +1, CR +14, Grn +8) · Struct 32/50 (RS +10, EMA/Fresh +14, PP/BO +2, AI Infra×3 +6) · Group +5 (Layer RS 89 (+4), Ind RS 73 (+1)) · Alpha +6 (PEAD +6)",
-        "price": 31.11,
-        "chg": 0.74482,
-        "fromOpen": 2.504118616144968,
-        "thrust": 0.1,
-        "zvr": 0.62,
-        "cr": 99,
-        "rs": 81,
-        "eps": 38,
-        "adr": 4.3,
-        "off52": -14.1,
-        "sma20Pct": 4.2,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 1,
-        "avgDollarVol": 424901322,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 73,
-        "earningsDisplay": "~2/22/2027",
-        "topHeadline": "HP Reinvents the Partner Experience with Agentic AI",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "/news/431898/hp-reinvents-the-partner-experience-with-agentic-ai",
-        "headlines": [
-          {
-            "title": "HP Reinvents the Partner Experience with Agentic AI",
-            "source": "",
-            "date": "Dec-09-26 03:30PM",
-            "url": "/news/431898/hp-reinvents-the-partner-experience-with-agentic-ai"
-          },
-          {
-            "title": "HP Amplify: HP Puts AI to Work Across the Intelligent Workplace",
-            "source": "",
-            "date": "03:30PM",
-            "url": "/news/431899/hp-amplify-hp-puts-ai-to-work-across-the-intelligent-workplace"
-          }
-        ]
-      },
-      {
-        "ticker": "RAL",
-        "company": "Ralliant Corp",
-        "theme": "Defense",
-        "layer": "Aerospace & Defense",
-        "layerStatus": "lag",
-        "tier": null,
-        "grade": "A",
-        "aPlusScore": 65,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (65/100) · Tape 27/50 (Thr +5, CR +14, Grn +8) · Struct 32/50 (RS +11, EMA/Fresh +14, PP/BO +4, Defense×3 +3) · Group +0 (Layer RS 82 (+2), #27/52 (-2)) · Alpha +6 (PEAD +6)",
-        "price": 74.11,
-        "chg": 1.96753,
-        "fromOpen": 2.9305555555555474,
-        "thrust": 0.5,
-        "zvr": 1.01,
-        "cr": 100,
-        "rs": 85,
-        "eps": 23,
-        "adr": 4.2,
-        "off52": -4,
-        "sma20Pct": 6.7,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 2,
-        "avgDollarVol": 109329444,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 46,
-        "earningsDisplay": "~1/26/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "GCT",
-        "company": "GigaCloud Technology Inc.",
-        "theme": "Software",
-        "layer": "Infrastructure Software",
-        "layerStatus": "lag",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 65,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (65/100) · Tape 22/50 (Thr +1, CR +13, Grn +8) · Struct 36/50 (RS +15, EMA/Fresh +14, PP/BO +4, Software×4 +3) · Group +3 (Ind RS 82 (+3)) · Alpha +4 (Overhead -4, PEAD +6, UDV +2)",
-        "price": 70.95,
-        "chg": 0.62402,
-        "fromOpen": 0.08463817181549871,
-        "thrust": 0.1,
-        "zvr": 0.78,
-        "cr": 96,
-        "rs": 97,
-        "eps": 75,
-        "adr": 5.8,
-        "off52": -3,
-        "sma20Pct": 7.4,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 2,
-        "avgDollarVol": 46521629,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 53,
-        "earningsDisplay": "~2/2/2027",
-        "topHeadline": "GigaCloud Technology Jumps From Key Level After Earnings Beat",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "https://www.investors.com/stock-lists/sector-leaders/gigacloud-stock-gct-technology-earnings-markets-investing?mod=IBD_FV",
-        "headlines": [
-          {
-            "title": "GigaCloud Technology Jumps From Key Level After Earnings Beat",
-            "source": "",
-            "date": "Nov-27-26 01:30PM",
-            "url": "https://www.investors.com/stock-lists/sector-leaders/gigacloud-stock-gct-technology-earnings-markets-investing?mod=IBD_FV"
-          },
-          {
-            "title": "GigaCloud Technology Inc to Participate in Two Investor Conferences in December",
-            "source": "",
-            "date": "01:05PM",
-            "url": "/news/427627/gigacloud-technology-inc-to-participate-in-two-investor-conferences-in-december"
-          }
-        ]
-      },
-      {
-        "ticker": "WEN",
-        "company": "The Wendy's Company",
-        "theme": "Consumer",
-        "layer": "Restaurants + QSR",
-        "layerStatus": "weak",
-        "tier": null,
-        "grade": "B",
-        "aPlusScore": 63,
-        "gradeTone": "amber",
-        "aPlusTip": "B (63/100) · Tape 24/50 (Thr +2, CR +14, Grn +8) · Struct 31/50 (RS +12, EMA/Fresh +14, PP/BO +0, Consumer×6 +5) · Group +3 (Layer RS 85 (+4), Ind RS 79 (+1), #18/30 (-2)) · Fund 2Q EPS Decel -3 · Alpha +8 (PEAD +6, UDV +2)",
-        "price": 9.37,
-        "chg": 0.96983,
-        "fromOpen": 0.969827586206895,
-        "thrust": 0.2,
-        "zvr": 0.68,
-        "cr": 98,
-        "rs": 88,
-        "eps": 27,
-        "adr": 3.9,
-        "off52": -5.3,
-        "sma20Pct": 5.4,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 62717982,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 54,
-        "earningsDisplay": "~2/3/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "ULCC",
-        "company": "Frontier Group Holdings, Inc.",
-        "theme": "Transport",
-        "layer": "Airlines",
-        "layerStatus": "lag",
-        "tier": "lead",
-        "grade": "B",
-        "aPlusScore": 62,
-        "gradeTone": "amber",
-        "aPlusTip": "B (62/100) · Tape 32/50 (Thr +11, CR +13, Grn +8) · Struct 28/50 (RS +14, EMA/Fresh +14, PP/BO +0, Theme +0) · Alpha +2 (PEAD +6, Distrib -4)",
-        "price": 8.4,
-        "chg": 8.3871,
-        "fromOpen": 7.074569789674956,
-        "thrust": 1.2,
-        "zvr": 0.89,
-        "cr": 94,
-        "rs": 93,
-        "eps": 12,
-        "adr": 6.3,
-        "off52": -4.8,
-        "sma20Pct": 3.9,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 31451984,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 45,
-        "earningsDisplay": "~1/25/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "PI",
-        "company": "Impinj, Inc.",
-        "theme": "Telecom",
-        "layer": "Comm Equipment",
-        "layerStatus": "lag",
-        "tier": null,
-        "grade": "B",
-        "aPlusScore": 58,
-        "gradeTone": "amber",
-        "aPlusTip": "B (58/100) · Tape 24/50 (Thr +3, CR +13, Grn +8) · Struct 26/50 (RS +12, EMA/Fresh +14, PP/BO +0, Theme +0) · Alpha +8 (PEAD +6, UDV +2)",
-        "price": 189.01,
-        "chg": 3.72626,
-        "fromOpen": 4.62194176906896,
-        "thrust": 0.3,
-        "zvr": 0.57,
-        "cr": 97,
-        "rs": 87,
-        "eps": 19,
-        "adr": 6.3,
-        "off52": -12.2,
-        "sma20Pct": 11.1,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 77181587,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 45,
-        "earningsDisplay": "~1/25/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "VIK",
-        "company": "Viking Holdings Ltd",
-        "theme": "Consumer",
-        "layer": "Travel + Leisure",
-        "layerStatus": "weak",
-        "tier": "lead",
-        "grade": "B",
-        "aPlusScore": 54,
-        "gradeTone": "amber",
-        "aPlusTip": "B (54/100) · Tape 17/50 (Thr +4, CR +5, Grn +8) · Struct 36/50 (RS +13, EMA/Fresh +14, PP/BO +4, Consumer×6 +5) · Group +6 (Ind RS 84 (+3), #2/12 (+3)) · Fund 2Q EPS Decel -3 · Alpha -2 (Overhead -4, UDV +2)",
-        "price": 103.11,
-        "chg": 1.98813,
-        "fromOpen": 1.7666798262929495,
-        "thrust": 0.4,
-        "zvr": 0.71,
-        "cr": 59,
-        "rs": 91,
-        "eps": 67,
-        "adr": 3.7,
-        "off52": -6.3,
-        "sma20Pct": 5.6,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 2,
-        "avgDollarVol": 418198077,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 66,
-        "earningsDisplay": "~2/15/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "SKY",
-        "company": "Champion Homes, Inc.",
-        "theme": "Infra Build",
-        "layer": "Homebuilders",
-        "layerStatus": "lag",
-        "tier": null,
-        "grade": "B",
-        "aPlusScore": 53,
-        "gradeTone": "amber",
-        "aPlusTip": "B (53/100) · Tape 31/50 (Thr +10, CR +13, Grn +8) · Struct 31/50 (RS +10, EMA/Fresh +14, PP/BO +4, Infra Build×4 +3) · Group -4 (Layer RS 29 (-2), Ind RS 22 (-2)) · Fund 2Q EPS Decel -3 · Alpha -2 (Overhead -4, PEAD +6, Distrib -4)",
-        "price": 98.73,
-        "chg": 3.87165,
-        "fromOpen": 3.09073822700221,
-        "thrust": 1.1,
-        "zvr": 0.99,
-        "cr": 96,
-        "rs": 82,
-        "eps": 37,
-        "adr": 3.5,
-        "off52": -1.3,
-        "sma20Pct": 3.9,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 2,
-        "avgDollarVol": 61884953,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 52,
-        "earningsDisplay": "~2/1/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "ENR",
-        "company": "Energizer Holdings, Inc.",
-        "theme": "Infra Build",
-        "layer": "Electrical + Fire/Safety",
-        "layerStatus": "lag",
-        "tier": "lead",
-        "grade": "B",
-        "aPlusScore": 52,
-        "gradeTone": "amber",
-        "aPlusTip": "B (52/100) · Tape 21/50 (Thr +1, CR +12, Grn +8) · Struct 37/50 (RS +14, EMA/Fresh +14, PP/BO +6, Infra Build×4 +3) · Group -6 (Layer RS 26 (-2), Ind RS 9 (-2), Wash-Over -2)",
-        "price": 27.15,
-        "chg": 0.66741,
-        "fromOpen": 0.48112509252404845,
-        "thrust": 0.1,
-        "zvr": 0.8,
-        "cr": 89,
-        "rs": 92,
-        "eps": 41,
-        "adr": 4.3,
-        "off52": -7.2,
-        "sma20Pct": 0.2,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 3,
-        "avgDollarVol": 30259435,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 51,
-        "earningsDisplay": "~1/31/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "GRND",
-        "company": "Grindr Inc.",
-        "theme": "Software",
-        "layer": "Application Software",
-        "layerStatus": "lag",
-        "tier": null,
-        "grade": "B",
-        "aPlusScore": 51,
-        "gradeTone": "amber",
-        "aPlusTip": "B (51/100) · Tape 24/50 (Thr +5, CR +11, Grn +8) · Struct 29/50 (RS +12, EMA/Fresh +14, PP/BO +0, Software×4 +3) · Alpha -2 (Overhead -4, UDV +2)",
-        "price": 15.88,
-        "chg": 3.58774,
-        "fromOpen": 2.9163966299416755,
-        "thrust": 0.5,
-        "zvr": 0.7,
-        "cr": 88,
-        "rs": 87,
-        "eps": 26,
-        "adr": 5.1,
-        "off52": -14.2,
-        "sma20Pct": 9.4,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 31724334,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 54,
-        "earningsDisplay": "~2/3/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "ANET",
-        "company": "Arista Networks, Inc.",
-        "theme": "AI Infra",
-        "layer": "Networking + Components",
-        "layerStatus": "brk",
-        "tier": null,
-        "grade": "B",
-        "aPlusScore": 51,
-        "gradeTone": "amber",
-        "aPlusTip": "B (51/100) · Tape 17/50 (Thr +1, CR +8, Grn +8) · Struct 29/50 (RS +12, EMA/Fresh +14, PP/BO +0, AI Infra×3 +3) · Group -1 (Layer RS 38 (-2), Ind RS 73 (+1)) · Alpha +6 (PEAD +6)",
-        "price": 195,
-        "chg": 0.71274,
-        "fromOpen": 1.3618879301382725,
-        "thrust": 0.1,
-        "zvr": 0.64,
-        "cr": 74,
-        "rs": 86,
-        "eps": 73,
-        "adr": 5.6,
-        "off52": -10.3,
-        "sma20Pct": 3.6,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 1482365820,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": true,
-        "rsl": false,
-        "earningsDays": 51,
-        "earningsDisplay": "~1/31/2027",
-        "topHeadline": "AMAT, ANET, EQIX Stocks Make TD Cowens 2027 Best Ideas List On AI Infrastructure Bets",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "https://finance.yahoo.com/markets/stocks/articles/amat-anet-eqix-stocks-td-160145195.html",
-        "headlines": [
-          {
-            "title": "AMAT, ANET, EQIX Stocks Make TD Cowens 2027 Best Ideas List On AI Infrastructure Bets",
-            "source": "",
-            "date": "Dec-08-26 11:01AM",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/amat-anet-eqix-stocks-td-160145195.html"
-          },
-          {
-            "title": "Here is what needs to happen before the AI trade rebounds, according to strategist",
-            "source": "",
-            "date": "04:42AM",
-            "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-tech-selloff-nvidia-federal-reserve-interest-rates/card/here-is-what-needs-to-happen-before-the-ai-trade-rebounds-according-to-strategist-iPhtoHOfJF2DnfMOtL9d?mod=mw_FV"
-          }
-        ]
-      },
-      {
-        "ticker": "INGM",
-        "company": "Ingram Micro Holding Corporation",
-        "theme": "Software",
-        "layer": "IT Services",
-        "layerStatus": "weak",
-        "tier": null,
-        "grade": "C",
-        "aPlusScore": 49,
-        "gradeTone": "muted",
-        "aPlusTip": "C (49/100) · Tape 24/50 (Thr +3, CR +13, Grn +8) · Struct 18/50 (RS +7, EMA/Fresh +6, PP/BO +2, Software×4 +3) · Group +3 (Layer RS 79 (+2), Ind RS 75 (+1)) · Fund EPS 86 +2 · Alpha +2 (PEAD +6, Distrib -4)",
-        "price": 27.52,
-        "chg": 2.0393,
-        "fromOpen": 1.9448045934432168,
-        "thrust": 0.3,
-        "zvr": 0.71,
-        "cr": 94,
-        "rs": 72,
-        "eps": 86,
-        "adr": 4.2,
-        "off52": -13.2,
-        "sma20Pct": 0.8,
-        "isFresh": true,
-        "emaStack": false,
-        "ppCount": 1,
-        "avgDollarVol": 82037892,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 46,
-        "earningsDisplay": "~1/26/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      }
-    ],
-    "allGradedCount": 76,
-    "themeClusters": [
-      {
-        "theme": "Internet",
-        "count": 6,
-        "aPlusCount": 1,
-        "aCount": 2,
-        "aPlusACount": 3,
-        "pctGreen": 83,
-        "avgChg": 4.03,
-        "avgZvr": 1.51,
-        "avgRs": 89,
-        "avgScore": 57,
-        "breakoutCount": 2,
-        "pp2Count": 5,
-        "emaStackCount": 5,
-        "rotationStatus": "lead",
-        "rankNow": 96,
-        "rankDelta1w": null,
-        "subLayers": [
-          {
-            "name": "Gaming",
-            "count": 2
-          },
-          {
-            "name": "Adtech",
-            "count": 1
-          },
-          {
-            "name": "E-Commerce",
-            "count": 1
-          }
-        ],
-        "driverTags": [
-          "capital return / buybacks"
-        ],
-        "catalysts": [
-          {
-            "ticker": "AMC",
-            "title": "AMC CEO Threatens Legal Action Against Robinhood And 16 Other Exchanges Over Unauthorized Meme Coin",
-            "source": "",
-            "date": "Dec-07-26 02:53AM",
-            "url": "https://finance.yahoo.com/markets/crypto/articles/amc-ceo-threatens-legal-action-075346084.html"
-          },
-          {
-            "ticker": "AMC",
-            "title": "Fight over tokenized stocks heats up as AMC asks SEC to require opt-in process",
-            "source": "",
-            "date": "Dec-02-26 12:20PM",
-            "url": "https://finance.yahoo.com/markets/crypto/articles/fight-over-tokenized-stocks-heats-172012490.html"
-          },
-          {
-            "ticker": "VAC",
-            "title": "Marriott Vacations Worldwide Corporation Announces Increased Quarterly Cash Dividend",
-            "source": "",
-            "date": "Dec-09-26 05:32PM",
-            "url": "/news/432013/marriott-vacations-worldwide-corporation-announces-increased-quarterly-cash-dividend"
-          }
-        ],
-        "why": "Concentrated in Gaming (2) & Adtech (1) · Leading rotation (rank 96) · 2 breakouts, avg +4.0%, 1.5× vol, 5 w/ multi-day PP accumulation · News drivers: capital return / buybacks.",
-        "aiWhy": null,
-        "topTickers": [
-          {
-            "ticker": "AMC",
-            "grade": "A+",
-            "aPlusScore": 91,
-            "chg": 8.51064,
-            "zvr": 1.47,
-            "rs": 95,
-            "isBreakout": true
-          },
-          {
-            "ticker": "VAC",
-            "grade": "A",
-            "aPlusScore": 73,
-            "chg": 10.50462,
-            "zvr": 3.14,
-            "rs": 95,
-            "isBreakout": true
-          },
-          {
-            "ticker": "U",
-            "grade": "A",
-            "aPlusScore": 69,
-            "chg": 3.51749,
-            "zvr": 1.2,
-            "rs": 93,
-            "isBreakout": false
-          },
-          {
-            "ticker": "TTWO",
-            "grade": "C",
-            "aPlusScore": 46,
-            "chg": 1.37835,
-            "zvr": 0.72,
-            "rs": 77,
-            "isBreakout": false
-          },
-          {
-            "ticker": "SHOP",
-            "grade": "C",
-            "aPlusScore": 38,
-            "chg": 2.1412,
-            "zvr": 1.11,
-            "rs": 80,
-            "isBreakout": false
-          }
-        ]
-      },
-      {
-        "theme": "Defense",
-        "count": 4,
-        "aPlusCount": 0,
-        "aCount": 3,
-        "aPlusACount": 3,
-        "pctGreen": 75,
-        "avgChg": 2.09,
-        "avgZvr": 0.93,
-        "avgRs": 85,
-        "avgScore": 57,
-        "breakoutCount": 1,
-        "pp2Count": 3,
-        "emaStackCount": 4,
-        "rotationStatus": "lead",
-        "rankNow": 96,
-        "rankDelta1w": null,
-        "subLayers": [
-          {
-            "name": "Aerospace & Defense",
-            "count": 1
-          },
-          {
-            "name": "Aerospace Aftermarket",
-            "count": 1
-          },
-          {
-            "name": "Autonomous + AI Defense",
-            "count": 1
-          }
-        ],
-        "driverTags": [
-          "M&A / deal activity"
-        ],
-        "catalysts": [
-          {
-            "ticker": "LOAR",
-            "title": "Tenax to Sue Air Industries Over Attempt to Stop Merger, Seeks Over $20M in Damages",
-            "source": "",
-            "date": "Dec-02-26 02:18PM",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/tenax-sue-air-industries-over-191811019.html"
-          }
-        ],
-        "why": "Concentrated in Aerospace & Defense (1) & Aerospace Aftermarket (1) · Leading rotation (rank 96) · 1 breakout, avg +2.1%, 3 w/ multi-day PP accumulation · News drivers: M&A / deal activity.",
-        "aiWhy": null,
-        "topTickers": [
-          {
-            "ticker": "RGR",
-            "grade": "A",
-            "aPlusScore": 70,
-            "chg": 4.73934,
-            "zvr": 0.91,
-            "rs": 93,
-            "isBreakout": false
-          },
-          {
-            "ticker": "LOAR",
-            "grade": "A",
-            "aPlusScore": 67,
-            "chg": 4.3284,
-            "zvr": 1.04,
-            "rs": 70,
-            "isBreakout": true
-          },
-          {
-            "ticker": "RAL",
-            "grade": "A",
-            "aPlusScore": 65,
-            "chg": 1.96753,
-            "zvr": 1.01,
-            "rs": 85,
-            "isBreakout": false
-          },
-          {
-            "ticker": "SAIC",
-            "grade": "C",
-            "aPlusScore": 24,
-            "chg": -2.67585,
-            "zvr": 0.75,
-            "rs": 93,
-            "isBreakout": false
-          }
-        ]
-      },
-      {
-        "theme": "Consumer",
-        "count": 18,
-        "aPlusCount": 0,
-        "aCount": 2,
-        "aPlusACount": 2,
-        "pctGreen": 33,
-        "avgChg": -0.67,
-        "avgZvr": 0.83,
-        "avgRs": 91,
-        "avgScore": 34,
-        "breakoutCount": 0,
-        "pp2Count": 14,
-        "emaStackCount": 17,
-        "rotationStatus": "lead",
-        "rankNow": 90,
-        "rankDelta1w": null,
-        "subLayers": [
-          {
-            "name": "Luxury + Apparel",
-            "count": 4
-          },
-          {
-            "name": "Staples + Personal Care",
-            "count": 4
-          },
-          {
-            "name": "Retail",
-            "count": 3
-          }
-        ],
-        "driverTags": [],
-        "catalysts": [
-          {
-            "ticker": "WWW",
-            "title": "4 Top Rated Stocks to Watch After a Record Black Friday: ANF, KSS, HAS, WWW",
-            "source": "",
-            "date": "Nov-30-26 01:06PM",
-            "url": "/news/428043/4-top-rated-stocks-to-watch-after-a-record-black-friday-anf-kss-has-www"
-          }
-        ],
-        "why": "Concentrated in Luxury + Apparel (4) & Staples + Personal Care (4) · Leading rotation (rank 90) · avg -0.7%, 14 w/ multi-day PP accumulation.",
-        "aiWhy": null,
-        "topTickers": [
-          {
-            "ticker": "WWW",
-            "grade": "A",
-            "aPlusScore": 71,
-            "chg": 2.10186,
-            "zvr": 1.06,
-            "rs": 93,
-            "isBreakout": false
-          },
-          {
-            "ticker": "FTDR",
-            "grade": "A",
-            "aPlusScore": 68,
-            "chg": 1.62507,
-            "zvr": 0.71,
-            "rs": 92,
-            "isBreakout": false
-          },
-          {
-            "ticker": "WEN",
-            "grade": "B",
-            "aPlusScore": 63,
-            "chg": 0.96983,
-            "zvr": 0.68,
-            "rs": 88,
-            "isBreakout": false
-          },
-          {
-            "ticker": "VIK",
-            "grade": "B",
-            "aPlusScore": 54,
-            "chg": 1.98813,
-            "zvr": 0.71,
-            "rs": 91,
-            "isBreakout": false
-          },
-          {
-            "ticker": "SBH",
-            "grade": "C",
-            "aPlusScore": 49,
-            "chg": 0.21858,
-            "zvr": 0.98,
-            "rs": 79,
-            "isBreakout": false
-          }
-        ]
-      },
-      {
-        "theme": "Software",
-        "count": 24,
-        "aPlusCount": 0,
-        "aCount": 2,
-        "aPlusACount": 2,
-        "pctGreen": 17,
-        "avgChg": -2.29,
-        "avgZvr": 0.91,
-        "avgRs": 90,
-        "avgScore": 25,
-        "breakoutCount": 0,
-        "pp2Count": 10,
-        "emaStackCount": 21,
-        "rotationStatus": "lead",
-        "rankNow": 95,
-        "rankDelta1w": null,
-        "subLayers": [
-          {
-            "name": "IT Services",
-            "count": 5
-          },
-          {
-            "name": "Application Software",
-            "count": 4
-          },
-          {
-            "name": "Infrastructure Software",
-            "count": 4
-          }
-        ],
-        "driverTags": [
-          "earnings beats"
-        ],
-        "catalysts": [
-          {
-            "ticker": "GCT",
-            "title": "GigaCloud Technology Jumps From Key Level After Earnings Beat",
-            "source": "",
-            "date": "Nov-27-26 01:30PM",
-            "url": "https://www.investors.com/stock-lists/sector-leaders/gigacloud-stock-gct-technology-earnings-markets-investing?mod=IBD_FV"
-          },
-          {
-            "ticker": "GCT",
-            "title": "GigaCloud Technology Inc to Participate in Two Investor Conferences in December",
-            "source": "",
-            "date": "01:05PM",
-            "url": "/news/427627/gigacloud-technology-inc-to-participate-in-two-investor-conferences-in-december"
-          }
-        ],
-        "why": "Concentrated in IT Services (5) & Application Software (4) · Leading rotation (rank 95) · avg -2.3%, 10 w/ multi-day PP accumulation · News drivers: earnings beats.",
-        "aiWhy": null,
-        "topTickers": [
-          {
-            "ticker": "PCOR",
-            "grade": "A",
-            "aPlusScore": 66,
-            "chg": 0.37836,
-            "zvr": 0.75,
-            "rs": 92,
-            "isBreakout": false
-          },
-          {
-            "ticker": "GCT",
-            "grade": "A",
-            "aPlusScore": 65,
-            "chg": 0.62402,
-            "zvr": 0.78,
-            "rs": 97,
-            "isBreakout": false
-          },
-          {
-            "ticker": "GRND",
-            "grade": "B",
-            "aPlusScore": 51,
-            "chg": 3.58774,
-            "zvr": 0.7,
-            "rs": 87,
-            "isBreakout": false
-          },
-          {
-            "ticker": "INGM",
-            "grade": "C",
-            "aPlusScore": 49,
-            "chg": 2.0393,
-            "zvr": 0.71,
-            "rs": 72,
-            "isBreakout": false
-          },
-          {
-            "ticker": "BOX",
-            "grade": "C",
-            "aPlusScore": 27,
-            "chg": -2.80843,
-            "zvr": 0.55,
-            "rs": 95,
-            "isBreakout": false
-          }
-        ]
-      },
-      {
-        "theme": "AI Infra",
-        "count": 4,
-        "aPlusCount": 0,
-        "aCount": 1,
-        "aPlusACount": 1,
-        "pctGreen": 75,
-        "avgChg": 0.46,
-        "avgZvr": 0.66,
-        "avgRs": 75,
-        "avgScore": 40,
-        "breakoutCount": 0,
-        "pp2Count": 0,
-        "emaStackCount": 3,
-        "rotationStatus": "lead",
-        "rankNow": 89,
-        "rankDelta1w": null,
-        "subLayers": [
-          {
-            "name": "Networking + Components",
-            "count": 3
-          },
-          {
-            "name": "Compute Hardware",
-            "count": 1
-          }
-        ],
-        "driverTags": [
-          "AI / cloud / security demand"
-        ],
-        "catalysts": [
-          {
-            "ticker": "HPQ",
-            "title": "HP Reinvents the Partner Experience with Agentic AI",
-            "source": "",
-            "date": "Dec-09-26 03:30PM",
-            "url": "/news/431898/hp-reinvents-the-partner-experience-with-agentic-ai"
-          },
-          {
-            "ticker": "HPQ",
-            "title": "HP Amplify: HP Puts AI to Work Across the Intelligent Workplace",
-            "source": "",
-            "date": "03:30PM",
-            "url": "/news/431899/hp-amplify-hp-puts-ai-to-work-across-the-intelligent-workplace"
-          },
-          {
-            "ticker": "ANET",
-            "title": "AMAT, ANET, EQIX Stocks Make TD Cowens 2027 Best Ideas List On AI Infrastructure Bets",
-            "source": "",
-            "date": "Dec-08-26 11:01AM",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/amat-anet-eqix-stocks-td-160145195.html"
-          }
-        ],
-        "why": "Concentrated in Networking + Components (3) & Compute Hardware (1) · Leading rotation (rank 89) · avg +0.5%, 3/4 EMA-stacked · News drivers: AI / cloud / security demand.",
-        "aiWhy": null,
-        "topTickers": [
-          {
-            "ticker": "HPQ",
-            "grade": "A",
-            "aPlusScore": 66,
-            "chg": 0.74482,
-            "zvr": 0.62,
-            "rs": 81,
-            "isBreakout": false
-          },
-          {
-            "ticker": "ANET",
-            "grade": "B",
-            "aPlusScore": 51,
-            "chg": 0.71274,
-            "zvr": 0.64,
-            "rs": 86,
-            "isBreakout": false
-          },
-          {
-            "ticker": "APH",
-            "grade": "C",
-            "aPlusScore": 32,
-            "chg": 0.48083,
-            "zvr": 0.75,
-            "rs": 56,
-            "isBreakout": false
-          },
-          {
-            "ticker": "BMI",
-            "grade": "C",
-            "aPlusScore": 12,
-            "chg": -0.11577,
-            "zvr": 0.64,
-            "rs": 78,
-            "isBreakout": false
-          }
-        ]
-      },
-      {
-        "theme": "Telecom",
-        "count": 2,
-        "aPlusCount": 0,
-        "aCount": 0,
-        "aPlusACount": 0,
-        "pctGreen": 50,
-        "avgChg": -0.6,
-        "avgZvr": 0.93,
-        "avgRs": 89,
-        "avgScore": 38,
-        "breakoutCount": 0,
-        "pp2Count": 0,
-        "emaStackCount": 2,
-        "rotationStatus": "lag",
-        "rankNow": 51,
-        "rankDelta1w": null,
-        "subLayers": [
-          {
-            "name": "Comm Equipment",
-            "count": 2
-          }
-        ],
-        "driverTags": [],
-        "catalysts": [],
-        "why": "Concentrated in Comm Equipment (2) · avg -0.6%, 2/2 EMA-stacked.",
-        "aiWhy": null,
-        "topTickers": [
-          {
-            "ticker": "PI",
-            "grade": "B",
-            "aPlusScore": 58,
-            "chg": 3.72626,
-            "zvr": 0.57,
-            "rs": 87,
-            "isBreakout": false
-          },
-          {
-            "ticker": "EXTR",
-            "grade": "C",
-            "aPlusScore": 18,
-            "chg": -4.93625,
-            "zvr": 1.29,
-            "rs": 91,
-            "isBreakout": false
-          }
-        ]
-      },
-      {
-        "theme": "Infra Build",
-        "count": 5,
-        "aPlusCount": 0,
-        "aCount": 0,
-        "aPlusACount": 0,
-        "pctGreen": 80,
-        "avgChg": 1.26,
-        "avgZvr": 1.1,
-        "avgRs": 83,
-        "avgScore": 36,
-        "breakoutCount": 0,
-        "pp2Count": 2,
-        "emaStackCount": 5,
-        "rotationStatus": "lag",
-        "rankNow": 72,
-        "rankDelta1w": null,
-        "subLayers": [
-          {
-            "name": "E&C / Heavy Civil",
-            "count": 2
-          },
-          {
-            "name": "Construction",
-            "count": 1
-          },
-          {
-            "name": "Electrical + Fire/Safety",
-            "count": 1
-          }
-        ],
-        "driverTags": [],
-        "catalysts": [],
-        "why": "Concentrated in E&C / Heavy Civil (2) & Construction (1) · avg +1.3%, 2 w/ multi-day PP accumulation.",
-        "aiWhy": null,
-        "topTickers": [
-          {
-            "ticker": "SKY",
-            "grade": "B",
-            "aPlusScore": 53,
-            "chg": 3.87165,
-            "zvr": 0.99,
-            "rs": 82,
-            "isBreakout": false
-          },
-          {
-            "ticker": "ENR",
-            "grade": "B",
-            "aPlusScore": 52,
-            "chg": 0.66741,
-            "zvr": 0.8,
-            "rs": 92,
-            "isBreakout": false
-          },
-          {
-            "ticker": "TPC",
-            "grade": "C",
-            "aPlusScore": 48,
-            "chg": 1.12587,
-            "zvr": 1.02,
-            "rs": 90,
-            "isBreakout": false
-          },
-          {
-            "ticker": "FLR",
-            "grade": "C",
-            "aPlusScore": 15,
-            "chg": 0.7295,
-            "zvr": 1.04,
-            "rs": 67,
-            "isBreakout": false
-          },
-          {
-            "ticker": "TREX",
-            "grade": "C",
-            "aPlusScore": 14,
-            "chg": -0.07478033,
-            "zvr": 1.64,
-            "rs": 85,
-            "isBreakout": false
-          }
-        ]
-      },
-      {
-        "theme": "Fintech",
-        "count": 4,
-        "aPlusCount": 0,
-        "aCount": 0,
-        "aPlusACount": 0,
-        "pctGreen": 25,
-        "avgChg": -0.48,
-        "avgZvr": 0.64,
-        "avgRs": 79,
-        "avgScore": 24,
-        "breakoutCount": 0,
-        "pp2Count": 3,
-        "emaStackCount": 2,
-        "rotationStatus": "lead",
-        "rankNow": 88,
-        "rankDelta1w": null,
-        "subLayers": [
-          {
-            "name": "Payments",
-            "count": 4
-          }
-        ],
-        "driverTags": [],
-        "catalysts": [],
-        "why": "Concentrated in Payments (4) · Leading rotation (rank 88) · avg -0.5%, 3 w/ multi-day PP accumulation.",
-        "aiWhy": null,
-        "topTickers": [
-          {
-            "ticker": "TOST",
-            "grade": "C",
-            "aPlusScore": 48,
-            "chg": 0.97842,
-            "zvr": 0.7,
-            "rs": 78,
-            "isBreakout": false
-          },
-          {
-            "ticker": "FLYW",
-            "grade": "C",
-            "aPlusScore": 23,
-            "chg": -1.5625,
-            "zvr": 0.45,
-            "rs": 94,
-            "isBreakout": false
-          },
-          {
-            "ticker": "XYZ",
-            "grade": "C",
-            "aPlusScore": 13,
-            "chg": -0.4111,
-            "zvr": 0.59,
-            "rs": 64,
-            "isBreakout": false
-          },
-          {
-            "ticker": "GPN",
-            "grade": "C",
-            "aPlusScore": 11,
-            "chg": -0.92186,
-            "zvr": 0.84,
-            "rs": 79,
-            "isBreakout": false
-          }
-        ]
-      }
-    ],
-    "unexcludedThemes": [
-      "Shipping"
-    ],
-    "newsTargets": [
-      "AMC",
-      "VAC",
-      "WWW",
-      "RGR",
-      "U",
-      "FTDR",
-      "LOAR",
-      "PCOR",
-      "GCT",
-      "HPQ",
-      "ANET",
-      "PI",
-      "EXTR"
-    ]
-  },
+  "goToAnalysis": null,
   "presetScreens": {
     "pullback": {
       "id": "pullback",
@@ -2583,7 +1017,7 @@
           "tags": [
             "8W"
           ],
-          "topHeadline": null
+          "topHeadline": "Appian to Present in Upcoming Investor Conferences"
         },
         {
           "ticker": "ZETA",
@@ -2617,7 +1051,7 @@
             "8W",
             "PP2"
           ],
-          "topHeadline": null
+          "topHeadline": "Zeta Global Completes Acquisition of Tealium"
         },
         {
           "ticker": "STGW",
@@ -2650,7 +1084,7 @@
             "8W",
             "PP2"
           ],
-          "topHeadline": null
+          "topHeadline": "Stagwell (STGW) Acquires Envy Create, Expanding Its Experiential Marketing Capabilities"
         },
         {
           "ticker": "WWW",
@@ -2855,7 +1289,7 @@
           "is2dt": false,
           "is8w": false,
           "tags": [],
-          "topHeadline": null
+          "topHeadline": "Lands End Growth Initiatives Gain Traction; Focus Shifts to Margin Recovery  Quarterly Report"
         },
         {
           "ticker": "WWW",
@@ -3083,7 +1517,7 @@
           "tags": [
             "PP2"
           ],
-          "topHeadline": "GigaCloud Technology Jumps From Key Level After Earnings Beat"
+          "topHeadline": null
         }
       ]
     },
@@ -3161,7 +1595,7 @@
             "8W",
             "PP2"
           ],
-          "topHeadline": null
+          "topHeadline": "Zeta Global Completes Acquisition of Tealium"
         },
         {
           "ticker": "ELF",
@@ -3193,7 +1627,7 @@
           "tags": [
             "2DT"
           ],
-          "topHeadline": null
+          "topHeadline": "e.l.f. Cosmetics Partnership with Wonder Women of Wrestling Foundation Brings Varsity Girls Tournament to Biggest Arena Yet"
         },
         {
           "ticker": "GEO",
@@ -3376,126 +1810,36 @@
   "bestSetups": {
     "tier1": [
       {
-        "ticker": "VAC",
-        "company": "Marriott Vacations Worldwide Corporation",
-        "theme": "Internet",
-        "layer": "Sports Betting",
-        "layerStatus": "lag",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 73,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (73/100) · Tape 47/50 (Thr +28, CR +11, Grn +8) · Struct 44/50 (RS +15, EMA/Fresh +14, PP/BO +10, Internet×5 +5) · Group -4 (Layer RS 19 (-2), Ind RS 15 (-2)) · Alpha -4 (Overhead -4) · Extended -10",
-        "price": 120.66,
-        "chg": 10.50462,
-        "fromOpen": 4.775963876345957,
-        "thrust": 8.9,
-        "zvr": 3.14,
-        "cr": 84,
-        "rs": 95,
-        "eps": 20,
-        "adr": 3.7,
-        "off52": -8.1,
-        "sma20Pct": 7.4,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 2,
-        "avgDollarVol": 45623719,
-        "breakoutTypes": [
-          "ZANGER",
-          "SB4%",
-          "SB$",
-          "QMAG"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 53,
-        "earningsDisplay": "~2/2/2027",
-        "topHeadline": "Marriott Vacations Worldwide Corporation Announces Increased Quarterly Cash Dividend",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "/news/432013/marriott-vacations-worldwide-corporation-announces-increased-quarterly-cash-dividend",
-        "headlines": [
-          {
-            "title": "Marriott Vacations Worldwide Corporation Announces Increased Quarterly Cash Dividend",
-            "source": "",
-            "date": "Dec-09-26 05:32PM",
-            "url": "/news/432013/marriott-vacations-worldwide-corporation-announces-increased-quarterly-cash-dividend"
-          },
-          {
-            "title": "Marriott Vacations Stock Has Doubled This Year With a New Way to Sell Timeshares",
-            "source": "",
-            "date": "03:03PM",
-            "url": "https://www.barrons.com/articles/marriott-vacations-stock-timeshare-growth-14581c37?mod=bar_FV"
-          }
-        ],
-        "stopPx": 112.21,
-        "vsSpy": 10.5,
-        "layerRs": 19,
-        "roc2": 29,
-        "roc2Mark": "↗",
-        "isSurgingLayer": true,
-        "isOrh": false,
-        "hasUpcomingEr": false,
-        "screens": [
-          "Go-To",
-          "BO"
-        ],
-        "confluenceScore": 5,
-        "confluenceTags": [
-          "SURGING",
-          "2× SCR",
-          "TAPE",
-          "FRESH",
-          "CATALYST"
-        ],
-        "isCoil": false
-      },
-      {
         "ticker": "WWW",
         "company": "Wolverine World Wide, Inc.",
         "theme": "Consumer",
         "layer": "Luxury + Apparel",
-        "layerStatus": "lag",
         "tier": "lead",
         "grade": "A",
         "aPlusScore": 71,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (71/100) · Tape 26/50 (Thr +5, CR +13, Grn +8) · Struct 39/50 (RS +14, EMA/Fresh +14, PP/BO +6, Consumer×6 +5) · Group -4 (Layer RS 33 (-2), Ind RS 12 (-2)) · Fund EPS 86 +2 · Alpha +8 (PEAD +6, UDV +2)",
+        "thrust": 0.5,
         "price": 25.26,
         "chg": 2.10186,
         "fromOpen": 2.0193861066235774,
-        "thrust": 0.5,
         "zvr": 1.06,
         "cr": 94,
         "rs": 93,
         "eps": 86,
+        "epsAccel": false,
         "adr": 4.5,
         "off52": -6.3,
-        "sma20Pct": 0.8,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 5,
-        "avgDollarVol": 28409771,
+        "sma20Pct": 0.84,
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": false,
-        "rsl": false,
         "earningsDays": 60,
-        "earningsDisplay": "~2/9/2027",
-        "topHeadline": "4 Top Rated Stocks to Watch After a Record Black Friday: ANF, KSS, HAS, WWW",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "/news/428043/4-top-rated-stocks-to-watch-after-a-record-black-friday-anf-kss-has-www",
-        "headlines": [
-          {
-            "title": "4 Top Rated Stocks to Watch After a Record Black Friday: ANF, KSS, HAS, WWW",
-            "source": "",
-            "date": "Nov-30-26 01:06PM",
-            "url": "/news/428043/4-top-rated-stocks-to-watch-after-a-record-black-friday-anf-kss-has-www"
-          }
+        "is2dt": false,
+        "is8w": false,
+        "tags": [
+          "PP5"
         ],
+        "topHeadline": "4 Top Rated Stocks to Watch After a Record Black Friday: ANF, KSS, HAS, WWW",
         "stopPx": 23.49,
         "vsSpy": 2,
         "layerRs": 33,
@@ -3505,74 +1849,63 @@
         "isOrh": false,
         "hasUpcomingEr": false,
         "screens": [
-          "Go-To",
           "Early",
           "Pullback"
         ],
         "confluenceScore": 4,
         "confluenceTags": [
           "SURGING",
-          "3× SCR",
+          "2× SCR",
           "FRESH",
           "CATALYST"
         ],
         "isCoil": true
       },
       {
-        "ticker": "FTDR",
-        "company": "Frontdoor, Inc.",
-        "theme": "Consumer",
-        "layer": "Staples + Personal Care",
-        "layerStatus": "lead",
+        "ticker": "NSIT",
+        "company": "Insight Enterprises, Inc.",
+        "theme": "Industrials",
+        "layer": "Distribution",
         "tier": "lead",
         "grade": "A",
-        "aPlusScore": 68,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (68/100) · Tape 24/50 (Thr +3, CR +13, Grn +8) · Struct 40/50 (RS +14, EMA/Fresh +14, PP/BO +4, Consumer×6 +8) · Group +2 (Layer RS 90 (+4), Ind RS 35 (-2)) · Alpha +2 (PEAD +6, Distrib -4)",
-        "price": 95.68,
-        "chg": 1.62507,
-        "fromOpen": 0.9815303430079192,
+        "aPlusScore": 74,
         "thrust": 0.3,
-        "zvr": 0.71,
-        "cr": 94,
-        "rs": 92,
-        "eps": 71,
-        "adr": 3.5,
-        "off52": -7.2,
-        "sma20Pct": 1.7,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 2,
-        "avgDollarVol": 65767179,
+        "price": 173.21,
+        "chg": 2.36393,
+        "fromOpen": 3.344172309895299,
+        "zvr": 0.78,
+        "cr": 96,
+        "rs": 95,
+        "eps": 86,
+        "epsAccel": false,
+        "adr": 5.6,
+        "off52": -4.9,
+        "sma20Pct": 7.08,
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
+        "inAdr5Liq": true,
         "earningsDays": 53,
-        "earningsDisplay": "~2/2/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": [],
-        "stopPx": 88.98,
-        "vsSpy": 1.6,
-        "layerRs": 90,
-        "roc2": 36,
-        "roc2Mark": "↗",
-        "isSurgingLayer": false,
+        "is2dt": false,
+        "is8w": false,
+        "tags": [],
+        "topHeadline": "Lands End Growth Initiatives Gain Traction; Focus Shifts to Margin Recovery  Quarterly Report",
+        "stopPx": 161.09,
+        "vsSpy": 2.3,
+        "layerRs": 80,
+        "roc2": -18,
+        "roc2Mark": "·",
+        "isSurgingLayer": true,
         "isOrh": false,
         "hasUpcomingEr": false,
         "screens": [
-          "Go-To",
           "Early"
         ],
-        "confluenceScore": 4,
+        "confluenceScore": 3,
         "confluenceTags": [
-          "ROC²↗",
-          "2× SCR",
+          "SURGING",
           "FRESH",
-          "CLUSTER"
+          "CATALYST"
         ],
         "isCoil": false
       },
@@ -3581,45 +1914,33 @@
         "company": "Procore Technologies, Inc.",
         "theme": "Software",
         "layer": "Vertical SaaS",
-        "layerStatus": "lead",
         "tier": "lead",
         "grade": "A",
         "aPlusScore": 68,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (66/100) · Tape 16/50 (Thr +1, CR +7, Grn +8) · Struct 40/50 (RS +14, EMA/Fresh +14, PP/BO +6, Software×4 +6) · Group +4 (Layer RS 93 (+4)) · Alpha +6 (PEAD +6)",
+        "thrust": 0.1,
         "price": 79.59,
         "chg": 0.37836,
         "fromOpen": 0.5749668288367982,
-        "thrust": 0.1,
         "zvr": 0.75,
         "cr": 66,
         "rs": 92,
         "eps": 43,
+        "epsAccel": false,
         "adr": 3.8,
         "off52": -4.1,
         "sma20Pct": 3.39,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 4,
-        "avgDollarVol": 240124133,
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": false,
-        "rsl": false,
         "earningsDays": 47,
-        "earningsDisplay": "~1/27/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": [],
-        "epsAccel": false,
         "is2dt": true,
         "is8w": false,
         "tags": [
           "2DT",
           "PP4"
         ],
+        "topHeadline": null,
         "stopPx": 74.02,
         "vsSpy": 0.3,
         "layerRs": 93,
@@ -3629,190 +1950,66 @@
         "isOrh": false,
         "hasUpcomingEr": false,
         "screens": [
-          "Go-To",
           "Early",
           "Tight Bases"
         ],
-        "confluenceScore": 4,
+        "confluenceScore": 3,
         "confluenceTags": [
           "LYR 85+",
-          "3× SCR",
-          "FRESH",
-          "CLUSTER"
+          "2× SCR",
+          "FRESH"
         ],
         "isCoil": true
       },
       {
-        "ticker": "LOAR",
-        "company": "Loar Holdings Inc.",
-        "theme": "Defense",
-        "layer": "Aerospace Aftermarket",
-        "layerStatus": "lag",
-        "tier": null,
+        "ticker": "GCT",
+        "company": "GigaCloud Technology Inc.",
+        "theme": "Software",
+        "layer": "Infrastructure Software",
+        "tier": "lead",
         "grade": "A",
         "aPlusScore": 67,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (67/100) · Tape 31/50 (Thr +10, CR +13, Grn +8) · Struct 34/50 (RS +7, EMA/Fresh +14, PP/BO +10, Defense×3 +3) · Alpha +2 (PEAD +6, Distrib -4)",
-        "price": 74.72,
-        "chg": 4.3284,
-        "fromOpen": 2.552841065056266,
-        "thrust": 1.1,
-        "zvr": 1.04,
+        "thrust": 0.1,
+        "price": 70.95,
+        "chg": 0.62402,
+        "fromOpen": 0.08463817181549871,
+        "zvr": 0.78,
         "cr": 96,
-        "rs": 70,
-        "eps": 72,
-        "adr": 4.2,
-        "off52": -9.4,
-        "sma20Pct": 6.6,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 3,
-        "avgDollarVol": 72707493,
-        "breakoutTypes": [
-          "SB4%"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 53,
-        "earningsDisplay": "~2/2/2027",
-        "topHeadline": "Tenax to Sue Air Industries Over Attempt to Stop Merger, Seeks Over $20M in Damages",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "https://finance.yahoo.com/markets/stocks/articles/tenax-sue-air-industries-over-191811019.html",
-        "headlines": [
-          {
-            "title": "Tenax to Sue Air Industries Over Attempt to Stop Merger, Seeks Over $20M in Damages",
-            "source": "",
-            "date": "Dec-02-26 02:18PM",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/tenax-sue-air-industries-over-191811019.html"
-          }
-        ],
-        "stopPx": 69.49,
-        "vsSpy": 4.3,
-        "layerRs": 69,
-        "roc2": -5,
-        "roc2Mark": "·",
-        "isSurgingLayer": true,
-        "isOrh": false,
-        "hasUpcomingEr": false,
-        "screens": [
-          "Go-To",
-          "BO"
-        ],
-        "confluenceScore": 4,
-        "confluenceTags": [
-          "SURGING",
-          "2× SCR",
-          "TAPE",
-          "CATALYST"
-        ],
-        "isCoil": false
-      }
-    ],
-    "coiledWatch": [
-      {
-        "ticker": "ZETA",
-        "company": "Zeta Global Holdings Corp.",
-        "theme": "Software",
-        "layer": "Analytics",
-        "tier": "lead",
-        "grade": "C",
-        "aPlusScore": 23,
-        "thrust": -0.1,
-        "price": 34.83,
-        "chg": -0.85397,
-        "fromOpen": 0.37463976945244504,
-        "zvr": 0.91,
-        "cr": 63,
-        "rs": 95,
-        "eps": 44,
+        "rs": 97,
+        "eps": 75,
         "epsAccel": false,
-        "adr": 6.6,
-        "off52": -10.2,
-        "sma20Pct": 1,
+        "adr": 5.8,
+        "off52": -3,
+        "sma20Pct": 7.37,
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
-        "inAdr5Liq": true,
-        "earningsDays": 52,
-        "is2dt": true,
-        "is8w": true,
+        "inAdr5Liq": false,
+        "earningsDays": 53,
+        "is2dt": false,
+        "is8w": false,
         "tags": [
-          "2DT",
-          "8W",
           "PP2"
         ],
         "topHeadline": null,
-        "stopPx": 32.39,
-        "vsSpy": -0.9,
-        "layerRs": 81,
-        "roc2": -6,
-        "roc2Mark": "·",
-        "isSurgingLayer": false,
-        "isOrh": false,
-        "hasUpcomingEr": false,
-        "screens": [
-          "Tight Bases",
-          "Pullback"
-        ],
-        "confluenceScore": 3,
-        "confluenceTags": [
-          "2× SCR",
-          "FRESH",
-          "CLUSTER"
-        ],
-        "isCoil": true
-      },
-      {
-        "ticker": "ELF",
-        "company": "e.l.f. Beauty, Inc.",
-        "theme": "Consumer",
-        "layer": "Staples + Personal Care",
-        "tier": "lead",
-        "grade": "C",
-        "aPlusScore": 23,
-        "thrust": -0.1,
-        "price": 122.66,
-        "chg": -0.40598,
-        "fromOpen": -0.9448437373818952,
-        "zvr": 0.77,
-        "cr": 61,
-        "rs": 95,
-        "eps": 40,
-        "epsAccel": false,
-        "adr": 4.9,
-        "off52": -4.4,
-        "sma20Pct": 6.15,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "earningsDays": 53,
-        "is2dt": true,
-        "is8w": false,
-        "tags": [
-          "2DT"
-        ],
-        "topHeadline": null,
-        "stopPx": 114.07,
-        "vsSpy": -0.5,
-        "layerRs": 90,
-        "roc2": 36,
+        "stopPx": 65.98,
+        "vsSpy": 0.6,
+        "layerRs": 59,
+        "roc2": 50,
         "roc2Mark": "↗",
         "isSurgingLayer": false,
         "isOrh": false,
         "hasUpcomingEr": false,
         "screens": [
-          "Tight Bases"
+          "Early"
         ],
         "confluenceScore": 3,
         "confluenceTags": [
           "ROC²↗",
           "FRESH",
-          "CLUSTER"
+          "EPS 75+"
         ],
-        "isCoil": true
+        "isCoil": false
       },
       {
         "ticker": "GEO",
@@ -3863,42 +2060,147 @@
           "GROUP"
         ],
         "isCoil": true
+      }
+    ],
+    "coiledWatch": [
+      {
+        "ticker": "ZETA",
+        "company": "Zeta Global Holdings Corp.",
+        "theme": "Software",
+        "layer": "Analytics",
+        "tier": "lead",
+        "grade": "C",
+        "aPlusScore": 23,
+        "thrust": -0.1,
+        "price": 34.83,
+        "chg": -0.85397,
+        "fromOpen": 0.37463976945244504,
+        "zvr": 0.91,
+        "cr": 63,
+        "rs": 95,
+        "eps": 44,
+        "epsAccel": false,
+        "adr": 6.6,
+        "off52": -10.2,
+        "sma20Pct": 1,
+        "breakoutTypes": [],
+        "isBreakout": false,
+        "qualifiesZanger": false,
+        "inAdr5Liq": true,
+        "earningsDays": 52,
+        "is2dt": true,
+        "is8w": true,
+        "tags": [
+          "2DT",
+          "8W",
+          "PP2"
+        ],
+        "topHeadline": "Zeta Global Completes Acquisition of Tealium",
+        "stopPx": 32.39,
+        "vsSpy": -0.9,
+        "layerRs": 81,
+        "roc2": -6,
+        "roc2Mark": "·",
+        "isSurgingLayer": false,
+        "isOrh": false,
+        "hasUpcomingEr": false,
+        "screens": [
+          "Tight Bases",
+          "Pullback"
+        ],
+        "confluenceScore": 3,
+        "confluenceTags": [
+          "2× SCR",
+          "FRESH",
+          "CATALYST"
+        ],
+        "isCoil": true
       },
       {
-        "ticker": "SONO",
-        "company": "Sonos, Inc.",
+        "ticker": "ELF",
+        "company": "e.l.f. Beauty, Inc.",
         "theme": "Consumer",
-        "layer": "Retail",
-        "tier": null,
+        "layer": "Staples + Personal Care",
+        "tier": "lead",
         "grade": "C",
-        "aPlusScore": 42,
-        "thrust": 0,
-        "price": 19.84,
-        "chg": 0,
-        "fromOpen": 0.20202020202020332,
-        "zvr": 1.18,
-        "cr": 40,
-        "rs": 89,
-        "eps": 2,
+        "aPlusScore": 23,
+        "thrust": -0.1,
+        "price": 122.66,
+        "chg": -0.40598,
+        "fromOpen": -0.9448437373818952,
+        "zvr": 0.77,
+        "cr": 61,
+        "rs": 95,
+        "eps": 40,
         "epsAccel": false,
-        "adr": 5.1,
-        "off52": -2.1,
-        "sma20Pct": 9.16,
+        "adr": 4.9,
+        "off52": -4.4,
+        "sma20Pct": 6.15,
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": false,
-        "earningsDays": 45,
+        "earningsDays": 53,
         "is2dt": true,
         "is8w": false,
         "tags": [
+          "2DT"
+        ],
+        "topHeadline": "e.l.f. Cosmetics Partnership with Wonder Women of Wrestling Foundation Brings Varsity Girls Tournament to Biggest Arena Yet",
+        "stopPx": 114.07,
+        "vsSpy": -0.5,
+        "layerRs": 90,
+        "roc2": 36,
+        "roc2Mark": "↗",
+        "isSurgingLayer": false,
+        "isOrh": false,
+        "hasUpcomingEr": false,
+        "screens": [
+          "Tight Bases"
+        ],
+        "confluenceScore": 3,
+        "confluenceTags": [
+          "ROC²↗",
+          "FRESH",
+          "CATALYST"
+        ],
+        "isCoil": true
+      },
+      {
+        "ticker": "FIGS",
+        "company": "FIGS, Inc.",
+        "theme": "Consumer",
+        "layer": "Luxury + Apparel",
+        "tier": "lead",
+        "grade": "C",
+        "aPlusScore": 33,
+        "thrust": 0.2,
+        "price": 21.98,
+        "chg": 0.82569,
+        "fromOpen": -0.6778129236330699,
+        "zvr": 1.31,
+        "cr": 19,
+        "rs": 96,
+        "eps": 96,
+        "epsAccel": false,
+        "adr": 5.1,
+        "off52": -9.4,
+        "sma20Pct": 1.19,
+        "breakoutTypes": [],
+        "isBreakout": false,
+        "qualifiesZanger": false,
+        "inAdr5Liq": true,
+        "earningsDays": 53,
+        "is2dt": true,
+        "is8w": true,
+        "tags": [
           "2DT",
-          "PP3"
+          "8W"
         ],
         "topHeadline": null,
-        "stopPx": 18.45,
-        "vsSpy": -0.1,
-        "layerRs": 59,
+        "stopPx": 20.44,
+        "vsSpy": 0.8,
+        "layerRs": 33,
         "roc2": 18,
         "roc2Mark": "↗",
         "isSurgingLayer": true,
@@ -3911,15 +2213,65 @@
         "confluenceTags": [
           "SURGING",
           "FRESH",
-          "CLUSTER"
+          "GROUP"
+        ],
+        "isCoil": true
+      },
+      {
+        "ticker": "YOU",
+        "company": "Clear Secure, Inc.",
+        "theme": "Software",
+        "layer": "Application Software",
+        "tier": null,
+        "grade": "A",
+        "aPlusScore": 67,
+        "thrust": 0.6,
+        "price": 55.39,
+        "chg": 3.57143,
+        "fromOpen": 3.6198671780002023,
+        "zvr": 1.04,
+        "cr": 68,
+        "rs": 89,
+        "eps": 91,
+        "epsAccel": true,
+        "adr": 6,
+        "off52": -19.8,
+        "sma20Pct": 0.19,
+        "breakoutTypes": [],
+        "isBreakout": false,
+        "qualifiesZanger": false,
+        "inAdr5Liq": true,
+        "earningsDays": 52,
+        "is2dt": false,
+        "is8w": true,
+        "tags": [
+          "8W",
+          "PP2"
+        ],
+        "topHeadline": null,
+        "stopPx": 51.51,
+        "vsSpy": 3.5,
+        "layerRs": 46,
+        "roc2": 24,
+        "roc2Mark": "↗",
+        "isSurgingLayer": false,
+        "isOrh": false,
+        "hasUpcomingEr": false,
+        "screens": [
+          "Pullback"
+        ],
+        "confluenceScore": 2,
+        "confluenceTags": [
+          "ROC²↗",
+          "EPS 75+"
         ],
         "isCoil": true
       }
     ],
-    "quickCopy": "VAC,WWW,FTDR,PCOR,LOAR,ZETA,ELF,GEO,SONO",
+    "quickCopy": "WWW,NSIT,PCOR,GCT,GEO,ZETA,ELF,FIGS,YOU",
     "tier1Count": 5,
-    "fiveOfFiveCount": 1,
-    "fourOfFiveCount": 4
+    "fiveOfFiveCount": 0,
+    "fourOfFiveCount": 1
   },
   "headlines": {
     "MBX": [
@@ -3942,6 +2294,34 @@
         "url": "https://www.barrons.com/articles/mbx-biosciences-stock-weight-loss-lilly-zepbound-fc50e1b5?mod=bar_FV"
       }
     ],
+    "BATRK": [
+      {
+        "title": "Revisiting Former Stock Picks Walmart, Armstrong World Industries, and Atlanta Braves Holdings",
+        "source": "",
+        "date": "Today 01:28AM",
+        "url": "https://www.barrons.com/articles/revisiting-stock-picks-armstrong-atlanta-braves-walmart-a827e699?mod=bar_FV"
+      }
+    ],
+    "STGW": [
+      {
+        "title": "Stagwell (STGW) Acquires Envy Create, Expanding Its Experiential Marketing Capabilities",
+        "source": "",
+        "date": "Dec-09-26 09:00AM",
+        "url": "/news/431786/stagwell-stgw-acquires-envy-create-expanding-its-experiential-marketing-capabilities"
+      },
+      {
+        "title": "Stagwell (STGW) Vice Chairman David Sable Inducted into the AAF Advertising Hall of Fame",
+        "source": "",
+        "date": "Dec-04-26 10:00AM",
+        "url": "/news/430261/stagwell-stgw-vice-chairman-david-sable-inducted-into-the-aaf-advertising-hall-of-fame"
+      },
+      {
+        "title": "November Harvard Caps / Harris Poll: Economic Attitudes and Democratic Party Approval Jump Following Midterms as Voters Cite Inflation as the Top Driver of Vote Choice",
+        "source": "",
+        "date": "Dec-03-26 02:40PM",
+        "url": "/news/429913/november-harvard-caps-harris-poll-economic-attitudes-and-democratic-party-approval-jump-following-midterms-as-voters-cite-inflation-as-the-top-driver-of-vote-choice"
+      }
+    ],
     "VKTX": [
       {
         "title": "VKTX Stock Rallies On AbbVie Buzz  But 9 Biotech Takeover Bets In 2026 Show Why Investors Should Be Careful",
@@ -3954,6 +2334,26 @@
         "source": "",
         "date": "07:08PM",
         "url": "https://finance.yahoo.com/markets/stocks/articles/vktx-stock-clocks-best-day-000813735.html"
+      }
+    ],
+    "NSIT": [
+      {
+        "title": "Lands End Growth Initiatives Gain Traction; Focus Shifts to Margin Recovery  Quarterly Report",
+        "source": "",
+        "date": "Dec-09-26 02:41PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/lands-end-growth-initiatives-gain-194149242.html"
+      },
+      {
+        "title": "Lands End Growth Initiatives Gain Traction; Focus Shifts to Margin Recovery  Downloadable Report",
+        "source": "",
+        "date": "Dec-07-26 09:34AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/lands-end-growth-initiatives-gain-143405123.html"
+      },
+      {
+        "title": "Insight Outlines 2029 Financial Targets and Growth Strategy at 2026 Investor and Analyst Strategic Briefing",
+        "source": "",
+        "date": "Dec-04-26 09:30AM",
+        "url": "/news/430257/insight-outlines-2029-financial-targets-and-growth-strategy-at-2026-investor-and-analyst-strategic-briefing"
       }
     ],
     "AMC": [
@@ -3976,6 +2376,26 @@
         "url": "https://finance.yahoo.com/markets/world-indices/articles/airtel-mobile-commerce-leads-panmure-123000913.html"
       }
     ],
+    "DNTH": [
+      {
+        "title": "Dianthus Therapeutics, Inc. Announces Proposed $300 Million Underwritten Public Offering",
+        "source": "",
+        "date": "Dec-09-26 04:20PM",
+        "url": "/news/431969/dianthus-therapeutics-inc-announces-proposed-300-million-underwritten-public-offering"
+      },
+      {
+        "title": "Dianthus Therapeutics Shares Rise 21% as Phase 2 Claseprubart Trial Meets Key Endpoints",
+        "source": "",
+        "date": "09:33AM",
+        "url": "/news/431810/dianthus-therapeutics-shares-rise-21-as-phase-2-claseprubart-trial-meets-key-endpoints"
+      },
+      {
+        "title": "How Dianthus, Up 16%, Is Taking On Argenx And Reversing Its Losing Spree",
+        "source": "",
+        "date": "09:22AM",
+        "url": "https://www.investors.com/news/technology/dianthus-therapeutics-mmn-argenx-rival?mod=IBD_FV"
+      }
+    ],
     "VAC": [
       {
         "title": "Marriott Vacations Worldwide Corporation Announces Increased Quarterly Cash Dividend",
@@ -3994,6 +2414,26 @@
         "source": "",
         "date": "02:30PM",
         "url": "https://finance.yahoo.com/markets/stocks/articles/marriott-vacations-growth-outlook-suggests-193000033.html"
+      }
+    ],
+    "ZETA": [
+      {
+        "title": "Zeta Global Completes Acquisition of Tealium",
+        "source": "",
+        "date": "Dec-08-26 04:05PM",
+        "url": "https://www.businesswire.com/news/home/20261208686949/en/"
+      },
+      {
+        "title": "Zeta Global to Acquire Tealium, Strengthening Its Intelligent AI Infrastructure and Advancing Enterprise Data Sovereignty for the Agentic Era",
+        "source": "",
+        "date": "Dec-02-26 03:05PM",
+        "url": "/news/429374/zeta-global-to-acquire-tealium-strengthening-its-intelligent-ai-infrastructure-and-advancing-enterprise-data-sovereignty-for-the-agentic-era"
+      },
+      {
+        "title": "Athena by Zeta Helps Enterprises Turn Holiday Shopping Intelligence into Action as Client AI Usage Grows 371% Year Over Year",
+        "source": "",
+        "date": "07:05AM",
+        "url": "/news/429112/athena-by-zeta-helps-enterprises-turn-holiday-shopping-intelligence-into-action-as-client-ai-usage-grows-371-year-over-year"
       }
     ],
     "CHWY": [
@@ -4016,60 +2456,26 @@
         "url": "https://finance.yahoo.com/markets/stocks/article/chewy-stock-on-track-for-best-day-ever-as-autoship-sales-grow-e-commerce-play-wins-the-pet-space-180559374.html"
       }
     ],
+    "ELF": [
+      {
+        "title": "e.l.f. Cosmetics Partnership with Wonder Women of Wrestling Foundation Brings Varsity Girls Tournament to Biggest Arena Yet",
+        "source": "",
+        "date": "Today 12:01AM",
+        "url": "https://www.businesswire.com/news/home/20261209057012/en/e.l.f."
+      },
+      {
+        "title": "Bull of the Day: e.l.f. Beauty (ELF)",
+        "source": "",
+        "date": "Dec-02-26 05:13AM",
+        "url": "/news/429041/bull-of-the-day-elf-beauty-elf"
+      }
+    ],
     "WWW": [
       {
         "title": "4 Top Rated Stocks to Watch After a Record Black Friday: ANF, KSS, HAS, WWW",
         "source": "",
         "date": "Nov-30-26 01:06PM",
         "url": "/news/428043/4-top-rated-stocks-to-watch-after-a-record-black-friday-anf-kss-has-www"
-      }
-    ],
-    "LOAR": [
-      {
-        "title": "Tenax to Sue Air Industries Over Attempt to Stop Merger, Seeks Over $20M in Damages",
-        "source": "",
-        "date": "Dec-02-26 02:18PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/tenax-sue-air-industries-over-191811019.html"
-      }
-    ],
-    "DNTH": [
-      {
-        "title": "Dianthus Therapeutics, Inc. Announces Proposed $300 Million Underwritten Public Offering",
-        "source": "",
-        "date": "Dec-09-26 04:20PM",
-        "url": "/news/431969/dianthus-therapeutics-inc-announces-proposed-300-million-underwritten-public-offering"
-      },
-      {
-        "title": "Dianthus Therapeutics Shares Rise 21% as Phase 2 Claseprubart Trial Meets Key Endpoints",
-        "source": "",
-        "date": "09:33AM",
-        "url": "/news/431810/dianthus-therapeutics-shares-rise-21-as-phase-2-claseprubart-trial-meets-key-endpoints"
-      },
-      {
-        "title": "How Dianthus, Up 16%, Is Taking On Argenx And Reversing Its Losing Spree",
-        "source": "",
-        "date": "09:22AM",
-        "url": "https://www.investors.com/news/technology/dianthus-therapeutics-mmn-argenx-rival?mod=IBD_FV"
-      }
-    ],
-    "ANET": [
-      {
-        "title": "AMAT, ANET, EQIX Stocks Make TD Cowens 2027 Best Ideas List On AI Infrastructure Bets",
-        "source": "",
-        "date": "Dec-08-26 11:01AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/amat-anet-eqix-stocks-td-160145195.html"
-      },
-      {
-        "title": "Here is what needs to happen before the AI trade rebounds, according to strategist",
-        "source": "",
-        "date": "04:42AM",
-        "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-tech-selloff-nvidia-federal-reserve-interest-rates/card/here-is-what-needs-to-happen-before-the-ai-trade-rebounds-according-to-strategist-iPhtoHOfJF2DnfMOtL9d?mod=mw_FV"
-      },
-      {
-        "title": "Arista Networks Inc. stock outperforms competitors on strong trading day",
-        "source": "",
-        "date": "Dec-01-26 04:30PM",
-        "url": "https://www.marketwatch.com/data-news/arista-networks-inc-stock-outperforms-competitors-on-strong-trading-day-5ddcc0bc-7d574a7b7899?mod=mw_FV"
       }
     ],
     "U": [
@@ -4086,38 +2492,12 @@
         "url": "/news/429508/bull-of-the-day-unity-software-u"
       }
     ],
-    "GCT": [
+    "APPN": [
       {
-        "title": "GigaCloud Technology Jumps From Key Level After Earnings Beat",
+        "title": "Appian to Present in Upcoming Investor Conferences",
         "source": "",
-        "date": "Nov-27-26 01:30PM",
-        "url": "https://www.investors.com/stock-lists/sector-leaders/gigacloud-stock-gct-technology-earnings-markets-investing?mod=IBD_FV"
-      },
-      {
-        "title": "GigaCloud Technology Inc to Participate in Two Investor Conferences in December",
-        "source": "",
-        "date": "01:05PM",
-        "url": "/news/427627/gigacloud-technology-inc-to-participate-in-two-investor-conferences-in-december"
-      }
-    ],
-    "HPQ": [
-      {
-        "title": "HP Reinvents the Partner Experience with Agentic AI",
-        "source": "",
-        "date": "Dec-09-26 03:30PM",
-        "url": "/news/431898/hp-reinvents-the-partner-experience-with-agentic-ai"
-      },
-      {
-        "title": "HP Amplify: HP Puts AI to Work Across the Intelligent Workplace",
-        "source": "",
-        "date": "03:30PM",
-        "url": "/news/431899/hp-amplify-hp-puts-ai-to-work-across-the-intelligent-workplace"
-      },
-      {
-        "title": "HP Launches HP Wolf for AI to Contain Rogue Agents and Shine a Light on Shadow AI",
-        "source": "",
-        "date": "01:45PM",
-        "url": "/news/431879/hp-launches-hp-wolf-for-ai-to-contain-rogue-agents-and-shine-a-light-on-shadow-ai"
+        "date": "Dec-01-26 04:05PM",
+        "url": "/news/428793/appian-to-present-in-upcoming-investor-conferences"
       }
     ]
   },

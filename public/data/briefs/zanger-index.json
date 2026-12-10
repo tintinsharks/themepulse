@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-10-0055.json",
+  "latest": "zanger-2026-12-10-0921.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-10-0921",
+      "file": "zanger-2026-12-10-0921.json",
+      "date": "2026-12-10",
+      "et": "2026-12-10 09:21 ET",
+      "phase": "premarket",
+      "label": "2026-12-10 09:21 ET · PRE-MARKET BRIEF",
+      "subject": "☀️ Pre-Market Brief: 6 Gappers | S&P -1.1% NQ -1.4% — 09:21 ET",
+      "breakoutCount": 37,
+      "moverCount": 40,
+      "decision": "NO",
+      "score": 34
+    },
     {
       "id": "zanger-2026-12-10-0055",
       "file": "zanger-2026-12-10-0055.json",
@@ -191,19 +204,6 @@
       "phase": "midday",
       "label": "2026-12-08 20:27 ET · INTRADAY UPDATE",
       "subject": "🎯 Best Setups: APPN, FROG, PRCH · 49 BO · ⚠️ 8 DMG | SPY +0.4% QQQ +0.9% — 20:27 ET",
-      "breakoutCount": 49,
-      "moverCount": 49,
-      "decision": "NO",
-      "score": 40
-    },
-    {
-      "id": "zanger-2026-12-08-1939",
-      "file": "zanger-2026-12-08-1939.json",
-      "date": "2026-12-08",
-      "et": "2026-12-08 19:39 ET",
-      "phase": "midday",
-      "label": "2026-12-08 19:39 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: APPN, FROG, PRCH · 49 BO · ⚠️ 8 DMG | SPY +0.4% QQQ +0.9% — 19:39 ET",
       "breakoutCount": 49,
       "moverCount": 49,
       "decision": "NO",
