@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-10-am.json",
+  "latest": "brief-2026-12-10-intraday-0708.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-10-intraday-0708",
+      "date": "2026-12-10",
+      "session": "intraday",
+      "label": "Intraday Brief — Thu Dec 10, 2026 (7:08 AM PT Baseline)",
+      "file": "brief-2026-12-10-intraday-0708.json",
+      "regime": "Caution / Defensive Selective Exposure (15%-25%) — Bifurcated Tape"
+    },
     {
       "id": "brief-2026-12-10-am",
       "date": "2026-12-10",
@@ -712,14 +720,6 @@
       "label": "1:05 PM PT Closing-Bell Intraday Brief",
       "file": "brief-2026-11-23-intraday-1305.json",
       "regime": "Confirmed Follow-Through Day Expansion — Broad Institutional Accumulation Into the Closing Bell"
-    },
-    {
-      "id": "brief-2026-11-23-intraday-1205",
-      "date": "2026-11-23",
-      "session": "intraday",
-      "label": "12:05 PM PT Intraday Brief",
-      "file": "brief-2026-11-23-intraday-1205.json",
-      "regime": "Confirmed Follow-Through Day Expansion — Power-Hour Bid Across Growth & Consumer Leaders"
     }
   ]
 }
