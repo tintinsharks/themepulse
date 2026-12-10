@@ -1,20 +1,20 @@
 {
-  "id": "zanger-2026-12-09-2330",
-  "generatedAt": "2026-12-10T04:30:32.349Z",
+  "id": "zanger-2026-12-10-0000",
+  "generatedAt": "2026-12-10T05:00:33.066Z",
   "stamp": {
-    "date": "2026-12-09",
-    "hhmm": "2330",
-    "pretty": "2026-12-09 23:30 ET",
-    "hours": 23,
-    "minutes": 30,
-    "day": 3
+    "date": "2026-12-10",
+    "hhmm": "0000",
+    "pretty": "2026-12-10 00:00 ET",
+    "hours": 0,
+    "minutes": 0,
+    "day": 4
   },
   "clock": {
     "rth": false,
-    "today": "2026-12-09",
+    "today": "2026-12-10",
     "session": "2026-12-09"
   },
-  "mode": "Live Intraday (654 quotes from https://themepulse.vercel.app)",
+  "mode": "Live Intraday (650 quotes from https://themepulse.vercel.app)",
   "phase": {
     "id": "midday",
     "label": "INTRADAY UPDATE",
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-10",
-  "subject": "🎯 Best Setups: VAC, WWW, FTDR · 37 BO · ⚠️ 8 DMG | SPY +0.1% QQQ +0.6% — 23:30 ET",
+  "subject": "🎯 Best Setups: VAC, WWW, FTDR · 37 BO · ⚠️ 8 DMG | SPY +0.1% QQQ +0.6% — 00:00 ET",
   "breakoutCount": 37,
   "moverCount": 40,
   "market": {
@@ -91,21 +91,21 @@
       },
       {
         "name": "Crude Oil",
-        "price": 81.96,
-        "change": -0.05,
-        "changePct": -0.06096817
+        "price": 82.08,
+        "change": 0.07,
+        "changePct": 0.08535544
       },
       {
         "name": "Gold",
-        "price": 3810.2,
-        "change": 8.4,
-        "changePct": 0.22095
+        "price": 3821.7,
+        "change": 19.9,
+        "changePct": 0.52344
       },
       {
         "name": "BTC/USD",
-        "price": 48803.11,
-        "change": -1623.14,
-        "changePct": -3.21884
+        "price": 48784.28,
+        "change": -1641.97,
+        "changePct": -3.25618
       }
     ],
     "vix": {
@@ -162,8 +162,8 @@
       "down4": 87,
       "t2108": 42.8,
       "ratio5d": 0,
-      "liveAdv": 331,
-      "liveDec": 317,
+      "liveAdv": 330,
+      "liveDec": 314,
       "livePctAdv": 51
     },
     "fomc": {
@@ -173,117 +173,20 @@
     "commentary": [
       "Market Quality 42/100 (NO · MINIMAL size · Downtrend). Defensive tape — capital preservation mode; avoid forcing breakouts.",
       "Index action: SPY +0.05% (CR 78%) · QQQ +0.61% (CR 88%) · IWM +0.74% (CR 83%) · DIA +0.02% (CR 71%). IWM leading vs DIA lagging. Buyers are in control near session highs.",
-      "Breadth & rotation: 51% of liquid leaders green intraday (331↑ / 317↓); 5/11 sectors positive (leaders: XLB +1.3%, XLI +1.1%; laggards: XLV -0.7%, XLP -0.6%); 49% of stocks >50MA; Stockbee 4% movers 320↑ vs 87↓ (T2108 42.8%).",
-      "Tape & risk: VIX 20.73 (-5.0%) — normal volatility · 10Y yield 4.94% (-1.4%) · FOMC TODAY (Event risk!) · Breakout hold rate 33/114 (29%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 37 breakouts firing against a weak tape — demand top RS/CR and tight risk."
+      "Breadth & rotation: 51% of liquid leaders green intraday (330↑ / 314↓); 5/11 sectors positive (leaders: XLB +1.3%, XLI +1.1%; laggards: XLV -0.7%, XLP -0.6%); 49% of stocks >50MA; Stockbee 4% movers 320↑ vs 87↓ (T2108 42.8%).",
+      "Tape & risk: VIX 20.73 (-5.0%) — normal volatility · 10Y yield 4.94% (-1.4%) · FOMC TODAY (Event risk!) · ⚠️ 8 RS 90+ leaders hit hard on volume · 37 breakouts firing against a weak tape — demand top RS/CR and tight risk."
     ]
   },
   "delta": {
-    "hasPriorState": true,
+    "hasPriorState": false,
     "newBreakoutCount": 0,
-    "fadedCount": 12,
-    "fadedBreakouts": [
-      {
-        "ticker": "WLY",
-        "theme": "Internet",
-        "prevChg": 13.32625,
-        "chg": -8.6084,
-        "cr": 9,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "EXTR",
-        "theme": "Telecom",
-        "prevChg": 9.44544,
-        "chg": -4.93625,
-        "cr": 20,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "UNFI",
-        "theme": "Consumer",
-        "prevChg": 13.85406,
-        "chg": 0.37913,
-        "cr": 91,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "SAIL",
-        "theme": "Cyber",
-        "prevChg": 11.11583,
-        "chg": -8.59107,
-        "cr": 19,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "RPD",
-        "theme": "Cyber",
-        "prevChg": 10.69794,
-        "chg": -12.9199,
-        "cr": 5,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "QLYS",
-        "theme": "Cyber",
-        "prevChg": 8.21924,
-        "chg": -3.68013,
-        "cr": 37,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "AKAM",
-        "theme": "Cyber",
-        "prevChg": 5.96904,
-        "chg": 0.15842,
-        "cr": 71,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "ATEN",
-        "theme": "Software",
-        "prevChg": 9.71086,
-        "chg": -6.48931,
-        "cr": 56,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "AAON",
-        "theme": "Infra Build",
-        "prevChg": 6.10968,
-        "chg": 4.00046,
-        "cr": 38,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "RGEN",
-        "theme": "Healthcare",
-        "prevChg": 6.41325,
-        "chg": -2.89283,
-        "cr": 24,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "CHTR",
-        "theme": "Telecom",
-        "prevChg": 11.47982,
-        "chg": 2.0629,
-        "cr": 79,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "RBLX",
-        "theme": "Internet",
-        "prevChg": 6.10078,
-        "chg": 2.35277,
-        "cr": 97,
-        "reason": "dropped from breakout"
-      }
-    ],
+    "fadedCount": 0,
+    "fadedBreakouts": [],
     "holdRate": {
       "holding": 33,
       "active": 37,
-      "totalToday": 114,
-      "pct": 29
+      "totalToday": 37,
+      "pct": 89
     }
   },
   "portfolioAlerts": {
@@ -1181,7 +1084,7 @@
           {
             "title": "Marriott Vacations Worldwide Corporation Announces Increased Quarterly Cash Dividend",
             "source": "",
-            "date": "Today 05:32PM",
+            "date": "Dec-09-26 05:32PM",
             "url": "/news/432013/marriott-vacations-worldwide-corporation-announces-increased-quarterly-cash-dividend"
           },
           {
@@ -1315,7 +1218,7 @@
           {
             "title": "3 Top Ranked Stocks Making New Highs (U, LNG, NUE)",
             "source": "",
-            "date": "Today 12:26PM",
+            "date": "Dec-09-26 12:26PM",
             "url": "/news/431886/3-top-ranked-stocks-making-new-highs-u-lng-nue"
           },
           {
@@ -1489,7 +1392,7 @@
           {
             "title": "HP Reinvents the Partner Experience with Agentic AI",
             "source": "",
-            "date": "Today 03:30PM",
+            "date": "Dec-09-26 03:30PM",
             "url": "/news/431898/hp-reinvents-the-partner-experience-with-agentic-ai"
           },
           {
@@ -2000,7 +1903,7 @@
             "ticker": "VAC",
             "title": "Marriott Vacations Worldwide Corporation Announces Increased Quarterly Cash Dividend",
             "source": "",
-            "date": "Today 05:32PM",
+            "date": "Dec-09-26 05:32PM",
             "url": "/news/432013/marriott-vacations-worldwide-corporation-announces-increased-quarterly-cash-dividend"
           }
         ],
@@ -2364,7 +2267,7 @@
             "ticker": "HPQ",
             "title": "HP Reinvents the Partner Experience with Agentic AI",
             "source": "",
-            "date": "Today 03:30PM",
+            "date": "Dec-09-26 03:30PM",
             "url": "/news/431898/hp-reinvents-the-partner-experience-with-agentic-ai"
           },
           {
@@ -3517,7 +3420,7 @@
           {
             "title": "Marriott Vacations Worldwide Corporation Announces Increased Quarterly Cash Dividend",
             "source": "",
-            "date": "Today 05:32PM",
+            "date": "Dec-09-26 05:32PM",
             "url": "/news/432013/marriott-vacations-worldwide-corporation-announces-increased-quarterly-cash-dividend"
           },
           {
@@ -4019,71 +3922,11 @@
     "fourOfFiveCount": 4
   },
   "headlines": {
-    "CHWY": [
-      {
-        "title": "CHWY Stock Heads For Best Week Since April 2022: Analyst Questions If Chewys Earnings Rally Is Justified",
-        "source": "",
-        "date": "Today 08:56PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/chwy-stock-heads-best-week-015638697.html"
-      },
-      {
-        "title": "Chewy soars as Petco stumbles. Is the pet business turning into subscriptions only",
-        "source": "",
-        "date": "06:27PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/chewy-soars-petco-stumbles-pet-232722025.html"
-      },
-      {
-        "title": "Chewy stock on track for best day ever as autoship sales grow, e-commerce play wins the pet space",
-        "source": "",
-        "date": "01:05PM",
-        "url": "https://finance.yahoo.com/markets/stocks/article/chewy-stock-on-track-for-best-day-ever-as-autoship-sales-grow-e-commerce-play-wins-the-pet-space-180559374.html"
-      }
-    ],
-    "VAC": [
-      {
-        "title": "Marriott Vacations Worldwide Corporation Announces Increased Quarterly Cash Dividend",
-        "source": "",
-        "date": "Today 05:32PM",
-        "url": "/news/432013/marriott-vacations-worldwide-corporation-announces-increased-quarterly-cash-dividend"
-      },
-      {
-        "title": "Marriott Vacations Stock Has Doubled This Year With a New Way to Sell Timeshares",
-        "source": "",
-        "date": "03:03PM",
-        "url": "https://www.barrons.com/articles/marriott-vacations-stock-timeshare-growth-14581c37?mod=bar_FV"
-      },
-      {
-        "title": "Marriott Vacations' growth outlook suggests its recovery has further to run, Jefferies says",
-        "source": "",
-        "date": "02:30PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/marriott-vacations-growth-outlook-suggests-193000033.html"
-      }
-    ],
-    "MBX": [
-      {
-        "title": "MBX Biosciences Announces Proposed Public Offering of $400 Million of Common Stock",
-        "source": "",
-        "date": "Today 04:09PM",
-        "url": "/news/431940/mbx-biosciences-announces-proposed-public-offering-of-400-million-of-common-stock"
-      },
-      {
-        "title": "MBX Biosciences surges on promising obesity drug results",
-        "source": "",
-        "date": "12:38PM",
-        "url": "https://finance.yahoo.com/healthcare/articles/mbx-biosciences-surges-promising-obesity-173800532.html"
-      },
-      {
-        "title": "MBX Biosciences Stock Soars 59% as Its Weight-Loss Drug Rivals Zepbound",
-        "source": "",
-        "date": "11:52AM",
-        "url": "https://www.barrons.com/articles/mbx-biosciences-stock-weight-loss-lilly-zepbound-fc50e1b5?mod=bar_FV"
-      }
-    ],
     "DNTH": [
       {
         "title": "Dianthus Therapeutics, Inc. Announces Proposed $300 Million Underwritten Public Offering",
         "source": "",
-        "date": "Today 04:20PM",
+        "date": "Dec-09-26 04:20PM",
         "url": "/news/431969/dianthus-therapeutics-inc-announces-proposed-300-million-underwritten-public-offering"
       },
       {
@@ -4099,12 +3942,88 @@
         "url": "https://www.investors.com/news/technology/dianthus-therapeutics-mmn-argenx-rival?mod=IBD_FV"
       }
     ],
+    "U": [
+      {
+        "title": "3 Top Ranked Stocks Making New Highs (U, LNG, NUE)",
+        "source": "",
+        "date": "Dec-09-26 12:26PM",
+        "url": "/news/431886/3-top-ranked-stocks-making-new-highs-u-lng-nue"
+      },
+      {
+        "title": "Bull of the Day: Unity Software (U)",
+        "source": "",
+        "date": "Dec-03-26 03:30AM",
+        "url": "/news/429508/bull-of-the-day-unity-software-u"
+      }
+    ],
     "WWW": [
       {
         "title": "4 Top Rated Stocks to Watch After a Record Black Friday: ANF, KSS, HAS, WWW",
         "source": "",
         "date": "Nov-30-26 01:06PM",
         "url": "/news/428043/4-top-rated-stocks-to-watch-after-a-record-black-friday-anf-kss-has-www"
+      }
+    ],
+    "LOAR": [
+      {
+        "title": "Tenax to Sue Air Industries Over Attempt to Stop Merger, Seeks Over $20M in Damages",
+        "source": "",
+        "date": "Dec-02-26 02:18PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/tenax-sue-air-industries-over-191811019.html"
+      }
+    ],
+    "MBX": [
+      {
+        "title": "MBX Biosciences Announces Proposed Public Offering of $400 Million of Common Stock",
+        "source": "",
+        "date": "Dec-09-26 04:09PM",
+        "url": "/news/431940/mbx-biosciences-announces-proposed-public-offering-of-400-million-of-common-stock"
+      },
+      {
+        "title": "MBX Biosciences surges on promising obesity drug results",
+        "source": "",
+        "date": "12:38PM",
+        "url": "https://finance.yahoo.com/healthcare/articles/mbx-biosciences-surges-promising-obesity-173800532.html"
+      },
+      {
+        "title": "MBX Biosciences Stock Soars 59% as Its Weight-Loss Drug Rivals Zepbound",
+        "source": "",
+        "date": "11:52AM",
+        "url": "https://www.barrons.com/articles/mbx-biosciences-stock-weight-loss-lilly-zepbound-fc50e1b5?mod=bar_FV"
+      }
+    ],
+    "VKTX": [
+      {
+        "title": "VKTX Stock Rallies On AbbVie Buzz  But 9 Biotech Takeover Bets In 2026 Show Why Investors Should Be Careful",
+        "source": "",
+        "date": "Dec-09-26 10:55PM",
+        "url": "https://finance.yahoo.com/healthcare/articles/vktx-stock-rallies-abbvie-buzz-035558749.html"
+      },
+      {
+        "title": "VKTX Stock Clocks Best Day In Over Two Months On Unconfirmed AbbVie Buyout Speculation",
+        "source": "",
+        "date": "07:08PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/vktx-stock-clocks-best-day-000813735.html"
+      }
+    ],
+    "VAC": [
+      {
+        "title": "Marriott Vacations Worldwide Corporation Announces Increased Quarterly Cash Dividend",
+        "source": "",
+        "date": "Dec-09-26 05:32PM",
+        "url": "/news/432013/marriott-vacations-worldwide-corporation-announces-increased-quarterly-cash-dividend"
+      },
+      {
+        "title": "Marriott Vacations Stock Has Doubled This Year With a New Way to Sell Timeshares",
+        "source": "",
+        "date": "03:03PM",
+        "url": "https://www.barrons.com/articles/marriott-vacations-stock-timeshare-growth-14581c37?mod=bar_FV"
+      },
+      {
+        "title": "Marriott Vacations' growth outlook suggests its recovery has further to run, Jefferies says",
+        "source": "",
+        "date": "02:30PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/marriott-vacations-growth-outlook-suggests-193000033.html"
       }
     ],
     "AMC": [
@@ -4127,76 +4046,6 @@
         "url": "https://finance.yahoo.com/markets/world-indices/articles/airtel-mobile-commerce-leads-panmure-123000913.html"
       }
     ],
-    "VKTX": [
-      {
-        "title": "VKTX Stock Rallies On AbbVie Buzz  But 9 Biotech Takeover Bets In 2026 Show Why Investors Should Be Careful",
-        "source": "",
-        "date": "Today 10:55PM",
-        "url": "https://finance.yahoo.com/healthcare/articles/vktx-stock-rallies-abbvie-buzz-035558749.html"
-      },
-      {
-        "title": "VKTX Stock Clocks Best Day In Over Two Months On Unconfirmed AbbVie Buyout Speculation",
-        "source": "",
-        "date": "07:08PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/vktx-stock-clocks-best-day-000813735.html"
-      }
-    ],
-    "U": [
-      {
-        "title": "3 Top Ranked Stocks Making New Highs (U, LNG, NUE)",
-        "source": "",
-        "date": "Today 12:26PM",
-        "url": "/news/431886/3-top-ranked-stocks-making-new-highs-u-lng-nue"
-      },
-      {
-        "title": "Bull of the Day: Unity Software (U)",
-        "source": "",
-        "date": "Dec-03-26 03:30AM",
-        "url": "/news/429508/bull-of-the-day-unity-software-u"
-      }
-    ],
-    "LOAR": [
-      {
-        "title": "Tenax to Sue Air Industries Over Attempt to Stop Merger, Seeks Over $20M in Damages",
-        "source": "",
-        "date": "Dec-02-26 02:18PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/tenax-sue-air-industries-over-191811019.html"
-      }
-    ],
-    "GCT": [
-      {
-        "title": "GigaCloud Technology Jumps From Key Level After Earnings Beat",
-        "source": "",
-        "date": "Nov-27-26 01:30PM",
-        "url": "https://www.investors.com/stock-lists/sector-leaders/gigacloud-stock-gct-technology-earnings-markets-investing?mod=IBD_FV"
-      },
-      {
-        "title": "GigaCloud Technology Inc to Participate in Two Investor Conferences in December",
-        "source": "",
-        "date": "01:05PM",
-        "url": "/news/427627/gigacloud-technology-inc-to-participate-in-two-investor-conferences-in-december"
-      }
-    ],
-    "HPQ": [
-      {
-        "title": "HP Reinvents the Partner Experience with Agentic AI",
-        "source": "",
-        "date": "Today 03:30PM",
-        "url": "/news/431898/hp-reinvents-the-partner-experience-with-agentic-ai"
-      },
-      {
-        "title": "HP Amplify: HP Puts AI to Work Across the Intelligent Workplace",
-        "source": "",
-        "date": "03:30PM",
-        "url": "/news/431899/hp-amplify-hp-puts-ai-to-work-across-the-intelligent-workplace"
-      },
-      {
-        "title": "HP Launches HP Wolf for AI to Contain Rogue Agents and Shine a Light on Shadow AI",
-        "source": "",
-        "date": "01:45PM",
-        "url": "/news/431879/hp-launches-hp-wolf-for-ai-to-contain-rogue-agents-and-shine-a-light-on-shadow-ai"
-      }
-    ],
     "ANET": [
       {
         "title": "AMAT, ANET, EQIX Stocks Make TD Cowens 2027 Best Ideas List On AI Infrastructure Bets",
@@ -4215,6 +4064,60 @@
         "source": "",
         "date": "Dec-01-26 04:30PM",
         "url": "https://www.marketwatch.com/data-news/arista-networks-inc-stock-outperforms-competitors-on-strong-trading-day-5ddcc0bc-7d574a7b7899?mod=mw_FV"
+      }
+    ],
+    "GCT": [
+      {
+        "title": "GigaCloud Technology Jumps From Key Level After Earnings Beat",
+        "source": "",
+        "date": "Nov-27-26 01:30PM",
+        "url": "https://www.investors.com/stock-lists/sector-leaders/gigacloud-stock-gct-technology-earnings-markets-investing?mod=IBD_FV"
+      },
+      {
+        "title": "GigaCloud Technology Inc to Participate in Two Investor Conferences in December",
+        "source": "",
+        "date": "01:05PM",
+        "url": "/news/427627/gigacloud-technology-inc-to-participate-in-two-investor-conferences-in-december"
+      }
+    ],
+    "CHWY": [
+      {
+        "title": "CHWY Stock Heads For Best Week Since April 2022: Analyst Questions If Chewys Earnings Rally Is Justified",
+        "source": "",
+        "date": "Dec-09-26 08:56PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/chwy-stock-heads-best-week-015638697.html"
+      },
+      {
+        "title": "Chewy soars as Petco stumbles. Is the pet business turning into subscriptions only",
+        "source": "",
+        "date": "06:27PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/chewy-soars-petco-stumbles-pet-232722025.html"
+      },
+      {
+        "title": "Chewy stock on track for best day ever as autoship sales grow, e-commerce play wins the pet space",
+        "source": "",
+        "date": "01:05PM",
+        "url": "https://finance.yahoo.com/markets/stocks/article/chewy-stock-on-track-for-best-day-ever-as-autoship-sales-grow-e-commerce-play-wins-the-pet-space-180559374.html"
+      }
+    ],
+    "HPQ": [
+      {
+        "title": "HP Reinvents the Partner Experience with Agentic AI",
+        "source": "",
+        "date": "Dec-09-26 03:30PM",
+        "url": "/news/431898/hp-reinvents-the-partner-experience-with-agentic-ai"
+      },
+      {
+        "title": "HP Amplify: HP Puts AI to Work Across the Intelligent Workplace",
+        "source": "",
+        "date": "03:30PM",
+        "url": "/news/431899/hp-amplify-hp-puts-ai-to-work-across-the-intelligent-workplace"
+      },
+      {
+        "title": "HP Launches HP Wolf for AI to Contain Rogue Agents and Shine a Light on Shadow AI",
+        "source": "",
+        "date": "01:45PM",
+        "url": "/news/431879/hp-launches-hp-wolf-for-ai-to-contain-rogue-agents-and-shine-a-light-on-shadow-ai"
       }
     ]
   },
