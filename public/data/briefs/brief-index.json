@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-10-intraday-1211.json",
+  "latest": "brief-2026-12-10-intraday-1304.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-10-intraday-1304",
+      "date": "2026-12-10",
+      "session": "intraday",
+      "label": "Intraday Brief — Thu Dec 10, 2026 (1:04 PM PT / Closing Bell)",
+      "file": "brief-2026-12-10-intraday-1304.json",
+      "regime": "Maximum Defense / Cash Preservation (0%-10% Max Exposure — Zero Overnight Buys, VIX 25.80 / 26.53 High)"
+    },
     {
       "id": "brief-2026-12-10-intraday-1211",
       "date": "2026-12-10",
@@ -711,14 +719,6 @@
       "session": "intraday",
       "label": "Intraday Brief • 10:28 AM PT (Scan #4)",
       "file": "brief-2026-11-24-intraday-1028.json",
-      "regime": "Market Update"
-    },
-    {
-      "id": "brief-2026-11-24-intraday-0905",
-      "date": "2026-11-24",
-      "session": "intraday",
-      "label": "Intraday Brief • 9:05 AM PT (Scan #3)",
-      "file": "brief-2026-11-24-intraday-0905.json",
       "regime": "Market Update"
     }
   ]
