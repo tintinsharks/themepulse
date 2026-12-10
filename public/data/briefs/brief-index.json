@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-10-intraday-1304.json",
+  "latest": "brief-2026-12-10-pm.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-10-pm",
+      "date": "2026-12-10",
+      "session": "pm",
+      "label": "Postmarket Brief — Thu Dec 10, 2026",
+      "file": "brief-2026-12-10-pm.json",
+      "regime": "Maximum Defense / Cash Preservation (0%-10% Max Exposure — Zero New Buys Until Follow-Through / Stabilization)"
+    },
     {
       "id": "brief-2026-12-10-intraday-1304",
       "date": "2026-12-10",
@@ -711,14 +719,6 @@
       "session": "intraday",
       "label": "Intraday Brief • 11:09 AM PT (Scan #5)",
       "file": "brief-2026-11-24-intraday-1109.json",
-      "regime": "Market Update"
-    },
-    {
-      "id": "brief-2026-11-24-intraday-1028",
-      "date": "2026-11-24",
-      "session": "intraday",
-      "label": "Intraday Brief • 10:28 AM PT (Scan #4)",
-      "file": "brief-2026-11-24-intraday-1028.json",
       "regime": "Market Update"
     }
   ]
