@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-10-0000",
-  "generatedAt": "2026-12-10T05:00:33.066Z",
+  "id": "zanger-2026-12-10-0055",
+  "generatedAt": "2026-12-10T05:55:30.205Z",
   "stamp": {
     "date": "2026-12-10",
-    "hhmm": "0000",
-    "pretty": "2026-12-10 00:00 ET",
+    "hhmm": "0055",
+    "pretty": "2026-12-10 00:55 ET",
     "hours": 0,
-    "minutes": 0,
+    "minutes": 55,
     "day": 4
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-10",
-  "subject": "🎯 Best Setups: VAC, WWW, FTDR · 37 BO · ⚠️ 8 DMG | SPY +0.1% QQQ +0.6% — 00:00 ET",
+  "subject": "🎯 Best Setups: VAC, WWW, FTDR · 37 BO · ⚠️ 8 DMG | SPY +0.1% QQQ +0.6% — 00:55 ET",
   "breakoutCount": 37,
   "moverCount": 40,
   "market": {
@@ -91,21 +91,21 @@
       },
       {
         "name": "Crude Oil",
-        "price": 82.08,
-        "change": 0.07,
-        "changePct": 0.08535544
+        "price": 82.1,
+        "change": 0.09,
+        "changePct": 0.10974
       },
       {
         "name": "Gold",
-        "price": 3821.7,
-        "change": 19.9,
-        "changePct": 0.52344
+        "price": 3803.1,
+        "change": 1.3,
+        "changePct": 0.03419433
       },
       {
         "name": "BTC/USD",
-        "price": 48784.28,
-        "change": -1641.97,
-        "changePct": -3.25618
+        "price": 48657.78,
+        "change": -1768.47,
+        "changePct": -3.50704
       }
     ],
     "vix": {
@@ -174,11 +174,11 @@
       "Market Quality 42/100 (NO · MINIMAL size · Downtrend). Defensive tape — capital preservation mode; avoid forcing breakouts.",
       "Index action: SPY +0.05% (CR 78%) · QQQ +0.61% (CR 88%) · IWM +0.74% (CR 83%) · DIA +0.02% (CR 71%). IWM leading vs DIA lagging. Buyers are in control near session highs.",
       "Breadth & rotation: 51% of liquid leaders green intraday (330↑ / 314↓); 5/11 sectors positive (leaders: XLB +1.3%, XLI +1.1%; laggards: XLV -0.7%, XLP -0.6%); 49% of stocks >50MA; Stockbee 4% movers 320↑ vs 87↓ (T2108 42.8%).",
-      "Tape & risk: VIX 20.73 (-5.0%) — normal volatility · 10Y yield 4.94% (-1.4%) · FOMC TODAY (Event risk!) · ⚠️ 8 RS 90+ leaders hit hard on volume · 37 breakouts firing against a weak tape — demand top RS/CR and tight risk."
+      "Tape & risk: VIX 20.73 (-5.0%) — normal volatility · 10Y yield 4.94% (-1.4%) · FOMC TODAY (Event risk!) · Breakout hold rate 33/37 (89%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 37 breakouts firing against a weak tape — demand top RS/CR and tight risk."
     ]
   },
   "delta": {
-    "hasPriorState": false,
+    "hasPriorState": true,
     "newBreakoutCount": 0,
     "fadedCount": 0,
     "fadedBreakouts": [],
@@ -3922,56 +3922,6 @@
     "fourOfFiveCount": 4
   },
   "headlines": {
-    "DNTH": [
-      {
-        "title": "Dianthus Therapeutics, Inc. Announces Proposed $300 Million Underwritten Public Offering",
-        "source": "",
-        "date": "Dec-09-26 04:20PM",
-        "url": "/news/431969/dianthus-therapeutics-inc-announces-proposed-300-million-underwritten-public-offering"
-      },
-      {
-        "title": "Dianthus Therapeutics Shares Rise 21% as Phase 2 Claseprubart Trial Meets Key Endpoints",
-        "source": "",
-        "date": "09:33AM",
-        "url": "/news/431810/dianthus-therapeutics-shares-rise-21-as-phase-2-claseprubart-trial-meets-key-endpoints"
-      },
-      {
-        "title": "How Dianthus, Up 16%, Is Taking On Argenx And Reversing Its Losing Spree",
-        "source": "",
-        "date": "09:22AM",
-        "url": "https://www.investors.com/news/technology/dianthus-therapeutics-mmn-argenx-rival?mod=IBD_FV"
-      }
-    ],
-    "U": [
-      {
-        "title": "3 Top Ranked Stocks Making New Highs (U, LNG, NUE)",
-        "source": "",
-        "date": "Dec-09-26 12:26PM",
-        "url": "/news/431886/3-top-ranked-stocks-making-new-highs-u-lng-nue"
-      },
-      {
-        "title": "Bull of the Day: Unity Software (U)",
-        "source": "",
-        "date": "Dec-03-26 03:30AM",
-        "url": "/news/429508/bull-of-the-day-unity-software-u"
-      }
-    ],
-    "WWW": [
-      {
-        "title": "4 Top Rated Stocks to Watch After a Record Black Friday: ANF, KSS, HAS, WWW",
-        "source": "",
-        "date": "Nov-30-26 01:06PM",
-        "url": "/news/428043/4-top-rated-stocks-to-watch-after-a-record-black-friday-anf-kss-has-www"
-      }
-    ],
-    "LOAR": [
-      {
-        "title": "Tenax to Sue Air Industries Over Attempt to Stop Merger, Seeks Over $20M in Damages",
-        "source": "",
-        "date": "Dec-02-26 02:18PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/tenax-sue-air-industries-over-191811019.html"
-      }
-    ],
     "MBX": [
       {
         "title": "MBX Biosciences Announces Proposed Public Offering of $400 Million of Common Stock",
@@ -4006,6 +3956,26 @@
         "url": "https://finance.yahoo.com/markets/stocks/articles/vktx-stock-clocks-best-day-000813735.html"
       }
     ],
+    "AMC": [
+      {
+        "title": "AMC CEO Threatens Legal Action Against Robinhood And 16 Other Exchanges Over Unauthorized Meme Coin",
+        "source": "",
+        "date": "Dec-07-26 02:53AM",
+        "url": "https://finance.yahoo.com/markets/crypto/articles/amc-ceo-threatens-legal-action-075346084.html"
+      },
+      {
+        "title": "Fight over tokenized stocks heats up as AMC asks SEC to require opt-in process",
+        "source": "",
+        "date": "Dec-02-26 12:20PM",
+        "url": "https://finance.yahoo.com/markets/crypto/articles/fight-over-tokenized-stocks-heats-172012490.html"
+      },
+      {
+        "title": "Airtel Mobile Commerce leads Panmure Liberums FTSE reshuffle forecast",
+        "source": "",
+        "date": "Nov-30-26 07:30AM",
+        "url": "https://finance.yahoo.com/markets/world-indices/articles/airtel-mobile-commerce-leads-panmure-123000913.html"
+      }
+    ],
     "VAC": [
       {
         "title": "Marriott Vacations Worldwide Corporation Announces Increased Quarterly Cash Dividend",
@@ -4026,24 +3996,60 @@
         "url": "https://finance.yahoo.com/markets/stocks/articles/marriott-vacations-growth-outlook-suggests-193000033.html"
       }
     ],
-    "AMC": [
+    "CHWY": [
       {
-        "title": "AMC CEO Threatens Legal Action Against Robinhood And 16 Other Exchanges Over Unauthorized Meme Coin",
+        "title": "CHWY Stock Heads For Best Week Since April 2022: Analyst Questions If Chewys Earnings Rally Is Justified",
         "source": "",
-        "date": "Dec-07-26 02:53AM",
-        "url": "https://finance.yahoo.com/markets/crypto/articles/amc-ceo-threatens-legal-action-075346084.html"
+        "date": "Dec-09-26 08:56PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/chwy-stock-heads-best-week-015638697.html"
       },
       {
-        "title": "Fight over tokenized stocks heats up as AMC asks SEC to require opt-in process",
+        "title": "Chewy soars as Petco stumbles. Is the pet business turning into subscriptions only",
         "source": "",
-        "date": "Dec-02-26 12:20PM",
-        "url": "https://finance.yahoo.com/markets/crypto/articles/fight-over-tokenized-stocks-heats-172012490.html"
+        "date": "06:27PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/chewy-soars-petco-stumbles-pet-232722025.html"
       },
       {
-        "title": "Airtel Mobile Commerce leads Panmure Liberums FTSE reshuffle forecast",
+        "title": "Chewy stock on track for best day ever as autoship sales grow, e-commerce play wins the pet space",
         "source": "",
-        "date": "Nov-30-26 07:30AM",
-        "url": "https://finance.yahoo.com/markets/world-indices/articles/airtel-mobile-commerce-leads-panmure-123000913.html"
+        "date": "01:05PM",
+        "url": "https://finance.yahoo.com/markets/stocks/article/chewy-stock-on-track-for-best-day-ever-as-autoship-sales-grow-e-commerce-play-wins-the-pet-space-180559374.html"
+      }
+    ],
+    "WWW": [
+      {
+        "title": "4 Top Rated Stocks to Watch After a Record Black Friday: ANF, KSS, HAS, WWW",
+        "source": "",
+        "date": "Nov-30-26 01:06PM",
+        "url": "/news/428043/4-top-rated-stocks-to-watch-after-a-record-black-friday-anf-kss-has-www"
+      }
+    ],
+    "LOAR": [
+      {
+        "title": "Tenax to Sue Air Industries Over Attempt to Stop Merger, Seeks Over $20M in Damages",
+        "source": "",
+        "date": "Dec-02-26 02:18PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/tenax-sue-air-industries-over-191811019.html"
+      }
+    ],
+    "DNTH": [
+      {
+        "title": "Dianthus Therapeutics, Inc. Announces Proposed $300 Million Underwritten Public Offering",
+        "source": "",
+        "date": "Dec-09-26 04:20PM",
+        "url": "/news/431969/dianthus-therapeutics-inc-announces-proposed-300-million-underwritten-public-offering"
+      },
+      {
+        "title": "Dianthus Therapeutics Shares Rise 21% as Phase 2 Claseprubart Trial Meets Key Endpoints",
+        "source": "",
+        "date": "09:33AM",
+        "url": "/news/431810/dianthus-therapeutics-shares-rise-21-as-phase-2-claseprubart-trial-meets-key-endpoints"
+      },
+      {
+        "title": "How Dianthus, Up 16%, Is Taking On Argenx And Reversing Its Losing Spree",
+        "source": "",
+        "date": "09:22AM",
+        "url": "https://www.investors.com/news/technology/dianthus-therapeutics-mmn-argenx-rival?mod=IBD_FV"
       }
     ],
     "ANET": [
@@ -4066,6 +4072,20 @@
         "url": "https://www.marketwatch.com/data-news/arista-networks-inc-stock-outperforms-competitors-on-strong-trading-day-5ddcc0bc-7d574a7b7899?mod=mw_FV"
       }
     ],
+    "U": [
+      {
+        "title": "3 Top Ranked Stocks Making New Highs (U, LNG, NUE)",
+        "source": "",
+        "date": "Dec-09-26 12:26PM",
+        "url": "/news/431886/3-top-ranked-stocks-making-new-highs-u-lng-nue"
+      },
+      {
+        "title": "Bull of the Day: Unity Software (U)",
+        "source": "",
+        "date": "Dec-03-26 03:30AM",
+        "url": "/news/429508/bull-of-the-day-unity-software-u"
+      }
+    ],
     "GCT": [
       {
         "title": "GigaCloud Technology Jumps From Key Level After Earnings Beat",
@@ -4078,26 +4098,6 @@
         "source": "",
         "date": "01:05PM",
         "url": "/news/427627/gigacloud-technology-inc-to-participate-in-two-investor-conferences-in-december"
-      }
-    ],
-    "CHWY": [
-      {
-        "title": "CHWY Stock Heads For Best Week Since April 2022: Analyst Questions If Chewys Earnings Rally Is Justified",
-        "source": "",
-        "date": "Dec-09-26 08:56PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/chwy-stock-heads-best-week-015638697.html"
-      },
-      {
-        "title": "Chewy soars as Petco stumbles. Is the pet business turning into subscriptions only",
-        "source": "",
-        "date": "06:27PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/chewy-soars-petco-stumbles-pet-232722025.html"
-      },
-      {
-        "title": "Chewy stock on track for best day ever as autoship sales grow, e-commerce play wins the pet space",
-        "source": "",
-        "date": "01:05PM",
-        "url": "https://finance.yahoo.com/markets/stocks/article/chewy-stock-on-track-for-best-day-ever-as-autoship-sales-grow-e-commerce-play-wins-the-pet-space-180559374.html"
       }
     ],
     "HPQ": [

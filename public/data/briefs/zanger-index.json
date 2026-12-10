@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-10-0000.json",
+  "latest": "zanger-2026-12-10-0055.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-10-0055",
+      "file": "zanger-2026-12-10-0055.json",
+      "date": "2026-12-10",
+      "et": "2026-12-10 00:55 ET",
+      "phase": "midday",
+      "label": "2026-12-10 00:55 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: VAC, WWW, FTDR · 37 BO · ⚠️ 8 DMG | SPY +0.1% QQQ +0.6% — 00:55 ET",
+      "breakoutCount": 37,
+      "moverCount": 40,
+      "decision": "NO",
+      "score": 42
+    },
     {
       "id": "zanger-2026-12-10-0000",
       "file": "zanger-2026-12-10-0000.json",
@@ -191,19 +204,6 @@
       "phase": "midday",
       "label": "2026-12-08 19:39 ET · INTRADAY UPDATE",
       "subject": "🎯 Best Setups: APPN, FROG, PRCH · 49 BO · ⚠️ 8 DMG | SPY +0.4% QQQ +0.9% — 19:39 ET",
-      "breakoutCount": 49,
-      "moverCount": 49,
-      "decision": "NO",
-      "score": 40
-    },
-    {
-      "id": "zanger-2026-12-08-1918",
-      "file": "zanger-2026-12-08-1918.json",
-      "date": "2026-12-08",
-      "et": "2026-12-08 19:18 ET",
-      "phase": "midday",
-      "label": "2026-12-08 19:18 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: APPN, FROG, PRCH · 49 BO · ⚠️ 8 DMG | SPY +0.4% QQQ +0.9% — 19:18 ET",
       "breakoutCount": 49,
       "moverCount": 49,
       "decision": "NO",
