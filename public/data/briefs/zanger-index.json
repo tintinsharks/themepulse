@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-09-1836.json",
+  "latest": "zanger-2026-12-09-2300.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-09-2300",
+      "file": "zanger-2026-12-09-2300.json",
+      "date": "2026-12-09",
+      "et": "2026-12-09 23:00 ET",
+      "phase": "midday",
+      "label": "2026-12-09 23:00 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: VAC, WWW, FTDR · 37 BO (11 NEW) · ⚠️ 8 DMG | SPY +0.1% QQQ +0.6% — 23:00 ET",
+      "breakoutCount": 37,
+      "moverCount": 40,
+      "decision": "NO",
+      "score": 42
+    },
     {
       "id": "zanger-2026-12-09-1836",
       "file": "zanger-2026-12-09-1836.json",
@@ -193,19 +206,6 @@
       "subject": "🎯 Best Setups: FROG, ZETA, OKTA · 35 BO (1 NEW) · ⚠️ 8 DMG | SPY +0.4% QQQ +0.9% — 18:46 ET",
       "breakoutCount": 35,
       "moverCount": 35,
-      "decision": "NO",
-      "score": 41
-    },
-    {
-      "id": "zanger-2026-12-08-1636",
-      "file": "zanger-2026-12-08-1636.json",
-      "date": "2026-12-08",
-      "et": "2026-12-08 16:36 ET",
-      "phase": "close",
-      "label": "2026-12-08 16:36 ET · CLOSING BELL WRAP",
-      "subject": "🏁 EOD Best Setups: FROG, ZETA, OKTA · 34 BO (4 NEW) · ⚠️ 8 DMG | SPY +0.5% QQQ +0.9% — 16:36 ET",
-      "breakoutCount": 34,
-      "moverCount": 34,
       "decision": "NO",
       "score": 41
     }
