@@ -1,0 +1,580 @@
+{
+  "id": "brief-2026-12-10-intraday-0708",
+  "date": "2026-12-10",
+  "session": "intraday",
+  "label": "Intraday Brief — Thu Dec 10, 2026 (7:08 AM PT Baseline)",
+  "headline": "AVGO (+6.5%) & MU (+2.9%) Power Opening Semi Reversal While IWM (-1.6%) & SPY (-0.9%) Lag; FEIM Surges +32.3%, S Defends $32.16 Stop, BIRK (-20.7%) & CIEN (-9.1%) Waterfall",
+  "regime": {
+    "posture": "Caution / Defensive Selective Exposure (15%-25%) — Bifurcated Tape",
+    "spy": {
+      "price": 718.47,
+      "chgPct": -0.87,
+      "open": 718.19,
+      "high": 725.58,
+      "low": 717.86
+    },
+    "qqq": {
+      "price": 650.7,
+      "chgPct": -0.46,
+      "open": 646.71,
+      "high": 657.43,
+      "low": 646.56
+    },
+    "iwm": {
+      "price": 268.01,
+      "chgPct": -1.63,
+      "open": 269.74,
+      "high": 270.5,
+      "low": 267.73
+    },
+    "smh": {
+      "price": 435.22,
+      "chgPct": -0.12,
+      "open": 428.28,
+      "high": 439.19,
+      "low": 427.33
+    },
+    "breadthSummary": "15 Leading vs 15 Breaking Down — Sharp divergence as AVGO/MU lift QQQ & SMH off opening lows while small caps (IWM -1.63%) and enterprise software/retail lag."
+  },
+  "macroTape": {
+    "vix": {
+      "value": 20.34,
+      "chgPct": -1.88,
+      "note": "Cooled off 22.27 opening spike despite SPY/IWM fade"
+    },
+    "us10y": {
+      "value": 4.95,
+      "chgBps": -5,
+      "note": "Holding below 5.00% after soft +0.2% Nov core CPI"
+    },
+    "wti": {
+      "value": 82.31,
+      "chgPct": 0.03,
+      "note": "Steady near $82"
+    },
+    "dxy": {
+      "value": 105.12,
+      "chgPct": 0,
+      "note": "Firm post-Fed hike"
+    }
+  },
+  "breakouts": [
+    {
+      "ticker": "FEIM",
+      "types": [
+        "QMAG",
+        "SB4%"
+      ],
+      "price": 80.35,
+      "chgPct": 32.29,
+      "zvr": 6.4,
+      "thrust": 44.2,
+      "cr": 92,
+      "rs": 94,
+      "layer": "Precision Timing + Space",
+      "note": "Expanding +5.1% above open on Q2 rev +35% ($23.1M), EPS $0.46 vs $0.18, record 56% GM (extended — do not chase)"
+    },
+    {
+      "ticker": "AVGO",
+      "types": [
+        "QMAG",
+        "SB$"
+      ],
+      "price": 337.05,
+      "chgPct": 6.54,
+      "zvr": 4.2,
+      "thrust": 27.5,
+      "cr": 61,
+      "rs": 91,
+      "layer": "AI Custom Silicon",
+      "note": "Blasted through 21d ($328.71) & 50d ($335.03) on 10.2M vol after $125B FY27 AI rev outlook + $20B buyback"
+    },
+    {
+      "ticker": "MU",
+      "types": [
+        "QMAG",
+        "SB$"
+      ],
+      "price": 760.81,
+      "chgPct": 2.94,
+      "zvr": 3.5,
+      "thrust": 17.8,
+      "cr": 69,
+      "rs": 90,
+      "layer": "Memory + HBM",
+      "note": "Reversal +4.85% from open crossing $741.23 pivot into buy zone on 8.65M vol"
+    },
+    {
+      "ticker": "AVAV",
+      "types": [
+        "9M",
+        "QMAG"
+      ],
+      "price": 143.63,
+      "chgPct": 2.55,
+      "zvr": 3.1,
+      "thrust": 14.1,
+      "cr": 56,
+      "rs": 96,
+      "layer": "Drones + Autonomous",
+      "note": "Defended $138 trail stop ($138.51 low) and surged to $147.60 high; extended post-EP"
+    },
+    {
+      "ticker": "S",
+      "types": [
+        "SB$"
+      ],
+      "price": 32.73,
+      "chgPct": 1.93,
+      "zvr": 1.8,
+      "thrust": 8.6,
+      "cr": 76,
+      "rs": 89,
+      "layer": "Cybersecurity",
+      "note": "Held exact $32.16 stop low and bounced cleanly in red tape"
+    },
+    {
+      "ticker": "OLLI",
+      "types": [
+        "ZANGER"
+      ],
+      "price": 96.77,
+      "chgPct": 0.35,
+      "zvr": 0.9,
+      "thrust": 4.2,
+      "cr": 63,
+      "rs": 88,
+      "layer": "Discount + Value Retail",
+      "note": "Brief push above $97.12 pivot to $97.66, now squatting slightly on light volume (99K)"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "AVAV",
+      "price": 143.63,
+      "chgPct": 2.55,
+      "zvr": 3.1,
+      "cr": 56,
+      "rs": 96,
+      "alerts": [
+        "BO",
+        "EXTENDED",
+        "TRAIL $138.50"
+      ],
+      "note": "Held $138.51 low and popped to $147.60; trim 1/3 into strength and raise trail stop to $138.50"
+    },
+    {
+      "list": "PORT",
+      "ticker": "S",
+      "price": 32.73,
+      "chgPct": 1.93,
+      "zvr": 1.8,
+      "cr": 76,
+      "rs": 89,
+      "alerts": [
+        "STOP DEFENDED"
+      ],
+      "note": "Tagged exact $32.16 stop low and reversed to $32.73; hold while above $32.16"
+    },
+    {
+      "list": "PORT",
+      "ticker": "ETON",
+      "price": 63.41,
+      "chgPct": 0.87,
+      "zvr": 1,
+      "cr": 99,
+      "rs": 96,
+      "alerts": [
+        "GREEN ON RED"
+      ],
+      "note": "Printing session highs ($63.42) in red tape; steady defensive hold"
+    },
+    {
+      "list": "PORT",
+      "ticker": "IOT",
+      "price": 40.67,
+      "chgPct": -2.45,
+      "zvr": 1.4,
+      "cr": 14,
+      "rs": 82,
+      "alerts": [
+        "STOP DANGER $40.33"
+      ],
+      "note": "Hit $40.50 low, just $0.34 above $40.33 hard stop; exit immediately if $40.33 breaks"
+    },
+    {
+      "list": "PORT",
+      "ticker": "DOCU",
+      "price": 83.17,
+      "chgPct": -1.37,
+      "zvr": 1.5,
+      "cr": 14,
+      "rs": 80,
+      "alerts": [
+        "STOP BREACHED"
+      ],
+      "note": "Failed opening bounce ($84.73) well below $88.50 stop; confirm full exit"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "OLLI",
+      "price": 96.77,
+      "chgPct": 0.35,
+      "zvr": 0.9,
+      "cr": 63,
+      "rs": 88,
+      "alerts": [
+        "SQUATTING $97.12"
+      ],
+      "note": "Cleared $97.12 to $97.66 then squatted on light vol; wait for 1.5x+ vol reclaim >$97.12"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "AMGN",
+      "price": 472.66,
+      "chgPct": -1.92,
+      "zvr": 1.2,
+      "cr": 14,
+      "rs": 84,
+      "alerts": [
+        "LOST 10D"
+      ],
+      "note": "Slipped below 10d SMA ($476.60); wait for 21d ($466.37) support or reclaim"
+    },
+    {
+      "list": "FLG",
+      "ticker": "CIEN",
+      "price": 240,
+      "chgPct": -9.12,
+      "zvr": 4.6,
+      "cr": 2,
+      "rs": 74,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN >=3%"
+      ],
+      "note": "Accelerating lower ($239.60 low) on Q4 EPS miss & inventory charge; avoid"
+    },
+    {
+      "list": "FLG",
+      "ticker": "ADBE",
+      "price": 205.41,
+      "chgPct": -1.29,
+      "zvr": 3.9,
+      "cr": 96,
+      "rs": 34,
+      "alerts": [
+        "OPENING BOUNCE"
+      ],
+      "note": "Bounced off $197.42 low to trim -6.3% PM gap, but low RS (34) remains avoid"
+    },
+    {
+      "list": "FLG",
+      "ticker": "BIRK",
+      "price": 25.78,
+      "chgPct": -20.66,
+      "zvr": 6.8,
+      "cr": 8,
+      "rs": 18,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN >=3%",
+        "NEW ATL"
+      ],
+      "note": "Waterfall breakdown to all-time low ($25.62) on 5%-6% FY27 growth warning"
+    }
+  ],
+  "layerUpdates": {
+    "summary": "15 Leading vs 15 Breaking Down — AI Custom Silicon (AVGO) and Memory (MU) staged sharp opening reversals while Optical Networking (CIEN), Footwear (BIRK), and Small Caps (IWM) absorbed heavy selling.",
+    "rows": [
+      {
+        "layer": "Precision Timing + Space",
+        "theme": "Defense",
+        "status": "Leading",
+        "rank": 97,
+        "delta1w": 10,
+        "todayPct": 32.29,
+        "thrust": 44.2,
+        "leaders": [
+          "FEIM",
+          "AVAV"
+        ],
+        "note": "FEIM (+32.3%) & AVAV (+2.6%) leading green-on-red defense momentum"
+      },
+      {
+        "layer": "AI Custom Silicon + Memory",
+        "theme": "Semiconductors",
+        "status": "Emerging",
+        "rank": 88,
+        "delta1w": 6,
+        "todayPct": 4.74,
+        "thrust": 22.6,
+        "leaders": [
+          "AVGO",
+          "MU"
+        ],
+        "note": "AVGO (+6.5%) & MU (+2.9%) decoupling sharply from NVDA (-2.4%) & INTC (-3.9%)"
+      },
+      {
+        "layer": "Cybersecurity",
+        "theme": "Software",
+        "status": "Leading",
+        "rank": 86,
+        "delta1w": 3,
+        "todayPct": 1.32,
+        "thrust": 6.4,
+        "leaders": [
+          "S",
+          "FTNT"
+        ],
+        "note": "S (+1.9%) & FTNT (+0.7%) showing rare software relative strength"
+      },
+      {
+        "layer": "Optical Networking",
+        "theme": "AI Infra",
+        "status": "Weakening",
+        "rank": 54,
+        "delta1w": -9,
+        "todayPct": -9.12,
+        "thrust": -18.4,
+        "leaders": [
+          "CIEN"
+        ],
+        "note": "CIEN (-9.1%) margin/inventory miss dragging optical peers"
+      },
+      {
+        "layer": "Footwear + Apparel",
+        "theme": "Consumer",
+        "status": "Breaking Down",
+        "rank": 19,
+        "delta1w": -16,
+        "todayPct": -20.66,
+        "thrust": -31.2,
+        "leaders": [
+          "BIRK"
+        ],
+        "note": "BIRK (-20.7% to ATL) capitulating on FY27 growth cut"
+      }
+    ]
+  },
+  "intradayMovers": {
+    "baselineTimePT": "7:08 AM PT",
+    "carryoverProgression": [],
+    "freshThisHour": [
+      {
+        "ticker": "FEIM",
+        "price": 80.35,
+        "chgPct": 32.29,
+        "fromOpenPct": 5.07,
+        "offHighPct": -0.7,
+        "zvr": 6.4,
+        "rs": 94,
+        "eps": 86,
+        "layer": "Precision Timing + Space",
+        "status": "Building / Accumulating (Extended)",
+        "catalyst": "Q2 FY27 rev +35% ($23.1M), EPS $0.46 vs $0.18, record 56% GM",
+        "url": "https://www.stocktitan.net/news/2026-12-09/"
+      },
+      {
+        "ticker": "AVGO",
+        "price": 337.05,
+        "chgPct": 6.54,
+        "fromOpenPct": 4.06,
+        "offHighPct": -2.5,
+        "zvr": 4.2,
+        "rs": 91,
+        "eps": 96,
+        "layer": "AI Custom Silicon",
+        "status": "Building / Accumulating",
+        "catalyst": "Raised FY27 AI rev outlook to $125B + $20B buyback; reclaimed 21d & 50d SMAs",
+        "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262343234-broadcom-stock-ai-outlook-125b-avgo-334-94-resistance-december-10-2026-tradingkey"
+      },
+      {
+        "ticker": "MU",
+        "price": 760.81,
+        "chgPct": 2.94,
+        "fromOpenPct": 4.85,
+        "offHighPct": -2.05,
+        "zvr": 3.5,
+        "rs": 90,
+        "eps": 98,
+        "layer": "Memory + HBM",
+        "status": "Building / Accumulating",
+        "catalyst": "Heavy-volume opening reversal (+4.85% from open) through $741.23 pivot",
+        "url": "https://www.heygotrade.com/en/news/nvidia-nvda-stock-news-december-10-2026/"
+      },
+      {
+        "ticker": "AVAV",
+        "price": 143.63,
+        "chgPct": 2.55,
+        "fromOpenPct": 2.58,
+        "offHighPct": -2.69,
+        "zvr": 3.1,
+        "rs": 96,
+        "eps": 82,
+        "layer": "Drones + Autonomous",
+        "status": "Building / Accumulating",
+        "catalyst": "Post-Q2 blowout continuation after defending $138.51 low",
+        "url": "https://www.avinc.com/2026/12/08/aerovironment-announces-fiscal-year-2027-second-quarter-results/"
+      },
+      {
+        "ticker": "S",
+        "price": 32.73,
+        "chgPct": 1.93,
+        "fromOpenPct": 0.74,
+        "offHighPct": -0.55,
+        "zvr": 1.8,
+        "rs": 89,
+        "eps": 78,
+        "layer": "Cybersecurity",
+        "status": "Holding Tight",
+        "catalyst": "Defended exact $32.16 stop low; green-on-red cyber RS",
+        "url": "https://marketchameleon.com/"
+      },
+      {
+        "ticker": "BIRK",
+        "price": 25.78,
+        "chgPct": -20.66,
+        "fromOpenPct": -6.49,
+        "offHighPct": -7.1,
+        "zvr": 6.8,
+        "rs": 18,
+        "eps": 62,
+        "layer": "Footwear + Apparel",
+        "status": "Fading / Reversing (Breakdown)",
+        "catalyst": "Cut FY27 growth outlook to 5%-6% on softer US holiday demand; new ATL",
+        "url": "https://www.tradingview.com/news/stocktwits:c71c88438094b:0-birkenstock-stock-slides-in-premarket-as-company-warns-of-slower-fy27-growth/"
+      },
+      {
+        "ticker": "DAKT",
+        "price": 15.01,
+        "chgPct": -10.33,
+        "fromOpenPct": 2.53,
+        "offHighPct": -8.81,
+        "zvr": 4.1,
+        "rs": 41,
+        "eps": 55,
+        "layer": "Commercial Displays",
+        "status": "Fading / Reversing (Breakdown)",
+        "catalyst": "Post-earnings gap-down hitting 52W low ($14.20)",
+        "url": "https://marketchameleon.com/"
+      },
+      {
+        "ticker": "CIEN",
+        "price": 240,
+        "chgPct": -9.12,
+        "fromOpenPct": -2.83,
+        "offHighPct": -7.31,
+        "zvr": 4.6,
+        "rs": 74,
+        "eps": 68,
+        "layer": "Optical Networking",
+        "status": "Fading / Reversing (Breakdown)",
+        "catalyst": "Q4 adj EPS $1.89 missed (-7.8%) on inventory charge",
+        "url": "https://www.zacks.com/stock/news/3043930/cien-q4-earnings-miss-as-inventory-charge-weighs-on-margins"
+      }
+    ],
+    "fadedOrDropped": [
+      {
+        "ticker": "SNPS",
+        "price": 454.19,
+        "chgPct": -0.69,
+        "note": "Briefly crossed $460 pivot ($461 high) then squatted back onto 50d SMA ($453.76)"
+      },
+      {
+        "ticker": "CHWY",
+        "price": 26.22,
+        "chgPct": -0.64,
+        "note": "Gave back opening pop ($26.88 high) into red"
+      },
+      {
+        "ticker": "AMD",
+        "price": 435.17,
+        "chgPct": -0.61,
+        "note": "Reversed from +1.24% ($446.50 high) back into red"
+      },
+      {
+        "ticker": "MRVL",
+        "price": 153.2,
+        "chgPct": -0.44,
+        "note": "Faded from +1.69% ($157.36 high) back into red"
+      }
+    ]
+  },
+  "leadingPulse": {
+    "breakouts": [
+      {
+        "ticker": "AVGO",
+        "price": 337.05,
+        "chgPct": 6.54,
+        "note": "Institutional EP above 21d ($328.71) & 50d ($335.03) on 10.2M vol; watch $335 hold"
+      },
+      {
+        "ticker": "MU",
+        "price": 760.81,
+        "chgPct": 2.94,
+        "note": "Triggered $741.23 pivot on 8.65M vol (buy zone $741.23-$778.29; stop $687.34)"
+      },
+      {
+        "ticker": "AVAV",
+        "price": 143.63,
+        "chgPct": 2.55,
+        "note": "Leading Defense EP holding >$138.50 trail stop"
+      }
+    ],
+    "supportTests": [
+      {
+        "ticker": "OLLI",
+        "price": 96.77,
+        "chgPct": 0.35,
+        "note": "Squatting just under $97.12 pivot on light 99K vol; needs 1.5x+ vol push"
+      },
+      {
+        "ticker": "SNPS",
+        "price": 454.19,
+        "chgPct": -0.69,
+        "note": "Testing 50d SMA ($453.76) after tagging $461.00; watch for volume reclaim"
+      },
+      {
+        "ticker": "ETON",
+        "price": 63.41,
+        "chgPct": 0.87,
+        "note": "Tight green-on-red biotech leader at session high"
+      },
+      {
+        "ticker": "COST",
+        "price": 1072.34,
+        "chgPct": -0.82,
+        "note": "Quiet pre-earnings consolidation ahead of AMC print (±3.6% avg implied move)"
+      }
+    ],
+    "stopAlerts": [
+      {
+        "ticker": "DOCU",
+        "price": 83.17,
+        "chgPct": -1.37,
+        "note": "STOP BREACHED ($88.50) — confirm exit"
+      },
+      {
+        "ticker": "IOT",
+        "price": 40.67,
+        "chgPct": -2.45,
+        "note": "STOP DANGER — $0.34 above $40.33 hard stop"
+      },
+      {
+        "ticker": "NVDA",
+        "price": 129.66,
+        "chgPct": -2.38,
+        "note": "Heavy distribution (42.0M vol) on Nscale Anthropic halt & 10-Q fine warning"
+      },
+      {
+        "ticker": "AMGN",
+        "price": 472.66,
+        "chgPct": -1.92,
+        "note": "Lost 10d SMA ($476.60); watch 21d ($466.37)"
+      }
+    ]
+  },
+  "watchlist1Line": "AVGO,MU,FEIM,AVAV,OLLI,S,ETON,SNPS,FTNT,COST,NVDA,IOT,DOCU,CIEN,BIRK,DAKT,INTC"
+}
