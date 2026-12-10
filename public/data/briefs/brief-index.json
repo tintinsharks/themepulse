@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-10-intraday-0708.json",
+  "latest": "brief-2026-12-10-intraday-0814.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-10-intraday-0814",
+      "date": "2026-12-10",
+      "session": "intraday",
+      "label": "Intraday Brief — Thu Dec 10, 2026 (8:14 AM PT)",
+      "file": "brief-2026-12-10-intraday-0814.json",
+      "regime": "Defensive / Capital Preservation (10%-15% Max Exposure — No New Buys Into Selling)"
+    },
     {
       "id": "brief-2026-12-10-intraday-0708",
       "date": "2026-12-10",
@@ -712,14 +720,6 @@
       "label": "ThemePulse Postmarket Brief — 2026-11-23",
       "file": "brief-2026-11-23-pm.json",
       "regime": "Market Update"
-    },
-    {
-      "id": "brief-2026-11-23-intraday-1305",
-      "date": "2026-11-23",
-      "session": "intraday",
-      "label": "1:05 PM PT Closing-Bell Intraday Brief",
-      "file": "brief-2026-11-23-intraday-1305.json",
-      "regime": "Confirmed Follow-Through Day Expansion — Broad Institutional Accumulation Into the Closing Bell"
     }
   ]
 }
