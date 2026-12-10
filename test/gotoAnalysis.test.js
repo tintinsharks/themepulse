@@ -7,6 +7,7 @@ import {
   buildPresetScreensDigest,
   detectCatalystDrivers,
   filterGoToCandidates,
+  isRowMechanicalLockIn,
 } from "../src/lead/gotoAnalysis.js";
 import { buildEmailHtml, buildMarkdown } from "../scripts/zanger-briefing.mjs";
 
@@ -180,24 +181,40 @@ test("buildPresetScreensDigest evaluates tuned Pullback, Early, and Tight Bases 
   assert.match(openMd, /\*\*Tight Bases \(2DT\)\*\*: `COIL`/);
 });
 
-test("TODAYS_BEST_PRESET captures liquid volume breakouts across uptrends and rotation days while excluding junk", () => {
+test("TODAYS_BEST_PRESET & isRowMechanicalLockIn enforce all 5 mechanical gates while passing strong uptrend and rotation breakouts", () => {
   const sample = [
-    // Rotation breakout (below 50d / >15% off 52wH, high RS + strong volume) — MUST PASS
-    { ticker: "MU", isBreakout: true, avgDollarVol: 24e9, adr: 7.3, zvr: 1.6, rs: 93, off52: -22, chg: 11.1, cr: 99, theme: "AI Infra" },
-    // Clean uptrend leader breakout — MUST PASS
-    { ticker: "XNCR", isBreakout: true, avgDollarVol: 62e6, adr: 5.3, zvr: 2.2, rs: 98, off52: -6, chg: 7.5, cr: 96, theme: "Healthcare" },
-    // Non-breakout lagging red leader — MUST EXCLUDE
-    { ticker: "RPD", isBreakout: false, avgDollarVol: 45e6, adr: 6.0, zvr: 3.3, rs: 96, off52: -10, chg: -12.9, cr: 5, theme: "Cyber" },
+    // Rotation breakout (2+ tags, CR 99%, ZVR 1.6x, +11.1%, RS 93) — MUST PASS
+    { ticker: "MU", isBreakout: true, breakoutTypes: ["SB4%", "SB$", "QMAG"], avgDollarVol: 24e9, adr: 7.3, zvr: 1.6, rs: 93, off52: -22, chg: 11.1, cr: 99, theme: "AI Infra" },
+    // Clean uptrend leader breakout (single ZANGER tag still passes!) — MUST PASS
+    { ticker: "PRCH", isBreakout: true, breakoutTypes: ["ZANGER"], avgDollarVol: 45e6, adr: 5.3, zvr: 2.5, rs: 98, off52: -6, chg: 3.2, cr: 91, theme: "Software" },
+    // Squat (CR < 75%) — MUST EXCLUDE
+    { ticker: "SQUAT", isBreakout: true, breakoutTypes: ["SB4%", "SB$"], avgDollarVol: 60e6, adr: 5.0, zvr: 2.0, rs: 92, off52: -5, chg: 5.0, cr: 62, theme: "Software" },
+    // Opening climax blowoff (ZVR > 8x, e.g. NAVN 19.7x) — MUST EXCLUDE
+    { ticker: "CLIMAX", isBreakout: true, breakoutTypes: ["ZANGER", "SB4%", "SB$", "QMAG"], avgDollarVol: 93e6, adr: 8.0, zvr: 12.3, rs: 98, off52: -2, chg: 19.4, cr: 82, theme: "Software" },
+    // Small pop (Chg < 3%) — MUST EXCLUDE
+    { ticker: "SMALL", isBreakout: true, breakoutTypes: ["SB$", "QMAG"], avgDollarVol: 80e6, adr: 4.5, zvr: 2.0, rs: 90, off52: -4, chg: 2.1, cr: 90, theme: "Consumer" },
+    // Single non-Zanger/QMAG tag (SB$ only) — MUST EXCLUDE
+    { ticker: "ONE_TAG", isBreakout: true, breakoutTypes: ["SB$"], avgDollarVol: 90e6, adr: 4.5, zvr: 2.0, rs: 88, off52: -5, chg: 3.8, cr: 92, theme: "Consumer" },
+    // Non-breakout red leader — MUST EXCLUDE
+    { ticker: "RPD", isBreakout: false, breakoutTypes: [], avgDollarVol: 45e6, adr: 6.0, zvr: 3.3, rs: 96, off52: -10, chg: -12.9, cr: 5, theme: "Cyber" },
     // Oversold dead-cat bounce with RS < 50 — MUST EXCLUDE
-    { ticker: "BTDR", isBreakout: true, avgDollarVol: 51e6, adr: 15.7, zvr: 1.4, rs: 12, off52: -60, chg: 22.0, cr: 97, theme: "Fintech" },
+    { ticker: "BTDR", isBreakout: true, breakoutTypes: ["SB4%", "SB$"], avgDollarVol: 51e6, adr: 15.7, zvr: 1.4, rs: 12, off52: -60, chg: 22.0, cr: 97, theme: "Fintech" },
     // Weak volume breakout (ZVR < 1.3) — MUST EXCLUDE
-    { ticker: "WEAKV", isBreakout: true, avgDollarVol: 80e6, adr: 4.5, zvr: 0.9, rs: 88, off52: -5, chg: 4.1, cr: 85, theme: "Software" },
+    { ticker: "WEAKV", isBreakout: true, breakoutTypes: ["SB4%", "SB$"], avgDollarVol: 80e6, adr: 4.5, zvr: 1.1, rs: 88, off52: -5, chg: 4.1, cr: 85, theme: "Software" },
     // Illiquid breakout (<$20M) — MUST EXCLUDE
-    { ticker: "THIN", isBreakout: true, avgDollarVol: 8e6, adr: 6.0, zvr: 2.4, rs: 91, off52: -4, chg: 8.0, cr: 92, theme: "Software" },
+    { ticker: "THIN", isBreakout: true, breakoutTypes: ["SB4%", "SB$"], avgDollarVol: 8e6, adr: 6.0, zvr: 2.4, rs: 91, off52: -4, chg: 8.0, cr: 92, theme: "Software" },
   ];
 
+  assert.equal(isRowMechanicalLockIn(sample[0]), true);
+  assert.equal(isRowMechanicalLockIn(sample[1]), true);
+  assert.equal(isRowMechanicalLockIn(sample[2]), false);
+  assert.equal(isRowMechanicalLockIn(sample[3]), false);
+  assert.equal(isRowMechanicalLockIn(sample[4]), false);
+  assert.equal(isRowMechanicalLockIn(sample[5]), false);
+
   const hits = filterGoToCandidates(sample, { preset: TODAYS_BEST_PRESET });
-  assert.deepEqual(hits.map((r) => r.ticker), ["MU", "XNCR"]);
+  assert.deepEqual(hits.map((r) => r.ticker), ["MU", "PRCH"]);
+  assert.equal(TODAYS_BEST_PRESET.onlyLockIn, true);
   assert.deepEqual(TODAYS_BEST_PRESET.defaultSort, { k: "aplus", d: -1 });
 });
 

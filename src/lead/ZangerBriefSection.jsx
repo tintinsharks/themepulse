@@ -53,6 +53,7 @@ import {
   isRow2dt,
   isRow8w,
   isRowEarlyWakeup,
+  isRowMechanicalLockIn,
   isRowPullback50,
 } from "./gotoAnalysis.js";
 import { buildConfluenceScan } from "./confluenceMath.js";
@@ -121,6 +122,7 @@ function sanitizePresetConfig(raw, fallback = DEFAULT_GOTO_PRESET) {
     only30m: Boolean(raw.only30m),
     onlyRvolBull: Boolean(raw.onlyRvolBull),
     onlyRvolBear: Boolean(raw.onlyRvolBear),
+    onlyLockIn: Boolean(raw.onlyLockIn),
     onlyNear52w: raw.onlyNear52w == null ? fallback.onlyNear52w : Boolean(raw.onlyNear52w),
     onlyFresh: raw.onlyFresh == null ? fallback.onlyFresh : Boolean(raw.onlyFresh),
     onlyEmaStack: Boolean(raw.onlyEmaStack),
@@ -189,6 +191,7 @@ function matchesPreset(cur, target) {
     cur.only30m === Boolean(target.only30m) &&
     cur.onlyRvolBull === Boolean(target.onlyRvolBull) &&
     cur.onlyRvolBear === Boolean(target.onlyRvolBear) &&
+    cur.onlyLockIn === Boolean(target.onlyLockIn) &&
     cur.onlyNear52w === Boolean(target.onlyNear52w) &&
     cur.onlyFresh === Boolean(target.onlyFresh) &&
     cur.onlyEmaStack === Boolean(target.onlyEmaStack) &&
@@ -319,6 +322,7 @@ export default function ZangerBriefSection({
   const [only30m, setOnly30m] = useState(() => loadGotoPreset().only30m); // secondary filter: triggered 30-Minute Pivot
   const [onlyRvolBull, setOnlyRvolBull] = useState(() => loadGotoPreset().onlyRvolBull); // secondary filter: 30m RVol@T high Cum %ile + green 2x-4x bars
   const [onlyRvolBear, setOnlyRvolBear] = useState(() => loadGotoPreset().onlyRvolBear); // secondary filter: 30m RVol@T high Cum %ile + red 2x-4x bars
+  const [onlyLockIn, setOnlyLockIn] = useState(() => loadGotoPreset().onlyLockIn); // 5-rule mechanical Lock-In breakout filter (CR>=75%, ZVR 1.3-8x, Chg>=3%, 2+ BO or ZANGER/QMAG)
   const [onlyNear52w, setOnlyNear52w] = useState(() => {
     try {
       const saved = localStorage.getItem("tp-brief-near52w");
@@ -472,6 +476,7 @@ export default function ZangerBriefSection({
     setOnly30m(preset.only30m);
     setOnlyRvolBull(Boolean(preset.onlyRvolBull));
     setOnlyRvolBear(Boolean(preset.onlyRvolBear));
+    setOnlyLockIn(Boolean(preset.onlyLockIn));
     setOnlyNear52w(preset.onlyNear52w);
     setOnlyFresh(Boolean(preset.onlyFresh));
     setOnlyEmaStack(Boolean(preset.onlyEmaStack));
@@ -512,6 +517,7 @@ export default function ZangerBriefSection({
     only30m,
     onlyRvolBull,
     onlyRvolBear,
+    onlyLockIn,
     onlyNear52w,
     onlyFresh,
     onlyEmaStack,
@@ -577,6 +583,7 @@ export default function ZangerBriefSection({
     only30m,
     onlyRvolBull,
     onlyRvolBear,
+    onlyLockIn,
     onlyNear52w,
     onlyFresh,
     onlyEmaStack,
@@ -597,7 +604,7 @@ export default function ZangerBriefSection({
     epsOnly,
     cleanOnly,
   }), [
-    catTab, baseFilter, boFilter, only9M, onlyOrh, only30m, onlyRvolBull, onlyRvolBear, onlyNear52w,
+    catTab, baseFilter, boFilter, only9M, onlyOrh, only30m, onlyRvolBull, onlyRvolBear, onlyLockIn, onlyNear52w,
     onlyFresh, onlyEmaStack, onlyEarly, onlyPullback, only2dt, only8w, onlyVsSpy, onlyPp, onlyConfluence, minDollarVol,
     noHealth, themeFilter, excludedThemes, minAdr, minZvr, minRs, epsOnly, cleanOnly,
   ]);
@@ -965,10 +972,10 @@ export default function ZangerBriefSection({
     return new Set(uni.bluedot.map((r) => r.t));
   }, [stockMap, layers, tickerLayer]);
 
-  // On-demand 30m OHLC scan: only fetches 30m bars when ORH, 30m, RVol↑, or RVol↓ is explicitly toggled ON
-  // (up to 120 filtered stocks — 100% of the Go-To pool — with zero background fetch overhead).
+  // On-demand 30m OHLC scan: only fetches 30m bars when ORH, 30m, RVol↑, RVol↓, or Lock-In (Today's Best) is active
+  // (up to 120 filtered stocks — 100% of the Go-To / Today's Best pool — with zero background fetch overhead).
   const pivot30Scan = useMemo(() => {
-    if (catTab === "ext" || (!onlyOrh && !only30m && !onlyRvolBull && !onlyRvolBear)) {
+    if (catTab === "ext" || (!onlyOrh && !only30m && !onlyRvolBull && !onlyRvolBear && !onlyLockIn)) {
       return { key: "", total: 0, scanned: 0, cap: BARS30_ACTIVE_MAX };
     }
     const raw = liveComputed ? liveComputed.allScored : [...(snap?.zangerMovers || []), ...(snap?.onDeckRsl || [])];
@@ -995,6 +1002,7 @@ export default function ZangerBriefSection({
       if (onlyPullback && !isRowPullback50(r, stockMap, tickerLayer)) return false;
       if (only2dt && !isRow2dt(r, stockMap)) return false;
       if (only8w && !isRow8w(r, stockMap)) return false;
+      if (onlyLockIn && !isRowMechanicalLockIn(r)) return false;
       if (onlyVsSpy && !isRowVsSpy(r, spyChg)) return false;
       if (onlyPp && (r.ppCount ?? stockMap?.[r.ticker]?.pp_count_30d ?? 0) < 2) return false;
       if (onlyConfluence && !confluenceByTicker.get(r.ticker)?.isDualConfluence) return false;
@@ -1084,6 +1092,7 @@ export default function ZangerBriefSection({
     onlyPullback,
     only2dt,
     only8w,
+    onlyLockIn,
     onlyVsSpy,
     onlyPp,
     onlyConfluence,
@@ -1589,6 +1598,17 @@ export default function ZangerBriefSection({
     confluenceByTicker.get(r?.ticker)?.isDualConfluence ||
     (tier1ByTicker.get(r?.ticker)?.confluenceScore ?? 0) >= 3
   );
+  const isRow30mLock = (r) => {
+    if (!isRowMechanicalLockIn(r)) return false;
+    const p30 = pivot30ByTicker.get(r?.ticker);
+    if (!p30) return false;
+    return Boolean(
+      p30.openingRange?.status === "ORH_BO" &&
+      p30.aboveVwap === true &&
+      p30.rvolSurge?.active &&
+      p30.rvolSurge.direction === "bull"
+    );
+  };
   const passesSyncFilters = (r) => {
     if (only9M && !isRow9M(r)) return false;
     if (onlyNear52w && !isRowNear52w(r)) return false;
@@ -1598,6 +1618,7 @@ export default function ZangerBriefSection({
     if (onlyPullback && !isRowPullback50(r, stockMap, tickerLayer)) return false;
     if (only2dt && !isRow2dt(r, stockMap)) return false;
     if (only8w && !isRow8w(r, stockMap)) return false;
+    if (onlyLockIn && !isRowMechanicalLockIn(r)) return false;
     if (onlyVsSpy && !isRowVsSpy(r, spyChg)) return false;
     if (onlyPp && getRowPpCount(r) < 2) return false;
     if (onlyConfluence && !isRowConfluence(r)) return false;
@@ -1627,6 +1648,7 @@ export default function ZangerBriefSection({
   const count30m = syncFilteredRows.filter(isRow30m).length;
   const countRvolBull = syncFilteredRows.filter(isRowRvolBull).length;
   const countRvolBear = syncFilteredRows.filter(isRowRvolBear).length;
+  const countLockIn = tabBaseRows.filter(isRowMechanicalLockIn).length;
   const countNear52w = tabBaseRows.filter(isRowNear52w).length;
   const countFresh = tabBaseRows.filter(isRowFresh).length;
   const countEmaStack = tabBaseRows.filter(isRowEmaStack).length;
@@ -1637,12 +1659,28 @@ export default function ZangerBriefSection({
   const countVsSpy = tabBaseRows.filter((r) => isRowVsSpy(r, spyChg)).length;
   const countConfluence = tabBaseRows.filter(isRowConfluence).length;
   const todaysBestCount = universePool.filter((r) => (
-    r?.isBreakout &&
+    isRowMechanicalLockIn(r) &&
     getRowAvgDollarVol(r) >= TODAYS_BEST_PRESET.minDollarVol &&
-    (r.zvr ?? 0) >= TODAYS_BEST_PRESET.minZvr &&
     (r.adr ?? -1) >= TODAYS_BEST_PRESET.minAdr &&
     (r.rs ?? 0) >= TODAYS_BEST_PRESET.minRs
   )).length;
+  const isPre10amEt = (() => {
+    if (!liveComputed?.isLive) return false;
+    try {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York",
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23",
+      }).formatToParts(new Date());
+      const hh = Number(parts.find((p) => p.type === "hour")?.value);
+      const mm = Number(parts.find((p) => p.type === "minute")?.value);
+      const mins = hh * 60 + mm;
+      return mins >= 570 && mins < 600; // 09:30 .. 09:59 ET
+    } catch {
+      return false;
+    }
+  })();
   const isRedSpyTape = spyChg != null && spyChg <= -0.25;
 
   const filteredNoTheme = syncFilteredNoTheme.filter((r) => {
@@ -1783,6 +1821,7 @@ export default function ZangerBriefSection({
       if (k === "aplus") return aPlusByTicker.get(r.ticker)?.score ?? 0;
       if (k === "sig") {
         return (r.breakoutTypes?.length || 0) * 10
+          + (isRow30mLock(r) ? 8 : 0)
           + (isRow30m(r) ? 6 : 0)
           + (isRowRvolBull(r) || isRowRvolBear(r) ? 5 : 0)
           + (isRowOrh(r) ? 3 : 0)
@@ -2292,7 +2331,7 @@ export default function ZangerBriefSection({
             <button
               type="button"
               onClick={() => applyGotoPreset(TODAYS_BEST_PRESET)}
-              title="1-click Today's Best: Live Breakouts · All Universe · ≥$20M · ZVR ≥ 1.3× · RS ≥ 50 · ADR ≥ 3% · ranked by A+ Score (works in both uptrends & rotation days — pair with RVol↑ for 30m confirmation) · bookmark ?preset=best"
+              title="1-click Today's Best (5-rule Mechanical Lock-In): Live Breakouts · CR ≥ 75% · ZVR 1.3–8× · Chg ≥ +3% · 2+ BO tags or ZANGER/QMAG · RS ≥ 50 · ADR ≥ 3% · ≥$20M · auto-checks 30m bars for 🔒 LOCK (ORH + VWAP + RVol↑) · ranked by A+ Score · bookmark ?preset=best"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -2927,6 +2966,21 @@ export default function ZangerBriefSection({
                 >
                   RVol↓{(onlyRvolBear || countRvolBear > 0) && <> <span style={{ opacity: 0.75 }}>{countRvolBear}</span></>}
                 </button>
+                <button
+                  onClick={() => setOnlyLockIn((v) => !v)}
+                  title="5-Rule Mechanical Lock-In Breakout: CR ≥ 75% · ZVR 1.3–8× · Chg ≥ +3% · 2+ BO tags or ZANGER/QMAG · auto-checks 30m bars for 🔒 LOCK (ORH + VWAP + RVol↑)"
+                  style={{ ...chipStyle(onlyLockIn, "#fbbf24"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  🔒 Lock-In <span style={{ opacity: 0.75 }}>{countLockIn}</span>
+                </button>
+                {onlyLockIn && isPre10amEt && (
+                  <span
+                    title="First 30 minutes (09:30–10:00 ET) carry higher open-print squat risk — highest close probability begins after 10:00–10:15 ET once 30m ORH sets"
+                    style={{ fontSize: 9.5, fontFamily: MONO, color: "#fbbf24", fontWeight: 700 }}
+                  >
+                    ⏳ &lt;10:00 ET
+                  </span>
+                )}
                 {(isRedSpyTape || onlyVsSpy) && (
                   <button
                     onClick={() => setOnlyVsSpy((v) => !v)}
@@ -2942,7 +2996,7 @@ export default function ZangerBriefSection({
                   <span style={{ fontSize: 9.5, fontFamily: MONO, color: A.textMuted }}>
                     30m… ({pivot30Scan.scanned})
                   </span>
-                ) : any30mFilter && pivot30Scan.total > pivot30Scan.scanned ? (
+                ) : (any30mFilter || onlyLockIn) && pivot30Scan.total > pivot30Scan.scanned ? (
                   <span
                     title={`Checked 30m intraday bars for the top ${pivot30Scan.scanned} of ${pivot30Scan.total} matching stocks${onlyRvolBear && !onlyRvolBull ? " (ranked by red volume pace)" : onlyRvolBull && onlyRvolBear ? " (60 bull + 60 bear by volume pace)" : onlyRvolBull ? " (ranked by green volume pace)" : " (ranked by live Thrust)"}. Narrow BASE, ADR, or Themes to scan 100%.`}
                     style={{ fontSize: 9.5, fontFamily: MONO, color: A.textMuted }}
@@ -2988,11 +3042,18 @@ export default function ZangerBriefSection({
                 >
                   RVol↓{(onlyRvolBear || countRvolBear > 0) && <> <span style={{ opacity: 0.75 }}>{countRvolBear}</span></>}
                 </button>
+                <button
+                  onClick={() => setOnlyLockIn((v) => !v)}
+                  title="5-Rule Mechanical Lock-In Breakout: CR ≥ 75% · ZVR 1.3–8× · Chg ≥ +3% · 2+ BO tags or ZANGER/QMAG · auto-checks 30m bars for 🔒 LOCK (ORH + VWAP + RVol↑)"
+                  style={{ ...chipStyle(onlyLockIn, "#fbbf24"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  🔒 Lock-In <span style={{ opacity: 0.75 }}>{countLockIn}</span>
+                </button>
                 {bars30Loading ? (
                   <span style={{ fontSize: 9.5, fontFamily: MONO, color: A.textMuted }}>
                     30m… ({pivot30Scan.scanned})
                   </span>
-                ) : any30mFilter && pivot30Scan.total > pivot30Scan.scanned ? (
+                ) : (any30mFilter || onlyLockIn) && pivot30Scan.total > pivot30Scan.scanned ? (
                   <span
                     title={`Checked 30m intraday bars for the top ${pivot30Scan.scanned} of ${pivot30Scan.total} matching stocks${onlyRvolBear && !onlyRvolBull ? " (ranked by red volume pace)" : onlyRvolBull && onlyRvolBear ? " (60 bull + 60 bear by volume pace)" : onlyRvolBull ? " (ranked by green volume pace)" : " (ranked by live Thrust)"}. Narrow BASE, ADR, or Themes to scan 100%.`}
                     style={{ fontSize: 9.5, fontFamily: MONO, color: A.textMuted }}
@@ -3365,6 +3426,13 @@ export default function ZangerBriefSection({
                   const row30m = p30?.pivot?.state === "TRIGGERED";
                   const rvolS = p30?.rvolSurge?.active ? p30.rvolSurge : null;
                   const rvolIsBull = rvolS?.direction === "bull";
+                  const rowLock30m = Boolean(
+                    isRowMechanicalLockIn(m) &&
+                    rowOrh &&
+                    p30?.aboveVwap === true &&
+                    rvolS &&
+                    rvolIsBull
+                  );
                   const rvolBarsTxt = rvolS?.barRvols?.length
                     ? rvolS.barRvols.map((v) => `${v.toFixed(1)}×`).join(" → ")
                     : rvolS?.barRvol != null
@@ -3383,6 +3451,9 @@ export default function ZangerBriefSection({
                     : "";
                   const rvolTip = rvolS
                     ? `RVol@T ${rvolIsBull ? "Bull Surge" : "Bear Distribution"} (${rvolS.strength === "strong" ? "STRONG" : "ACTIVE"}${rvolS.stepping ? " · stepping" : ""}${rvolS.cumRising ? " · Cum↗" : ""}) · Cum ${rvolS.cumPctileLabel} %ile (${rvolS.cumRvol != null ? `${rvolS.cumRvol.toFixed(1)}×` : "—"}) · ${rvolS.streak} ${rvolIsBull ? "green" : "red"} 30m bar${rvolS.streak === 1 ? "" : "s"} in 2–4× (${rvolBarsTxt}) · ${rvolIsBull ? `Up Vol ${rvolS.upVolPct ?? "—"}%` : `Dn Vol ${rvolS.dnVolPct ?? "—"}%`} · ${rvolS.daysAvg}d avg — click to open 30m RVol@T chart`
+                    : "";
+                  const lock30mTip = rowLock30m
+                    ? `🔒 LOCKED-IN (5-Rule Mechanical + 30m Confirmed): CR ${Math.round(m.cr ?? 0)}% · ZVR ${m.zvr?.toFixed(1)}× · +${m.chg?.toFixed(1)}% · Above 30m ORH · Above VWAP · RVol↑ ${rvolS.cumPctileLabel} %ile (${rvolBarsTxt}) — click to open 30m chart`
                     : "";
                   return (
                   <tr
@@ -3421,6 +3492,15 @@ export default function ZangerBriefSection({
                             ⚡
                           </span>
                         ) : null}
+                        {rowLock30m && (
+                          <span
+                            onClick={open30m}
+                            title={lock30mTip}
+                            style={{ fontSize: 9, fontWeight: 800, fontFamily: MONO, padding: "0.5px 3.5px", lineHeight: 1.15, borderRadius: 3, background: "rgba(251,191,36,0.22)", color: "#fbbf24", border: "1px solid rgba(251,191,36,0.75)", cursor: "pointer", marginLeft: 2, whiteSpace: "nowrap" }}
+                          >
+                            🔒 LOCK
+                          </span>
+                        )}
                         {row30m && (
                           <span
                             onClick={open30m}

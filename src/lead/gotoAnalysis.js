@@ -223,9 +223,9 @@ export const CONFLUENCE_PRESET = {
   defaultSort: { k: "confluence", d: -1 },
 };
 
-// Single-click "Today's Best" preset: live liquid breakouts across the full universe
-// (ZVR >= 1.3x, RS >= 50, ADR >= 3%, $20M+) sorted by Actionable A+ Score descending.
-// Works in both bull uptrends and rotation/reversal days without getting trapped in lagging RS groups.
+// Single-click "Today's Best" preset: 5-rule mechanical Lock-In breakouts across the full universe
+// (CR >= 75%, ZVR 1.3x–8.0x, Chg >= +3%, 2+ breakout tags or ZANGER/QMAG, RS >= 50, ADR >= 3%, $20M+)
+// sorted by Actionable A+ Score descending. Works in both uptrends and rotation/reversal days.
 export const TODAYS_BEST_PRESET = {
   catTab: "bo",
   baseFilter: "all",
@@ -235,6 +235,7 @@ export const TODAYS_BEST_PRESET = {
   only30m: false,
   onlyRvolBull: false,
   onlyRvolBear: false,
+  onlyLockIn: true,
   onlyNear52w: false,
   onlyFresh: false,
   onlyEmaStack: false,
@@ -256,6 +257,26 @@ export const TODAYS_BEST_PRESET = {
   cleanOnly: false,
   defaultSort: { k: "aplus", d: -1 },
 };
+
+// 5-rule mechanical Lock-In breakout filter:
+// CR >= 75% (no squats), ZVR 1.3x–8.0x (no weak drifts or opening climax blowoffs),
+// Chg >= +3.0% (real expansion), and multi-tag breakout confirmation (2+ tags or ZANGER/QMAG).
+export function isRowMechanicalLockIn(r, {
+  minCr = 75,
+  minZvr = 1.3,
+  maxZvr = 8.0,
+  minChg = 3.0,
+} = {}) {
+  if (!r || !r.isBreakout) return false;
+  const cr = r.cr;
+  const zvr = r.zvr;
+  const chg = r.chg;
+  if (typeof cr !== "number" || !Number.isFinite(cr) || cr < minCr) return false;
+  if (typeof zvr !== "number" || !Number.isFinite(zvr) || zvr < minZvr || zvr > maxZvr) return false;
+  if (typeof chg !== "number" || !Number.isFinite(chg) || chg < minChg) return false;
+  const tags = Array.isArray(r.breakoutTypes) ? r.breakoutTypes : [];
+  return tags.length >= 2 || tags.includes("ZANGER") || tags.includes("QMAG");
+}
 
 // Early wake-up: green / above open, not yet extended (> 1.15x ADR or > +4.5%)
 export function isRowEarlyWakeup(r) {
@@ -449,6 +470,7 @@ export function filterGoToCandidates(allScored = [], { preset = DEFAULT_GOTO_PRE
     if (p.onlyPullback && !isRowPullback50(r, stockMap, tickerLayer)) return false;
     if (p.only2dt && !isRow2dt(r, stockMap)) return false;
     if (p.only8w && !isRow8w(r, stockMap)) return false;
+    if (p.onlyLockIn && !isRowMechanicalLockIn(r)) return false;
     if (p.onlyPp && (r.ppCount ?? s?.pp_count_30d ?? 0) < 2) return false;
     if (p.minDollarVol > 0 && (r.avgDollarVol ?? s?.avg_dollar_vol_raw ?? 0) < p.minDollarVol) return false;
     if (p.minZvr > 1.0 && (r.zvr ?? 0) < p.minZvr) return false;
