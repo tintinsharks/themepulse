@@ -555,6 +555,7 @@ export function GroupAtrWall({
         </div>
       ) : (
         <div
+          data-nav-scope="grid"
           style={{
             display: "grid",
             gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
@@ -571,6 +572,7 @@ export function GroupAtrWall({
             return (
               <div
                 key={r.t}
+                data-nav={r.t}
                 onClick={() => onTicker?.(r.t)}
                 style={{
                   background: A.bgCard,

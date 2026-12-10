@@ -1011,6 +1011,8 @@ export default function ConfluenceAtlasPanel({
                   {liveConfluence.bestSetups.tier1.map((p) => (
                     <tr
                       key={p.ticker}
+                      data-nav={p.ticker}
+                      className={chartTicker === p.ticker ? "tp-click-row tp-row-active" : "tp-click-row"}
                       onClick={() => onTicker?.(p.ticker)}
                       style={{
                         borderBottom: `1px solid ${A.border}`, cursor: "pointer",
@@ -1137,6 +1139,8 @@ export default function ConfluenceAtlasPanel({
                   {activeDaySnapshot.setups.map((s) => (
                     <tr
                       key={s.ticker}
+                      data-nav={s.ticker}
+                      className={chartTicker === s.ticker ? "tp-click-row tp-row-active" : "tp-click-row"}
                       onClick={() => onTicker?.(s.ticker)}
                       style={{
                         borderBottom: `1px solid ${A.border}`, cursor: "pointer",

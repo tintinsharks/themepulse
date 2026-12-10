@@ -159,19 +159,29 @@ export default function LeadershipView({
   const navRef = useRef({ chartTicker, onTickerClick, setWatchlist, setFocus, mobileChartOpen });
   navRef.current = { chartTicker, onTickerClick, setWatchlist, setFocus, mobileChartOpen };
   useEffect(() => {
+    const NAV_SCOPE_SEL = "table, [data-nav-scope]";
+    const NAV_ITEM_SEL = "[data-nav]";
+    const isVisibleEl = (el) => {
+      if (!el || typeof el.getBoundingClientRect !== "function") return false;
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    };
+    const getVisibleNavItems = (scope) =>
+      [...scope.querySelectorAll(NAV_ITEM_SEL)].filter(isVisibleEl);
+
     const onPointer = (e) => {
       const box = stocksRef.current;
       const target = e.target && typeof e.target.closest === "function" ? e.target : null;
       if (!box || !target || !box.contains(target)) return;
-      const tbl = target.closest("table");
-      if (tbl && tbl.querySelector("tr[data-nav]")) {
-        activeTableRef.current = tbl;
+      const scope = target.closest(NAV_SCOPE_SEL);
+      if (scope && scope.querySelector(NAV_ITEM_SEL)) {
+        activeTableRef.current = scope;
         return;
       }
       const sec = target.closest("[id^='sec-']");
       if (sec) {
-        const secTbl = [...sec.querySelectorAll("table")].find((t) => t.querySelector("tr[data-nav]"));
-        if (secTbl) activeTableRef.current = secTbl;
+        const secScope = [...sec.querySelectorAll(NAV_SCOPE_SEL)].find((s) => s.querySelector(NAV_ITEM_SEL));
+        if (secScope) activeTableRef.current = secScope;
       }
     };
     const scrollRowIntoView = (row) => {
@@ -200,22 +210,23 @@ export default function LeadershipView({
       row.scrollIntoView({ block: "nearest" });
     };
     const pickNavRows = (box, cur) => {
-      const activeTbl = activeTableRef.current;
-      if (activeTbl && box.contains(activeTbl)) {
-        const activeRows = [...activeTbl.querySelectorAll("tr[data-nav]")];
+      const activeScope = activeTableRef.current;
+      if (activeScope && box.contains(activeScope) && isVisibleEl(activeScope)) {
+        const activeRows = getVisibleNavItems(activeScope);
         if (activeRows.length) return activeRows;
       }
-      // Otherwise prefer a visible table in the viewport (preferring one containing cur)
-      const tables = [...box.querySelectorAll("table")]
-        .map((t) => ({ t, rows: [...t.querySelectorAll("tr[data-nav]")] }))
+      // Otherwise prefer a visible table or [data-nav-scope] in the viewport (preferring one containing cur)
+      const scopes = [...box.querySelectorAll(NAV_SCOPE_SEL)]
+        .filter(isVisibleEl)
+        .map((t) => ({ t, rows: getVisibleNavItems(t) }))
         .filter(({ rows }) => rows.length > 0);
-      if (tables.length > 1) {
+      if (scopes.length >= 1) {
         const vh = window.innerHeight || 800;
-        const inView = tables.filter(({ t }) => {
+        const inView = scopes.filter(({ t }) => {
           const r = t.getBoundingClientRect();
           return r.bottom > 80 && r.top < vh - 80;
         });
-        const pool = inView.length ? inView : tables;
+        const pool = inView.length ? inView : scopes;
         const withCur = cur ? pool.find(({ rows }) => rows.some((r) => r.dataset.nav === cur)) : null;
         const chosen = withCur || pool[0];
         if (chosen) {
@@ -223,7 +234,7 @@ export default function LeadershipView({
           return chosen.rows;
         }
       }
-      return [...box.querySelectorAll("tr[data-nav]")];
+      return getVisibleNavItems(box);
     };
     const onKey = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;

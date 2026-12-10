@@ -264,8 +264,14 @@ export function AtrAlphaScannerView({
                 return (
                   <tr
                     key={r.t}
+                    data-nav={r.t}
+                    className={isSel ? "tp-click-row tp-row-active" : "tp-click-row"}
                     onClick={() => onTicker?.(r.t)}
-                    style={{ cursor: "pointer", background: isSel ? A.bgHover : "transparent" }}
+                    style={{
+                      cursor: "pointer",
+                      background: isSel ? A.bgHover : "transparent",
+                      boxShadow: isSel ? `inset 2px 0 0 ${ATR_ACCENT}` : "none",
+                    }}
                   >
                     <td style={std("left", { whiteSpace: "nowrap" })}>
                       <div style={{ display: "inline-flex", alignItems: "center", gap: 3 }}>

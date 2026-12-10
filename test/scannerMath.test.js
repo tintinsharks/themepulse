@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import { evalScanHits } from "../src/lead/scannerMath.js";
 
 test("evalScanHits classifies all 5 Elite RS scans accurately", () => {
@@ -109,3 +111,26 @@ test("evalScanHits classifies ADR 5%+ Liquid (adr5liq) screen accurately", () =>
   // Passes 1W $vol fallback when dvol_ratio_5_20 is absent: 70M * 5 = $350M > $300M
   assert.equal(evalScanHits({ ...base, avg_dollar_vol_raw: 70e6, dvol_ratio_5_20: null }).adr5liq, true);
 });
+
+test("all Scanner tab views expose data-nav attributes for ArrowUp/ArrowDown keyboard navigation", () => {
+  const leadDir = path.resolve("src/lead");
+  const views = [
+    ["Scanner.jsx", 5], // pivot30, epbgu live, epbgu peg, inst13f, classic/elite
+    ["OneilScannerView.jsx", 6], // 6 O'Neil modes
+    ["ConfluenceScannerView.jsx", 1],
+    ["AtrAlphaScannerView.jsx", 1],
+    ["GroupAtrWall.jsx", 1],
+    ["AdxcellenceScannerView.jsx", 1],
+  ];
+  for (const [file, minCount] of views) {
+    const src = fs.readFileSync(path.join(leadDir, file), "utf8");
+    const hits = (src.match(/data-nav=/g) || []).length;
+    assert.ok(hits >= minCount, `${file} expected >= ${minCount} data-nav= bindings, found ${hits}`);
+  }
+  const wallSrc = fs.readFileSync(path.join(leadDir, "GroupAtrWall.jsx"), "utf8");
+  assert.match(wallSrc, /data-nav-scope=/, "GroupAtrWall must declare data-nav-scope for non-table grid navigation");
+
+  const leadViewSrc = fs.readFileSync(path.resolve("src/LeadershipView.jsx"), "utf8");
+  assert.match(leadViewSrc, /\[data-nav-scope\]/, "LeadershipView keyboard handler must support [data-nav-scope]");
+});
+

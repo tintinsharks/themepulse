@@ -275,10 +275,13 @@ export function ConfluenceScannerView({
                 return (
                   <tr
                     key={r.t}
+                    data-nav={r.t}
+                    className={isSelected ? "tp-click-row tp-row-active" : "tp-click-row"}
                     onClick={() => onTicker?.(r.t)}
                     style={{
                       cursor: "pointer",
                       background: isSelected ? A.bgHover : "transparent",
+                      boxShadow: isSelected ? `inset 2px 0 0 ${CONF_ACCENT}` : "none",
                     }}
                   >
                     <td style={std("left", { whiteSpace: "nowrap" })}>

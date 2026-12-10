@@ -2253,6 +2253,7 @@ function ScannerPanel({
                       <tr
                         key={r.t}
                         data-nav={r.t}
+                        data-nav-tf="30m"
                         className={on ? "tp-click-row tp-row-active" : "tp-click-row"}
                         onClick={() => onPivotRowClick(r.t)}
                         style={{
@@ -2441,6 +2442,7 @@ function ScannerPanel({
                     <tr
                       key={r.t}
                       data-nav={r.t}
+                      data-nav-tf="D"
                       className={on ? "tp-click-row tp-row-active" : "tp-click-row"}
                       onClick={() => onEpRowClick(r)}
                       title={r.catalystTip || undefined}
@@ -2545,6 +2547,7 @@ function ScannerPanel({
                     <tr
                       key={r.t}
                       data-nav={r.t}
+                      data-nav-tf="D"
                       className={on ? "tp-click-row tp-row-active" : "tp-click-row"}
                       onClick={() => onEpRowClick(r)}
                       title={r.catalystTip || undefined}

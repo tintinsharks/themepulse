@@ -220,6 +220,7 @@ export function AdxcellenceScannerView({
                 return (
                   <tr
                     key={r.t}
+                    data-nav={r.t}
                     onClick={() => onTicker?.(r.t)}
                     className={isSel ? "tp-click-row tp-row-active" : "tp-click-row"}
                     style={{
