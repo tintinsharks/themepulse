@@ -46,6 +46,7 @@ import {
   GOTO_STORAGE_KEY,
   PULLBACK_PRESET,
   TIGHT_BASES_PRESET,
+  TODAYS_BEST_PRESET,
   buildGoToBriefingAnalysis,
   buildPresetScreensDigest,
   buildTier1ConfluenceSetups,
@@ -629,17 +630,23 @@ export default function ZangerBriefSection({
     () => matchesPreset(currentFilterState, CONFLUENCE_PRESET),
     [currentFilterState]
   );
+  const isTodaysBestActive = useMemo(
+    () => matchesPreset(currentFilterState, TODAYS_BEST_PRESET),
+    [currentFilterState]
+  );
   const activeCustomPresetId = useMemo(
     () => customPresets.find((p) => matchesPreset(currentFilterState, p.config))?.id || null,
     [currentFilterState, customPresets]
   );
 
-  // Support bookmarkable URL hotlinks (?preset=goto|pullback|early|tight|breakouts|confluence|all or #goto)
+  // Support bookmarkable URL hotlinks (?preset=best|goto|pullback|early|tight|breakouts|confluence|all or #goto)
   useEffect(() => {
     try {
       const qs = new URLSearchParams(window.location.search);
       const pKey = (qs.get("preset") || "").trim().toLowerCase();
-      const targetPreset = pKey === "goto" || window.location.hash === "#goto"
+      const targetPreset = pKey === "best" || pKey === "today" || pKey === "todays-best"
+        ? TODAYS_BEST_PRESET
+        : pKey === "goto" || window.location.hash === "#goto"
         ? loadGotoPreset()
         : pKey === "pullback"
           ? PULLBACK_PRESET
@@ -1629,6 +1636,13 @@ export default function ZangerBriefSection({
   const count8w = tabBaseRows.filter((r) => isRow8w(r, stockMap)).length;
   const countVsSpy = tabBaseRows.filter((r) => isRowVsSpy(r, spyChg)).length;
   const countConfluence = tabBaseRows.filter(isRowConfluence).length;
+  const todaysBestCount = universePool.filter((r) => (
+    r?.isBreakout &&
+    getRowAvgDollarVol(r) >= TODAYS_BEST_PRESET.minDollarVol &&
+    (r.zvr ?? 0) >= TODAYS_BEST_PRESET.minZvr &&
+    (r.adr ?? -1) >= TODAYS_BEST_PRESET.minAdr &&
+    (r.rs ?? 0) >= TODAYS_BEST_PRESET.minRs
+  )).length;
   const isRedSpyTape = spyChg != null && spyChg <= -0.25;
 
   const filteredNoTheme = syncFilteredNoTheme.filter((r) => {
@@ -2275,6 +2289,33 @@ export default function ZangerBriefSection({
         }
         right={
           <div style={{ display: "inline-flex", alignItems: "center", gap: 4, flexWrap: "wrap" }}>
+            <button
+              type="button"
+              onClick={() => applyGotoPreset(TODAYS_BEST_PRESET)}
+              title="1-click Today's Best: Live Breakouts · All Universe · ≥$20M · ZVR ≥ 1.3× · RS ≥ 50 · ADR ≥ 3% · ranked by A+ Score (works in both uptrends & rotation days — pair with RVol↑ for 30m confirmation) · bookmark ?preset=best"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 4,
+                background: isTodaysBestActive ? "rgba(34,197,94,0.22)" : "rgba(34,197,94,0.08)",
+                border: `1px solid ${isTodaysBestActive ? "#22c55e" : "rgba(34,197,94,0.45)"}`,
+                color: "#22c55e",
+                borderRadius: 6,
+                padding: "3px 8px",
+                fontSize: 10.5,
+                fontWeight: 800,
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+              }}
+            >
+              <span>🏆 Today&apos;s Best</span>
+              {todaysBestCount > 0 && (
+                <span style={{ fontFamily: MONO, fontSize: 9.5, opacity: 0.85 }}>
+                  {todaysBestCount}
+                </span>
+              )}
+            </button>
+            <span aria-hidden="true" style={{ width: 1, height: 14, background: A.border, margin: "0 2px" }} />
             <button
               type="button"
               onClick={() => applyGotoPreset(PULLBACK_PRESET)}

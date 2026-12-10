@@ -223,6 +223,40 @@ export const CONFLUENCE_PRESET = {
   defaultSort: { k: "confluence", d: -1 },
 };
 
+// Single-click "Today's Best" preset: live liquid breakouts across the full universe
+// (ZVR >= 1.3x, RS >= 50, ADR >= 3%, $20M+) sorted by Actionable A+ Score descending.
+// Works in both bull uptrends and rotation/reversal days without getting trapped in lagging RS groups.
+export const TODAYS_BEST_PRESET = {
+  catTab: "bo",
+  baseFilter: "all",
+  boFilter: null,
+  only9M: false,
+  onlyOrh: false,
+  only30m: false,
+  onlyRvolBull: false,
+  onlyRvolBear: false,
+  onlyNear52w: false,
+  onlyFresh: false,
+  onlyEmaStack: false,
+  onlyEarly: false,
+  onlyPullback: false,
+  only2dt: false,
+  only8w: false,
+  onlyVsSpy: false,
+  onlyPp: false,
+  onlyConfluence: false,
+  minDollarVol: 20e6,
+  noHealth: false,
+  themeFilter: null,
+  excludedThemes: [],
+  minAdr: 3.0,
+  minZvr: 1.3,
+  minRs: 50,
+  epsOnly: false,
+  cleanOnly: false,
+  defaultSort: { k: "aplus", d: -1 },
+};
+
 // Early wake-up: green / above open, not yet extended (> 1.15x ADR or > +4.5%)
 export function isRowEarlyWakeup(r) {
   if (!r) return false;
