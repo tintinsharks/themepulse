@@ -1,0 +1,540 @@
+{
+  "id": "brief-2026-12-10-intraday-1107",
+  "date": "2026-12-10",
+  "session": "intraday",
+  "label": "Intraday Brief — Thu Dec 10, 2026 (11:07 AM PT)",
+  "headline": "VIX Spikes to 26.53 on Nscale Data-Center Pause; AVAV Breaches $138.50 Trail ($137.07 Low), S Slips Red & MSTR/COIN/AMAT Plunge",
+  "regime": {
+    "posture": "Maximum Defense / Cash Preservation (0%-10% Max Exposure — No New Buys Into VIX 25.74 / 26.53 High)",
+    "spy": {
+      "price": 706.35,
+      "chgPct": -2.54,
+      "open": 718.19,
+      "high": 725.58,
+      "low": 704.87
+    },
+    "qqq": {
+      "price": 635.19,
+      "chgPct": -2.83,
+      "open": 646.71,
+      "high": 657.43,
+      "low": 633.74
+    },
+    "iwm": {
+      "price": 265.08,
+      "chgPct": -2.7,
+      "open": 269.74,
+      "high": 270.5,
+      "low": 264.83
+    },
+    "smh": {
+      "price": 417.46,
+      "chgPct": -4.2,
+      "open": 428.28,
+      "high": 439.19,
+      "low": 415.34
+    },
+    "breadthSummary": "7 Leading vs 23 Breaking Down — Afternoon liquidation deepened on Nscale Plc pausing a major AI data-center project, pushing VIX to a 26.53 high, QQQ to -2.83%, SMH to -4.20%, and triggering AVAV's $138.50 hard trail ($137.07 low)."
+  },
+  "macroTape": {
+    "vix": {
+      "value": 25.74,
+      "chgPct": 24.17,
+      "note": "Expanded 20.34 -> 22.77 -> 24.29 -> 24.94 -> 25.74 (session high 26.53, +24.2%) on peak afternoon hedging"
+    },
+    "us10y": {
+      "value": 4.92,
+      "chgBps": -4,
+      "note": "Eased to 4.92% (-4 bps) on flight-to-safety bid, unable to cushion AI-financing selloff"
+    },
+    "wti": {
+      "value": 82.5,
+      "chgPct": 0.6,
+      "note": "Steady near $82.50"
+    },
+    "dxy": {
+      "value": 104.98,
+      "chgPct": 0.32,
+      "note": "Firm near 105 while Bitcoin >4% drop hammered MSTR (-9.0%) and COIN (-7.4%)"
+    }
+  },
+  "breakouts": [
+    {
+      "ticker": "FEIM",
+      "types": [
+        "QMAG",
+        "SB4%"
+      ],
+      "price": 78.41,
+      "chgPct": 29.09,
+      "zvr": 6.1,
+      "thrust": 39.2,
+      "cr": 67,
+      "rs": 95,
+      "layer": "Precision Timing + Space",
+      "note": "Re-accelerated (+28.1% -> +29.1%) on 817K vol holding Q2 blowout gap ($82.01 HOD); extended, do not chase"
+    },
+    {
+      "ticker": "AVGO",
+      "types": [
+        "QMAG",
+        "SB$"
+      ],
+      "price": 325.76,
+      "chgPct": 2.97,
+      "zvr": 4.9,
+      "thrust": 14.5,
+      "cr": 19,
+      "rs": 90,
+      "layer": "AI Custom Silicon",
+      "note": "Bounced off $322.80 low (+2.50% -> +2.97%) on 32.7M vol, still under 21d SMA ($328.71) in -4.2% SMH tape"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "AVAV",
+      "price": 139.4,
+      "chgPct": -0.46,
+      "zvr": 3.7,
+      "cr": 22,
+      "rs": 93,
+      "alerts": [
+        "NEW TRAIL BREACH $138.50",
+        "LOW $137.07"
+      ],
+      "note": "Flushed to $137.07 low on 1.78M vol, breaching $138.50 hard trail before bouncing — confirm stopped out; do not re-enter while VIX > 25"
+    },
+    {
+      "list": "PORT",
+      "ticker": "S",
+      "price": 32.06,
+      "chgPct": -0.16,
+      "zvr": 2.9,
+      "cr": 15,
+      "rs": 85,
+      "alerts": [
+        "STOP BREACHED $32.16",
+        "LOW $31.91"
+      ],
+      "note": "Deepened Hour 4 stop breach to $31.91 low on 5.80M vol — confirm exited"
+    },
+    {
+      "list": "PORT",
+      "ticker": "ETON",
+      "price": 62.61,
+      "chgPct": -0.4,
+      "zvr": 1.4,
+      "cr": 49,
+      "rs": 96,
+      "alerts": [
+        "SOLE INTACT HOLD",
+        "TOP RS"
+      ],
+      "note": "Only unbreached PORT position ($62.61, 385K vol), holding tight vs -2.83% QQQ"
+    },
+    {
+      "list": "PORT",
+      "ticker": "IOT",
+      "price": 40.69,
+      "chgPct": -2.4,
+      "zvr": 2.1,
+      "cr": 42,
+      "rs": 79,
+      "alerts": [
+        "PRIOR STOP BREACH $40.33"
+      ],
+      "note": "Hard stop triggered in Hour 2 ($39.97 low, 1.38M vol) — confirm exited"
+    },
+    {
+      "list": "PORT",
+      "ticker": "DOCU",
+      "price": 82.24,
+      "chgPct": -2.47,
+      "zvr": 2,
+      "cr": 2,
+      "rs": 77,
+      "alerts": [
+        "STOP BREACHED",
+        "SESSION LOW"
+      ],
+      "note": "New session low $82.19 (870K vol), well below $88.50 stop — confirm closed"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "OLLI",
+      "price": 94.59,
+      "chgPct": -1.91,
+      "zvr": 1.6,
+      "cr": 4,
+      "rs": 86,
+      "alerts": [
+        "PIVOT REJECTED $97.12"
+      ],
+      "note": "Deepened slide to $94.47 low (647K vol) off $97.12 pivot; stand aside"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "AMGN",
+      "price": 471.65,
+      "chgPct": -2.13,
+      "zvr": 1.6,
+      "cr": 7,
+      "rs": 82,
+      "alerts": [
+        "BELOW 10D"
+      ],
+      "note": "Pinned near $470.98 low (781K vol); wait for 21d SMA ($466.37)"
+    },
+    {
+      "list": "FLG",
+      "ticker": "BIRK",
+      "price": 25.22,
+      "chgPct": -22.39,
+      "zvr": 8.6,
+      "cr": 7,
+      "rs": 15,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN >=3%",
+        "NEW ATL"
+      ],
+      "note": "Pinned near $25.035 ATL on 13.47M vol; avoid"
+    },
+    {
+      "list": "FLG",
+      "ticker": "CIEN",
+      "price": 231.6,
+      "chgPct": -12.36,
+      "zvr": 6.2,
+      "cr": 7,
+      "rs": 68,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN >=3%"
+      ],
+      "note": "Tagged $229.47 low on 4.00M vol post-Q4 margin miss; avoid"
+    },
+    {
+      "list": "FLG",
+      "ticker": "ADBE",
+      "price": 199.34,
+      "chgPct": -4.21,
+      "zvr": 4.8,
+      "cr": 21,
+      "rs": 29,
+      "alerts": [
+        "BELOW $200",
+        "DOWN >=3%"
+      ],
+      "note": "Entrenched under $200 (-1.3% -> -3.1% -> -3.4% -> -3.9% -> -4.2%) on 9.45M vol; avoid"
+    }
+  ],
+  "layerUpdates": {
+    "summary": "7 Leading vs 23 Breaking Down — Nscale's data-center construction pause accelerated liquidation across Semiconductors (SMH -4.20%, AMAT -7.37%, INTC -6.21%, AMD -5.89%) and Crypto Proxies (MSTR -9.02%, COIN -7.44%), leaving only Precision Timing (FEIM) and Specialty Pharma (ETON) holding up.",
+    "rows": [
+      {
+        "layer": "Precision Timing + Space",
+        "theme": "Defense / Space",
+        "status": "Leading",
+        "rank": 98,
+        "delta1w": 11,
+        "todayPct": 29.09,
+        "thrust": 39.2,
+        "leaders": [
+          "FEIM"
+        ],
+        "note": "FEIM (+29.1%) re-accelerated midday while Defense/Drones peer AVAV breached $138.50 trail"
+      },
+      {
+        "layer": "Specialty Pharma",
+        "theme": "Healthcare",
+        "status": "Holding",
+        "rank": 93,
+        "delta1w": 4,
+        "todayPct": -0.4,
+        "thrust": 0.9,
+        "leaders": [
+          "ETON"
+        ],
+        "note": "ETON (-0.40%) remains the lone intact PORT holding against -2.83% QQQ"
+      },
+      {
+        "layer": "Semiconductors + Semi Equip",
+        "theme": "Semiconductors",
+        "status": "Breaking Down",
+        "rank": 46,
+        "delta1w": -16,
+        "todayPct": -4.2,
+        "thrust": -33.4,
+        "leaders": [
+          "AVGO"
+        ],
+        "note": "Nscale AI data-center pause hammered AMAT (-7.4%), INTC (-6.2%), AMD (-5.9%), NVDA (-4.9%), MRVL (-4.0%), MU (-2.5%)"
+      },
+      {
+        "layer": "Crypto / Digital Assets",
+        "theme": "Fintech / Crypto",
+        "status": "Breaking Down",
+        "rank": 18,
+        "delta1w": -19,
+        "todayPct": -8.23,
+        "thrust": -35.8,
+        "leaders": [
+          "MSTR",
+          "COIN"
+        ],
+        "note": "Bitcoin >4% drop drove MSTR (-9.0%, 22.3M vol) and COIN (-7.4%, broke $100) to session lows"
+      },
+      {
+        "layer": "Uranium + Optical + Footwear",
+        "theme": "Nuclear / Infra / Consumer",
+        "status": "Breaking Down",
+        "rank": 16,
+        "delta1w": -18,
+        "todayPct": -16.96,
+        "thrust": -38.1,
+        "leaders": [
+          "UEC",
+          "CIEN",
+          "BIRK"
+        ],
+        "note": "UEC (-16.1%), DAKT (-16.3%), ALMS (-15.7%), CIEN (-12.4%), BIRK (-22.4%) locked at lows"
+      }
+    ]
+  },
+  "intradayMovers": {
+    "scanTimePT": "11:07 AM PT",
+    "carryoverProgression": [
+      {
+        "ticker": "FEIM",
+        "progression": "7 AM: +32.3% -> 8 AM: +26.9% -> 9 AM: +31.5% -> 10 AM: +28.1% -> 11 AM: +29.1% (6.1x)",
+        "price": 78.41,
+        "chgPct": 29.09,
+        "zvr": 6.1,
+        "rs": 95,
+        "eps": 86,
+        "tag": "Holding Tight",
+        "catalyst": "Re-accelerated on 817K vol holding Q2 blowout gap ($82.01 HOD); extended",
+        "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-10-2026"
+      },
+      {
+        "ticker": "AVGO",
+        "progression": "7 AM: +6.54% -> 8 AM: +3.51% -> 9 AM: +3.73% -> 10 AM: +2.50% -> 11 AM: +2.97% (4.9x)",
+        "price": 325.76,
+        "chgPct": 2.97,
+        "zvr": 4.9,
+        "rs": 90,
+        "eps": 96,
+        "tag": "Holding Tight",
+        "catalyst": "Stabilized off $322.80 low on 32.73M vol, still under 21d SMA ($328.71)",
+        "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262343234-broadcom-stock-ai-outlook-125b-avgo-334-94-resistance-december-10-2026-tradingkey"
+      },
+      {
+        "ticker": "ETON",
+        "progression": "7 AM: +0.87% -> 8 AM: -0.29% -> 9 AM: +0.66% -> 10 AM: -0.29% -> 11 AM: -0.40% (1.4x)",
+        "price": 62.61,
+        "chgPct": -0.4,
+        "zvr": 1.4,
+        "rs": 96,
+        "eps": 89,
+        "tag": "Holding Tight",
+        "catalyst": "Sole intact PORT leader (385K vol) holding flat in -2.83% QQQ liquidation",
+        "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-10-2026"
+      },
+      {
+        "ticker": "AVAV",
+        "progression": "7 AM: +2.55% -> 8 AM: +0.01% -> 9 AM: +1.53% -> 10 AM: -0.50% -> 11 AM: -0.46% (3.7x)",
+        "price": 139.4,
+        "chgPct": -0.46,
+        "zvr": 3.7,
+        "rs": 93,
+        "eps": 82,
+        "tag": "Trail Breached",
+        "catalyst": "Flushed to $137.07 low (1.78M vol), breaching $138.50 hard trail — confirm stopped out",
+        "url": "https://www.avinc.com/2026/12/08/aerovironment-announces-fiscal-year-2027-second-quarter-results/"
+      },
+      {
+        "ticker": "S",
+        "progression": "7 AM: +1.93% -> 8 AM: +0.78% -> 9 AM: +0.93% -> 10 AM: +0.03% -> 11 AM: -0.16% (2.9x)",
+        "price": 32.06,
+        "chgPct": -0.16,
+        "zvr": 2.9,
+        "rs": 85,
+        "eps": 78,
+        "tag": "Stop Breached",
+        "catalyst": "Extended Hour 4 stop breach to $31.91 low on 5.80M vol — confirm exited",
+        "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-10-2026"
+      },
+      {
+        "ticker": "MU",
+        "progression": "7 AM: +2.94% -> 8 AM: +0.92% -> 9 AM: +0.31% -> 10 AM: -1.40% -> 11 AM: -2.51% (4.4x)",
+        "price": 720.51,
+        "chgPct": -2.51,
+        "zvr": 4.4,
+        "rs": 86,
+        "eps": 98,
+        "tag": "Fading / Reversing",
+        "catalyst": "Deepened pivot failure to $719.60 low on 31.81M vol",
+        "url": "https://www.nasdaq.com/articles/stocks-slump-ai-funding-concerns-and-fears-tighter-fed-policy"
+      },
+      {
+        "ticker": "AMD",
+        "progression": "7 AM: -0.61% -> 8 AM: -4.51% -> 9 AM: -4.27% -> 10 AM: -5.10% -> 11 AM: -5.89% (4.3x)",
+        "price": 412.06,
+        "chgPct": -5.89,
+        "zvr": 4.3,
+        "rs": 62,
+        "eps": 88,
+        "tag": "Deepening Breakdown",
+        "catalyst": "14.48M vol slide to $410.83 low on Nscale AI data-center funding scare",
+        "url": "https://www.nasdaq.com/articles/stocks-slump-ai-funding-concerns-and-fears-tighter-fed-policy"
+      },
+      {
+        "ticker": "INTC",
+        "progression": "7 AM: -3.85% -> 8 AM: -5.34% -> 9 AM: -5.04% -> 10 AM: -6.06% -> 11 AM: -6.21% (4.6x)",
+        "price": 53.98,
+        "chgPct": -6.21,
+        "zvr": 4.6,
+        "rs": 52,
+        "eps": 35,
+        "tag": "Deepening Breakdown",
+        "catalyst": "52.16M vol breakdown to $53.51 low alongside NVDA (-4.85%, $125.41 low)",
+        "url": "https://www.nasdaq.com/articles/stocks-slump-ai-funding-concerns-and-fears-tighter-fed-policy"
+      }
+    ],
+    "freshThisHour": [
+      {
+        "ticker": "MSTR",
+        "price": 63.78,
+        "chgPct": -9.02,
+        "fromOpenPct": -5.79,
+        "offHighPct": -7.74,
+        "zvr": 4.8,
+        "rs": 24,
+        "eps": 10,
+        "layer": "Crypto / Digital Assets",
+        "status": "Fresh Liquidation",
+        "catalyst": "Leading Nasdaq 100 losers (-9.0%, $63.47 low, 22.28M vol) as Bitcoin drops >4%",
+        "url": "https://www.nasdaq.com/articles/stocks-slump-ai-funding-concerns-and-fears-tighter-fed-policy"
+      },
+      {
+        "ticker": "COIN",
+        "price": 99.4,
+        "chgPct": -7.44,
+        "fromOpenPct": -5.09,
+        "offHighPct": -7.07,
+        "zvr": 3.9,
+        "rs": 29,
+        "eps": 20,
+        "layer": "Crypto / Digital Assets",
+        "status": "Broke $100",
+        "catalyst": "Cracked $100 psychological support ($98.90 low, 5.83M vol) on crypto selloff",
+        "url": "https://www.nasdaq.com/articles/stocks-slump-ai-funding-concerns-and-fears-tighter-fed-policy"
+      },
+      {
+        "ticker": "AMAT",
+        "price": 301.95,
+        "chgPct": -7.37,
+        "fromOpenPct": -4.21,
+        "offHighPct": -6.66,
+        "zvr": 4.2,
+        "rs": 55,
+        "eps": 82,
+        "layer": "Semiconductor Equipment",
+        "status": "Fresh Breakdown",
+        "catalyst": "Flushed below $300 ($299.81 low, 3.82M vol) after Nscale paused major AI data-center build",
+        "url": "https://www.nasdaq.com/articles/stocks-slump-ai-funding-concerns-and-fears-tighter-fed-policy"
+      }
+    ],
+    "fadedOrDropped": [
+      {
+        "ticker": "AVAV",
+        "price": 139.4,
+        "chgPct": -0.46,
+        "note": "Breached $138.50 hard trail ($137.07 low) — dropped from active PORT holds"
+      },
+      {
+        "ticker": "MU",
+        "price": 720.51,
+        "chgPct": -2.51,
+        "note": "Extended reversal off +2.94% open ($719.60 low, 31.8M vol)"
+      },
+      {
+        "ticker": "OLLI",
+        "price": 94.59,
+        "chgPct": -1.91,
+        "note": "Deepened pivot rejection to $94.47 low"
+      },
+      {
+        "ticker": "SNPS",
+        "price": 443.23,
+        "chgPct": -3.08,
+        "note": "Crossed -3% threshold ($442.00 low) well below 50d SMA ($453.76)"
+      },
+      {
+        "ticker": "UEC / DAKT / ALMS",
+        "price": 5.02,
+        "chgPct": -16.14,
+        "note": "Hour 4 52W-low breakdowns pinned at lows (UEC -16.1%, DAKT -16.3%, ALMS -15.7%)"
+      }
+    ]
+  },
+  "leadingPulse": {
+    "breakouts": [
+      {
+        "ticker": "NONE (VIX 25.74)",
+        "price": 0,
+        "chgPct": 0,
+        "note": "Zero actionable buys: VIX tagged 26.53 high, QQQ -2.83%, SMH -4.20% — stay 90%-100% cash"
+      }
+    ],
+    "supportTests": [
+      {
+        "ticker": "ETON",
+        "price": 62.61,
+        "chgPct": -0.4,
+        "note": "Sole intact PORT hold (385K vol) showing standout RS vs -2.83% QQQ"
+      },
+      {
+        "ticker": "AVGO",
+        "price": 325.76,
+        "chgPct": 2.97,
+        "note": "Holding green on 32.7M vol off $322.80 low, still under 21d ($328.71)"
+      },
+      {
+        "ticker": "COST",
+        "price": 1072.16,
+        "chgPct": -0.84,
+        "note": "Quiet pre-earnings coil (843K vol) ahead of AMC report tonight"
+      }
+    ],
+    "stopAlerts": [
+      {
+        "ticker": "AVAV (NEW TRAIL BREACH)",
+        "price": 139.4,
+        "chgPct": -0.46,
+        "note": "Tagged $137.07 low, triggering $138.50 hard trail — confirm exited, do not chase bounce"
+      },
+      {
+        "ticker": "S (STOP BREACHED)",
+        "price": 32.06,
+        "chgPct": -0.16,
+        "note": "Deepened breach to $31.91 low vs $32.16 stop — confirm exited"
+      },
+      {
+        "ticker": "IOT / DOCU",
+        "price": 40.69,
+        "chgPct": -2.4,
+        "note": "Prior stop breaches (IOT $40.69; DOCU $82.24 new low) — confirm both closed"
+      },
+      {
+        "ticker": "MSTR / AMAT / INTC / AMD",
+        "price": 63.78,
+        "chgPct": -9.02,
+        "note": "MSTR (-9.0%), COIN (-7.4%), AMAT (-7.4%), INTC (-6.2%), AMD (-5.9%) leading afternoon liquidation"
+      }
+    ]
+  },
+  "watchlist1Line": "FEIM,AVGO,ETON,COST,AVAV,S,OLLI,MU,AMAT,MSTR,COIN,NVDA,AMD,INTC,MRVL,CIEN,ADBE,BIRK,UEC,DAKT"
+}
