@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-10-1016.json",
+  "latest": "zanger-2026-12-10-1121.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-10-1121",
+      "file": "zanger-2026-12-10-1121.json",
+      "date": "2026-12-10",
+      "et": "2026-12-10 11:21 ET",
+      "phase": "midday",
+      "label": "2026-12-10 11:21 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: GDYN, RGR, SAIL · 4 BO (2 NEW) · ⚠️ 8 DMG | SPY -1.7% QQQ -1.7% — 11:21 ET",
+      "breakoutCount": 4,
+      "moverCount": 4,
+      "decision": "NO",
+      "score": 21
+    },
     {
       "id": "zanger-2026-12-10-1016",
       "file": "zanger-2026-12-10-1016.json",
@@ -195,19 +208,6 @@
       "moverCount": 21,
       "decision": "NO",
       "score": 49
-    },
-    {
-      "id": "zanger-2026-12-09-0906",
-      "file": "zanger-2026-12-09-0906.json",
-      "date": "2026-12-09",
-      "et": "2026-12-09 09:06 ET",
-      "phase": "premarket",
-      "label": "2026-12-09 09:06 ET · PRE-MARKET BRIEF",
-      "subject": "☀️ Pre-Market Brief: 6 Gappers | S&P -0.2% NQ -0.4% — 09:06 ET",
-      "breakoutCount": 49,
-      "moverCount": 49,
-      "decision": "NO",
-      "score": 38
     }
   ]
 }
