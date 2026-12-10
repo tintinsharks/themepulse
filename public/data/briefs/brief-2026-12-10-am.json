@@ -1,0 +1,568 @@
+{
+  "id": "brief-2026-12-10-am",
+  "date": "2026-12-10",
+  "session": "am",
+  "label": "Premarket Brief — Thu Dec 10, 2026 (Post-CPI & AVGO/CIEN/BIRK)",
+  "headline": "Futures Drop -1% Despite Soft Core CPI (+0.2%) as Nscale/NVDA AI Jitters Weigh; AVGO (+1.6%), FEIM (+25.7%), OLLI (+0.2%) Show Relative Strength While BIRK (-14.8%) & ADBE (-6.3%) Slide",
+  "regime": {
+    "posture": "Caution / Defensive Post-CPI Posture (15%-25% Selective Exposure — No Opening Chases)",
+    "spy": {
+      "premarket": 718.02,
+      "close": 724.75,
+      "chgPct": -0.93,
+      "sma21": 731.63,
+      "vs21dPct": -1.86,
+      "sma50": 751.28,
+      "vs50dPct": -4.43
+    },
+    "qqq": {
+      "premarket": 646.61,
+      "close": 653.69,
+      "chgPct": -1.08,
+      "sma21": 657.5,
+      "vs21dPct": -1.66,
+      "sma50": 692.87,
+      "vs50dPct": -6.68
+    },
+    "iwm": {
+      "premarket": 269.55,
+      "close": 272.44,
+      "chgPct": -1.06,
+      "sma21": 272.43,
+      "vs21dPct": -1.06,
+      "sma50": 275.55,
+      "vs50dPct": -2.18
+    },
+    "smh": {
+      "premarket": 428.4,
+      "close": 435.76,
+      "chgPct": -1.69
+    },
+    "breadthSummary": "16 Leading vs 14 Breaking Down — Rally Attempt Day 3 at risk if SPY breaks Dec 7 lows ($721.14 close); green-on-red RS concentrated in AVGO, FEIM, OLLI, CHWY, and ETON.",
+    "catalyst": "Nov CPI -0.1% MoM / +3.7% YoY, Core +0.2% MoM / +2.9% YoY; Initial Jobless Claims 193K; Nscale Anthropic data-center halt + NVDA 10-Q fine warning pressuring AI trade."
+  },
+  "macroTape": {
+    "vix": {
+      "value": 21.55,
+      "chgPct": 3.96,
+      "note": "Rebounding above 21.5 on AI-capex/Nscale jitters despite cooler monthly CPI"
+    },
+    "us10y": {
+      "value": 4.95,
+      "chgBps": -5,
+      "note": "Dipped below 5.00% on -0.1% headline / +0.2% core CPI; modest relief for rate-sensitive growth"
+    },
+    "wti": {
+      "value": 82.31,
+      "chgPct": 0.03,
+      "note": "Flat near $82 (Brent $90.92); Nov gasoline -8.6% drove headline CPI dip"
+    },
+    "dxy": {
+      "value": 105.12,
+      "chgPct": 0,
+      "note": "Firm USD following Warsh's unanimous 25 bps hike to 4.00%-4.25%"
+    }
+  },
+  "breakouts": [
+    {
+      "ticker": "FEIM",
+      "types": [
+        "QMAG",
+        "SB4%"
+      ],
+      "price": 76.38,
+      "chgPct": 25.74,
+      "zvr": 5.2,
+      "thrust": 38.6,
+      "cr": 96,
+      "rs": 92,
+      "layer": "Precision Timing + Space",
+      "note": "Q2 FY27 rev +35% ($23.1M), EPS $0.46 vs $0.18, record 56% GM & 27% OM (extended — wait for flag)"
+    },
+    {
+      "ticker": "AVGO",
+      "types": [
+        "QMAG",
+        "SB$"
+      ],
+      "price": 321.39,
+      "chgPct": 1.59,
+      "zvr": 3.4,
+      "thrust": 16.2,
+      "cr": 85,
+      "rs": 89,
+      "layer": "AI Custom Silicon",
+      "note": "Q4 rev $35.4B (+97%), FY27 AI rev outlook raised to $125B (from $115B), $20B buyback; faded from $330 AH on Nscale news"
+    },
+    {
+      "ticker": "OLLI",
+      "types": [
+        "ZANGER",
+        "SB4%"
+      ],
+      "price": 96.66,
+      "chgPct": 0.24,
+      "zvr": 2.3,
+      "thrust": 11.4,
+      "cr": 88,
+      "rs": 88,
+      "layer": "Discount + Value Retail",
+      "note": "Elite green-on-red RS holding above 10d/21d/50d SMAs pressing $97.12 Stage 2 pivot; 11.84% SI / 4.67 DTC"
+    },
+    {
+      "ticker": "CHWY",
+      "types": [
+        "9M",
+        "QMAG"
+      ],
+      "price": 26.42,
+      "chgPct": 0.15,
+      "zvr": 4.8,
+      "thrust": 10.9,
+      "cr": 69,
+      "rs": 84,
+      "layer": "Pet E-Commerce",
+      "note": "Holding +28.25% earnings/buyback surge ($3.38B rev, +$1.25B buyback) in red tape"
+    },
+    {
+      "ticker": "AVAV",
+      "types": [
+        "9M",
+        "QMAG"
+      ],
+      "price": 139.5,
+      "chgPct": -0.39,
+      "zvr": 4.9,
+      "thrust": 9.8,
+      "cr": 89,
+      "rs": 95,
+      "layer": "Drones + Autonomous",
+      "note": "Tight premarket digestion above $138 trail stop after +33.84% Q2 blowout; 14.99% SI"
+    },
+    {
+      "ticker": "SNPS",
+      "types": [
+        "QMAG",
+        "SB$"
+      ],
+      "price": 451.51,
+      "chgPct": -1.27,
+      "zvr": 2.6,
+      "thrust": 8.4,
+      "cr": 85,
+      "rs": 84,
+      "layer": "EDA + Silicon IP",
+      "note": "Pulling back to test 50d SMA ($453.76) after +8.94% gap follow-through on $14B backlog"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "AVAV",
+      "price": 139.5,
+      "chgPct": -0.39,
+      "zvr": 4.9,
+      "cr": 89,
+      "rs": 95,
+      "alerts": [
+        "EXTENDED",
+        "TRAIL $138"
+      ],
+      "note": "Holding +33.8% EP gains tightly; trim 1/3 on any opening pop, keep $138 trail stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "ETON",
+      "price": 62.9,
+      "chgPct": 0.06,
+      "zvr": 1.1,
+      "cr": 78,
+      "rs": 96,
+      "alerts": [
+        "GREEN ON RED"
+      ],
+      "note": "Steady defensive biotech hold; no action needed"
+    },
+    {
+      "list": "PORT",
+      "ticker": "S",
+      "price": 32.17,
+      "chgPct": 0.16,
+      "zvr": 1.5,
+      "cr": 28,
+      "rs": 88,
+      "alerts": [
+        "STOP WATCH $32.16"
+      ],
+      "note": "Ticked 1c above $32.16 stop after yesterday's closing breach; exit immediately if opening 15-min low breaks $32.00"
+    },
+    {
+      "list": "PORT",
+      "ticker": "IOT",
+      "price": 41.21,
+      "chgPct": -1.22,
+      "zvr": 1.3,
+      "cr": 30,
+      "rs": 84,
+      "alerts": [
+        "NEAR STOP $40.33"
+      ],
+      "note": "Now $0.88 above $40.33 hard stop; do not let it slip below stop on software drag"
+    },
+    {
+      "list": "PORT",
+      "ticker": "DOCU",
+      "price": 83.06,
+      "chgPct": -1.49,
+      "zvr": 1.6,
+      "cr": 24,
+      "rs": 81,
+      "alerts": [
+        "STOP BREACHED"
+      ],
+      "note": "Gapping further below $88.50 stop ($5.44 under); enforce exit on open"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "OLLI",
+      "price": 96.66,
+      "chgPct": 0.24,
+      "zvr": 2.3,
+      "cr": 88,
+      "rs": 88,
+      "alerts": [
+        "BO WATCH $97.12",
+        "GREEN ON RED"
+      ],
+      "note": "Top actionable Stage 2 setup if it clears $97.12 on volume"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "AMGN",
+      "price": 475.43,
+      "chgPct": -1.35,
+      "zvr": 1,
+      "cr": 62,
+      "rs": 86,
+      "alerts": [
+        "10D TEST"
+      ],
+      "note": "Testing 10d SMA ($476.60); wait for reclaim toward $488.53 52W high"
+    },
+    {
+      "list": "FLG",
+      "ticker": "ADBE",
+      "price": 195.02,
+      "chgPct": -6.28,
+      "zvr": 4.2,
+      "cr": 18,
+      "rs": 32,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%"
+      ],
+      "note": "Flat FY27 Creativity sub guide fueling AI disruption selloff near $190.12 52W low"
+    },
+    {
+      "list": "FLG",
+      "ticker": "CIEN",
+      "price": 250.85,
+      "chgPct": -5.01,
+      "zvr": 3.8,
+      "cr": 40,
+      "rs": 79,
+      "alerts": [
+        "ER MISS",
+        "DOWN ≥3%"
+      ],
+      "note": "Q4 adj EPS $1.89 missed (-7.8%) on inventory charge despite $8.6B FY27 rev guide"
+    }
+  ],
+  "layerUpdates": {
+    "summary": "16 Leading vs 14 Breaking Down — Nscale/NVDA AI-capex headlines triggered a -1% premarket pullback across indexes, isolating true green-on-red RS in Defense Timing (FEIM), AI Custom Silicon (AVGO), and Discount/Pet Retail (OLLI, CHWY).",
+    "rows": [
+      {
+        "layer": "Precision Timing + Space",
+        "theme": "Defense",
+        "status": "Leading",
+        "rank": 96,
+        "delta1w": 9,
+        "todayPct": 25.74,
+        "thrust": 38.6,
+        "leaders": [
+          "FEIM",
+          "AVAV"
+        ],
+        "note": "FEIM (+25.7%) extends Defense earnings squeeze alongside AVAV"
+      },
+      {
+        "layer": "Discount + Value Retail",
+        "theme": "Consumer",
+        "status": "Leading",
+        "rank": 92,
+        "delta1w": 5,
+        "todayPct": 0.24,
+        "thrust": 11.4,
+        "leaders": [
+          "OLLI",
+          "COST"
+        ],
+        "note": "OLLI green in red tape; COST reports AMC today (±3.6% implied move)"
+      },
+      {
+        "layer": "AI Custom Silicon",
+        "theme": "Semiconductors",
+        "status": "Emerging",
+        "rank": 85,
+        "delta1w": 4,
+        "todayPct": 1.59,
+        "thrust": 16.2,
+        "leaders": [
+          "AVGO"
+        ],
+        "note": "AVGO ($125B FY27 AI guide) holding green while NVDA (-0.7%) & MU (-1.5%) dip on Nscale headline"
+      },
+      {
+        "layer": "Footwear + Apparel",
+        "theme": "Consumer",
+        "status": "Breaking Down",
+        "rank": 22,
+        "delta1w": -14,
+        "todayPct": -14.83,
+        "thrust": -28,
+        "leaders": [
+          "BIRK",
+          "OXM"
+        ],
+        "note": "BIRK (-14.8% to ATL) & OXM (-16.8%) crater on FY27/FY26 growth warnings"
+      },
+      {
+        "layer": "Enterprise Software",
+        "theme": "Software",
+        "status": "Breaking Down",
+        "rank": 28,
+        "delta1w": -11,
+        "todayPct": -6.28,
+        "thrust": -19.5,
+        "leaders": [
+          "ADBE",
+          "DOCU"
+        ],
+        "note": "ADBE (-6.3%) flat 2027 Creativity sub guide compounds SaaS liquidation"
+      }
+    ]
+  },
+  "focusSetups": [
+    {
+      "ticker": "OLLI",
+      "company": "Ollie's Bargain Outlet",
+      "grade": "A",
+      "stage": "Early Stage 2 / W+D Aligned / RS Line Leading",
+      "groupConf": "Confirmed with Discount/Value Retail (COST AMC, CHWY +0.2%)",
+      "premarket": 96.66,
+      "chgPct": 0.24,
+      "pivot": 97.12,
+      "buyZone": "$97.12 - $101.98",
+      "support": "10d $93.92 / 21d $94.11 / 50d $91.48",
+      "stop": 89.68,
+      "adrPct": 3.4,
+      "dollarVolM": 225,
+      "shortInt": "11.84% / 4.67 DTC",
+      "rvol": "1.6x",
+      "priorCR": "88%",
+      "plan": "Top green-on-red setup. Buy clean break >$97.12 on 1.5x+ volume after first 15-min digestion; 7% stop at $89.68."
+    },
+    {
+      "ticker": "AVGO",
+      "company": "Broadcom Inc",
+      "grade": "A",
+      "stage": "Base Repair / Earnings EP (Under 21d/50d)",
+      "groupConf": "Diverging Solo Green vs SMH (-1.69%) / NVDA (-0.67%)",
+      "premarket": 321.39,
+      "chgPct": 1.59,
+      "pivot": 328.71,
+      "buyZone": "$328.71 - $335.03 (50d test)",
+      "support": "10d $321.95 / 21d $328.71 / 50d $335.03",
+      "stop": 298.89,
+      "adrPct": 4.1,
+      "dollarVolM": 11671,
+      "shortInt": "1.10% / 1.95 DTC",
+      "rvol": "2.4x",
+      "priorCR": "85%",
+      "plan": "$125B FY27 AI guide is institutional-grade, but Nscale overhang capped AH pop. Wait for 5-min ORH reclaim >$326–$328.71 (21d) before sizing."
+    },
+    {
+      "ticker": "SNPS",
+      "company": "Synopsys Inc",
+      "grade": "A-",
+      "stage": "Base Repair / 50d SMA Retest",
+      "groupConf": "Confirmed with EDA/Silicon IP backlog strength",
+      "premarket": 451.51,
+      "chgPct": -1.27,
+      "pivot": 460,
+      "buyZone": "$460.00 - $483.00",
+      "support": "10d $422.53 / 21d $430.71 / 50d $453.76",
+      "stop": 425.32,
+      "adrPct": 3.8,
+      "dollarVolM": 2040,
+      "shortInt": "3.31% / 5.12 DTC",
+      "rvol": "1.8x",
+      "priorCR": "85%",
+      "plan": "Dipping just under 50d ($453.76) on market gap; buy only if it reverses red-to-green and reclaims 50d/$460."
+    },
+    {
+      "ticker": "MU",
+      "company": "Micron Technology",
+      "grade": "B+",
+      "stage": "21d Reclaim / Under 50d ($832.88)",
+      "groupConf": "Pulling back with SMH (-1.69%)",
+      "premarket": 727.71,
+      "chgPct": -1.54,
+      "pivot": 741.23,
+      "buyZone": "$741.23 - $778.29",
+      "support": "10d $695.87 / 21d $706.24 / 50d $832.88",
+      "stop": 687.34,
+      "adrPct": 5.2,
+      "dollarVolM": 36858,
+      "shortInt": "2.12% / 0.73 DTC",
+      "rvol": "2.1x",
+      "priorCR": "99%",
+      "plan": "Watch $706.24 (21d) hold on open; tactical entry only on red-to-green reclaim >$741.23."
+    },
+    {
+      "ticker": "AMGN",
+      "company": "Amgen Inc",
+      "grade": "B+",
+      "stage": "Stage 2 Flat Base / Defensive Anchor",
+      "groupConf": "Confirmed with Healthcare/Biotech (ETON +0.1%)",
+      "premarket": 475.43,
+      "chgPct": -1.35,
+      "pivot": 488.53,
+      "buyZone": "$488.53 - $512.96",
+      "support": "10d $476.60 / 21d $466.37 / 50d $448.81",
+      "stop": 448.19,
+      "adrPct": 1.9,
+      "dollarVolM": 857,
+      "shortInt": "2.49% / 4.80 DTC",
+      "rvol": "1.0x",
+      "priorCR": "62%",
+      "plan": "Testing 10d SMA ($476.60); wait for stabilization and breakout >$488.53 52W high."
+    }
+  ],
+  "extendedMovers": [
+    {
+      "ticker": "FEIM",
+      "premarket": 76.38,
+      "chgPct": 25.74,
+      "catalyst": "Q2 FY27 rev +35% ($23.1M), EPS $0.46 vs $0.18, record 56% GM"
+    },
+    {
+      "ticker": "AVGO",
+      "premarket": 321.39,
+      "chgPct": 1.59,
+      "catalyst": "Q4 beat + raised FY27 AI rev forecast to $125B + $20B buyback"
+    },
+    {
+      "ticker": "OLLI",
+      "premarket": 96.66,
+      "chgPct": 0.24,
+      "catalyst": "Green-on-red Stage 2 relative strength pressing $97.12 pivot"
+    },
+    {
+      "ticker": "NVDA",
+      "premarket": 131.94,
+      "chgPct": -0.67,
+      "catalyst": "Reversed AH pop on 10-Q fine warning & Nscale Anthropic data-center halt"
+    },
+    {
+      "ticker": "CIEN",
+      "premarket": 250.85,
+      "chgPct": -5.01,
+      "catalyst": "Q4 adj EPS $1.89 missed (-7.8%) on inventory charge despite $8.6B FY27 rev guide"
+    },
+    {
+      "ticker": "ADBE",
+      "premarket": 195.02,
+      "chgPct": -6.28,
+      "catalyst": "Guided flat 2027 Creativity subs under new CEO; AI disruption selloff"
+    },
+    {
+      "ticker": "BIRK",
+      "premarket": 27.68,
+      "chgPct": -14.83,
+      "catalyst": "Cut FY27 growth outlook to 5%-6% (€2.53B-€2.56B vs €2.68B est) on softer US holiday demand"
+    },
+    {
+      "ticker": "OXM",
+      "premarket": 18.08,
+      "chgPct": -16.76,
+      "catalyst": "Q3 sales -4.4% & slashed FY26 adj EPS outlook to $0.80-$1.00"
+    }
+  ],
+  "breakdowns": [
+    {
+      "ticker": "OXM",
+      "premarket": 18.08,
+      "chgPct": -16.76,
+      "reason": "Slashed FY26 sales & EPS guidance"
+    },
+    {
+      "ticker": "BIRK",
+      "premarket": 27.68,
+      "chgPct": -14.83,
+      "reason": "Slower FY27 growth warning; tracking all-time low"
+    },
+    {
+      "ticker": "ADBE",
+      "premarket": 195.02,
+      "chgPct": -6.28,
+      "reason": "Flat FY27 Creativity sub guide; sliding toward $190.12 52W low"
+    },
+    {
+      "ticker": "CIEN",
+      "premarket": 250.85,
+      "chgPct": -5.01,
+      "reason": "Inventory charge drove Q4 EPS miss & 41.5% adj GM"
+    },
+    {
+      "ticker": "DOCU",
+      "premarket": 83.06,
+      "chgPct": -1.49,
+      "reason": "Extending breakdown below $88.50 portfolio stop"
+    }
+  ],
+  "radar": [
+    {
+      "date": "Thu Dec 10, 8:30 AM ET (Released)",
+      "event": "Nov CPI (-0.1% MoM / 3.7% YoY; Core +0.2% / 2.9% YoY) & Claims (193K)",
+      "impact": "Cooler monthly core eased 10Y to 4.95%, but AI headlines kept equities red"
+    },
+    {
+      "date": "Thu Dec 10, AMC",
+      "event": "Earnings: COST (±3.6% avg implied move), RH, PL, MITK",
+      "impact": "Major read-through for Discount/Retail (OLLI) & Space (FEIM)"
+    },
+    {
+      "date": "Fri Dec 11",
+      "event": "Earliest Follow-Through Day (Day 4 of Dec 7 Rally Attempt)",
+      "impact": "Need SPY/QQQ +1.25%+ on higher volume to lift exposure cap"
+    },
+    {
+      "date": "Tue Dec 15, 8:30 AM ET",
+      "event": "November PPI",
+      "impact": "HIGH — Wholesale inflation check"
+    },
+    {
+      "date": "Wed Dec 16, 8:30 AM ET",
+      "event": "November Advance Monthly Retail Sales",
+      "impact": "HIGH — Consumer spending check for OLLI/CHWY/ULTA"
+    }
+  ],
+  "skipTraps": [
+    "PASS/AVOID Chasing Climax Extensions: FEIM (+25.7% PM), AVAV (+33.8% yesterday, +18.8% above 50d), MBX (+64.1% yesterday) — wait for 3-5 day tight flags.",
+    "PASS/AVOID Falling Knives: BIRK (-14.8% to ATL), OXM (-16.8%), ADBE (-6.3% near 52W low), CIEN (-5.0% margin miss) — never buy earnings gap-downs.",
+    "DO NOT IGNORE STOPS: DOCU ($83.06 vs $88.50 stop) must be cut on open; watch S ($32.17 vs $32.16 stop) and IOT ($41.21 vs $40.33 stop) tightly.",
+    "DO NOT BUY OPENING WEAKNESS BLINDLY: SPY (-0.93%), QQQ (-1.08%), IWM (-1.06%) are gapping down; require 15-30 min opening range confirmation before adding new risk."
+  ],
+  "watchlist1Line": "OLLI,AVGO,SNPS,MU,AMGN,AVAV,FEIM,CHWY,ETON,COST,NVDA,S,IOT,DOCU,CIEN,ADBE,BIRK,OXM"
+}
