@@ -1,0 +1,338 @@
+{
+  "id": "brief-2026-12-11-intraday-0715",
+  "date": "2026-12-11",
+  "session": "intraday",
+  "timestampPT": "2026-12-11T07:15:00-08:00",
+  "scanNumber": 1,
+  "label": "Hour 1 Baseline · 7:15 AM PT (10:15 AM ET)",
+  "headline": "Oil Crash (-5.1% WTI) Ignites Violent Airlines vs. Energy/Tankers Rotation; Stage 4 Bear Gate Holds (0–20% Exposure)",
+  "regime": {
+    "tapeStatus": "NO • 38/100 • NONE",
+    "oneilTape": "WARNING (Def RS 60 vs Gro 55, Turkeys 65% [62/96], RS90+ Churn 82/239)",
+    "stageGate": "Stage 4 Bear Regime — 0%–20% Exposure",
+    "ftdStatus": "Rally attempt · day 13 (90% Down Day 12-10; needs +1.2% close on higher vol for FTD; SPY < $686.75 resets)",
+    "breadth": {
+      "indexesInUptrend": "0/6",
+      "sectorsGreen": "8/11 (Top: XLY +1.3%, XLB +0.9%, XLI +0.8% | Lag: XLE -4.5%, XLU -0.6%, XLF -0.0%)",
+      "stageDistribution": "S1: 69 (2%) | S2: 652 (22%) | S3: 416 (14%) | S4: 1,797 (61%)",
+      "nhNl": "66 vs 307 (18%)",
+      "advDec": "2,814 vs 2,593 (52%)",
+      "above50MA": "36%",
+      "t2108": "31.8%",
+      "fourPctMovers": "32 up / 351 down"
+    },
+    "indexes": [
+      {
+        "symbol": "SPY",
+        "price": 703.33,
+        "chgPct": -0.02,
+        "tpPrice": 703.87,
+        "tpChgPct": 0.06,
+        "cr": "48%",
+        "distDays": 8,
+        "trend": "DOWNTREND"
+      },
+      {
+        "symbol": "QQQ",
+        "price": 634.03,
+        "chgPct": 0.23,
+        "tpPrice": 635.12,
+        "tpChgPct": 0.42,
+        "cr": "70%",
+        "distDays": 6,
+        "trend": "DOWNTREND"
+      },
+      {
+        "symbol": "IWM",
+        "price": 263.39,
+        "chgPct": -0.28,
+        "tpPrice": 263.71,
+        "tpChgPct": -0.06,
+        "cr": "71%",
+        "distDays": 7,
+        "trend": "DOWNTREND"
+      },
+      {
+        "symbol": "DIA",
+        "price": 491.98,
+        "chgPct": 0.13,
+        "trend": "DOWNTREND"
+      },
+      {
+        "symbol": "MDY",
+        "price": 647.2,
+        "chgPct": 0.36,
+        "trend": "DOWNTREND"
+      },
+      {
+        "symbol": "RSP",
+        "price": 212.91,
+        "chgPct": 0.33,
+        "trend": "CORRECTION"
+      }
+    ]
+  },
+  "macroTape": {
+    "vix": "25.32 (-3.47% intraday)",
+    "us10y": "4.91% (-1 bp)",
+    "wtiCrude": "$77.71 (-5.12%; Brent ~$84.85–$85.47, -5.2% to -5.9%)",
+    "dxy": "105.73 (Thu +1.03%; UUP proxy -0.38% Fri)",
+    "catalyst": "Middle East geopolitical risk premium unwinding after US House 213-208 vote limiting Iran military force, new Israeli PM Gadi Eisenkot, and IEA forecast of -2.7M bpd 2026 oil demand drop."
+  },
+  "breakouts": [
+    {
+      "ticker": "ULCC",
+      "grade": "A+ 84",
+      "chgPct": 11.8,
+      "intradayAllChgPct": 12.7,
+      "zvr": 2.9,
+      "thrust": 5.2,
+      "cr": "100%",
+      "rs": 94,
+      "theme": "Airlines (Layer RS 46)",
+      "setupGrade": "B+ (Counter-Regime Fuel Tailwind)"
+    },
+    {
+      "ticker": "ENOV",
+      "grade": "A 72",
+      "chgPct": 4.2,
+      "intradayAllChgPct": 5.5,
+      "zvr": 4.2,
+      "thrust": 4.1,
+      "cr": "92%",
+      "rs": 81,
+      "eps": 2,
+      "theme": "Machinery (Layer RS 56)",
+      "setupGrade": "C+ (Weak EPS / Lagging Theme)"
+    },
+    {
+      "ticker": "DLTR",
+      "grade": "A+ 80",
+      "chgPct": 3.5,
+      "zvr": 1.8,
+      "thrust": 1.7,
+      "cr": "98%",
+      "rs": 89,
+      "eps": 67,
+      "theme": "Retail (Layer RS 65)",
+      "setupGrade": "A- (Top Liquid Breakout)"
+    },
+    {
+      "ticker": "SKY",
+      "grade": "B 54",
+      "chgPct": 2.7,
+      "zvr": 1.6,
+      "thrust": 1.3,
+      "cr": "78%",
+      "rs": 86,
+      "theme": "Homebuilders (Layer RS 41)",
+      "setupGrade": "B- (5/5 Checklist, Lagging Theme)"
+    },
+    {
+      "ticker": "ANF",
+      "grade": "A 65",
+      "chgPct": 2.4,
+      "zvr": 1.5,
+      "thrust": 0.7,
+      "cr": "81%",
+      "rs": 96,
+      "theme": "Luxury + Apparel (Layer RS 33)",
+      "setupGrade": "B (Red-Flagged, High RS 96)"
+    }
+  ],
+  "portfolioUpdates": {
+    "alerts": [
+      {
+        "ticker": "QQQ",
+        "bucket": "PORT",
+        "chgPct": 0.18,
+        "zvr": 1.6,
+        "cr": "41%",
+        "rs": 42,
+        "flags": [
+          "BELOW 10W VOL",
+          "RS <70"
+        ]
+      },
+      {
+        "ticker": "PRCH",
+        "bucket": "PORT",
+        "chgPct": -1.83,
+        "zvr": 1.42,
+        "cr": "10%",
+        "rs": 98,
+        "flags": [
+          "LATE 4B+",
+          "WEAK CR 10%"
+        ]
+      },
+      {
+        "ticker": "SN",
+        "bucket": "PORT",
+        "chgPct": -1.08,
+        "zvr": 0.94,
+        "cr": "51%",
+        "rs": 97,
+        "flags": [
+          "2Q DECEL"
+        ]
+      },
+      {
+        "ticker": "MGNI",
+        "bucket": "PORT",
+        "chgPct": 1.45,
+        "zvr": 0.81,
+        "cr": "84%",
+        "rs": 97,
+        "flags": [
+          "2Q DECEL"
+        ]
+      },
+      {
+        "ticker": "IPAR",
+        "bucket": "PORT",
+        "chgPct": 1.89,
+        "zvr": 0.59,
+        "cr": "85%",
+        "rs": 93,
+        "flags": [
+          "2Q DECEL"
+        ]
+      },
+      {
+        "ticker": "RPD",
+        "bucket": "PORT",
+        "chgPct": 0.56,
+        "zvr": 0.83,
+        "cr": "93%",
+        "rs": 97,
+        "flags": [
+          "LATE 4B+"
+        ]
+      }
+    ],
+    "focusAndFlagged": [
+      {
+        "ticker": "GME",
+        "bucket": "FOCUS",
+        "chgPct": -10.44,
+        "zvr": 8.89,
+        "cr": "80%",
+        "rs": 59,
+        "note": "Proposed share offering; RS <70"
+      },
+      {
+        "ticker": "ELF",
+        "bucket": "FLAGGED",
+        "chgPct": 3.41,
+        "zvr": 0.89,
+        "cr": "92%",
+        "rs": 95
+      },
+      {
+        "ticker": "ENR",
+        "bucket": "FLAGGED",
+        "chgPct": 2.81,
+        "zvr": 1.61,
+        "cr": "92%",
+        "rs": 92
+      },
+      {
+        "ticker": "ANF",
+        "bucket": "FLAGGED",
+        "chgPct": 2.53,
+        "zvr": 1.49,
+        "cr": "96"
+      },
+      {
+        "ticker": "TENB",
+        "bucket": "FLAGGED",
+        "chgPct": 2.01,
+        "cr": "94%",
+        "rs": 98
+      }
+    ]
+  },
+  "layerUpdates": {
+    "counts": "14 Leading | 3 Emerging | 17 Weakening | 8 Breaking Down | 104 Lagging (146 active)",
+    "upgrades": [
+      "Aerospace Aftermarket (NEW Emerging, +2.8%, 7/7)",
+      "Travel + Leisure (+2.5%, 26/29)",
+      "Compute Silicon (+0.7%, 7/8 relief bounce)"
+    ],
+    "downgrades": [
+      "Tankers (-5.5%, 0/11, Thrust -5.8)",
+      "E&P (-5.9%, Thrust -6.8)",
+      "Oil Majors (-5.0%, 0/12)",
+      "E&P International (-4.7%, flipped Weakening -> Breaking Down)",
+      "CDN + Edge Cloud (dropped out of Emerging)"
+    ]
+  },
+  "intradayMovers": {
+    "scanMode": "Hour 1 Baseline (7:15 AM PT)",
+    "freshGainers": [
+      "ULCC +12.7%",
+      "ALK +12.0%",
+      "ALGT +9.0%",
+      "VSEC +8.5%",
+      "UAL +8.4%",
+      "LUV +8.3%",
+      "CPA +7.4%"
+    ],
+    "freshDeclinersAndZvr": [
+      "COTY -16.8%",
+      "ATEX -15.8% (4.2x ZVR)",
+      "RH -14.2% (6.7x ZVR)",
+      "PL -12.9% (4.8x ZVR)",
+      "GME -10.5% (8.8x ZVR)",
+      "SUNC -6.4% (11.9x ZVR)",
+      "TDW -7.2% (4.3x ZVR)"
+    ],
+    "fadedSquatted": [
+      "VKTX -0.9%",
+      "FEIM +0.18%",
+      "SPHR +1.34%",
+      "AMC +0.5%",
+      "FRHC -1.0%",
+      "BORR -0.7%",
+      "MBX -2.3%",
+      "RHLD -1.1%"
+    ]
+  },
+  "leadingPulse": {
+    "strongestStock": [
+      "GCT +4.1% (A 70, RS 98)",
+      "LION +0.6%",
+      "NAVN 0.0%",
+      "ECO -5.8% (Tanker hit)"
+    ],
+    "liquidLeaders": [
+      "DLTR +3.2% (A+ 82)",
+      "TENB +2.1% (A 76)",
+      "ABNB +2.9%",
+      "SAIL +2.9%",
+      "ELF +3.1%",
+      "VIK +3.0%",
+      "EAT $209.96 +1.92% (above $206.95 pivot)"
+    ],
+    "bullishAnticipation": [
+      "SIRI +0.7%",
+      "WMG +0.6% (EPS 95)",
+      "CHA +0.4% (ZVR 1.4x, EPS 94)",
+      "CLX +0.9%",
+      "RELY +1.0%"
+    ],
+    "premarketWatchlistLiveCheck": [
+      "AVGO $333.27 (+3.29%, reclaimed 21d)",
+      "MU $733.27 (+3.31%)",
+      "EAT $209.96 (+1.92%)",
+      "SPHR $147.00 (+1.34%)",
+      "CRAI $234.30 (-0.25%)",
+      "NVDA $125.08 (-0.39%)",
+      "COST $1,055.42 (-1.02%, broke $1,061.97 LOD)",
+      "OSPN $24.78 (-1.47%)",
+      "FRO $45.03 (-5.87%)"
+    ]
+  },
+  "watchlist1Line": "DLTR,ULCC,GCT,EAT,TENB,AVGO,MU,ELF,ANF,CPA,LUV,CHA,WMG,CRAI,SPHR"
+}
