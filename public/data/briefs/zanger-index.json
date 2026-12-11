@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-11-1026.json",
+  "latest": "zanger-2026-12-11-1121.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-11-1121",
+      "file": "zanger-2026-12-11-1121.json",
+      "date": "2026-12-11",
+      "et": "2026-12-11 11:21 ET",
+      "phase": "midday",
+      "label": "2026-12-11 11:21 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: GCT, SAIL, DLTR · 43 BO (20 NEW) · ⚠️ 8 DMG | SPY +0.8% QQQ +1.5% — 11:21 ET",
+      "breakoutCount": 43,
+      "moverCount": 49,
+      "decision": "NO",
+      "score": 46
+    },
     {
       "id": "zanger-2026-12-11-1026",
       "file": "zanger-2026-12-11-1026.json",
@@ -195,19 +208,6 @@
       "moverCount": 7,
       "decision": "NO",
       "score": 24
-    },
-    {
-      "id": "zanger-2026-12-10-0921",
-      "file": "zanger-2026-12-10-0921.json",
-      "date": "2026-12-10",
-      "et": "2026-12-10 09:21 ET",
-      "phase": "premarket",
-      "label": "2026-12-10 09:21 ET · PRE-MARKET BRIEF",
-      "subject": "☀️ Pre-Market Brief: 6 Gappers | S&P -1.1% NQ -1.4% — 09:21 ET",
-      "breakoutCount": 37,
-      "moverCount": 40,
-      "decision": "NO",
-      "score": 34
     }
   ]
 }
