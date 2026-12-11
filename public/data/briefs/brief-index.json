@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-11-intraday-0715.json",
+  "latest": "brief-2026-12-11-intraday-0815.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-11-intraday-0815",
+      "date": "2026-12-11",
+      "session": "intraday",
+      "label": "Hour 2 Update · 8:15 AM PT (11:15 AM ET)",
+      "file": "brief-2026-12-11-intraday-0815.json",
+      "regime": "Market Update"
+    },
     {
       "id": "brief-2026-12-11-intraday-0715",
       "date": "2026-12-11",
@@ -711,14 +719,6 @@
       "session": "pm",
       "label": "ThemePulse Postmarket Brief — 2026-11-24",
       "file": "brief-2026-11-24-pm.json",
-      "regime": "Market Update"
-    },
-    {
-      "id": "brief-2026-11-24-intraday-1306",
-      "date": "2026-11-24",
-      "session": "intraday",
-      "label": "1:06 PM PT Closing-Bell Intraday Brief",
-      "file": "brief-2026-11-24-intraday-1306.json",
       "regime": "Market Update"
     }
   ]
