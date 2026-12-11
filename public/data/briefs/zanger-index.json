@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-11-0247.json",
+  "latest": "zanger-2026-12-11-0931.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-11-0931",
+      "file": "zanger-2026-12-11-0931.json",
+      "date": "2026-12-11",
+      "et": "2026-12-11 09:31 ET",
+      "phase": "open",
+      "label": "2026-12-11 09:31 ET · OPENING RANGE SCAN",
+      "subject": "🔔 Open Best Setups: SG, VIK, GCT · 4 BO (4 NEW) · ⚠️ 8 DMG | SPY +0.1% QQQ +0.4% — 09:31 ET",
+      "breakoutCount": 4,
+      "moverCount": 12,
+      "decision": "NO",
+      "score": 38
+    },
     {
       "id": "zanger-2026-12-11-0247",
       "file": "zanger-2026-12-11-0247.json",
@@ -191,19 +204,6 @@
       "phase": "midday",
       "label": "2026-12-10 00:55 ET · INTRADAY UPDATE",
       "subject": "🎯 Best Setups: VAC, WWW, FTDR · 37 BO · ⚠️ 8 DMG | SPY +0.1% QQQ +0.6% — 00:55 ET",
-      "breakoutCount": 37,
-      "moverCount": 40,
-      "decision": "NO",
-      "score": 42
-    },
-    {
-      "id": "zanger-2026-12-10-0000",
-      "file": "zanger-2026-12-10-0000.json",
-      "date": "2026-12-10",
-      "et": "2026-12-10 00:00 ET",
-      "phase": "midday",
-      "label": "2026-12-10 00:00 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: VAC, WWW, FTDR · 37 BO · ⚠️ 8 DMG | SPY +0.1% QQQ +0.6% — 00:00 ET",
       "breakoutCount": 37,
       "moverCount": 40,
       "decision": "NO",
