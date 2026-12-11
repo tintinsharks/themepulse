@@ -3,8 +3,8 @@
   "entered": "2026-11-24",
   "px": 22.91,
   "layer": "Threat Operations",
-  "peak": 25.25,
-  "last_seen": "2026-12-10",
+  "peak": 25.3,
+  "last_seen": "2026-12-11",
   "ondeck": false
  },
  "TENB": {
@@ -208,7 +208,7 @@
   "px": 466.61,
   "layer": "Platform + Endpoint",
   "peak": 466.61,
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "ondeck": true
  },
  "S": {
@@ -224,7 +224,7 @@
   "px": 22.91,
   "layer": "Tankers",
   "peak": 23.39,
-  "last_seen": "2026-12-09",
+  "last_seen": "2026-12-11",
   "ondeck": true
  },
  "FRO": {
@@ -240,6 +240,14 @@
   "px": 104.77,
   "layer": "Tankers",
   "peak": 104.77,
+  "last_seen": "2026-12-11",
+  "ondeck": true
+ },
+ "REGN": {
+  "entered": "2026-12-11",
+  "px": 1047.16,
+  "layer": "Oncology",
+  "peak": 1047.16,
   "last_seen": "2026-12-11",
   "ondeck": true
  }
