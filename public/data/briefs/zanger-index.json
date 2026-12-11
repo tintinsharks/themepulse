@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-11-1431.json",
+  "latest": "zanger-2026-12-11-1516.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-11-1516",
+      "file": "zanger-2026-12-11-1516.json",
+      "date": "2026-12-11",
+      "et": "2026-12-11 15:16 ET",
+      "phase": "midday",
+      "label": "2026-12-11 15:16 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: CHEF, CALY, DLTR · 36 BO (2 NEW) · ⚠️ 8 DMG | SPY +0.3% QQQ +1.1% — 15:16 ET",
+      "breakoutCount": 36,
+      "moverCount": 36,
+      "decision": "NO",
+      "score": 41
+    },
     {
       "id": "zanger-2026-12-11-1431",
       "file": "zanger-2026-12-11-1431.json",
@@ -193,19 +206,6 @@
       "subject": "🎯 Best Setups: SAIC, GRND, GDYN · 9 BO (2 NEW) · ⚠️ 8 DMG | SPY -2.7% QQQ -2.9% — 14:16 ET",
       "breakoutCount": 9,
       "moverCount": 9,
-      "decision": "NO",
-      "score": 12
-    },
-    {
-      "id": "zanger-2026-12-10-1321",
-      "file": "zanger-2026-12-10-1321.json",
-      "date": "2026-12-10",
-      "et": "2026-12-10 13:21 ET",
-      "phase": "midday",
-      "label": "2026-12-10 13:21 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: GRND, GDYN, ANF · 6 BO · ⚠️ 8 DMG | SPY -2.5% QQQ -2.6% — 13:21 ET",
-      "breakoutCount": 6,
-      "moverCount": 6,
       "decision": "NO",
       "score": 12
     }
