@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-11-1516.json",
+  "latest": "zanger-2026-12-11-1626.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-11-1626",
+      "file": "zanger-2026-12-11-1626.json",
+      "date": "2026-12-11",
+      "et": "2026-12-11 16:26 ET",
+      "phase": "close",
+      "label": "2026-12-11 16:26 ET · CLOSING BELL WRAP",
+      "subject": "🏁 EOD Best Setups: CHEF, SEZL, CALY · 68 BO (24 NEW) · ⚠️ 8 DMG | SPY +0.3% QQQ +1.2% — 16:26 ET",
+      "breakoutCount": 68,
+      "moverCount": 73,
+      "decision": "NO",
+      "score": 41
+    },
     {
       "id": "zanger-2026-12-11-1516",
       "file": "zanger-2026-12-11-1516.json",
@@ -193,19 +206,6 @@
       "subject": "🎯 Best Setups: GRND, GDYN, ANF · 10 BO (1 NEW) · ⚠️ 8 DMG | SPY -2.8% QQQ -3.0% — 15:21 ET",
       "breakoutCount": 10,
       "moverCount": 10,
-      "decision": "NO",
-      "score": 12
-    },
-    {
-      "id": "zanger-2026-12-10-1416",
-      "file": "zanger-2026-12-10-1416.json",
-      "date": "2026-12-10",
-      "et": "2026-12-10 14:16 ET",
-      "phase": "midday",
-      "label": "2026-12-10 14:16 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: SAIC, GRND, GDYN · 9 BO (2 NEW) · ⚠️ 8 DMG | SPY -2.7% QQQ -2.9% — 14:16 ET",
-      "breakoutCount": 9,
-      "moverCount": 9,
       "decision": "NO",
       "score": 12
     }
