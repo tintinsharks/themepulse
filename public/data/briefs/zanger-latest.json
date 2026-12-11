@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-11-0205",
-  "generatedAt": "2026-12-11T07:05:19.395Z",
+  "id": "zanger-2026-12-11-0247",
+  "generatedAt": "2026-12-11T07:47:41.026Z",
   "stamp": {
     "date": "2026-12-11",
-    "hhmm": "0205",
-    "pretty": "2026-12-11 02:05 ET",
+    "hhmm": "0247",
+    "pretty": "2026-12-11 02:47 ET",
     "hours": 2,
-    "minutes": 5,
+    "minutes": 47,
     "day": 5
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-11",
-  "subject": "🎯 Best Setups: ANF, GDYN · 9 BO · ⚠️ 8 DMG | SPY -2.9% QQQ -3.2% — 02:05 ET",
+  "subject": "🎯 Best Setups: ANF, GDYN · 9 BO · ⚠️ 8 DMG | SPY -2.9% QQQ -3.2% — 02:47 ET",
   "breakoutCount": 9,
   "moverCount": 9,
   "market": {
@@ -91,21 +91,21 @@
       },
       {
         "name": "Crude Oil",
-        "price": 78.96,
-        "change": -2.95,
-        "changePct": -3.60151
+        "price": 78.69,
+        "change": -3.22,
+        "changePct": -3.93114
       },
       {
         "name": "Gold",
-        "price": 3684.6,
-        "change": -61.2,
-        "changePct": -1.63383
+        "price": 3704.1,
+        "change": -41.7,
+        "changePct": -1.11325
       },
       {
         "name": "BTC/USD",
-        "price": 46780.77,
-        "change": -94.84,
-        "changePct": -0.20232
+        "price": 46471.87,
+        "change": -403.74,
+        "changePct": -0.8613
       }
     ],
     "vix": {
@@ -3535,58 +3535,18 @@
     "fourOfFiveCount": 0
   },
   "headlines": {
-    "VKTX": [
+    "VSNT": [
       {
-        "title": "VKTX Stock Cools Overnight After AbbVie Buyout Buzz Fuels Rally: Retail Bulls Brush Off Directors $3M Sale Plan",
+        "title": "CNBC to Launch New Digital Subscription Products Including CNBC Alpha for Retail Investors on January 11",
         "source": "",
-        "date": "Dec-10-26 08:26PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/vktx-stock-cools-overnight-abbvie-012655554.html"
+        "date": "Dec-09-26 08:00AM",
+        "url": "/news/431686/cnbc-to-launch-new-digital-subscription-products-including-cnbc-alpha-for-retail-investors-on-january-11"
       },
       {
-        "title": "VKTX Stock Rallies On AbbVie Buzz  But 9 Biotech Takeover Bets In 2026 Show Why Investors Should Be Careful",
+        "title": "USA Sports Expands League One Volleyball Coverage With 25+ Exclusive Live Matches Streaming for Free on Fandango Stream for 2026-27 Season",
         "source": "",
-        "date": "Dec-09-26 10:55PM",
-        "url": "https://finance.yahoo.com/healthcare/articles/vktx-stock-rallies-abbvie-buzz-035558749.html"
-      },
-      {
-        "title": "VKTX Stock Clocks Best Day In Over Two Months On Unconfirmed AbbVie Buyout Speculation",
-        "source": "",
-        "date": "07:08PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/vktx-stock-clocks-best-day-000813735.html"
-      }
-    ],
-    "GDYN": [
-      {
-        "title": "Grid Dynamics to Host Analyst & Investor Day on March 24, 2027",
-        "source": "",
-        "date": "Dec-09-26 09:15AM",
-        "url": "/news/431803/grid-dynamics-to-host-analyst-investor-day-on-march-24-2027"
-      },
-      {
-        "title": "Grid Dynamics Awarded a 2026 AWS Partner Award",
-        "source": "",
-        "date": "Dec-02-26 08:15AM",
-        "url": "/news/429222/grid-dynamics-awarded-a-2026-aws-partner-award"
-      }
-    ],
-    "FRHC": [
-      {
-        "title": "S&P Affirms International Credit Ratings of Freedom Holding Corp. and Its Key Subsidiaries",
-        "source": "",
-        "date": "Dec-10-26 04:46PM",
-        "url": "/news/432575/sp-affirms-international-credit-ratings-of-freedom-holding-corp-and-its-key-subsidiaries"
-      },
-      {
-        "title": "Large-cap US stocks holding gains as broader market sells off",
-        "source": "",
-        "date": "02:56PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/large-cap-us-stocks-holding-195622565.html"
-      },
-      {
-        "title": "Kazakhstan's Freedom Holding orders US$400 million in Nvidia chips for sovereign AI center",
-        "source": "",
-        "date": "Dec-09-26 07:58PM",
-        "url": "https://www.digitimes.com/news/a20261209PD228/chips-nvidia-ceo-development-russia.html"
+        "date": "Dec-07-26 01:00PM",
+        "url": "/news/430802/usa-sports-expands-league-one-volleyball-coverage-with-25-exclusive-live-matches-streaming-for-free-on-fandango-stream-for-2026-27-season"
       }
     ],
     "AMC": [
@@ -3609,146 +3569,24 @@
         "url": "https://finance.yahoo.com/markets/crypto/articles/fight-over-tokenized-stocks-heats-172012490.html"
       }
     ],
-    "FEIM": [
+    "MBX": [
       {
-        "title": "Frequency Electronics Posts A Margin Breakout As Revenue Growth And Backlog Cool From Peak Levels",
+        "title": "MBX Biosciences Announces Pricing of Public Offering",
         "source": "",
-        "date": "Dec-09-26 05:52PM",
-        "url": "/news/432016/frequency-electronics-posts-a-margin-breakout-as-revenue-growth-and-backlog-cool-from-peak-levels"
+        "date": "Dec-10-26 09:09PM",
+        "url": "/news/432627/mbx-biosciences-announces-pricing-of-public-offering"
       },
       {
-        "title": "Frequency Electronics soars 23% on strong second-quarter beat",
+        "title": "MBX Rattled Eli Lilly's Weight-Loss Kingdom - And Catapulted 64%. What's Next?",
         "source": "",
-        "date": "05:00PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/frequency-electronics-soars-23-strong-220045935.html"
+        "date": "10:29AM",
+        "url": "https://www.investors.com/news/technology/mbx-stock-mbx-biosciences-weight-loss-drug?mod=IBD_FV"
       },
       {
-        "title": "Frequency Electronics: Fiscal Q2 Earnings Snapshot",
+        "title": "MBX Biosciences Announces Proposed Public Offering of $400 Million of Common Stock",
         "source": "",
-        "date": "04:07PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/frequency-electronics-fiscal-q2-earnings-210711771.html"
-      }
-    ],
-    "VSNT": [
-      {
-        "title": "CNBC to Launch New Digital Subscription Products Including CNBC Alpha for Retail Investors on January 11",
-        "source": "",
-        "date": "Dec-09-26 08:00AM",
-        "url": "/news/431686/cnbc-to-launch-new-digital-subscription-products-including-cnbc-alpha-for-retail-investors-on-january-11"
-      },
-      {
-        "title": "USA Sports Expands League One Volleyball Coverage With 25+ Exclusive Live Matches Streaming for Free on Fandango Stream for 2026-27 Season",
-        "source": "",
-        "date": "Dec-07-26 01:00PM",
-        "url": "/news/430802/usa-sports-expands-league-one-volleyball-coverage-with-25-exclusive-live-matches-streaming-for-free-on-fandango-stream-for-2026-27-season"
-      }
-    ],
-    "ANF": [
-      {
-        "title": "Abercrombie & Fitch Revives Ruehl Online",
-        "source": "",
-        "date": "Dec-09-26 05:15PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/abercrombie-fitch-revives-ruehl-online-221554426.html"
-      },
-      {
-        "title": "Abercrombie downgrade stands despite investor optimism, says Jefferies",
-        "source": "",
-        "date": "Dec-08-26 01:15PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/abercrombie-downgrade-stands-despite-investor-181500155.html"
-      },
-      {
-        "title": "Abercrombie & Fitch Celebrates the Holidays with Mika Abdalla and Josh Heuston",
-        "source": "",
-        "date": "Dec-03-26 08:00AM",
-        "url": "/news/429671/abercrombie-fitch-celebrates-the-holidays-with-mika-abdalla-and-josh-heuston"
-      }
-    ],
-    "STGW": [
-      {
-        "title": "Stagwell (STGW) Acquires Envy Create, Expanding Its Experiential Marketing Capabilities",
-        "source": "",
-        "date": "Dec-09-26 09:00AM",
-        "url": "/news/431786/stagwell-stgw-acquires-envy-create-expanding-its-experiential-marketing-capabilities"
-      },
-      {
-        "title": "Stagwell (STGW) Vice Chairman David Sable Inducted into the AAF Advertising Hall of Fame",
-        "source": "",
-        "date": "Dec-04-26 10:00AM",
-        "url": "/news/430261/stagwell-stgw-vice-chairman-david-sable-inducted-into-the-aaf-advertising-hall-of-fame"
-      },
-      {
-        "title": "November Harvard Caps / Harris Poll: Economic Attitudes and Democratic Party Approval Jump Following Midterms as Voters Cite Inflation as the Top Driver of Vote Choice",
-        "source": "",
-        "date": "Dec-03-26 02:40PM",
-        "url": "/news/429913/november-harvard-caps-harris-poll-economic-attitudes-and-democratic-party-approval-jump-following-midterms-as-voters-cite-inflation-as-the-top-driver-of-vote-choice"
-      }
-    ],
-    "NET": [
-      {
-        "title": "Why Bitcoin's Security Scare Is Overblown: BitGo CEO",
-        "source": "",
-        "date": "Dec-10-26 11:41AM",
-        "url": "https://finance.yahoo.com/markets/crypto/articles/why-bitcoins-security-scare-overblown-164100429.html"
-      },
-      {
-        "title": "Cloudflare Stock Falls After Claims of Service Failures. CFO Says They Have 'No Merit.'",
-        "source": "",
-        "date": "Dec-09-26 04:39PM",
-        "url": "https://www.barrons.com/articles/cloudflare-stock-outage-breach-d80cea8d?mod=bar_FV"
-      },
-      {
-        "title": "Cloudflare Stock Slides as Bitcoin Backers Fight FUD With FUD",
-        "source": "",
-        "date": "12:19PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/cloudflare-stock-slides-bitcoin-backers-171904166.html"
-      }
-    ],
-    "BOX": [
-      {
-        "title": "Box earnings analysis: questions answered and next catalysts",
-        "source": "",
-        "date": "Dec-02-26 03:38PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/box-earnings-analysis-questions-answered-203818711.html"
-      },
-      {
-        "title": "Boxs growth acceleration strengthens AI investment case, says BofA",
-        "source": "",
-        "date": "01:44PM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/box-growth-acceleration-strengthens-ai-184400940.html"
-      },
-      {
-        "title": "6 Straight Quarters of Rising Revenue Make Box's 'AI Beneficiary Story' Hard to Deny",
-        "source": "",
-        "date": "11:12AM",
-        "url": "https://www.barrons.com/articles/box-earnings-stock-price-ai-e39adac7?mod=bar_FV"
-      }
-    ],
-    "TENB": [
-      {
-        "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
-        "source": "",
-        "date": "Dec-10-26 07:00AM",
-        "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
-      }
-    ],
-    "WEN": [
-      {
-        "title": "'Bar Rescue' star Jon Taffer has a brutal warning for TGI Fridays and Red Lobster",
-        "source": "",
-        "date": "Dec-09-26 01:32PM",
-        "url": "https://finance.yahoo.com/markets/article/bar-rescue-star-jon-taffer-has-a-brutal-warning-for-tgi-fridays-and-red-lobster-183213802.html"
-      },
-      {
-        "title": "The fast food value war is over. The quality war is just beginning.",
-        "source": "",
-        "date": "Dec-04-26 09:09AM",
-        "url": "https://finance.yahoo.com/small-business/articles/fast-food-value-war-over-140908470.html"
-      },
-      {
-        "title": "Wendys Confronts Tough Decisions in Turnaround Effort",
-        "source": "",
-        "date": "Dec-03-26 02:23PM",
-        "url": "https://finance.yahoo.com/small-business/articles/wendy-confronts-tough-decisions-turnaround-192346736.html"
+        "date": "Dec-09-26 04:09PM",
+        "url": "/news/431940/mbx-biosciences-announces-proposed-public-offering-of-400-million-of-common-stock"
       }
     ],
     "U": [
@@ -3771,24 +3609,186 @@
         "url": "/news/429508/bull-of-the-day-unity-software-u"
       }
     ],
-    "MBX": [
+    "NET": [
       {
-        "title": "MBX Biosciences Announces Pricing of Public Offering",
+        "title": "Why Bitcoin's Security Scare Is Overblown: BitGo CEO",
         "source": "",
-        "date": "Dec-10-26 09:09PM",
-        "url": "/news/432627/mbx-biosciences-announces-pricing-of-public-offering"
+        "date": "Dec-10-26 11:41AM",
+        "url": "https://finance.yahoo.com/markets/crypto/articles/why-bitcoins-security-scare-overblown-164100429.html"
       },
       {
-        "title": "MBX Rattled Eli Lilly's Weight-Loss Kingdom - And Catapulted 64%. What's Next?",
+        "title": "Cloudflare Stock Falls After Claims of Service Failures. CFO Says They Have 'No Merit.'",
         "source": "",
-        "date": "10:29AM",
-        "url": "https://www.investors.com/news/technology/mbx-stock-mbx-biosciences-weight-loss-drug?mod=IBD_FV"
+        "date": "Dec-09-26 04:39PM",
+        "url": "https://www.barrons.com/articles/cloudflare-stock-outage-breach-d80cea8d?mod=bar_FV"
       },
       {
-        "title": "MBX Biosciences Announces Proposed Public Offering of $400 Million of Common Stock",
+        "title": "Cloudflare Stock Slides as Bitcoin Backers Fight FUD With FUD",
         "source": "",
-        "date": "Dec-09-26 04:09PM",
-        "url": "/news/431940/mbx-biosciences-announces-proposed-public-offering-of-400-million-of-common-stock"
+        "date": "12:19PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/cloudflare-stock-slides-bitcoin-backers-171904166.html"
+      }
+    ],
+    "TENB": [
+      {
+        "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
+        "source": "",
+        "date": "Dec-10-26 07:00AM",
+        "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
+      }
+    ],
+    "ANF": [
+      {
+        "title": "Abercrombie & Fitch Revives Ruehl Online",
+        "source": "",
+        "date": "Dec-09-26 05:15PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/abercrombie-fitch-revives-ruehl-online-221554426.html"
+      },
+      {
+        "title": "Abercrombie downgrade stands despite investor optimism, says Jefferies",
+        "source": "",
+        "date": "Dec-08-26 01:15PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/abercrombie-downgrade-stands-despite-investor-181500155.html"
+      },
+      {
+        "title": "Abercrombie & Fitch Celebrates the Holidays with Mika Abdalla and Josh Heuston",
+        "source": "",
+        "date": "Dec-03-26 08:00AM",
+        "url": "/news/429671/abercrombie-fitch-celebrates-the-holidays-with-mika-abdalla-and-josh-heuston"
+      }
+    ],
+    "FEIM": [
+      {
+        "title": "Frequency Electronics Posts A Margin Breakout As Revenue Growth And Backlog Cool From Peak Levels",
+        "source": "",
+        "date": "Dec-09-26 05:52PM",
+        "url": "/news/432016/frequency-electronics-posts-a-margin-breakout-as-revenue-growth-and-backlog-cool-from-peak-levels"
+      },
+      {
+        "title": "Frequency Electronics soars 23% on strong second-quarter beat",
+        "source": "",
+        "date": "05:00PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/frequency-electronics-soars-23-strong-220045935.html"
+      },
+      {
+        "title": "Frequency Electronics: Fiscal Q2 Earnings Snapshot",
+        "source": "",
+        "date": "04:07PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/frequency-electronics-fiscal-q2-earnings-210711771.html"
+      }
+    ],
+    "VKTX": [
+      {
+        "title": "VKTX Stock Cools Overnight After AbbVie Buyout Buzz Fuels Rally: Retail Bulls Brush Off Directors $3M Sale Plan",
+        "source": "",
+        "date": "Dec-10-26 08:26PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/vktx-stock-cools-overnight-abbvie-012655554.html"
+      },
+      {
+        "title": "VKTX Stock Rallies On AbbVie Buzz  But 9 Biotech Takeover Bets In 2026 Show Why Investors Should Be Careful",
+        "source": "",
+        "date": "Dec-09-26 10:55PM",
+        "url": "https://finance.yahoo.com/healthcare/articles/vktx-stock-rallies-abbvie-buzz-035558749.html"
+      },
+      {
+        "title": "VKTX Stock Clocks Best Day In Over Two Months On Unconfirmed AbbVie Buyout Speculation",
+        "source": "",
+        "date": "07:08PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/vktx-stock-clocks-best-day-000813735.html"
+      }
+    ],
+    "WEN": [
+      {
+        "title": "'Bar Rescue' star Jon Taffer has a brutal warning for TGI Fridays and Red Lobster",
+        "source": "",
+        "date": "Dec-09-26 01:32PM",
+        "url": "https://finance.yahoo.com/markets/article/bar-rescue-star-jon-taffer-has-a-brutal-warning-for-tgi-fridays-and-red-lobster-183213802.html"
+      },
+      {
+        "title": "The fast food value war is over. The quality war is just beginning.",
+        "source": "",
+        "date": "Dec-04-26 09:09AM",
+        "url": "https://finance.yahoo.com/small-business/articles/fast-food-value-war-over-140908470.html"
+      },
+      {
+        "title": "Wendys Confronts Tough Decisions in Turnaround Effort",
+        "source": "",
+        "date": "Dec-03-26 02:23PM",
+        "url": "https://finance.yahoo.com/small-business/articles/wendy-confronts-tough-decisions-turnaround-192346736.html"
+      }
+    ],
+    "STGW": [
+      {
+        "title": "Stagwell (STGW) Acquires Envy Create, Expanding Its Experiential Marketing Capabilities",
+        "source": "",
+        "date": "Dec-09-26 09:00AM",
+        "url": "/news/431786/stagwell-stgw-acquires-envy-create-expanding-its-experiential-marketing-capabilities"
+      },
+      {
+        "title": "Stagwell (STGW) Vice Chairman David Sable Inducted into the AAF Advertising Hall of Fame",
+        "source": "",
+        "date": "Dec-04-26 10:00AM",
+        "url": "/news/430261/stagwell-stgw-vice-chairman-david-sable-inducted-into-the-aaf-advertising-hall-of-fame"
+      },
+      {
+        "title": "November Harvard Caps / Harris Poll: Economic Attitudes and Democratic Party Approval Jump Following Midterms as Voters Cite Inflation as the Top Driver of Vote Choice",
+        "source": "",
+        "date": "Dec-03-26 02:40PM",
+        "url": "/news/429913/november-harvard-caps-harris-poll-economic-attitudes-and-democratic-party-approval-jump-following-midterms-as-voters-cite-inflation-as-the-top-driver-of-vote-choice"
+      }
+    ],
+    "GDYN": [
+      {
+        "title": "Grid Dynamics to Host Analyst & Investor Day on March 24, 2027",
+        "source": "",
+        "date": "Dec-09-26 09:15AM",
+        "url": "/news/431803/grid-dynamics-to-host-analyst-investor-day-on-march-24-2027"
+      },
+      {
+        "title": "Grid Dynamics Awarded a 2026 AWS Partner Award",
+        "source": "",
+        "date": "Dec-02-26 08:15AM",
+        "url": "/news/429222/grid-dynamics-awarded-a-2026-aws-partner-award"
+      }
+    ],
+    "BOX": [
+      {
+        "title": "Box earnings analysis: questions answered and next catalysts",
+        "source": "",
+        "date": "Dec-02-26 03:38PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/box-earnings-analysis-questions-answered-203818711.html"
+      },
+      {
+        "title": "Boxs growth acceleration strengthens AI investment case, says BofA",
+        "source": "",
+        "date": "01:44PM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/box-growth-acceleration-strengthens-ai-184400940.html"
+      },
+      {
+        "title": "6 Straight Quarters of Rising Revenue Make Box's 'AI Beneficiary Story' Hard to Deny",
+        "source": "",
+        "date": "11:12AM",
+        "url": "https://www.barrons.com/articles/box-earnings-stock-price-ai-e39adac7?mod=bar_FV"
+      }
+    ],
+    "FRHC": [
+      {
+        "title": "S&P Affirms International Credit Ratings of Freedom Holding Corp. and Its Key Subsidiaries",
+        "source": "",
+        "date": "Dec-10-26 04:46PM",
+        "url": "/news/432575/sp-affirms-international-credit-ratings-of-freedom-holding-corp-and-its-key-subsidiaries"
+      },
+      {
+        "title": "Large-cap US stocks holding gains as broader market sells off",
+        "source": "",
+        "date": "02:56PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/large-cap-us-stocks-holding-195622565.html"
+      },
+      {
+        "title": "Kazakhstan's Freedom Holding orders US$400 million in Nvidia chips for sovereign AI center",
+        "source": "",
+        "date": "Dec-09-26 07:58PM",
+        "url": "https://www.digitimes.com/news/a20261209PD228/chips-nvidia-ceo-development-russia.html"
       }
     ]
   },
