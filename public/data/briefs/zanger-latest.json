@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-11-0148",
-  "generatedAt": "2026-12-11T06:48:09.505Z",
+  "id": "zanger-2026-12-11-0205",
+  "generatedAt": "2026-12-11T07:05:19.395Z",
   "stamp": {
     "date": "2026-12-11",
-    "hhmm": "0148",
-    "pretty": "2026-12-11 01:48 ET",
-    "hours": 1,
-    "minutes": 48,
+    "hhmm": "0205",
+    "pretty": "2026-12-11 02:05 ET",
+    "hours": 2,
+    "minutes": 5,
     "day": 5
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-11",
-  "subject": "🎯 Best Setups: ANF, GDYN · 9 BO · ⚠️ 8 DMG | SPY -2.9% QQQ -3.2% — 01:48 ET",
+  "subject": "🎯 Best Setups: ANF, GDYN · 9 BO · ⚠️ 8 DMG | SPY -2.9% QQQ -3.2% — 02:05 ET",
   "breakoutCount": 9,
   "moverCount": 9,
   "market": {
@@ -91,21 +91,21 @@
       },
       {
         "name": "Crude Oil",
-        "price": 79.08,
-        "change": -2.83,
-        "changePct": -3.45501
+        "price": 78.96,
+        "change": -2.95,
+        "changePct": -3.60151
       },
       {
         "name": "Gold",
-        "price": 3677.8,
-        "change": -68,
-        "changePct": -1.81537
+        "price": 3684.6,
+        "change": -61.2,
+        "changePct": -1.63383
       },
       {
         "name": "BTC/USD",
-        "price": 46821.75,
-        "change": -53.86,
-        "changePct": -0.1149
+        "price": 46780.77,
+        "change": -94.84,
+        "changePct": -0.20232
       }
     ],
     "vix": {
@@ -3535,40 +3535,6 @@
     "fourOfFiveCount": 0
   },
   "headlines": {
-    "FEIM": [
-      {
-        "title": "Frequency Electronics Posts A Margin Breakout As Revenue Growth And Backlog Cool From Peak Levels",
-        "source": "",
-        "date": "Dec-09-26 05:52PM",
-        "url": "/news/432016/frequency-electronics-posts-a-margin-breakout-as-revenue-growth-and-backlog-cool-from-peak-levels"
-      },
-      {
-        "title": "Frequency Electronics soars 23% on strong second-quarter beat",
-        "source": "",
-        "date": "05:00PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/frequency-electronics-soars-23-strong-220045935.html"
-      },
-      {
-        "title": "Frequency Electronics: Fiscal Q2 Earnings Snapshot",
-        "source": "",
-        "date": "04:07PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/frequency-electronics-fiscal-q2-earnings-210711771.html"
-      }
-    ],
-    "GDYN": [
-      {
-        "title": "Grid Dynamics to Host Analyst & Investor Day on March 24, 2027",
-        "source": "",
-        "date": "Dec-09-26 09:15AM",
-        "url": "/news/431803/grid-dynamics-to-host-analyst-investor-day-on-march-24-2027"
-      },
-      {
-        "title": "Grid Dynamics Awarded a 2026 AWS Partner Award",
-        "source": "",
-        "date": "Dec-02-26 08:15AM",
-        "url": "/news/429222/grid-dynamics-awarded-a-2026-aws-partner-award"
-      }
-    ],
     "VKTX": [
       {
         "title": "VKTX Stock Cools Overnight After AbbVie Buyout Buzz Fuels Rally: Retail Bulls Brush Off Directors $3M Sale Plan",
@@ -3589,24 +3555,18 @@
         "url": "https://finance.yahoo.com/markets/stocks/articles/vktx-stock-clocks-best-day-000813735.html"
       }
     ],
-    "U": [
+    "GDYN": [
       {
-        "title": "Unity Software, IBD Stock Of The Day, Gets Lift From Improved Profitability",
+        "title": "Grid Dynamics to Host Analyst & Investor Day on March 24, 2027",
         "source": "",
-        "date": "Dec-10-26 12:50PM",
-        "url": "https://www.investors.com/research/ibd-stock-of-the-day/unity-software-improved-profitability-takeover-talk?mod=IBD_FV"
+        "date": "Dec-09-26 09:15AM",
+        "url": "/news/431803/grid-dynamics-to-host-analyst-investor-day-on-march-24-2027"
       },
       {
-        "title": "3 Top Ranked Stocks Making New Highs (U, LNG, NUE)",
+        "title": "Grid Dynamics Awarded a 2026 AWS Partner Award",
         "source": "",
-        "date": "Dec-09-26 12:26PM",
-        "url": "/news/431886/3-top-ranked-stocks-making-new-highs-u-lng-nue"
-      },
-      {
-        "title": "Bull of the Day: Unity Software (U)",
-        "source": "",
-        "date": "Dec-03-26 03:30AM",
-        "url": "/news/429508/bull-of-the-day-unity-software-u"
+        "date": "Dec-02-26 08:15AM",
+        "url": "/news/429222/grid-dynamics-awarded-a-2026-aws-partner-award"
       }
     ],
     "FRHC": [
@@ -3629,20 +3589,6 @@
         "url": "https://www.digitimes.com/news/a20261209PD228/chips-nvidia-ceo-development-russia.html"
       }
     ],
-    "VSNT": [
-      {
-        "title": "CNBC to Launch New Digital Subscription Products Including CNBC Alpha for Retail Investors on January 11",
-        "source": "",
-        "date": "Dec-09-26 08:00AM",
-        "url": "/news/431686/cnbc-to-launch-new-digital-subscription-products-including-cnbc-alpha-for-retail-investors-on-january-11"
-      },
-      {
-        "title": "USA Sports Expands League One Volleyball Coverage With 25+ Exclusive Live Matches Streaming for Free on Fandango Stream for 2026-27 Season",
-        "source": "",
-        "date": "Dec-07-26 01:00PM",
-        "url": "/news/430802/usa-sports-expands-league-one-volleyball-coverage-with-25-exclusive-live-matches-streaming-for-free-on-fandango-stream-for-2026-27-season"
-      }
-    ],
     "AMC": [
       {
         "title": "Barco and AMC Theatres Extend Partnership to Bring Laser Projection to Thousands More Theatres",
@@ -3663,72 +3609,38 @@
         "url": "https://finance.yahoo.com/markets/crypto/articles/fight-over-tokenized-stocks-heats-172012490.html"
       }
     ],
-    "TENB": [
+    "FEIM": [
       {
-        "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
+        "title": "Frequency Electronics Posts A Margin Breakout As Revenue Growth And Backlog Cool From Peak Levels",
         "source": "",
-        "date": "Dec-10-26 07:00AM",
-        "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
+        "date": "Dec-09-26 05:52PM",
+        "url": "/news/432016/frequency-electronics-posts-a-margin-breakout-as-revenue-growth-and-backlog-cool-from-peak-levels"
+      },
+      {
+        "title": "Frequency Electronics soars 23% on strong second-quarter beat",
+        "source": "",
+        "date": "05:00PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/frequency-electronics-soars-23-strong-220045935.html"
+      },
+      {
+        "title": "Frequency Electronics: Fiscal Q2 Earnings Snapshot",
+        "source": "",
+        "date": "04:07PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/frequency-electronics-fiscal-q2-earnings-210711771.html"
       }
     ],
-    "NET": [
+    "VSNT": [
       {
-        "title": "Why Bitcoin's Security Scare Is Overblown: BitGo CEO",
+        "title": "CNBC to Launch New Digital Subscription Products Including CNBC Alpha for Retail Investors on January 11",
         "source": "",
-        "date": "Dec-10-26 11:41AM",
-        "url": "https://finance.yahoo.com/markets/crypto/articles/why-bitcoins-security-scare-overblown-164100429.html"
+        "date": "Dec-09-26 08:00AM",
+        "url": "/news/431686/cnbc-to-launch-new-digital-subscription-products-including-cnbc-alpha-for-retail-investors-on-january-11"
       },
       {
-        "title": "Cloudflare Stock Falls After Claims of Service Failures. CFO Says They Have 'No Merit.'",
+        "title": "USA Sports Expands League One Volleyball Coverage With 25+ Exclusive Live Matches Streaming for Free on Fandango Stream for 2026-27 Season",
         "source": "",
-        "date": "Dec-09-26 04:39PM",
-        "url": "https://www.barrons.com/articles/cloudflare-stock-outage-breach-d80cea8d?mod=bar_FV"
-      },
-      {
-        "title": "Cloudflare Stock Slides as Bitcoin Backers Fight FUD With FUD",
-        "source": "",
-        "date": "12:19PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/cloudflare-stock-slides-bitcoin-backers-171904166.html"
-      }
-    ],
-    "WEN": [
-      {
-        "title": "'Bar Rescue' star Jon Taffer has a brutal warning for TGI Fridays and Red Lobster",
-        "source": "",
-        "date": "Dec-09-26 01:32PM",
-        "url": "https://finance.yahoo.com/markets/article/bar-rescue-star-jon-taffer-has-a-brutal-warning-for-tgi-fridays-and-red-lobster-183213802.html"
-      },
-      {
-        "title": "The fast food value war is over. The quality war is just beginning.",
-        "source": "",
-        "date": "Dec-04-26 09:09AM",
-        "url": "https://finance.yahoo.com/small-business/articles/fast-food-value-war-over-140908470.html"
-      },
-      {
-        "title": "Wendys Confronts Tough Decisions in Turnaround Effort",
-        "source": "",
-        "date": "Dec-03-26 02:23PM",
-        "url": "https://finance.yahoo.com/small-business/articles/wendy-confronts-tough-decisions-turnaround-192346736.html"
-      }
-    ],
-    "BOX": [
-      {
-        "title": "Box earnings analysis: questions answered and next catalysts",
-        "source": "",
-        "date": "Dec-02-26 03:38PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/box-earnings-analysis-questions-answered-203818711.html"
-      },
-      {
-        "title": "Boxs growth acceleration strengthens AI investment case, says BofA",
-        "source": "",
-        "date": "01:44PM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/box-growth-acceleration-strengthens-ai-184400940.html"
-      },
-      {
-        "title": "6 Straight Quarters of Rising Revenue Make Box's 'AI Beneficiary Story' Hard to Deny",
-        "source": "",
-        "date": "11:12AM",
-        "url": "https://www.barrons.com/articles/box-earnings-stock-price-ai-e39adac7?mod=bar_FV"
+        "date": "Dec-07-26 01:00PM",
+        "url": "/news/430802/usa-sports-expands-league-one-volleyball-coverage-with-25-exclusive-live-matches-streaming-for-free-on-fandango-stream-for-2026-27-season"
       }
     ],
     "ANF": [
@@ -3769,6 +3681,94 @@
         "source": "",
         "date": "Dec-03-26 02:40PM",
         "url": "/news/429913/november-harvard-caps-harris-poll-economic-attitudes-and-democratic-party-approval-jump-following-midterms-as-voters-cite-inflation-as-the-top-driver-of-vote-choice"
+      }
+    ],
+    "NET": [
+      {
+        "title": "Why Bitcoin's Security Scare Is Overblown: BitGo CEO",
+        "source": "",
+        "date": "Dec-10-26 11:41AM",
+        "url": "https://finance.yahoo.com/markets/crypto/articles/why-bitcoins-security-scare-overblown-164100429.html"
+      },
+      {
+        "title": "Cloudflare Stock Falls After Claims of Service Failures. CFO Says They Have 'No Merit.'",
+        "source": "",
+        "date": "Dec-09-26 04:39PM",
+        "url": "https://www.barrons.com/articles/cloudflare-stock-outage-breach-d80cea8d?mod=bar_FV"
+      },
+      {
+        "title": "Cloudflare Stock Slides as Bitcoin Backers Fight FUD With FUD",
+        "source": "",
+        "date": "12:19PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/cloudflare-stock-slides-bitcoin-backers-171904166.html"
+      }
+    ],
+    "BOX": [
+      {
+        "title": "Box earnings analysis: questions answered and next catalysts",
+        "source": "",
+        "date": "Dec-02-26 03:38PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/box-earnings-analysis-questions-answered-203818711.html"
+      },
+      {
+        "title": "Boxs growth acceleration strengthens AI investment case, says BofA",
+        "source": "",
+        "date": "01:44PM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/box-growth-acceleration-strengthens-ai-184400940.html"
+      },
+      {
+        "title": "6 Straight Quarters of Rising Revenue Make Box's 'AI Beneficiary Story' Hard to Deny",
+        "source": "",
+        "date": "11:12AM",
+        "url": "https://www.barrons.com/articles/box-earnings-stock-price-ai-e39adac7?mod=bar_FV"
+      }
+    ],
+    "TENB": [
+      {
+        "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
+        "source": "",
+        "date": "Dec-10-26 07:00AM",
+        "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
+      }
+    ],
+    "WEN": [
+      {
+        "title": "'Bar Rescue' star Jon Taffer has a brutal warning for TGI Fridays and Red Lobster",
+        "source": "",
+        "date": "Dec-09-26 01:32PM",
+        "url": "https://finance.yahoo.com/markets/article/bar-rescue-star-jon-taffer-has-a-brutal-warning-for-tgi-fridays-and-red-lobster-183213802.html"
+      },
+      {
+        "title": "The fast food value war is over. The quality war is just beginning.",
+        "source": "",
+        "date": "Dec-04-26 09:09AM",
+        "url": "https://finance.yahoo.com/small-business/articles/fast-food-value-war-over-140908470.html"
+      },
+      {
+        "title": "Wendys Confronts Tough Decisions in Turnaround Effort",
+        "source": "",
+        "date": "Dec-03-26 02:23PM",
+        "url": "https://finance.yahoo.com/small-business/articles/wendy-confronts-tough-decisions-turnaround-192346736.html"
+      }
+    ],
+    "U": [
+      {
+        "title": "Unity Software, IBD Stock Of The Day, Gets Lift From Improved Profitability",
+        "source": "",
+        "date": "Dec-10-26 12:50PM",
+        "url": "https://www.investors.com/research/ibd-stock-of-the-day/unity-software-improved-profitability-takeover-talk?mod=IBD_FV"
+      },
+      {
+        "title": "3 Top Ranked Stocks Making New Highs (U, LNG, NUE)",
+        "source": "",
+        "date": "Dec-09-26 12:26PM",
+        "url": "/news/431886/3-top-ranked-stocks-making-new-highs-u-lng-nue"
+      },
+      {
+        "title": "Bull of the Day: Unity Software (U)",
+        "source": "",
+        "date": "Dec-03-26 03:30AM",
+        "url": "/news/429508/bull-of-the-day-unity-software-u"
       }
     ],
     "MBX": [
