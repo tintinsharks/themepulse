@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-11-intraday-1030.json",
+  "latest": "brief-2026-12-11-intraday-1120.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-11-intraday-1120",
+      "date": "2026-12-11",
+      "session": "intraday",
+      "label": "Intraday Hour 5 — 11:20 AM PT (2:20 PM ET)",
+      "file": "brief-2026-12-11-intraday-1120.json",
+      "regime": "Market Update"
+    },
     {
       "id": "brief-2026-12-11-intraday-1030",
       "date": "2026-12-11",
@@ -712,14 +720,6 @@
       "label": "ThemePulse Intraday Brief — 2026-11-25 08:15 PT",
       "file": "brief-2026-11-25-intraday-0815.json",
       "regime": "Defensive / Selective Tactical Exposure (20%-35% max net long, 0.5x pilot position sizing while VIX > 30)"
-    },
-    {
-      "id": "brief-2026-11-25-intraday-0727",
-      "date": "2026-11-25",
-      "session": "intraday",
-      "label": "Intraday Brief — 07:27 PT (Scan #1 Baseline)",
-      "file": "brief-2026-11-25-intraday-0727.json",
-      "regime": "Selective / Defensive Exposure (35%–50% Equity — 0.5x Pilot Sizing with VIX > 30)"
     }
   ]
 }
