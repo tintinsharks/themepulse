@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-11T21:26:46.060Z",
-  "et": "2026-12-11 16:26 ET",
+  "generatedAt": "2026-12-11T23:31:42.155Z",
+  "et": "2026-12-11 18:31 ET",
   "date": "2026-12-11",
-  "phase": "close",
+  "phase": "midday",
   "mode": "Live Intraday (610 quotes from https://themepulse.vercel.app)",
   "pipelineDate": "2026-12-11",
   "links": {
@@ -56,7 +56,7 @@
           "chg": -3.9254,
           "fromOpen": -3.711615487316411,
           "sma20Pct": -1.94,
-          "zvr": 1.56,
+          "zvr": 1.57,
           "cr": 14,
           "adr": 4,
           "off52": -18.5,
@@ -171,7 +171,7 @@
             "PP3",
             "BO"
           ],
-          "topHeadline": "'Buy Now, Pay Later' Platform Sezzle Soars 130% And Wins Over Wall Street"
+          "topHeadline": null
         },
         {
           "ticker": "FLYW",
@@ -233,7 +233,7 @@
       "subtitle": ">50d · RS ≥ 85 · ADR ≥ 3.5% · Fresh + EMA + ≤15% 52wH · no chases",
       "url": "https://themepulse.vercel.app/?view=brief&preset=early",
       "totalMatched": 25,
-      "quickCopy": "CALY,SAIL,FIGS,PRG,DLTR,QLYS,APPN,FLYW",
+      "quickCopy": "CALY,SAIL,FIGS,PRG,DLTR,APPN,FLYW,QLYS",
       "picks": [
         {
           "ticker": "CALY",
@@ -359,28 +359,6 @@
           "topHeadline": "Dollar Tree on track to close 75 stores, open 400 by the end of 2026"
         },
         {
-          "ticker": "QLYS",
-          "grade": "B",
-          "aPlusScore": 63,
-          "thrust": 0.2,
-          "rs": 97,
-          "eps": 60,
-          "chg": 1.86572,
-          "fromOpen": 2.022107202386181,
-          "sma20Pct": 12.25,
-          "zvr": 0.88,
-          "cr": 56,
-          "adr": 7.3,
-          "off52": -9.1,
-          "theme": "Cyber",
-          "layer": "Threat Operations",
-          "breakoutTypes": [],
-          "isBreakout": false,
-          "qualifiesZanger": false,
-          "tags": [],
-          "topHeadline": "Online Threats, Strong Sales Send Qualys Shares Higher"
-        },
-        {
           "ticker": "APPN",
           "grade": "B",
           "aPlusScore": 63,
@@ -428,6 +406,28 @@
             "PP4"
           ],
           "topHeadline": null
+        },
+        {
+          "ticker": "QLYS",
+          "grade": "B",
+          "aPlusScore": 62,
+          "thrust": 0.2,
+          "rs": 97,
+          "eps": 60,
+          "chg": 1.80003,
+          "fromOpen": 1.9563119571892384,
+          "sma20Pct": 12.25,
+          "zvr": 0.88,
+          "cr": 55,
+          "adr": 7.3,
+          "off52": -9.2,
+          "theme": "Cyber",
+          "layer": "Threat Operations",
+          "breakoutTypes": [],
+          "isBreakout": false,
+          "qualifiesZanger": false,
+          "tags": [],
+          "topHeadline": "Online Threats, Strong Sales Send Qualys Shares Higher"
         }
       ]
     },
@@ -450,7 +450,7 @@
           "chg": -0.34086,
           "fromOpen": -1.1411665257819115,
           "sma20Pct": 7.14,
-          "zvr": 1.87,
+          "zvr": 1.88,
           "cr": 38,
           "adr": 5.2,
           "off52": -3.3,
@@ -593,8 +593,8 @@
   "goTo": {
     "totalMatched": 51,
     "gradeCounts": {
-      "A+": 0,
-      "A": 6,
+      "A+": 1,
+      "A": 5,
       "B": 13,
       "C": 32
     },
@@ -605,14 +605,14 @@
         "theme": "Consumer",
         "count": 14,
         "aPlusACount": 4,
-        "avgChg": 0.81,
+        "avgChg": 0.8,
         "why": "Concentrated in Food + Beverages (3) & Luxury + Apparel (2) · Leading rotation (rank 92) · 1 breakout, avg +0.8%, 8 w/ multi-day PP accumulation."
       },
       {
         "theme": "Cyber",
         "count": 5,
         "aPlusACount": 1,
-        "avgChg": 0.82,
+        "avgChg": 0.81,
         "why": "Concentrated in Platform + Endpoint (2) & Threat Operations (2) · Leading rotation (rank 100) · avg +0.8%, 3 w/ multi-day PP accumulation."
       },
       {
@@ -620,14 +620,14 @@
         "count": 4,
         "aPlusACount": 0,
         "avgChg": 2.52,
-        "why": "Concentrated in E&C / Heavy Civil (2) & Construction (1) · 1 breakout, avg +2.5%, 1.3× vol, 4/4 EMA-stacked · News drivers: contract / product catalysts."
+        "why": "Concentrated in E&C / Heavy Civil (2) & Construction (1) · 1 breakout, avg +2.5%, 1.4× vol, 4/4 EMA-stacked · News drivers: contract / product catalysts."
       },
       {
         "theme": "Internet",
         "count": 2,
         "aPlusACount": 0,
         "avgChg": 1.55,
-        "why": "Concentrated in Gaming (2) · Leading rotation (rank 96) · avg +1.6%, 2 w/ multi-day PP accumulation."
+        "why": "Concentrated in Gaming (2) · Leading rotation (rank 96) · avg +1.6%, 2 w/ multi-day PP accumulation · News drivers: AI / cloud / security demand."
       },
       {
         "theme": "Defense",
@@ -640,14 +640,14 @@
     "topPicks": [
       {
         "ticker": "CHEF",
-        "grade": "A",
-        "aPlusScore": 79,
-        "thrust": 1.9,
+        "grade": "A+",
+        "aPlusScore": 80,
+        "thrust": 2,
         "rs": 90,
         "eps": 82,
         "chg": 3.20325,
         "fromOpen": 4.356965411809677,
-        "zvr": 2.13,
+        "zvr": 2.16,
         "cr": 79,
         "adr": 3.5,
         "off52": -7.8,
@@ -686,15 +686,15 @@
         "ticker": "ULCC",
         "grade": "A",
         "aPlusScore": 71,
-        "thrust": 5.1,
+        "thrust": 5.2,
         "rs": 96,
         "eps": 12,
-        "chg": 13.83851,
-        "fromOpen": 5.3333333333333455,
-        "zvr": 2.47,
-        "cr": 57,
+        "chg": 13.91304,
+        "fromOpen": 5.402298850574727,
+        "zvr": 2.49,
+        "cr": 58,
         "adr": 6.7,
-        "off52": -4.5,
+        "off52": -4.4,
         "theme": "Transport",
         "layer": "Airlines",
         "breakoutTypes": [],
@@ -811,7 +811,7 @@
         "eps": 41,
         "chg": 3.71234,
         "fromOpen": 1.4834537847090212,
-        "zvr": 1.03,
+        "zvr": 1.07,
         "cr": 50,
         "adr": 3.8,
         "off52": -11.4,
@@ -831,7 +831,7 @@
         "eps": 90,
         "chg": 1.44009,
         "fromOpen": 1.3233601841196707,
-        "zvr": 1.6,
+        "zvr": 1.61,
         "cr": 76,
         "adr": 3.9,
         "off52": -8.7,
