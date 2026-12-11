@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-10-pm.json",
+  "latest": "brief-2026-12-11-am.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-11-am",
+      "date": "2026-12-11",
+      "session": "am",
+      "label": "Premarket Brief — Fri Dec 11, 2026",
+      "file": "brief-2026-12-11-am.json",
+      "regime": "RED LIGHT — Defensive / Protect Cash (0%-20% Max Exposure; Zero New Buys Until Follow-Through Day or 21d MA Reclaim)"
+    },
     {
       "id": "brief-2026-12-10-pm",
       "date": "2026-12-10",
@@ -711,14 +719,6 @@
       "session": "intraday",
       "label": "ThemePulse Intraday Brief — 2026-11-24 12:20 PT",
       "file": "brief-2026-11-24-intraday-1220.json",
-      "regime": "Market Update"
-    },
-    {
-      "id": "brief-2026-11-24-intraday-1109",
-      "date": "2026-11-24",
-      "session": "intraday",
-      "label": "Intraday Brief • 11:09 AM PT (Scan #5)",
-      "file": "brief-2026-11-24-intraday-1109.json",
       "regime": "Market Update"
     }
   ]
