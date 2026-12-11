@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-11-0124",
-  "generatedAt": "2026-12-11T06:24:17.644Z",
+  "id": "zanger-2026-12-11-0148",
+  "generatedAt": "2026-12-11T06:48:09.505Z",
   "stamp": {
     "date": "2026-12-11",
-    "hhmm": "0124",
-    "pretty": "2026-12-11 01:24 ET",
+    "hhmm": "0148",
+    "pretty": "2026-12-11 01:48 ET",
     "hours": 1,
-    "minutes": 24,
+    "minutes": 48,
     "day": 5
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-11",
-  "subject": "🎯 Best Setups: ANF, GDYN · 9 BO · ⚠️ 8 DMG | SPY -2.9% QQQ -3.2% — 01:24 ET",
+  "subject": "🎯 Best Setups: ANF, GDYN · 9 BO · ⚠️ 8 DMG | SPY -2.9% QQQ -3.2% — 01:48 ET",
   "breakoutCount": 9,
   "moverCount": 9,
   "market": {
@@ -91,21 +91,21 @@
       },
       {
         "name": "Crude Oil",
-        "price": 79.25,
-        "change": -2.66,
-        "changePct": -3.24747
+        "price": 79.08,
+        "change": -2.83,
+        "changePct": -3.45501
       },
       {
         "name": "Gold",
-        "price": 3670.4,
-        "change": -75.4,
-        "changePct": -2.01292
+        "price": 3677.8,
+        "change": -68,
+        "changePct": -1.81537
       },
       {
         "name": "BTC/USD",
-        "price": 46559.61,
-        "change": -316,
-        "changePct": -0.67412
+        "price": 46821.75,
+        "change": -53.86,
+        "changePct": -0.1149
       }
     ],
     "vix": {
@@ -174,11 +174,11 @@
       "Market Quality 11/100 (NO · NONE size · Downtrend). Defensive tape — capital preservation mode; avoid forcing breakouts.",
       "Index action: SPY -2.93% (CR 3%) · QQQ -3.23% (CR 3%) · IWM -3.05% (CR 3%) · DIA -3.16% (CR 2%). Indices are fading near session lows — watch for failed breakouts.",
       "Breadth & rotation: 14% of liquid leaders green intraday (77↑ / 479↓); 0/11 sectors positive (leaders: XLP -1.6%, XLC -1.6%; laggards: XLK -4.1%, XLB -3.9%); 36% of stocks >50MA; Stockbee 4% movers 32↑ vs 351↓ (T2108 31.8%).",
-      "Tape & risk: VIX 26.23 (+26.5%) — high volatility · 10Y yield 4.93% (-0.1%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 9 breakouts firing against a weak tape — demand top RS/CR and tight risk."
+      "Tape & risk: VIX 26.23 (+26.5%) — high volatility · 10Y yield 4.93% (-0.1%) · Breakout hold rate 6/9 (67%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 9 breakouts firing against a weak tape — demand top RS/CR and tight risk."
     ]
   },
   "delta": {
-    "hasPriorState": false,
+    "hasPriorState": true,
     "newBreakoutCount": 0,
     "fadedCount": 0,
     "fadedBreakouts": [],
@@ -3555,6 +3555,60 @@
         "url": "https://finance.yahoo.com/markets/stocks/articles/frequency-electronics-fiscal-q2-earnings-210711771.html"
       }
     ],
+    "GDYN": [
+      {
+        "title": "Grid Dynamics to Host Analyst & Investor Day on March 24, 2027",
+        "source": "",
+        "date": "Dec-09-26 09:15AM",
+        "url": "/news/431803/grid-dynamics-to-host-analyst-investor-day-on-march-24-2027"
+      },
+      {
+        "title": "Grid Dynamics Awarded a 2026 AWS Partner Award",
+        "source": "",
+        "date": "Dec-02-26 08:15AM",
+        "url": "/news/429222/grid-dynamics-awarded-a-2026-aws-partner-award"
+      }
+    ],
+    "VKTX": [
+      {
+        "title": "VKTX Stock Cools Overnight After AbbVie Buyout Buzz Fuels Rally: Retail Bulls Brush Off Directors $3M Sale Plan",
+        "source": "",
+        "date": "Dec-10-26 08:26PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/vktx-stock-cools-overnight-abbvie-012655554.html"
+      },
+      {
+        "title": "VKTX Stock Rallies On AbbVie Buzz  But 9 Biotech Takeover Bets In 2026 Show Why Investors Should Be Careful",
+        "source": "",
+        "date": "Dec-09-26 10:55PM",
+        "url": "https://finance.yahoo.com/healthcare/articles/vktx-stock-rallies-abbvie-buzz-035558749.html"
+      },
+      {
+        "title": "VKTX Stock Clocks Best Day In Over Two Months On Unconfirmed AbbVie Buyout Speculation",
+        "source": "",
+        "date": "07:08PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/vktx-stock-clocks-best-day-000813735.html"
+      }
+    ],
+    "U": [
+      {
+        "title": "Unity Software, IBD Stock Of The Day, Gets Lift From Improved Profitability",
+        "source": "",
+        "date": "Dec-10-26 12:50PM",
+        "url": "https://www.investors.com/research/ibd-stock-of-the-day/unity-software-improved-profitability-takeover-talk?mod=IBD_FV"
+      },
+      {
+        "title": "3 Top Ranked Stocks Making New Highs (U, LNG, NUE)",
+        "source": "",
+        "date": "Dec-09-26 12:26PM",
+        "url": "/news/431886/3-top-ranked-stocks-making-new-highs-u-lng-nue"
+      },
+      {
+        "title": "Bull of the Day: Unity Software (U)",
+        "source": "",
+        "date": "Dec-03-26 03:30AM",
+        "url": "/news/429508/bull-of-the-day-unity-software-u"
+      }
+    ],
     "FRHC": [
       {
         "title": "S&P Affirms International Credit Ratings of Freedom Holding Corp. and Its Key Subsidiaries",
@@ -3587,6 +3641,94 @@
         "source": "",
         "date": "Dec-07-26 01:00PM",
         "url": "/news/430802/usa-sports-expands-league-one-volleyball-coverage-with-25-exclusive-live-matches-streaming-for-free-on-fandango-stream-for-2026-27-season"
+      }
+    ],
+    "AMC": [
+      {
+        "title": "Barco and AMC Theatres Extend Partnership to Bring Laser Projection to Thousands More Theatres",
+        "source": "",
+        "date": "Dec-10-26 05:05PM",
+        "url": "/news/432595/barco-and-amc-theatres-extend-partnership-to-bring-laser-projection-to-thousands-more-theatres"
+      },
+      {
+        "title": "AMC CEO Threatens Legal Action Against Robinhood And 16 Other Exchanges Over Unauthorized Meme Coin",
+        "source": "",
+        "date": "Dec-07-26 02:53AM",
+        "url": "https://finance.yahoo.com/markets/crypto/articles/amc-ceo-threatens-legal-action-075346084.html"
+      },
+      {
+        "title": "Fight over tokenized stocks heats up as AMC asks SEC to require opt-in process",
+        "source": "",
+        "date": "Dec-02-26 12:20PM",
+        "url": "https://finance.yahoo.com/markets/crypto/articles/fight-over-tokenized-stocks-heats-172012490.html"
+      }
+    ],
+    "TENB": [
+      {
+        "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
+        "source": "",
+        "date": "Dec-10-26 07:00AM",
+        "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
+      }
+    ],
+    "NET": [
+      {
+        "title": "Why Bitcoin's Security Scare Is Overblown: BitGo CEO",
+        "source": "",
+        "date": "Dec-10-26 11:41AM",
+        "url": "https://finance.yahoo.com/markets/crypto/articles/why-bitcoins-security-scare-overblown-164100429.html"
+      },
+      {
+        "title": "Cloudflare Stock Falls After Claims of Service Failures. CFO Says They Have 'No Merit.'",
+        "source": "",
+        "date": "Dec-09-26 04:39PM",
+        "url": "https://www.barrons.com/articles/cloudflare-stock-outage-breach-d80cea8d?mod=bar_FV"
+      },
+      {
+        "title": "Cloudflare Stock Slides as Bitcoin Backers Fight FUD With FUD",
+        "source": "",
+        "date": "12:19PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/cloudflare-stock-slides-bitcoin-backers-171904166.html"
+      }
+    ],
+    "WEN": [
+      {
+        "title": "'Bar Rescue' star Jon Taffer has a brutal warning for TGI Fridays and Red Lobster",
+        "source": "",
+        "date": "Dec-09-26 01:32PM",
+        "url": "https://finance.yahoo.com/markets/article/bar-rescue-star-jon-taffer-has-a-brutal-warning-for-tgi-fridays-and-red-lobster-183213802.html"
+      },
+      {
+        "title": "The fast food value war is over. The quality war is just beginning.",
+        "source": "",
+        "date": "Dec-04-26 09:09AM",
+        "url": "https://finance.yahoo.com/small-business/articles/fast-food-value-war-over-140908470.html"
+      },
+      {
+        "title": "Wendys Confronts Tough Decisions in Turnaround Effort",
+        "source": "",
+        "date": "Dec-03-26 02:23PM",
+        "url": "https://finance.yahoo.com/small-business/articles/wendy-confronts-tough-decisions-turnaround-192346736.html"
+      }
+    ],
+    "BOX": [
+      {
+        "title": "Box earnings analysis: questions answered and next catalysts",
+        "source": "",
+        "date": "Dec-02-26 03:38PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/box-earnings-analysis-questions-answered-203818711.html"
+      },
+      {
+        "title": "Boxs growth acceleration strengthens AI investment case, says BofA",
+        "source": "",
+        "date": "01:44PM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/box-growth-acceleration-strengthens-ai-184400940.html"
+      },
+      {
+        "title": "6 Straight Quarters of Rising Revenue Make Box's 'AI Beneficiary Story' Hard to Deny",
+        "source": "",
+        "date": "11:12AM",
+        "url": "https://www.barrons.com/articles/box-earnings-stock-price-ai-e39adac7?mod=bar_FV"
       }
     ],
     "ANF": [
@@ -3627,148 +3769,6 @@
         "source": "",
         "date": "Dec-03-26 02:40PM",
         "url": "/news/429913/november-harvard-caps-harris-poll-economic-attitudes-and-democratic-party-approval-jump-following-midterms-as-voters-cite-inflation-as-the-top-driver-of-vote-choice"
-      }
-    ],
-    "BOX": [
-      {
-        "title": "Box earnings analysis: questions answered and next catalysts",
-        "source": "",
-        "date": "Dec-02-26 03:38PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/box-earnings-analysis-questions-answered-203818711.html"
-      },
-      {
-        "title": "Boxs growth acceleration strengthens AI investment case, says BofA",
-        "source": "",
-        "date": "01:44PM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/box-growth-acceleration-strengthens-ai-184400940.html"
-      },
-      {
-        "title": "6 Straight Quarters of Rising Revenue Make Box's 'AI Beneficiary Story' Hard to Deny",
-        "source": "",
-        "date": "11:12AM",
-        "url": "https://www.barrons.com/articles/box-earnings-stock-price-ai-e39adac7?mod=bar_FV"
-      }
-    ],
-    "TENB": [
-      {
-        "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
-        "source": "",
-        "date": "Dec-10-26 07:00AM",
-        "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
-      }
-    ],
-    "U": [
-      {
-        "title": "Unity Software, IBD Stock Of The Day, Gets Lift From Improved Profitability",
-        "source": "",
-        "date": "Dec-10-26 12:50PM",
-        "url": "https://www.investors.com/research/ibd-stock-of-the-day/unity-software-improved-profitability-takeover-talk?mod=IBD_FV"
-      },
-      {
-        "title": "3 Top Ranked Stocks Making New Highs (U, LNG, NUE)",
-        "source": "",
-        "date": "Dec-09-26 12:26PM",
-        "url": "/news/431886/3-top-ranked-stocks-making-new-highs-u-lng-nue"
-      },
-      {
-        "title": "Bull of the Day: Unity Software (U)",
-        "source": "",
-        "date": "Dec-03-26 03:30AM",
-        "url": "/news/429508/bull-of-the-day-unity-software-u"
-      }
-    ],
-    "VKTX": [
-      {
-        "title": "VKTX Stock Cools Overnight After AbbVie Buyout Buzz Fuels Rally: Retail Bulls Brush Off Directors $3M Sale Plan",
-        "source": "",
-        "date": "Dec-10-26 08:26PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/vktx-stock-cools-overnight-abbvie-012655554.html"
-      },
-      {
-        "title": "VKTX Stock Rallies On AbbVie Buzz  But 9 Biotech Takeover Bets In 2026 Show Why Investors Should Be Careful",
-        "source": "",
-        "date": "Dec-09-26 10:55PM",
-        "url": "https://finance.yahoo.com/healthcare/articles/vktx-stock-rallies-abbvie-buzz-035558749.html"
-      },
-      {
-        "title": "VKTX Stock Clocks Best Day In Over Two Months On Unconfirmed AbbVie Buyout Speculation",
-        "source": "",
-        "date": "07:08PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/vktx-stock-clocks-best-day-000813735.html"
-      }
-    ],
-    "AMC": [
-      {
-        "title": "Barco and AMC Theatres Extend Partnership to Bring Laser Projection to Thousands More Theatres",
-        "source": "",
-        "date": "Dec-10-26 05:05PM",
-        "url": "/news/432595/barco-and-amc-theatres-extend-partnership-to-bring-laser-projection-to-thousands-more-theatres"
-      },
-      {
-        "title": "AMC CEO Threatens Legal Action Against Robinhood And 16 Other Exchanges Over Unauthorized Meme Coin",
-        "source": "",
-        "date": "Dec-07-26 02:53AM",
-        "url": "https://finance.yahoo.com/markets/crypto/articles/amc-ceo-threatens-legal-action-075346084.html"
-      },
-      {
-        "title": "Fight over tokenized stocks heats up as AMC asks SEC to require opt-in process",
-        "source": "",
-        "date": "Dec-02-26 12:20PM",
-        "url": "https://finance.yahoo.com/markets/crypto/articles/fight-over-tokenized-stocks-heats-172012490.html"
-      }
-    ],
-    "WEN": [
-      {
-        "title": "'Bar Rescue' star Jon Taffer has a brutal warning for TGI Fridays and Red Lobster",
-        "source": "",
-        "date": "Dec-09-26 01:32PM",
-        "url": "https://finance.yahoo.com/markets/article/bar-rescue-star-jon-taffer-has-a-brutal-warning-for-tgi-fridays-and-red-lobster-183213802.html"
-      },
-      {
-        "title": "The fast food value war is over. The quality war is just beginning.",
-        "source": "",
-        "date": "Dec-04-26 09:09AM",
-        "url": "https://finance.yahoo.com/small-business/articles/fast-food-value-war-over-140908470.html"
-      },
-      {
-        "title": "Wendys Confronts Tough Decisions in Turnaround Effort",
-        "source": "",
-        "date": "Dec-03-26 02:23PM",
-        "url": "https://finance.yahoo.com/small-business/articles/wendy-confronts-tough-decisions-turnaround-192346736.html"
-      }
-    ],
-    "GDYN": [
-      {
-        "title": "Grid Dynamics to Host Analyst & Investor Day on March 24, 2027",
-        "source": "",
-        "date": "Dec-09-26 09:15AM",
-        "url": "/news/431803/grid-dynamics-to-host-analyst-investor-day-on-march-24-2027"
-      },
-      {
-        "title": "Grid Dynamics Awarded a 2026 AWS Partner Award",
-        "source": "",
-        "date": "Dec-02-26 08:15AM",
-        "url": "/news/429222/grid-dynamics-awarded-a-2026-aws-partner-award"
-      }
-    ],
-    "NET": [
-      {
-        "title": "Why Bitcoin's Security Scare Is Overblown: BitGo CEO",
-        "source": "",
-        "date": "Dec-10-26 11:41AM",
-        "url": "https://finance.yahoo.com/markets/crypto/articles/why-bitcoins-security-scare-overblown-164100429.html"
-      },
-      {
-        "title": "Cloudflare Stock Falls After Claims of Service Failures. CFO Says They Have 'No Merit.'",
-        "source": "",
-        "date": "Dec-09-26 04:39PM",
-        "url": "https://www.barrons.com/articles/cloudflare-stock-outage-breach-d80cea8d?mod=bar_FV"
-      },
-      {
-        "title": "Cloudflare Stock Slides as Bitcoin Backers Fight FUD With FUD",
-        "source": "",
-        "date": "12:19PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/cloudflare-stock-slides-bitcoin-backers-171904166.html"
       }
     ],
     "MBX": [
