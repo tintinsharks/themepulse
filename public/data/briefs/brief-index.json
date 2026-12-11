@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-11-intraday-0925.json",
+  "latest": "brief-2026-12-11-intraday-1030.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-11-intraday-1030",
+      "date": "2026-12-11",
+      "session": "intraday",
+      "label": "Intraday Hour 4 — 10:30 AM PT (1:30 PM ET)",
+      "file": "brief-2026-12-11-intraday-1030.json",
+      "regime": "Market Update"
+    },
     {
       "id": "brief-2026-12-11-intraday-0925",
       "date": "2026-12-11",
@@ -712,14 +720,6 @@
       "label": "Intraday Brief — 07:27 PT (Scan #1 Baseline)",
       "file": "brief-2026-11-25-intraday-0727.json",
       "regime": "Selective / Defensive Exposure (35%–50% Equity — 0.5x Pilot Sizing with VIX > 30)"
-    },
-    {
-      "id": "brief-2026-11-25-am",
-      "date": "2026-11-25",
-      "session": "am",
-      "label": "Premarket Brief — Nov 25, 2026",
-      "file": "brief-2026-11-25-am.json",
-      "regime": "Selective / Defensive Exposure (35%–50% Equity)"
     }
   ]
 }
