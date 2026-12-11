@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-11-intraday-0815.json",
+  "latest": "brief-2026-12-11-intraday-0925.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-11-intraday-0925",
+      "date": "2026-12-11",
+      "session": "intraday",
+      "label": "Hour 3 Midday Update · 9:25 AM PT (12:25 PM ET)",
+      "file": "brief-2026-12-11-intraday-0925.json",
+      "regime": "Market Update"
+    },
     {
       "id": "brief-2026-12-11-intraday-0815",
       "date": "2026-12-11",
@@ -712,14 +720,6 @@
       "label": "Premarket Brief — Nov 25, 2026",
       "file": "brief-2026-11-25-am.json",
       "regime": "Selective / Defensive Exposure (35%–50% Equity)"
-    },
-    {
-      "id": "brief-2026-11-24-pm",
-      "date": "2026-11-24",
-      "session": "pm",
-      "label": "ThemePulse Postmarket Brief — 2026-11-24",
-      "file": "brief-2026-11-24-pm.json",
-      "regime": "Market Update"
     }
   ]
 }
