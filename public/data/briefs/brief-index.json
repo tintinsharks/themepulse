@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-11-intraday-1205.json",
+  "latest": "brief-2026-12-11-intraday-1315.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-11-intraday-1315",
+      "date": "2026-12-11",
+      "session": "intraday",
+      "label": "Intraday Hour 7 (Closing Bell Wrap) — 1:15 PM PT (4:15 PM ET)",
+      "file": "brief-2026-12-11-intraday-1315.json",
+      "regime": "Market Update"
+    },
     {
       "id": "brief-2026-12-11-intraday-1205",
       "date": "2026-12-11",
@@ -712,14 +720,6 @@
       "label": "10:28 AM PT Intraday Scan #4 (Early Afternoon)",
       "file": "brief-2026-11-25-intraday-1028.json",
       "regime": "Tactical Accumulation (30%-45% net long, 0.5x-0.75x position sizing on Grade A/A+ setups now that VIX < 30 and SPY/IWM reclaimed 50d SMAs)"
-    },
-    {
-      "id": "brief-2026-11-25-intraday-0922",
-      "date": "2026-11-25",
-      "session": "intraday",
-      "label": "09:22 AM PT Intraday Scan #3 (Midday)",
-      "file": "brief-2026-11-25-intraday-0922.json",
-      "regime": "Selective Tactical Exposure (20%-35% max net long, 0.5x pilot position sizing while VIX > 30)"
     }
   ]
 }
