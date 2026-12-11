@@ -1,0 +1,830 @@
+{
+  "id": "brief-2026-12-11-intraday-1030",
+  "date": "2026-12-11",
+  "session": "intraday",
+  "label": "Intraday Hour 4 — 10:30 AM PT (1:30 PM ET)",
+  "headline": "QQQ +1.75% Clears FTD Price Hurdle on Soft Projected Vol (1.0x); Semis Take #1 Thrust, AVGO $350.69, DLTR A+ 98, SEZL #1 Strongest Stock",
+  "regime": {
+    "tapeQuality": "NO · 47/100 · MINIMAL (4-hr: 38 -> 46 -> 46 -> 47)",
+    "marketHealth": "RED LIGHT — Defensive (Protect Cash) | ST Heat 34% | Uptrend 40% | MT 40.3%",
+    "oneilTape": "WARNING | Def RS 59 vs Gro 55 (+4) | Turkeys 61% (118/193) | RS90+ Churn 41/238 (down from 82 -> 79 -> 41)",
+    "ftdGate": "Rally attempt Day 14 | 0%–20% exposure | QQQ +1.75% ($643.13 TP / $643.11 +1.66% GF, CR 88%) clears +1.2% price hurdle, but projected vol 59.3M (1.0x, BELOW 10W VOL) requires closing-bell surge to confirm valid FTD; SPY < $686.75 resets.",
+    "indexes": [
+      {
+        "ticker": "SPY",
+        "price": 709.34,
+        "chgPct": 0.88,
+        "gfQuote": "$709.33 (+0.83%)",
+        "cr": 82,
+        "dist": 7,
+        "status": "DOWNTREND",
+        "progression4h": "-0.02% -> +0.68% -> +0.88% -> +0.88%"
+      },
+      {
+        "ticker": "QQQ",
+        "price": 643.13,
+        "chgPct": 1.75,
+        "gfQuote": "$643.11 (+1.66%)",
+        "cr": 88,
+        "dist": 6,
+        "status": "DOWNTREND (FTD WATCH — LOW PROJ VOL)",
+        "progression4h": "+0.23% -> +1.28% -> +1.70% -> +1.75%"
+      },
+      {
+        "ticker": "IWM",
+        "price": 265.28,
+        "chgPct": 0.41,
+        "gfQuote": "$265.26 (+0.43%)",
+        "cr": 71,
+        "dist": 7,
+        "status": "DOWNTREND",
+        "progression4h": "-0.28% -> +0.45% -> +0.64% -> +0.41%"
+      },
+      {
+        "ticker": "DIA",
+        "price": 493.41,
+        "chgPct": 0.37,
+        "cr": 58,
+        "status": "DOWNTREND"
+      },
+      {
+        "ticker": "MDY",
+        "price": 652.08,
+        "chgPct": 1.07,
+        "cr": 78,
+        "status": "DOWNTREND"
+      },
+      {
+        "ticker": "RSP",
+        "price": 213.7,
+        "chgPct": 0.69,
+        "cr": 61,
+        "status": "CORRECTION"
+      }
+    ],
+    "breadth": {
+      "sectorsGreen": "8/11 (Top: XLC +1.9%, XLK +1.8%, XLY +1.4%; Lag: XLE -4.3%, XLU -1.2%, XLF -0.0%)",
+      "liquidLeadersGreen": "75% (453 up / 153 down; climbed 65% -> 70% -> 75%)",
+      "todayHoldRate": "76% (26/34 held, Squat 18%, 5D Hold 83%)",
+      "above50MA": "42% (jumped from 36%)",
+      "advDec": "56% (3,020 vs 2,393)",
+      "nhNl": "74 vs 382 (16%)",
+      "stageDistribution": "Stage 4: 60% (1,760) vs Stage 2: 23% (674)"
+    }
+  },
+  "macroTape": {
+    "vix": "22.93 (-12.58%; 4-hr crush: 25.32 -> 23.87 -> 23.43 -> 22.93)",
+    "us10y": "4.88%–4.89% (-1.0%)",
+    "wtiCrude": "$77.15 (-5.81%)",
+    "dxyUup": "UUP 30.20 (-0.25%)",
+    "btc": "$46,868 (-0.02%)",
+    "gold": "$3,744 (-0.05%)",
+    "silver": "$43.63 (-1.56%)",
+    "macroNote": "Crude oil plunge (-5.81%) fuels Airlines surge (+8.4%) and pressures Oil Majors (-4.7% into Breaking Down); VIX compression (-12.58%) supports Semis/Tech rebound while Chicago Fed Pres. Goolsbee warned inflation progress has stalled."
+  },
+  "breakouts": [
+    {
+      "ticker": "UAL",
+      "types": [
+        "4%",
+        "$BO",
+        "ORH"
+      ],
+      "price": null,
+      "chgPct": 10.7,
+      "zvr": 3.1,
+      "thrust": 8.2,
+      "cr": 90,
+      "rs": 61,
+      "layer": "Airlines",
+      "note": "OPN +5.4%, EPS 67; 4-hr: +8.4% -> +10.3% -> +11.1% -> +10.7% on WTI -5.8% drop."
+    },
+    {
+      "ticker": "ALK",
+      "types": [
+        "4%",
+        "$BO",
+        "ORH"
+      ],
+      "price": null,
+      "chgPct": 11.8,
+      "zvr": 2.2,
+      "thrust": 5.2,
+      "cr": 70,
+      "rs": 31,
+      "layer": "Airlines",
+      "note": "OPN +5.9%, EPS 27; low-RS crude-driven sympathy bounce."
+    },
+    {
+      "ticker": "ENOV",
+      "types": [
+        "4%",
+        "$BO",
+        "ORH"
+      ],
+      "price": null,
+      "chgPct": 8.3,
+      "zvr": 2.7,
+      "thrust": 5.2,
+      "cr": 88,
+      "rs": 88,
+      "layer": "Machinery",
+      "note": "OPN +6.1%, RS 88, EPS 2; strong technical thrust with high CR."
+    },
+    {
+      "ticker": "BIDU",
+      "types": [
+        "4%",
+        "$BO",
+        "ORH"
+      ],
+      "price": null,
+      "chgPct": 7.6,
+      "zvr": 2.2,
+      "thrust": 4.8,
+      "cr": 82,
+      "rs": 7,
+      "layer": "Internet Content",
+      "note": "Fresh H4; OPN +3.1%, EPS 27; low-RS China bounce (pass for CAN SLIM)."
+    },
+    {
+      "ticker": "AAL",
+      "types": [
+        "4%",
+        "$BO",
+        "ORH"
+      ],
+      "price": null,
+      "chgPct": 9.9,
+      "zvr": 1.7,
+      "thrust": 4,
+      "cr": 94,
+      "rs": 35,
+      "layer": "Airlines",
+      "note": "OPN +4.4%, EPS 21; strong CR 94% on fuel tailwind, weak RS."
+    },
+    {
+      "ticker": "VSEC",
+      "types": [
+        "4%",
+        "$BO",
+        "ORH"
+      ],
+      "price": null,
+      "chgPct": 11.7,
+      "zvr": 1.6,
+      "thrust": 3.9,
+      "cr": 97,
+      "rs": 63,
+      "layer": "Prime Contractors",
+      "note": "OPN +9.8%, EPS 88; 4-hr stair-step: +8.5% -> +10.1% -> +10.2% -> +11.7%, CR 97%."
+    },
+    {
+      "ticker": "LI",
+      "types": [
+        "4%",
+        "$BO",
+        "ORH"
+      ],
+      "price": null,
+      "chgPct": 8.1,
+      "zvr": 1.6,
+      "thrust": 3.8,
+      "cr": 52,
+      "rs": 24,
+      "layer": "EV Makers",
+      "note": "Fresh H4; OPN +1.9%, EPS 19; mid-range CR 52% and low RS."
+    },
+    {
+      "ticker": "AVGO",
+      "types": [
+        "4%",
+        "$BO",
+        "9M",
+        "ORH"
+      ],
+      "price": 350.69,
+      "chgPct": 9.1,
+      "zvr": 2,
+      "thrust": 3.5,
+      "cr": 100,
+      "rs": 48,
+      "layer": "AI Connectivity",
+      "note": "GF $350.69 (+8.69%, high $351.00), EPS 94; 4-hr stair-step: +3.29% -> +7.18% -> +7.10% -> +8.69% at HOD (CR 100%)."
+    },
+    {
+      "ticker": "JBLU",
+      "types": [
+        "4%",
+        "$BO",
+        "ORH"
+      ],
+      "price": null,
+      "chgPct": 16.3,
+      "zvr": 1.3,
+      "thrust": 3.2,
+      "cr": 97,
+      "rs": 19,
+      "layer": "Airlines",
+      "note": "Fresh H4; CR 97% on crude plunge, low RS 19."
+    },
+    {
+      "ticker": "AFRM",
+      "types": [
+        "4%",
+        "$BO",
+        "ORH"
+      ],
+      "price": null,
+      "chgPct": 7.9,
+      "zvr": 1.9,
+      "thrust": 3,
+      "cr": 87,
+      "rs": 50,
+      "layer": "Payments",
+      "note": "OPN +4.4%, EPS 99; banking/FDIC funding catalyst."
+    },
+    {
+      "ticker": "SHOP",
+      "types": [
+        "4%",
+        "$BO",
+        "ORH"
+      ],
+      "price": 156.4,
+      "chgPct": 6.7,
+      "zvr": 2,
+      "thrust": 2.4,
+      "cr": 80,
+      "rs": 84,
+      "layer": "E-Commerce",
+      "note": "GF $156.40 (+6.98%), RS 84, EPS 74; liquid leader reclaiming momentum."
+    },
+    {
+      "ticker": "DLTR",
+      "types": [
+        "$BO",
+        "ORH",
+        "Lock-In"
+      ],
+      "price": 150.19,
+      "chgPct": 3.9,
+      "zvr": 1.9,
+      "thrust": 2.1,
+      "cr": 100,
+      "rs": 88,
+      "layer": "Retail",
+      "note": "TP50 $150.51 (+4.1%) / GF $150.19 (+3.87%); upgraded to A+ 98 (#1 Liquid Leader & #1 TP50), CR 100%, 4-hr: +3.5% -> +3.2% -> +3.54% -> +3.87%."
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT/WL",
+      "ticker": "SEZL",
+      "price": null,
+      "chgPct": 9.04,
+      "zvr": null,
+      "cr": 96,
+      "rs": 94,
+      "alerts": [],
+      "note": "Grade A 74, EPS 88; 4-hr rocket (+1.72% -> +4.36% -> +6.09% -> +9.04%) vaulted to #1 Strongest Stock."
+    },
+    {
+      "list": "PORT/WL",
+      "ticker": "SG",
+      "price": 13.47,
+      "chgPct": 4.62,
+      "zvr": null,
+      "cr": null,
+      "rs": null,
+      "alerts": [],
+      "note": "#2 ThemePulse 50; strong continuation."
+    },
+    {
+      "list": "PORT/WL",
+      "ticker": "FLYW",
+      "price": 22.86,
+      "chgPct": 2.37,
+      "zvr": null,
+      "cr": 93,
+      "rs": null,
+      "alerts": [],
+      "note": "Grade A 71; steady 4-hr climb (-0.11% -> +0.67% -> +1.52% -> +2.37%), CR 93%."
+    },
+    {
+      "list": "PORT/WL",
+      "ticker": "MGNI",
+      "price": null,
+      "chgPct": 1.93,
+      "zvr": 1,
+      "cr": 94,
+      "rs": null,
+      "alerts": [
+        "2Q DECEL"
+      ],
+      "note": "Grade A 70; tight highs (CR 94%) despite 2Q DECEL alert."
+    },
+    {
+      "list": "PORT/WL",
+      "ticker": "CROX",
+      "price": null,
+      "chgPct": 1.78,
+      "zvr": null,
+      "cr": null,
+      "rs": null,
+      "alerts": [],
+      "note": "Constructive green session."
+    },
+    {
+      "list": "PORT/WL",
+      "ticker": "QQQ",
+      "price": 643.11,
+      "chgPct": 1.66,
+      "zvr": 1.35,
+      "cr": 84,
+      "rs": 44,
+      "alerts": [
+        "BELOW 10W VOL",
+        "RS 44 <70"
+      ],
+      "note": "FTD price hurdle cleared (+1.75% TP / +1.66% GF), but projected vol 59.3M (1.0x) triggers BELOW 10W VOL."
+    },
+    {
+      "list": "PORT/WL",
+      "ticker": "IPAR",
+      "price": null,
+      "chgPct": 1.64,
+      "zvr": null,
+      "cr": 56,
+      "rs": null,
+      "alerts": [
+        "2Q DECEL"
+      ],
+      "note": "Mid-range CR 56%; watch earnings deceleration flag."
+    },
+    {
+      "list": "PORT/WL",
+      "ticker": "RPD",
+      "price": null,
+      "chgPct": 1.12,
+      "zvr": 1.07,
+      "cr": 61,
+      "rs": null,
+      "alerts": [
+        "LATE 4B+"
+      ],
+      "note": "Late-stage base warning; modest volume."
+    },
+    {
+      "list": "PORT/WL",
+      "ticker": "GEN",
+      "price": null,
+      "chgPct": 0.24,
+      "zvr": null,
+      "cr": null,
+      "rs": null,
+      "alerts": [],
+      "note": "Flat/quiet."
+    },
+    {
+      "list": "PORT/WL",
+      "ticker": "PRCH",
+      "price": null,
+      "chgPct": -0.68,
+      "zvr": null,
+      "cr": 31,
+      "rs": null,
+      "alerts": [
+        "LATE 4B+"
+      ],
+      "note": "Lower-third CR 31% with late-stage base alert."
+    },
+    {
+      "list": "PORT/WL",
+      "ticker": "BOX",
+      "price": null,
+      "chgPct": -1.57,
+      "zvr": null,
+      "cr": 25,
+      "rs": null,
+      "alerts": [],
+      "note": "Lagging; weak CR 25%."
+    },
+    {
+      "list": "PORT/WL",
+      "ticker": "SN",
+      "price": null,
+      "chgPct": -1.62,
+      "zvr": 1.03,
+      "cr": 38,
+      "rs": null,
+      "alerts": [
+        "2Q DECEL"
+      ],
+      "note": "Selling pressure on 1.03x ZVR with 2Q DECEL flag."
+    },
+    {
+      "list": "PORT/WL",
+      "ticker": "INTA",
+      "price": null,
+      "chgPct": -1.96,
+      "zvr": null,
+      "cr": 38,
+      "rs": null,
+      "alerts": [],
+      "note": "Weakest PORT name; monitor support."
+    }
+  ],
+  "layerUpdates": {
+    "summary": "Layers 146 tightened to 12 Leading (down from 15), 2 Emerging (down from 3), 16 Weakening, 11 Breaking Down (up from 10 as Oil Majors & Memory + Storage broke down), and 105 Lagging; Semis Equipment (+8.4 thrust) overtook Airlines (+7.6) for #1 intraday thrust.",
+    "rows": [
+      {
+        "layer": "Semis Equipment",
+        "theme": "Semiconductors",
+        "status": "Leading / #1 Thrust",
+        "rank": 1,
+        "delta1w": null,
+        "todayPct": 4.3,
+        "thrust": 8.4,
+        "leaders": [
+          "MU",
+          "LSCC",
+          "AVGO"
+        ],
+        "note": "12/12 green; overtook Airlines for #1 intraday thrust."
+      },
+      {
+        "layer": "Airlines",
+        "theme": "Travel / Transport",
+        "status": "Bounce / #2 Thrust",
+        "rank": 2,
+        "delta1w": null,
+        "todayPct": 8.4,
+        "thrust": 7.6,
+        "leaders": [
+          "ULCC",
+          "JBLU",
+          "ALK",
+          "UAL",
+          "AAL",
+          "LTM"
+        ],
+        "note": "16/16 green on WTI -5.81% drop; mostly low-RS relief moves."
+      },
+      {
+        "layer": "Photonics",
+        "theme": "Optical / AI Infra",
+        "status": "Leading / #3 Thrust",
+        "rank": 3,
+        "delta1w": null,
+        "todayPct": 2.6,
+        "thrust": 6.7,
+        "leaders": [],
+        "note": "Sustained optical/AI infrastructure bid."
+      },
+      {
+        "layer": "Glass Substrate",
+        "theme": "Semis Packaging",
+        "status": "Leading / #4 Thrust",
+        "rank": 4,
+        "delta1w": null,
+        "todayPct": 2.7,
+        "thrust": 6.4,
+        "leaders": [],
+        "note": "9/9 green; strong follow-through."
+      },
+      {
+        "layer": "Analog",
+        "theme": "Semiconductors",
+        "status": "Leading / #5 Thrust",
+        "rank": 5,
+        "delta1w": null,
+        "todayPct": 3.1,
+        "thrust": 5.8,
+        "leaders": [],
+        "note": "16/16 green; broad semi participation (SOX ~+4%)."
+      },
+      {
+        "layer": "Homebuilders",
+        "theme": "Housing / Rate-Sens",
+        "status": "Rebound",
+        "rank": 6,
+        "delta1w": null,
+        "todayPct": 3.3,
+        "thrust": 5.4,
+        "leaders": [
+          "TREX"
+        ],
+        "note": "15/15 green as 10Y eases -1.0%."
+      },
+      {
+        "layer": "E-Commerce",
+        "theme": "Consumer / Tech",
+        "status": "Leading",
+        "rank": 7,
+        "delta1w": null,
+        "todayPct": 4.1,
+        "thrust": 4.8,
+        "leaders": [
+          "SHOP",
+          "GCT",
+          "MMYT"
+        ],
+        "note": "9/9 green; high-RS leaders holding tight."
+      },
+      {
+        "layer": "Aerospace Aftermarket",
+        "theme": "Aerospace & Defense",
+        "status": "Emerging",
+        "rank": 8,
+        "delta1w": null,
+        "todayPct": 3.5,
+        "thrust": 4.1,
+        "leaders": [
+          "HWM",
+          "VSEC"
+        ],
+        "note": "7/7 green; 1 of only 2 Emerging layers."
+      },
+      {
+        "layer": "Defense Cyber",
+        "theme": "Aerospace & Defense",
+        "status": "Emerging",
+        "rank": 9,
+        "delta1w": null,
+        "todayPct": -0.3,
+        "thrust": null,
+        "leaders": [],
+        "note": "2nd Emerging layer; digesting quietly."
+      },
+      {
+        "layer": "Memory + Storage",
+        "theme": "Semiconductors",
+        "status": "Breaking Down",
+        "rank": 10,
+        "delta1w": null,
+        "todayPct": 2,
+        "thrust": null,
+        "leaders": [
+          "MU"
+        ],
+        "note": "Flipped into Breaking Down despite MU +7.00% intraday bounce."
+      },
+      {
+        "layer": "Oil Majors",
+        "theme": "Energy",
+        "status": "Breaking Down",
+        "rank": 11,
+        "delta1w": null,
+        "todayPct": -4.7,
+        "thrust": -8.6,
+        "leaders": [
+          "PTEN",
+          "NOG",
+          "HP",
+          "FRO"
+        ],
+        "note": "Entered Breaking Down as WTI plunged -5.81% to $77.15 (XLE -4.3%)."
+      }
+    ]
+  },
+  "intradayMovers": {
+    "carryoverBuilding": [
+      {
+        "ticker": "ULCC",
+        "move": "+18.4% TP / $9.45 (+17.39% GF)",
+        "progression": "+12.7% -> +16.15% -> +17.64% -> +18.4%",
+        "note": "CR 98%, -0.2% off 52WH; Airlines leader."
+      },
+      {
+        "ticker": "AVGO",
+        "move": "+9.1% TP / $350.69 (+8.69% GF)",
+        "progression": "+3.29% -> +7.18% -> +7.10% -> +8.69%",
+        "note": "High $351.00, CR 100%, ZVR 2.0x, EPS 94."
+      },
+      {
+        "ticker": "SEZL",
+        "move": "+9.04%",
+        "progression": "+1.72% -> +4.36% -> +6.09% -> +9.04%",
+        "note": "CR 96%, RS 94, EPS 88, Grade A 74; vaulted to #1 Strongest Stock."
+      },
+      {
+        "ticker": "MMYT",
+        "move": "+11.7%",
+        "progression": "+8.1% -> +10.7% -> +11.7%",
+        "note": "ZVR 2.8x; steady stair-step."
+      },
+      {
+        "ticker": "VSEC",
+        "move": "+11.7%",
+        "progression": "+8.5% -> +10.1% -> +10.2% -> +11.7%",
+        "note": "CR 97%, EPS 88; Aerospace/Defense."
+      },
+      {
+        "ticker": "DLTR",
+        "move": "+3.9% TP / $150.19 (+3.87% GF)",
+        "progression": "+3.5% -> +3.2% -> +3.54% -> +3.87%",
+        "note": "TP50 $150.51 (+4.1%), CR 100%, upgraded to A+ 98 (#1 LL & #1 TP50)."
+      }
+    ],
+    "holdingTight": [
+      {
+        "ticker": "MU",
+        "move": "$759.46 (+7.00% GF)",
+        "progression": "+3.31% -> +6.11% -> +7.08% -> +7.00%",
+        "note": "Holding near highs despite Memory+Storage layer downgrade."
+      },
+      {
+        "ticker": "EAT",
+        "move": "$214.80 (+4.27% GF)",
+        "progression": "High $216.00",
+        "note": "#2 Liquid Leader (A+ 80); tight institutional action."
+      },
+      {
+        "ticker": "GCT",
+        "move": "$72.21 (+5.01% GF)",
+        "progression": "-1.4% off 52WH",
+        "note": "#2 Strongest Stock (A 70)."
+      },
+      {
+        "ticker": "SHOP",
+        "move": "$156.40 (+6.98% GF)",
+        "progression": "ZVR 2.0x, CR 80%",
+        "note": "RS 84, EPS 74; E-Commerce leader."
+      },
+      {
+        "ticker": "LSCC",
+        "move": "$147.97 (+8.20% GF)",
+        "progression": "Off $151.66 high",
+        "note": "RS 98, EPS 92; Q3 rev +118% YoY & Q4 guide +130% YoY."
+      }
+    ],
+    "reversingHigher": [
+      {
+        "ticker": "COST",
+        "move": "$1,064.08 (-0.21% GF)",
+        "note": "Reclaimed $1,061.97 Thu LOD — key defensive/retail support recovery."
+      },
+      {
+        "ticker": "PL",
+        "move": "-4.1%",
+        "note": "Rallied -12.9% -> -10.6% -> -5.4% -> -4.1% (+7.2% from open, CR 99%) on EUR 450M European defense contract."
+      }
+    ],
+    "freshThisHour": [
+      {
+        "ticker": "JBLU",
+        "move": "+16.3%",
+        "note": "CR 97%, RS 19; Airlines."
+      },
+      {
+        "ticker": "LTM",
+        "move": "+9.6%",
+        "note": "3.5x ZVR; Airlines."
+      },
+      {
+        "ticker": "HWM",
+        "move": "+5.9%",
+        "note": "Liquid Leader A 74; Aerospace Aftermarket (Emerging)."
+      },
+      {
+        "ticker": "GRND",
+        "move": "+3.9%",
+        "note": "2.3x ZVR, RS 91; entered Strongest Stock 5."
+      },
+      {
+        "ticker": "CHEF",
+        "move": "$108.95 (+2.9%)",
+        "note": "RS 90, EPS 82; #5 ThemePulse 50."
+      },
+      {
+        "ticker": "TREX",
+        "move": "$54.14 (+5.2%)",
+        "note": "Homebuilders/building products bid."
+      },
+      {
+        "ticker": "BIDU",
+        "move": "+7.6%",
+        "note": "2.2x ZVR, RS 7; China bounce."
+      },
+      {
+        "ticker": "LI",
+        "move": "+8.1%",
+        "note": "1.6x ZVR, RS 24; EV bounce."
+      },
+      {
+        "ticker": "PTEN",
+        "move": "-8.9%",
+        "note": "Energy/Oilfield breakdown."
+      },
+      {
+        "ticker": "NOG",
+        "move": "-8.2%",
+        "note": "Oil & Gas breakdown."
+      },
+      {
+        "ticker": "BTDR",
+        "move": "-10.4%",
+        "note": "Crypto mining weakness."
+      }
+    ],
+    "deepeningLosses": [
+      {
+        "ticker": "GME",
+        "move": "-15.2%",
+        "note": "4-hr: -10.5% -> -9.7% -> -13.0% -> -15.2% (6.8x ZVR, CR 5%) on 600M-share ATM offering for proposed eBay bid."
+      },
+      {
+        "ticker": "RH",
+        "move": "-17.9%",
+        "note": "6.1x ZVR; post-earnings liquidation."
+      },
+      {
+        "ticker": "FRO",
+        "move": "$44.48 (-7.02% GF)",
+        "note": "Broke lower to new intraday low $44.32 on crude slide."
+      },
+      {
+        "ticker": "HP",
+        "move": "-8.4%",
+        "note": "4.4x ZVR, CR 2%; oilfield services breakdown."
+      },
+      {
+        "ticker": "BHF",
+        "move": "-13.2%",
+        "note": "Heavy institutional selling."
+      }
+    ]
+  },
+  "leadingPulse": {
+    "strongestStock5": [
+      {
+        "rank": 1,
+        "ticker": "SEZL",
+        "note": "+9.04%, CR 96%, RS 94, EPS 88, Grade A 74 (new #1)"
+      },
+      {
+        "rank": 2,
+        "ticker": "GCT",
+        "note": "$72.21 (+5.01%), Grade A 70, -1.4% off 52WH"
+      },
+      {
+        "rank": 3,
+        "ticker": "GRND",
+        "note": "+3.9%, 2.3x ZVR, RS 91 (fresh entrant)"
+      }
+    ],
+    "liquidLeaders": [
+      {
+        "rank": 1,
+        "ticker": "DLTR",
+        "grade": "A+ 98",
+        "note": "$150.51 TP50 / $150.19 GF (+3.87%), CR 100%, RS 88"
+      },
+      {
+        "rank": 2,
+        "ticker": "EAT",
+        "grade": "A+ 80",
+        "note": "$214.80 (+4.27%), high $216.00"
+      },
+      {
+        "rank": 3,
+        "ticker": "HWM",
+        "grade": "A 74",
+        "note": "+5.9%, Aerospace Aftermarket (Emerging)"
+      }
+    ],
+    "bullishAnticipation": [
+      {
+        "ticker": "FLYW",
+        "note": "$22.86 (+2.37%), CR 93%, Grade A 71"
+      },
+      {
+        "ticker": "MGNI",
+        "note": "+1.93%, CR 94%, Grade A 70 (2Q DECEL flag)"
+      },
+      {
+        "ticker": "COST",
+        "note": "$1,064.08 (-0.21%), reclaimed $1,061.97 Thu LOD"
+      }
+    ],
+    "themepulse50": [
+      {
+        "rank": 1,
+        "ticker": "DLTR",
+        "note": "$150.51 (+4.1%), A+ 98"
+      },
+      {
+        "rank": 2,
+        "ticker": "SG",
+        "note": "$13.47 (+4.62%)"
+      },
+      {
+        "rank": 5,
+        "ticker": "CHEF",
+        "note": "$108.95 (+2.9%), RS 90, EPS 82"
+      }
+    ]
+  },
+  "watchlist1Line": "DLTR,SEZL,EAT,GCT,AVGO,MU,LSCC,SHOP,HWM,SG,FLYW,MGNI,COST,ULCC,VSEC,AFRM,GRND,CHEF,UAL,LTM"
+}
