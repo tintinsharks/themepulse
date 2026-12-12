@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-11T18:12",
+ "generated": "2026-12-12T06:21",
  "universe": 2954,
- "in_layer": 2414,
+ "in_layer": 2420,
  "layers": 161,
  "checks": [
   {
@@ -60,8 +60,8 @@
     "QNT",
     "BSP",
     "MBGL",
-    "HTHT",
-    "FRVO"
+    "FRVO",
+    "HTHT"
    ],
    "status": "warn",
    "note": ""
@@ -69,9 +69,8 @@
   {
    "id": "young_unranked",
    "label": "Listings 2\u201312 months old with no RS rank",
-   "count": 5,
+   "count": 4,
    "items": [
-    "YSS(2026-01-29)",
     "EMAT(2026-01-06)",
     "CMCSV(2025-12-15)",
     "VSNTV(2025-12-15)",
@@ -91,13 +90,12 @@
   {
    "id": "stale_prices",
    "label": "Liquid names whose price history is behind 2026-12-11",
-   "count": 8,
+   "count": 7,
    "items": [
     "AES",
     "ARQQ",
     "CSIQ",
     "CWH",
-    "HTZ",
     "KDK",
     "OGN",
     "TCBI"
