@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-12-0144",
-  "generatedAt": "2026-12-12T06:44:46.149Z",
+  "id": "zanger-2026-12-12-1211",
+  "generatedAt": "2026-12-12T17:11:41.201Z",
   "stamp": {
     "date": "2026-12-12",
-    "hhmm": "0144",
-    "pretty": "2026-12-12 01:44 ET",
-    "hours": 1,
-    "minutes": 44,
+    "hhmm": "1211",
+    "pretty": "2026-12-12 12:11 ET",
+    "hours": 12,
+    "minutes": 11,
     "day": 6
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-12",
-  "subject": "🎯 Best Setups: PRG, SEZL, CHEF · 71 BO · ⚠️ 8 DMG | SPY +0.3% QQQ +1.3% — 01:44 ET",
+  "subject": "🎯 Best Setups: PRG, SEZL, CHEF · 71 BO · ⚠️ 8 DMG | SPY +0.3% QQQ +1.3% — 12:11 ET",
   "breakoutCount": 71,
   "moverCount": 76,
   "market": {
@@ -103,9 +103,9 @@
       },
       {
         "name": "BTC/USD",
-        "price": 47528.81,
-        "change": 594.34,
-        "changePct": 1.26632
+        "price": 47786.18,
+        "change": 851.71,
+        "changePct": 1.81468
       }
     ],
     "vix": {
@@ -158,9 +158,9 @@
     "breadth": {
       "pctAbove50": 39,
       "pctAbove200": 47,
-      "up4": 187,
-      "down4": 194,
-      "t2108": 30.9,
+      "up4": 273,
+      "down4": 292,
+      "t2108": 32.1,
       "ratio5d": 0,
       "liveAdv": 361,
       "liveDec": 218,
@@ -173,7 +173,7 @@
     "commentary": [
       "Market Quality 40/100 (NO · MINIMAL size · Downtrend). Defensive tape — capital preservation mode; avoid forcing breakouts.",
       "Index action: SPY +0.25% (CR 36%) · QQQ +1.26% (CR 65%) · IWM -0.33% (CR 23%) · DIA -0.28% (CR 1%). QQQ leading vs IWM lagging. Indices are fading near session lows — watch for failed breakouts.",
-      "Breadth & rotation: 62% of liquid leaders green intraday (361↑ / 218↓); 6/11 sectors positive (leaders: XLC +1.3%, XLK +1.2%; laggards: XLE -4.8%, XLU -2.5%); 39% of stocks >50MA; Stockbee 4% movers 187↑ vs 194↓ (T2108 30.9%).",
+      "Breadth & rotation: 62% of liquid leaders green intraday (361↑ / 218↓); 6/11 sectors positive (leaders: XLC +1.3%, XLK +1.2%; laggards: XLE -4.8%, XLU -2.5%); 39% of stocks >50MA; Stockbee 4% movers 273↑ vs 292↓ (T2108 32.1%).",
       "Tape & risk: VIX 23.25 (-11.4%) — high volatility · 10Y yield 4.88% (-0.9%) · Breakout hold rate 61/71 (86%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 71 breakouts firing against a weak tape — demand top RS/CR and tight risk."
     ]
   },
@@ -276,56 +276,7 @@
     ]
   },
   "portfolioEarnings": [],
-  "epMovers": [
-    {
-      "ticker": "GNLN",
-      "company": "Greenlane Holdings, Inc. Class A Common Stock",
-      "chg": 143.24,
-      "volume": 28209230,
-      "category": "DOG",
-      "headline": "Greenlane launches review of strategic alternatives amid weakening demand [12/11/2026 8:54 AM]"
-    },
-    {
-      "ticker": "TRNR",
-      "company": "Interactive Strength Inc. Common Stock",
-      "chg": 47.61,
-      "volume": 67611742,
-      "category": "DOG",
-      "headline": "12 Consumer Discretionary Stocks Moving In Friday's Pre-Market Session - Benzinga [12/11/2026 12:05 PM]"
-    },
-    {
-      "ticker": "XHG",
-      "company": "XChange TEC.INC",
-      "chg": 40.69,
-      "volume": 524114,
-      "category": "DOG",
-      "headline": "XChange TEC.INC gains 16% alongside proposed $30M strategic investment [12/10/2026 10:40 AM]"
-    },
-    {
-      "ticker": "YSXT",
-      "company": "YSX Tech. Co., Ltd Class A Ordinary Shares",
-      "chg": 37.72,
-      "volume": 18442935,
-      "category": "DOG",
-      "headline": "After-Hours Movers: YSXT and GENK Lead Gainers, TGHL and PL Lead Losers - ChartMill [12/10/2026 10:00 PM] 12 Consumer Discretionary Stocks Moving In Thursday's Intraday Session - Benzinga [12/10/2026 5:06 PM]"
-    },
-    {
-      "ticker": "XTLB",
-      "company": "XTL Biopharmaceuticals Ltd. American Depositary Shares",
-      "chg": 33.74,
-      "volume": 23543326,
-      "category": "DOG",
-      "headline": "12 Health Care Stocks Moving In Friday's Pre-Market Session - Benzinga [12/11/2026 12:05 PM]"
-    },
-    {
-      "ticker": "BRNX",
-      "company": "BrenX Ltd. Ordinary Shares",
-      "chg": 25.63,
-      "volume": 27435045,
-      "category": "DOG",
-      "headline": "12 Industrials Stocks Moving In Friday's Pre-Market Session - Benzinga [12/11/2026 12:05 PM]"
-    }
-  ],
+  "epMovers": [],
   "themeFlow": {
     "hottest": [
       {
@@ -1225,7 +1176,7 @@
         "rs": 96,
         "eps": 12,
         "adr": 6.8,
-        "off52": -4.4,
+        "off52": -4.5,
         "sma20Pct": 12.4,
         "isFresh": true,
         "emaStack": true,
@@ -1247,6 +1198,57 @@
             "source": "",
             "date": "Dec-09-26 08:54AM",
             "url": "https://finance.yahoo.com/markets/stocks/articles/jetblue-vs-frontier-debt-risks-135446247.html"
+          }
+        ]
+      },
+      {
+        "ticker": "SAIL",
+        "company": "SailPoint, Inc.",
+        "theme": "Cyber",
+        "layer": "Platform + Endpoint",
+        "layerStatus": "lead",
+        "tier": "lead",
+        "grade": "A",
+        "aPlusScore": 71,
+        "gradeTone": "cyan",
+        "aPlusTip": "A (71/100) · Tape 27/50 (Thr +7, CR +12, Grn +8) · Struct 38/50 (RS +14, EMA/Fresh +14, PP/BO +6, Cyber×2 +4) · Group +3 (Layer RS 100 (+4), Ind RS 75 (+1), #44/86 (-2)) · Fund 2Q EPS Decel -3 · Alpha +6 (PEAD +6)",
+        "price": 24.61,
+        "chg": 5.26091,
+        "fromOpen": 6.169111302847274,
+        "thrust": 0.7,
+        "zvr": 1,
+        "cr": 90,
+        "rs": 94,
+        "eps": 12,
+        "adr": 7.3,
+        "off52": -11.7,
+        "sma20Pct": 6.1,
+        "isFresh": true,
+        "emaStack": true,
+        "ppCount": 3,
+        "avgDollarVol": 145087077,
+        "breakoutTypes": [],
+        "isBreakout": false,
+        "qualifiesZanger": false,
+        "inAdr5Liq": true,
+        "rsl": false,
+        "earningsDays": -4,
+        "earningsDisplay": "~12/9/2026",
+        "topHeadline": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
+        "topHeadlineSource": null,
+        "topHeadlineUrl": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition",
+        "headlines": [
+          {
+            "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
+            "source": "",
+            "date": "Dec-10-26 07:00AM",
+            "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
+          },
+          {
+            "title": "SailPoint stock slides as investors sell after earnings",
+            "source": "",
+            "date": "Dec-09-26 10:37AM",
+            "url": "https://finance.yahoo.com/markets/stocks/article/sailpoint-stock-slides-as-investors-sell-after-earnings-153724002.html"
           }
         ]
       },
@@ -1336,57 +1338,6 @@
             "source": "",
             "date": "Dec-09-26 02:10PM",
             "url": "/news/431935/is-costco-stock-a-buy-ahead-of-q1-earnings"
-          }
-        ]
-      },
-      {
-        "ticker": "SAIL",
-        "company": "SailPoint, Inc.",
-        "theme": "Cyber",
-        "layer": "Platform + Endpoint",
-        "layerStatus": "lead",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 65,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (65/100) · Tape 27/50 (Thr +7, CR +12, Grn +8) · Struct 38/50 (RS +14, EMA/Fresh +14, PP/BO +6, Cyber×2 +4) · Group +3 (Layer RS 100 (+4), Ind RS 75 (+1), #44/86 (-2)) · Fund 2Q EPS Decel -3",
-        "price": 24.61,
-        "chg": 5.26091,
-        "fromOpen": 6.169111302847274,
-        "thrust": 0.7,
-        "zvr": 1,
-        "cr": 90,
-        "rs": 94,
-        "eps": 12,
-        "adr": 7.3,
-        "off52": -11.7,
-        "sma20Pct": 6.1,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 3,
-        "avgDollarVol": 145087077,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": true,
-        "rsl": false,
-        "earningsDays": -4,
-        "earningsDisplay": "~12/9/2026",
-        "topHeadline": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition",
-        "headlines": [
-          {
-            "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
-            "source": "",
-            "date": "Dec-10-26 07:00AM",
-            "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
-          },
-          {
-            "title": "SailPoint stock slides as investors sell after earnings",
-            "source": "",
-            "date": "Dec-09-26 10:37AM",
-            "url": "https://finance.yahoo.com/markets/stocks/article/sailpoint-stock-slides-as-investors-sell-after-earnings-153724002.html"
           }
         ]
       },
@@ -1619,7 +1570,7 @@
         "grade": "B",
         "aPlusScore": 59,
         "gradeTone": "amber",
-        "aPlusTip": "B (59/100) · Tape 20/50 (Thr +9, CR +3, Grn +8) · Struct 32/50 (RS +13, EMA/Fresh +14, PP/BO +2, Infra Build×4 +3) · Group +3 (Layer RS 78 (+2), Ind RS 78 (+1)) · Alpha +4 (PEAD +4)",
+        "aPlusTip": "B (59/100) · Tape 20/50 (Thr +9, CR +3, Grn +8) · Struct 32/50 (RS +13, EMA/Fresh +14, PP/BO +2, Infra Build×4 +3) · Group +3 (Layer RS 78 (+2), Ind RS 76 (+1)) · Alpha +4 (PEAD +4)",
         "price": 53.36,
         "chg": 3.71234,
         "fromOpen": 1.4834537847090212,
@@ -1837,7 +1788,7 @@
         "grade": "B",
         "aPlusScore": 50,
         "gradeTone": "amber",
-        "aPlusTip": "B (50/100) · Tape 22/50 (Thr +4, CR +10, Grn +8) · Struct 27/50 (RS +6, EMA/Fresh +14, PP/BO +6, Internet×2 +1) · Group -1 (Ind RS 76 (+1), #6/8 (-2)) · Alpha +2 (UDV +2)",
+        "aPlusTip": "B (50/100) · Tape 22/50 (Thr +4, CR +10, Grn +8) · Struct 27/50 (RS +6, EMA/Fresh +14, PP/BO +6, Internet×2 +1) · Group -1 (Ind RS 77 (+1), #6/8 (-2)) · Alpha +2 (UDV +2)",
         "price": 231.96,
         "chg": 2.72808,
         "fromOpen": 2.523756906077357,
@@ -1951,7 +1902,7 @@
         "grade": "C",
         "aPlusScore": 49,
         "gradeTone": "muted",
-        "aPlusTip": "C (49/100) · Tape 14/50 (Thr +1, CR +5, Grn +8) · Struct 33/50 (RS +14, EMA/Fresh +14, PP/BO +4, Internet×2 +1) · Group -4 (#65/124 (-2), Wash-Over -2) · Alpha +6 (PEAD +6)",
+        "aPlusTip": "C (49/100) · Tape 14/50 (Thr +1, CR +5, Grn +8) · Struct 33/50 (RS +14, EMA/Fresh +14, PP/BO +4, Internet×2 +1) · Group -4 (#64/124 (-2), Wash-Over -2) · Alpha +6 (PEAD +6)",
         "price": 52.69,
         "chg": 0.38102,
         "fromOpen": 0.6302521008403339,
@@ -2097,7 +2048,7 @@
         "avgChg": 0.81,
         "avgZvr": 0.94,
         "avgRs": 91,
-        "avgScore": 36,
+        "avgScore": 37,
         "breakoutCount": 0,
         "pp2Count": 3,
         "emaStackCount": 5,
@@ -2148,7 +2099,7 @@
           {
             "ticker": "SAIL",
             "grade": "A",
-            "aPlusScore": 65,
+            "aPlusScore": 71,
             "chg": 5.26091,
             "zvr": 1,
             "rs": 94,
@@ -2562,9 +2513,9 @@
       "CHEF",
       "CALY",
       "ULCC",
+      "SAIL",
       "FIGS",
       "DLTR",
-      "SAIL",
       "QLYS",
       "APPN",
       "GCT",
@@ -2719,40 +2670,6 @@
           "topHeadline": null
         },
         {
-          "ticker": "ZETA",
-          "company": "Zeta Global Holdings Corp.",
-          "theme": "Software",
-          "layer": "Analytics",
-          "tier": "lead",
-          "grade": "C",
-          "aPlusScore": 47,
-          "thrust": 0.1,
-          "price": 34.2,
-          "chg": 0.32268,
-          "fromOpen": 3.354487760652769,
-          "zvr": 1.25,
-          "cr": 79,
-          "rs": 94,
-          "eps": 44,
-          "epsAccel": false,
-          "adr": 6.7,
-          "off52": -11.9,
-          "sma20Pct": 0.14,
-          "breakoutTypes": [],
-          "isBreakout": false,
-          "qualifiesZanger": false,
-          "inAdr5Liq": true,
-          "earningsDays": 50,
-          "is2dt": true,
-          "is8w": true,
-          "tags": [
-            "2DT",
-            "8W",
-            "PP2"
-          ],
-          "topHeadline": null
-        },
-        {
           "ticker": "ELF",
           "company": "e.l.f. Beauty, Inc.",
           "theme": "Consumer",
@@ -2813,6 +2730,40 @@
           "is8w": true,
           "tags": [
             "8W"
+          ],
+          "topHeadline": null
+        },
+        {
+          "ticker": "ZETA",
+          "company": "Zeta Global Holdings Corp.",
+          "theme": "Software",
+          "layer": "Analytics",
+          "tier": "lead",
+          "grade": "C",
+          "aPlusScore": 47,
+          "thrust": 0.1,
+          "price": 34.2,
+          "chg": 0.32268,
+          "fromOpen": 3.354487760652769,
+          "zvr": 1.25,
+          "cr": 79,
+          "rs": 93,
+          "eps": 44,
+          "epsAccel": false,
+          "adr": 6.7,
+          "off52": -11.9,
+          "sma20Pct": 0.14,
+          "breakoutTypes": [],
+          "isBreakout": false,
+          "qualifiesZanger": false,
+          "inAdr5Liq": true,
+          "earningsDays": 50,
+          "is2dt": true,
+          "is8w": true,
+          "tags": [
+            "2DT",
+            "8W",
+            "PP2"
           ],
           "topHeadline": null
         },
@@ -2893,6 +2844,38 @@
           "topHeadline": "Five Iron Golf bets big on America's golf boom as more people embrace the sport"
         },
         {
+          "ticker": "SAIL",
+          "company": "SailPoint, Inc.",
+          "theme": "Cyber",
+          "layer": "Platform + Endpoint",
+          "tier": "lead",
+          "grade": "A",
+          "aPlusScore": 75,
+          "thrust": 0.7,
+          "price": 24.61,
+          "chg": 5.26091,
+          "fromOpen": 6.169111302847274,
+          "zvr": 1,
+          "cr": 90,
+          "rs": 94,
+          "eps": 12,
+          "epsAccel": false,
+          "adr": 7.3,
+          "off52": -11.7,
+          "sma20Pct": 6.05,
+          "breakoutTypes": [],
+          "isBreakout": false,
+          "qualifiesZanger": false,
+          "inAdr5Liq": true,
+          "earningsDays": -4,
+          "is2dt": false,
+          "is8w": false,
+          "tags": [
+            "PP3"
+          ],
+          "topHeadline": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition"
+        },
+        {
           "ticker": "FIGS",
           "company": "FIGS, Inc.",
           "theme": "Consumer",
@@ -2923,38 +2906,6 @@
             "8W"
           ],
           "topHeadline": null
-        },
-        {
-          "ticker": "SAIL",
-          "company": "SailPoint, Inc.",
-          "theme": "Cyber",
-          "layer": "Platform + Endpoint",
-          "tier": "lead",
-          "grade": "A",
-          "aPlusScore": 69,
-          "thrust": 0.7,
-          "price": 24.61,
-          "chg": 5.26091,
-          "fromOpen": 6.169111302847274,
-          "zvr": 1,
-          "cr": 90,
-          "rs": 94,
-          "eps": 12,
-          "epsAccel": false,
-          "adr": 7.3,
-          "off52": -11.7,
-          "sma20Pct": 6.05,
-          "breakoutTypes": [],
-          "isBreakout": false,
-          "qualifiesZanger": false,
-          "inAdr5Liq": true,
-          "earningsDays": -4,
-          "is2dt": false,
-          "is8w": false,
-          "tags": [
-            "PP3"
-          ],
-          "topHeadline": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition"
         },
         {
           "ticker": "PRG",
@@ -3400,8 +3351,8 @@
       "ANF",
       "AMPL",
       "CALY",
-      "FIGS",
       "SAIL",
+      "FIGS",
       "PRG"
     ]
   },
@@ -3582,64 +3533,6 @@
         "isCoil": false
       },
       {
-        "ticker": "FIGS",
-        "company": "FIGS, Inc.",
-        "theme": "Consumer",
-        "layer": "Luxury + Apparel",
-        "layerStatus": "lag",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 70,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (70/100) · Tape 26/50 (Thr +8, CR +10, Grn +8) · Struct 38/50 (RS +15, EMA/Fresh +14, PP/BO +4, Consumer×10 +5) · Group -2 (Layer RS 35 (-2)) · Fund EPS 96 +2 · Alpha +6 (PEAD +6)",
-        "price": 22,
-        "chg": 3.67578,
-        "fromOpen": 3.1894934333958735,
-        "thrust": 0.9,
-        "zvr": 1.16,
-        "cr": 81,
-        "rs": 96,
-        "eps": 96,
-        "adr": 4.9,
-        "off52": -9.3,
-        "sma20Pct": 1.9,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 1,
-        "avgDollarVol": 86015512,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": true,
-        "earningsDays": 51,
-        "earningsDisplay": "~2/2/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": [],
-        "stopPx": 20.46,
-        "vsSpy": 3.4,
-        "layerRs": 35,
-        "roc2": 35,
-        "roc2Mark": "↗",
-        "isSurgingLayer": true,
-        "isOrh": false,
-        "hasUpcomingEr": false,
-        "screens": [
-          "Go-To",
-          "Early"
-        ],
-        "confluenceScore": 4,
-        "confluenceTags": [
-          "SURGING",
-          "2× SCR",
-          "FRESH",
-          "CLUSTER"
-        ],
-        "isCoil": false
-      },
-      {
         "ticker": "SAIL",
         "company": "SailPoint, Inc.",
         "theme": "Cyber",
@@ -3647,9 +3540,9 @@
         "layerStatus": "lead",
         "tier": "lead",
         "grade": "A",
-        "aPlusScore": 69,
+        "aPlusScore": 75,
         "gradeTone": "cyan",
-        "aPlusTip": "A (65/100) · Tape 27/50 (Thr +7, CR +12, Grn +8) · Struct 38/50 (RS +14, EMA/Fresh +14, PP/BO +6, Cyber×2 +4) · Group +3 (Layer RS 100 (+4), Ind RS 75 (+1), #44/86 (-2)) · Fund 2Q EPS Decel -3",
+        "aPlusTip": "A (71/100) · Tape 27/50 (Thr +7, CR +12, Grn +8) · Struct 38/50 (RS +14, EMA/Fresh +14, PP/BO +6, Cyber×2 +4) · Group +3 (Layer RS 100 (+4), Ind RS 75 (+1), #44/86 (-2)) · Fund 2Q EPS Decel -3 · Alpha +6 (PEAD +6)",
         "price": 24.61,
         "chg": 5.26091,
         "fromOpen": 6.169111302847274,
@@ -3713,6 +3606,64 @@
           "2× SCR",
           "FRESH",
           "CATALYST"
+        ],
+        "isCoil": false
+      },
+      {
+        "ticker": "FIGS",
+        "company": "FIGS, Inc.",
+        "theme": "Consumer",
+        "layer": "Luxury + Apparel",
+        "layerStatus": "lag",
+        "tier": "lead",
+        "grade": "A",
+        "aPlusScore": 70,
+        "gradeTone": "cyan",
+        "aPlusTip": "A (70/100) · Tape 26/50 (Thr +8, CR +10, Grn +8) · Struct 38/50 (RS +15, EMA/Fresh +14, PP/BO +4, Consumer×10 +5) · Group -2 (Layer RS 35 (-2)) · Fund EPS 96 +2 · Alpha +6 (PEAD +6)",
+        "price": 22,
+        "chg": 3.67578,
+        "fromOpen": 3.1894934333958735,
+        "thrust": 0.9,
+        "zvr": 1.16,
+        "cr": 81,
+        "rs": 96,
+        "eps": 96,
+        "adr": 4.9,
+        "off52": -9.3,
+        "sma20Pct": 1.9,
+        "isFresh": true,
+        "emaStack": true,
+        "ppCount": 1,
+        "avgDollarVol": 86015512,
+        "breakoutTypes": [],
+        "isBreakout": false,
+        "qualifiesZanger": false,
+        "inAdr5Liq": false,
+        "rsl": true,
+        "earningsDays": 51,
+        "earningsDisplay": "~2/2/2027",
+        "topHeadline": null,
+        "topHeadlineSource": null,
+        "topHeadlineUrl": null,
+        "headlines": [],
+        "stopPx": 20.46,
+        "vsSpy": 3.4,
+        "layerRs": 35,
+        "roc2": 35,
+        "roc2Mark": "↗",
+        "isSurgingLayer": true,
+        "isOrh": false,
+        "hasUpcomingEr": false,
+        "screens": [
+          "Go-To",
+          "Early"
+        ],
+        "confluenceScore": 4,
+        "confluenceTags": [
+          "SURGING",
+          "2× SCR",
+          "FRESH",
+          "CLUSTER"
         ],
         "isCoil": false
       }
@@ -3852,7 +3803,7 @@
         "grade": "B",
         "aPlusScore": 53,
         "gradeTone": "muted",
-        "aPlusTip": "C (49/100) · Tape 14/50 (Thr +1, CR +5, Grn +8) · Struct 33/50 (RS +14, EMA/Fresh +14, PP/BO +4, Internet×2 +1) · Group -4 (#65/124 (-2), Wash-Over -2) · Alpha +6 (PEAD +6)",
+        "aPlusTip": "C (49/100) · Tape 14/50 (Thr +1, CR +5, Grn +8) · Struct 33/50 (RS +14, EMA/Fresh +14, PP/BO +4, Internet×2 +1) · Group -4 (#64/124 (-2), Wash-Over -2) · Alpha +6 (PEAD +6)",
         "price": 52.69,
         "chg": 0.38102,
         "fromOpen": 0.6302521008403339,
@@ -3973,94 +3924,12 @@
         "isCoil": true
       }
     ],
-    "quickCopy": "PRG,SEZL,CHEF,FIGS,SAIL,APPN,AVPT,U,TPC",
+    "quickCopy": "PRG,SEZL,CHEF,SAIL,FIGS,APPN,AVPT,U,TPC",
     "tier1Count": 5,
     "fiveOfFiveCount": 1,
     "fourOfFiveCount": 4
   },
   "headlines": {
-    "PVLA": [
-      {
-        "title": "Palvella Therapeutics Expands Development of QTORIN Rapamycin into mTOR-Driven Epidermal Nevi",
-        "source": "",
-        "date": "Dec-10-26 07:30AM",
-        "url": "/news/432185/palvella-therapeutics-expands-development-of-qtorin-rapamycin-into-mtor-driven-epidermal-nevi"
-      },
-      {
-        "title": "Palvella Therapeutics to Host Webcast to Introduce New Indication for QTORIN Rapamycin",
-        "source": "",
-        "date": "Dec-09-26 05:00PM",
-        "url": "/news/431997/palvella-therapeutics-to-host-webcast-to-introduce-new-indication-for-qtorin-rapamycin"
-      },
-      {
-        "title": "Palvella Therapeutics to Ring the Nasdaq Opening Bell on December 7, 2026",
-        "source": "",
-        "date": "Nov-30-26 07:30AM",
-        "url": "/news/427784/palvella-therapeutics-to-ring-the-nasdaq-opening-bell-on-december-7-2026"
-      }
-    ],
-    "APPN": [
-      {
-        "title": "Appian to Present in Upcoming Investor Conferences",
-        "source": "",
-        "date": "Dec-01-26 04:05PM",
-        "url": "/news/428793/appian-to-present-in-upcoming-investor-conferences"
-      }
-    ],
-    "EAT": [
-      {
-        "title": "5 trends shaping todays restaurant supply chains",
-        "source": "",
-        "date": "Dec-08-26 10:00AM",
-        "url": "https://finance.yahoo.com/small-business/articles/5-trends-shaping-today-restaurant-150000551.html"
-      },
-      {
-        "title": "Chili's Stock Has Surged Nearly 500% in Five Years, but Joseph Carlson Still Thinks It's Cheap",
-        "source": "",
-        "date": "Dec-04-26 12:09PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/chilis-stock-surged-nearly-500-170943198.html"
-      }
-    ],
-    "FLR": [
-      {
-        "title": "Fluor Awarded Engineering and Procurement Contract for Carbon Capture Project with Federated Co-operatives Limited in Canada",
-        "source": "",
-        "date": "Dec-08-26 04:11PM",
-        "url": "/news/431463/fluor-awarded-engineering-and-procurement-contract-for-carbon-capture-project-with-federated-co-operatives-limited-in-canada"
-      },
-      {
-        "title": "TeraWulf Plans $5B Bond Sale to Fund Anthropic Data Center in Kentucky",
-        "source": "",
-        "date": "Dec-04-26 10:17AM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/terawulf-plans-5b-bond-sale-151700047.html"
-      },
-      {
-        "title": "Baker Hughes to supply liquefaction compression equipment for LNG Canada Phase 2",
-        "source": "",
-        "date": "Dec-01-26 11:36AM",
-        "url": "https://finance.yahoo.com/energy/articles/baker-hughes-supply-liquefaction-compression-163633710.html"
-      }
-    ],
-    "LIFE": [
-      {
-        "title": "Ethos Reaches One Million Families Protected",
-        "source": "",
-        "date": "Dec-11-26 10:30AM",
-        "url": "/news/432786/ethos-reaches-one-million-families-protected"
-      },
-      {
-        "title": "Ethos stock rises on Russell 3000 index inclusion news",
-        "source": "",
-        "date": "Dec-09-26 05:36PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/ethos-stock-rises-russell-3000-223642393.html"
-      },
-      {
-        "title": "Ethos Set to Join the Russell 3000 Index",
-        "source": "",
-        "date": "04:06PM",
-        "url": "/news/431918/ethos-set-to-join-the-russell-3000-index"
-      }
-    ],
     "META": [
       {
         "title": "19 stocks that were up at least 5% as the S&P 500 sank this week",
@@ -4081,52 +3950,24 @@
         "url": "/news/432865/tech-helps-sp-500-nasdaq-finish-the-week-strong"
       }
     ],
-    "CALY": [
+    "PVLA": [
       {
-        "title": "Five Iron Golf bets big on America's golf boom as more people embrace the sport",
+        "title": "Palvella Therapeutics Expands Development of QTORIN Rapamycin into mTOR-Driven Epidermal Nevi",
         "source": "",
-        "date": "Dec-07-26 03:46PM",
-        "url": "https://finance.yahoo.com/markets/article/five-iron-golf-bets-big-on-americas-golf-boom-as-more-people-embrace-the-sport-204642538.html"
+        "date": "Dec-10-26 07:30AM",
+        "url": "/news/432185/palvella-therapeutics-expands-development-of-qtorin-rapamycin-into-mtor-driven-epidermal-nevi"
       },
       {
-        "title": "Bear of the Day: YETI (YETI)",
+        "title": "Palvella Therapeutics to Host Webcast to Introduce New Indication for QTORIN Rapamycin",
         "source": "",
-        "date": "Dec-01-26 05:30AM",
-        "url": "/news/428346/bear-of-the-day-yeti-yeti"
+        "date": "Dec-09-26 05:00PM",
+        "url": "/news/431997/palvella-therapeutics-to-host-webcast-to-introduce-new-indication-for-qtorin-rapamycin"
       },
       {
-        "title": "The Dealmaking 3:  Nike-Chicago Marathon Deal, LaLiga-Verizon, Trackman at Sawgrass",
+        "title": "Palvella Therapeutics to Ring the Nasdaq Opening Bell on December 7, 2026",
         "source": "",
-        "date": "Nov-30-26 05:33PM",
-        "url": "https://finance.yahoo.com/media-advertising/articles/dealmaking-3-nike-chicago-marathon-223343624.html"
-      }
-    ],
-    "QLYS": [
-      {
-        "title": "Online Threats, Strong Sales Send Qualys Shares Higher",
-        "source": "",
-        "date": "Dec-11-26 07:32AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/online-threats-strong-sales-send-123247054.html"
-      },
-      {
-        "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
-        "source": "",
-        "date": "Dec-10-26 07:00AM",
-        "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
-      },
-      {
-        "title": "Cybersecurity Stocks Surge: What's Driving the Positivity?",
-        "source": "",
-        "date": "Dec-04-26 10:15AM",
-        "url": "/news/430287/cybersecurity-stocks-surge-whats-driving-the-positivity"
-      }
-    ],
-    "ULCC": [
-      {
-        "title": "JetBlue vs. Frontier: debt risks and operating recovery compared",
-        "source": "",
-        "date": "Dec-09-26 08:54AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/jetblue-vs-frontier-debt-risks-135446247.html"
+        "date": "Nov-30-26 07:30AM",
+        "url": "/news/427784/palvella-therapeutics-to-ring-the-nasdaq-opening-bell-on-december-7-2026"
       }
     ],
     "DLTR": [
@@ -4169,6 +4010,26 @@
         "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
       }
     ],
+    "CALY": [
+      {
+        "title": "Five Iron Golf bets big on America's golf boom as more people embrace the sport",
+        "source": "",
+        "date": "Dec-07-26 03:46PM",
+        "url": "https://finance.yahoo.com/markets/article/five-iron-golf-bets-big-on-americas-golf-boom-as-more-people-embrace-the-sport-204642538.html"
+      },
+      {
+        "title": "Bear of the Day: YETI (YETI)",
+        "source": "",
+        "date": "Dec-01-26 05:30AM",
+        "url": "/news/428346/bear-of-the-day-yeti-yeti"
+      },
+      {
+        "title": "The Dealmaking 3:  Nike-Chicago Marathon Deal, LaLiga-Verizon, Trackman at Sawgrass",
+        "source": "",
+        "date": "Nov-30-26 05:33PM",
+        "url": "https://finance.yahoo.com/media-advertising/articles/dealmaking-3-nike-chicago-marathon-223343624.html"
+      }
+    ],
     "GCT": [
       {
         "title": "GigaCloud Technology Inc Wins Three Awards in Furniture Today's 2026 Reader Rankings",
@@ -4191,12 +4052,102 @@
         "url": "https://www.businesswire.com/news/home/20261203015658/en/"
       }
     ],
+    "LIFE": [
+      {
+        "title": "Ethos Reaches One Million Families Protected",
+        "source": "",
+        "date": "Dec-11-26 10:30AM",
+        "url": "/news/432786/ethos-reaches-one-million-families-protected"
+      },
+      {
+        "title": "Ethos stock rises on Russell 3000 index inclusion news",
+        "source": "",
+        "date": "Dec-09-26 05:36PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/ethos-stock-rises-russell-3000-223642393.html"
+      },
+      {
+        "title": "Ethos Set to Join the Russell 3000 Index",
+        "source": "",
+        "date": "04:06PM",
+        "url": "/news/431918/ethos-set-to-join-the-russell-3000-index"
+      }
+    ],
     "ALKS": [
       {
         "title": "Alkermes Appoints Michelle L. Kramer, M.D., M.P.H. as Chief Development Officer",
         "source": "",
         "date": "Dec-07-26 07:00AM",
         "url": "/news/430547/alkermes-appoints-michelle-l-kramer-md-mph-as-chief-development-officer"
+      }
+    ],
+    "EAT": [
+      {
+        "title": "5 trends shaping todays restaurant supply chains",
+        "source": "",
+        "date": "Dec-08-26 10:00AM",
+        "url": "https://finance.yahoo.com/small-business/articles/5-trends-shaping-today-restaurant-150000551.html"
+      },
+      {
+        "title": "Chili's Stock Has Surged Nearly 500% in Five Years, but Joseph Carlson Still Thinks It's Cheap",
+        "source": "",
+        "date": "Dec-04-26 12:09PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/chilis-stock-surged-nearly-500-170943198.html"
+      }
+    ],
+    "ULCC": [
+      {
+        "title": "JetBlue vs. Frontier: debt risks and operating recovery compared",
+        "source": "",
+        "date": "Dec-09-26 08:54AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/jetblue-vs-frontier-debt-risks-135446247.html"
+      }
+    ],
+    "FLR": [
+      {
+        "title": "Fluor Awarded Engineering and Procurement Contract for Carbon Capture Project with Federated Co-operatives Limited in Canada",
+        "source": "",
+        "date": "Dec-08-26 04:11PM",
+        "url": "/news/431463/fluor-awarded-engineering-and-procurement-contract-for-carbon-capture-project-with-federated-co-operatives-limited-in-canada"
+      },
+      {
+        "title": "TeraWulf Plans $5B Bond Sale to Fund Anthropic Data Center in Kentucky",
+        "source": "",
+        "date": "Dec-04-26 10:17AM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/terawulf-plans-5b-bond-sale-151700047.html"
+      },
+      {
+        "title": "Baker Hughes to supply liquefaction compression equipment for LNG Canada Phase 2",
+        "source": "",
+        "date": "Dec-01-26 11:36AM",
+        "url": "https://finance.yahoo.com/energy/articles/baker-hughes-supply-liquefaction-compression-163633710.html"
+      }
+    ],
+    "APPN": [
+      {
+        "title": "Appian to Present in Upcoming Investor Conferences",
+        "source": "",
+        "date": "Dec-01-26 04:05PM",
+        "url": "/news/428793/appian-to-present-in-upcoming-investor-conferences"
+      }
+    ],
+    "QLYS": [
+      {
+        "title": "Online Threats, Strong Sales Send Qualys Shares Higher",
+        "source": "",
+        "date": "Dec-11-26 07:32AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/online-threats-strong-sales-send-123247054.html"
+      },
+      {
+        "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
+        "source": "",
+        "date": "Dec-10-26 07:00AM",
+        "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
+      },
+      {
+        "title": "Cybersecurity Stocks Surge: What's Driving the Positivity?",
+        "source": "",
+        "date": "Dec-04-26 10:15AM",
+        "url": "/news/430287/cybersecurity-stocks-surge-whats-driving-the-positivity"
       }
     ]
   },

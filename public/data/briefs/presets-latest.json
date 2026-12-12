@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T06:44:46.149Z",
-  "et": "2026-12-12 01:44 ET",
+  "generatedAt": "2026-12-12T17:11:41.201Z",
+  "et": "2026-12-12 12:11 ET",
   "date": "2026-12-12",
   "phase": "midday",
   "mode": "Live Intraday (586 quotes from https://themepulse.vercel.app)",
@@ -20,7 +20,7 @@
       "subtitle": ">50d · RS ≥ 85 · ADR ≥ 3.5% · 20d −12%..+1% · dry vol · non-rollover ROC²",
       "url": "https://themepulse.vercel.app/?view=brief&preset=pullback",
       "totalMatched": 12,
-      "quickCopy": "IBTA,APPN,STGW,SEZL,ZETA,ELF,AVPT,RGR",
+      "quickCopy": "IBTA,APPN,STGW,SEZL,ELF,AVPT,ZETA,RGR",
       "picks": [
         {
           "ticker": "IBTA",
@@ -124,32 +124,6 @@
           "topHeadline": null
         },
         {
-          "ticker": "ZETA",
-          "grade": "C",
-          "aPlusScore": 47,
-          "thrust": 0.1,
-          "rs": 94,
-          "eps": 44,
-          "chg": 0.32268,
-          "fromOpen": 3.354487760652769,
-          "sma20Pct": 0.14,
-          "zvr": 1.25,
-          "cr": 79,
-          "adr": 6.7,
-          "off52": -11.9,
-          "theme": "Software",
-          "layer": "Analytics",
-          "breakoutTypes": [],
-          "isBreakout": false,
-          "qualifiesZanger": false,
-          "tags": [
-            "2DT",
-            "8W",
-            "PP2"
-          ],
-          "topHeadline": null
-        },
-        {
           "ticker": "ELF",
           "grade": "C",
           "aPlusScore": 34,
@@ -198,6 +172,32 @@
           "topHeadline": null
         },
         {
+          "ticker": "ZETA",
+          "grade": "C",
+          "aPlusScore": 47,
+          "thrust": 0.1,
+          "rs": 93,
+          "eps": 44,
+          "chg": 0.32268,
+          "fromOpen": 3.354487760652769,
+          "sma20Pct": 0.14,
+          "zvr": 1.25,
+          "cr": 79,
+          "adr": 6.7,
+          "off52": -11.9,
+          "theme": "Software",
+          "layer": "Analytics",
+          "breakoutTypes": [],
+          "isBreakout": false,
+          "qualifiesZanger": false,
+          "tags": [
+            "2DT",
+            "8W",
+            "PP2"
+          ],
+          "topHeadline": null
+        },
+        {
           "ticker": "RGR",
           "grade": "C",
           "aPlusScore": 36,
@@ -231,7 +231,7 @@
       "subtitle": ">50d · RS ≥ 85 · ADR ≥ 3.5% · Fresh + EMA + ≤15% 52wH · no chases",
       "url": "https://themepulse.vercel.app/?view=brief&preset=early",
       "totalMatched": 23,
-      "quickCopy": "CALY,FIGS,SAIL,PRG,DLTR,APPN,QLYS,TREX",
+      "quickCopy": "CALY,SAIL,FIGS,PRG,DLTR,APPN,QLYS,TREX",
       "picks": [
         {
           "ticker": "CALY",
@@ -258,6 +258,30 @@
           "topHeadline": "Five Iron Golf bets big on America's golf boom as more people embrace the sport"
         },
         {
+          "ticker": "SAIL",
+          "grade": "A",
+          "aPlusScore": 75,
+          "thrust": 0.7,
+          "rs": 94,
+          "eps": 12,
+          "chg": 5.26091,
+          "fromOpen": 6.169111302847274,
+          "sma20Pct": 6.05,
+          "zvr": 1,
+          "cr": 90,
+          "adr": 7.3,
+          "off52": -11.7,
+          "theme": "Cyber",
+          "layer": "Platform + Endpoint",
+          "breakoutTypes": [],
+          "isBreakout": false,
+          "qualifiesZanger": false,
+          "tags": [
+            "PP3"
+          ],
+          "topHeadline": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition"
+        },
+        {
           "ticker": "FIGS",
           "grade": "A",
           "aPlusScore": 70,
@@ -280,30 +304,6 @@
             "8W"
           ],
           "topHeadline": null
-        },
-        {
-          "ticker": "SAIL",
-          "grade": "A",
-          "aPlusScore": 69,
-          "thrust": 0.7,
-          "rs": 94,
-          "eps": 12,
-          "chg": 5.26091,
-          "fromOpen": 6.169111302847274,
-          "sma20Pct": 6.05,
-          "zvr": 1,
-          "cr": 90,
-          "adr": 7.3,
-          "off52": -11.7,
-          "theme": "Cyber",
-          "layer": "Platform + Endpoint",
-          "breakoutTypes": [],
-          "isBreakout": false,
-          "qualifiesZanger": false,
-          "tags": [
-            "PP3"
-          ],
-          "topHeadline": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition"
         },
         {
           "ticker": "PRG",
@@ -646,7 +646,7 @@
       "C": 33
     },
     "url": "https://themepulse.vercel.app/?view=brief&preset=goto",
-    "quickCopy": "CHEF,CALY,ULCC,FIGS,DLTR,SAIL,APPN,RAL,FLR,GCT",
+    "quickCopy": "CHEF,CALY,ULCC,SAIL,FIGS,DLTR,APPN,RAL,FLR,GCT",
     "topClusters": [
       {
         "theme": "Consumer",
@@ -741,13 +741,33 @@
         "zvr": 2.49,
         "cr": 58,
         "adr": 6.8,
-        "off52": -4.4,
+        "off52": -4.5,
         "theme": "Transport",
         "layer": "Airlines",
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
         "topHeadline": "JetBlue vs. Frontier: debt risks and operating recovery compared"
+      },
+      {
+        "ticker": "SAIL",
+        "grade": "A",
+        "aPlusScore": 71,
+        "thrust": 0.7,
+        "rs": 94,
+        "eps": 12,
+        "chg": 5.26091,
+        "fromOpen": 6.169111302847274,
+        "zvr": 1,
+        "cr": 90,
+        "adr": 7.3,
+        "off52": -11.7,
+        "theme": "Cyber",
+        "layer": "Platform + Endpoint",
+        "breakoutTypes": [],
+        "isBreakout": false,
+        "qualifiesZanger": false,
+        "topHeadline": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition"
       },
       {
         "ticker": "FIGS",
@@ -788,26 +808,6 @@
         "isBreakout": false,
         "qualifiesZanger": false,
         "topHeadline": "Dollar Tree on track to close 75 stores, open 400 by the end of 2026"
-      },
-      {
-        "ticker": "SAIL",
-        "grade": "A",
-        "aPlusScore": 65,
-        "thrust": 0.7,
-        "rs": 94,
-        "eps": 12,
-        "chg": 5.26091,
-        "fromOpen": 6.169111302847274,
-        "zvr": 1,
-        "cr": 90,
-        "adr": 7.3,
-        "off52": -11.7,
-        "theme": "Cyber",
-        "layer": "Platform + Endpoint",
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "topHeadline": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition"
       },
       {
         "ticker": "APPN",
