@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-12-0123",
-  "generatedAt": "2026-12-12T06:24:00.220Z",
+  "id": "zanger-2026-12-12-0144",
+  "generatedAt": "2026-12-12T06:44:46.149Z",
   "stamp": {
     "date": "2026-12-12",
-    "hhmm": "0123",
-    "pretty": "2026-12-12 01:23 ET",
+    "hhmm": "0144",
+    "pretty": "2026-12-12 01:44 ET",
     "hours": 1,
-    "minutes": 23,
+    "minutes": 44,
     "day": 6
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-12",
-  "subject": "🎯 Best Setups: PRG, SEZL, CHEF · 71 BO · ⚠️ 8 DMG | SPY +0.3% QQQ +1.3% — 01:23 ET",
+  "subject": "🎯 Best Setups: PRG, SEZL, CHEF · 71 BO · ⚠️ 8 DMG | SPY +0.3% QQQ +1.3% — 01:44 ET",
   "breakoutCount": 71,
   "moverCount": 76,
   "market": {
@@ -103,9 +103,9 @@
       },
       {
         "name": "BTC/USD",
-        "price": 47567.04,
-        "change": 632.57,
-        "changePct": 1.34777
+        "price": 47528.81,
+        "change": 594.34,
+        "changePct": 1.26632
       }
     ],
     "vix": {
@@ -174,11 +174,11 @@
       "Market Quality 40/100 (NO · MINIMAL size · Downtrend). Defensive tape — capital preservation mode; avoid forcing breakouts.",
       "Index action: SPY +0.25% (CR 36%) · QQQ +1.26% (CR 65%) · IWM -0.33% (CR 23%) · DIA -0.28% (CR 1%). QQQ leading vs IWM lagging. Indices are fading near session lows — watch for failed breakouts.",
       "Breadth & rotation: 62% of liquid leaders green intraday (361↑ / 218↓); 6/11 sectors positive (leaders: XLC +1.3%, XLK +1.2%; laggards: XLE -4.8%, XLU -2.5%); 39% of stocks >50MA; Stockbee 4% movers 187↑ vs 194↓ (T2108 30.9%).",
-      "Tape & risk: VIX 23.25 (-11.4%) — high volatility · 10Y yield 4.88% (-0.9%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 71 breakouts firing against a weak tape — demand top RS/CR and tight risk."
+      "Tape & risk: VIX 23.25 (-11.4%) — high volatility · 10Y yield 4.88% (-0.9%) · Breakout hold rate 61/71 (86%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 71 breakouts firing against a weak tape — demand top RS/CR and tight risk."
     ]
   },
   "delta": {
-    "hasPriorState": false,
+    "hasPriorState": true,
     "newBreakoutCount": 0,
     "fadedCount": 0,
     "fadedBreakouts": [],
@@ -3979,6 +3979,34 @@
     "fourOfFiveCount": 4
   },
   "headlines": {
+    "PVLA": [
+      {
+        "title": "Palvella Therapeutics Expands Development of QTORIN Rapamycin into mTOR-Driven Epidermal Nevi",
+        "source": "",
+        "date": "Dec-10-26 07:30AM",
+        "url": "/news/432185/palvella-therapeutics-expands-development-of-qtorin-rapamycin-into-mtor-driven-epidermal-nevi"
+      },
+      {
+        "title": "Palvella Therapeutics to Host Webcast to Introduce New Indication for QTORIN Rapamycin",
+        "source": "",
+        "date": "Dec-09-26 05:00PM",
+        "url": "/news/431997/palvella-therapeutics-to-host-webcast-to-introduce-new-indication-for-qtorin-rapamycin"
+      },
+      {
+        "title": "Palvella Therapeutics to Ring the Nasdaq Opening Bell on December 7, 2026",
+        "source": "",
+        "date": "Nov-30-26 07:30AM",
+        "url": "/news/427784/palvella-therapeutics-to-ring-the-nasdaq-opening-bell-on-december-7-2026"
+      }
+    ],
+    "APPN": [
+      {
+        "title": "Appian to Present in Upcoming Investor Conferences",
+        "source": "",
+        "date": "Dec-01-26 04:05PM",
+        "url": "/news/428793/appian-to-present-in-upcoming-investor-conferences"
+      }
+    ],
     "EAT": [
       {
         "title": "5 trends shaping todays restaurant supply chains",
@@ -3993,12 +4021,44 @@
         "url": "https://finance.yahoo.com/markets/stocks/articles/chilis-stock-surged-nearly-500-170943198.html"
       }
     ],
-    "ALKS": [
+    "FLR": [
       {
-        "title": "Alkermes Appoints Michelle L. Kramer, M.D., M.P.H. as Chief Development Officer",
+        "title": "Fluor Awarded Engineering and Procurement Contract for Carbon Capture Project with Federated Co-operatives Limited in Canada",
         "source": "",
-        "date": "Dec-07-26 07:00AM",
-        "url": "/news/430547/alkermes-appoints-michelle-l-kramer-md-mph-as-chief-development-officer"
+        "date": "Dec-08-26 04:11PM",
+        "url": "/news/431463/fluor-awarded-engineering-and-procurement-contract-for-carbon-capture-project-with-federated-co-operatives-limited-in-canada"
+      },
+      {
+        "title": "TeraWulf Plans $5B Bond Sale to Fund Anthropic Data Center in Kentucky",
+        "source": "",
+        "date": "Dec-04-26 10:17AM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/terawulf-plans-5b-bond-sale-151700047.html"
+      },
+      {
+        "title": "Baker Hughes to supply liquefaction compression equipment for LNG Canada Phase 2",
+        "source": "",
+        "date": "Dec-01-26 11:36AM",
+        "url": "https://finance.yahoo.com/energy/articles/baker-hughes-supply-liquefaction-compression-163633710.html"
+      }
+    ],
+    "LIFE": [
+      {
+        "title": "Ethos Reaches One Million Families Protected",
+        "source": "",
+        "date": "Dec-11-26 10:30AM",
+        "url": "/news/432786/ethos-reaches-one-million-families-protected"
+      },
+      {
+        "title": "Ethos stock rises on Russell 3000 index inclusion news",
+        "source": "",
+        "date": "Dec-09-26 05:36PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/ethos-stock-rises-russell-3000-223642393.html"
+      },
+      {
+        "title": "Ethos Set to Join the Russell 3000 Index",
+        "source": "",
+        "date": "04:06PM",
+        "url": "/news/431918/ethos-set-to-join-the-russell-3000-index"
       }
     ],
     "META": [
@@ -4019,6 +4079,74 @@
         "source": "",
         "date": "04:28PM",
         "url": "/news/432865/tech-helps-sp-500-nasdaq-finish-the-week-strong"
+      }
+    ],
+    "CALY": [
+      {
+        "title": "Five Iron Golf bets big on America's golf boom as more people embrace the sport",
+        "source": "",
+        "date": "Dec-07-26 03:46PM",
+        "url": "https://finance.yahoo.com/markets/article/five-iron-golf-bets-big-on-americas-golf-boom-as-more-people-embrace-the-sport-204642538.html"
+      },
+      {
+        "title": "Bear of the Day: YETI (YETI)",
+        "source": "",
+        "date": "Dec-01-26 05:30AM",
+        "url": "/news/428346/bear-of-the-day-yeti-yeti"
+      },
+      {
+        "title": "The Dealmaking 3:  Nike-Chicago Marathon Deal, LaLiga-Verizon, Trackman at Sawgrass",
+        "source": "",
+        "date": "Nov-30-26 05:33PM",
+        "url": "https://finance.yahoo.com/media-advertising/articles/dealmaking-3-nike-chicago-marathon-223343624.html"
+      }
+    ],
+    "QLYS": [
+      {
+        "title": "Online Threats, Strong Sales Send Qualys Shares Higher",
+        "source": "",
+        "date": "Dec-11-26 07:32AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/online-threats-strong-sales-send-123247054.html"
+      },
+      {
+        "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
+        "source": "",
+        "date": "Dec-10-26 07:00AM",
+        "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
+      },
+      {
+        "title": "Cybersecurity Stocks Surge: What's Driving the Positivity?",
+        "source": "",
+        "date": "Dec-04-26 10:15AM",
+        "url": "/news/430287/cybersecurity-stocks-surge-whats-driving-the-positivity"
+      }
+    ],
+    "ULCC": [
+      {
+        "title": "JetBlue vs. Frontier: debt risks and operating recovery compared",
+        "source": "",
+        "date": "Dec-09-26 08:54AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/jetblue-vs-frontier-debt-risks-135446247.html"
+      }
+    ],
+    "DLTR": [
+      {
+        "title": "Dollar Tree on track to close 75 stores, open 400 by the end of 2026",
+        "source": "",
+        "date": "Dec-10-26 12:50PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/dollar-tree-track-close-75-175055647.html"
+      },
+      {
+        "title": "Is Costco Stock a Buy Ahead of Q1 Earnings?",
+        "source": "",
+        "date": "Dec-09-26 02:10PM",
+        "url": "/news/431935/is-costco-stock-a-buy-ahead-of-q1-earnings"
+      },
+      {
+        "title": "Squishies, Pokemon Cards Top Christmas Lists. These Retailers Benefit.",
+        "source": "",
+        "date": "Dec-07-26 03:34PM",
+        "url": "https://www.barrons.com/articles/squishies-pokemon-christmas-walmart-amazon-d0ebfe09?mod=bar_FV"
       }
     ],
     "SAIL": [
@@ -4049,134 +4177,6 @@
         "url": "/news/432267/gigacloud-technology-inc-wins-three-awards-in-furniture-todays-2026-reader-rankings"
       }
     ],
-    "FLR": [
-      {
-        "title": "Fluor Awarded Engineering and Procurement Contract for Carbon Capture Project with Federated Co-operatives Limited in Canada",
-        "source": "",
-        "date": "Dec-08-26 04:11PM",
-        "url": "/news/431463/fluor-awarded-engineering-and-procurement-contract-for-carbon-capture-project-with-federated-co-operatives-limited-in-canada"
-      },
-      {
-        "title": "TeraWulf Plans $5B Bond Sale to Fund Anthropic Data Center in Kentucky",
-        "source": "",
-        "date": "Dec-04-26 10:17AM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/terawulf-plans-5b-bond-sale-151700047.html"
-      },
-      {
-        "title": "Baker Hughes to supply liquefaction compression equipment for LNG Canada Phase 2",
-        "source": "",
-        "date": "Dec-01-26 11:36AM",
-        "url": "https://finance.yahoo.com/energy/articles/baker-hughes-supply-liquefaction-compression-163633710.html"
-      }
-    ],
-    "PVLA": [
-      {
-        "title": "Palvella Therapeutics Expands Development of QTORIN Rapamycin into mTOR-Driven Epidermal Nevi",
-        "source": "",
-        "date": "Dec-10-26 07:30AM",
-        "url": "/news/432185/palvella-therapeutics-expands-development-of-qtorin-rapamycin-into-mtor-driven-epidermal-nevi"
-      },
-      {
-        "title": "Palvella Therapeutics to Host Webcast to Introduce New Indication for QTORIN Rapamycin",
-        "source": "",
-        "date": "Dec-09-26 05:00PM",
-        "url": "/news/431997/palvella-therapeutics-to-host-webcast-to-introduce-new-indication-for-qtorin-rapamycin"
-      },
-      {
-        "title": "Palvella Therapeutics to Ring the Nasdaq Opening Bell on December 7, 2026",
-        "source": "",
-        "date": "Nov-30-26 07:30AM",
-        "url": "/news/427784/palvella-therapeutics-to-ring-the-nasdaq-opening-bell-on-december-7-2026"
-      }
-    ],
-    "ULCC": [
-      {
-        "title": "JetBlue vs. Frontier: debt risks and operating recovery compared",
-        "source": "",
-        "date": "Dec-09-26 08:54AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/jetblue-vs-frontier-debt-risks-135446247.html"
-      }
-    ],
-    "QLYS": [
-      {
-        "title": "Online Threats, Strong Sales Send Qualys Shares Higher",
-        "source": "",
-        "date": "Dec-11-26 07:32AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/online-threats-strong-sales-send-123247054.html"
-      },
-      {
-        "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
-        "source": "",
-        "date": "Dec-10-26 07:00AM",
-        "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
-      },
-      {
-        "title": "Cybersecurity Stocks Surge: What's Driving the Positivity?",
-        "source": "",
-        "date": "Dec-04-26 10:15AM",
-        "url": "/news/430287/cybersecurity-stocks-surge-whats-driving-the-positivity"
-      }
-    ],
-    "CALY": [
-      {
-        "title": "Five Iron Golf bets big on America's golf boom as more people embrace the sport",
-        "source": "",
-        "date": "Dec-07-26 03:46PM",
-        "url": "https://finance.yahoo.com/markets/article/five-iron-golf-bets-big-on-americas-golf-boom-as-more-people-embrace-the-sport-204642538.html"
-      },
-      {
-        "title": "Bear of the Day: YETI (YETI)",
-        "source": "",
-        "date": "Dec-01-26 05:30AM",
-        "url": "/news/428346/bear-of-the-day-yeti-yeti"
-      },
-      {
-        "title": "The Dealmaking 3:  Nike-Chicago Marathon Deal, LaLiga-Verizon, Trackman at Sawgrass",
-        "source": "",
-        "date": "Nov-30-26 05:33PM",
-        "url": "https://finance.yahoo.com/media-advertising/articles/dealmaking-3-nike-chicago-marathon-223343624.html"
-      }
-    ],
-    "LIFE": [
-      {
-        "title": "Ethos Reaches One Million Families Protected",
-        "source": "",
-        "date": "Dec-11-26 10:30AM",
-        "url": "/news/432786/ethos-reaches-one-million-families-protected"
-      },
-      {
-        "title": "Ethos stock rises on Russell 3000 index inclusion news",
-        "source": "",
-        "date": "Dec-09-26 05:36PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/ethos-stock-rises-russell-3000-223642393.html"
-      },
-      {
-        "title": "Ethos Set to Join the Russell 3000 Index",
-        "source": "",
-        "date": "04:06PM",
-        "url": "/news/431918/ethos-set-to-join-the-russell-3000-index"
-      }
-    ],
-    "DLTR": [
-      {
-        "title": "Dollar Tree on track to close 75 stores, open 400 by the end of 2026",
-        "source": "",
-        "date": "Dec-10-26 12:50PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/dollar-tree-track-close-75-175055647.html"
-      },
-      {
-        "title": "Is Costco Stock a Buy Ahead of Q1 Earnings?",
-        "source": "",
-        "date": "Dec-09-26 02:10PM",
-        "url": "/news/431935/is-costco-stock-a-buy-ahead-of-q1-earnings"
-      },
-      {
-        "title": "Squishies, Pokemon Cards Top Christmas Lists. These Retailers Benefit.",
-        "source": "",
-        "date": "Dec-07-26 03:34PM",
-        "url": "https://www.barrons.com/articles/squishies-pokemon-christmas-walmart-amazon-d0ebfe09?mod=bar_FV"
-      }
-    ],
     "TREX": [
       {
         "title": "Trex Advances Growth Strategy Through Strategic Investment and Technology Alliance With Modern Mill",
@@ -4191,12 +4191,12 @@
         "url": "https://www.businesswire.com/news/home/20261203015658/en/"
       }
     ],
-    "APPN": [
+    "ALKS": [
       {
-        "title": "Appian to Present in Upcoming Investor Conferences",
+        "title": "Alkermes Appoints Michelle L. Kramer, M.D., M.P.H. as Chief Development Officer",
         "source": "",
-        "date": "Dec-01-26 04:05PM",
-        "url": "/news/428793/appian-to-present-in-upcoming-investor-conferences"
+        "date": "Dec-07-26 07:00AM",
+        "url": "/news/430547/alkermes-appoints-michelle-l-kramer-md-mph-as-chief-development-officer"
       }
     ]
   },
