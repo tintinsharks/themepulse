@@ -119,8 +119,65 @@ async function fetch30mOrhSet(tickers, token, priceByTicker) {
   return orhSet;
 }
 
+function loadDashboardMeta() {
+  try {
+    const raw = JSON.parse(fs.readFileSync(path.join(ROOT, "public/dashboard_data.json"), "utf8"));
+    return Object.fromEntries((raw.stocks || []).map((s) => [s.ticker, s]));
+  } catch {
+    return {};
+  }
+}
+
+/**
+ * Deterministic squat / chase risk auditor (internalized from Dec 11 SG post-mortem):
+ * Flags light-volume pops, extended thin bases, negative-margin turnaround beta, and chasing without vol.
+ */
+function evaluateExecutionFlags(row, meta = {}) {
+  const flags = [];
+  const chg = typeof row.chg === "number" ? row.chg : null;
+  const zvr = typeof row.zvr === "number" ? row.zvr : null;
+  const cr = typeof row.cr === "number" ? row.cr : null;
+  const run90 = typeof meta.price_pct_90d === "number" ? meta.price_pct_90d : null;
+  const baseWks = typeof meta.base_weeks === "number" ? meta.base_weeks : null;
+  const consolValid = Boolean(meta.consol_valid);
+  const negMargin = typeof meta.profit_margin === "number" && meta.profit_margin < 0;
+
+  if (chg != null && chg >= 2.5 && (zvr == null || zvr < 1.2)) {
+    flags.push("⚠️ THIN VOL");
+  }
+  if (chg != null && chg >= 4.0 && (zvr == null || zvr < 1.5)) {
+    flags.push("⚠️ CHASE");
+  }
+  if (cr != null && cr < 65) {
+    flags.push(`⚠️ WEAK CR (${cr}%)`);
+  }
+  if (run90 != null && run90 >= 90 && (baseWks == null || baseWks < 3) && !consolValid) {
+    flags.push("⚠️ EXT/THIN BASE");
+  }
+  if (negMargin) {
+    flags.push("⚠️ UNPROFITABLE");
+  }
+  if (typeof meta.dvol_wow_chg === "number" && meta.dvol_wow_chg <= -25) {
+    flags.push("⚠️ VOL DRY");
+  }
+
+  const volConfirmed = zvr != null && zvr >= 1.3 && (cr == null || cr >= 75) && !flags.includes("⚠️ THIN VOL");
+  return {
+    flags,
+    volConfirmed,
+    label: volConfirmed && flags.length === 0
+      ? "✅ VOL OK"
+      : volConfirmed
+        ? `✅ VOL · ${flags.join(" ")}`
+        : flags.length
+          ? flags.join(" ")
+          : (cr != null && cr < 75 ? `⏳ CR ${cr}%` : "⏳ WAIT VOL"),
+  };
+}
+
 function buildMarkdown({ pt, phase, res, orhSet }) {
   const lines = [];
+  const dashMeta = loadDashboardMeta();
   const spyChg = typeof res.spyChg === "number" && Number.isFinite(res.spyChg) ? res.spyChg : null;
   const layerByNameTheme = new Map();
   for (const l of res.layers || []) {
@@ -147,13 +204,27 @@ function buildMarkdown({ pt, phase, res, orhSet }) {
   const idxs = res.market?.indices || [];
   if (idxs.length) {
     const idxStr = idxs
-      .map((i) => `**${i.ticker}** ${fmtPct(i.change)} (Opn ${fmtPct(i.fromOpen)}, CR ${i.cr != null ? `${i.cr}%` : "—"})`)
+      .map((i) => `**${i.ticker}** ${fmtPct(i.change)} (CR ${i.cr != null ? `${i.cr}%` : "—"}${i.maStatus ? ` · ${i.maStatus}` : ""})`)
       .join(" · ");
     lines.push(`- **Indices**: ${idxStr}`);
   }
-  const mm = res.market?.monitor;
+  const mq = res.market;
+  const mm = mq?.monitor || (mq?.decision || mq?.score != null ? mq : null);
+  const belowMajorMas = idxs.length > 0 && idxs.filter((i) => /below/i.test(i.maStatus || "")).length >= 2;
+  const isRedLight = Boolean(
+    (mm?.decision && String(mm.decision).toUpperCase() === "NO") ||
+    (typeof mm?.score === "number" && mm.score < 55) ||
+    belowMajorMas
+  );
   if (mm) {
-    lines.push(`- **Market Monitor**: **${mm.decision || "—"}** (${mm.score ?? "—"}/100) · **Breakouts**: ${res.breakoutCount ?? 0} · **All Movers**: ${res.moverCount ?? 0}`);
+    const vixStr = mq?.vix?.price != null ? ` · **VIX** ${mq.vix.price.toFixed(2)} (${fmtPct(mq.vix.change)})` : "";
+    const tnxStr = mq?.tnx?.price != null ? ` · **10Y** ${mq.tnx.price.toFixed(2)}%` : "";
+    const gateTag = isRedLight ? " 🔴 **RED LIGHT — WAIT FOR POWER HOUR (`CR ≥ 75%`, `ZVR ≥ 1.3×`) / NO MORNING CHASING**" : "";
+    lines.push(
+      `- **Market Gate**: **${mm.decision || "—"}** (${mm.score ?? "—"}/100 · ${mm.regime || "—"} · Size: ${mm.positionSize || "—"})${vixStr}${tnxStr} · **Breakouts**: ${res.breakoutCount ?? 0} · **All Movers**: ${res.moverCount ?? 0}${gateTag}`
+    );
+  } else if (isRedLight) {
+    lines.push(`- **Market Gate**: 🔴 **RED LIGHT (Major Indexes Below 50d/200d)** — WAIT FOR POWER HOUR (\`CR ≥ 75%\`, \`ZVR ≥ 1.3×\`) / NO MORNING CHASING`);
   }
   const damaged = res.leaderDamage?.damagedLeaders || [];
   if (damaged.length) {
@@ -183,14 +254,26 @@ function buildMarkdown({ pt, phase, res, orhSet }) {
   });
   if (bestSetups.tier1.length || bestSetups.coiledWatch.length) {
     lines.push(`## 🎯 Tier-1 Best Setups (Top ${bestSetups.tier1.length} Multi-Screen Confluence)`);
+    const volConfirmedTickers = [];
+    const thinVolTickers = [];
     if (bestSetups.tier1.length) {
-      lines.push("| Score | Ticker | Grade | Screens | Px / Stop | Chg% | vsSPY | ZVR | CR | RS / Lyr / ROC² | Why |");
-      lines.push("|:-----:|--------|-------|---------|----------:|-----:|------:|----:|---:|-----------------|-----|");
+      lines.push("| Score | Ticker | Grade | Screens | Px / Stop | Chg% | vsSPY | ZVR | CR | RS / Lyr / ROC² | Execution Check | Why |");
+      lines.push("|:-----:|--------|-------|---------|----------:|-----:|------:|----:|---:|-----------------|-----------------|-----|");
       for (const p of bestSetups.tier1) {
         const rocStr = p.roc2 != null ? `${fmtSigned(p.roc2, 0)}${p.roc2Mark}` : "—";
+        const exec = evaluateExecutionFlags(p, dashMeta[p.ticker] || {});
+        if (exec.volConfirmed) volConfirmedTickers.push(p.ticker);
+        else {
+          const crNote = p.cr != null && p.cr < 75 ? `, CR ${p.cr}%` : "";
+          thinVolTickers.push(`${p.ticker} (${fmtNum(p.zvr, 1, "×")}${crNote})`);
+        }
         lines.push(
-          `| **${p.confluenceScore}/5** | **${p.ticker}** | ${p.grade || ""} ${p.aPlusScore ?? ""} | ${(p.screens || []).join("+")} | ${p.price != null ? `$${p.price.toFixed(2)}` : "—"} / ${p.stopPx != null ? `$${p.stopPx.toFixed(2)}` : "—"} | ${fmtPct(p.chg)} | ${fmtPct(p.vsSpy)} | ${fmtNum(p.zvr, 1, "×")} | ${p.cr != null ? `${p.cr}%` : "—"} | ${p.rs ?? "—"} / ${p.layerRs ?? "—"} / ${rocStr} | ${(p.confluenceTags || []).join(" · ")} |`
+          `| **${p.confluenceScore}/5** | **${p.ticker}** | ${p.grade || ""} ${p.aPlusScore ?? ""} | ${(p.screens || []).join("+")} | ${p.price != null ? `$${p.price.toFixed(2)}` : "—"} / ${p.stopPx != null ? `$${p.stopPx.toFixed(2)}` : "—"} | ${fmtPct(p.chg)} | ${fmtPct(p.vsSpy)} | ${fmtNum(p.zvr, 1, "×")} | ${p.cr != null ? `${p.cr}%` : "—"} | ${p.rs ?? "—"} / ${p.layerRs ?? "—"} / ${rocStr} | ${exec.label} | ${(p.confluenceTags || []).join(" · ")} |`
         );
+      }
+      lines.push(`- **✅ Volume-Confirmed (\`ZVR ≥ 1.3×\`, \`CR ≥ 75%\`)**: ${volConfirmedTickers.length ? volConfirmedTickers.map((t) => `**${t}**`).join(", ") : "_None right now — wait for volume or Power Hour_"}`);
+      if (thinVolTickers.length) {
+        lines.push(`- **⚠️ Unconfirmed / Squat Risk (\`ZVR < 1.3×\` or \`CR < 75%\`)**: ${thinVolTickers.join(", ")} — *do not chase morning pops without institutional volume*`);
       }
     }
     if (bestSetups.coiledWatch.length) {
@@ -268,8 +351,8 @@ function buildMarkdown({ pt, phase, res, orhSet }) {
       lines.push("");
       return;
     }
-    lines.push("| Sig | Ticker | Theme · Layer | A+ | Chg% | Opn% | vsSPY | ZVR | CR | RS | Lyr RS / ROC² | Catalyst |");
-    lines.push("|-----|--------|---------------|---:|-----:|-----:|------:|----:|---:|---:|---------------|----------|");
+    lines.push("| Sig | Ticker | Theme · Layer | A+ | Chg% | Opn% | vsSPY | ZVR | CR | RS | Lyr RS / ROC² | Exec | Catalyst |");
+    lines.push("|-----|--------|---------------|---:|-----:|-----:|------:|----:|---:|---:|---------------|------|----------|");
     for (const p of picks) {
       const vsSpy = spyChg != null && typeof p.chg === "number" ? +(p.chg - spyChg).toFixed(1) : null;
       const lm = getLayerMeta(p);
@@ -279,9 +362,10 @@ function buildMarkdown({ pt, phase, res, orhSet }) {
       const rolloverWarn = warnRollover && d2 && d2.roc2 <= -15 && (d2.regime === "rollover" || d2.regime === "falling") ? " ⚠️" : "";
       const orhTag = orhSet.has(p.ticker) ? "ORH " : "";
       const baseSig = p.breakoutTypes?.length ? p.breakoutTypes.join("+") : (p.tags?.length ? p.tags.join("·") : p.qualifiesZanger ? "VOL" : "—");
-      const hl = p.topHeadline ? String(p.topHeadline).slice(0, 68) : "—";
+      const exec = evaluateExecutionFlags(p, dashMeta[p.ticker] || {});
+      const hl = p.topHeadline ? String(p.topHeadline).slice(0, 60) : "—";
       lines.push(
-        `| ${orhTag}${baseSig} | **${p.ticker}**${p.isBreakout ? " 🔥" : ""} | ${p.theme} · ${p.layer} | **${p.grade} ${p.aPlusScore}** | ${fmtPct(p.chg)} | ${fmtPct(p.fromOpen)} | ${fmtPct(vsSpy)} | ${fmtNum(p.zvr, 1, "×")} | ${p.cr != null ? `${p.cr}%` : "—"} | ${p.rs ?? "—"} | ${lyrRs} / ${rocStr}${rolloverWarn} | ${hl} |`
+        `| ${orhTag}${baseSig} | **${p.ticker}**${p.isBreakout ? " 🔥" : ""} | ${p.theme} · ${p.layer} | **${p.grade} ${p.aPlusScore}** | ${fmtPct(p.chg)} | ${fmtPct(p.fromOpen)} | ${fmtPct(vsSpy)} | ${fmtNum(p.zvr, 1, "×")} | ${p.cr != null ? `${p.cr}%` : "—"} | ${p.rs ?? "—"} | ${lyrRs} / ${rocStr}${rolloverWarn} | ${exec.label} | ${hl} |`
       );
     }
     lines.push(`- **Quick Copy**: \`${picks.map((p) => p.ticker).join(",")}\``);
