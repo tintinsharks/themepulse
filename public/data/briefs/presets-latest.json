@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-12T17:11:41.201Z",
-  "et": "2026-12-12 12:11 ET",
-  "date": "2026-12-12",
+  "generatedAt": "2026-12-14T09:48:02.528Z",
+  "et": "2026-12-14 04:47 ET",
+  "date": "2026-12-14",
   "phase": "midday",
   "mode": "Live Intraday (586 quotes from https://themepulse.vercel.app)",
-  "pipelineDate": "2026-12-12",
+  "pipelineDate": "2026-12-14",
   "links": {
     "pullback": "https://themepulse.vercel.app/?view=brief&preset=pullback",
     "early": "https://themepulse.vercel.app/?view=brief&preset=early",
@@ -157,7 +157,7 @@
           "chg": 1.44009,
           "fromOpen": 1.3233601841196707,
           "sma20Pct": 0.89,
-          "zvr": 1.61,
+          "zvr": 1.7,
           "cr": 76,
           "adr": 3.9,
           "off52": -8.7,
@@ -231,8 +231,35 @@
       "subtitle": ">50d · RS ≥ 85 · ADR ≥ 3.5% · Fresh + EMA + ≤15% 52wH · no chases",
       "url": "https://themepulse.vercel.app/?view=brief&preset=early",
       "totalMatched": 23,
-      "quickCopy": "CALY,SAIL,FIGS,PRG,DLTR,APPN,QLYS,TREX",
+      "quickCopy": "SAIL,CALY,FIGS,PRG,DLTR,APPN,QLYS,TREX",
       "picks": [
+        {
+          "ticker": "SAIL",
+          "grade": "A",
+          "aPlusScore": 79,
+          "thrust": 0.7,
+          "rs": 94,
+          "eps": 12,
+          "chg": 5.26091,
+          "fromOpen": 6.169111302847274,
+          "sma20Pct": 6.05,
+          "zvr": 1,
+          "cr": 90,
+          "adr": 7.3,
+          "off52": -11.7,
+          "theme": "Cyber",
+          "layer": "Platform + Endpoint",
+          "breakoutTypes": [
+            "SB4%"
+          ],
+          "isBreakout": true,
+          "qualifiesZanger": true,
+          "tags": [
+            "PP3",
+            "BO"
+          ],
+          "topHeadline": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition"
+        },
         {
           "ticker": "CALY",
           "grade": "A",
@@ -256,30 +283,6 @@
             "PP4"
           ],
           "topHeadline": "Five Iron Golf bets big on America's golf boom as more people embrace the sport"
-        },
-        {
-          "ticker": "SAIL",
-          "grade": "A",
-          "aPlusScore": 75,
-          "thrust": 0.7,
-          "rs": 94,
-          "eps": 12,
-          "chg": 5.26091,
-          "fromOpen": 6.169111302847274,
-          "sma20Pct": 6.05,
-          "zvr": 1,
-          "cr": 90,
-          "adr": 7.3,
-          "off52": -11.7,
-          "theme": "Cyber",
-          "layer": "Platform + Endpoint",
-          "breakoutTypes": [],
-          "isBreakout": false,
-          "qualifiesZanger": false,
-          "tags": [
-            "PP3"
-          ],
-          "topHeadline": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition"
         },
         {
           "ticker": "FIGS",
@@ -646,7 +649,7 @@
       "C": 33
     },
     "url": "https://themepulse.vercel.app/?view=brief&preset=goto",
-    "quickCopy": "CHEF,CALY,ULCC,SAIL,FIGS,DLTR,APPN,RAL,FLR,GCT",
+    "quickCopy": "CHEF,CALY,SAIL,ULCC,FIGS,DLTR,APPN,RAL,FLR,GCT",
     "topClusters": [
       {
         "theme": "Consumer",
@@ -660,7 +663,7 @@
         "count": 5,
         "aPlusACount": 1,
         "avgChg": 0.81,
-        "why": "Concentrated in Platform + Endpoint (2) & Threat Operations (2) · Leading rotation (rank 100) · avg +0.8%, 3 w/ multi-day PP accumulation."
+        "why": "Concentrated in Platform + Endpoint (2) & Threat Operations (2) · Leading rotation (rank 100) · 1 breakout, avg +0.8%, 3 w/ multi-day PP accumulation."
       },
       {
         "theme": "Software",
@@ -730,6 +733,28 @@
         "topHeadline": "Five Iron Golf bets big on America's golf boom as more people embrace the sport"
       },
       {
+        "ticker": "SAIL",
+        "grade": "A",
+        "aPlusScore": 75,
+        "thrust": 0.7,
+        "rs": 94,
+        "eps": 12,
+        "chg": 5.26091,
+        "fromOpen": 6.169111302847274,
+        "zvr": 1,
+        "cr": 90,
+        "adr": 7.3,
+        "off52": -11.7,
+        "theme": "Cyber",
+        "layer": "Platform + Endpoint",
+        "breakoutTypes": [
+          "SB4%"
+        ],
+        "isBreakout": true,
+        "qualifiesZanger": true,
+        "topHeadline": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition"
+      },
+      {
         "ticker": "ULCC",
         "grade": "A",
         "aPlusScore": 73,
@@ -748,26 +773,6 @@
         "isBreakout": false,
         "qualifiesZanger": false,
         "topHeadline": "JetBlue vs. Frontier: debt risks and operating recovery compared"
-      },
-      {
-        "ticker": "SAIL",
-        "grade": "A",
-        "aPlusScore": 71,
-        "thrust": 0.7,
-        "rs": 94,
-        "eps": 12,
-        "chg": 5.26091,
-        "fromOpen": 6.169111302847274,
-        "zvr": 1,
-        "cr": 90,
-        "adr": 7.3,
-        "off52": -11.7,
-        "theme": "Cyber",
-        "layer": "Platform + Endpoint",
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "topHeadline": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition"
       },
       {
         "ticker": "FIGS",

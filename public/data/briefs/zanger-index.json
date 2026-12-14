@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-12-1211.json",
+  "latest": "zanger-2026-12-14-0447.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-14-0447",
+      "file": "zanger-2026-12-14-0447.json",
+      "date": "2026-12-14",
+      "et": "2026-12-14 04:47 ET",
+      "phase": "midday",
+      "label": "2026-12-14 04:47 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: SAIL, PRG, SEZL · 72 BO · ⚠️ 8 DMG | SPY +0.3% QQQ +1.3% — 04:47 ET",
+      "breakoutCount": 72,
+      "moverCount": 77,
+      "decision": "NO",
+      "score": 39
+    },
     {
       "id": "zanger-2026-12-12-1211",
       "file": "zanger-2026-12-12-1211.json",
@@ -191,19 +204,6 @@
       "phase": "midday",
       "label": "2026-12-11 02:05 ET · INTRADAY UPDATE",
       "subject": "🎯 Best Setups: ANF, GDYN · 9 BO · ⚠️ 8 DMG | SPY -2.9% QQQ -3.2% — 02:05 ET",
-      "breakoutCount": 9,
-      "moverCount": 9,
-      "decision": "NO",
-      "score": 11
-    },
-    {
-      "id": "zanger-2026-12-11-0148",
-      "file": "zanger-2026-12-11-0148.json",
-      "date": "2026-12-11",
-      "et": "2026-12-11 01:48 ET",
-      "phase": "midday",
-      "label": "2026-12-11 01:48 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: ANF, GDYN · 9 BO · ⚠️ 8 DMG | SPY -2.9% QQQ -3.2% — 01:48 ET",
       "breakoutCount": 9,
       "moverCount": 9,
       "decision": "NO",
