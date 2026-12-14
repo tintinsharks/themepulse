@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-14-am.json",
+  "latest": "brief-2026-12-14-intraday-0830.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-14-intraday-0830",
+      "date": "2026-12-14",
+      "session": "intraday",
+      "label": "Intraday Scan #2 — 8:30 AM PT (Cumulative)",
+      "file": "brief-2026-12-14-intraday-0830.json",
+      "regime": "Market Update"
+    },
     {
       "id": "brief-2026-12-14-am",
       "date": "2026-12-14",
@@ -712,14 +720,6 @@
       "label": "Intraday Scan #7 — 13:25 PT (4:25 ET Closing Bell Wrap)",
       "file": "brief-2026-11-25-intraday-1325.json",
       "regime": "Uptrend Under Pressure — High-CR Shakeout-and-Reclaim Close (35%-50% Exposure)"
-    },
-    {
-      "id": "brief-2026-11-25-intraday-1226",
-      "date": "2026-11-25",
-      "session": "intraday",
-      "label": "Intraday Scan #6 — 12:26 PT (3:26 ET Final-Hour Digest)",
-      "file": "brief-2026-11-25-intraday-1226.json",
-      "regime": "Uptrend Under Pressure — Constructive Pre-Holiday Final-Hour Digest (35%-50% Exposure)"
     }
   ]
 }
