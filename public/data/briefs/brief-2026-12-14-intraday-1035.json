@@ -1,0 +1,657 @@
+{
+  "id": "brief-2026-12-14-intraday-1035",
+  "date": "2026-12-14",
+  "session": "intraday",
+  "label": "Intraday Scan #4 (10:35 AM PT / 1:35 PM ET)",
+  "headline": "RED LIGHT Persists (SPY -0.62%, VIX 24.15); SHOP Rejoins RPD & LSCC on Strict Breakouts; SEZL Reclaims Green as CROX Sinks -3.16%",
+  "regime": {
+    "gate": "RED LIGHT — Defensive (Protect Cash)",
+    "exposure": "0%–20%",
+    "tapeQuality": 28,
+    "tapeQualityProgression": "46 -> 44 -> 27 -> 28/100 (NO · NONE)",
+    "stage": "Stage 4 Bear Regime (0/6 major indexes in uptrend; Rally attempt day 14)",
+    "breadth": ">50MA 39%, T2108 31.8%, Adv/Dec 40%, NH/NL 17% (90/425), Sectors 3/11 green (XLU +1.3%, XLRE +0.4%, XLY +0.4%; lag XLC -1.3%, XLB -1.0%, XLF -0.8%)",
+    "oneilTape": "WARNING (Def RS 59 vs Gro 55, Turkeys 69%, RS90+ Churn 70/238; Breakout Follow-Through 29% hold / 58% squat)",
+    "indexes": [
+      {
+        "symbol": "SPY",
+        "price": 700.89,
+        "chgPct": -0.62,
+        "tpChgPct": -0.5,
+        "cr": 20,
+        "distDays": 7,
+        "progression": "+0.68% -> +0.47% -> -0.32% -> -0.62%"
+      },
+      {
+        "symbol": "QQQ",
+        "price": 636.31,
+        "chgPct": -0.67,
+        "tpChgPct": -0.49,
+        "cr": 19,
+        "distDays": 6,
+        "progression": "+1.13% -> +0.86% -> -0.34% -> -0.67%"
+      },
+      {
+        "symbol": "IWM",
+        "price": 262.15,
+        "chgPct": -0.42,
+        "tpChgPct": -0.37,
+        "cr": 20,
+        "distDays": 7,
+        "progression": "+0.55% -> +0.46% -> -0.51% -> -0.42%"
+      }
+    ]
+  },
+  "macroTape": {
+    "vix": {
+      "value": 24.15,
+      "chgPct": 3.87,
+      "tpValue": 23.89,
+      "tpChgPct": 2.75
+    },
+    "us10y": {
+      "value": 4.85
+    },
+    "wti": {
+      "value": 77.34,
+      "chgPct": 0.18
+    },
+    "dxy": {
+      "proxy": "UUP",
+      "value": 30.32,
+      "chgPct": 0.48
+    }
+  },
+  "breakouts": [
+    {
+      "ticker": "PRM",
+      "types": [],
+      "price": 31.98,
+      "chgPct": 13.23,
+      "zvr": 8.1,
+      "thrust": 23.4,
+      "cr": 59,
+      "rs": 63,
+      "eps": 19,
+      "layer": "Materials · Specialty Chemicals (54)",
+      "note": "Unfiltered high-thrust mover easing off $33.44 high; below CAN SLIM RS/EPS floor."
+    },
+    {
+      "ticker": "LNC",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 7.9,
+      "zvr": 3.3,
+      "thrust": 7.5,
+      "cr": 61,
+      "rs": 33,
+      "eps": 27,
+      "layer": "Financial Services · Insurance - Life",
+      "note": "Fresh mover after naming Max Broden CFO; RS 33 excludes from CAN SLIM leadership."
+    },
+    {
+      "ticker": "RPD",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 18.97,
+      "chgPct": 10.29,
+      "zvr": 2.1,
+      "thrust": 2.6,
+      "cr": 76,
+      "rs": 97,
+      "eps": 28,
+      "layer": "Cyber · Threat Operations (99)",
+      "note": "Strict Breakout upgraded to ZANGER; re-accelerated over +10% with cyber peers. Sole strong PORT winner; LATE 4B+."
+    },
+    {
+      "ticker": "SPSC",
+      "types": [
+        "SB$"
+      ],
+      "price": 79.1,
+      "chgPct": 3.26,
+      "zvr": 1.9,
+      "thrust": 2.1,
+      "cr": 85,
+      "rs": 73,
+      "eps": 34,
+      "layer": "Cyber · Threat Operations (99)",
+      "note": "Fresh steady accumulator in #1 leading layer."
+    },
+    {
+      "ticker": "CEG",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 238.14,
+      "chgPct": 5.4,
+      "zvr": 1.6,
+      "thrust": 2,
+      "cr": 91,
+      "rs": 25,
+      "eps": 88,
+      "layer": "AI Infra · Power Generation (33)",
+      "note": "Counter-trend bounce off 52-week lows; RS 25 remains weak."
+    },
+    {
+      "ticker": "DDOG",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 177.9,
+      "chgPct": 7.59,
+      "zvr": 1.6,
+      "thrust": 1.9,
+      "cr": 66,
+      "rs": 39,
+      "eps": 97,
+      "layer": "Software · DevOps + Observability (85)",
+      "note": "Stabilized after morning fade; low RS 39 keeps it out of leadership."
+    },
+    {
+      "ticker": "LSCC",
+      "types": [
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 159.58,
+      "chgPct": 7.08,
+      "zvr": 1.8,
+      "thrust": 1.5,
+      "cr": 71,
+      "rs": 96,
+      "eps": 92,
+      "layer": "Semiconductors · Compute (17)",
+      "note": "Strict Breakout & Dual RS/EPS Leader holding BofA upgrade gains near $163.19 52WH."
+    },
+    {
+      "ticker": "SHOP",
+      "types": [
+        "SB$"
+      ],
+      "price": 166.44,
+      "chgPct": 3.2,
+      "zvr": 1.9,
+      "thrust": 0.9,
+      "cr": 72,
+      "rs": 90,
+      "eps": 74,
+      "layer": "Internet · E-Commerce (68)",
+      "note": "Rejoined Strict Breakouts on holiday GMV strength & JPMorgan 2027 top-idea endorsement."
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "RPD",
+      "price": 18.97,
+      "chgPct": 10.29,
+      "zvr": 2.14,
+      "cr": 79,
+      "rs": 97,
+      "alerts": [
+        "ZANGER",
+        "BO",
+        "LATE 4B+"
+      ],
+      "note": "Sole strong PORT winner; back above +10%, trail stops."
+    },
+    {
+      "list": "PORT/WL",
+      "ticker": "SEZL",
+      "price": 152.04,
+      "chgPct": 0.36,
+      "zvr": 1.23,
+      "cr": 45,
+      "rs": 94,
+      "alerts": [],
+      "note": "Reclaimed green from -1.43% midday low; #1 on Scanner Strongest Stock."
+    },
+    {
+      "list": "PORT",
+      "ticker": "SN",
+      "price": null,
+      "chgPct": 0.51,
+      "zvr": 0.95,
+      "cr": 20,
+      "rs": 97,
+      "alerts": [
+        "2Q DECEL"
+      ],
+      "note": "Modest bounce off flat."
+    },
+    {
+      "list": "PORT",
+      "ticker": "GEN",
+      "price": null,
+      "chgPct": -0.18,
+      "zvr": 0.84,
+      "cr": 18,
+      "rs": 82,
+      "alerts": [],
+      "note": "Slightly red on light volume."
+    },
+    {
+      "list": "PORT",
+      "ticker": "QQQ",
+      "price": 636.31,
+      "chgPct": -0.38,
+      "zvr": 0.95,
+      "cr": 24,
+      "rs": 45,
+      "alerts": [
+        "BELOW 10W VOL",
+        "RS <70"
+      ],
+      "note": "Downtrend; 6 distribution days."
+    },
+    {
+      "list": "PORT",
+      "ticker": "PRCH",
+      "price": null,
+      "chgPct": -0.68,
+      "zvr": 0.72,
+      "cr": 27,
+      "rs": 98,
+      "alerts": [
+        "LATE 4B+"
+      ],
+      "note": "Mild pullback on light volume."
+    },
+    {
+      "list": "PORT",
+      "ticker": "BOX",
+      "price": null,
+      "chgPct": -0.74,
+      "zvr": 0.45,
+      "cr": 3,
+      "rs": 95,
+      "alerts": [
+        "ER"
+      ],
+      "note": "Near session lows ahead of earnings."
+    },
+    {
+      "list": "PORT",
+      "ticker": "FLYW",
+      "price": null,
+      "chgPct": -0.84,
+      "zvr": 0.68,
+      "cr": 23,
+      "rs": 94,
+      "alerts": [],
+      "note": "Mild midday fade."
+    },
+    {
+      "list": "PORT",
+      "ticker": "IPAR",
+      "price": null,
+      "chgPct": -0.9,
+      "zvr": 1,
+      "cr": 7,
+      "rs": 93,
+      "alerts": [
+        "2Q DECEL"
+      ],
+      "note": "Weak close range near lows."
+    },
+    {
+      "list": "PORT",
+      "ticker": "INTA",
+      "price": null,
+      "chgPct": -1.02,
+      "zvr": 1.34,
+      "cr": 6,
+      "rs": 84,
+      "alerts": [],
+      "note": "Flipped red from +0.67% on rising volume."
+    },
+    {
+      "list": "PORT",
+      "ticker": "MGNI",
+      "price": null,
+      "chgPct": -1.72,
+      "zvr": 0.99,
+      "cr": 22,
+      "rs": 97,
+      "alerts": [
+        "2Q DECEL"
+      ],
+      "note": "Slightly off lows (-2.34% -> -1.72%)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "SG",
+      "price": null,
+      "chgPct": -2.38,
+      "zvr": 0.81,
+      "cr": 6,
+      "rs": 96,
+      "alerts": [],
+      "note": "Deteriorated further from -1.63%."
+    },
+    {
+      "list": "PORT",
+      "ticker": "CROX",
+      "price": 148.9,
+      "chgPct": -3.16,
+      "zvr": 1.03,
+      "cr": 5,
+      "rs": 92,
+      "alerts": [
+        "DOWN ≥3%"
+      ],
+      "note": "Worsened to -3.16% (TP -3.33%), hugging $148.18 low; stop/21d MA alert."
+    },
+    {
+      "list": "FLG",
+      "ticker": "BLMN",
+      "price": 10.37,
+      "chgPct": 3.7,
+      "zvr": 1.24,
+      "cr": 92,
+      "rs": 89,
+      "alerts": [],
+      "note": "Red Flagged leader building steadily."
+    },
+    {
+      "list": "FLG",
+      "ticker": "GKOS",
+      "price": 265.05,
+      "chgPct": 3.6,
+      "zvr": 1.23,
+      "cr": 93,
+      "rs": 98,
+      "alerts": [],
+      "note": "Blue Flagged leader near highs (CR 93%)."
+    }
+  ],
+  "layerUpdates": {
+    "summary": "11 Leading | 3 Emerging | 16 Weakening | 10 Breaking Down | 106 Lagging — breadth worsened further (Leading 12 -> 11, Breaking Down 8 -> 10), with only Threat Operations (+1.8%) and Water (+1.3%) green among Leading layers.",
+    "rows": [
+      {
+        "layer": "Threat Operations",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": 0,
+        "todayPct": 1.8,
+        "thrust": 1.5,
+        "leaders": [
+          "RPD",
+          "QLYS",
+          "TENB",
+          "SPSC"
+        ],
+        "note": "5/6 green; strengthened from +1.1% to +1.8%."
+      },
+      {
+        "layer": "Water",
+        "theme": "Utilities",
+        "status": "Leading",
+        "rank": 90,
+        "delta1w": 12,
+        "todayPct": 1.3,
+        "thrust": 1.1,
+        "leaders": [],
+        "note": "6/6 green; defensive bid holding."
+      },
+      {
+        "layer": "Defense Cyber",
+        "theme": "Cyber",
+        "status": "Emerging",
+        "rank": 95,
+        "delta1w": 31,
+        "todayPct": -0.1,
+        "thrust": 0,
+        "leaders": [
+          "BAH",
+          "SAIC",
+          "CACI"
+        ],
+        "note": "Holding flat with +31 1W rank jump."
+      },
+      {
+        "layer": "Tankers",
+        "theme": "Shipping",
+        "status": "Leading",
+        "rank": 94,
+        "delta1w": -3,
+        "todayPct": -4.7,
+        "thrust": -4.2,
+        "leaders": [],
+        "note": "0/11 green; deepened midday washout."
+      },
+      {
+        "layer": "Steel & Iron",
+        "theme": "Materials",
+        "status": "Breaking Down",
+        "rank": 43,
+        "delta1w": -19,
+        "todayPct": -2.6,
+        "thrust": -2.1,
+        "leaders": [],
+        "note": "0/13 green; heavy downside thrust."
+      },
+      {
+        "layer": "Packaging",
+        "theme": "Semiconductors",
+        "status": "Breaking Down",
+        "rank": 18,
+        "delta1w": -21,
+        "todayPct": -1.6,
+        "thrust": -0.8,
+        "leaders": [],
+        "note": "0/8 green; sustained breakdown."
+      },
+      {
+        "layer": "Compute Silicon",
+        "theme": "AI Infra",
+        "status": "Breaking Down",
+        "rank": 19,
+        "delta1w": -5,
+        "todayPct": -1,
+        "thrust": -0.7,
+        "leaders": [
+          "LSCC"
+        ],
+        "note": "3/8 green; flipped red from +3.0% at 7:35 AM PT."
+      }
+    ]
+  },
+  "intradayMovers": [
+    {
+      "ticker": "RPD",
+      "status": "Building",
+      "price": 18.97,
+      "chgPct": 10.29,
+      "zvr": 2.1,
+      "progression": "+8.66% -> +12.29% -> +9.16% -> +10.29%",
+      "catalystUrl": "https://seekingalpha.com/news/4682223-rapid7-gains-12-percent-as-cybersecurity-peers-move-higher"
+    },
+    {
+      "ticker": "SHOP",
+      "status": "Building",
+      "price": 166.44,
+      "chgPct": 3.2,
+      "zvr": 1.9,
+      "progression": "Dropped 9:20 (+1.09%) -> +3.20% (Rejoined Strict)",
+      "catalystUrl": "https://www.tradingkey.com/news/market-movers/262348075-market-movers-shop-20261214"
+    },
+    {
+      "ticker": "LSCC",
+      "status": "Holding Tight",
+      "price": 159.58,
+      "chgPct": 7.08,
+      "zvr": 1.8,
+      "progression": "+8.60% -> +8.03% -> +7.08%",
+      "catalystUrl": "https://seekingalpha.com/news/4682167-lattice-semiconductor-climbs-8-percent-on-bank-of-america-upgrade-hits-52-week-high"
+    },
+    {
+      "ticker": "GKOS",
+      "status": "Fresh This Hour",
+      "price": 265.05,
+      "chgPct": 3.6,
+      "zvr": 1.23,
+      "progression": "Fresh 10:30 (+3.60%, CR 93%, RS 98)",
+      "catalystUrl": null
+    },
+    {
+      "ticker": "SPSC",
+      "status": "Fresh This Hour",
+      "price": 79.1,
+      "chgPct": 3.26,
+      "zvr": 1.9,
+      "progression": "Fresh 10:30 (+3.26%, CR 85%)",
+      "catalystUrl": null
+    },
+    {
+      "ticker": "LNC",
+      "status": "Fresh This Hour",
+      "price": null,
+      "chgPct": 7.9,
+      "zvr": 3.3,
+      "progression": "Fresh 10:30 (+7.9%, CFO hire)",
+      "catalystUrl": "https://seekingalpha.com/news/4682171-lincoln-national-advances-10-percent-amid-cfo-transition-announcement"
+    },
+    {
+      "ticker": "SYRE",
+      "status": "Holding Tight",
+      "price": 104.67,
+      "chgPct": 4.54,
+      "zvr": null,
+      "progression": "+5.03% -> +5.69% -> +4.84% -> +4.54%",
+      "catalystUrl": null
+    },
+    {
+      "ticker": "TVTX",
+      "status": "Holding Tight",
+      "price": 57.74,
+      "chgPct": 4.09,
+      "zvr": null,
+      "progression": "+4.84% -> +5.16% -> +4.30% -> +4.09%",
+      "catalystUrl": null
+    },
+    {
+      "ticker": "GRND",
+      "status": "Fading",
+      "price": 17.26,
+      "chgPct": 0.67,
+      "zvr": 1.6,
+      "progression": "+1.4% -> +0.67%",
+      "catalystUrl": null
+    },
+    {
+      "ticker": "PAY",
+      "status": "Fading",
+      "price": 34.22,
+      "chgPct": 0,
+      "zvr": null,
+      "progression": "+2.19% -> +0.29% -> 0.00%",
+      "catalystUrl": null
+    }
+  ],
+  "leadingPulse": [
+    {
+      "ticker": "RPD",
+      "price": 18.97,
+      "chgPct": 10.29,
+      "zvr": 2.1,
+      "note": "Threat Ops leader, RS 97, ZANGER"
+    },
+    {
+      "ticker": "LSCC",
+      "price": 159.58,
+      "chgPct": 7.08,
+      "zvr": 1.8,
+      "note": "Dual RS/EPS Leader (96/92)"
+    },
+    {
+      "ticker": "GKOS",
+      "price": 265.05,
+      "chgPct": 3.6,
+      "zvr": 1.23,
+      "note": "RS 98, CR 93%"
+    },
+    {
+      "ticker": "SHOP",
+      "price": 166.44,
+      "chgPct": 3.2,
+      "zvr": 1.9,
+      "note": "Rejoined Strict Breakouts, RS 90"
+    },
+    {
+      "ticker": "QLYS",
+      "price": 237.47,
+      "chgPct": 2.16,
+      "zvr": null,
+      "note": "Threat Ops peer, RS 97"
+    },
+    {
+      "ticker": "TENB",
+      "price": 53.56,
+      "chgPct": 1.38,
+      "zvr": 1.28,
+      "note": "Threat Ops peer, RS 98"
+    },
+    {
+      "ticker": "SEZL",
+      "price": 152.04,
+      "chgPct": 0.36,
+      "zvr": 1.23,
+      "note": "Reclaimed green; #1 Scanner Strongest Stock (RS 94/EPS 88)"
+    }
+  ],
+  "breakdowns": [
+    {
+      "ticker": "SLS",
+      "price": null,
+      "chgPct": -16.15,
+      "zvr": 2.2,
+      "note": "RS 90+ Leader Damage Watch on heavy volume.",
+      "catalystUrl": null
+    },
+    {
+      "ticker": "GCT",
+      "price": 66.47,
+      "chgPct": -6.64,
+      "zvr": 2,
+      "note": "Hit $65.13 (-8.5%) low; crossed 7-8% O'Neil stop rule.",
+      "catalystUrl": "https://stockinvest.us/stock/GCT"
+    },
+    {
+      "ticker": "CMG",
+      "price": 37.55,
+      "chgPct": -6.15,
+      "zvr": null,
+      "note": "Heavy distribution off lows.",
+      "catalystUrl": "https://www.investing.com/news/stock-market-news/why-is-chipotle-mexican-grill-stock-sliding-today-93CH-5085600"
+    },
+    {
+      "ticker": "RH",
+      "price": 58.74,
+      "chgPct": -8.85,
+      "zvr": null,
+      "note": "Post-Q3 earnings scrutiny near 52-week low.",
+      "catalystUrl": "https://stocktwits.com/news-articles/markets/equity/rh-stock-draws-fresh-analyst-scrutiny-after-q3-earnings-a-look-at-some-key-highlights/cN5vUJqR96Q"
+    },
+    {
+      "ticker": "USAR",
+      "price": 5.38,
+      "chgPct": -15.75,
+      "zvr": null,
+      "note": "$300M stock offering priced below last close.",
+      "catalystUrl": "https://247wallst.com/investing/2026/12/14/usa-rare-earth-sinks-11-after-pricing-a-300-million-stock-sale-below-its-last-close-to-fund-a-650-million-2027-build-out/"
+    }
+  ],
+  "watchlist": "RPD,LSCC,SHOP,GKOS,BLMN,QLYS,TENB,SPSC,SYRE,TVTX,SEZL,GRND,GDYN,WEN,CEG,DDOG,PRM,CROX,GCT,SLS"
+}
