@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-11-pm.json",
+  "latest": "brief-2026-12-14-am.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-14-am",
+      "date": "2026-12-14",
+      "session": "am",
+      "label": "Premarket Brief — Mon Dec 14, 2026",
+      "file": "brief-2026-12-14-am.json",
+      "regime": "RED LIGHT — Defensive / Protect Cash (0%–20% Exposure; Tape Quality NO · 38/100 · NONE; 0/6 Major Indexes in Uptrend)"
+    },
     {
       "id": "brief-2026-12-11-pm",
       "date": "2026-12-11",
@@ -712,14 +720,6 @@
       "label": "Intraday Scan #6 — 12:26 PT (3:26 ET Final-Hour Digest)",
       "file": "brief-2026-11-25-intraday-1226.json",
       "regime": "Uptrend Under Pressure — Constructive Pre-Holiday Final-Hour Digest (35%-50% Exposure)"
-    },
-    {
-      "id": "brief-2026-11-25-intraday-1109",
-      "date": "2026-11-25",
-      "session": "intraday",
-      "label": "11:09 AM PT Intraday Scan #5 (Post-Beige Book)",
-      "file": "brief-2026-11-25-intraday-1109.json",
-      "regime": "Constructive Tactical Accumulation (35%-50% net long, 0.75x standard sizing on Grade A/A+ setups now that SPY & IWM hold above both 21d & 50d MAs and VIX < 28)"
     }
   ]
 }
