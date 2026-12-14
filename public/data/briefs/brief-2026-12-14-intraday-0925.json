@@ -1,0 +1,666 @@
+{
+  "id": "brief-2026-12-14-intraday-0925",
+  "date": "2026-12-14",
+  "session": "intraday",
+  "label": "Intraday Scan #3 (9:20 AM PT / 12:20 PM ET)",
+  "headline": "Midday Reversal to RED LIGHT (Tape Quality 27/100); Only LSCC & RPD Pass Strict Breakouts; GCT Hits 7-8% Stop",
+  "regime": {
+    "gate": "RED LIGHT — Defensive (Protect Cash)",
+    "exposure": "0%–20%",
+    "tapeQuality": 27,
+    "tapeQualityProgression": "46 -> 44 -> 27/100 (NO · NONE)",
+    "stage": "Stage 4 Bear Regime (0/6 major indexes in uptrend)",
+    "breadth": ">50MA 39%, T2108 31.8%, Sectors 3/11 green (XLU +1.1%, XLRE +0.5%, XLY +0.2%; lag XLC -1.5%, XLB -1.1%, XLK -0.8%)",
+    "oneilTape": "WARNING (Def RS 59 vs Gro 55, Turkeys 65%, RS90+ Churn 70/239)",
+    "indexes": [
+      {
+        "symbol": "SPY",
+        "price": 703,
+        "chgPct": -0.32,
+        "tpChgPct": -0.51,
+        "cr": 12,
+        "distDays": 7,
+        "progression": "+0.68% -> +0.47% -> -0.32%"
+      },
+      {
+        "symbol": "QQQ",
+        "price": 638.41,
+        "chgPct": -0.34,
+        "tpChgPct": -0.55,
+        "cr": 9,
+        "distDays": 6,
+        "progression": "+1.13% -> +0.86% -> -0.34%"
+      },
+      {
+        "symbol": "IWM",
+        "price": 261.9,
+        "chgPct": -0.51,
+        "tpChgPct": -0.45,
+        "cr": 11,
+        "distDays": 7,
+        "progression": "+0.55% -> +0.46% -> -0.51%"
+      }
+    ]
+  },
+  "macroTape": {
+    "vix": {
+      "value": 23.43,
+      "chgPct": 0.77,
+      "tpValue": 24.23,
+      "tpChgPct": 4.22
+    },
+    "us10y": {
+      "value": 4.85
+    },
+    "wti": {
+      "value": 77.34,
+      "chgPct": 0.18
+    },
+    "dxy": {
+      "proxy": "UUP",
+      "value": 30.32,
+      "chgPct": 0.48
+    }
+  },
+  "breakouts": [
+    {
+      "ticker": "PRM",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 32.38,
+      "chgPct": 14.62,
+      "zvr": 8.3,
+      "thrust": 24.9,
+      "cr": 64,
+      "rs": 66,
+      "eps": 19,
+      "layer": "Unfiltered High-Thrust",
+      "note": "Easing off $33.44 high (+15.68% -> +17.60% -> +14.62%); RS/EPS below CAN SLIM floor."
+    },
+    {
+      "ticker": "RPD",
+      "types": [
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 18.78,
+      "chgPct": 9.16,
+      "zvr": 2,
+      "thrust": 2,
+      "cr": 65,
+      "rs": 97,
+      "eps": 28,
+      "layer": "Threat Operations (99)",
+      "note": "Strict Breakout & sole strong PORT winner; eased off $19.49 high, LATE 4B+ — trail stops."
+    },
+    {
+      "ticker": "DDOG",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 178.11,
+      "chgPct": 7.72,
+      "zvr": 1.7,
+      "thrust": 1.9,
+      "cr": 61,
+      "rs": 39,
+      "eps": 97,
+      "layer": "Cloud/Observability",
+      "note": "Fading (+10.23% -> +10.20% -> +7.72%); low RS (39) excludes from leadership."
+    },
+    {
+      "ticker": "LSCC",
+      "types": [
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": 161,
+      "chgPct": 8.03,
+      "zvr": 1.8,
+      "thrust": 1.8,
+      "cr": 83,
+      "rs": 96,
+      "eps": 92,
+      "layer": "Semiconductors · Compute (17)",
+      "note": "Strict Breakout & Dual RS/EPS Leader holding tight near $163.19 52WH on BofA upgrade."
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "RPD",
+      "price": 18.78,
+      "chgPct": 9.16,
+      "zvr": 2,
+      "cr": 64,
+      "rs": 97,
+      "alerts": [
+        "BO",
+        "VOL SURGE",
+        "LATE 4B+"
+      ],
+      "note": "Sole strong portfolio winner; protect gains into midday reversal."
+    },
+    {
+      "list": "PORT",
+      "ticker": "CROX",
+      "price": 149.28,
+      "chgPct": -2.91,
+      "zvr": 1.07,
+      "cr": 10,
+      "rs": 92,
+      "alerts": [
+        "DOWN ≥3%"
+      ],
+      "note": "Broke below $150 (low $148.18, TP -3.05%); watch stop/21d MA immediately."
+    },
+    {
+      "list": "PORT",
+      "ticker": "MGNI",
+      "price": null,
+      "chgPct": -2.34,
+      "zvr": 0.89,
+      "cr": 4,
+      "rs": 97,
+      "alerts": [
+        "2Q DECEL",
+        "WEAK CR"
+      ],
+      "note": "Near session lows as Adtech layer rolled over (-1.0%)."
+    },
+    {
+      "list": "PORT/WL",
+      "ticker": "SEZL",
+      "price": 149.34,
+      "chgPct": -1.43,
+      "zvr": 1.38,
+      "cr": 2,
+      "rs": 93,
+      "alerts": [
+        "SQUATTING"
+      ],
+      "note": "Reversed red from $158.00 high / $153.27 pivot (TP -2.00%); failed breakout squat."
+    },
+    {
+      "list": "PORT/WL",
+      "ticker": "FLYW",
+      "price": null,
+      "chgPct": -1.65,
+      "zvr": null,
+      "cr": 2,
+      "rs": null,
+      "alerts": [
+        "WEAK CR"
+      ],
+      "note": "Fading near session lows."
+    },
+    {
+      "list": "PORT/WL",
+      "ticker": "SG",
+      "price": null,
+      "chgPct": -1.63,
+      "zvr": null,
+      "cr": 2,
+      "rs": null,
+      "alerts": [
+        "WEAK CR"
+      ],
+      "note": "Fading near session lows."
+    },
+    {
+      "list": "PORT/WL",
+      "ticker": "PRCH",
+      "price": null,
+      "chgPct": -1.15,
+      "zvr": null,
+      "cr": 10,
+      "rs": null,
+      "alerts": [
+        "LATE 4B+"
+      ],
+      "note": "Midday pullback on weak close range."
+    },
+    {
+      "list": "PORT/WL",
+      "ticker": "QQQ",
+      "price": 638.41,
+      "chgPct": -0.84,
+      "zvr": null,
+      "cr": 5,
+      "rs": 45,
+      "alerts": [
+        "BELOW 10W VOL",
+        "RS <70"
+      ],
+      "note": "Rolled over red from +1.13% morning high."
+    },
+    {
+      "list": "PORT/WL",
+      "ticker": "IPAR",
+      "price": null,
+      "chgPct": -0.77,
+      "zvr": null,
+      "cr": 13,
+      "rs": null,
+      "alerts": [
+        "2Q DECEL"
+      ],
+      "note": "Weak close range."
+    },
+    {
+      "list": "PORT/WL",
+      "ticker": "BOX",
+      "price": null,
+      "chgPct": -0.53,
+      "zvr": null,
+      "cr": 3,
+      "rs": null,
+      "alerts": [
+        "ER"
+      ],
+      "note": "Near lows ahead of earnings."
+    },
+    {
+      "list": "PORT/WL",
+      "ticker": "GEN",
+      "price": null,
+      "chgPct": -0.43,
+      "zvr": null,
+      "cr": 2,
+      "rs": null,
+      "alerts": [
+        "WEAK CR"
+      ],
+      "note": "Fading into red."
+    },
+    {
+      "list": "PORT/WL",
+      "ticker": "SN",
+      "price": null,
+      "chgPct": 0.01,
+      "zvr": null,
+      "cr": 3,
+      "rs": null,
+      "alerts": [
+        "2Q DECEL"
+      ],
+      "note": "Faded to flat."
+    },
+    {
+      "list": "PORT/WL",
+      "ticker": "INTA",
+      "price": null,
+      "chgPct": 0.67,
+      "zvr": 1.16,
+      "cr": 36,
+      "rs": null,
+      "alerts": [],
+      "note": "Holding modest green."
+    },
+    {
+      "list": "FLG",
+      "ticker": "APPN",
+      "price": null,
+      "chgPct": 1.27,
+      "zvr": null,
+      "cr": 60,
+      "rs": null,
+      "alerts": [],
+      "note": "Holding green with 60% CR."
+    },
+    {
+      "list": "FLG",
+      "ticker": "OKTA",
+      "price": null,
+      "chgPct": 0.28,
+      "zvr": null,
+      "cr": null,
+      "rs": null,
+      "alerts": [
+        "ER",
+        "LATE 4B+"
+      ],
+      "note": "Flat near highs; earnings event ahead."
+    },
+    {
+      "list": "FLG",
+      "ticker": "AMPL",
+      "price": null,
+      "chgPct": 0.27,
+      "zvr": null,
+      "cr": null,
+      "rs": null,
+      "alerts": [],
+      "note": "Faded sharply from +4.76% morning high."
+    },
+    {
+      "list": "FLG",
+      "ticker": "GME",
+      "price": null,
+      "chgPct": -2.57,
+      "zvr": 1.55,
+      "cr": 2,
+      "rs": null,
+      "alerts": [
+        "ER",
+        "BELOW 10W VOL"
+      ],
+      "note": "Heavy midday fade on 1.55x volume."
+    },
+    {
+      "list": "RED FLG",
+      "ticker": "BLMN",
+      "price": null,
+      "chgPct": 2.89,
+      "zvr": null,
+      "cr": 84,
+      "rs": 89,
+      "alerts": [],
+      "note": "Holding strong relative strength (CR 84%)."
+    },
+    {
+      "list": "RED FLG",
+      "ticker": "CDNA",
+      "price": null,
+      "chgPct": 1.27,
+      "zvr": null,
+      "cr": null,
+      "rs": 99,
+      "alerts": [],
+      "note": "RS 99 leader staying green."
+    }
+  ],
+  "layerUpdates": {
+    "summary": "12 Leading | 3 Emerging | 18 Weakening | 8 Breaking Down | 105 Lagging — only 2 Leading layers (Water, Threat Operations) remain green as Compute Silicon (-1.4%) and Shipping reversed sharply.",
+    "rows": [
+      {
+        "layer": "Water",
+        "theme": "Utilities",
+        "status": "Leading",
+        "rank": 90,
+        "delta1w": "+12",
+        "todayPct": 1.4,
+        "thrust": 1.3,
+        "leaders": [],
+        "note": "6/6 green; defensive utilities bid."
+      },
+      {
+        "layer": "Threat Operations",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": null,
+        "todayPct": 1.1,
+        "thrust": 1,
+        "leaders": [
+          "RPD",
+          "QLYS",
+          "TENB"
+        ],
+        "note": "5/6 green; sole growth pocket holding leadership."
+      },
+      {
+        "layer": "Tankers",
+        "theme": "Shipping",
+        "status": "Leading",
+        "rank": null,
+        "delta1w": null,
+        "todayPct": -4.3,
+        "thrust": -3.9,
+        "leaders": [],
+        "note": "0/11 green; sharp midday reversal."
+      },
+      {
+        "layer": "Dry Bulk",
+        "theme": "Shipping",
+        "status": "Leading",
+        "rank": null,
+        "delta1w": null,
+        "todayPct": -2.1,
+        "thrust": -1.5,
+        "leaders": [],
+        "note": "0/6 green; sharp midday reversal."
+      },
+      {
+        "layer": "Adtech",
+        "theme": "Digital Media",
+        "status": "Leading",
+        "rank": null,
+        "delta1w": null,
+        "todayPct": -1,
+        "thrust": null,
+        "leaders": [
+          "MGNI"
+        ],
+        "note": "Rolled over red with broad market."
+      },
+      {
+        "layer": "Steel & Iron",
+        "theme": "Materials",
+        "status": "Breaking Down",
+        "rank": null,
+        "delta1w": null,
+        "todayPct": -2.7,
+        "thrust": -2.1,
+        "leaders": [],
+        "note": "Accelerating downside thrust."
+      },
+      {
+        "layer": "Packaging",
+        "theme": "Materials",
+        "status": "Breaking Down",
+        "rank": null,
+        "delta1w": null,
+        "todayPct": -2.2,
+        "thrust": -1.1,
+        "leaders": [],
+        "note": "Breaking down on weak breadth."
+      },
+      {
+        "layer": "Compute Silicon",
+        "theme": "Semiconductors",
+        "status": "Breaking Down",
+        "rank": null,
+        "delta1w": null,
+        "todayPct": -1.4,
+        "thrust": -1,
+        "leaders": [
+          "LSCC"
+        ],
+        "note": "Major intraday flip from +3.0% at 7:35 AM PT."
+      }
+    ]
+  },
+  "intradayMovers": [
+    {
+      "ticker": "LSCC",
+      "status": "Holding Tight",
+      "price": 161,
+      "chgPct": 8.03,
+      "zvr": 1.8,
+      "progression": "Fresh 8:30 (+8.60%) -> +8.03%",
+      "catalystUrl": "https://seekingalpha.com/news/4682167-lattice-semiconductor-climbs-8-percent-on-bank-of-america-upgrade-hits-52-week-high"
+    },
+    {
+      "ticker": "RPD",
+      "status": "Holding / Eased",
+      "price": 18.78,
+      "chgPct": 9.16,
+      "zvr": 2,
+      "progression": "+8.66% -> +12.29% -> +9.16%",
+      "catalystUrl": null
+    },
+    {
+      "ticker": "SYRE",
+      "status": "Holding",
+      "price": 104.97,
+      "chgPct": 4.84,
+      "zvr": null,
+      "progression": "+5.03% -> +5.69% -> +4.84%",
+      "catalystUrl": null
+    },
+    {
+      "ticker": "TVTX",
+      "status": "Holding",
+      "price": 57.86,
+      "chgPct": 4.3,
+      "zvr": null,
+      "progression": "+4.84% -> +5.16% -> +4.30%",
+      "catalystUrl": null
+    },
+    {
+      "ticker": "GRND",
+      "status": "Fresh This Hour",
+      "price": null,
+      "chgPct": 1.4,
+      "zvr": 1.7,
+      "progression": "Fresh 9:20 (+1.4%)",
+      "catalystUrl": null
+    },
+    {
+      "ticker": "PRM",
+      "status": "Fading",
+      "price": 32.38,
+      "chgPct": 14.62,
+      "zvr": 8.3,
+      "progression": "+15.68% -> +17.60% -> +14.62%",
+      "catalystUrl": null
+    },
+    {
+      "ticker": "DDOG",
+      "status": "Fading",
+      "price": 178.11,
+      "chgPct": 7.72,
+      "zvr": 1.7,
+      "progression": "+10.23% -> +10.20% -> +7.72%",
+      "catalystUrl": "https://www.trefis.com/stock/ddog/articles/634624/why-did-datadog-stock-fall-on-friday/2026-12-14?.tsrc=rss"
+    },
+    {
+      "ticker": "SNOW",
+      "status": "Fading",
+      "price": 281,
+      "chgPct": 6.16,
+      "zvr": null,
+      "progression": "+7.06% -> +6.82% -> +6.16%",
+      "catalystUrl": null
+    },
+    {
+      "ticker": "NET",
+      "status": "Fading",
+      "price": 318.81,
+      "chgPct": 3.03,
+      "zvr": null,
+      "progression": "+6.52% -> +4.38% -> +3.03%",
+      "catalystUrl": null
+    },
+    {
+      "ticker": "LAES",
+      "status": "Fading",
+      "price": 3.91,
+      "chgPct": 15.88,
+      "zvr": 1.4,
+      "progression": "+21.76% -> +22.37% -> +15.88%",
+      "catalystUrl": null
+    },
+    {
+      "ticker": "PAY",
+      "status": "Reversed",
+      "price": 34.33,
+      "chgPct": 0.29,
+      "zvr": 2.8,
+      "progression": "+2.19% -> +0.29% (TP -1.1%)",
+      "catalystUrl": null
+    }
+  ],
+  "leadingPulse": [
+    {
+      "ticker": "LSCC",
+      "price": 161,
+      "chgPct": 8.03,
+      "zvr": 1.8,
+      "note": "Dual RS/EPS Leader (96/92), CR 83%"
+    },
+    {
+      "ticker": "RPD",
+      "price": 18.78,
+      "chgPct": 9.16,
+      "zvr": 2,
+      "note": "Threat Ops leader, RS 97"
+    },
+    {
+      "ticker": "QLYS",
+      "price": 236.57,
+      "chgPct": 1.77,
+      "zvr": 0.9,
+      "note": "Threat Ops peer confirmation"
+    },
+    {
+      "ticker": "GRND",
+      "price": null,
+      "chgPct": 1.4,
+      "zvr": 1.7,
+      "note": "Fresh Scanner Strongest Stock #1 (RS 93)"
+    },
+    {
+      "ticker": "TENB",
+      "price": 53.19,
+      "chgPct": 0.68,
+      "zvr": 1.5,
+      "note": "Threat Ops peer confirmation"
+    },
+    {
+      "ticker": "WEN",
+      "price": null,
+      "chgPct": 0.8,
+      "zvr": null,
+      "note": "Holding green"
+    },
+    {
+      "ticker": "BJRI",
+      "price": null,
+      "chgPct": 0.7,
+      "zvr": null,
+      "note": "Holding green"
+    }
+  ],
+  "breakdowns": [
+    {
+      "ticker": "GCT",
+      "price": 65.69,
+      "chgPct": -7.74,
+      "zvr": 2,
+      "note": "STOP VIOLATION (-2.7% -> -6.66% -> -7.74%); crossed 7-8% O'Neil stop rule.",
+      "catalystUrl": "https://stockinvest.us/stock/GCT"
+    },
+    {
+      "ticker": "CMG",
+      "price": 36.96,
+      "chgPct": -7.62,
+      "zvr": 3.3,
+      "note": "Heavy distribution on 3.3x ZVR.",
+      "catalystUrl": "https://www.investing.com/news/stock-market-news/why-is-chipotle-mexican-grill-stock-sliding-today-93CH-5085600"
+    },
+    {
+      "ticker": "RH",
+      "price": 58.73,
+      "chgPct": -8.86,
+      "zvr": 3.6,
+      "note": "Post-Q3 earnings scrutiny on 3.6x ZVR.",
+      "catalystUrl": "https://stocktwits.com/news-articles/markets/equity/rh-stock-draws-fresh-analyst-scrutiny-after-q3-earnings-a-look-at-some-key-highlights/cN5vUJqR96Q"
+    },
+    {
+      "ticker": "USAR",
+      "price": 5.33,
+      "chgPct": -16.5,
+      "zvr": 4.6,
+      "note": "$300M stock offering priced below last close.",
+      "catalystUrl": "https://247wallst.com/investing/2026/12/14/usa-rare-earth-sinks-11-after-pricing-a-300-million-stock-sale-below-its-last-close-to-fund-a-650-million-2027-build-out/"
+    }
+  ],
+  "watchlist": "LSCC,RPD,GRND,QLYS,TENB,SYRE,TVTX,BLMN,BJRI,WEN,DDOG,SNOW,NET,PRM,PAY,SEZL,CROX,GCT,CMG,USAR"
+}
