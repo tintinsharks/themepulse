@@ -1,0 +1,818 @@
+{
+  "id": "brief-2026-12-14-pm",
+  "date": "2026-12-14",
+  "session": "pm",
+  "title": "ThemePulse Postmarket Brief — 2026-12-14",
+  "regime": {
+    "gate": "RED LIGHT — Defensive (Protect Cash)",
+    "exposure": "0%–20%",
+    "breadthGate": "NO · 23/100 · NONE",
+    "marketQuality": 31,
+    "rallyAttemptDay": 14,
+    "ftdConfirmed": false,
+    "indexes": [
+      {
+        "ticker": "SPY",
+        "close": 697.43,
+        "chgPct": -1.11,
+        "cr": 0,
+        "distDays": 7,
+        "vs21E": -3.8,
+        "vs50D": -6.7,
+        "vs200D": -5.2,
+        "offHigh": -10.8,
+        "trend": "DOWNTREND"
+      },
+      {
+        "ticker": "QQQ",
+        "close": 631.8,
+        "chgPct": -1.37,
+        "cr": 0,
+        "distDays": 6,
+        "vs21E": -3.5,
+        "vs50D": -7.9,
+        "vs200D": -7.9,
+        "offHigh": -17.2,
+        "trend": "DOWNTREND"
+      },
+      {
+        "ticker": "IWM",
+        "close": 260.92,
+        "chgPct": -0.89,
+        "cr": 1,
+        "distDays": 8,
+        "vs21E": -3.6,
+        "vs50D": -5,
+        "vs200D": -6.8,
+        "offHigh": -14.5,
+        "trend": "DOWNTREND"
+      }
+    ],
+    "breakoutHoldToday": "29% (10/35)",
+    "breakoutHold5D": "76% (81/106)",
+    "oneilTape": "WARNING"
+  },
+  "macroTape": {
+    "vix": {
+      "value": 24.61,
+      "chgPct": 5.85
+    },
+    "us10y": {
+      "value": 4.86,
+      "chgPct": -0.45
+    },
+    "wti": {
+      "value": 76.77,
+      "chgPct": -0.97
+    },
+    "dxyUup": {
+      "value": 30.3,
+      "chgPct": 0.43
+    },
+    "note": "Fed hiked 25 bps last week to 4.00%-4.25%; Goolsbee warned inflation progress stalled; elevated 4.86% 10Y pressures tech while softer WTI drags energy and supports XLU."
+  },
+  "focusSetups": [
+    {
+      "ticker": "TKO",
+      "grade": "A",
+      "price": 218.98,
+      "chgPct": 2.06,
+      "rs": 84,
+      "eps": 83,
+      "adr": 3.2,
+      "dollarVolM": 316,
+      "siPct": 11.79,
+      "dtc": 6.13,
+      "pivot": 219.93,
+      "support": 212.38,
+      "stop": 203.65,
+      "layer": "Streaming + Media",
+      "status": "Watchlist-Only",
+      "note": "#1 Liquid Leader; Kazakhstan UFC/Zuffa deal; ex-div $0.80 Tue Dec 15."
+    },
+    {
+      "ticker": "RPD",
+      "grade": "A-",
+      "price": 18.62,
+      "chgPct": 8.26,
+      "ahPrice": 18.69,
+      "rs": 97,
+      "zvr": 1.9,
+      "cr": 62,
+      "dollarVolM": 58,
+      "siPct": 10.18,
+      "dtc": 4.63,
+      "pivot": 19.49,
+      "support": 17.2,
+      "stop": 17.32,
+      "layer": "Threat Operations",
+      "status": "Watchlist-Only",
+      "note": "Sole strict ThemePulse breakout survivor; LATE 4B+ flag caps grade at A-."
+    },
+    {
+      "ticker": "RYTM",
+      "grade": "A-",
+      "price": 127.75,
+      "chgPct": 1.66,
+      "ahPrice": 128.7,
+      "dollarVolM": 465,
+      "pivot": 129,
+      "support": 126.78,
+      "stop": 118.81,
+      "layer": "Biotech",
+      "status": "Watchlist-Only",
+      "note": "Held +2.25% PM gap cleanly and pushed higher AH near $129.00 52WH."
+    },
+    {
+      "ticker": "SPSC",
+      "grade": "B+",
+      "price": 79.45,
+      "chgPct": 3.72,
+      "rs": 74,
+      "zvr": 1.5,
+      "cr": 83,
+      "dollarVolM": 38.4,
+      "siPct": 7.03,
+      "dtc": 4.7,
+      "pivot": 80,
+      "support": 76.63,
+      "stop": 73.89,
+      "layer": "Threat Operations",
+      "status": "Watchlist-Only",
+      "note": "SB$ breakout closing near $80.00 HOD; RS 74 (<80) caps grade at B+."
+    },
+    {
+      "ticker": "UTI",
+      "grade": "B",
+      "price": 24.86,
+      "chgPct": 13.31,
+      "rs": 60,
+      "zvr": 1.7,
+      "cr": 98,
+      "dollarVolM": 54.8,
+      "siPct": 14.67,
+      "dtc": 4.12,
+      "pivot": 24.91,
+      "support": 21.81,
+      "stop": 23.12,
+      "layer": "Education",
+      "status": "Watchlist-Only",
+      "note": "Led Education (+1.6%, 9/12) with 98% CR; RS 60 (<80) caps at B."
+    }
+  ],
+  "breakouts": [
+    {
+      "ticker": "PFG",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 94.12,
+      "chgPct": 5,
+      "zvr": 3.1,
+      "thrust": 5.2,
+      "cr": 61,
+      "rs": 31,
+      "layer": "Insurance - Diversified",
+      "note": "$536M vol, AH $94.50; low RS 31 bounce."
+    },
+    {
+      "ticker": "SKYD",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 9.6,
+      "zvr": 2.4,
+      "thrust": 5,
+      "cr": 70,
+      "rs": 15,
+      "layer": "Broadcasting",
+      "note": "Low RS 15 counter-trend bounce."
+    },
+    {
+      "ticker": "UTI",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 24.86,
+      "chgPct": 13.31,
+      "zvr": 1.7,
+      "thrust": 3.2,
+      "cr": 98,
+      "rs": 60,
+      "layer": "Education",
+      "note": "Top education leader; 14.67% SI / 4.12 DTC."
+    },
+    {
+      "ticker": "JBLU",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 14.7,
+      "zvr": 1.3,
+      "thrust": 2.9,
+      "cr": 83,
+      "rs": 15,
+      "layer": "Airlines",
+      "note": "Oil-drop bounce; RS 15 skip trap."
+    },
+    {
+      "ticker": "BHF",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 29.49,
+      "chgPct": 9.89,
+      "zvr": 1.3,
+      "thrust": 2.4,
+      "cr": 91,
+      "rs": 4,
+      "layer": "Insurance - Life",
+      "note": "Company sale process / CFO exit — skip trap."
+    },
+    {
+      "ticker": "MBLY",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 7.3,
+      "zvr": 1.5,
+      "thrust": 1.9,
+      "cr": 77,
+      "rs": 5,
+      "layer": "AV + Self-Driving",
+      "note": "Stage 4 RS 5 bounce."
+    },
+    {
+      "ticker": "RPD",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 18.62,
+      "chgPct": 8.26,
+      "zvr": 1.9,
+      "thrust": 1.8,
+      "cr": 62,
+      "rs": 97,
+      "layer": "Threat Operations",
+      "note": "Sole strict BO survivor; LATE 4B+ flag."
+    },
+    {
+      "ticker": "SPSC",
+      "types": [
+        "SB$"
+      ],
+      "price": 79.45,
+      "chgPct": 3.72,
+      "zvr": 1.5,
+      "thrust": 1.8,
+      "cr": 83,
+      "rs": 74,
+      "layer": "Threat Operations",
+      "note": "Clean 83% CR peer confirmation alongside RPD."
+    },
+    {
+      "ticker": "CEG",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 235.7,
+      "chgPct": 4.32,
+      "zvr": 1.5,
+      "thrust": 1.6,
+      "cr": 71,
+      "rs": 24,
+      "layer": "Power Generation IPPs",
+      "note": "Led IPPs (8/9 green) & XLU (+0.8%); AH $236.20."
+    },
+    {
+      "ticker": "WU",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 5.3,
+      "zvr": 1.3,
+      "thrust": 1.6,
+      "cr": 97,
+      "rs": 25,
+      "layer": "Payments",
+      "note": "Low RS 25 bounce."
+    },
+    {
+      "ticker": "ORA",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 4.4,
+      "zvr": 1.2,
+      "thrust": 1.5,
+      "cr": null,
+      "rs": 19,
+      "layer": "Power Generation",
+      "note": "Low RS 19 utility sympathy."
+    },
+    {
+      "ticker": "ALKT",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 4.5,
+      "zvr": 1.3,
+      "thrust": 1.3,
+      "cr": null,
+      "rs": 10,
+      "layer": "Fintech Software",
+      "note": "Low RS 10 bounce."
+    },
+    {
+      "ticker": "SNPS",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 4.3,
+      "zvr": 1.3,
+      "thrust": 1.3,
+      "cr": 76,
+      "rs": 66,
+      "layer": "EDA + Silicon IP",
+      "note": "Rebound continuation (logged Dec 9)."
+    },
+    {
+      "ticker": "KEYS",
+      "types": [
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 2.6,
+      "zvr": 0.9,
+      "thrust": 1,
+      "cr": null,
+      "rs": 75,
+      "layer": "Test & Measurement",
+      "note": "Quiet RS 75 accumulation."
+    },
+    {
+      "ticker": "LGN",
+      "types": [
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 3.4,
+      "zvr": 0.7,
+      "thrust": 1,
+      "cr": null,
+      "rs": 10,
+      "layer": "Other",
+      "note": "Low RS 10 light-volume bounce."
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "RPD",
+      "price": 18.62,
+      "chgPct": 8.26,
+      "zvr": 1.85,
+      "cr": 62,
+      "rs": 97,
+      "alerts": [
+        "BO",
+        "VOL SURGE"
+      ],
+      "note": "Leading breakout; watch LATE 4B+ flag."
+    },
+    {
+      "list": "PORT",
+      "ticker": "INTA",
+      "price": null,
+      "chgPct": 2.06,
+      "zvr": 1.45,
+      "cr": 86,
+      "rs": 86,
+      "alerts": [],
+      "note": "Constructive green-on-red hold; 6.47% SI / 7.10 DTC."
+    },
+    {
+      "list": "PORT",
+      "ticker": "IPAR",
+      "price": null,
+      "chgPct": 0.15,
+      "zvr": 1.51,
+      "cr": 62,
+      "rs": 93,
+      "alerts": [
+        "VOL SURGE"
+      ],
+      "note": "Flat on 1.51x vol; 2Q DECEL flag."
+    },
+    {
+      "list": "PORT/WATCH",
+      "ticker": "SEZL",
+      "price": null,
+      "chgPct": -0.73,
+      "zvr": 0.94,
+      "cr": 23,
+      "rs": 94,
+      "alerts": [],
+      "note": "Mild digestion after Fri +9.90%; Watchlist-Only."
+    },
+    {
+      "list": "PORT",
+      "ticker": "SN",
+      "price": null,
+      "chgPct": -0.82,
+      "zvr": null,
+      "cr": null,
+      "rs": null,
+      "alerts": [],
+      "note": "2Q DECEL flag; monitor support."
+    },
+    {
+      "list": "PORT",
+      "ticker": "GEN",
+      "price": null,
+      "chgPct": -1.02,
+      "zvr": null,
+      "cr": 3,
+      "rs": null,
+      "alerts": [],
+      "note": "Closed near session low (CR 3%)."
+    },
+    {
+      "list": "PORT",
+      "ticker": "PRCH",
+      "price": null,
+      "chgPct": -1.03,
+      "zvr": null,
+      "cr": null,
+      "rs": null,
+      "alerts": [],
+      "note": "LATE 4B+ flag; tighten stop."
+    },
+    {
+      "list": "PORT",
+      "ticker": "BOX",
+      "price": null,
+      "chgPct": -1.18,
+      "zvr": null,
+      "cr": null,
+      "rs": null,
+      "alerts": [],
+      "note": "Orderly pullback with software tape."
+    },
+    {
+      "list": "PORT",
+      "ticker": "FLYW",
+      "price": null,
+      "chgPct": -1.3,
+      "zvr": null,
+      "cr": null,
+      "rs": null,
+      "alerts": [],
+      "note": "Soft pullback on market weakness."
+    },
+    {
+      "list": "PORT",
+      "ticker": "QQQ",
+      "price": 631.8,
+      "chgPct": -1.37,
+      "zvr": null,
+      "cr": 0,
+      "rs": 44,
+      "alerts": [],
+      "note": "Closed on LOD; BELOW 10W VOL, RS 44 <70."
+    },
+    {
+      "list": "PORT",
+      "ticker": "MGNI",
+      "price": null,
+      "chgPct": -2.25,
+      "zvr": null,
+      "cr": null,
+      "rs": null,
+      "alerts": [],
+      "note": "2Q DECEL flag; weakening."
+    },
+    {
+      "list": "PORT",
+      "ticker": "SG",
+      "price": null,
+      "chgPct": -3.57,
+      "zvr": 0.8,
+      "cr": 2,
+      "rs": 96,
+      "alerts": [
+        "DOWN ≥3%"
+      ],
+      "note": "Closed near LOD (CR 2%); protect gains."
+    },
+    {
+      "list": "PORT",
+      "ticker": "CROX",
+      "price": null,
+      "chgPct": -5.1,
+      "zvr": 0.91,
+      "cr": 4,
+      "rs": 91,
+      "alerts": [
+        "DOWN ≥3%"
+      ],
+      "note": "Input-cost margin pressure; tighten stop."
+    },
+    {
+      "list": "FLG",
+      "ticker": "BLMN",
+      "price": null,
+      "chgPct": 6.1,
+      "zvr": null,
+      "cr": 90,
+      "rs": 91,
+      "alerts": [],
+      "note": "Strong 90% CR restaurant strength."
+    },
+    {
+      "list": "FLG",
+      "ticker": "EAT",
+      "price": 216.72,
+      "chgPct": 0.91,
+      "zvr": 2,
+      "cr": 64,
+      "rs": 92,
+      "alerts": [
+        "BO",
+        "VOL SURGE"
+      ],
+      "note": "Carryover leader holding green on 2.0x vol."
+    },
+    {
+      "list": "FLG",
+      "ticker": "MSGE",
+      "price": null,
+      "chgPct": -4.51,
+      "zvr": 1.84,
+      "cr": null,
+      "rs": null,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%"
+      ],
+      "note": "Heavy distribution."
+    },
+    {
+      "list": "FLG",
+      "ticker": "BBY",
+      "price": null,
+      "chgPct": -3.39,
+      "zvr": 1.57,
+      "cr": null,
+      "rs": null,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN ≥3%"
+      ],
+      "note": "Heavy retail selling."
+    }
+  ],
+  "layerUpdates": {
+    "summary": "Breadth narrowed to 11 Leading vs 8 Breaking Down (4 Emerging, 18 Weakening, 105 Lagging) as capital rotated into Power/Nuclear/Uranium, Data Platforms, Water, and Education while Steel, Packaging, Compute Silicon, and Energy broke down.",
+    "rows": [
+      {
+        "layer": "Data Platforms",
+        "theme": "Software",
+        "status": "Leading",
+        "rank": null,
+        "delta1w": null,
+        "todayPct": 2,
+        "thrust": 2.8,
+        "leaders": [
+          "ORCL"
+        ],
+        "note": "Top day thrust across all 146 layers."
+      },
+      {
+        "layer": "Power Generation (IPPs)",
+        "theme": "Utilities",
+        "status": "Leading",
+        "rank": null,
+        "delta1w": null,
+        "todayPct": 2,
+        "thrust": 2,
+        "leaders": [
+          "CEG"
+        ],
+        "note": "8/9 green; led XLU (+0.8%) defensive bid."
+      },
+      {
+        "layer": "Nuclear / SMR",
+        "theme": "Energy/Power",
+        "status": "Leading",
+        "rank": null,
+        "delta1w": null,
+        "todayPct": 1.5,
+        "thrust": 1.8,
+        "leaders": [],
+        "note": "7/7 green breadth sweep."
+      },
+      {
+        "layer": "Uranium",
+        "theme": "Energy/Power",
+        "status": "Leading",
+        "rank": null,
+        "delta1w": null,
+        "todayPct": 1.8,
+        "thrust": 1.5,
+        "leaders": [],
+        "note": "6/6 green alongside Nuclear/IPPs."
+      },
+      {
+        "layer": "Water",
+        "theme": "Utilities",
+        "status": "Leading",
+        "rank": 89,
+        "delta1w": 5,
+        "todayPct": 0.8,
+        "thrust": null,
+        "leaders": [],
+        "note": "New Leader (84->89); 6/6 green."
+      },
+      {
+        "layer": "Security + Services",
+        "theme": "Industrials",
+        "status": "Emerging",
+        "rank": 92,
+        "delta1w": 7,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "GEO",
+          "BCO",
+          "ARLO",
+          "ADT"
+        ],
+        "note": "New Leader flip (85->92)."
+      },
+      {
+        "layer": "Defense Cyber",
+        "theme": "Defense",
+        "status": "Emerging",
+        "rank": 93,
+        "delta1w": 29,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "BAH",
+          "SAIC",
+          "CACI"
+        ],
+        "note": "Strong 1W +29 acceleration."
+      },
+      {
+        "layer": "Steel & Iron",
+        "theme": "Materials",
+        "status": "Breaking Down",
+        "rank": null,
+        "delta1w": null,
+        "todayPct": -2.7,
+        "thrust": -2.6,
+        "leaders": [],
+        "note": "Worst downside thrust."
+      },
+      {
+        "layer": "Packaging",
+        "theme": "Materials",
+        "status": "Breaking Down",
+        "rank": null,
+        "delta1w": null,
+        "todayPct": -3.7,
+        "thrust": -2.4,
+        "leaders": [],
+        "note": "Heavy cyclical liquidation."
+      },
+      {
+        "layer": "Compute Silicon",
+        "theme": "Semiconductors",
+        "status": "Breaking Down",
+        "rank": null,
+        "delta1w": null,
+        "todayPct": -2.6,
+        "thrust": -2.2,
+        "leaders": [],
+        "note": "Semis under distribution ahead of MU Thu ER."
+      }
+    ]
+  },
+  "leadingPulse": [
+    {
+      "ticker": "EAT",
+      "price": 216.72,
+      "chgPct": 0.91,
+      "note": "Carryover leader; 2.0x ZVR, RS 92, 12.65% SI / 6.68 DTC."
+    },
+    {
+      "ticker": "SHOP",
+      "price": 164.23,
+      "chgPct": 1.83,
+      "note": "Carryover leader; AH $164.75, $2.89B $ vol, RS 90."
+    },
+    {
+      "ticker": "ANT",
+      "price": 123.21,
+      "chgPct": 1.29,
+      "note": "Reversed -2.80% PM dip on 153.2M shs; AH $124.43 ahead of Tue Dec 15 lockup expiration."
+    }
+  ],
+  "extendedMovers": [
+    {
+      "ticker": "ORKA",
+      "price": 109.37,
+      "chgPct": 16.26,
+      "note": "Week-52 psoriasis data; faded off $118.72 HOD to $107.62 (-1.60% AH)."
+    },
+    {
+      "ticker": "ORCL",
+      "price": 98.6,
+      "chgPct": 1.46,
+      "note": "Q2 rev $22.1B (+38%), IaaS +146%, RPO $638B; spiked to $102.72 AH then faded to $99.35 (+0.76% AH)."
+    }
+  ],
+  "breakdowns": [
+    {
+      "ticker": "KMTS",
+      "price": 24.06,
+      "chgPct": -15.9,
+      "note": "AH plunge from $28.61 close despite Q2 rev beat & FY guide hike."
+    },
+    {
+      "ticker": "VNDA",
+      "price": 5.2,
+      "chgPct": -10.65,
+      "note": "Confirmed -6.96% PM breakdown on 4.18M shs."
+    },
+    {
+      "ticker": "BMY",
+      "price": 54.87,
+      "chgPct": -8.4,
+      "note": "Confirmed -7.01% PM breakdown on 47.5M shs."
+    },
+    {
+      "ticker": "FRO",
+      "price": 41.56,
+      "chgPct": -7.11,
+      "note": "Tanker breakdown on softer WTI crude."
+    },
+    {
+      "ticker": "U",
+      "price": 49.65,
+      "chgPct": -5.77,
+      "note": "Faded +3.81% PM gap into heavy distribution."
+    }
+  ],
+  "radar": [
+    {
+      "date": "2026-12-15",
+      "event": "Nov PPI (8:30 AM ET), Bowman testimony (10 AM ET), ANT lockup expiration, HEI (±7.1%) & NDSN (±5.8%) AMC"
+    },
+    {
+      "date": "2026-12-16",
+      "event": "Nov Retail Sales (8:30 AM ET), Flash PMIs (9:45 AM ET), LEN (±7.5%) AMC"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "ECB & BoE decisions; BB (±12.1%-15.8%) & ACN BMO; MU (±13.6%-14.0%) & NKE (±8.5%) AMC"
+    },
+    {
+      "date": "2026-12-18",
+      "event": "BoJ rate decision & Quadruple Witching"
+    }
+  ],
+  "skipTraps": [
+    {
+      "ticker": "BHF",
+      "reason": "Pursuing company sale & CFO stepping down; RS 4."
+    },
+    {
+      "ticker": "JBLU",
+      "reason": "RS 15 oil-drop counter-trend bounce."
+    },
+    {
+      "ticker": "BB",
+      "reason": "Reports Thu Dec 17 BMO (±12.1%-15.8% implied move)."
+    },
+    {
+      "ticker": "ORKA",
+      "reason": "Extended +16.26% off $118.72 HOD, fading -1.60% AH."
+    }
+  ],
+  "watchlist": "TKO,RPD,RYTM,SPSC,UTI,EAT,SHOP,SEZL,CHEF,INTA,ORKA,CEG,PFG,SNPS,KEYS"
+}
