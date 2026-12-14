@@ -1,0 +1,933 @@
+{
+  "id": "brief-2026-12-14-am",
+  "date": "2026-12-14",
+  "session": "am",
+  "label": "Premarket Brief — Mon Dec 14, 2026",
+  "headline": "RED LIGHT 38/100 Gate Enters Rally Attempt Day 14 (SPY +0.38%, IWM +0.66% PM); WTI Steadies Near $77.50 After Oil Crash; BofA Upgrades COHR (+2.7%) & MRVL (+1.9%) While BMY (-7.0%) & VNDA (-7.0%, FDA CRL) Sink Ahead of ORCL AMC",
+  "regime": {
+    "posture": "RED LIGHT — Defensive / Protect Cash (0%–20% Exposure; Tape Quality NO · 38/100 · NONE; 0/6 Major Indexes in Uptrend)",
+    "distributionStatus": "Rally Attempt Day 14 (SPY < $686.75 resets; FTD window open, requires +1.2% close on higher volume). O'Neil Tape WARNING (Def RS 58 vs Gro 55; Turkeys 65%; RS90+ Churn 53/232). Stage 4: 62% (1,822) vs Stage 2: 22% (642).",
+    "spy": {
+      "price": 707.95,
+      "chgPct": 0.38,
+      "cr": 36,
+      "distDays": 7,
+      "vs21d": "-3.1% below 21e",
+      "vs50d": "-5.8% below 50d",
+      "vs200d": "-4.1% below 200d"
+    },
+    "qqq": {
+      "price": 641.61,
+      "chgPct": 0.16,
+      "cr": 65,
+      "distDays": 6,
+      "vs21d": "-2.5% below 21e",
+      "vs50d": "-7.0% below 50d",
+      "vs200d": "-6.6% below 200d"
+    },
+    "iwm": {
+      "price": 265,
+      "chgPct": 0.66,
+      "cr": 23,
+      "distDays": 7,
+      "vs21d": "-3.1% below 21e",
+      "vs50d": "-4.3% below 50d",
+      "vs200d": "-6.0% below 200d"
+    },
+    "breadthSummary": "19 Leading | 5 Emerging | 21 Weakening | 12 Breaking Down across all 161 layers (No Health 146 layers: 12 Leading | 4 Emerging | 16 Weakening | 11 Breaking Down; 78 Surging Live). Adv/Dec 68% (2,264 vs 1,049), NH/NL 20% (20 vs 80), T2108 31.8%, >50MA 39%."
+  },
+  "macroTape": {
+    "vix": {
+      "value": 23.6,
+      "chgPct": 1.51,
+      "note": "Spot VIX 23.60 (+1.51%; TP 23.34) remains above 20 in defensive volatility territory"
+    },
+    "us10y": {
+      "value": 4.87,
+      "chgPct": -0.2,
+      "note": "10Y Treasury yield holds elevated at 4.87% (prev 4.88%-4.93%), capping rate-sensitive growth multiples"
+    },
+    "wti": {
+      "value": 77.91,
+      "chgPct": 0.92,
+      "note": "WTI steadied at $77.45-$77.91 after Fri's -5.75% plunge on Iran de-escalation hopes; keeps Energy/Tankers pressured and Airlines bid"
+    },
+    "dxy": {
+      "value": 105.25,
+      "chgPct": -0.39,
+      "note": "DXY 105.25 (-0.39%; UUP 30.17 -0.33%); BTC $46,862 (-1.51%), Gold $3,732 (-0.32%)"
+    }
+  },
+  "breakouts": [
+    {
+      "ticker": "UAL",
+      "types": [
+        "BO"
+      ],
+      "price": null,
+      "chgPct": 10.8,
+      "zvr": 2.5,
+      "thrust": 6.7,
+      "cr": 91,
+      "rs": 62,
+      "layer": "Transport / Airlines",
+      "note": "#1 thrust (+$11.04) on oil crash; stock RS 62 below 80 floor — skip"
+    },
+    {
+      "ticker": "LIFE",
+      "types": [
+        "BO"
+      ],
+      "price": 38.32,
+      "chgPct": 7.9,
+      "zvr": 4.9,
+      "thrust": 5.7,
+      "cr": 96,
+      "rs": 95,
+      "layer": "Financials / Insurance",
+      "note": "ThemePulse A+ 90 (+$2.81, 4.9x ZVR, CR 96%); weak Insurance layer & neg EPS"
+    },
+    {
+      "ticker": "PEPG",
+      "types": [
+        "BO"
+      ],
+      "price": null,
+      "chgPct": 8.7,
+      "zvr": 4.9,
+      "thrust": 4.8,
+      "cr": 88,
+      "rs": 97,
+      "layer": "Healthcare / Biotech",
+      "note": "4.9x ZVR biotech thrust; speculative volatility"
+    },
+    {
+      "ticker": "ALK",
+      "types": [
+        "BO"
+      ],
+      "price": null,
+      "chgPct": 11.5,
+      "zvr": 1.8,
+      "thrust": 4.3,
+      "cr": 67,
+      "rs": 31,
+      "layer": "Transport / Airlines",
+      "note": "Oil-crash spike (+$4.03) with weak RS 31 — avoid"
+    },
+    {
+      "ticker": "PVLA",
+      "types": [
+        "BO"
+      ],
+      "price": 163.35,
+      "chgPct": 6.3,
+      "zvr": 3.1,
+      "thrust": 3.9,
+      "cr": 94,
+      "rs": 92,
+      "layer": "Healthcare / Biotechnology",
+      "note": "Top-graded breakout (A+ 97, CR 94%, 3.1x ZVR); Feb 28 2027 PDUFA & 19.8% SI"
+    },
+    {
+      "ticker": "VSEC",
+      "types": [
+        "BO"
+      ],
+      "price": null,
+      "chgPct": 8.8,
+      "zvr": 2.1,
+      "thrust": 3.7,
+      "cr": 65,
+      "rs": 56,
+      "layer": "Defense / Prime Contractors",
+      "note": "+$14.70 (+8.8%, 2.1x ZVR); stock RS 56 below floor"
+    },
+    {
+      "ticker": "AVGO",
+      "types": [
+        "BO"
+      ],
+      "price": 350.8,
+      "chgPct": 8.7,
+      "zvr": 2.1,
+      "thrust": 3.5,
+      "cr": 90,
+      "rs": 54,
+      "layer": "AI Infra / AI Connectivity",
+      "note": "Post-ER breakout (+$28.14, CR 90%) on raised AI guidance; watch BofA COHR/MRVL sympathy"
+    },
+    {
+      "ticker": "BIDU",
+      "types": [
+        "BO"
+      ],
+      "price": null,
+      "chgPct": 6.9,
+      "zvr": 1.7,
+      "thrust": 3.4,
+      "cr": 68,
+      "rs": 7,
+      "layer": "Internet / Internet Content",
+      "note": "Oversold bounce (+$4.27) with RS 7 — skip"
+    },
+    {
+      "ticker": "ENOV",
+      "types": [
+        "BO"
+      ],
+      "price": 28.02,
+      "chgPct": 8.4,
+      "zvr": 1.8,
+      "thrust": 3.4,
+      "cr": 89,
+      "rs": 88,
+      "layer": "Industrials / Machinery",
+      "note": "ThemePulse A+ 90 (+$2.16, CR 89%, 1.8x ZVR) with 17.33% SI"
+    },
+    {
+      "ticker": "ALKS",
+      "types": [
+        "BO"
+      ],
+      "price": 53.45,
+      "chgPct": 5.6,
+      "zvr": 2.4,
+      "thrust": 3.3,
+      "cr": 74,
+      "rs": 94,
+      "layer": "Healthcare / Biotech",
+      "note": "ThemePulse A+ 95 (+$2.84, 2.4x ZVR) pressing $55.67 52W high with 10.2 DTC SI"
+    },
+    {
+      "ticker": "AAL",
+      "types": [
+        "BO"
+      ],
+      "price": null,
+      "chgPct": 9.3,
+      "zvr": 1.4,
+      "thrust": 3.2,
+      "cr": 81,
+      "rs": 36,
+      "layer": "Transport / Airlines",
+      "note": "Oil-crash airline bounce with RS 36 — avoid"
+    },
+    {
+      "ticker": "AFRM",
+      "types": [
+        "BO"
+      ],
+      "price": 67.74,
+      "chgPct": 7.3,
+      "zvr": 2.1,
+      "thrust": 3,
+      "cr": 80,
+      "rs": 51,
+      "layer": "Fintech / Payments",
+      "note": "+$4.53 (+7.3%, +2.37% PM to $67.74); stock RS 51 lags"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "SEZL",
+      "price": 153,
+      "chgPct": 0.99,
+      "zvr": 1.43,
+      "cr": 89,
+      "rs": 94,
+      "alerts": [
+        "#1 STRONGEST STOCK (A+ 89)",
+        "FLAGGED"
+      ],
+      "note": "Pressing $153.27 pivot in PM after Fri +9.90% surge; hold / trail stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "IPAR",
+      "price": null,
+      "chgPct": 2.06,
+      "zvr": 1.34,
+      "cr": 72,
+      "rs": 93,
+      "alerts": [
+        "2Q DECEL",
+        "FLAGGED"
+      ],
+      "note": "ThemePulse A 76 bounce; monitor 2Q DECEL flag"
+    },
+    {
+      "list": "PORT",
+      "ticker": "SG",
+      "price": null,
+      "chgPct": 2.14,
+      "zvr": 0.99,
+      "cr": 24,
+      "rs": 96,
+      "alerts": [
+        "FLAGGED"
+      ],
+      "note": "Green bounce alongside EAT"
+    },
+    {
+      "list": "PORT",
+      "ticker": "FLYW",
+      "price": null,
+      "chgPct": 1.3,
+      "zvr": 0.56,
+      "cr": 57,
+      "rs": 94,
+      "alerts": [
+        "FLAGGED"
+      ],
+      "note": "Modest stabilization on light volume"
+    },
+    {
+      "list": "PORT",
+      "ticker": "QQQ",
+      "price": 641.61,
+      "chgPct": 0.16,
+      "zvr": 1.24,
+      "cr": 65,
+      "rs": 45,
+      "alerts": [
+        "BELOW 10W VOL",
+        "RS 45 <70"
+      ],
+      "note": "Edging +0.16% PM; still needs +1.2% volume-confirmed FTD"
+    },
+    {
+      "list": "PORT",
+      "ticker": "RPD",
+      "price": null,
+      "chgPct": 0.97,
+      "zvr": 1.36,
+      "cr": 60,
+      "rs": 96,
+      "alerts": [
+        "LATE 4B+",
+        "FLAGGED"
+      ],
+      "note": "ThemePulse A 67; tighten trailing stop on late-stage flag"
+    },
+    {
+      "list": "PORT",
+      "ticker": "MGNI",
+      "price": null,
+      "chgPct": 0.68,
+      "zvr": 1.37,
+      "cr": 35,
+      "rs": 97,
+      "alerts": [
+        "2Q DECEL",
+        "FLAGGED"
+      ],
+      "note": "Tighten stop on 2Q DECEL alert"
+    },
+    {
+      "list": "PORT",
+      "ticker": "CROX",
+      "price": null,
+      "chgPct": 0.06,
+      "zvr": 0.84,
+      "cr": 4,
+      "rs": 93,
+      "alerts": [
+        "FLAGGED"
+      ],
+      "note": "Weak CR 4% close; watch support"
+    },
+    {
+      "list": "PORT",
+      "ticker": "PRCH",
+      "price": null,
+      "chgPct": -0.34,
+      "zvr": 1.88,
+      "cr": 38,
+      "rs": 98,
+      "alerts": [
+        "LATE 4B+",
+        "FLAGGED"
+      ],
+      "note": "Elevated volume with LATE 4B+ flag — tighten stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "GEN",
+      "price": null,
+      "chgPct": -1.6,
+      "zvr": 0.59,
+      "cr": 0,
+      "rs": 81,
+      "alerts": [
+        "CR 0%",
+        "FLAGGED"
+      ],
+      "note": "Closed at session lows (CR 0%) — enforce stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "BOX",
+      "price": null,
+      "chgPct": -2.26,
+      "zvr": 0.84,
+      "cr": 23,
+      "rs": 95,
+      "alerts": [
+        "ER",
+        "FLAGGED"
+      ],
+      "note": "Weak post-ER fade — honor stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "SN",
+      "price": null,
+      "chgPct": -2.27,
+      "zvr": 0.75,
+      "cr": 40,
+      "rs": 97,
+      "alerts": [
+        "2Q DECEL",
+        "FLAGGED"
+      ],
+      "note": "2Q DECEL caution — enforce hard stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "INTA",
+      "price": null,
+      "chgPct": -4.72,
+      "zvr": 1.34,
+      "cr": 2,
+      "rs": 84,
+      "alerts": [
+        "DOWN >=3%",
+        "CR 2%",
+        "FLAGGED"
+      ],
+      "note": "Confirmed heavy-vol breakdown — exit / honor stop"
+    },
+    {
+      "list": "FLG",
+      "ticker": "OKTA / AMPL / GME",
+      "price": 21.8,
+      "chgPct": -17.56,
+      "zvr": 5.5,
+      "cr": 2,
+      "rs": 34,
+      "alerts": [
+        "ER",
+        "LATE 4B+",
+        "2Q DECEL",
+        "BELOW 10W VOL"
+      ],
+      "note": "OKTA (-0.40%, ER/LATE 4B+), AMPL (-0.38%, 2Q DECEL/LATE 4B+), GME (-17.56%, 5.5x, RS 34 — avoid)"
+    }
+  ],
+  "layerUpdates": {
+    "summary": "19 Leading vs 12 Breaking Down (5 Emerging, 21 Weakening, 78 Surging Live across 161 layers) — Cyber (Platform+Endpoint 100, Threat Ops 99) and Healthcare (Oncology 99, GLP-1 98) lead while Security+Services (88), Travel+Leisure (89), and Staples (88) flipped Leading and Oil Majors/E&P/Memory Broke Down.",
+    "rows": [
+      {
+        "layer": "Platform + Endpoint / Threat Ops / Cloud Sec",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 100,
+        "delta1w": 0,
+        "todayPct": 0,
+        "thrust": 0,
+        "leaders": [
+          "LAES",
+          "S",
+          "OSPN",
+          "PANW",
+          "TENB",
+          "QLYS"
+        ],
+        "note": "Top Cyber layers (RS 100/99/96; Platform+Endpoint & Cloud Sec flagged exiting)"
+      },
+      {
+        "layer": "Oncology / GLP-1 Metabolic",
+        "theme": "Healthcare",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": 4,
+        "todayPct": 0,
+        "thrust": 0,
+        "leaders": [
+          "MRNA",
+          "REGN",
+          "TGTX",
+          "RVMD",
+          "LLY"
+        ],
+        "note": "Top Healthcare leaders (RS 99/98)"
+      },
+      {
+        "layer": "Defense Cyber",
+        "theme": "Cyber",
+        "status": "Emerging",
+        "rank": 94,
+        "delta1w": 30,
+        "todayPct": 0,
+        "thrust": 0,
+        "leaders": [
+          "BAH",
+          "SAIC",
+          "CACI",
+          "PSN"
+        ],
+        "note": "Confirmed Emerging (+30 1W RS surge)"
+      },
+      {
+        "layer": "Travel + Leisure",
+        "theme": "Consumer",
+        "status": "Leading",
+        "rank": 89,
+        "delta1w": 8,
+        "todayPct": 0,
+        "thrust": 0,
+        "leaders": [
+          "MMYT",
+          "CALY",
+          "ABNB"
+        ],
+        "note": "New Leader flip (81->89) boosted by crude drop"
+      },
+      {
+        "layer": "Security + Services",
+        "theme": "Industrials",
+        "status": "Leading",
+        "rank": 88,
+        "delta1w": 9,
+        "todayPct": 0,
+        "thrust": 0,
+        "leaders": [
+          "GEO",
+          "ADT",
+          "MG",
+          "ALLE"
+        ],
+        "note": "New Leader flip (85->88) & Emerging 5 member"
+      },
+      {
+        "layer": "Genomics / Gene Editing",
+        "theme": "Healthcare",
+        "status": "Emerging",
+        "rank": 79,
+        "delta1w": 29,
+        "todayPct": 0,
+        "thrust": 0,
+        "leaders": [
+          "RGEN",
+          "SDGR",
+          "BEAM",
+          "VRTX"
+        ],
+        "note": "Emerging (+29 1W RS jump)"
+      },
+      {
+        "layer": "Aerospace Aftermarket",
+        "theme": "Defense",
+        "status": "Emerging",
+        "rank": 77,
+        "delta1w": 16,
+        "todayPct": 0,
+        "thrust": 0,
+        "leaders": [
+          "HEI",
+          "WWD",
+          "LOAR",
+          "HWM"
+        ],
+        "note": "Emerging (+16 1W); HEI reports Tue Dec 15 AMC"
+      },
+      {
+        "layer": "Oil Majors / E&P International / Memory + Storage",
+        "theme": "Energy / Tech",
+        "status": "Breaking Down",
+        "rank": 54,
+        "delta1w": -23,
+        "todayPct": 0,
+        "thrust": 0,
+        "leaders": [
+          "XOM",
+          "CVX",
+          "MU"
+        ],
+        "note": "Broke Down (Oil Majors 77->54, E&P 76->56, Memory 61->54)"
+      }
+    ]
+  },
+  "focusSetups": [
+    {
+      "ticker": "SEZL",
+      "company": "Sezzle Inc",
+      "theme": "Fintech",
+      "layer": "Payments",
+      "grade": "A",
+      "rs": 94,
+      "eps": 88,
+      "price": 153,
+      "prevClose": 151.5,
+      "baseStage": "Stage 2 Breakout (#1 Strongest Stock A+ 89; pressing $153.27 pivot in PM)",
+      "groupConfirmation": "Solo Leader vs Weakening Payments",
+      "liquidity": "$82M avg daily $ vol; SI 25.36% float / 8.75 DTC",
+      "pivot": 153.27,
+      "buyZoneMax": 160.93,
+      "support": "$137.00 / 21d",
+      "stop": 140.9,
+      "tightStop": 144,
+      "adrPct": 6.2,
+      "rvol": 1.43,
+      "cr": 89,
+      "catalyst": "Trading $153.00 (+0.99% PM) after Fri +9.90% surge with 25.36% SI; Watchlist-Only under RED LIGHT.",
+      "url": "https://fintel.io/ss/us/sezl"
+    },
+    {
+      "ticker": "CHEF",
+      "company": "Chefs' Warehouse Inc",
+      "theme": "Consumer",
+      "layer": "Food Distribution",
+      "grade": "A",
+      "rs": 90,
+      "eps": 82,
+      "price": 109.22,
+      "prevClose": 105.83,
+      "baseStage": "Early Stage 2 (#1 ThemePulse 50 A+ 82; 7.8% off $118.51 high)",
+      "groupConfirmation": "Confirmed Staples/Food rotation",
+      "liquidity": "$86M/d; SI 3.91 DTC",
+      "pivot": 110.74,
+      "buyZoneMax": 116.28,
+      "support": "$103.66 / 21d",
+      "stop": 101.57,
+      "tightStop": 103.66,
+      "adrPct": 3.4,
+      "rvol": 2.2,
+      "cr": 79,
+      "catalyst": "QTR EPS +58%, SLS +13%; coiled 1.4% below $110.74 pivot on 2.2x ZVR.",
+      "url": "https://www.macroaxis.com/invest/ratio/CHEF/Short-Ratio-TTM"
+    },
+    {
+      "ticker": "EAT",
+      "company": "Brinker International Inc",
+      "theme": "Consumer",
+      "layer": "Restaurants + QSR",
+      "grade": "A",
+      "rs": 91,
+      "eps": 73,
+      "price": 214.76,
+      "prevClose": 206.26,
+      "baseStage": "Stage 2 Follow-Through (#2 Liquid Leader A+ 84)",
+      "groupConfirmation": "Confirmed w/ SG (+2.14%)",
+      "liquidity": "$248M/d; SI 12.65% / 6.68 DTC",
+      "pivot": 216.16,
+      "buyZoneMax": 226.97,
+      "support": "$206.38 prior pivot",
+      "stop": 199.73,
+      "tightStop": 206.38,
+      "adrPct": 3.5,
+      "rvol": 1.3,
+      "cr": 86,
+      "catalyst": "Liquid restaurant leader holding breakout above $206.95; Watchlist-Only until FTD.",
+      "url": "https://fintel.io/ss/us/eat"
+    },
+    {
+      "ticker": "FIGS",
+      "company": "Figs Inc",
+      "theme": "Consumer",
+      "layer": "Luxury + Apparel",
+      "grade": "A-",
+      "rs": 96,
+      "eps": 96,
+      "price": 22.05,
+      "prevClose": 22,
+      "baseStage": "Stage 2 Tight Base (#5 TP50 A 70; 9.3% off $24.26 high)",
+      "groupConfirmation": "Solo Leader in Apparel",
+      "liquidity": "$79M/d; SI 13.50% / 7.43 DTC",
+      "pivot": 22.16,
+      "buyZoneMax": 23.27,
+      "support": "$21.31 / 21d",
+      "stop": 20.46,
+      "tightStop": 21.31,
+      "adrPct": 4.1,
+      "rvol": 1.2,
+      "cr": 81,
+      "catalyst": "Dual RS 96 / EPS 96 (QTR +325%, SLS +29%); PM $22.05 (+0.23%) right under $22.16 trigger.",
+      "url": "https://fintel.io/ss/us/figs"
+    },
+    {
+      "ticker": "PVLA",
+      "company": "Palvella Therapeutics Inc",
+      "theme": "Healthcare",
+      "layer": "Biotechnology",
+      "grade": "A-",
+      "rs": 92,
+      "eps": 0,
+      "price": 163.35,
+      "prevClose": 153.73,
+      "baseStage": "Stage 2 Volume Breakout (TP A+ 97; 9.2% off $179.95 high)",
+      "groupConfirmation": "Confirmed Biotech (ALKS, RYTM)",
+      "liquidity": "$42M avg daily $ vol (256.5K shs); SI 19.80% / 7.3 DTC",
+      "pivot": 166.6,
+      "buyZoneMax": 174.93,
+      "support": "$154.42 / 21d",
+      "stop": 151.92,
+      "tightStop": 155,
+      "adrPct": 5.5,
+      "rvol": 3.1,
+      "cr": 94,
+      "catalyst": "3.1x ZVR / CR 94% breakout following Dec 10 QTORIN rapamycin webcast; Feb 28 2027 FDA PDUFA.",
+      "url": "https://www.marketbeat.com/stocks/NASDAQ/PVLA/short-interest/"
+    },
+    {
+      "ticker": "ALKS",
+      "company": "Alkermes Plc",
+      "theme": "Healthcare",
+      "layer": "Biotech",
+      "grade": "A-",
+      "rs": 94,
+      "eps": 0,
+      "price": 53.45,
+      "prevClose": 50.61,
+      "baseStage": "Stage 2 Breakout (TP A+ 95; 4.0% off $55.67 high)",
+      "groupConfirmation": "Confirmed Biotech",
+      "liquidity": "$82M avg daily $ vol (1.53M shs); SI 11.68% / 10.2 DTC",
+      "pivot": 54.25,
+      "buyZoneMax": 56.96,
+      "support": "$51.03 / 21d",
+      "stop": 49.7,
+      "tightStop": 51.03,
+      "adrPct": 3.8,
+      "rvol": 2.4,
+      "cr": 74,
+      "catalyst": "2.4x ZVR push toward $55.67 52W high backed by 10.2 DTC short-squeeze fuel.",
+      "url": "https://www.marketbeat.com/stocks/NASDAQ/ALKS/short-interest/"
+    },
+    {
+      "ticker": "ENOV",
+      "company": "Enovis Corp",
+      "theme": "Industrials",
+      "layer": "Machinery",
+      "grade": "B+",
+      "rs": 88,
+      "eps": 0,
+      "price": 28.02,
+      "prevClose": 25.86,
+      "baseStage": "Stage 2 Base Breakout (TP A+ 90; 11.5% off $31.67 high)",
+      "groupConfirmation": "Solo Machinery breakout",
+      "liquidity": "$35M avg daily $ vol (1.25M shs); SI 17.33% / 4.3 DTC",
+      "pivot": 28.28,
+      "buyZoneMax": 29.69,
+      "support": "$26.16 / 21d",
+      "stop": 26.06,
+      "tightStop": 26.16,
+      "adrPct": 4.2,
+      "rvol": 1.8,
+      "cr": 89,
+      "catalyst": "1.8x ZVR / CR 89% thrust with 17.33% SI; capped at B+ due to neg TTM EPS (-$9.22).",
+      "url": "https://www.marketbeat.com/stocks/NYSE/ENOV/short-interest/"
+    }
+  ],
+  "extendedMovers": [
+    {
+      "ticker": "ORKA",
+      "session": "Premarket",
+      "regClose": 94.07,
+      "ahPrice": 105,
+      "ahChgPct": 11.62,
+      "catalyst": "1-yr Phase 2a plaque psoriasis data for ORKA-001; Phase 3 starts Q1 2027",
+      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-14-2026"
+    },
+    {
+      "ticker": "LEGN",
+      "session": "Premarket",
+      "regClose": 16.79,
+      "ahPrice": 18.33,
+      "ahChgPct": 9.17,
+      "catalyst": "ASH 2026 in vivo CAR-T LB2501 lymphoma data",
+      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-14-2026"
+    },
+    {
+      "ticker": "BHF",
+      "session": "Premarket",
+      "regClose": 26.84,
+      "ahPrice": 28.78,
+      "ahChgPct": 7.24,
+      "catalyst": "Pursuing sale of company; CFO stepping down",
+      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-14-2026"
+    },
+    {
+      "ticker": "RBLX",
+      "session": "Premarket",
+      "regClose": 71.58,
+      "ahPrice": 73.82,
+      "ahChgPct": 3.13,
+      "catalyst": "705K PM volume (up +5.33% earlier on ThemePulse PM tab)",
+      "url": "https://themepulse.vercel.app/?view=brief"
+    },
+    {
+      "ticker": "COHR",
+      "session": "Premarket",
+      "regClose": 255.74,
+      "ahPrice": 262.75,
+      "ahChgPct": 2.74,
+      "catalyst": "Upgraded to Buy from Neutral by BofA Securities ($325 PT) on AI optical networking",
+      "url": "https://www.investing.com/news/analyst-ratings/bofa-securities-upgrades-coherent-stock-rating-on-ai-networking-demand-93CH-5085014"
+    },
+    {
+      "ticker": "RYTM",
+      "session": "Premarket",
+      "regClose": 125.67,
+      "ahPrice": 128.5,
+      "ahChgPct": 2.25,
+      "catalyst": "#1 ThemePulse Liquid Leader (A+ 86) gapping above $125.77 52W high",
+      "url": "https://themepulse.vercel.app/?view=brief"
+    },
+    {
+      "ticker": "ORCL",
+      "session": "Premarket",
+      "regClose": 97.18,
+      "ahPrice": 99.11,
+      "ahChgPct": 1.99,
+      "catalyst": "1.47M PM vol ahead of tonight's Q2 FY27 earnings AMC (+/-15% implied move)",
+      "url": "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-14-2026"
+    },
+    {
+      "ticker": "MRVL",
+      "session": "Premarket",
+      "regClose": 148.86,
+      "ahPrice": 151.68,
+      "ahChgPct": 1.89,
+      "catalyst": "Upgraded to Buy from Neutral by BofA Securities ($200 PT) on AI infrastructure",
+      "url": "https://www.investing.com/news/analyst-ratings/marvell-stock-rating-upgraded-to-buy-by-bofa-on-ai-infrastructure-growth-93CH-5085016"
+    },
+    {
+      "ticker": "BMY",
+      "session": "Premarket",
+      "regClose": 59.9,
+      "ahPrice": 55.7,
+      "ahChgPct": -7.01,
+      "catalyst": "Phase 3 LIBREXIA Stroke trial of milvexian (with J&J) missed primary endpoint",
+      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-14-2026"
+    },
+    {
+      "ticker": "VNDA",
+      "session": "Premarket",
+      "regClose": 5.82,
+      "ahPrice": 5.41,
+      "ahChgPct": -6.96,
+      "catalyst": "Received FDA Complete Response Letter (CRL) for Quimilza citing 3rd-party manufacturing issues",
+      "url": "https://www.prnewswire.com/news-releases/vanda-pharmaceuticals-receives-fda-complete-response-letter-for-quimilza-citing-third-party-manufacturing-issues-302964913.html"
+    },
+    {
+      "ticker": "FRO",
+      "session": "Premarket",
+      "regClose": 44.74,
+      "ahPrice": 43.94,
+      "ahChgPct": -1.79,
+      "catalyst": "Continuing Tankers slide after WTI crude plunge",
+      "url": "https://themepulse.vercel.app/?view=brief"
+    }
+  ],
+  "breakdowns": [
+    {
+      "ticker": "BMY",
+      "price": 55.7,
+      "chgPct": -7.01,
+      "catalyst": "Premarket Phase 3 LIBREXIA Stroke trial miss (1.54M PM vol)"
+    },
+    {
+      "ticker": "VNDA",
+      "price": 5.41,
+      "chgPct": -6.96,
+      "catalyst": "FDA Complete Response Letter (CRL) for Quimilza"
+    },
+    {
+      "ticker": "GME",
+      "price": 21.8,
+      "chgPct": -17.56,
+      "catalyst": "5.5x ZVR breakdown on BTC sale & 600M-share ATM (RS 34)"
+    },
+    {
+      "ticker": "VKTX",
+      "price": null,
+      "chgPct": -5.55,
+      "catalyst": "Leader Damage Watch (1.6x ZVR)"
+    },
+    {
+      "ticker": "XNCR / ATEX / MBX",
+      "price": null,
+      "chgPct": -5.08,
+      "catalyst": "Leader Damage Watch (XNCR -5.08%, ATEX -5.05% 2.4x, MBX -4.87% 2.2x)"
+    },
+    {
+      "ticker": "INTA",
+      "price": null,
+      "chgPct": -4.72,
+      "catalyst": "PORT breakdown (1.34x ZVR, CR 2%)"
+    },
+    {
+      "ticker": "TGTX / IBTA / KYMR / SMMT",
+      "price": null,
+      "chgPct": -4.18,
+      "catalyst": "Leader Damage Watch (KYMR -3.84% on heavy 7.3x ZVR)"
+    }
+  ],
+  "radar": [
+    {
+      "date": "2026-12-14",
+      "event": "Oracle (ORCL) Q2 FY27 Earnings (AMC)",
+      "impact": "High — +/-15% options-implied move; AI cloud capex test",
+      "url": "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-14-2026"
+    },
+    {
+      "date": "2026-12-15",
+      "event": "U.S. Nov PPI (8:30 AM ET), Fed Vice Chair Bowman Testimony & HEICO (HEI) AMC",
+      "impact": "High — inflation check + Emerging Aerospace Aftermarket test",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "date": "2026-12-16",
+      "event": "U.S. Nov Retail Sales (8:30 AM ET) & Lennar (LEN) AMC",
+      "impact": "High — consumer & housing check",
+      "url": "https://www.earningswhispers.com/calweek/20261214"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "Micron (MU) Q1 FY27 & Nike (NKE) AMC; ACN BMO; ECB & BoE Rate Decisions",
+      "impact": "High — MU +/-13.97% implied move + global central bank risk",
+      "url": "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-14-2026"
+    },
+    {
+      "date": "2026-12-18",
+      "event": "Bank of Japan (BoJ) Rate Decision & Quadruple Witching",
+      "impact": "High — yen/rate volatility + quarterly options expiration",
+      "url": "https://admiralmarkets.com/education/articles/general-trading/market-calendar-2026"
+    }
+  ],
+  "skipTraps": [
+    {
+      "ticker": "VNDA / BMY",
+      "reason": "Active FDA CRL (VNDA -7.0% PM) and Phase 3 stroke trial miss (BMY -7.0% PM)"
+    },
+    {
+      "ticker": "BHF",
+      "reason": "M&A company-sale process headline spike (+7.2% PM)"
+    },
+    {
+      "ticker": "Airlines (UAL / ALK / AAL)",
+      "reason": "Low-RS (31-62) single-event oil-crash spikes — avoid chasing"
+    },
+    {
+      "ticker": "ORCL / HEI / MU",
+      "reason": "Binary earnings within 5 trading days (ORCL tonight +/-15%; MU Thu +/-13.97%)"
+    },
+    {
+      "ticker": "FRO / Oil Majors",
+      "reason": "Breaking Down layers following -5.75% WTI crude crash (FRO -1.79% PM)"
+    }
+  ],
+  "watchlist1Line": "SEZL,CHEF,EAT,FIGS,PVLA,ALKS,ENOV,RYTM,LIFE,COHR,MRVL,AVGO,RBLX,GRDN,QNST,LFST,ORCL,MU,BMY,VNDA"
+}
