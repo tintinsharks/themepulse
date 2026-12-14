@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-14-intraday-0925.json",
+  "latest": "brief-2026-12-14-intraday-1035.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-14-intraday-1035",
+      "date": "2026-12-14",
+      "session": "intraday",
+      "label": "Intraday Scan #4 (10:35 AM PT / 1:35 PM ET)",
+      "file": "brief-2026-12-14-intraday-1035.json",
+      "regime": "Market Update"
+    },
     {
       "id": "brief-2026-12-14-intraday-0925",
       "date": "2026-12-14",
@@ -712,14 +720,6 @@
       "label": "Postmarket Brief — Thu, Nov 26, 2026 (Thanksgiving Holiday Wrap & Black Friday Prep)",
       "file": "brief-2026-11-26-pm.json",
       "regime": "Transition / Split-Tape Improvement — 40%–55% Net Long Exposure (U.S. Markets Closed Today for Thanksgiving; Reopens Tomorrow Fri Nov 27 for 9:30 AM–1:00 PM ET Black Friday Session)"
-    },
-    {
-      "id": "brief-2026-11-25-pm",
-      "date": "2026-11-25",
-      "session": "pm",
-      "label": "Postmarket Brief — Wed, Nov 25, 2026 (Closing Bell & After-Hours)",
-      "file": "brief-2026-11-25-pm.json",
-      "regime": "Transition / Split-Tape Improvement — 40%–55% Net Long Exposure (Selective Pilot & Pyramid Mode)"
     }
   ]
 }
