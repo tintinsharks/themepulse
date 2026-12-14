@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-14-1341.json",
+  "latest": "zanger-2026-12-14-1821.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-14-1821",
+      "file": "zanger-2026-12-14-1821.json",
+      "date": "2026-12-14",
+      "et": "2026-12-14 18:21 ET",
+      "phase": "midday",
+      "label": "2026-12-14 18:21 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: RPD, BJRI, RGR · 6 BO (2 NEW) · ⚠️ 8 DMG | SPY -1.1% QQQ -1.4% — 18:21 ET",
+      "breakoutCount": 6,
+      "moverCount": 7,
+      "decision": "NO",
+      "score": 23
+    },
     {
       "id": "zanger-2026-12-14-1341",
       "file": "zanger-2026-12-14-1341.json",
@@ -193,19 +206,6 @@
       "subject": "🎯 Best Setups: GCT, SAIL, DLTR · 39 BO (8 NEW) · ⚠️ 8 DMG | SPY +0.7% QQQ +1.5% — 12:36 ET",
       "breakoutCount": 39,
       "moverCount": 41,
-      "decision": "NO",
-      "score": 46
-    },
-    {
-      "id": "zanger-2026-12-11-1121",
-      "file": "zanger-2026-12-11-1121.json",
-      "date": "2026-12-11",
-      "et": "2026-12-11 11:21 ET",
-      "phase": "midday",
-      "label": "2026-12-11 11:21 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: GCT, SAIL, DLTR · 43 BO (20 NEW) · ⚠️ 8 DMG | SPY +0.8% QQQ +1.5% — 11:21 ET",
-      "breakoutCount": 43,
-      "moverCount": 49,
       "decision": "NO",
       "score": 46
     }
