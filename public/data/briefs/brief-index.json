@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-14-intraday-0830.json",
+  "latest": "brief-2026-12-14-intraday-0925.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-14-intraday-0925",
+      "date": "2026-12-14",
+      "session": "intraday",
+      "label": "Intraday Scan #3 (9:20 AM PT / 12:20 PM ET)",
+      "file": "brief-2026-12-14-intraday-0925.json",
+      "regime": "Market Update"
+    },
     {
       "id": "brief-2026-12-14-intraday-0830",
       "date": "2026-12-14",
@@ -712,14 +720,6 @@
       "label": "Postmarket Brief — Wed, Nov 25, 2026 (Closing Bell & After-Hours)",
       "file": "brief-2026-11-25-pm.json",
       "regime": "Transition / Split-Tape Improvement — 40%–55% Net Long Exposure (Selective Pilot & Pyramid Mode)"
-    },
-    {
-      "id": "brief-2026-11-25-intraday-1325",
-      "date": "2026-11-25",
-      "session": "intraday",
-      "label": "Intraday Scan #7 — 13:25 PT (4:25 ET Closing Bell Wrap)",
-      "file": "brief-2026-11-25-intraday-1325.json",
-      "regime": "Uptrend Under Pressure — High-CR Shakeout-and-Reclaim Close (35%-50% Exposure)"
     }
   ]
 }
