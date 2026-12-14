@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-14-0921.json",
+  "latest": "zanger-2026-12-14-1136.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-14-1136",
+      "file": "zanger-2026-12-14-1136.json",
+      "date": "2026-12-14",
+      "et": "2026-12-14 11:36 ET",
+      "phase": "midday",
+      "label": "2026-12-14 11:36 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: TENB, QLYS, APPN · 14 BO (12 NEW) · ⚠️ 8 DMG | SPY +0.1% QQQ +0.3% — 11:36 ET",
+      "breakoutCount": 14,
+      "moverCount": 16,
+      "decision": "NO",
+      "score": 39
+    },
     {
       "id": "zanger-2026-12-14-0921",
       "file": "zanger-2026-12-14-0921.json",
@@ -195,19 +208,6 @@
       "moverCount": 12,
       "decision": "NO",
       "score": 38
-    },
-    {
-      "id": "zanger-2026-12-11-0247",
-      "file": "zanger-2026-12-11-0247.json",
-      "date": "2026-12-11",
-      "et": "2026-12-11 02:47 ET",
-      "phase": "midday",
-      "label": "2026-12-11 02:47 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: ANF, GDYN · 9 BO · ⚠️ 8 DMG | SPY -2.9% QQQ -3.2% — 02:47 ET",
-      "breakoutCount": 9,
-      "moverCount": 9,
-      "decision": "NO",
-      "score": 11
     }
   ]
 }
