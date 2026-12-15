@@ -21,6 +21,7 @@ import { runZangerScan, isUsMarketHoliday } from "./zanger-scan.mjs";
 import { computeDruckenmillerRoc2 } from "../src/lead/math.js";
 import { buildTier1ConfluenceSetups } from "../src/lead/gotoAnalysis.js";
 import { analyze30mPivot } from "../src/lead/pivot30mMath.js";
+import { evaluateExecutionFlags, partitionSurgingLayers } from "../src/lead/executionGuardrails.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -128,53 +129,6 @@ function loadDashboardMeta() {
   }
 }
 
-/**
- * Deterministic squat / chase risk auditor (internalized from Dec 11 SG post-mortem):
- * Flags light-volume pops, extended thin bases, negative-margin turnaround beta, and chasing without vol.
- */
-function evaluateExecutionFlags(row, meta = {}) {
-  const flags = [];
-  const chg = typeof row.chg === "number" ? row.chg : null;
-  const zvr = typeof row.zvr === "number" ? row.zvr : null;
-  const cr = typeof row.cr === "number" ? row.cr : null;
-  const run90 = typeof meta.price_pct_90d === "number" ? meta.price_pct_90d : null;
-  const baseWks = typeof meta.base_weeks === "number" ? meta.base_weeks : null;
-  const consolValid = Boolean(meta.consol_valid);
-  const negMargin = typeof meta.profit_margin === "number" && meta.profit_margin < 0;
-
-  if (chg != null && chg >= 2.5 && (zvr == null || zvr < 1.2)) {
-    flags.push("⚠️ THIN VOL");
-  }
-  if (chg != null && chg >= 4.0 && (zvr == null || zvr < 1.5)) {
-    flags.push("⚠️ CHASE");
-  }
-  if (cr != null && cr < 65) {
-    flags.push(`⚠️ WEAK CR (${cr}%)`);
-  }
-  if (run90 != null && run90 >= 90 && (baseWks == null || baseWks < 3) && !consolValid) {
-    flags.push("⚠️ EXT/THIN BASE");
-  }
-  if (negMargin) {
-    flags.push("⚠️ UNPROFITABLE");
-  }
-  if (typeof meta.dvol_wow_chg === "number" && meta.dvol_wow_chg <= -25) {
-    flags.push("⚠️ VOL DRY");
-  }
-
-  const volConfirmed = zvr != null && zvr >= 1.3 && (cr == null || cr >= 75) && !flags.includes("⚠️ THIN VOL");
-  return {
-    flags,
-    volConfirmed,
-    label: volConfirmed && flags.length === 0
-      ? "✅ VOL OK"
-      : volConfirmed
-        ? `✅ VOL · ${flags.join(" ")}`
-        : flags.length
-          ? flags.join(" ")
-          : (cr != null && cr < 75 ? `⏳ CR ${cr}%` : "⏳ WAIT VOL"),
-  };
-}
-
 function buildMarkdown({ pt, phase, res, orhSet }) {
   const lines = [];
   const dashMeta = loadDashboardMeta();
@@ -241,6 +195,7 @@ function buildMarkdown({ pt, phase, res, orhSet }) {
   lines.push("");
 
   // 1b. 🎯 Tier-1 Best Setups (5-Point Multi-Screen Confluence)
+  const scoredByTicker = Object.fromEntries((res.allScored || []).map((r) => [r.ticker, r]));
   const stockMapFromRes = Object.fromEntries((res.allScored || []).map((r) => [r.ticker, { close: r.price, rs_rank: r.rs, eps_rating: r.eps, off_52w_high: r.off52, adr20: r.adr }]));
   const bestSetups = buildTier1ConfluenceSetups({
     goToAnalysis: res.goToAnalysis,
@@ -261,11 +216,16 @@ function buildMarkdown({ pt, phase, res, orhSet }) {
       lines.push("|:-----:|--------|-------|---------|----------:|-----:|------:|----:|---:|-----------------|-----------------|-----|");
       for (const p of bestSetups.tier1) {
         const rocStr = p.roc2 != null ? `${fmtSigned(p.roc2, 0)}${p.roc2Mark}` : "—";
-        const exec = evaluateExecutionFlags(p, dashMeta[p.ticker] || {});
+        const scoredRow = scoredByTicker[p.ticker] || {};
+        const exec = evaluateExecutionFlags(
+          { ...p, fromOpen: p.fromOpen ?? scoredRow.fromOpen },
+          dashMeta[p.ticker] || {}
+        );
         if (exec.volConfirmed) volConfirmedTickers.push(p.ticker);
         else {
           const crNote = p.cr != null && p.cr < 75 ? `, CR ${p.cr}%` : "";
-          thinVolTickers.push(`${p.ticker} (${fmtNum(p.zvr, 1, "×")}${crNote})`);
+          const gapNote = exec.flags.some((f) => f.code === "GAP_FADE") ? ", GAP FADE" : "";
+          thinVolTickers.push(`${p.ticker} (${fmtNum(p.zvr, 1, "×")}${crNote}${gapNote})`);
         }
         lines.push(
           `| **${p.confluenceScore}/5** | **${p.ticker}** | ${p.grade || ""} ${p.aPlusScore ?? ""} | ${(p.screens || []).join("+")} | ${p.price != null ? `$${p.price.toFixed(2)}` : "—"} / ${p.stopPx != null ? `$${p.stopPx.toFixed(2)}` : "—"} | ${fmtPct(p.chg)} | ${fmtPct(p.vsSpy)} | ${fmtNum(p.zvr, 1, "×")} | ${p.cr != null ? `${p.cr}%` : "—"} | ${p.rs ?? "—"} / ${p.layerRs ?? "—"} / ${rocStr} | ${exec.label} | ${(p.confluenceTags || []).join(" · ")} |`
@@ -273,7 +233,7 @@ function buildMarkdown({ pt, phase, res, orhSet }) {
       }
       lines.push(`- **✅ Volume-Confirmed (\`ZVR ≥ 1.3×\`, \`CR ≥ 75%\`)**: ${volConfirmedTickers.length ? volConfirmedTickers.map((t) => `**${t}**`).join(", ") : "_None right now — wait for volume or Power Hour_"}`);
       if (thinVolTickers.length) {
-        lines.push(`- **⚠️ Unconfirmed / Squat Risk (\`ZVR < 1.3×\` or \`CR < 75%\`)**: ${thinVolTickers.join(", ")} — *do not chase morning pops without institutional volume*`);
+        lines.push(`- **⚠️ Unconfirmed / Squat Risk (\`ZVR < 1.3×\`, \`CR < 75%\`, or \`GAP FADE\`)**: ${thinVolTickers.join(", ")} — *do not chase morning pops without institutional volume*`);
       }
     }
     if (bestSetups.coiledWatch.length) {
@@ -285,23 +245,35 @@ function buildMarkdown({ pt, phase, res, orhSet }) {
     lines.push("");
   }
 
-  // 2. 🔥 Surging Live Layers
+  // 2. 🔥 Surging Live Layers (True Leadership vs. Downtrend Relief Bounces)
   const surgingAll = res.liveLayerHeat?.surging || [];
-  const surgingExHealth = surgingAll.filter((r) => !isHealthLayer(r)).slice(0, 8);
+  const surgingNonHealth = surgingAll.filter((r) => !isHealthLayer(r));
+  const { leadership: surgingLeadersAll, reliefBounces: surgingReliefAll } = partitionSurgingLayers(surgingNonHealth);
+  const surgingLeaders = surgingLeadersAll.slice(0, 8);
+  const surgingRelief = surgingReliefAll.slice(0, 6);
   const surgingHealth = surgingAll.filter((r) => isHealthLayer(r)).slice(0, 4);
 
-  lines.push(`## 2. 🔥 Surging Live Layers (${surgingAll.length} surging now)`);
-  if (surgingExHealth.length) {
+  lines.push(`## 2. 🔥 Surging Live Layers (${surgingAll.length} surging · ${surgingLeadersAll.length} Leadership · ${surgingReliefAll.length} Relief Bounce)`);
+  if (surgingLeaders.length) {
+    lines.push("### 🔥 True Leadership Surging (`Lyr RS ≥ 50` or `ROC² ≥ +5`)");
     lines.push("| Theme · Layer | Med% | vsSPY | Breadth | Vol× | BO | Lyr RS | ROC² | Top Live Movers |");
     lines.push("|---------------|-----:|------:|--------:|-----:|---:|-------:|-----:|-----------------|");
-    for (const r of surgingExHealth) {
+    for (const r of surgingLeaders) {
       const movers = r.topMovers.map((m) => `${m.t} ${fmtPct(m.chg)}${m.zvr ? ` (${m.zvr.toFixed(1)}×)` : ""}`).join(", ");
       lines.push(
         `| **${r.theme} · ${r.name}** | ${fmtPct(r.medChg)} | ${fmtPct(r.vsSpy)} | ${r.green}/${r.n} (${r.pctGreen}%) | ${fmtNum(r.avgZvr, 1, "×")} | ${r.breakouts || "—"} | ${r.now ?? "—"} | ${r.roc2 != null ? fmtSigned(r.roc2, 0) : "—"} | ${movers || "—"} |`
       );
     }
   } else {
-    lines.push("_No non-Healthcare layers broadly surging right now._");
+    lines.push("_No true leadership layers (`Lyr RS ≥ 50` or `ROC² ≥ +5`) broadly surging right now._");
+  }
+  if (surgingRelief.length) {
+    lines.push("");
+    lines.push(
+      `- **↩️ Downtrend Relief Bounces (\`Lyr RS < 50\` & \`ROC² < +5\` — Caution, Not Leadership)**: ${surgingRelief
+        .map((r) => `**${r.theme} · ${r.name}** ${fmtPct(r.medChg)} (Lyr RS ${r.now ?? "—"}, ROC² ${r.roc2 != null ? fmtSigned(r.roc2, 0) : "—"}, ${r.green}/${r.n}, ${fmtNum(r.avgZvr, 1, "×")})`)
+        .join(" · ")}`
+    );
   }
   if (surgingHealth.length) {
     lines.push("");

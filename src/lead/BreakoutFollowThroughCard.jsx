@@ -321,6 +321,122 @@ export default function BreakoutFollowThroughCard({
             </div>
           </div>
 
+          {/* Regime & Entry-Window Follow-Through Split */}
+          {(result.byRegime || result.byWindow) && (
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+                gap: 8,
+                marginBottom: 10,
+              }}
+            >
+              {/* By Market Gate Regime */}
+              <div
+                style={{
+                  padding: "7px 10px",
+                  background: A.bg,
+                  border: `1px solid ${A.border}`,
+                  borderRadius: 6,
+                }}
+              >
+                <div style={{ fontSize: 9, fontWeight: 700, color: A.textMuted, letterSpacing: 0.4, fontFamily: "monospace", marginBottom: 5 }}>
+                  BY MARKET GATE REGIME (HOLD / SQUAT)
+                </div>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 6, fontFamily: "monospace" }}>
+                  {[
+                    ["NO", "🔴 RED <55", A.red],
+                    ["CAUTION", "🟡 CAUT", amber],
+                    ["YES", "🟢 GRN 70+", A.green],
+                  ].map(([rk, rLabel, rColor]) => {
+                    const b = result.byRegime?.[rk];
+                    const has = (b?.total ?? 0) > 0;
+                    return (
+                      <div
+                        key={rk}
+                        title={
+                          has
+                            ? `${rLabel}: ${b.held} held, ${b.mixed} mixed, ${b.squatted} squatted across ${b.days} day${b.days === 1 ? "" : "s"}`
+                            : `${rLabel}: no breakouts tracked in this regime yet`
+                        }
+                        style={{
+                          padding: "4px 6px",
+                          borderRadius: 5,
+                          background: has ? `${rColor}12` : "transparent",
+                          border: `1px solid ${has ? `${rColor}44` : A.border}`,
+                        }}
+                      >
+                        <div style={{ fontSize: 8.5, fontWeight: 700, color: rColor }}>{rLabel}</div>
+                        <div style={{ fontSize: 12, fontWeight: 800, color: has ? A.text : A.textMuted, marginTop: 1 }}>
+                          {has ? `${b.holdRate}%` : "—"}
+                        </div>
+                        <div style={{ fontSize: 8.5, color: A.textDim }}>
+                          {has ? `${b.held}/${b.total} · ${b.squatRate}%✕` : "0 BO"}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* By First-Trigger Session Window */}
+              <div
+                style={{
+                  padding: "7px 10px",
+                  background: A.bg,
+                  border: `1px solid ${A.border}`,
+                  borderRadius: 6,
+                }}
+              >
+                <div style={{ fontSize: 9, fontWeight: 700, color: A.textMuted, letterSpacing: 0.4, fontFamily: "monospace", marginBottom: 5 }}>
+                  BY TRIGGER WINDOW (MORNING VS POWER HR)
+                </div>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 6, fontFamily: "monospace" }}>
+                  {[
+                    ["morning", "🌅 Morn <9a", amber],
+                    ["midday", "☀️ Mid 9–12", A.cyan || "#38bdf8"],
+                    ["power", "⚡ Pwr 12p+", A.green],
+                  ].map(([wk, wLabel, wColor]) => {
+                    const b = result.byWindow?.[wk];
+                    const has = (b?.total ?? 0) > 0;
+                    const rateC =
+                      !has
+                        ? A.textMuted
+                        : b.holdRate >= 65
+                        ? A.green
+                        : b.holdRate >= 45
+                        ? amber
+                        : A.red;
+                    return (
+                      <div
+                        key={wk}
+                        title={
+                          has
+                            ? `${wLabel} PT: ${b.held} held, ${b.mixed} mixed, ${b.squatted} squatted (${b.total} breakouts)`
+                            : `${wLabel} PT: no breakouts triggered in this window yet`
+                        }
+                        style={{
+                          padding: "4px 6px",
+                          borderRadius: 5,
+                          background: has ? `${wColor}10` : "transparent",
+                          border: `1px solid ${has ? `${wColor}44` : A.border}`,
+                        }}
+                      >
+                        <div style={{ fontSize: 8.5, fontWeight: 700, color: wColor }}>{wLabel}</div>
+                        <div style={{ fontSize: 12, fontWeight: 800, color: rateC, marginTop: 1 }}>
+                          {has ? `${b.holdRate}%` : "—"}
+                        </div>
+                        <div style={{ fontSize: 8.5, color: A.textDim }}>
+                          {has ? `${b.held}/${b.total} · ${b.squatRate}%✕` : "0 BO"}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Compact Daily Bar Strip (up to 5 trading days) */}
           <div
             style={{
@@ -338,12 +454,16 @@ export default function BreakoutFollowThroughCard({
               const wSquat = d.total ? (d.squatted / d.total) * 100 : 0;
               const rateColor =
                 d.holdRate == null ? A.textMuted : d.holdRate >= 65 ? A.green : d.holdRate >= 45 ? amber : A.red;
+              const regColor =
+                d.regime === "YES" ? A.green : d.regime === "CAUTION" ? amber : d.regime === "NO" ? A.red : A.textMuted;
+              const regLabel =
+                d.regime === "YES" ? "GRN" : d.regime === "CAUTION" ? "CAUT" : d.regime === "NO" ? "RED" : null;
               return (
                 <button
                   key={d.date}
                   type="button"
                   onClick={() => setSelectedDate(d.date)}
-                  title={`${d.date}: ${d.held} held, ${d.mixed} mixed, ${d.squatted} squatted (${d.total} breakouts)`}
+                  title={`${d.date}${regLabel ? ` (${regLabel}${d.gateScore != null ? ` ${d.gateScore}` : ""})` : ""}: ${d.held} held, ${d.mixed} mixed, ${d.squatted} squatted (${d.total} breakouts)`}
                   style={{
                     textAlign: "left",
                     cursor: "pointer",
@@ -360,6 +480,11 @@ export default function BreakoutFollowThroughCard({
                       {shortDate(d.date)}
                       {isDayToday ? (
                         <span style={{ color: A.cyan, fontSize: 9, marginLeft: 3 }}>●</span>
+                      ) : null}
+                      {regLabel ? (
+                        <span style={{ color: regColor, fontSize: 8.5, marginLeft: 4, fontWeight: 800 }}>
+                          {regLabel}{d.gateScore != null ? ` ${d.gateScore}` : ""}
+                        </span>
                       ) : null}
                     </span>
                     <span style={{ fontWeight: 800, color: rateColor }}>

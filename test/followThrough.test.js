@@ -5,6 +5,8 @@ import {
   evaluateBreakoutFollowThrough,
   classifyFollowThrough,
   computeSizingVerdict,
+  classifyGateRegime,
+  classifySessionWindow,
 } from "../src/lead/followThrough.js";
 
 test("selectDailySnapshots deduplicates multi-day scans, caps at maxDays, and skips premarket when later scans exist", () => {
@@ -298,3 +300,74 @@ test("sizing verdict covers all 4 thresholds cleanly (BUILDING SAMPLE, PRESS SIZ
   assert.equal(classifyFollowThrough(1.0, 39), "squatted");
   assert.equal(classifyFollowThrough(0, 90), "squatted");
 });
+
+test("evaluateBreakoutFollowThrough segments hold/squat rates by Market Gate regime and trigger session window", () => {
+  assert.deepEqual(classifyGateRegime({ market: { decision: "NO", score: 28 } }), { regime: "NO", score: 28 });
+  assert.deepEqual(classifyGateRegime({ market: { decision: "CAUTION", score: 62 } }), { regime: "CAUTION", score: 62 });
+  assert.deepEqual(classifyGateRegime({ market: { decision: "YES", score: 78 } }), { regime: "YES", score: 78 });
+  assert.equal(classifySessionWindow({ et: "2026-12-14 10:05 ET" }), "morning");
+  assert.equal(classifySessionWindow({ et: "2026-12-14 13:15 ET" }), "midday");
+  assert.equal(classifySessionWindow({ et: "2026-12-14 15:30 ET" }), "power");
+
+  const res = evaluateBreakoutFollowThrough({
+    snapshots: [
+      // Red-light day: 2 morning breakouts squat by Power Hour; 1 Power-Hour breakout holds
+      {
+        date: "2026-12-14",
+        et: "2026-12-14 10:05 ET",
+        market: { decision: "NO", score: 40 },
+        zangerMovers: [
+          { ticker: "AMPL", isBreakout: true, chg: 4.2, cr: 85 },
+          { ticker: "ZETA", isBreakout: true, chg: 4.1, cr: 95 },
+        ],
+      },
+      {
+        date: "2026-12-14",
+        et: "2026-12-14 15:35 ET",
+        market: { decision: "NO", score: 28 },
+        zangerMovers: [
+          { ticker: "AMPL", isBreakout: false, chg: -0.1, cr: 12 },
+          { ticker: "ZETA", isBreakout: false, chg: -2.7, cr: 1 },
+          { ticker: "BJRI", isBreakout: true, chg: 4.1, cr: 94 },
+        ],
+      },
+      // Green-light day: 2 morning breakouts both hold
+      {
+        date: "2026-12-15",
+        et: "2026-12-15 10:15 ET",
+        market: { decision: "YES", score: 76 },
+        zangerMovers: [
+          { ticker: "CHEF", isBreakout: true, chg: 3.5, cr: 88 },
+          { ticker: "QLYS", isBreakout: true, chg: 3.0, cr: 82 },
+        ],
+      },
+    ],
+  });
+
+  assert.equal(res.days[0].regime, "NO");
+  assert.equal(res.days[0].gateScore, 40);
+  assert.equal(res.days[1].regime, "YES");
+  assert.equal(res.days[1].gateScore, 76);
+
+  assert.equal(res.byRegime.NO.total, 3);
+  assert.equal(res.byRegime.NO.held, 1);
+  assert.equal(res.byRegime.NO.squatted, 2);
+  assert.equal(res.byRegime.NO.holdRate, 33);
+  assert.equal(res.byRegime.NO.squatRate, 67);
+  assert.equal(res.byRegime.NO.days, 1);
+
+  assert.equal(res.byRegime.YES.total, 2);
+  assert.equal(res.byRegime.YES.held, 2);
+  assert.equal(res.byRegime.YES.holdRate, 100);
+  assert.equal(res.byRegime.YES.days, 1);
+
+  assert.equal(res.byWindow.morning.total, 4);
+  assert.equal(res.byWindow.morning.held, 2);
+  assert.equal(res.byWindow.morning.squatted, 2);
+  assert.equal(res.byWindow.morning.holdRate, 50);
+
+  assert.equal(res.byWindow.power.total, 1);
+  assert.equal(res.byWindow.power.held, 1);
+  assert.equal(res.byWindow.power.holdRate, 100);
+});
+

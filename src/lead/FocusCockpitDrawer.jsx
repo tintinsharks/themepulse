@@ -64,6 +64,12 @@ import {
   evaluateOneilSellSignals,
   getCachedOneilIndex,
 } from "./oneilMath.js";
+import { evaluateExecutionFlags } from "./executionGuardrails.js";
+import {
+  ConfirmedOnlyBtn,
+  ExecFlagBadge,
+  MarketGuardrailBanner,
+} from "./ExecutionGuardrailUI.jsx";
 
 function copyText(text, onDone) {
   if (!text) return;
@@ -145,6 +151,7 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer, ac
   const tiers = useContext(TierCtx);
   const flags = useFlags();
   const [flagFilter, setFlagFilter] = useState(null);
+  const [confirmedOnly, setConfirmedOnly] = useState(false);
   const { alerts: customAlerts, addAlert, removeAlert } = useCustomAlerts();
   const profiles = useRvolProfiles();
   const rsRot = useJson("/data/rs_rotation.json");
@@ -259,6 +266,12 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer, ac
       const oneil = s.ticker ? evaluateOneilSellSignals(s, q, oneilIx) : { flags: [], severity: "ok", hold8w: false };
       const gradeEval = evalSetupGrade({ s, q, layer: L, tiers, profiles, stockMap, tickerLayer, rsLayers: rsRot?.layers });
       const flagColor = getFlagColor(flags, t);
+      const fromOpen = q?.open && px ? (px / q.open - 1) * 100 : null;
+      const cr = closingRange(q, s);
+      const exec = evaluateExecutionFlags(
+        { chg, zvr, cr, fromOpen, open: q?.open, price: px, prevClose: q?.previousClose ?? c0 },
+        s
+      );
       return {
         t, s, q, px, chg, zvr, rs, adr, lod, pos, plan,
         riskPct: pos?.riskPct ?? null,
@@ -266,9 +279,11 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer, ac
         flag: flagColor ? FLAG_ORDER.indexOf(flagColor) : FLAG_ORDER.length,
         gradeEval,
         gradeScore: gradeEval?.score ?? null,
+        exec,
+        execRank: exec.sortRank,
         thrust: stockThrust(chg, zvr, adr),
-        fromOpen: q?.open && px ? (px / q.open - 1) * 100 : null,
-        cr: closingRange(q, s),
+        fromOpen,
+        cr,
         offHi: hi && px ? (px / hi - 1) * 100 : (s.off_52w_high ?? null),
         eps: s.eps_rating ?? null,
         epsTip: s.eps_tip,
@@ -281,8 +296,14 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer, ac
     });
   }, [focus, stockMap, tickerLayer, tiers, quotes, profiles, rsRot, riskUsd, alertsByTicker, flags, clock.session, snapOk, snap, rm, frac]);
 
+  const confirmedCount = useMemo(
+    () => rows.filter((r) => r.exec?.isCleanConfirmed).length,
+    [rows]
+  );
+
   const visibleRows = useMemo(() => {
-    const filtered = filterByFlag(rows, flags, flagFilter, (r) => r.t);
+    const byFlag = filterByFlag(rows, flags, flagFilter, (r) => r.t);
+    const filtered = confirmedOnly ? byFlag.filter((r) => r.exec?.isCleanConfirmed) : byFlag;
     const { k, d } = sort;
     return [...filtered].sort((a, b) => {
       const x = a[k], y = b[k];
@@ -294,7 +315,7 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer, ac
       }
       return ((x - y) * d) || a.t.localeCompare(b.t);
     });
-  }, [rows, flags, flagFilter, sort]);
+  }, [rows, flags, flagFilter, confirmedOnly, sort]);
 
   const handleCopy = (row) => {
     if (!row.plan) return;
@@ -400,6 +421,13 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer, ac
             }}
           />
         </label>
+        <ConfirmedOnlyBtn
+          A={A}
+          active={confirmedOnly}
+          count={confirmedCount}
+          total={rows.length}
+          onToggle={() => setConfirmedOnly((v) => !v)}
+        />
         <span style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 6 }}>
           <CopyTickersBtn tickers={visibleRows.map((r) => r.t)} A={A} label="Copy List" />
           {at && focus.length > 0 && (
@@ -421,7 +449,9 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer, ac
       {visibleRows.length === 0 ? (
         <div style={{ fontSize: 11.5, color: A.textMuted, padding: "18px 8px", textAlign: "center", border: `1px dashed ${A.border}`, borderRadius: 8 }}>
           {rows.length > 0
-            ? "No Focus tickers match that flag filter."
+            ? confirmedOnly
+              ? "No Focus tickers pass Confirmed Only (ZVR ≥ 1.3×, CR ≥ 75%, no squat/gap-fade flags) right now."
+              : "No Focus tickers match that flag filter."
             : <>No Focus names yet. Click <strong style={{ color: A.cyan }}>⚡FC</strong> in any chart header or add tickers above to track your high-priority execution setups live.</>}
         </div>
       ) : (
@@ -432,6 +462,7 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer, ac
                 {col("flag", "Ticker", "left", "Click to group by flag colour")}
                 {col("zvr", "ZVR", "right", "Relative volume at time: today's volume ÷ the stock's average volume by this time of day. 1.00 = normal pace. After hours: the last value from the session")}
                 {col("gradeScore", "Grade", "left", "Setup Quality Grade (A+/A/B/C · 0–100) — click any badge for breakdown")}
+                {col("execRank", "Exec", "left", "Intraday Execution Guardrail (VOL OK vs GAP FADE / THIN VOL / CHASE / WEAK CR) — click to sort cleanest first")}
                 {col("chg", "Chg")}
                 {col("thrust", "Thrust", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
                 {col("fromOpen", "From open")}
@@ -497,6 +528,9 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer, ac
                     </td>
                     <td style={tdCompact("left")}>
                       <SetupGradePill A={A} evalObj={r.gradeEval} onInspect={onInspectGrade} />
+                    </td>
+                    <td style={tdCompact("left")}>
+                      <ExecFlagBadge A={A} exec={r.exec} />
                     </td>
                     <td title={r.px != null ? `Price ${fmtPx(r.px)}` : ""} style={{ ...tdCompact("right"), color: (r.chg ?? 0) >= 0 ? A.green : A.red, fontWeight: 600 }}>
                       {fmtPct(r.chg, 2)}
@@ -1438,6 +1472,8 @@ export function FocusCockpitDrawer({
   const { alerts: customAlerts } = useCustomAlerts();
   const { allTrades } = useJournalTrades();
   const flags = useFlags();
+  const latestBrief = useJson("/data/briefs/zanger-latest.json");
+  const breadth = useJson("/data/breadth.json");
   const drawerRef = useRef(null);
   const navRef = useRef({ chartTicker, onTicker, onClose });
   navRef.current = { chartTicker, onTicker, onClose };
@@ -1572,6 +1608,7 @@ export function FocusCockpitDrawer({
 
   const bodyEl = (
     <div style={inline ? { padding: "12px 14px 18px" } : { flex: 1, overflowY: "auto", padding: "12px 14px 44px" }}>
+      <MarketGuardrailBanner A={A} brief={latestBrief} breadth={breadth} compact />
       {tab === "focus" && (
         <FocusTab
           A={A}

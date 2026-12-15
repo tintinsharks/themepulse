@@ -15,6 +15,8 @@ import {
 import { resolveGroupScoreOpts } from "./oneilMath.js";
 import { ATR_LOOKBACKS, rankGroupAtrStrength } from "./atrStrengthMath.js";
 import GroupAtrWall from "./GroupAtrWall.jsx";
+import { evaluateExecutionFlags } from "./executionGuardrails.js";
+import { ConfirmedOnlyBtn, ExecFlagBadge } from "./ExecutionGuardrailUI.jsx";
 
 import {
   LEAD,
@@ -1623,6 +1625,7 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
   const profiles = useJson("/data/rvol_profiles.json");
   const rsRot = useJson("/data/rs_rotation.json");
   const [only, setOnly] = useState(null);
+  const [confirmedOnly, setConfirmedOnly] = useState(false);
   const [grouped, setGrouped] = useState(() => {
     try { return localStorage.getItem("tp-flagged-grouped") !== "0"; } catch { return true; }
   });
@@ -1643,7 +1646,7 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
   const rm = rthMinute();
   // Same columns and maths as the Intraday scan, but no filters: a flagged
   // name shows even when it fails the scan today.
-  const rows = tickers.filter((t) => !only || flags[t].c === only).map((t) => {
+  const allRows = tickers.filter((t) => !only || flags[t].c === only).map((t) => {
     const q = quotes.get(t), s = stockMap?.[t] || {}, L = tickerLayer?.[t];
     const c0 = s.close || s.price;
     const px = q?.rthPrice ?? q?.price ?? c0 ?? null;
@@ -1657,21 +1660,31 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
       zvr = exp ? +(q.volume / exp).toFixed(2) : avg10 ? +(q.volume / (avg10 * frac)).toFixed(2) : null;
     }
     const chg = q?.change ?? (q?.previousClose && px ? (px / q.previousClose - 1) * 100 : s.change_pct ?? null);
+    const fromOpen = q?.open && px ? (px / q.open - 1) * 100 : null;
+    const cr = closingRange(q, s);
     const gradeEval = evalSetupGrade({ s, q, layer: L, tiers, profiles, stockMap, tickerLayer, rsLayers: rsRot?.layers });
+    const exec = evaluateExecutionFlags(
+      { chg, zvr, cr, fromOpen, open: q?.open, price: px, prevClose: q?.previousClose ?? c0 },
+      s
+    );
     return {
       t, c: flags[t].c, flag: FLAG_ORDER.indexOf(flags[t].c), px, zvr,
       chg,
       gradeEval,
       gradeScore: gradeEval?.score ?? null,
+      exec,
+      execRank: exec.sortRank,
       thrust: stockThrust(chg, zvr, s.adr20 ?? s.adr_pct),
-      fromOpen: q?.open && px ? (px / q.open - 1) * 100 : null,
-      cr: closingRange(q, s),
+      fromOpen,
+      cr,
       adr: s.adr20 ?? s.adr_pct ?? null,
       offHi: hi && px ? (px / hi - 1) * 100 : (s.off_52w_high ?? null),
       rs: s.rs_rank ?? null, eps: s.eps_rating ?? null, epsTip: s.eps_tip, epsAcc: s.eps_accel,
       layer: resolveLayerName(L, s), layerSt: L?.st || null,
     };
   });
+  const confirmedCount = allRows.filter((r) => r.exec?.isCleanConfirmed).length;
+  const rows = confirmedOnly ? allRows.filter((r) => r.exec?.isCleanConfirmed) : allRows;
   rows.sort((a, b) => {
     const { k, d } = sort;
     const x = a[k], y = b[k];
@@ -1712,6 +1725,7 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
             {col("flag", "Ticker", "left", "Click to group by flag colour")}
             {col("zvr", "ZVR", "right", "Relative volume at time: today's volume ÷ the stock's average volume by this time of day. 1.00 = normal pace. After hours: the last value from the session")}
             {col("gradeScore", "Grade", "left", "Setup Quality Grade (A+/A/B/C · 0–100) — click any badge for breakdown")}
+            {col("execRank", "Exec", "left", "Intraday Execution Guardrail (VOL OK vs GAP FADE / THIN VOL / CHASE / WEAK CR) — click to sort cleanest first")}
             {col("chg", "Chg")}
             {col("thrust", "Thrust", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
             {col("fromOpen", "From open")}
@@ -1751,6 +1765,9 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
                 <td style={{ ...tdCompact("right"), color: r.zvr >= 1.5 ? A.green : r.zvr >= 1 ? A.text : A.textMuted, fontWeight: r.zvr >= 1.5 ? 700 : 400 }}>{r.zvr == null ? "—" : r.zvr.toFixed(2)}</td>
                 <td style={tdCompact("left")}>
                   <SetupGradePill A={A} evalObj={r.gradeEval} onInspect={onInspectGrade} />
+                </td>
+                <td style={tdCompact("left")}>
+                  <ExecFlagBadge A={A} exec={r.exec} />
                 </td>
                 <td style={{ ...tdCompact("right"), color: (r.chg ?? 0) >= 0 ? A.green : A.red, fontWeight: 600 }}>{pct(r.chg, 2)}</td>
                 <td style={{ ...tdCompact("right"), color: r.thrust == null ? A.textMuted : r.thrust > 0 ? A.green : r.thrust < 0 ? A.red : A.textMuted, fontWeight: r.thrust != null && Math.abs(r.thrust) >= 1.5 ? 700 : 500, fontFamily: MONO }}>{r.thrust != null ? `${r.thrust > 0 ? "+" : ""}${r.thrust.toFixed(1)}` : "—"}</td>
@@ -1853,6 +1870,13 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
             {grouped ? "By Color" : "Flat"}
           </button>
         )}
+        <ConfirmedOnlyBtn
+          A={A}
+          active={confirmedOnly}
+          count={confirmedCount}
+          total={allRows.length}
+          onToggle={() => setConfirmedOnly((v) => !v)}
+        />
         <span style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 8 }}>
           <CopyTickersBtn tickers={rows.map((r) => r.t)} A={A} />
           {at && tickers.length ? <span style={{ fontSize: 10, color: A.textMuted }}>{`Live · ${at.toLocaleTimeString()}`}</span> : null}
@@ -1860,7 +1884,11 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
       </div>
       {!rows.length ? (
         <div style={{ fontSize: 11.5, color: A.textMuted, padding: "18px 8px", textAlign: "center", border: `1px dashed ${A.border}`, borderRadius: 8 }}>
-          {tickers.length ? "No flags of this color." : "Nothing flagged yet. Click ⚐ next to any ticker (or press 1 / 2 / 3 on a chart) to flag Red, Gold, or Blue."}
+          {allRows.length > 0 && confirmedOnly
+            ? "No flagged tickers pass Confirmed Only (ZVR ≥ 1.3×, CR ≥ 75%, no squat/gap-fade flags) right now."
+            : tickers.length
+            ? "No flags of this color."
+            : "Nothing flagged yet. Click ⚐ next to any ticker (or press 1 / 2 / 3 on a chart) to flag Red, Gold, or Blue."}
         </div>
       ) : showGrouped ? (
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>

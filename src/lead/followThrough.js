@@ -169,10 +169,49 @@ function liveChangeFromQuote(q) {
   return null;
 }
 
+export function classifyGateRegime(snap) {
+  if (!snap || typeof snap !== "object") return { regime: "UNKNOWN", score: null };
+  const m = snap.market || snap;
+  const rawScore = m?.score;
+  const score = isFiniteNum(rawScore) ? Math.round(rawScore) : null;
+  const dec = m?.decision ? String(m.decision).trim().toUpperCase() : "";
+  if (dec === "NO" || (score != null && score < 55)) return { regime: "NO", score };
+  if (dec === "YES" || (score != null && score >= 70)) return { regime: "YES", score };
+  if (dec === "CAUTION" || (score != null && score >= 55)) return { regime: "CAUTION", score };
+  return { regime: "UNKNOWN", score };
+}
+
+export function classifySessionWindow(snap) {
+  if (!snap || typeof snap !== "object") return "unknown";
+  const mins = extractTimeMinutes(snap);
+  const ph = extractPhaseId(snap);
+  // Real HH:MM minutes are >= 60 (phases fallback is 0..6)
+  if (mins >= 60) {
+    if (mins >= 15 * 60) return "power";
+    if (mins >= 12 * 60) return "midday";
+    return "morning";
+  }
+  if (ph === "power" || ph === "close" || ph === "eod") return "power";
+  if (ph === "midday" || ph === "afternoon") return "midday";
+  if (ph === "open" || ph === "premarket") return "morning";
+  return "unknown";
+}
+
+function emptyBucket(extra = {}) {
+  return { total: 0, held: 0, mixed: 0, squatted: 0, holdRate: null, squatRate: null, ...extra };
+}
+
+function finalizeBucket(b) {
+  b.holdRate = b.total ? Math.round((b.held / b.total) * 100) : null;
+  b.squatRate = b.total ? Math.round((b.squatted / b.total) * 100) : null;
+  return b;
+}
+
 const STATUS_SORT_ORDER = { held: 0, mixed: 1, squatted: 2 };
 
 /**
- * Evaluate daily and rolling 5-day breakout follow-through (held / mixed / squatted).
+ * Evaluate daily and rolling 5-day breakout follow-through (held / mixed / squatted),
+ * segmented by Market Gate regime (NO / CAUTION / YES) and entry window (morning / midday / power).
  */
 export function evaluateBreakoutFollowThrough({
   snapshots = [],
@@ -197,14 +236,40 @@ export function evaluateBreakoutFollowThrough({
   // Chronological oldest -> newest, up to the 5 most recent dates
   const dates = [...byDate.keys()].sort((a, b) => a.localeCompare(b)).slice(-5);
 
+  const byRegime = {
+    NO: emptyBucket({ days: 0 }),
+    CAUTION: emptyBucket({ days: 0 }),
+    YES: emptyBucket({ days: 0 }),
+  };
+  const byWindow = {
+    morning: emptyBucket(),
+    midday: emptyBucket(),
+    power: emptyBucket(),
+  };
+
   const days = dates.map((date) => {
     const daySnaps = [...byDate.get(date)].sort(compareWithinDay);
     const lastIdx = daySnaps.length - 1;
+
+    // Derive day-level Market Gate regime & score (prefer earliest non-UNKNOWN, fallback to latest)
+    let dayRegime = "UNKNOWN";
+    let dayGateScore = null;
+    for (const snap of daySnaps) {
+      const g = classifyGateRegime(snap);
+      if (g.regime !== "UNKNOWN") {
+        dayRegime = g.regime;
+        dayGateScore = g.score;
+        break;
+      }
+      if (dayGateScore == null && g.score != null) dayGateScore = g.score;
+    }
 
     // Pass 1: collect every unique breakout ticker seen in ANY snapshot that day
     const boMap = new Map();
     daySnaps.forEach((snap, idx) => {
       const movers = Array.isArray(snap?.zangerMovers) ? snap.zangerMovers : [];
+      const snapWin = classifySessionWindow(snap);
+      const snapGate = classifyGateRegime(snap);
       for (const m of movers) {
         if (!m?.ticker) continue;
         const isBo = Boolean(m.isBreakout || (Array.isArray(m.breakoutTypes) && m.breakoutTypes.length > 0));
@@ -218,6 +283,8 @@ export function evaluateBreakoutFollowThrough({
             latestRow: m,
             latestSnapIdx: idx,
             inLastSnap: idx === lastIdx,
+            firstWindow: snapWin,
+            firstRegime: snapGate.regime !== "UNKNOWN" ? snapGate.regime : dayRegime,
             breakoutTypes: [],
           };
           boMap.set(m.ticker, entry);
@@ -290,14 +357,30 @@ export function evaluateBreakoutFollowThrough({
       else if (status === "squatted") squatted++;
       else mixed++;
 
+      const regKey = entry.firstRegime in byRegime ? entry.firstRegime : dayRegime;
+      if (regKey in byRegime) {
+        byRegime[regKey].total++;
+        byRegime[regKey][status]++;
+      }
+      if (entry.firstWindow in byWindow) {
+        byWindow[entry.firstWindow].total++;
+        byWindow[entry.firstWindow][status]++;
+      }
+
       tickers.push({
         ticker: tk,
         theme: entry.latestRow?.theme || entry.firstRow?.theme || s?.sector || "—",
         breakoutTypes: entry.breakoutTypes,
+        firstWindow: entry.firstWindow,
+        firstRegime: regKey,
         chg,
         cr,
         status,
       });
+    }
+
+    if (dayRegime in byRegime) {
+      byRegime[dayRegime].days++;
     }
 
     tickers.sort(
@@ -310,6 +393,8 @@ export function evaluateBreakoutFollowThrough({
     const total = tickers.length;
     return {
       date,
+      regime: dayRegime,
+      gateScore: dayGateScore,
       total,
       held,
       squatted,
@@ -319,6 +404,9 @@ export function evaluateBreakoutFollowThrough({
       tickers,
     };
   });
+
+  Object.values(byRegime).forEach(finalizeBucket);
+  Object.values(byWindow).forEach(finalizeBucket);
 
   const rollingTotal = days.reduce((acc, d) => acc + d.total, 0);
   const rollingHeld = days.reduce((acc, d) => acc + d.held, 0);
@@ -339,5 +427,7 @@ export function evaluateBreakoutFollowThrough({
     rollingHoldRate,
     rollingSquatRate,
     verdict,
+    byRegime,
+    byWindow,
   };
 }

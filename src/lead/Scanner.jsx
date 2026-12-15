@@ -15,6 +15,7 @@ import {
   SetupGradePill,
   TierCtx,
   TierMark,
+  closingRange,
   evalSetupGrade,
   fmtDollarVol,
   isHealthcareItem,
@@ -23,11 +24,18 @@ import {
   td,
   th,
   useFlags,
+  useJson,
   useRvolProfiles,
   useScanQuotes,
   zvrFor,
 } from "./core.jsx";
 import WhyScoredPopover from "./WhyScoredPopover.jsx";
+import { evaluateExecutionFlags } from "./executionGuardrails.js";
+import {
+  ConfirmedOnlyBtn,
+  ExecFlagBadge,
+  MarketGuardrailBanner,
+} from "./ExecutionGuardrailUI.jsx";
 import {
   ALL_SCANS,
   CLASSIC_SCANS,
@@ -258,6 +266,9 @@ function ScannerPanel({
   const [hideFlagged, setHideFlagged] = useState(() => {
     try { return localStorage.getItem("tp-scan-hide-flagged") === "1"; } catch { return false; }
   });
+  const [confirmedOnly, setConfirmedOnly] = useState(false);
+  const latestBrief = useJson("/data/briefs/zanger-latest.json");
+  const breadth = useJson("/data/breadth.json");
 
   // 30m Pivot tab state
   const [pivotUniverse, setPivotUniverse] = useState(() => {
@@ -874,7 +885,7 @@ function ScannerPanel({
     return n;
   }, [pre, quotes, stockMap, profiles, passesFilters]);
 
-  const rows = useMemo(() => {
+  const rawRows = useMemo(() => {
     if (scan === PIVOT30_SCAN || scan === EP_SCAN || scan === INST13F_SCAN || scan === ONEIL_SCAN || scan === CONFLUENCE_SCAN || scan === ATR_SCAN || scan === ADX_SCAN) return [];
     const out = [];
     Object.values(stockMap || {}).forEach((s) => {
@@ -886,6 +897,8 @@ function ScannerPanel({
       const L = tickerLayer?.[s.ticker];
       const px = q?.rthPrice ?? q?.price ?? s.close;
       const chg = q?.change ?? s.change_pct ?? null;
+      const fromOpen = q?.open && px ? ((px / q.open) - 1) * 100 : null;
+      const cr = closingRange(q, s);
       const thrust = stockThrust(chg, zvr, s.adr20 ?? s.adr_pct);
       const hi52 = Math.max(s.hi52_lvl || 0, q?.yearHigh || 0) || null;
       const off = hi52 && px ? ((px / hi52) - 1) * 100 : (s.off_52w_high ?? s.pct_from_high);
@@ -908,6 +921,10 @@ function ScannerPanel({
         tickerLayer,
         rsLayers: layers,
       });
+      const exec = evaluateExecutionFlags(
+        { chg, zvr, cr, fromOpen, open: q?.open, price: px, prevClose: q?.previousClose ?? s.close },
+        s
+      );
       out.push({
         t: s.ticker,
         company: s.company || "",
@@ -919,6 +936,10 @@ function ScannerPanel({
         erTip: s.earnings_display || "",
         chg,
         zvr,
+        cr,
+        fromOpen,
+        exec,
+        execRank: exec.sortRank,
         thrust,
         gradeEval,
         gradeScore: gradeEval?.score ?? null,
@@ -958,6 +979,16 @@ function ScannerPanel({
     });
     return out;
   }, [stockMap, quotes, profiles, scan, sort, tickerLayer, effectiveTiers, layers, passesFilters, spyChg, matchesSearchAndLayer]);
+
+  const confirmedCount = useMemo(
+    () => rawRows.filter((r) => r.exec?.isCleanConfirmed).length,
+    [rawRows]
+  );
+
+  const rows = useMemo(
+    () => (confirmedOnly ? rawRows.filter((r) => r.exec?.isCleanConfirmed) : rawRows),
+    [rawRows, confirmedOnly]
+  );
 
   // Evaluated 30m Pivot rows
   const pivotAllRows = useMemo(() => {
@@ -1609,6 +1640,7 @@ function ScannerPanel({
         </div>
       }
     >
+      <MarketGuardrailBanner A={A} brief={latestBrief} breadth={breadth} />
       {/* Row 1: Elite Relative Strength Scans + 30m Pivot */}
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 5, marginBottom: 6 }}>
         <span style={{ fontSize: 10, fontWeight: 800, color: "#fbbf24", letterSpacing: 0.5, marginRight: 2 }}>ELITE RS</span>
@@ -1980,6 +2012,15 @@ function ScannerPanel({
           >
             ⚑ Hide Flagged{flaggedSet.size > 0 ? ` (${flaggedSet.size})` : ""}
           </button>
+          {scan !== PIVOT30_SCAN && scan !== EP_SCAN && scan !== INST13F_SCAN && scan !== ONEIL_SCAN && scan !== CONFLUENCE_SCAN && scan !== ATR_SCAN && scan !== ADX_SCAN && (
+            <ConfirmedOnlyBtn
+              A={A}
+              active={confirmedOnly}
+              count={confirmedCount}
+              total={rawRows.length}
+              onToggle={() => setConfirmedOnly((v) => !v)}
+            />
+          )}
           <AdrFilter A={A} value={minAdr} onChange={setMinAdr} />
         </div>
       </div>
@@ -2883,7 +2924,11 @@ function ScannerPanel({
           onToggleWatch={toggleWatchlist}
         />
       ) : !rows.length ? (
-        <div style={{ fontSize: 11, color: A.textMuted, padding: "6px 2px" }}>No names pass right now.</div>
+        <div style={{ fontSize: 11, color: A.textMuted, padding: "6px 2px" }}>
+          {confirmedOnly && rawRows.length > 0
+            ? `No names pass Confirmed Only (ZVR ≥ 1.3×, CR ≥ 75%, no squat/gap-fade flags) out of ${rawRows.length} scan hits.`
+            : "No names pass right now."}
+        </div>
       ) : (
         <div style={{ overflowX: "auto", maxHeight: "calc(100vh - 260px)", overflowY: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse" }}>
@@ -2893,6 +2938,7 @@ function ScannerPanel({
                 {col("gradeScore", "Grade", "Setup Quality Grade (A+ / A / B / C, 0–100) — click any badge for full breakdown", "left")}
                 {col("chg", "Chg%")}
                 {col("zvr", "ZVR", "Zanger Volume Ratio vs 10d intraday profile (falls back to EOD RVol)")}
+                {col("execRank", "Exec", "Intraday Execution Guardrail (VOL OK vs GAP FADE / THIN VOL / CHASE / WEAK CR) — click to sort cleanest first", "left")}
                 {extra.map(([k, l, tip]) => col(k, l, tip))}
                 {col("r1w", "1W")}
                 {col("r1m", "1M")}
@@ -2938,6 +2984,9 @@ function ScannerPanel({
                     <td style={std("right", { fontFamily: MONO, color: pc(r.chg), fontWeight: 700, whiteSpace: "nowrap" })}>{pct(r.chg, 1)}</td>
                     <td style={std("right", { fontFamily: MONO, color: r.zvr == null ? A.textMuted : r.zvr >= 2 ? "#fbbf24" : r.zvr >= 1.5 ? A.green : A.textDim, fontWeight: (r.zvr ?? 0) >= 1.5 ? 700 : 400, whiteSpace: "nowrap" })}>
                       {r.zvr != null ? `${r.zvr.toFixed(1)}×` : "—"}
+                    </td>
+                    <td style={std("left", { whiteSpace: "nowrap" })}>
+                      <ExecFlagBadge A={A} exec={r.exec} />
                     </td>
                     {extra.map(([k, , , f]) => (
                       <td key={k} style={std("right", { fontFamily: MONO, color: A.text, whiteSpace: "nowrap" })}>{f(r)}</td>
