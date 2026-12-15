@@ -1,0 +1,502 @@
+{
+  "id": "brief-2026-12-15-intraday-1122",
+  "date": "2026-12-15",
+  "session": "intraday",
+  "label": "Intraday 11:22 AM PT",
+  "headline": "Pre-Power Hour RED LIGHT (SPY -0.47% vs QQQ +0.25%): NET (+11.9%, CR 99%) & SG (+5.0% Meta Muse) Surge While FIGS Cools & INTA/RELY Sell",
+  "regime": {
+    "gate": "RED LIGHT — Defensive (Protect Cash)",
+    "marketQuality": 32,
+    "posture": "NO · NONE size · READ-ONLY UNTIL 12:30 PM PT POWER HOUR",
+    "uptrendIndexes": "0/6",
+    "rallyAttemptDay": 15,
+    "spyLow": 686.75,
+    "qqqLow": 606.23,
+    "indexes": {
+      "SPY": {
+        "price": 694.02,
+        "chgPct": -0.47,
+        "cr": 28,
+        "distDays": 7
+      },
+      "QQQ": {
+        "price": 633.12,
+        "chgPct": 0.25,
+        "cr": 38,
+        "distDays": 6
+      },
+      "IWM": {
+        "price": 258.86,
+        "chgPct": -0.37,
+        "cr": 20,
+        "distDays": 8
+      }
+    }
+  },
+  "macroTape": {
+    "vix": 24.44,
+    "vixChgPct": -0.69,
+    "us10y": 4.84,
+    "wti": 75.98,
+    "wtiChgPct": -1.99,
+    "dxy": 30.25,
+    "dxyChgPct": -0.15
+  },
+  "breakouts": [
+    {
+      "ticker": "ORCL",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 109.39,
+      "chgPct": 10.9,
+      "zvr": 3.1,
+      "thrust": 6.7,
+      "cr": 89,
+      "rs": 9,
+      "layer": "Neoclouds + Hyperscalers",
+      "note": "Low-RS Stage 4 earnings rebound on Q2 IaaS +146% and $638B RPO; skip per RS <80 rule."
+    },
+    {
+      "ticker": "NET",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 348.31,
+      "chgPct": 11.9,
+      "zvr": 2.5,
+      "thrust": 4.2,
+      "cr": 99,
+      "rs": 95,
+      "layer": "CDN + Edge Cloud",
+      "note": "#1 institutional EP (A+ 93); 5th straight hour higher on 7-yr >$8.6B AI compute deal and raised guide."
+    },
+    {
+      "ticker": "GENI",
+      "types": [
+        "SB4%"
+      ],
+      "price": 6.16,
+      "chgPct": 12.7,
+      "zvr": 1.7,
+      "thrust": 3,
+      "cr": 90,
+      "rs": 30,
+      "layer": "Internet Content",
+      "note": "Top gainer on Craig-Hallum >$100M H2 FCF update; low RS 30."
+    },
+    {
+      "ticker": "VSAT",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 66.41,
+      "chgPct": 6.3,
+      "zvr": 2.2,
+      "thrust": 2,
+      "cr": 65,
+      "rs": 85,
+      "layer": "Satellites + Connect",
+      "note": "Cooled off +7.9% peak (CR 65%) on $591M RKLB contract; watch CR >=75% at close."
+    },
+    {
+      "ticker": "WOLF",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 20.48,
+      "chgPct": 10.7,
+      "zvr": 1.7,
+      "thrust": 2,
+      "cr": 72,
+      "rs": 11,
+      "layer": "Auto Parts + Suppliers",
+      "note": "Low-RS Stage 4 bounce on SiC market outlook."
+    },
+    {
+      "ticker": "DT",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 48.55,
+      "chgPct": 4.3,
+      "zvr": 1.9,
+      "thrust": 1.7,
+      "cr": 70,
+      "rs": 77,
+      "layer": "Application Software",
+      "note": "Eased off +5.3% high; watch Power Hour close above CR 75%."
+    },
+    {
+      "ticker": "CEG",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 246.46,
+      "chgPct": 4.7,
+      "zvr": 1.3,
+      "thrust": 1.5,
+      "cr": 89,
+      "rs": 28,
+      "layer": "Power Generation (IPPs)",
+      "note": "Holding tight on Morgan Stanley $400 PT; low RS 28."
+    },
+    {
+      "ticker": "GGAL",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 29.68,
+      "chgPct": 5.3,
+      "zvr": 1.5,
+      "thrust": 1.5,
+      "cr": 92,
+      "rs": 13,
+      "layer": "Banks - Regional",
+      "note": "Fresh low-RS bounce after JPM kept Overweight with $43 PT."
+    },
+    {
+      "ticker": "DDOG",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 189.74,
+      "chgPct": 5.9,
+      "zvr": 1.4,
+      "thrust": 1.2,
+      "cr": 87,
+      "rs": 55,
+      "layer": "DevOps + Observability",
+      "note": "Holding most of +7.4% push after 42 upward 2027 EPS revisions."
+    },
+    {
+      "ticker": "FIGS",
+      "types": [
+        "ZANGER"
+      ],
+      "price": 21.95,
+      "chgPct": 2.5,
+      "zvr": 2.1,
+      "thrust": 1.1,
+      "cr": 72,
+      "rs": 96,
+      "layer": "Luxury + Apparel",
+      "note": "Dual RS 96 / EPS 96 cooled from CR 93% to 72% (B 58); needs Power Hour reclaim >=75% CR."
+    },
+    {
+      "ticker": "FLEX",
+      "types": [
+        "SB4%"
+      ],
+      "price": 75.91,
+      "chgPct": 5.9,
+      "zvr": 1.1,
+      "thrust": 1,
+      "cr": 96,
+      "rs": 19,
+      "layer": "Networking + Components",
+      "note": "Fresh low-RS move on Axiom spin-off 7% margin target and GS Buy ($134 PT)."
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "INTA",
+      "price": 40.6,
+      "chgPct": -4.91,
+      "zvr": 1.59,
+      "cr": 7,
+      "rs": 85,
+      "alerts": [
+        "DOWN ≥3%",
+        "HEAVY SELL"
+      ],
+      "note": "Pinned at lows (CR 7%) on 1.59x vol; enforce 7%-8% / 50d stop rule."
+    },
+    {
+      "list": "PORT",
+      "ticker": "SEZL",
+      "price": 145.33,
+      "chgPct": -3.62,
+      "zvr": 1.26,
+      "cr": 14,
+      "rs": 92,
+      "alerts": [
+        "DOWN ≥3%"
+      ],
+      "note": "Still heavy near lows (CR 14%); trim or keep hard stop active."
+    },
+    {
+      "list": "PORT",
+      "ticker": "IPAR",
+      "price": 132.3,
+      "chgPct": -3.09,
+      "zvr": 0.74,
+      "cr": 10,
+      "rs": 92,
+      "alerts": [
+        "DOWN ≥3%",
+        "2Q DECEL"
+      ],
+      "note": "Ex-dividend today ($0.80/sh) on light 0.74x vol; monitor close."
+    },
+    {
+      "list": "PORT",
+      "ticker": "CROX",
+      "price": 143.46,
+      "chgPct": -1.69,
+      "zvr": 1.29,
+      "cr": 14,
+      "rs": 89,
+      "alerts": [
+        "CR 14%"
+      ],
+      "note": "Slipped back to lows; watch 21d EMA."
+    },
+    {
+      "list": "PORT",
+      "ticker": "BOX",
+      "price": 44.73,
+      "chgPct": -1.55,
+      "zvr": 1.51,
+      "cr": 29,
+      "rs": 95,
+      "alerts": [
+        "ER",
+        "VOL SURGE",
+        "CR 29%"
+      ],
+      "note": "Elevated-vol pullback continues; watch 10d/21d support."
+    },
+    {
+      "list": "PORT",
+      "ticker": "SG",
+      "price": 13.31,
+      "chgPct": 4.97,
+      "zvr": 1.11,
+      "cr": 100,
+      "rs": 96,
+      "alerts": [
+        "BO",
+        "SB4%"
+      ],
+      "note": "Top PORT winner at session highs (CR 100%, A 77) on Meta Muse AI ordering integration."
+    },
+    {
+      "list": "PORT",
+      "ticker": "RPD",
+      "price": 18.79,
+      "chgPct": 1.24,
+      "zvr": 1.12,
+      "cr": 72,
+      "rs": 97,
+      "alerts": [
+        "LATE 4B+"
+      ],
+      "note": "Cooled from +2.56% midday peak (CR 72%, A 68); hold above EMA stack."
+    },
+    {
+      "list": "PORT",
+      "ticker": "QQQ",
+      "price": 633.15,
+      "chgPct": 0.26,
+      "zvr": 0.91,
+      "cr": 39,
+      "rs": 42,
+      "alerts": [
+        "BELOW 10W VOL",
+        "RS <70"
+      ],
+      "note": "Modest green divergence in downtrend; keep defensive posture."
+    },
+    {
+      "list": "FLG",
+      "ticker": "OKTA",
+      "price": 208.15,
+      "chgPct": 6.07,
+      "zvr": 0.58,
+      "cr": 98,
+      "rs": 97,
+      "alerts": [
+        "ER",
+        "LATE 4B+",
+        "THIN VOL"
+      ],
+      "note": "Dual RS 97 / EPS 88 reclaiming 50d line on thin 0.58x vol; watch Power Hour."
+    }
+  ],
+  "layerUpdates": {
+    "summary": "12 Leading | 4 Emerging | 16 Weakening | 9 Breaking Down | 105 Lagging — CDN + Edge Cloud (+14.7) and Cloud + Network Sec (+8.7) dominate upside thrust while Vertical SaaS (-2.1%), Refining (-2.1%), and Staffing + HR (-2.1%) lead distribution.",
+    "rows": [
+      {
+        "layer": "CDN + Edge Cloud",
+        "theme": "Software",
+        "status": "Leading",
+        "rank": 100,
+        "delta1w": 11,
+        "todayPct": 6.5,
+        "thrust": 14.7,
+        "leaders": [
+          "NET",
+          "FSLY"
+        ],
+        "note": "Session-high group gain (+6.5%, 3/4 green) anchored by NET EP."
+      },
+      {
+        "layer": "Cloud + Network Sec",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": 0,
+        "todayPct": 4.9,
+        "thrust": 8.7,
+        "leaders": [
+          "RDWR",
+          "ZS",
+          "CHKP",
+          "RBRK"
+        ],
+        "note": "6/6 green; remains #2 group despite mild thrust cooling."
+      },
+      {
+        "layer": "Platform + Endpoint",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 100,
+        "delta1w": 0,
+        "todayPct": 2.5,
+        "thrust": 1.7,
+        "leaders": [
+          "LAES",
+          "PANW",
+          "S",
+          "OKTA"
+        ],
+        "note": "8/10 green confirming broad Cyber leadership."
+      },
+      {
+        "layer": "Defense Cyber",
+        "theme": "Cyber",
+        "status": "Emerging",
+        "rank": 95,
+        "delta1w": 36,
+        "todayPct": -0.8,
+        "thrust": -0.4,
+        "leaders": [
+          "BAH",
+          "SAIC",
+          "CACI"
+        ],
+        "note": "Confirmed Emerging (+36 1W) pulling back 0/7 today."
+      },
+      {
+        "layer": "Memory + Storage",
+        "theme": "AI Infra",
+        "status": "Weakening",
+        "rank": 64,
+        "delta1w": -7,
+        "todayPct": 2.1,
+        "thrust": 1.9,
+        "leaders": [
+          "WDC"
+        ],
+        "note": "Counter-trend bounce fading from +3.1 thrust."
+      },
+      {
+        "layer": "Vertical SaaS",
+        "theme": "Software",
+        "status": "Leading",
+        "rank": 90,
+        "delta1w": -1,
+        "todayPct": -2.1,
+        "thrust": -1.3,
+        "leaders": [],
+        "note": "Exiting/distrib flag (1/14 green) dragged by INTA."
+      },
+      {
+        "layer": "Refining",
+        "theme": "Energy",
+        "status": "Leading",
+        "rank": 94,
+        "delta1w": 0,
+        "todayPct": -2.1,
+        "thrust": -1.8,
+        "leaders": [],
+        "note": "Exiting/distrib flag (2/13 green) as WTI stays -1.99%."
+      },
+      {
+        "layer": "Staffing + HR",
+        "theme": "Industrials",
+        "status": "Breaking Down",
+        "rank": 53,
+        "delta1w": -15,
+        "todayPct": -2.1,
+        "thrust": -1.4,
+        "leaders": [],
+        "note": "Persistent breakdown; avoid."
+      }
+    ]
+  },
+  "intradayMovers": {
+    "carryoverBuilding": [
+      "NET",
+      "SG",
+      "OKTA",
+      "GENI",
+      "FSLY"
+    ],
+    "carryoverHolding": [
+      "ORCL",
+      "CEG",
+      "GCT"
+    ],
+    "freshThisHour": [
+      "GGAL",
+      "FLEX",
+      "FLUT",
+      "ATEX",
+      "CVLT"
+    ],
+    "fadedOrDistributing": [
+      "FIGS",
+      "VSAT",
+      "DT",
+      "RBRK",
+      "RELY",
+      "ANF",
+      "NICE"
+    ]
+  },
+  "leadingPulse": {
+    "breakouts": [
+      "NET",
+      "SG",
+      "FIGS",
+      "GCT"
+    ],
+    "tightSupport": [
+      "OKTA",
+      "EXTR",
+      "MGNI",
+      "NTSK",
+      "PANW",
+      "RPD",
+      "NAVN"
+    ],
+    "stopAlerts": [
+      "INTA",
+      "SEZL",
+      "IPAR",
+      "RELY"
+    ],
+    "tradingViewList": "NET,SG,OKTA,FIGS,GCT,EXTR,NTSK,PANW,RPD,MGNI,RBRK,VSAT,DT,ATEX,CVLT"
+  }
+}
