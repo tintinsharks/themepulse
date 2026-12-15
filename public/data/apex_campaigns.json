@@ -20,7 +20,7 @@
   "px": 86.66,
   "layer": "Diagnostics",
   "peak": 86.66,
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-15",
   "ondeck": true
  },
  "TWST": {
@@ -28,7 +28,7 @@
   "px": 120.67,
   "layer": "Diagnostics",
   "peak": 120.67,
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-15",
   "ondeck": false
  },
  "MRNA": {
@@ -162,7 +162,7 @@
   "px": 43.21,
   "layer": "Cloud + Network Sec",
   "peak": 43.21,
-  "last_seen": "2026-12-11",
+  "last_seen": "2026-12-15",
   "ondeck": true
  },
  "ZS": {
@@ -170,7 +170,7 @@
   "px": 260.46,
   "layer": "Cloud + Network Sec",
   "peak": 302.75,
-  "last_seen": "2026-12-11",
+  "last_seen": "2026-12-15",
   "ondeck": false
  },
  "NET": {
@@ -195,7 +195,7 @@
   "entered": "2026-12-03",
   "px": 3.01,
   "layer": "Platform + Endpoint",
-  "peak": 3.97,
+  "peak": 4.0,
   "last_seen": "2026-12-15",
   "ondeck": false
  },
