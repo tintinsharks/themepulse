@@ -1,0 +1,854 @@
+{
+  "id": "brief-2026-12-15-pm",
+  "date": "2026-12-15",
+  "session": "pm",
+  "label": "Postmarket Brief — Dec 15, 2026",
+  "headline": "RED LIGHT (13/100) as indexes close on lows; Cyber & CDN (NET +10.3% on $8.6B AI deal, RDWR, S) decouple while Energy breaks down",
+  "regime": {
+    "gate": "RED LIGHT",
+    "posture": "Defensive (Protect Cash)",
+    "score": 13,
+    "exposure": "0-20%",
+    "rallyAttemptDay": 16,
+    "resetLevel": "SPY $686.75",
+    "leaderDamage": 8,
+    "indexes": [
+      {
+        "ticker": "SPY",
+        "close": 688.57,
+        "chgPct": -1.27,
+        "cr": 0,
+        "distDays": 8,
+        "vs21e": -4.6,
+        "vs50d": -7.7,
+        "vs200d": -6.4,
+        "offHigh": -11.9
+      },
+      {
+        "ticker": "QQQ",
+        "close": 626.53,
+        "chgPct": -0.83,
+        "cr": 1,
+        "distDays": 7,
+        "vs21e": -3.9,
+        "vs50d": -8.4,
+        "vs200d": -8.7,
+        "offHigh": -17.9
+      },
+      {
+        "ticker": "IWM",
+        "close": 256.57,
+        "chgPct": -1.27,
+        "cr": 3,
+        "distDays": 8,
+        "vs21e": -4.7,
+        "vs50d": -6.4,
+        "vs200d": -8.4,
+        "offHigh": -15.9
+      }
+    ],
+    "internals": {
+      "above50maPct": 29,
+      "movers4PctUp": 96,
+      "movers4PctDown": 183,
+      "t2108": 30.4,
+      "newHighs": 83,
+      "newLows": 626,
+      "advancers": 1654,
+      "decliners": 3703,
+      "stage2Pct": 17,
+      "stage4Pct": 67
+    }
+  },
+  "macroTape": {
+    "vix": {
+      "value": 25.4,
+      "chgPct": 3.21
+    },
+    "us10y": {
+      "value": 4.84,
+      "chgPct": -0.4
+    },
+    "wti": {
+      "value": 75.73,
+      "chgPct": -2.53
+    },
+    "dxy": {
+      "value": 30.26,
+      "chgPct": -0.13,
+      "proxy": "UUP"
+    },
+    "note": "10Y yield at 4.84% and VIX at 25.40 keep broad growth compressed; WTI drop to $75.73 accelerated breakdowns across Oil Majors, E&P, and Oil Field Equipment."
+  },
+  "breakouts": [
+    {
+      "ticker": "ORCL",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 108.35,
+      "chgPct": 9.9,
+      "zvr": 2.6,
+      "thrust": 4.9,
+      "cr": 78,
+      "rs": 9,
+      "layer": "Neoclouds + Hyperscalers",
+      "note": "Q2 IaaS +146% & $638B RPO; RS 9 skip trap"
+    },
+    {
+      "ticker": "NET",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 343.54,
+      "chgPct": 10.3,
+      "zvr": 1.6,
+      "thrust": 2.3,
+      "cr": 83,
+      "rs": 94,
+      "layer": "Cloud + Network Sec",
+      "note": "7-yr >$8.6B AI deal & raised FY26 guidance"
+    },
+    {
+      "ticker": "WOLF",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 13.1,
+      "zvr": 1.6,
+      "thrust": 2.3,
+      "cr": 88,
+      "rs": 17,
+      "layer": "EV · Auto Parts",
+      "note": "Oversold bounce; RS 17 laggard"
+    },
+    {
+      "ticker": "GENI",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 8.8,
+      "zvr": 1.8,
+      "thrust": 2,
+      "cr": 62,
+      "rs": 22,
+      "layer": "Gaming / Sports Data",
+      "note": "Craig-Hallum >$100M H2 FCF commentary; RS 22"
+    },
+    {
+      "ticker": "GGAL",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 6.1,
+      "zvr": 1.6,
+      "thrust": 1.7,
+      "cr": 88,
+      "rs": 13,
+      "layer": "LatAm Financials",
+      "note": "JPM Overweight ($43 PT); RS 13"
+    },
+    {
+      "ticker": "DT",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 4.4,
+      "zvr": 1.7,
+      "thrust": 1.6,
+      "cr": 71,
+      "rs": 77,
+      "layer": "Observability",
+      "note": "Sympathy cloud bid; RS 77"
+    },
+    {
+      "ticker": "FLUT",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 5.1,
+      "zvr": 1.2,
+      "thrust": 1.4,
+      "cr": 80,
+      "rs": 6,
+      "layer": "Online Betting",
+      "note": "Low-RS bounce; RS 6"
+    },
+    {
+      "ticker": "BRBR",
+      "types": [
+        "SB4%"
+      ],
+      "price": 17.85,
+      "chgPct": 6.06,
+      "zvr": 1.4,
+      "thrust": 1.3,
+      "cr": 88,
+      "rs": 97,
+      "layer": "Food + Beverages",
+      "note": "High-RS defensive staples breakout with 88% CR"
+    },
+    {
+      "ticker": "FSLY",
+      "types": [
+        "SB4%"
+      ],
+      "price": 18.81,
+      "chgPct": 8.67,
+      "zvr": 1.2,
+      "thrust": 1.2,
+      "cr": 74,
+      "rs": 91,
+      "layer": "CDN + Edge Cloud",
+      "note": "Sympathy breakout on NET AI deal"
+    },
+    {
+      "ticker": "FLEX",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 4.4,
+      "zvr": 1.6,
+      "thrust": 1,
+      "cr": 58,
+      "rs": 25,
+      "layer": "EMS / Mfg",
+      "note": "Axiom spin-off & 7% margin target; RS 25"
+    },
+    {
+      "ticker": "GO",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 4.3,
+      "zvr": 1,
+      "thrust": 0.9,
+      "cr": 77,
+      "rs": 65,
+      "layer": "Discount Retail",
+      "note": "Defensive retail bid"
+    },
+    {
+      "ticker": "DDOG",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 6.3,
+      "zvr": 0.9,
+      "thrust": 0.8,
+      "cr": 81,
+      "rs": 62,
+      "layer": "Cloud Monitoring",
+      "note": "Cloud sympathy bid"
+    },
+    {
+      "ticker": "JBS",
+      "types": [
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 3.2,
+      "zvr": 0.9,
+      "thrust": 0.8,
+      "cr": 71,
+      "rs": 81,
+      "layer": "Food + Beverages",
+      "note": "Staples rotation"
+    },
+    {
+      "ticker": "PPC",
+      "types": [
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 2.7,
+      "zvr": 1.2,
+      "thrust": 0.8,
+      "cr": 66,
+      "rs": 59,
+      "layer": "Food + Beverages",
+      "note": "Staples bid"
+    },
+    {
+      "ticker": "FLNC",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 6.9,
+      "zvr": 1.1,
+      "thrust": 0.7,
+      "cr": 74,
+      "rs": 6,
+      "layer": "Energy Storage",
+      "note": "Low-RS bounce; skip"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "SEZL",
+      "price": 141.85,
+      "chgPct": -5.68,
+      "zvr": 1.07,
+      "cr": 11,
+      "rs": 91,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN >=3%"
+      ],
+      "note": "Closed near lows on elevated vol; tighten stops"
+    },
+    {
+      "list": "PORT",
+      "ticker": "INTA",
+      "price": 40.49,
+      "chgPct": -4.96,
+      "zvr": 1.54,
+      "cr": 17,
+      "rs": 85,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN >=3%"
+      ],
+      "note": "High-volume breakdown (1.54x ZVR); respect stop rule"
+    },
+    {
+      "list": "PORT",
+      "ticker": "IPAR",
+      "price": 131.52,
+      "chgPct": -3.8,
+      "zvr": 0.96,
+      "cr": 8,
+      "rs": 91,
+      "alerts": [
+        "2Q DECEL",
+        "DOWN >=3%"
+      ],
+      "note": "Ex-div $0.80 today; 8% CR & 2Q deceleration flag"
+    },
+    {
+      "list": "PORT",
+      "ticker": "CROX",
+      "price": 142.13,
+      "chgPct": -2.6,
+      "zvr": 1.12,
+      "cr": 9,
+      "rs": 87,
+      "alerts": [
+        "HEAVY SELL"
+      ],
+      "note": "Closed near lows on above-avg volume"
+    },
+    {
+      "list": "PORT",
+      "ticker": "QQQ",
+      "price": 626.53,
+      "chgPct": -0.83,
+      "zvr": 0.92,
+      "cr": 1,
+      "rs": 45,
+      "alerts": [
+        "BELOW 10W VOL",
+        "RS <70"
+      ],
+      "note": "O'Neil sell rule active; 7 distribution days"
+    },
+    {
+      "list": "PORT",
+      "ticker": "PRCH",
+      "price": null,
+      "chgPct": -1.47,
+      "zvr": 0.67,
+      "cr": 7,
+      "rs": 97,
+      "alerts": [
+        "LATE 4B+"
+      ],
+      "note": "Late-stage base warning; 7% CR close"
+    },
+    {
+      "list": "PORT",
+      "ticker": "BOX",
+      "price": 44.82,
+      "chgPct": -1.21,
+      "zvr": 0.78,
+      "cr": 39,
+      "rs": 94,
+      "alerts": [
+        "ER"
+      ],
+      "note": "Post-earnings consolidation"
+    },
+    {
+      "list": "PORT",
+      "ticker": "MGNI",
+      "price": null,
+      "chgPct": -0.89,
+      "zvr": 1.01,
+      "cr": 35,
+      "rs": 95,
+      "alerts": [
+        "2Q DECEL"
+      ],
+      "note": "2Q decel alert on 1.01x vol"
+    },
+    {
+      "list": "PORT",
+      "ticker": "RPD",
+      "price": null,
+      "chgPct": -0.21,
+      "zvr": 1.22,
+      "cr": 50,
+      "rs": 97,
+      "alerts": [
+        "LATE 4B+"
+      ],
+      "note": "Late-stage warning; held flat in Threat Ops"
+    },
+    {
+      "list": "PORT",
+      "ticker": "SG",
+      "price": 12.8,
+      "chgPct": 0.95,
+      "zvr": 0.94,
+      "cr": 19,
+      "rs": 96,
+      "alerts": [
+        "GAP FADE +2"
+      ],
+      "note": "Faded Meta Muse AI ordering gap to 19% CR"
+    },
+    {
+      "list": "PORT",
+      "ticker": "SN",
+      "price": null,
+      "chgPct": 1.7,
+      "zvr": 0.36,
+      "cr": 30,
+      "rs": 97,
+      "alerts": [
+        "2Q DECEL"
+      ],
+      "note": "Light-volume bounce; monitor 2Q decel"
+    },
+    {
+      "list": "FLG",
+      "ticker": "OKTA",
+      "price": 206.54,
+      "chgPct": 5.2,
+      "zvr": 0.48,
+      "cr": 79,
+      "rs": 97,
+      "alerts": [
+        "LATE 4B+",
+        "THIN VOL"
+      ],
+      "note": "Strong bounce off $194.05 LoD on light volume"
+    },
+    {
+      "list": "FLG",
+      "ticker": "AMPL",
+      "price": null,
+      "chgPct": 1.9,
+      "zvr": 0.55,
+      "cr": 77,
+      "rs": 98,
+      "alerts": [
+        "2Q DECEL",
+        "LATE 4B+",
+        "NEG MRG"
+      ],
+      "note": "Multiple O'Neil caution flags"
+    },
+    {
+      "list": "FLG",
+      "ticker": "GME",
+      "price": null,
+      "chgPct": 2.33,
+      "zvr": 0.87,
+      "cr": 47,
+      "rs": 35,
+      "alerts": [
+        "BELOW 10W VOL"
+      ],
+      "note": "RS 35 laggard"
+    }
+  ],
+  "layerUpdates": {
+    "summary": "12 Leading | 2 Emerging | 19 Weakening | 8 Breaking Down | 105 Lagging (of 146 layers); Cyber & CDN carried all thrust while Energy/Oil and Staffing broke down.",
+    "rows": [
+      {
+        "layer": "Platform + Endpoint",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 100,
+        "delta1w": null,
+        "todayPct": 1.9,
+        "thrust": 2.8,
+        "leaders": [
+          "LAES",
+          "PANW",
+          "S"
+        ],
+        "note": "8/10 green; #1 layer"
+      },
+      {
+        "layer": "Cloud + Network Sec",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": null,
+        "todayPct": 3.9,
+        "thrust": 4.8,
+        "leaders": [
+          "RDWR",
+          "ZS",
+          "NET"
+        ],
+        "note": "5/6 green; NET $8.6B deal"
+      },
+      {
+        "layer": "Threat Ops",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": null,
+        "todayPct": -0.2,
+        "thrust": null,
+        "leaders": [
+          "RPD",
+          "TENB",
+          "QLYS"
+        ],
+        "note": "2/6 green"
+      },
+      {
+        "layer": "CDN + Edge Cloud",
+        "theme": "Cloud",
+        "status": "Leading",
+        "rank": 94,
+        "delta1w": null,
+        "todayPct": 4.4,
+        "thrust": 5,
+        "leaders": [
+          "NET",
+          "FSLY"
+        ],
+        "note": "3/4 green; highest thrust"
+      },
+      {
+        "layer": "Equity REITs",
+        "theme": "Real Estate",
+        "status": "Emerging",
+        "rank": 79,
+        "delta1w": 25,
+        "todayPct": -0.9,
+        "thrust": null,
+        "leaders": [
+          "AHR",
+          "WELL",
+          "HR"
+        ],
+        "note": "1W +25 emergence"
+      },
+      {
+        "layer": "Comm Equipment",
+        "theme": "Tech",
+        "status": "Emerging",
+        "rank": 76,
+        "delta1w": 15,
+        "todayPct": -0.5,
+        "thrust": null,
+        "leaders": [
+          "FEIM",
+          "PI",
+          "TSAT"
+        ],
+        "note": "1W +15 emergence"
+      },
+      {
+        "layer": "Staffing + HR",
+        "theme": "Industrials",
+        "status": "Breaking Down",
+        "rank": null,
+        "delta1w": -13,
+        "todayPct": null,
+        "thrust": -8.3,
+        "leaders": [],
+        "note": "Worst negative thrust (-8.3)"
+      },
+      {
+        "layer": "Oil Majors",
+        "theme": "Energy",
+        "status": "Breaking Down",
+        "rank": null,
+        "delta1w": -13,
+        "todayPct": null,
+        "thrust": -3.6,
+        "leaders": [],
+        "note": "WTI $75.73 pressure"
+      },
+      {
+        "layer": "E&P",
+        "theme": "Energy",
+        "status": "Breaking Down",
+        "rank": null,
+        "delta1w": -7,
+        "todayPct": null,
+        "thrust": -4.1,
+        "leaders": [],
+        "note": "Energy liquidation"
+      }
+    ]
+  },
+  "focusSetups": [
+    {
+      "ticker": "NET",
+      "grade": "A",
+      "status": "Watchlist-Only",
+      "layer": "Cloud + Network Sec (99)",
+      "price": 343.54,
+      "chgPct": 10.3,
+      "pivot": 345,
+      "stop": 319.49,
+      "rs": 94,
+      "adr": 7.4,
+      "zvr": 1.6,
+      "cr": 83,
+      "dollarVolM": 1600,
+      "siPct": "2.77-3.16%",
+      "dtc": "1.72-4.37"
+    },
+    {
+      "ticker": "RDWR",
+      "grade": "A",
+      "status": "Watchlist-Only",
+      "layer": "Cloud + Network Sec (99)",
+      "price": 42.8,
+      "chgPct": 5.91,
+      "pivot": 44.64,
+      "stop": 39.8,
+      "rs": 97,
+      "adr": null,
+      "zvr": 1.7,
+      "cr": 71,
+      "dollarVolM": 24,
+      "siPct": "2.33%",
+      "dtc": "1.38"
+    },
+    {
+      "ticker": "S",
+      "grade": "A",
+      "status": "Watchlist-Only",
+      "layer": "Platform + Endpoint (100)",
+      "price": 31.83,
+      "chgPct": 4.96,
+      "pivot": 34.19,
+      "stop": 29.6,
+      "rs": 98,
+      "adr": 5.9,
+      "zvr": null,
+      "cr": null,
+      "dollarVolM": 460,
+      "siPct": "8.4-8.93%",
+      "dtc": "2.77-2.81"
+    },
+    {
+      "ticker": "OKTA",
+      "grade": "A-",
+      "status": "Watchlist-Only",
+      "layer": "Identity + Access (96)",
+      "price": 206.54,
+      "chgPct": 5.2,
+      "pivot": 210,
+      "stop": 192.08,
+      "rs": 97,
+      "adr": 8,
+      "zvr": 0.48,
+      "cr": 79,
+      "dollarVolM": 823,
+      "siPct": "4.36%",
+      "dtc": "2.1"
+    },
+    {
+      "ticker": "PANW",
+      "grade": "A-",
+      "status": "Watchlist-Only",
+      "layer": "Platform + Endpoint (100)",
+      "price": 439.64,
+      "chgPct": 2.2,
+      "pivot": 481,
+      "stop": 408.87,
+      "rs": 97,
+      "adr": 6,
+      "zvr": null,
+      "cr": null,
+      "dollarVolM": null,
+      "siPct": "2.9%",
+      "dtc": "2.38"
+    },
+    {
+      "ticker": "FTNT",
+      "grade": "A-",
+      "status": "Watchlist-Only",
+      "layer": "Cloud + Network Sec (99)",
+      "price": 171.6,
+      "chgPct": 1.92,
+      "pivot": 197.13,
+      "stop": 159.59,
+      "rs": 95,
+      "adr": null,
+      "zvr": null,
+      "cr": null,
+      "dollarVolM": 772,
+      "siPct": null,
+      "dtc": null
+    },
+    {
+      "ticker": "OSPN",
+      "grade": "B",
+      "status": "Watchlist-Only",
+      "layer": "Platform + Endpoint (100)",
+      "price": 24.27,
+      "chgPct": 0.43,
+      "pivot": 27.45,
+      "stop": 22.57,
+      "rs": 96,
+      "adr": null,
+      "zvr": 0.8,
+      "cr": 74,
+      "dollarVolM": null,
+      "siPct": null,
+      "dtc": null
+    }
+  ],
+  "extendedMovers": [
+    {
+      "ticker": "WOR",
+      "session": "AH",
+      "price": 60.85,
+      "chgPct": 12.06,
+      "vol": "91K",
+      "note": "Q2 FY27 EPS $0.90 (+$0.19) & rev $381.1M beat"
+    },
+    {
+      "ticker": "BKD",
+      "session": "AH",
+      "price": 10.29,
+      "chgPct": 5.76,
+      "vol": "20K",
+      "note": "After-hours strength"
+    },
+    {
+      "ticker": "HEI",
+      "session": "AH",
+      "price": 350,
+      "chgPct": -2.1,
+      "vol": "25K",
+      "note": "Sell-the-news despite record Q4 ($1.77 EPS, $1,459.1M sales)"
+    },
+    {
+      "ticker": "NDSN",
+      "session": "AH",
+      "price": 315.83,
+      "chgPct": -1.02,
+      "vol": "134K",
+      "note": "Faded +1.85% pop after Q4 beat & FY27 guide above consensus"
+    }
+  ],
+  "breakdowns": [
+    {
+      "ticker": "KMTS",
+      "price": 24.54,
+      "chgPct": -14.23,
+      "note": "Gap-down breakdown held on 4.58M vol"
+    },
+    {
+      "ticker": "SEZL",
+      "price": 141.85,
+      "chgPct": -5.68,
+      "note": "PORT heavy sell; 11% CR"
+    },
+    {
+      "ticker": "INTA",
+      "price": 40.49,
+      "chgPct": -4.96,
+      "note": "PORT heavy sell on 1.54x ZVR"
+    },
+    {
+      "ticker": "IPAR",
+      "price": 131.52,
+      "chgPct": -3.8,
+      "note": "Ex-div $0.80; 8% CR & 2Q decel"
+    },
+    {
+      "ticker": "CROX",
+      "price": 142.13,
+      "chgPct": -2.6,
+      "note": "PORT heavy sell; 9% CR"
+    }
+  ],
+  "radar": [
+    {
+      "date": "2026-12-16",
+      "events": [
+        "US Nov Retail Sales (8:30 AM ET)",
+        "US Flash PMIs (9:45 AM ET)",
+        "BMO: JBL (±11.0%), TTC (±7.1%)",
+        "AMC: MLKN (±15.3%), LEN (±8.8%)"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "events": [
+        "ECB & BoE Rate Decisions",
+        "BMO: FCEL (±19.0%), BB (±15.8%), KMX (±12.5%), ACN (±10.1%), FDS (±8.5%), CTAS (±6.3%), GIS (±5.7%)",
+        "AMC: MU (±13.6%), AVO (±11.9%), NKE (±9.5%)"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "events": [
+        "BoJ Rate Decision",
+        "Quadruple Witching"
+      ]
+    }
+  ],
+  "skipTraps": [
+    {
+      "ticker": "ORCL",
+      "reason": "RS 9 deep repair despite +9.9% earnings gap"
+    },
+    {
+      "ticker": "WOLF",
+      "reason": "RS 17 dead-cat bounce"
+    },
+    {
+      "ticker": "KOD",
+      "reason": "Faded +10.89% PM gap to +3.40% close / $120 AH"
+    },
+    {
+      "ticker": "TSLA",
+      "reason": "Faded +3.7% PM gap to +1.01% close"
+    },
+    {
+      "ticker": "AMPL",
+      "reason": "Triple O'Neil flags: 2Q DECEL, LATE 4B+, NEG MRG"
+    },
+    {
+      "ticker": "KMTS",
+      "reason": "-14.23% gap-down breakdown"
+    }
+  ]
+}
