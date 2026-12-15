@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-15-0711",
-  "generatedAt": "2026-12-15T12:11:35.032Z",
+  "id": "zanger-2026-12-15-0916",
+  "generatedAt": "2026-12-15T14:16:39.051Z",
   "stamp": {
     "date": "2026-12-15",
-    "hhmm": "0711",
-    "pretty": "2026-12-15 07:11 ET",
-    "hours": 7,
-    "minutes": 11,
+    "hhmm": "0916",
+    "pretty": "2026-12-15 09:16 ET",
+    "hours": 9,
+    "minutes": 16,
     "day": 2
   },
   "clock": {
@@ -16,18 +16,18 @@
   },
   "mode": "Live Intraday (553 quotes from https://themepulse.vercel.app)",
   "phase": {
-    "id": "midday",
-    "label": "INTRADAY UPDATE",
-    "subtitle": "Fresh breakouts, volume flow & tape health check",
-    "accent": "#4ade80"
+    "id": "premarket",
+    "label": "PRE-MARKET BRIEF",
+    "subtitle": "Overnight futures, pre-market gappers & today's watchlist focus",
+    "accent": "#fbbf24"
   },
   "pipelineDate": "2026-12-15",
-  "subject": "🎯 Best Setups: RPD, BJRI, BH · 17 BO · ⚠️ 8 DMG | SPY -1.1% QQQ -1.4% — 07:11 ET",
+  "subject": "☀️ Pre-Market Brief: 6 Gappers · 8 On Deck | S&P +0.7% NQ +1.0% — 09:16 ET",
   "breakoutCount": 17,
   "moverCount": 18,
   "market": {
     "decision": "NO",
-    "score": 28,
+    "score": 29,
     "positionSize": "NONE",
     "regime": "Downtrend",
     "indices": [
@@ -67,55 +67,55 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 702.2056,
-        "change": 4.78,
-        "changePct": 0.68
+        "price": 702.46,
+        "change": 5.03,
+        "changePct": 0.72
       },
       {
         "name": "Nasdaq 100",
-        "price": 636.86,
-        "change": 5.06,
-        "changePct": 0.8
+        "price": 638.2,
+        "change": 6.4,
+        "changePct": 1.01
       },
       {
         "name": "Russell 2000",
-        "price": 261.4351,
-        "change": 0.52,
-        "changePct": 0.2
+        "price": 261.12,
+        "change": 0.2,
+        "changePct": 0.08
       },
       {
         "name": "Dow",
-        "price": 488.01999,
-        "change": 2.71,
-        "changePct": 0.56
+        "price": 487.3525,
+        "change": 2.04,
+        "changePct": 0.42
       },
       {
         "name": "Crude Oil",
-        "price": 76.45,
-        "change": -1.07,
-        "changePct": -1.38029
+        "price": 76.1,
+        "change": -1.42,
+        "changePct": -1.83179
       },
       {
         "name": "Gold",
-        "price": 3718.8,
-        "change": 29.2,
-        "changePct": 0.79141
+        "price": 3697.3,
+        "change": 7.7,
+        "changePct": 0.20869
       },
       {
         "name": "BTC/USD",
-        "price": 45467.35,
-        "change": -229.896,
-        "changePct": -0.50309
+        "price": 45392.95,
+        "change": -304.296,
+        "changePct": -0.6659
       }
     ],
     "vix": {
-      "price": 24,
-      "change": -2.48,
+      "price": 23.62,
+      "change": -4.02,
       "label": "High"
     },
     "tnx": {
-      "price": 4.86,
-      "change": -0.49
+      "price": 4.87,
+      "change": 0.25
     },
     "sectors": {
       "positive": 2,
@@ -171,10 +171,10 @@
       "label": "Clear"
     },
     "commentary": [
-      "Market Quality 28/100 (NO · NONE size · Downtrend). Defensive tape — capital preservation mode; avoid forcing breakouts.",
+      "Market Quality 29/100 (NO · NONE size · Downtrend). Defensive tape — capital preservation mode; avoid forcing breakouts.",
       "Index action: SPY -1.11% (CR 0%) · QQQ -1.37% (CR 0%) · IWM -0.89% (CR 1%) · DIA -1.00% (CR 1%). IWM leading vs QQQ lagging. Indices are fading near session lows — watch for failed breakouts.",
       "Breadth & rotation: 41% of liquid leaders green intraday (222↑ / 326↓); 2/11 sectors positive (leaders: XLU +0.8%, XLY +0.1%; laggards: XLC -1.9%, XLK -1.8%); 35% of stocks >50MA; Stockbee 4% movers 96↑ vs 183↓ (T2108 30.3%).",
-      "Tape & risk: VIX 24.00 (-2.5%) — high volatility · 10Y yield 4.86% (-0.5%) · Breakout hold rate 15/17 (88%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 17 breakouts firing against a weak tape — demand top RS/CR and tight risk."
+      "Tape & risk: VIX 23.62 (-4.0%) — high volatility · 10Y yield 4.87% (+0.3%) · Breakout hold rate 15/17 (88%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 17 breakouts firing against a weak tape — demand top RS/CR and tight risk."
     ]
   },
   "delta": {
@@ -1596,1382 +1596,7 @@
       "inAdr5Liq": false
     }
   ],
-  "goToAnalysis": {
-    "totalMatched": 48,
-    "gradeCounts": {
-      "A+": 3,
-      "A": 1,
-      "B": 9,
-      "C": 35
-    },
-    "leaders": [
-      {
-        "ticker": "RPD",
-        "company": "Rapid7, Inc.",
-        "theme": "Cyber",
-        "layer": "Threat Operations",
-        "layerStatus": "lead",
-        "tier": "lead",
-        "grade": "A+",
-        "aPlusScore": 85,
-        "gradeTone": "good",
-        "aPlusTip": "A+ (85/100) · Tape 30/50 (Thr +16, CR +6, Grn +8) · Struct 42/50 (RS +15, EMA/Fresh +14, PP/BO +10, Theme +3) · Group +5 (Layer RS 99 (+4), Ind RS 79 (+1)) · Alpha +8 (PEAD +6, UDV +2)",
-        "price": 18.62,
-        "chg": 8.25581,
-        "fromOpen": 7.754629629629628,
-        "thrust": 1.7,
-        "zvr": 1.85,
-        "cr": 62,
-        "rs": 97,
-        "eps": 27,
-        "adr": 8.8,
-        "off52": -8.4,
-        "sma20Pct": 11.9,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 2,
-        "avgDollarVol": 34092253,
-        "breakoutTypes": [
-          "SB4%",
-          "SB$"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 52,
-        "earningsDisplay": "~2/6/2027",
-        "topHeadline": "Rapid7 Predicts AI Accountability and Exposure Intelligence Will Shape Cybersecurity in 2027",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "/news/432356/rapid7-predicts-ai-accountability-and-exposure-intelligence-will-shape-cybersecurity-in-2027",
-        "headlines": [
-          {
-            "title": "Rapid7 Predicts AI Accountability and Exposure Intelligence Will Shape Cybersecurity in 2027",
-            "source": "",
-            "date": "Dec-10-26 09:00AM",
-            "url": "/news/432356/rapid7-predicts-ai-accountability-and-exposure-intelligence-will-shape-cybersecurity-in-2027"
-          }
-        ]
-      },
-      {
-        "ticker": "BJRI",
-        "company": "BJ's Restaurants, Inc.",
-        "theme": "Consumer",
-        "layer": "Restaurants + QSR",
-        "layerStatus": "lead",
-        "tier": "lead",
-        "grade": "A+",
-        "aPlusScore": 85,
-        "gradeTone": "good",
-        "aPlusTip": "A+ (85/100) · Tape 29/50 (Thr +8, CR +13, Grn +8) · Struct 36/50 (RS +14, EMA/Fresh +14, PP/BO +0, Consumer×9 +8) · Group +10 (Layer RS 96 (+4), Ind RS 92 (+3), #2/30 (+3)) · Fund EPS 86 +2 · Alpha +8 (PEAD +6, UDV +2)",
-        "price": 64.45,
-        "chg": 4.08592,
-        "fromOpen": 3.4510433386838013,
-        "thrust": 0.9,
-        "zvr": 0.97,
-        "cr": 94,
-        "rs": 93,
-        "eps": 86,
-        "adr": 4.4,
-        "off52": -13.6,
-        "sma20Pct": 4.5,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 31770110,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 41,
-        "earningsDisplay": "~1/26/2027",
-        "topHeadline": "Jack in the Box appoints BJs vet as CFO",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "https://finance.yahoo.com/markets/stocks/articles/jack-box-appoints-bj-vet-150200161.html",
-        "headlines": [
-          {
-            "title": "Jack in the Box appoints BJs vet as CFO",
-            "source": "",
-            "date": "Dec-11-26 10:02AM",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/jack-box-appoints-bj-vet-150200161.html"
-          },
-          {
-            "title": "Jack in the Box Names Tom Houdek CFO",
-            "source": "",
-            "date": "08:06AM",
-            "url": "https://finance.yahoo.com/small-business/articles/jack-box-names-tom-houdek-130611974.html"
-          }
-        ]
-      },
-      {
-        "ticker": "CHEF",
-        "company": "The Chefs' Warehouse, Inc.",
-        "theme": "Consumer",
-        "layer": "Food + Beverages",
-        "layerStatus": "weak",
-        "tier": "lead",
-        "grade": "A+",
-        "aPlusScore": 82,
-        "gradeTone": "good",
-        "aPlusTip": "A+ (82/100) · Tape 27/50 (Thr +7, CR +12, Grn +8) · Struct 37/50 (RS +14, EMA/Fresh +14, PP/BO +4, Consumer×9 +5) · Group +8 (Layer RS 76 (+2), Ind RS 96 (+3), #2/7 (+3)) · Fund EPS 82 +2 · Alpha +8 (PEAD +6, UDV +2)",
-        "price": 112.66,
-        "chg": 3.14961,
-        "fromOpen": 3.8245323011703913,
-        "thrust": 0.8,
-        "zvr": 0.93,
-        "cr": 91,
-        "rs": 92,
-        "eps": 82,
-        "adr": 3.6,
-        "off52": -4.9,
-        "sma20Pct": 7.1,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 2,
-        "avgDollarVol": 50788707,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 40,
-        "earningsDisplay": "~1/25/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "BH",
-        "company": "Biglari Holdings Inc.",
-        "theme": "Consumer",
-        "layer": "Restaurants + QSR",
-        "layerStatus": "lead",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 67,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (67/100) · Tape 25/50 (Thr +3, CR +14, Grn +8) · Struct 35/50 (RS +13, EMA/Fresh +14, PP/BO +0, Consumer×9 +8) · Group +5 (Layer RS 96 (+4), Ind RS 92 (+3), #23/30 (-2)) · Alpha +2 (UDV +2)",
-        "price": 415.54,
-        "chg": 2.60247,
-        "fromOpen": 3.7319953069222978,
-        "thrust": 0.3,
-        "zvr": 0.59,
-        "cr": 98,
-        "rs": 90,
-        "eps": 19,
-        "adr": 4.5,
-        "off52": -14.1,
-        "sma20Pct": 9,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 30289542,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 49,
-        "earningsDisplay": "~2/3/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "EAT",
-        "company": "Brinker International, Inc.",
-        "theme": "Consumer",
-        "layer": "Restaurants + QSR",
-        "layerStatus": "lead",
-        "tier": "lead",
-        "grade": "B",
-        "aPlusScore": 63,
-        "gradeTone": "amber",
-        "aPlusTip": "B (63/100) · Tape 14/50 (Thr +4, CR +6, Grn +4) · Struct 38/50 (RS +14, EMA/Fresh +14, PP/BO +2, Consumer×9 +8) · Group +7 (Layer RS 96 (+4), Ind RS 92 (+3)) · Alpha +4 (PEAD +4)",
-        "price": 216.72,
-        "chg": 0.91265,
-        "fromOpen": -0.1290322580645209,
-        "thrust": 0.4,
-        "zvr": 2,
-        "cr": 64,
-        "rs": 92,
-        "eps": 73,
-        "adr": 4.6,
-        "off52": -15,
-        "sma20Pct": 5.5,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 1,
-        "avgDollarVol": 257501938,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 61,
-        "earningsDisplay": "~2/15/2027",
-        "topHeadline": "Wells Fargo Turns More Defensive On Restaurant Stocks Heading Into 2027  What It Sees For EAT, MCD, DPZ",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "https://finance.yahoo.com/markets/stocks/articles/wells-fargo-turns-more-defensive-130225459.html",
-        "headlines": [
-          {
-            "title": "Wells Fargo Turns More Defensive On Restaurant Stocks Heading Into 2027  What It Sees For EAT, MCD, DPZ",
-            "source": "",
-            "date": "Dec-14-26 08:02AM",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/wells-fargo-turns-more-defensive-130225459.html"
-          },
-          {
-            "title": "5 trends shaping todays restaurant supply chains",
-            "source": "",
-            "date": "Dec-08-26 10:00AM",
-            "url": "https://finance.yahoo.com/small-business/articles/5-trends-shaping-today-restaurant-150000551.html"
-          }
-        ]
-      },
-      {
-        "ticker": "WEN",
-        "company": "The Wendy's Company",
-        "theme": "Consumer",
-        "layer": "Restaurants + QSR",
-        "layerStatus": "lead",
-        "tier": "lead",
-        "grade": "B",
-        "aPlusScore": 63,
-        "gradeTone": "amber",
-        "aPlusTip": "B (63/100) · Tape 21/50 (Thr +2, CR +11, Grn +8) · Struct 36/50 (RS +14, EMA/Fresh +14, PP/BO +0, Consumer×9 +8) · Group +5 (Layer RS 96 (+4), Ind RS 92 (+3), #19/30 (-2)) · Fund 2Q EPS Decel -3 · Alpha +4 (Overhead -4, PEAD +6, UDV +2)",
-        "price": 9.67,
-        "chg": 0.8342,
-        "fromOpen": 0.10351966873705098,
-        "thrust": 0.2,
-        "zvr": 0.73,
-        "cr": 84,
-        "rs": 92,
-        "eps": 27,
-        "adr": 3.8,
-        "off52": -2.2,
-        "sma20Pct": 6.3,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 65663381,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 49,
-        "earningsDisplay": "~2/3/2027",
-        "topHeadline": "'Bar Rescue' star Jon Taffer has a brutal warning for TGI Fridays and Red Lobster",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "https://finance.yahoo.com/markets/article/bar-rescue-star-jon-taffer-has-a-brutal-warning-for-tgi-fridays-and-red-lobster-183213802.html",
-        "headlines": [
-          {
-            "title": "'Bar Rescue' star Jon Taffer has a brutal warning for TGI Fridays and Red Lobster",
-            "source": "",
-            "date": "Dec-09-26 01:32PM",
-            "url": "https://finance.yahoo.com/markets/article/bar-rescue-star-jon-taffer-has-a-brutal-warning-for-tgi-fridays-and-red-lobster-183213802.html"
-          },
-          {
-            "title": "The fast food value war is over. The quality war is just beginning.",
-            "source": "",
-            "date": "Dec-04-26 09:09AM",
-            "url": "https://finance.yahoo.com/small-business/articles/fast-food-value-war-over-140908470.html"
-          }
-        ]
-      },
-      {
-        "ticker": "GDYN",
-        "company": "Grid Dynamics Holdings, Inc.",
-        "theme": "Software",
-        "layer": "IT Services",
-        "layerStatus": "weak",
-        "tier": "lead",
-        "grade": "B",
-        "aPlusScore": 63,
-        "gradeTone": "amber",
-        "aPlusTip": "B (63/100) · Tape 20/50 (Thr +1, CR +11, Grn +8) · Struct 35/50 (RS +16, EMA/Fresh +14, PP/BO +0, Software×5 +5) · Alpha +8 (PEAD +6, UDV +2)",
-        "price": 14.75,
-        "chg": 1.44429,
-        "fromOpen": 0.8891928864569243,
-        "thrust": 0.1,
-        "zvr": 0.47,
-        "cr": 87,
-        "rs": 98,
-        "eps": 43,
-        "adr": 4.6,
-        "off52": -3.3,
-        "sma20Pct": 4.5,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 23777738,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 41,
-        "earningsDisplay": "~1/26/2027",
-        "topHeadline": "Grid Dynamics to Host Analyst & Investor Day on March 24, 2027",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "/news/431803/grid-dynamics-to-host-analyst-investor-day-on-march-24-2027",
-        "headlines": [
-          {
-            "title": "Grid Dynamics to Host Analyst & Investor Day on March 24, 2027",
-            "source": "",
-            "date": "Dec-09-26 09:15AM",
-            "url": "/news/431803/grid-dynamics-to-host-analyst-investor-day-on-march-24-2027"
-          },
-          {
-            "title": "Grid Dynamics Awarded a 2026 AWS Partner Award",
-            "source": "",
-            "date": "Dec-02-26 08:15AM",
-            "url": "/news/429222/grid-dynamics-awarded-a-2026-aws-partner-award"
-          }
-        ]
-      },
-      {
-        "ticker": "APPN",
-        "company": "Appian Corporation",
-        "theme": "Software",
-        "layer": "Infrastructure Software",
-        "layerStatus": "lag",
-        "tier": "lead",
-        "grade": "B",
-        "aPlusScore": 60,
-        "gradeTone": "amber",
-        "aPlusTip": "B (60/100) · Tape 15/50 (Thr +2, CR +5, Grn +8) · Struct 36/50 (RS +15, EMA/Fresh +14, PP/BO +2, Software×5 +5) · Group +1 (Ind RS 79 (+1)) · Alpha +8 (PEAD +6, UDV +2)",
-        "price": 55.69,
-        "chg": 1.08913,
-        "fromOpen": 1.5314494074749163,
-        "thrust": 0.2,
-        "zvr": 1.12,
-        "cr": 56,
-        "rs": 97,
-        "eps": 17,
-        "adr": 5.8,
-        "off52": -5.2,
-        "sma20Pct": 1.4,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 1,
-        "avgDollarVol": 54912232,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 48,
-        "earningsDisplay": "~2/2/2027",
-        "topHeadline": "Appian Celebrates 2026 EMEA Innovation Award Winners",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "/news/433474/appian-celebrates-2026-emea-innovation-award-winners",
-        "headlines": [
-          {
-            "title": "Appian Celebrates 2026 EMEA Innovation Award Winners",
-            "source": "",
-            "date": "Today 04:00AM",
-            "url": "/news/433474/appian-celebrates-2026-emea-innovation-award-winners"
-          }
-        ]
-      },
-      {
-        "ticker": "COKE",
-        "company": "Coca-Cola Consolidated, Inc.",
-        "theme": "Consumer",
-        "layer": "Food + Beverages",
-        "layerStatus": "weak",
-        "tier": null,
-        "grade": "B",
-        "aPlusScore": 57,
-        "gradeTone": "amber",
-        "aPlusTip": "B (57/100) · Tape 23/50 (Thr +3, CR +12, Grn +8) · Struct 26/50 (RS +11, EMA/Fresh +6, PP/BO +4, Consumer×9 +5) · Group +5 (Layer RS 76 (+2), Ind RS 82 (+3)) · Alpha +3 (13F +3)",
-        "price": 210.89,
-        "chg": 1.28716,
-        "fromOpen": 0.004742033383919875,
-        "thrust": 0.3,
-        "zvr": 0.84,
-        "cr": 90,
-        "rs": 83,
-        "eps": 65,
-        "adr": 3.9,
-        "off52": -6.3,
-        "sma20Pct": -0.9,
-        "isFresh": true,
-        "emaStack": false,
-        "ppCount": 2,
-        "avgDollarVol": 109947079,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 47,
-        "earningsDisplay": "~2/1/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "PD",
-        "company": "PagerDuty, Inc.",
-        "theme": "Software",
-        "layer": "DevOps + Observability",
-        "layerStatus": "weak",
-        "tier": "lead",
-        "grade": "B",
-        "aPlusScore": 56,
-        "gradeTone": "amber",
-        "aPlusTip": "B (56/100) · Tape 13/50 (Thr +3, CR +2, Grn +8) · Struct 35/50 (RS +14, EMA/Fresh +14, PP/BO +2, Software×5 +5) · Group +2 (Layer RS 82 (+2)) · Alpha +6 (PEAD +6)",
-        "price": 16.74,
-        "chg": 2.38532,
-        "fromOpen": 1.5160703456640334,
-        "thrust": 0.3,
-        "zvr": 0.66,
-        "cr": 42,
-        "rs": 94,
-        "eps": 40,
-        "adr": 5.2,
-        "off52": -7.3,
-        "sma20Pct": 6.9,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 26142556,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": true,
-        "earningsDays": 69,
-        "earningsDisplay": "~2/23/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "SONO",
-        "company": "Sonos, Inc.",
-        "theme": "Consumer",
-        "layer": "Retail",
-        "layerStatus": "weak",
-        "tier": null,
-        "grade": "B",
-        "aPlusScore": 56,
-        "gradeTone": "amber",
-        "aPlusTip": "B (56/100) · Tape 14/50 (Thr +1, CR +9, Grn +4) · Struct 35/50 (RS +10, EMA/Fresh +14, PP/BO +6, Consumer×9 +5) · Group +4 (Ind RS 73 (+1), #3/5 (+3)) · Fund 2Q EPS Decel -3 · Alpha +6 (PEAD +6)",
-        "price": 18.37,
-        "chg": 0.65753,
-        "fromOpen": -0.8099352051835762,
-        "thrust": 0.1,
-        "zvr": 0.8,
-        "cr": 79,
-        "rs": 80,
-        "eps": 2,
-        "adr": 4.5,
-        "off52": -9.3,
-        "sma20Pct": 1.1,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 3,
-        "avgDollarVol": 30687931,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 40,
-        "earningsDisplay": "~1/25/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "RGR",
-        "company": "Sturm, Ruger & Company, Inc.",
-        "theme": "Defense",
-        "layer": "Weapons + Munitions",
-        "layerStatus": "emerg",
-        "tier": "lead",
-        "grade": "B",
-        "aPlusScore": 54,
-        "gradeTone": "amber",
-        "aPlusTip": "B (54/100) · Tape 13/50 (Thr +4, CR +5, Grn +4) · Struct 30/50 (RS +14, EMA/Fresh +14, PP/BO +2, Theme +0) · Group +3 (Layer RS 82 (+2), Ind RS 73 (+1)) · Alpha +8 (PEAD +6, UDV +2)",
-        "price": 52.81,
-        "chg": 1.77298,
-        "fromOpen": -0.358490566037728,
-        "thrust": 0.4,
-        "zvr": 0.83,
-        "cr": 60,
-        "rs": 94,
-        "eps": 30,
-        "adr": 3.6,
-        "off52": -3.1,
-        "sma20Pct": 2,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 1,
-        "avgDollarVol": 21518808,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 40,
-        "earningsDisplay": "~1/25/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "ANF",
-        "company": "Abercrombie & Fitch Co.",
-        "theme": "Consumer",
-        "layer": "Luxury + Apparel",
-        "layerStatus": "lag",
-        "tier": "lead",
-        "grade": "B",
-        "aPlusScore": 54,
-        "gradeTone": "amber",
-        "aPlusTip": "B (54/100) · Tape 14/50 (Thr +2, CR +8, Grn +4) · Struct 36/50 (RS +15, EMA/Fresh +14, PP/BO +2, Consumer×9 +5) · Group -4 (Layer RS 38 (-2), Ind RS 21 (-2)) · Alpha +8 (PEAD +6, UDV +2)",
-        "price": 182.38,
-        "chg": 2.08217,
-        "fromOpen": -0.03836667580158215,
-        "thrust": 0.2,
-        "zvr": 0.58,
-        "cr": 71,
-        "rs": 97,
-        "eps": 75,
-        "adr": 5.5,
-        "off52": -5.7,
-        "sma20Pct": 7.9,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 1,
-        "avgDollarVol": 231848267,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": true,
-        "rsl": false,
-        "earningsDays": -13,
-        "earningsDisplay": "~12/3/2026",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "JJSF",
-        "company": "J&J Snack Foods Corp.",
-        "theme": "Consumer",
-        "layer": "Food + Beverages",
-        "layerStatus": "weak",
-        "tier": null,
-        "grade": "C",
-        "aPlusScore": 42,
-        "gradeTone": "muted",
-        "aPlusTip": "C (42/100) · Tape 7/50 (Thr +0, CR +3, Grn +4) · Struct 35/50 (RS +10, EMA/Fresh +14, PP/BO +6, Consumer×9 +5) · Group +2 (Layer RS 76 (+2)) · Alpha +6 (PEAD +6) · Gap-fade -8",
-        "price": 92.25,
-        "chg": 0.0325309,
-        "fromOpen": -1.1042024013722118,
-        "thrust": 0,
-        "zvr": 1.08,
-        "cr": 48,
-        "rs": 81,
-        "eps": 32,
-        "adr": 3.5,
-        "off52": -7.5,
-        "sma20Pct": -0.9,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 4,
-        "avgDollarVol": 21088534,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 48,
-        "earningsDisplay": "~2/2/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "DBX",
-        "company": "Dropbox, Inc.",
-        "theme": "Software",
-        "layer": "Infrastructure Software",
-        "layerStatus": "lag",
-        "tier": null,
-        "grade": "C",
-        "aPlusScore": 41,
-        "gradeTone": "muted",
-        "aPlusTip": "C (41/100) · Tape 6/50 (Thr +1, CR +1, Grn +4) · Struct 31/50 (RS +12, EMA/Fresh +14, PP/BO +0, Software×5 +5) · Group +1 (Ind RS 79 (+1)) · Fund 2Q EPS Decel -3 · Alpha +6 (PEAD +6)",
-        "price": 36.66,
-        "chg": 0.27352,
-        "fromOpen": -0.1362026695723384,
-        "thrust": 0.1,
-        "zvr": 0.73,
-        "cr": 40,
-        "rs": 88,
-        "eps": 41,
-        "adr": 3.8,
-        "off52": -7.1,
-        "sma20Pct": 0.8,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 173785410,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 49,
-        "earningsDisplay": "~2/3/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "RSKD",
-        "company": "Riskified Ltd.",
-        "theme": "Software",
-        "layer": "Application Software",
-        "layerStatus": "lag",
-        "tier": "lead",
-        "grade": "C",
-        "aPlusScore": 32,
-        "gradeTone": "muted",
-        "aPlusTip": "C (32/100) · Tape 9/50 (Thr +1, CR +0, Grn +8) · Struct 35/50 (RS +16, EMA/Fresh +14, PP/BO +0, Software×5 +5) · Fund 2Q EPS Decel -3 · Alpha +8 (PEAD +6, UDV +2) · Squat Closing Range",
-        "price": 10.22,
-        "chg": 1.59046,
-        "fromOpen": 1.1881188118811892,
-        "thrust": 0.1,
-        "zvr": 0.41,
-        "cr": 30,
-        "rs": 98,
-        "eps": 17,
-        "adr": 5.2,
-        "off52": -8.2,
-        "sma20Pct": 0.6,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 23189732,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 54,
-        "earningsDisplay": "~2/8/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "QLYS",
-        "company": "Qualys, Inc.",
-        "theme": "Cyber",
-        "layer": "Threat Operations",
-        "layerStatus": "lead",
-        "tier": "lead",
-        "grade": "C",
-        "aPlusScore": 31,
-        "gradeTone": "muted",
-        "aPlusTip": "C (31/100) · Tape 4/50 (Thr +0, CR +0, Grn +4) · Struct 32/50 (RS +15, EMA/Fresh +14, PP/BO +0, Theme +3) · Group +5 (Layer RS 99 (+4), Ind RS 79 (+1)) · Alpha +6 (PEAD +6) · Squat Closing Range",
-        "price": 232.44,
-        "chg": 0,
-        "fromOpen": 0.4754906198668696,
-        "thrust": 0,
-        "zvr": 0.79,
-        "cr": 15,
-        "rs": 97,
-        "eps": 60,
-        "adr": 7.2,
-        "off52": -9.2,
-        "sma20Pct": 9.1,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 193771749,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": true,
-        "rsl": false,
-        "earningsDays": 46,
-        "earningsDisplay": "~1/31/2027",
-        "topHeadline": "Online Threats, Strong Sales Send Qualys Shares Higher",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "https://finance.yahoo.com/markets/stocks/articles/online-threats-strong-sales-send-123247054.html",
-        "headlines": [
-          {
-            "title": "Online Threats, Strong Sales Send Qualys Shares Higher",
-            "source": "",
-            "date": "Dec-11-26 07:32AM",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/online-threats-strong-sales-send-123247054.html"
-          },
-          {
-            "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
-            "source": "",
-            "date": "Dec-10-26 07:00AM",
-            "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
-          }
-        ]
-      },
-      {
-        "ticker": "MGNI",
-        "company": "Magnite, Inc.",
-        "theme": "Internet",
-        "layer": "Adtech",
-        "layerStatus": "lead",
-        "tier": "lead",
-        "grade": "C",
-        "aPlusScore": 23,
-        "gradeTone": "muted",
-        "aPlusTip": "C (23/100) · Tape 0/50 (Thr +0, CR +0, Grn +0) · Struct 36/50 (RS +15, EMA/Fresh +14, PP/BO +4, Theme +3) · Group +10 (Layer RS 88 (+4), Ind RS 94 (+3), #1/13 (+3)) · Fund 2Q EPS Decel -3 · Alpha +8 (PEAD +6, UDV +2) · Red-Day Penalty",
-        "price": 30.45,
-        "chg": -2.24719,
-        "fromOpen": -3.1488549618320705,
-        "thrust": -0.6,
-        "zvr": 1.09,
-        "cr": 12,
-        "rs": 96,
-        "eps": 94,
-        "adr": 4.2,
-        "off52": -3.8,
-        "sma20Pct": 7.2,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 2,
-        "avgDollarVol": 76415434,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 47,
-        "earningsDisplay": "~2/1/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "PANW",
-        "company": "Palo Alto Networks, Inc.",
-        "theme": "Cyber",
-        "layer": "Platform + Endpoint",
-        "layerStatus": "lead",
-        "tier": "lead",
-        "grade": "C",
-        "aPlusScore": 22,
-        "gradeTone": "muted",
-        "aPlusTip": "C (22/100) · Tape 4/50 (Thr +0, CR +0, Grn +4) · Struct 34/50 (RS +15, EMA/Fresh +14, PP/BO +2, Theme +3) · Group +5 (Layer RS 100 (+4), Ind RS 79 (+1)) · Fund 2Q EPS Decel -3 · Alpha +8 (PEAD +6, UDV +2) · Red-Day Penalty",
-        "price": 430.13,
-        "chg": -2.20317,
-        "fromOpen": 0.24763003490126945,
-        "thrust": -0.2,
-        "zvr": 0.61,
-        "cr": 18,
-        "rs": 97,
-        "eps": 18,
-        "adr": 5.8,
-        "off52": -10.6,
-        "sma20Pct": 8.5,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 1,
-        "avgDollarVol": 3157519846,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": true,
-        "rsl": false,
-        "earningsDays": -7,
-        "earningsDisplay": "~12/9/2026",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      },
-      {
-        "ticker": "DLTR",
-        "company": "Dollar Tree, Inc.",
-        "theme": "Consumer",
-        "layer": "Retail",
-        "layerStatus": "weak",
-        "tier": null,
-        "grade": "C",
-        "aPlusScore": 22,
-        "gradeTone": "muted",
-        "aPlusTip": "C (22/100) · Tape 0/50 (Thr +0, CR +0, Grn +0) · Struct 37/50 (RS +12, EMA/Fresh +14, PP/BO +6, Consumer×9 +5) · Group +6 (Ind RS 89 (+3), #3/10 (+3)) · Alpha +6 (PEAD +6) · Red-Day Penalty",
-        "price": 145.93,
-        "chg": -1.31864,
-        "fromOpen": -2.7133333333333343,
-        "thrust": -0.3,
-        "zvr": 0.93,
-        "cr": 2,
-        "rs": 87,
-        "eps": 67,
-        "adr": 3.6,
-        "off52": -7,
-        "sma20Pct": 0.1,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 4,
-        "avgDollarVol": 331442620,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 69,
-        "earningsDisplay": "~2/23/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
-      }
-    ],
-    "allGradedCount": 48,
-    "themeClusters": [
-      {
-        "theme": "Consumer",
-        "count": 16,
-        "aPlusCount": 2,
-        "aCount": 1,
-        "aPlusACount": 3,
-        "pctGreen": 56,
-        "avgChg": 0.24,
-        "avgZvr": 0.88,
-        "avgRs": 91,
-        "avgScore": 44,
-        "breakoutCount": 0,
-        "pp2Count": 9,
-        "emaStackCount": 12,
-        "rotationStatus": "lead",
-        "rankNow": 96,
-        "rankDelta1w": null,
-        "subLayers": [
-          {
-            "name": "Food + Beverages",
-            "count": 5
-          },
-          {
-            "name": "Restaurants + QSR",
-            "count": 5
-          },
-          {
-            "name": "Luxury + Apparel",
-            "count": 2
-          }
-        ],
-        "driverTags": [],
-        "catalysts": [
-          {
-            "ticker": "BJRI",
-            "title": "Jack in the Box appoints BJs vet as CFO",
-            "source": "",
-            "date": "Dec-11-26 10:02AM",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/jack-box-appoints-bj-vet-150200161.html"
-          },
-          {
-            "ticker": "BJRI",
-            "title": "Jack in the Box Names Tom Houdek CFO",
-            "source": "",
-            "date": "08:06AM",
-            "url": "https://finance.yahoo.com/small-business/articles/jack-box-names-tom-houdek-130611974.html"
-          },
-          {
-            "ticker": "EAT",
-            "title": "Wells Fargo Turns More Defensive On Restaurant Stocks Heading Into 2027  What It Sees For EAT, MCD, DPZ",
-            "source": "",
-            "date": "Dec-14-26 08:02AM",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/wells-fargo-turns-more-defensive-130225459.html"
-          }
-        ],
-        "why": "Concentrated in Food + Beverages (5) & Restaurants + QSR (5) · Leading rotation (rank 96) · avg +0.2%, 9 w/ multi-day PP accumulation.",
-        "aiWhy": null,
-        "topTickers": [
-          {
-            "ticker": "BJRI",
-            "grade": "A+",
-            "aPlusScore": 85,
-            "chg": 4.08592,
-            "zvr": 0.97,
-            "rs": 93,
-            "isBreakout": false
-          },
-          {
-            "ticker": "CHEF",
-            "grade": "A+",
-            "aPlusScore": 82,
-            "chg": 3.14961,
-            "zvr": 0.93,
-            "rs": 92,
-            "isBreakout": false
-          },
-          {
-            "ticker": "BH",
-            "grade": "A",
-            "aPlusScore": 67,
-            "chg": 2.60247,
-            "zvr": 0.59,
-            "rs": 90,
-            "isBreakout": false
-          },
-          {
-            "ticker": "EAT",
-            "grade": "B",
-            "aPlusScore": 63,
-            "chg": 0.91265,
-            "zvr": 2,
-            "rs": 92,
-            "isBreakout": false
-          },
-          {
-            "ticker": "WEN",
-            "grade": "B",
-            "aPlusScore": 63,
-            "chg": 0.8342,
-            "zvr": 0.73,
-            "rs": 92,
-            "isBreakout": false
-          }
-        ]
-      },
-      {
-        "theme": "Cyber",
-        "count": 6,
-        "aPlusCount": 1,
-        "aCount": 0,
-        "aPlusACount": 1,
-        "pctGreen": 17,
-        "avgChg": 0.45,
-        "avgZvr": 0.97,
-        "avgRs": 94,
-        "avgScore": 32,
-        "breakoutCount": 1,
-        "pp2Count": 3,
-        "emaStackCount": 6,
-        "rotationStatus": "lead",
-        "rankNow": 100,
-        "rankDelta1w": null,
-        "subLayers": [
-          {
-            "name": "Platform + Endpoint",
-            "count": 3
-          },
-          {
-            "name": "Threat Operations",
-            "count": 3
-          }
-        ],
-        "driverTags": [
-          "AI / cloud / security demand"
-        ],
-        "catalysts": [
-          {
-            "ticker": "RPD",
-            "title": "Rapid7 Predicts AI Accountability and Exposure Intelligence Will Shape Cybersecurity in 2027",
-            "source": "",
-            "date": "Dec-10-26 09:00AM",
-            "url": "/news/432356/rapid7-predicts-ai-accountability-and-exposure-intelligence-will-shape-cybersecurity-in-2027"
-          },
-          {
-            "ticker": "QLYS",
-            "title": "Online Threats, Strong Sales Send Qualys Shares Higher",
-            "source": "",
-            "date": "Dec-11-26 07:32AM",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/online-threats-strong-sales-send-123247054.html"
-          },
-          {
-            "ticker": "QLYS",
-            "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
-            "source": "",
-            "date": "Dec-10-26 07:00AM",
-            "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
-          }
-        ],
-        "why": "Concentrated in Platform + Endpoint (3) & Threat Operations (3) · Leading rotation (rank 100) · 1 breakout, avg +0.5%, 3 w/ multi-day PP accumulation · News drivers: AI / cloud / security demand.",
-        "aiWhy": null,
-        "topTickers": [
-          {
-            "ticker": "RPD",
-            "grade": "A+",
-            "aPlusScore": 85,
-            "chg": 8.25581,
-            "zvr": 1.85,
-            "rs": 97,
-            "isBreakout": true
-          },
-          {
-            "ticker": "QLYS",
-            "grade": "C",
-            "aPlusScore": 31,
-            "chg": 0,
-            "zvr": 0.79,
-            "rs": 97,
-            "isBreakout": false
-          },
-          {
-            "ticker": "PANW",
-            "grade": "C",
-            "aPlusScore": 22,
-            "chg": -2.20317,
-            "zvr": 0.61,
-            "rs": 97,
-            "isBreakout": false
-          },
-          {
-            "ticker": "TENB",
-            "grade": "C",
-            "aPlusScore": 21,
-            "chg": -1.17358,
-            "zvr": 1.6,
-            "rs": 97,
-            "isBreakout": false
-          },
-          {
-            "ticker": "SAIL",
-            "grade": "C",
-            "aPlusScore": 19,
-            "chg": -1.13775,
-            "zvr": 0.41,
-            "rs": 93,
-            "isBreakout": false
-          }
-        ]
-      },
-      {
-        "theme": "Defense",
-        "count": 3,
-        "aPlusCount": 0,
-        "aCount": 0,
-        "aPlusACount": 0,
-        "pctGreen": 33,
-        "avgChg": -0.81,
-        "avgZvr": 0.7,
-        "avgRs": 89,
-        "avgScore": 29,
-        "breakoutCount": 0,
-        "pp2Count": 2,
-        "emaStackCount": 2,
-        "rotationStatus": "lead",
-        "rankNow": 92,
-        "rankDelta1w": null,
-        "subLayers": [
-          {
-            "name": "Aerospace & Defense",
-            "count": 1
-          },
-          {
-            "name": "Autonomous + AI Defense",
-            "count": 1
-          },
-          {
-            "name": "Weapons + Munitions",
-            "count": 1
-          }
-        ],
-        "driverTags": [
-          "raised guidance"
-        ],
-        "catalysts": [
-          {
-            "ticker": "SAIC",
-            "title": "Earnings week recap: guidance drives reactions as beats alone fall short",
-            "source": "",
-            "date": "Dec-04-26 03:55PM",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/earnings-week-recap-guidance-drives-205531653.html"
-          },
-          {
-            "ticker": "SAIC",
-            "title": "SAIC Crushes Estimates And Raises Guidance A Third Time, But A 0.8x Book-To-Bill Still Clouds FY28",
-            "source": "",
-            "date": "Dec-03-26 12:12PM",
-            "url": "/news/429886/saic-crushes-estimates-and-raises-guidance-a-third-time-but-a-08x-book-to-bill-still-clouds-fy28"
-          }
-        ],
-        "why": "Concentrated in Aerospace & Defense (1) & Autonomous + AI Defense (1) · Leading rotation (rank 92) · avg -0.8%, 2 w/ multi-day PP accumulation · News drivers: raised guidance.",
-        "aiWhy": null,
-        "topTickers": [
-          {
-            "ticker": "RGR",
-            "grade": "B",
-            "aPlusScore": 54,
-            "chg": 1.77298,
-            "zvr": 0.83,
-            "rs": 94,
-            "isBreakout": false
-          },
-          {
-            "ticker": "SAIC",
-            "grade": "C",
-            "aPlusScore": 18,
-            "chg": -2.53845,
-            "zvr": 0.57,
-            "rs": 92,
-            "isBreakout": false
-          },
-          {
-            "ticker": "RAL",
-            "grade": "C",
-            "aPlusScore": 16,
-            "chg": -1.65623,
-            "zvr": 0.69,
-            "rs": 81,
-            "isBreakout": false
-          }
-        ]
-      },
-      {
-        "theme": "Software",
-        "count": 16,
-        "aPlusCount": 0,
-        "aCount": 0,
-        "aPlusACount": 0,
-        "pctGreen": 31,
-        "avgChg": -1.05,
-        "avgZvr": 0.77,
-        "avgRs": 93,
-        "avgScore": 28,
-        "breakoutCount": 0,
-        "pp2Count": 6,
-        "emaStackCount": 12,
-        "rotationStatus": "lead",
-        "rankNow": 93,
-        "rankDelta1w": null,
-        "subLayers": [
-          {
-            "name": "Application Software",
-            "count": 5
-          },
-          {
-            "name": "Infrastructure Software",
-            "count": 5
-          },
-          {
-            "name": "IT Services",
-            "count": 2
-          }
-        ],
-        "driverTags": [
-          "contract / product catalysts"
-        ],
-        "catalysts": [
-          {
-            "ticker": "GDYN",
-            "title": "Grid Dynamics to Host Analyst & Investor Day on March 24, 2027",
-            "source": "",
-            "date": "Dec-09-26 09:15AM",
-            "url": "/news/431803/grid-dynamics-to-host-analyst-investor-day-on-march-24-2027"
-          },
-          {
-            "ticker": "GDYN",
-            "title": "Grid Dynamics Awarded a 2026 AWS Partner Award",
-            "source": "",
-            "date": "Dec-02-26 08:15AM",
-            "url": "/news/429222/grid-dynamics-awarded-a-2026-aws-partner-award"
-          },
-          {
-            "ticker": "APPN",
-            "title": "Appian Celebrates 2026 EMEA Innovation Award Winners",
-            "source": "",
-            "date": "Today 04:00AM",
-            "url": "/news/433474/appian-celebrates-2026-emea-innovation-award-winners"
-          }
-        ],
-        "why": "Concentrated in Application Software (5) & Infrastructure Software (5) · Leading rotation (rank 93) · avg -1.1%, 6 w/ multi-day PP accumulation · News drivers: contract / product catalysts.",
-        "aiWhy": null,
-        "topTickers": [
-          {
-            "ticker": "GDYN",
-            "grade": "B",
-            "aPlusScore": 63,
-            "chg": 1.44429,
-            "zvr": 0.47,
-            "rs": 98,
-            "isBreakout": false
-          },
-          {
-            "ticker": "APPN",
-            "grade": "B",
-            "aPlusScore": 60,
-            "chg": 1.08913,
-            "zvr": 1.12,
-            "rs": 97,
-            "isBreakout": false
-          },
-          {
-            "ticker": "PD",
-            "grade": "B",
-            "aPlusScore": 56,
-            "chg": 2.38532,
-            "zvr": 0.66,
-            "rs": 94,
-            "isBreakout": false
-          },
-          {
-            "ticker": "DBX",
-            "grade": "C",
-            "aPlusScore": 41,
-            "chg": 0.27352,
-            "zvr": 0.73,
-            "rs": 88,
-            "isBreakout": false
-          },
-          {
-            "ticker": "RSKD",
-            "grade": "C",
-            "aPlusScore": 32,
-            "chg": 1.59046,
-            "zvr": 0.41,
-            "rs": 98,
-            "isBreakout": false
-          }
-        ]
-      },
-      {
-        "theme": "Telecom",
-        "count": 2,
-        "aPlusCount": 0,
-        "aCount": 0,
-        "aPlusACount": 0,
-        "pctGreen": 0,
-        "avgChg": -2.64,
-        "avgZvr": 0.61,
-        "avgRs": 94,
-        "avgScore": 17,
-        "breakoutCount": 0,
-        "pp2Count": 1,
-        "emaStackCount": 2,
-        "rotationStatus": "lag",
-        "rankNow": 66,
-        "rankDelta1w": null,
-        "subLayers": [
-          {
-            "name": "Carriers",
-            "count": 1
-          },
-          {
-            "name": "Comm Equipment",
-            "count": 1
-          }
-        ],
-        "driverTags": [],
-        "catalysts": [],
-        "why": "Concentrated in Carriers (1) & Comm Equipment (1) · avg -2.6%, 2/2 EMA-stacked.",
-        "aiWhy": null,
-        "topTickers": [
-          {
-            "ticker": "PI",
-            "grade": "C",
-            "aPlusScore": 18,
-            "chg": -0.81826,
-            "zvr": 0,
-            "rs": 89,
-            "isBreakout": false
-          },
-          {
-            "ticker": "ATEX",
-            "grade": "C",
-            "aPlusScore": 16,
-            "chg": -4.46307,
-            "zvr": 1.22,
-            "rs": 98,
-            "isBreakout": false
-          }
-        ]
-      },
-      {
-        "theme": "Infra Build",
-        "count": 2,
-        "aPlusCount": 0,
-        "aCount": 0,
-        "aPlusACount": 0,
-        "pctGreen": 0,
-        "avgChg": -2.51,
-        "avgZvr": 0.42,
-        "avgRs": 89,
-        "avgScore": 16,
-        "breakoutCount": 0,
-        "pp2Count": 2,
-        "emaStackCount": 2,
-        "rotationStatus": "lag",
-        "rankNow": 77,
-        "rankDelta1w": null,
-        "subLayers": [
-          {
-            "name": "Construction Materials",
-            "count": 1
-          },
-          {
-            "name": "E&C / Heavy Civil",
-            "count": 1
-          }
-        ],
-        "driverTags": [],
-        "catalysts": [],
-        "why": "Concentrated in Construction Materials (1) & E&C / Heavy Civil (1) · avg -2.5%, 2 w/ multi-day PP accumulation.",
-        "aiWhy": null,
-        "topTickers": [
-          {
-            "ticker": "TGLS",
-            "grade": "C",
-            "aPlusScore": 16,
-            "chg": -4.03014,
-            "zvr": 0.29,
-            "rs": 92,
-            "isBreakout": false
-          },
-          {
-            "ticker": "TPC",
-            "grade": "C",
-            "aPlusScore": 15,
-            "chg": -0.98371,
-            "zvr": 0.54,
-            "rs": 86,
-            "isBreakout": false
-          }
-        ]
-      }
-    ],
-    "unexcludedThemes": [
-      "Shipping"
-    ],
-    "newsTargets": [
-      "RPD",
-      "BJRI",
-      "CHEF",
-      "BH",
-      "EAT",
-      "WEN",
-      "QLYS",
-      "RGR",
-      "SAIC",
-      "GDYN",
-      "APPN",
-      "PI",
-      "ATEX",
-      "TGLS"
-    ]
-  },
+  "goToAnalysis": null,
   "presetScreens": {
     "pullback": {
       "id": "pullback",
@@ -3045,7 +1670,7 @@
             "8W",
             "PP2"
           ],
-          "topHeadline": null
+          "topHeadline": "Via Transportation stock falls after CFO Clara Fain announces departure"
         },
         {
           "ticker": "SG",
@@ -3078,7 +1703,7 @@
             "8W",
             "PP4"
           ],
-          "topHeadline": null
+          "topHeadline": "Did You Lose Money Investing in Sweetgreen, Inc.? Robbins LLP Urges Investors with Significant Losses to Contact the Firm for Information About Their Rights Against SG"
         },
         {
           "ticker": "FIGS",
@@ -3444,7 +2069,7 @@
           "is2dt": false,
           "is8w": false,
           "tags": [],
-          "topHeadline": "Grid Dynamics to Host Analyst & Investor Day on March 24, 2027"
+          "topHeadline": null
         },
         {
           "ticker": "WEN",
@@ -3476,7 +2101,7 @@
           "tags": [
             "2DT"
           ],
-          "topHeadline": "'Bar Rescue' star Jon Taffer has a brutal warning for TGI Fridays and Red Lobster"
+          "topHeadline": null
         },
         {
           "ticker": "APPN",
@@ -3508,7 +2133,7 @@
           "tags": [
             "8W"
           ],
-          "topHeadline": "Appian Celebrates 2026 EMEA Innovation Award Winners"
+          "topHeadline": null
         }
       ]
     },
@@ -3585,7 +2210,7 @@
             "8W",
             "PP4"
           ],
-          "topHeadline": null
+          "topHeadline": "United Natural Foods profit beat leaves balanced risk-reward, UBS says"
         },
         {
           "ticker": "BIP",
@@ -3650,7 +2275,7 @@
           "tags": [
             "2DT"
           ],
-          "topHeadline": "'Bar Rescue' star Jon Taffer has a brutal warning for TGI Fridays and Red Lobster"
+          "topHeadline": null
         },
         {
           "ticker": "FRHC",
@@ -3707,27 +2332,21 @@
         "company": "Rapid7, Inc.",
         "theme": "Cyber",
         "layer": "Threat Operations",
-        "layerStatus": "lead",
         "tier": "lead",
         "grade": "A+",
         "aPlusScore": 86,
-        "gradeTone": "good",
-        "aPlusTip": "A+ (85/100) · Tape 30/50 (Thr +16, CR +6, Grn +8) · Struct 42/50 (RS +15, EMA/Fresh +14, PP/BO +10, Theme +3) · Group +5 (Layer RS 99 (+4), Ind RS 79 (+1)) · Alpha +8 (PEAD +6, UDV +2)",
+        "thrust": 1.7,
         "price": 18.62,
         "chg": 8.25581,
         "fromOpen": 7.754629629629628,
-        "thrust": 1.7,
         "zvr": 1.85,
         "cr": 62,
         "rs": 97,
         "eps": 27,
+        "epsAccel": false,
         "adr": 8.8,
         "off52": -8.4,
         "sma20Pct": 11.94,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 2,
-        "avgDollarVol": 34092253,
         "breakoutTypes": [
           "SB4%",
           "SB$"
@@ -3735,21 +2354,7 @@
         "isBreakout": true,
         "qualifiesZanger": true,
         "inAdr5Liq": false,
-        "rsl": false,
         "earningsDays": 52,
-        "earningsDisplay": "~2/6/2027",
-        "topHeadline": "Rapid7 Predicts AI Accountability and Exposure Intelligence Will Shape Cybersecurity in 2027",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "/news/432356/rapid7-predicts-ai-accountability-and-exposure-intelligence-will-shape-cybersecurity-in-2027",
-        "headlines": [
-          {
-            "title": "Rapid7 Predicts AI Accountability and Exposure Intelligence Will Shape Cybersecurity in 2027",
-            "source": "",
-            "date": "Dec-10-26 09:00AM",
-            "url": "/news/432356/rapid7-predicts-ai-accountability-and-exposure-intelligence-will-shape-cybersecurity-in-2027"
-          }
-        ],
-        "epsAccel": false,
         "is2dt": false,
         "is8w": true,
         "tags": [
@@ -3757,6 +2362,7 @@
           "PP2",
           "BO"
         ],
+        "topHeadline": "Rapid7 Predicts AI Accountability and Exposure Intelligence Will Shape Cybersecurity in 2027",
         "stopPx": 17.32,
         "vsSpy": 9.4,
         "layerRs": 99,
@@ -3766,14 +2372,13 @@
         "isOrh": false,
         "hasUpcomingEr": false,
         "screens": [
-          "Go-To",
           "Early",
           "BO"
         ],
         "confluenceScore": 4,
         "confluenceTags": [
           "SURGING",
-          "3× SCR",
+          "2× SCR",
           "FRESH",
           "CATALYST"
         ],
@@ -3784,51 +2389,32 @@
         "company": "BJ's Restaurants, Inc.",
         "theme": "Consumer",
         "layer": "Restaurants + QSR",
-        "layerStatus": "lead",
         "tier": "lead",
         "grade": "A+",
         "aPlusScore": 85,
-        "gradeTone": "good",
-        "aPlusTip": "A+ (85/100) · Tape 29/50 (Thr +8, CR +13, Grn +8) · Struct 36/50 (RS +14, EMA/Fresh +14, PP/BO +0, Consumer×9 +8) · Group +10 (Layer RS 96 (+4), Ind RS 92 (+3), #2/30 (+3)) · Fund EPS 86 +2 · Alpha +8 (PEAD +6, UDV +2)",
+        "thrust": 0.9,
         "price": 64.45,
         "chg": 4.08592,
         "fromOpen": 3.4510433386838013,
-        "thrust": 0.9,
         "zvr": 0.97,
         "cr": 94,
         "rs": 93,
         "eps": 86,
+        "epsAccel": false,
         "adr": 4.4,
         "off52": -13.6,
-        "sma20Pct": 4.5,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 31770110,
+        "sma20Pct": 4.53,
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": false,
-        "rsl": false,
         "earningsDays": 41,
-        "earningsDisplay": "~1/26/2027",
-        "topHeadline": "Jack in the Box appoints BJs vet as CFO",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "https://finance.yahoo.com/markets/stocks/articles/jack-box-appoints-bj-vet-150200161.html",
-        "headlines": [
-          {
-            "title": "Jack in the Box appoints BJs vet as CFO",
-            "source": "",
-            "date": "Dec-11-26 10:02AM",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/jack-box-appoints-bj-vet-150200161.html"
-          },
-          {
-            "title": "Jack in the Box Names Tom Houdek CFO",
-            "source": "",
-            "date": "08:06AM",
-            "url": "https://finance.yahoo.com/small-business/articles/jack-box-names-tom-houdek-130611974.html"
-          }
+        "is2dt": false,
+        "is8w": true,
+        "tags": [
+          "8W"
         ],
+        "topHeadline": "Jack in the Box appoints BJs vet as CFO",
         "stopPx": 59.94,
         "vsSpy": 5.2,
         "layerRs": 96,
@@ -3838,275 +2424,15 @@
         "isOrh": false,
         "hasUpcomingEr": false,
         "screens": [
-          "Go-To",
-          "Early"
-        ],
-        "confluenceScore": 4,
-        "confluenceTags": [
-          "LYR 85+",
-          "2× SCR",
-          "FRESH",
-          "CATALYST"
-        ],
-        "isCoil": false
-      },
-      {
-        "ticker": "BH",
-        "company": "Biglari Holdings Inc.",
-        "theme": "Consumer",
-        "layer": "Restaurants + QSR",
-        "layerStatus": "lead",
-        "tier": "lead",
-        "grade": "A",
-        "aPlusScore": 67,
-        "gradeTone": "cyan",
-        "aPlusTip": "A (67/100) · Tape 25/50 (Thr +3, CR +14, Grn +8) · Struct 35/50 (RS +13, EMA/Fresh +14, PP/BO +0, Consumer×9 +8) · Group +5 (Layer RS 96 (+4), Ind RS 92 (+3), #23/30 (-2)) · Alpha +2 (UDV +2)",
-        "price": 415.54,
-        "chg": 2.60247,
-        "fromOpen": 3.7319953069222978,
-        "thrust": 0.3,
-        "zvr": 0.59,
-        "cr": 98,
-        "rs": 90,
-        "eps": 19,
-        "adr": 4.5,
-        "off52": -14.1,
-        "sma20Pct": 9,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 30289542,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 49,
-        "earningsDisplay": "~2/3/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": [],
-        "stopPx": 386.45,
-        "vsSpy": 3.7,
-        "layerRs": 96,
-        "roc2": 12,
-        "roc2Mark": "↗",
-        "isSurgingLayer": false,
-        "isOrh": false,
-        "hasUpcomingEr": false,
-        "screens": [
-          "Go-To",
-          "Early"
-        ],
-        "confluenceScore": 4,
-        "confluenceTags": [
-          "LYR 85+",
-          "2× SCR",
-          "FRESH",
-          "CLUSTER"
-        ],
-        "isCoil": false
-      },
-      {
-        "ticker": "CHEF",
-        "company": "The Chefs' Warehouse, Inc.",
-        "theme": "Consumer",
-        "layer": "Food + Beverages",
-        "layerStatus": "weak",
-        "tier": "lead",
-        "grade": "A+",
-        "aPlusScore": 82,
-        "gradeTone": "good",
-        "aPlusTip": "A+ (82/100) · Tape 27/50 (Thr +7, CR +12, Grn +8) · Struct 37/50 (RS +14, EMA/Fresh +14, PP/BO +4, Consumer×9 +5) · Group +8 (Layer RS 76 (+2), Ind RS 96 (+3), #2/7 (+3)) · Fund EPS 82 +2 · Alpha +8 (PEAD +6, UDV +2)",
-        "price": 112.66,
-        "chg": 3.14961,
-        "fromOpen": 3.8245323011703913,
-        "thrust": 0.8,
-        "zvr": 0.93,
-        "cr": 91,
-        "rs": 92,
-        "eps": 82,
-        "adr": 3.6,
-        "off52": -4.9,
-        "sma20Pct": 7.1,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 2,
-        "avgDollarVol": 50788707,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 40,
-        "earningsDisplay": "~1/25/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": [],
-        "stopPx": 104.77,
-        "vsSpy": 4.3,
-        "layerRs": 76,
-        "roc2": -4,
-        "roc2Mark": "↘",
-        "isSurgingLayer": false,
-        "isOrh": false,
-        "hasUpcomingEr": false,
-        "screens": [
-          "Go-To",
           "Early"
         ],
         "confluenceScore": 3,
         "confluenceTags": [
-          "2× SCR",
-          "FRESH",
-          "CLUSTER"
-        ],
-        "isCoil": false
-      },
-      {
-        "ticker": "GDYN",
-        "company": "Grid Dynamics Holdings, Inc.",
-        "theme": "Software",
-        "layer": "IT Services",
-        "layerStatus": "weak",
-        "tier": "lead",
-        "grade": "B",
-        "aPlusScore": 63,
-        "gradeTone": "amber",
-        "aPlusTip": "B (63/100) · Tape 20/50 (Thr +1, CR +11, Grn +8) · Struct 35/50 (RS +16, EMA/Fresh +14, PP/BO +0, Software×5 +5) · Alpha +8 (PEAD +6, UDV +2)",
-        "price": 14.75,
-        "chg": 1.44429,
-        "fromOpen": 0.8891928864569243,
-        "thrust": 0.1,
-        "zvr": 0.47,
-        "cr": 87,
-        "rs": 98,
-        "eps": 43,
-        "adr": 4.6,
-        "off52": -3.3,
-        "sma20Pct": 4.5,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 23777738,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 41,
-        "earningsDisplay": "~1/26/2027",
-        "topHeadline": "Grid Dynamics to Host Analyst & Investor Day on March 24, 2027",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "/news/431803/grid-dynamics-to-host-analyst-investor-day-on-march-24-2027",
-        "headlines": [
-          {
-            "title": "Grid Dynamics to Host Analyst & Investor Day on March 24, 2027",
-            "source": "",
-            "date": "Dec-09-26 09:15AM",
-            "url": "/news/431803/grid-dynamics-to-host-analyst-investor-day-on-march-24-2027"
-          },
-          {
-            "title": "Grid Dynamics Awarded a 2026 AWS Partner Award",
-            "source": "",
-            "date": "Dec-02-26 08:15AM",
-            "url": "/news/429222/grid-dynamics-awarded-a-2026-aws-partner-award"
-          }
-        ],
-        "stopPx": 13.72,
-        "vsSpy": 2.6,
-        "layerRs": 65,
-        "roc2": -8,
-        "roc2Mark": "▼",
-        "isSurgingLayer": false,
-        "isOrh": false,
-        "hasUpcomingEr": false,
-        "screens": [
-          "Go-To",
-          "Early"
-        ],
-        "confluenceScore": 3,
-        "confluenceTags": [
-          "2× SCR",
+          "LYR 85+",
           "FRESH",
           "CATALYST"
         ],
         "isCoil": false
-      }
-    ],
-    "coiledWatch": [
-      {
-        "ticker": "QLYS",
-        "company": "Qualys, Inc.",
-        "theme": "Cyber",
-        "layer": "Threat Operations",
-        "layerStatus": "lead",
-        "tier": "lead",
-        "grade": "C",
-        "aPlusScore": 31,
-        "gradeTone": "muted",
-        "aPlusTip": "C (31/100) · Tape 4/50 (Thr +0, CR +0, Grn +4) · Struct 32/50 (RS +15, EMA/Fresh +14, PP/BO +0, Theme +3) · Group +5 (Layer RS 99 (+4), Ind RS 79 (+1)) · Alpha +6 (PEAD +6) · Squat Closing Range",
-        "price": 232.44,
-        "chg": 0,
-        "fromOpen": 0.4754906198668696,
-        "thrust": 0,
-        "zvr": 0.79,
-        "cr": 15,
-        "rs": 97,
-        "eps": 60,
-        "adr": 7.2,
-        "off52": -9.2,
-        "sma20Pct": 9.1,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 193771749,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": true,
-        "rsl": false,
-        "earningsDays": 46,
-        "earningsDisplay": "~1/31/2027",
-        "topHeadline": "Online Threats, Strong Sales Send Qualys Shares Higher",
-        "topHeadlineSource": null,
-        "topHeadlineUrl": "https://finance.yahoo.com/markets/stocks/articles/online-threats-strong-sales-send-123247054.html",
-        "headlines": [
-          {
-            "title": "Online Threats, Strong Sales Send Qualys Shares Higher",
-            "source": "",
-            "date": "Dec-11-26 07:32AM",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/online-threats-strong-sales-send-123247054.html"
-          },
-          {
-            "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
-            "source": "",
-            "date": "Dec-10-26 07:00AM",
-            "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
-          }
-        ],
-        "stopPx": 216.17,
-        "vsSpy": 1.1,
-        "layerRs": 99,
-        "roc2": 1,
-        "roc2Mark": "↗",
-        "isSurgingLayer": true,
-        "isOrh": false,
-        "hasUpcomingEr": false,
-        "screens": [
-          "Go-To",
-          "Tight Bases"
-        ],
-        "confluenceScore": 4,
-        "confluenceTags": [
-          "SURGING",
-          "2× SCR",
-          "FRESH",
-          "CATALYST"
-        ],
-        "isCoil": true
       },
       {
         "ticker": "FRHC",
@@ -4157,61 +2483,56 @@
           "EPS 75+"
         ],
         "isCoil": true
-      },
+      }
+    ],
+    "coiledWatch": [
       {
-        "ticker": "RSKD",
-        "company": "Riskified Ltd.",
-        "theme": "Software",
-        "layer": "Application Software",
-        "layerStatus": "lag",
+        "ticker": "QLYS",
+        "company": "Qualys, Inc.",
+        "theme": "Cyber",
+        "layer": "Threat Operations",
         "tier": "lead",
         "grade": "C",
-        "aPlusScore": 32,
-        "gradeTone": "muted",
-        "aPlusTip": "C (32/100) · Tape 9/50 (Thr +1, CR +0, Grn +8) · Struct 35/50 (RS +16, EMA/Fresh +14, PP/BO +0, Software×5 +5) · Fund 2Q EPS Decel -3 · Alpha +8 (PEAD +6, UDV +2) · Squat Closing Range",
-        "price": 10.22,
-        "chg": 1.59046,
-        "fromOpen": 1.1881188118811892,
-        "thrust": 0.1,
-        "zvr": 0.41,
-        "cr": 30,
-        "rs": 98,
-        "eps": 17,
-        "adr": 5.2,
-        "off52": -8.2,
-        "sma20Pct": 0.6,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 23189732,
+        "aPlusScore": 31,
+        "thrust": 0,
+        "price": 232.44,
+        "chg": 0,
+        "fromOpen": 0.4754906198668696,
+        "zvr": 0.79,
+        "cr": 15,
+        "rs": 97,
+        "eps": 60,
+        "epsAccel": false,
+        "adr": 7.2,
+        "off52": -9.2,
+        "sma20Pct": 9.12,
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 54,
-        "earningsDisplay": "~2/8/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": [],
-        "stopPx": 9.5,
-        "vsSpy": 2.7,
-        "layerRs": 51,
-        "roc2": -9,
-        "roc2Mark": "↘",
-        "isSurgingLayer": false,
+        "inAdr5Liq": true,
+        "earningsDays": 46,
+        "is2dt": true,
+        "is8w": false,
+        "tags": [
+          "2DT"
+        ],
+        "topHeadline": "Online Threats, Strong Sales Send Qualys Shares Higher",
+        "stopPx": 216.17,
+        "vsSpy": 1.1,
+        "layerRs": 99,
+        "roc2": 1,
+        "roc2Mark": "↗",
+        "isSurgingLayer": true,
         "isOrh": false,
         "hasUpcomingEr": false,
         "screens": [
-          "Go-To",
-          "Pullback"
+          "Tight Bases"
         ],
         "confluenceScore": 3,
         "confluenceTags": [
-          "2× SCR",
+          "SURGING",
           "FRESH",
-          "CLUSTER"
+          "CATALYST"
         ],
         "isCoil": true
       },
@@ -4261,15 +2582,115 @@
         "confluenceScore": 2,
         "confluenceTags": [
           "LYR 85+",
-          "CLUSTER"
+          "EPS 75+"
+        ],
+        "isCoil": true
+      },
+      {
+        "ticker": "UNFI",
+        "company": "United Natural Foods, Inc.",
+        "theme": "Consumer",
+        "layer": "Food + Beverages",
+        "tier": "lead",
+        "grade": "C",
+        "aPlusScore": 20,
+        "thrust": 0,
+        "price": 55.09,
+        "chg": -0.07255578,
+        "fromOpen": -0.792364487664321,
+        "zvr": 1.07,
+        "cr": 18,
+        "rs": 93,
+        "eps": 81,
+        "epsAccel": false,
+        "adr": 4.4,
+        "off52": -4.6,
+        "sma20Pct": 7.51,
+        "breakoutTypes": [],
+        "isBreakout": false,
+        "qualifiesZanger": false,
+        "inAdr5Liq": false,
+        "earningsDays": -6,
+        "is2dt": true,
+        "is8w": true,
+        "tags": [
+          "2DT",
+          "8W",
+          "PP4"
+        ],
+        "topHeadline": "United Natural Foods profit beat leaves balanced risk-reward, UBS says",
+        "stopPx": 51.23,
+        "vsSpy": 1,
+        "layerRs": 76,
+        "roc2": -4,
+        "roc2Mark": "↘",
+        "isSurgingLayer": false,
+        "isOrh": false,
+        "hasUpcomingEr": false,
+        "screens": [
+          "Tight Bases"
+        ],
+        "confluenceScore": 2,
+        "confluenceTags": [
+          "FRESH",
+          "CATALYST"
+        ],
+        "isCoil": true
+      },
+      {
+        "ticker": "VIA",
+        "company": "Via Transportation, Inc.",
+        "theme": "Software",
+        "layer": "Application Software",
+        "tier": "lead",
+        "grade": "C",
+        "aPlusScore": 44,
+        "thrust": 0.3,
+        "price": 41.92,
+        "chg": 2.49389,
+        "fromOpen": 1.476640038731536,
+        "zvr": 0.77,
+        "cr": 76,
+        "rs": 97,
+        "eps": 17,
+        "epsAccel": false,
+        "adr": 5.7,
+        "off52": -13.3,
+        "sma20Pct": -6.39,
+        "breakoutTypes": [],
+        "isBreakout": false,
+        "qualifiesZanger": false,
+        "inAdr5Liq": false,
+        "earningsDays": 48,
+        "is2dt": false,
+        "is8w": true,
+        "tags": [
+          "8W",
+          "PP2"
+        ],
+        "topHeadline": "Via Transportation stock falls after CFO Clara Fain announces departure",
+        "stopPx": 38.99,
+        "vsSpy": 3.6,
+        "layerRs": 51,
+        "roc2": -9,
+        "roc2Mark": "↘",
+        "isSurgingLayer": false,
+        "isOrh": false,
+        "hasUpcomingEr": false,
+        "screens": [
+          "Pullback"
+        ],
+        "confluenceScore": 1,
+        "confluenceTags": [
+          "CATALYST"
         ],
         "isCoil": true
       }
     ],
-    "quickCopy": "RPD,BJRI,BH,CHEF,GDYN,QLYS,FRHC,RSKD,BLMN",
-    "tier1Count": 5,
+    "quickCopy": "RPD,BJRI,FRHC,QLYS,BLMN,UNFI,VIA",
+    "tier1Count": 3,
     "fiveOfFiveCount": 0,
-    "fourOfFiveCount": 3
+    "fourOfFiveCount": 1
   },
   "headlines": {
     "SNPS": [
@@ -4292,24 +2713,32 @@
         "url": "/news/432816/record-backlogs-and-a-387-billion-quarterly-forecast-cap-a-big-week-for-ai-hardware"
       }
     ],
-    "WEN": [
+    "BBNX": [
       {
-        "title": "'Bar Rescue' star Jon Taffer has a brutal warning for TGI Fridays and Red Lobster",
+        "title": "Beta Bionics Initiates Fully Closed-Loop iLet Bionic Pancreas (iLet FCL) Pivotal Study in Adults with Type 1 and Type 2 Diabetes",
         "source": "",
-        "date": "Dec-09-26 01:32PM",
-        "url": "https://finance.yahoo.com/markets/article/bar-rescue-star-jon-taffer-has-a-brutal-warning-for-tgi-fridays-and-red-lobster-183213802.html"
+        "date": "Dec-07-26 04:03PM",
+        "url": "/news/430824/beta-bionics-initiates-fully-closed-loop-ilet-bionic-pancreas-ilet-fcl-pivotal-study-in-adults-with-type-1-and-type-2-diabetes"
       },
       {
-        "title": "The fast food value war is over. The quality war is just beginning.",
+        "title": "Beta Bionics Announces FDA Clearance of 3D Intelligence, its Next-Generation Insulin Dosing Algorithm",
         "source": "",
-        "date": "Dec-04-26 09:09AM",
-        "url": "https://finance.yahoo.com/small-business/articles/fast-food-value-war-over-140908470.html"
+        "date": "Dec-03-26 07:30AM",
+        "url": "/news/429610/beta-bionics-announces-fda-clearance-of-3d-intelligence-its-next-generation-insulin-dosing-algorithm"
+      }
+    ],
+    "VIA": [
+      {
+        "title": "Via Transportation stock falls after CFO Clara Fain announces departure",
+        "source": "",
+        "date": "Dec-03-26 06:06PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/via-transportation-stock-falls-cfo-230653792.html"
       },
       {
-        "title": "Wendys Confronts Tough Decisions in Turnaround Effort",
+        "title": "Via Announces CFO Transition Plan",
         "source": "",
-        "date": "Dec-03-26 02:23PM",
-        "url": "https://finance.yahoo.com/small-business/articles/wendy-confronts-tough-decisions-turnaround-192346736.html"
+        "date": "05:30PM",
+        "url": "/news/430058/via-announces-cfo-transition-plan"
       }
     ],
     "RPD": [
@@ -4320,44 +2749,24 @@
         "url": "/news/432356/rapid7-predicts-ai-accountability-and-exposure-intelligence-will-shape-cybersecurity-in-2027"
       }
     ],
-    "SAIC": [
+    "SG": [
       {
-        "title": "Earnings week recap: guidance drives reactions as beats alone fall short",
+        "title": "Did You Lose Money Investing in Sweetgreen, Inc.? Robbins LLP Urges Investors with Significant Losses to Contact the Firm for Information About Their Rights Against SG",
         "source": "",
-        "date": "Dec-04-26 03:55PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/earnings-week-recap-guidance-drives-205531653.html"
+        "date": "Dec-11-26 06:00PM",
+        "url": "/news/432896/did-you-lose-money-investing-in-sweetgreen-inc-robbins-llp-urges-investors-with-significant-losses-to-contact-the-firm-for-information-about-their-rights-against-sg"
       },
       {
-        "title": "SAIC Crushes Estimates And Raises Guidance A Third Time, But A 0.8x Book-To-Bill Still Clouds FY28",
+        "title": "SG Investor Notice: Robbins LLP Reminds Sweetgreen, Inc. Shareholders that It is Investigating the Company's Officers and Directors to Determine if They Violated Securities Laws and Breached Fiduciary Duties to Shareholders",
         "source": "",
-        "date": "Dec-03-26 12:12PM",
-        "url": "/news/429886/saic-crushes-estimates-and-raises-guidance-a-third-time-but-a-08x-book-to-bill-still-clouds-fy28"
+        "date": "Dec-09-26 03:51PM",
+        "url": "/news/431902/sg-investor-notice-robbins-llp-reminds-sweetgreen-inc-shareholders-that-it-is-investigating-the-companys-officers-and-directors-to-determine-if-they-violated-securities-laws-and-breached-fiduciary-duties-to-shareholders"
       },
       {
-        "title": "SAIC Announces Third Quarter of Fiscal Year 2027 Results",
+        "title": "Inspire's new CEO, Cracker Barrel's positive comps, and Sweetgreen's turnaround strategy",
         "source": "",
-        "date": "07:15AM",
-        "url": "/news/429600/saic-announces-third-quarter-of-fiscal-year-2027-results"
-      }
-    ],
-    "INCY": [
-      {
-        "title": "Incyte Presents Compelling New INCA033989 Data Demonstrating Deep and Durable Responses in ET and MF; and Latarcibart Data Showing Durable Bleed Reduction at ASH 2026",
-        "source": "",
-        "date": "Dec-14-26 05:45PM",
-        "url": "/news/433431/incyte-presents-compelling-new-inca033989-data-demonstrating-deep-and-durable-responses-in-et-and-mf-and-latarcibart-data-showing-durable-bleed-reduction-at-ash-2026"
-      },
-      {
-        "title": "Incyte Corp. stock outperforms competitors on strong trading day",
-        "source": "",
-        "date": "04:30PM",
-        "url": "https://www.marketwatch.com/data-news/incyte-corp-stock-outperforms-competitors-on-strong-trading-day-f850b1f5-3a3a86243d91?mod=mw_FV"
-      },
-      {
-        "title": "Incyte Hops On The Bull, Dragging A Key Rival On The Ride",
-        "source": "",
-        "date": "12:22PM",
-        "url": "https://www.investors.com/news/technology/incyte-stock-damora-therapeutics-myelofibrosis-jakafi-cliff?mod=IBD_FV"
+        "date": "Dec-07-26 02:45PM",
+        "url": "https://www.nrn.com/restaurant-executives/inspire-s-new-ceo-cracker-barrel-s-positive-comps-and-sweetgreen-s-turnaround-strategy"
       }
     ],
     "GH": [
@@ -4394,26 +2803,6 @@
         "url": "https://finance.yahoo.com/small-business/articles/jack-box-names-tom-houdek-130611974.html"
       }
     ],
-    "EAT": [
-      {
-        "title": "Wells Fargo Turns More Defensive On Restaurant Stocks Heading Into 2027  What It Sees For EAT, MCD, DPZ",
-        "source": "",
-        "date": "Dec-14-26 08:02AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/wells-fargo-turns-more-defensive-130225459.html"
-      },
-      {
-        "title": "5 trends shaping todays restaurant supply chains",
-        "source": "",
-        "date": "Dec-08-26 10:00AM",
-        "url": "https://finance.yahoo.com/small-business/articles/5-trends-shaping-today-restaurant-150000551.html"
-      },
-      {
-        "title": "Chili's Stock Has Surged Nearly 500% in Five Years, but Joseph Carlson Still Thinks It's Cheap",
-        "source": "",
-        "date": "Dec-04-26 12:09PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/chilis-stock-surged-nearly-500-170943198.html"
-      }
-    ],
     "QLYS": [
       {
         "title": "Online Threats, Strong Sales Send Qualys Shares Higher",
@@ -4434,40 +2823,44 @@
         "url": "/news/430287/cybersecurity-stocks-surge-whats-driving-the-positivity"
       }
     ],
-    "APPN": [
+    "UNFI": [
       {
-        "title": "Appian Celebrates 2026 EMEA Innovation Award Winners",
+        "title": "United Natural Foods profit beat leaves balanced risk-reward, UBS says",
         "source": "",
-        "date": "Today 04:00AM",
-        "url": "/news/433474/appian-celebrates-2026-emea-innovation-award-winners"
-      }
-    ],
-    "GDYN": [
-      {
-        "title": "Grid Dynamics to Host Analyst & Investor Day on March 24, 2027",
-        "source": "",
-        "date": "Dec-09-26 09:15AM",
-        "url": "/news/431803/grid-dynamics-to-host-analyst-investor-day-on-march-24-2027"
+        "date": "Dec-09-26 04:05PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/united-natural-foods-profit-beat-210500866.html"
       },
       {
-        "title": "Grid Dynamics Awarded a 2026 AWS Partner Award",
+        "title": "UNFI earnings analysis: questions answered and next catalysts",
         "source": "",
-        "date": "Dec-02-26 08:15AM",
-        "url": "/news/429222/grid-dynamics-awarded-a-2026-aws-partner-award"
-      }
-    ],
-    "BBNX": [
-      {
-        "title": "Beta Bionics Initiates Fully Closed-Loop iLet Bionic Pancreas (iLet FCL) Pivotal Study in Adults with Type 1 and Type 2 Diabetes",
-        "source": "",
-        "date": "Dec-07-26 04:03PM",
-        "url": "/news/430824/beta-bionics-initiates-fully-closed-loop-ilet-bionic-pancreas-ilet-fcl-pivotal-study-in-adults-with-type-1-and-type-2-diabetes"
+        "date": "Dec-08-26 03:00PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/unfi-earnings-analysis-questions-answered-200016503.html"
       },
       {
-        "title": "Beta Bionics Announces FDA Clearance of 3D Intelligence, its Next-Generation Insulin Dosing Algorithm",
+        "title": "UNFI believes it is on the cusp of returning to growth",
         "source": "",
-        "date": "Dec-03-26 07:30AM",
-        "url": "/news/429610/beta-bionics-announces-fda-clearance-of-3d-intelligence-its-next-generation-insulin-dosing-algorithm"
+        "date": "12:15PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/unfi-believes-cusp-returning-growth-171500855.html"
+      }
+    ],
+    "INCY": [
+      {
+        "title": "Incyte Presents Compelling New INCA033989 Data Demonstrating Deep and Durable Responses in ET and MF; and Latarcibart Data Showing Durable Bleed Reduction at ASH 2026",
+        "source": "",
+        "date": "Dec-14-26 05:45PM",
+        "url": "/news/433431/incyte-presents-compelling-new-inca033989-data-demonstrating-deep-and-durable-responses-in-et-and-mf-and-latarcibart-data-showing-durable-bleed-reduction-at-ash-2026"
+      },
+      {
+        "title": "Incyte Corp. stock outperforms competitors on strong trading day",
+        "source": "",
+        "date": "04:30PM",
+        "url": "https://www.marketwatch.com/data-news/incyte-corp-stock-outperforms-competitors-on-strong-trading-day-f850b1f5-3a3a86243d91?mod=mw_FV"
+      },
+      {
+        "title": "Incyte Hops On The Bull, Dragging A Key Rival On The Ride",
+        "source": "",
+        "date": "12:22PM",
+        "url": "https://www.investors.com/news/technology/incyte-stock-damora-therapeutics-myelofibrosis-jakafi-cliff?mod=IBD_FV"
       }
     ]
   },

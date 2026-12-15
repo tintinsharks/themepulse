@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-15-0711.json",
+  "latest": "zanger-2026-12-15-0916.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-15-0916",
+      "file": "zanger-2026-12-15-0916.json",
+      "date": "2026-12-15",
+      "et": "2026-12-15 09:16 ET",
+      "phase": "premarket",
+      "label": "2026-12-15 09:16 ET · PRE-MARKET BRIEF",
+      "subject": "☀️ Pre-Market Brief: 6 Gappers · 8 On Deck | S&P +0.7% NQ +1.0% — 09:16 ET",
+      "breakoutCount": 17,
+      "moverCount": 18,
+      "decision": "NO",
+      "score": 29
+    },
     {
       "id": "zanger-2026-12-15-0711",
       "file": "zanger-2026-12-15-0711.json",
@@ -193,19 +206,6 @@
       "subject": "🏁 EOD Best Setups: CHEF, SEZL, CALY · 68 BO (24 NEW) · ⚠️ 8 DMG | SPY +0.3% QQQ +1.2% — 16:26 ET",
       "breakoutCount": 68,
       "moverCount": 73,
-      "decision": "NO",
-      "score": 41
-    },
-    {
-      "id": "zanger-2026-12-11-1516",
-      "file": "zanger-2026-12-11-1516.json",
-      "date": "2026-12-11",
-      "et": "2026-12-11 15:16 ET",
-      "phase": "midday",
-      "label": "2026-12-11 15:16 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: CHEF, CALY, DLTR · 36 BO (2 NEW) · ⚠️ 8 DMG | SPY +0.3% QQQ +1.1% — 15:16 ET",
-      "breakoutCount": 36,
-      "moverCount": 36,
       "decision": "NO",
       "score": 41
     }
