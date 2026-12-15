@@ -12,7 +12,7 @@
   "px": 45.81,
   "layer": "Threat Operations",
   "peak": 57.54,
-  "last_seen": "2026-12-14",
+  "last_seen": "2026-12-15",
   "ondeck": false
  },
  "CDNA": {
@@ -36,7 +36,7 @@
   "px": 212.08,
   "layer": "Oncology",
   "peak": 253.34,
-  "last_seen": "2026-12-14",
+  "last_seen": "2026-12-15",
   "ondeck": false
  },
  "TGTX": {
@@ -53,7 +53,9 @@
   "layer": "Platform + Endpoint",
   "peak": 239.18,
   "last_seen": "2026-12-09",
-  "ondeck": false
+  "ondeck": false,
+  "exited": "2026-12-15",
+  "exit_px": 196.33
  },
  "AMRX": {
   "entered": "2026-12-01",
@@ -186,15 +188,15 @@
   "px": 17.19,
   "layer": "Threat Operations",
   "peak": 19.35,
-  "last_seen": "2026-12-09",
+  "last_seen": "2026-12-15",
   "ondeck": true
  },
  "LAES": {
   "entered": "2026-12-03",
   "px": 3.01,
   "layer": "Platform + Endpoint",
-  "peak": 3.72,
-  "last_seen": "2026-12-14",
+  "peak": 3.97,
+  "last_seen": "2026-12-15",
   "ondeck": false
  },
  "QLYS": {
@@ -218,7 +220,7 @@
   "px": 32.22,
   "layer": "Platform + Endpoint",
   "peak": 33.68,
-  "last_seen": "2026-12-14",
+  "last_seen": "2026-12-15",
   "ondeck": true
  },
  "DHT": {
@@ -250,7 +252,7 @@
   "px": 1047.16,
   "layer": "Oncology",
   "peak": 1047.16,
-  "last_seen": "2026-12-14",
+  "last_seen": "2026-12-15",
   "ondeck": true
  },
  "RVMD": {
@@ -258,15 +260,31 @@
   "px": 178.87,
   "layer": "GLP-1 / Metabolic",
   "peak": 178.87,
-  "last_seen": "2026-12-14",
+  "last_seen": "2026-12-15",
   "ondeck": true
  },
  "VKTX": {
   "entered": "2026-12-12",
   "px": 38.15,
   "layer": "GLP-1 / Metabolic",
-  "peak": 38.15,
-  "last_seen": "2026-12-14",
+  "peak": 39.69,
+  "last_seen": "2026-12-15",
   "ondeck": true
+ },
+ "AMC": {
+  "entered": "2026-12-15",
+  "px": 3.74,
+  "layer": "Streaming / Media",
+  "peak": 3.74,
+  "last_seen": "2026-12-15",
+  "ondeck": true
+ },
+ "CNK": {
+  "entered": "2026-12-15",
+  "px": 40.65,
+  "layer": "Streaming / Media",
+  "peak": 40.65,
+  "last_seen": "2026-12-15",
+  "ondeck": false
  }
 }

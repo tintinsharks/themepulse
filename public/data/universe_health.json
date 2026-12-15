@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-14T09:46",
- "universe": 2954,
- "in_layer": 2420,
+ "generated": "2026-12-15T10:38",
+ "universe": 2947,
+ "in_layer": 2416,
  "layers": 161,
  "checks": [
   {
@@ -36,9 +36,10 @@
   {
    "id": "unplaced_liquid",
    "label": "Liquid (\u2265$10M/day) names in no layer",
-   "count": 1,
+   "count": 2,
    "items": [
-    "JMUB"
+    "JMUB",
+    "GLPI"
    ],
    "status": "warn",
    "note": ""
@@ -54,14 +55,14 @@
     "VYLR",
     "SUNB",
     "MMED",
-    "JCPB",
     "JMUB",
+    "JCPB",
     "FDXF",
     "QNT",
     "BSP",
-    "MBGL",
     "FRVO",
-    "HTHT"
+    "HTHT",
+    "MBGL"
    ],
    "status": "warn",
    "note": ""
@@ -71,7 +72,7 @@
    "label": "Listings 2\u201312 months old with no RS rank",
    "count": 4,
    "items": [
-    "EMAT(2026-01-06)",
+    "YSS(2026-01-29)",
     "CMCSV(2025-12-15)",
     "VSNTV(2025-12-15)",
     "AACI(2026-03-27)"
@@ -89,14 +90,12 @@
   },
   {
    "id": "stale_prices",
-   "label": "Liquid names whose price history is behind 2026-12-11",
-   "count": 7,
+   "label": "Liquid names whose price history is behind 2026-12-14",
+   "count": 5,
    "items": [
-    "AES",
     "ARQQ",
-    "CSIQ",
     "CWH",
-    "KDK",
+    "METC",
     "OGN",
     "TCBI"
    ],
