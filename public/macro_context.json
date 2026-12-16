@@ -1,15 +1,15 @@
 {
   "date": "2026-12-16",
-  "generated": "2026-12-16 06:16",
-  "vix": 25.4,
+  "generated": "2026-12-16 13:29",
+  "vix": 24.38,
   "vixChg": null,
-  "tenYearYield": 4.839,
-  "yieldBps": -2,
-  "dxy": 105.683,
-  "dxyChg": -0.236,
+  "tenYearYield": 4.872,
+  "yieldBps": 3,
+  "dxy": 105.97,
+  "dxyChg": 0.051,
   "putCallRatio": null,
-  "regime": "RISK-OFF",
-  "regimeReason": "Risk-off environment: high vol",
+  "regime": "CAUTION",
+  "regimeReason": "Caution warranted: elevated vol",
   "t2108": null,
   "ratio5d": null
 }
