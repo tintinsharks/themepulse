@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-16T22:45:11.822Z",
-  "et": "2026-12-16 17:45 ET",
+  "generatedAt": "2026-12-16T23:42:12.658Z",
+  "et": "2026-12-16 18:42 ET",
   "date": "2026-12-16",
   "phase": "midday",
   "mode": "Live Intraday (494 quotes from https://themepulse.vercel.app)",
@@ -122,7 +122,7 @@
         {
           "ticker": "BOX",
           "grade": "B",
-          "aPlusScore": 60,
+          "aPlusScore": 59,
           "thrust": 0.2,
           "rs": 94,
           "eps": 95,
@@ -130,7 +130,7 @@
           "fromOpen": 1.0961968680089473,
           "sma20Pct": -2.6,
           "zvr": 0.73,
-          "cr": 61,
+          "cr": 60,
           "adr": 4,
           "off52": -11.5,
           "theme": "Software",
