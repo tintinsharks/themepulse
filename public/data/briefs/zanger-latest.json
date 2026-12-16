@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-16-0836",
-  "generatedAt": "2026-12-16T13:36:59.587Z",
+  "id": "zanger-2026-12-16-0916",
+  "generatedAt": "2026-12-16T14:16:41.358Z",
   "stamp": {
     "date": "2026-12-16",
-    "hhmm": "0836",
-    "pretty": "2026-12-16 08:36 ET",
-    "hours": 8,
-    "minutes": 36,
+    "hhmm": "0916",
+    "pretty": "2026-12-16 09:16 ET",
+    "hours": 9,
+    "minutes": 16,
     "day": 3
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#fbbf24"
   },
   "pipelineDate": "2026-12-16",
-  "subject": "☀️ Pre-Market Brief: 6 Gappers · 7 On Deck | S&P +0.6% NQ +1.4% — 08:36 ET",
+  "subject": "☀️ Pre-Market Brief: 6 Gappers · 7 On Deck | S&P +0.7% NQ +1.6% — 09:16 ET",
   "breakoutCount": 17,
   "moverCount": 18,
   "market": {
@@ -67,55 +67,55 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 692.51,
-        "change": 3.94,
-        "changePct": 0.57
+        "price": 693.1309,
+        "change": 4.56,
+        "changePct": 0.66
       },
       {
         "name": "Nasdaq 100",
-        "price": 635.14,
-        "change": 8.61,
-        "changePct": 1.37
+        "price": 636.28,
+        "change": 9.75,
+        "changePct": 1.56
       },
       {
         "name": "Russell 2000",
-        "price": 257.3049,
-        "change": 0.73,
-        "changePct": 0.29
+        "price": 257.57,
+        "change": 1,
+        "changePct": 0.39
       },
       {
         "name": "Dow",
-        "price": 477.2242,
-        "change": -0.34,
-        "changePct": -0.07
+        "price": 477.42,
+        "change": -0.14,
+        "changePct": -0.03
       },
       {
         "name": "Crude Oil",
-        "price": 77.4,
-        "change": 1.32,
-        "changePct": 1.73502
+        "price": 77.66,
+        "change": 1.58,
+        "changePct": 2.07676
       },
       {
         "name": "Gold",
-        "price": 3662.4,
-        "change": -75.7,
-        "changePct": -2.02509
+        "price": 3662.9,
+        "change": -75.2,
+        "changePct": -2.01172
       },
       {
         "name": "BTC/USD",
-        "price": 43837.81,
-        "change": -401.077,
-        "changePct": -0.90662
+        "price": 43630.42,
+        "change": -608.467,
+        "changePct": -1.37541
       }
     ],
     "vix": {
-      "price": 24.48,
-      "change": -3.62,
+      "price": 24.27,
+      "change": -4.45,
       "label": "High"
     },
     "tnx": {
-      "price": 4.88,
-      "change": 0.79
+      "price": 4.87,
+      "change": 0.7
     },
     "sectors": {
       "positive": 0,
@@ -174,7 +174,7 @@
       "Market Quality 24/100 (NO · NONE size · Downtrend). Defensive tape — capital preservation mode; avoid forcing breakouts.",
       "Index action: SPY -1.27% (CR 0%) · QQQ -0.83% (CR 1%) · IWM -1.27% (CR 3%) · DIA -1.60% (CR 1%). QQQ leading vs DIA lagging. Indices are fading near session lows — watch for failed breakouts.",
       "Breadth & rotation: 34% of liquid leaders green intraday (164↑ / 313↓); 0/11 sectors positive (leaders: XLRE -0.1%, XLU -0.6%; laggards: XLE -2.3%, XLB -2.2%); 29% of stocks >50MA; Stockbee 4% movers 114↑ vs 221↓ (T2108 26.3%).",
-      "Tape & risk: VIX 24.48 (-3.6%) — high volatility · 10Y yield 4.88% (+0.8%) · Breakout hold rate 12/17 (71%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 17 breakouts firing against a weak tape — demand top RS/CR and tight risk."
+      "Tape & risk: VIX 24.27 (-4.5%) — high volatility · 10Y yield 4.87% (+0.7%) · Breakout hold rate 12/17 (71%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 17 breakouts firing against a weak tape — demand top RS/CR and tight risk."
     ]
   },
   "delta": {
@@ -1782,7 +1782,7 @@
           "is2dt": false,
           "is8w": false,
           "tags": [],
-          "topHeadline": "ClickHouse raises $500m Series E at $25bn valuation"
+          "topHeadline": "Palo Alto Networks vs. CrowdStrike: which has the stronger AI moat"
         },
         {
           "ticker": "NTSK",
@@ -2022,7 +2022,7 @@
             "8W",
             "PP2"
           ],
-          "topHeadline": "FRC publishes first report on UK corporate reporting and audit health"
+          "topHeadline": "Rapid7 Collaborates With NVIDIA to Bring AI Security Testing Capability to Metasploit"
         },
         {
           "ticker": "RSKD",
@@ -2321,7 +2321,7 @@
         "is2dt": false,
         "is8w": false,
         "tags": [],
-        "topHeadline": "ClickHouse raises $500m Series E at $25bn valuation",
+        "topHeadline": "Palo Alto Networks vs. CrowdStrike: which has the stronger AI moat",
         "stopPx": 408.87,
         "vsSpy": 3.5,
         "layerRs": 100,
@@ -2425,7 +2425,7 @@
           "8W",
           "PP2"
         ],
-        "topHeadline": "FRC publishes first report on UK corporate reporting and audit health",
+        "topHeadline": "Rapid7 Collaborates With NVIDIA to Bring AI Security Testing Capability to Metasploit",
         "stopPx": 17.28,
         "vsSpy": 1.1,
         "layerRs": 99,
@@ -2603,64 +2603,66 @@
     "fourOfFiveCount": 1
   },
   "headlines": {
-    "PVLA": [
+    "MANE": [
       {
-        "title": "Palvella Therapeutics Announces First Patient Dosed in Phase 3 VIRTA Trial of QTORIN Rapamycin in Cutaneous Venous Malformations",
+        "title": "MANE Stock Clocks Double-Digit Gains After Rival Abscis Hair-Loss Data: Citi Says It Wont Change The Longer-Term Competitive Picture",
         "source": "",
-        "date": "Dec-15-26 07:30AM",
-        "url": "/news/433559/palvella-therapeutics-announces-first-patient-dosed-in-phase-3-virta-trial-of-qtorin-rapamycin-in-cutaneous-venous-malformations"
+        "date": "Dec-15-26 12:51PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/mane-stock-clocks-double-digit-175124162.html"
       },
       {
-        "title": "Palvella Therapeutics Expands Development of QTORIN Rapamycin into mTOR-Driven Epidermal Nevi",
+        "title": "A New Hair-Loss Treatment Just Hit a Snag-and It's Hammering This Biotech Stock",
         "source": "",
-        "date": "Dec-10-26 07:30AM",
-        "url": "/news/432185/palvella-therapeutics-expands-development-of-qtorin-rapamycin-into-mtor-driven-epidermal-nevi"
+        "date": "12:28PM",
+        "url": "https://www.barrons.com/articles/absci-stock-hair-loss-drug-trial-results-875ebe5c?mod=bar_FV"
       },
       {
-        "title": "Palvella Therapeutics to Host Webcast to Introduce New Indication for QTORIN Rapamycin",
+        "title": "Absci Plummets On Mixed Hair-Loss Data, Sending Rival Veradermics Flying",
         "source": "",
-        "date": "Dec-09-26 05:00PM",
-        "url": "/news/431997/palvella-therapeutics-to-host-webcast-to-introduce-new-indication-for-qtorin-rapamycin"
+        "date": "09:46AM",
+        "url": "https://www.investors.com/news/technology/absci-stock-hair-loss-veradermics?mod=IBD_FV"
       }
     ],
-    "SG": [
+    "NET": [
       {
-        "title": "Sweetgreen stock rises on Meta Muse AI ordering integration",
+        "title": "Cloudflare Publishes Top Internet Trends for 2026",
         "source": "",
-        "date": "Dec-15-26 12:02PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/sweetgreen-stock-rises-meta-muse-170254235.html"
+        "date": "Today 09:00AM",
+        "url": "/news/434279/cloudflare-publishes-top-internet-trends-for-2026"
       },
       {
-        "title": "Sweetgreen Integrates with Muse for Proactive Agentic Ordering",
+        "title": "Inside the Bull Case for Cloudflare's Growth Run",
         "source": "",
-        "date": "09:45AM",
-        "url": "/news/433779/sweetgreen-integrates-with-muse-for-proactive-agentic-ordering"
+        "date": "Dec-15-26 05:49PM",
+        "url": "https://www.barrons.com/articles/cloudflare-stock-growth-bull-case-d8ae65ba?mod=bar_FV"
       },
       {
-        "title": "Did You Lose Money Investing in Sweetgreen, Inc.? Robbins LLP Urges Investors with Significant Losses to Contact the Firm for Information About Their Rights Against SG",
+        "title": "Cloudflare has an edge over Akamai on AI infrastructure costs, Jefferies says",
         "source": "",
-        "date": "Dec-11-26 06:00PM",
-        "url": "/news/432896/did-you-lose-money-investing-in-sweetgreen-inc-robbins-llp-urges-investors-with-significant-losses-to-contact-the-firm-for-information-about-their-rights-against-sg"
+        "date": "01:57PM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/2-cloudflare-edge-over-akamai-185700593.html"
       }
     ],
-    "RLAY": [
+    "MIRM": [
       {
-        "title": "Why Relay Therapeutics, Up 131% This Year, Just Broke Out",
+        "title": "Mirum Pharmaceuticals Reports Inducement Grants Under Nasdaq Listing Rule 5635(c)(4)",
         "source": "",
-        "date": "Dec-15-26 02:11PM",
-        "url": "https://www.investors.com/news/technology/relay-therapeutics-stock-vascular-anomalies-priority-review?mod=IBD_FV"
+        "date": "Dec-14-26 04:01PM",
+        "url": "https://www.businesswire.com/news/home/20261214610909/en/"
+      }
+    ],
+    "BBNX": [
+      {
+        "title": "Beta Bionics Initiates Fully Closed-Loop iLet Bionic Pancreas (iLet FCL) Pivotal Study in Adults with Type 1 and Type 2 Diabetes",
+        "source": "",
+        "date": "Dec-07-26 04:03PM",
+        "url": "/news/430824/beta-bionics-initiates-fully-closed-loop-ilet-bionic-pancreas-ilet-fcl-pivotal-study-in-adults-with-type-1-and-type-2-diabetes"
       },
       {
-        "title": "RLAY Stock Surges To Near 4-Year Highs  BofA Sees Best-In-Class Potential In Zovegalisib For Vascular Anomalies",
+        "title": "Beta Bionics Announces FDA Clearance of 3D Intelligence, its Next-Generation Insulin Dosing Algorithm",
         "source": "",
-        "date": "12:25PM",
-        "url": "https://finance.yahoo.com/healthcare/articles/rlay-stock-surges-near-4-172547366.html"
-      },
-      {
-        "title": "Relay Therapeutics gains as experimental drug shrinks vascular lesions in Phase 2 trial",
-        "source": "",
-        "date": "11:58AM",
-        "url": "https://finance.yahoo.com/healthcare/articles/relay-therapeutics-gains-experimental-drug-165800706.html"
+        "date": "Dec-03-26 07:30AM",
+        "url": "/news/429610/beta-bionics-announces-fda-clearance-of-3d-intelligence-its-next-generation-insulin-dosing-algorithm"
       }
     ],
     "NTSK": [
@@ -2683,24 +2685,24 @@
         "url": "https://www.marketwatch.com/story/hackers-could-steal-your-data-and-unlock-it-years-later-unless-a-y2k-style-tech-overhaul-takes-place-d82e094e?mod=mw_FV"
       }
     ],
-    "MANE": [
+    "PANW": [
       {
-        "title": "MANE Stock Clocks Double-Digit Gains After Rival Abscis Hair-Loss Data: Citi Says It Wont Change The Longer-Term Competitive Picture",
+        "title": "Palo Alto Networks vs. CrowdStrike: which has the stronger AI moat",
         "source": "",
-        "date": "Dec-15-26 12:51PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/mane-stock-clocks-double-digit-175124162.html"
+        "date": "Today 08:20AM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/palo-alto-networks-vs-crowdstrike-132041197.html"
       },
       {
-        "title": "A New Hair-Loss Treatment Just Hit a Snag-and It's Hammering This Biotech Stock",
+        "title": "ClickHouse raises $500m Series E at $25bn valuation",
         "source": "",
-        "date": "12:28PM",
-        "url": "https://www.barrons.com/articles/absci-stock-hair-loss-drug-trial-results-875ebe5c?mod=bar_FV"
+        "date": "Dec-15-26 05:19AM",
+        "url": "https://finance.yahoo.com/news/clickhouse-raises-500m-series-e-101926786.html"
       },
       {
-        "title": "Absci Plummets On Mixed Hair-Loss Data, Sending Rival Veradermics Flying",
+        "title": "Palo Alto Networks CEO says the genies out of the bottle as AI-powered attacks have his 300-plus cyber incident responders working 80-hour weeks",
         "source": "",
-        "date": "09:46AM",
-        "url": "https://www.investors.com/news/technology/absci-stock-hair-loss-veradermics?mod=IBD_FV"
+        "date": "Dec-14-26 06:22PM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/palo-alto-networks-ceo-says-232246680.html"
       }
     ],
     "CHYM": [
@@ -2723,94 +2725,24 @@
         "url": "https://finance.yahoo.com/markets/stocks/articles/wells-fargo-top-five-fintech-133926817.html"
       }
     ],
-    "BBNX": [
+    "RLAY": [
       {
-        "title": "Beta Bionics Initiates Fully Closed-Loop iLet Bionic Pancreas (iLet FCL) Pivotal Study in Adults with Type 1 and Type 2 Diabetes",
+        "title": "Why Relay Therapeutics, Up 131% This Year, Just Broke Out",
         "source": "",
-        "date": "Dec-07-26 04:03PM",
-        "url": "/news/430824/beta-bionics-initiates-fully-closed-loop-ilet-bionic-pancreas-ilet-fcl-pivotal-study-in-adults-with-type-1-and-type-2-diabetes"
+        "date": "Dec-15-26 02:11PM",
+        "url": "https://www.investors.com/news/technology/relay-therapeutics-stock-vascular-anomalies-priority-review?mod=IBD_FV"
       },
       {
-        "title": "Beta Bionics Announces FDA Clearance of 3D Intelligence, its Next-Generation Insulin Dosing Algorithm",
+        "title": "RLAY Stock Surges To Near 4-Year Highs  BofA Sees Best-In-Class Potential In Zovegalisib For Vascular Anomalies",
         "source": "",
-        "date": "Dec-03-26 07:30AM",
-        "url": "/news/429610/beta-bionics-announces-fda-clearance-of-3d-intelligence-its-next-generation-insulin-dosing-algorithm"
-      }
-    ],
-    "HLF": [
-      {
-        "title": "Herbalife aims to pay down debt over next three years, CFO says",
-        "source": "",
-        "date": "Dec-04-26 06:49AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/herbalife-aims-pay-down-debt-114922118.html"
-      }
-    ],
-    "MOH": [
-      {
-        "title": "Molina Healthcare Announces Updated Date and Time for Issuance of Fourth Quarter and Year-End 2026 Earnings Release",
-        "source": "",
-        "date": "Dec-15-26 04:15PM",
-        "url": "/news/433915/molina-healthcare-announces-updated-date-and-time-for-issuance-of-fourth-quarter-and-year-end-2026-earnings-release"
-      }
-    ],
-    "OKTA": [
-      {
-        "title": "Agentic AI Adoption: AvePoint CRO Taylor Davenport and Chief Strategy & Customer Officer Ali Rohani, Live at NYSE",
-        "source": "",
-        "date": "Dec-15-26 12:34PM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/agentic-ai-adoption-avepoint-cro-173403846.html"
+        "date": "12:25PM",
+        "url": "https://finance.yahoo.com/healthcare/articles/rlay-stock-surges-near-4-172547366.html"
       },
       {
-        "title": "Meta and Microsoft Outages Put Cybersecurity Back in the Spotlight",
+        "title": "Relay Therapeutics gains as experimental drug shrinks vascular lesions in Phase 2 trial",
         "source": "",
-        "date": "Dec-14-26 10:53AM",
-        "url": "https://www.barrons.com/articles/meta-microsoft-outages-cybersecurity-stocks-c4ba7e66?mod=bar_FV"
-      },
-      {
-        "title": "Cloudflare's Upgrade Signals More Room to Run for Cybersecurity Stocks",
-        "source": "",
-        "date": "Dec-11-26 03:06PM",
-        "url": "https://www.barrons.com/articles/cloudflare-stock-upgrade-cybersecurity-ai-cf917c37?mod=bar_FV"
-      }
-    ],
-    "NET": [
-      {
-        "title": "Inside the Bull Case for Cloudflare's Growth Run",
-        "source": "",
-        "date": "Dec-15-26 05:49PM",
-        "url": "https://www.barrons.com/articles/cloudflare-stock-growth-bull-case-d8ae65ba?mod=bar_FV"
-      },
-      {
-        "title": "Cloudflare has an edge over Akamai on AI infrastructure costs, Jefferies says",
-        "source": "",
-        "date": "01:57PM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/2-cloudflare-edge-over-akamai-185700593.html"
-      },
-      {
-        "title": "Cloudflare stock jumps after landing an $8.6B AI deal, its biggest ever",
-        "source": "",
-        "date": "10:41AM",
-        "url": "https://finance.yahoo.com/markets/stocks/article/cloudflare-stock-jumps-after-landing-an-86b-ai-deal-its-biggest-ever-154118466.html"
-      }
-    ],
-    "PANW": [
-      {
-        "title": "ClickHouse raises $500m Series E at $25bn valuation",
-        "source": "",
-        "date": "Dec-15-26 05:19AM",
-        "url": "https://finance.yahoo.com/news/clickhouse-raises-500m-series-e-101926786.html"
-      },
-      {
-        "title": "Palo Alto Networks CEO says the genies out of the bottle as AI-powered attacks have his 300-plus cyber incident responders working 80-hour weeks",
-        "source": "",
-        "date": "Dec-14-26 06:22PM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/palo-alto-networks-ceo-says-232246680.html"
-      },
-      {
-        "title": "Database startup ClickHouse targets 2028 IPO following $500M round - Bloomberg",
-        "source": "",
-        "date": "12:00PM",
-        "url": "https://finance.yahoo.com/technology/articles/database-startup-clickhouse-targets-2028-170058771.html"
+        "date": "11:58AM",
+        "url": "https://finance.yahoo.com/healthcare/articles/relay-therapeutics-gains-experimental-drug-165800706.html"
       }
     ],
     "IRDM": [
@@ -2833,15 +2765,89 @@
         "url": "https://finance.yahoo.com/markets/stocks/articles/yorkville-ives-initiates-coverage-rklb-174720510.html"
       }
     ],
-    "MIRM": [
+    "SG": [
       {
-        "title": "Mirum Pharmaceuticals Reports Inducement Grants Under Nasdaq Listing Rule 5635(c)(4)",
+        "title": "Sweetgreen stock rises on Meta Muse AI ordering integration",
         "source": "",
-        "date": "Dec-14-26 04:01PM",
-        "url": "https://www.businesswire.com/news/home/20261214610909/en/"
+        "date": "Dec-15-26 12:02PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/sweetgreen-stock-rises-meta-muse-170254235.html"
+      },
+      {
+        "title": "Sweetgreen Integrates with Muse for Proactive Agentic Ordering",
+        "source": "",
+        "date": "09:45AM",
+        "url": "/news/433779/sweetgreen-integrates-with-muse-for-proactive-agentic-ordering"
+      },
+      {
+        "title": "Did You Lose Money Investing in Sweetgreen, Inc.? Robbins LLP Urges Investors with Significant Losses to Contact the Firm for Information About Their Rights Against SG",
+        "source": "",
+        "date": "Dec-11-26 06:00PM",
+        "url": "/news/432896/did-you-lose-money-investing-in-sweetgreen-inc-robbins-llp-urges-investors-with-significant-losses-to-contact-the-firm-for-information-about-their-rights-against-sg"
+      }
+    ],
+    "HLF": [
+      {
+        "title": "Herbalife aims to pay down debt over next three years, CFO says",
+        "source": "",
+        "date": "Dec-04-26 06:49AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/herbalife-aims-pay-down-debt-114922118.html"
+      }
+    ],
+    "MOH": [
+      {
+        "title": "Molina Healthcare Announces Updated Date and Time for Issuance of Fourth Quarter and Year-End 2026 Earnings Release",
+        "source": "",
+        "date": "Dec-15-26 04:15PM",
+        "url": "/news/433915/molina-healthcare-announces-updated-date-and-time-for-issuance-of-fourth-quarter-and-year-end-2026-earnings-release"
+      }
+    ],
+    "PVLA": [
+      {
+        "title": "Palvella Therapeutics Announces First Patient Dosed in Phase 3 VIRTA Trial of QTORIN Rapamycin in Cutaneous Venous Malformations",
+        "source": "",
+        "date": "Dec-15-26 07:30AM",
+        "url": "/news/433559/palvella-therapeutics-announces-first-patient-dosed-in-phase-3-virta-trial-of-qtorin-rapamycin-in-cutaneous-venous-malformations"
+      },
+      {
+        "title": "Palvella Therapeutics Expands Development of QTORIN Rapamycin into mTOR-Driven Epidermal Nevi",
+        "source": "",
+        "date": "Dec-10-26 07:30AM",
+        "url": "/news/432185/palvella-therapeutics-expands-development-of-qtorin-rapamycin-into-mtor-driven-epidermal-nevi"
+      },
+      {
+        "title": "Palvella Therapeutics to Host Webcast to Introduce New Indication for QTORIN Rapamycin",
+        "source": "",
+        "date": "Dec-09-26 05:00PM",
+        "url": "/news/431997/palvella-therapeutics-to-host-webcast-to-introduce-new-indication-for-qtorin-rapamycin"
+      }
+    ],
+    "OKTA": [
+      {
+        "title": "Agentic AI Adoption: AvePoint CRO Taylor Davenport and Chief Strategy & Customer Officer Ali Rohani, Live at NYSE",
+        "source": "",
+        "date": "Dec-15-26 12:34PM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/agentic-ai-adoption-avepoint-cro-173403846.html"
+      },
+      {
+        "title": "Meta and Microsoft Outages Put Cybersecurity Back in the Spotlight",
+        "source": "",
+        "date": "Dec-14-26 10:53AM",
+        "url": "https://www.barrons.com/articles/meta-microsoft-outages-cybersecurity-stocks-c4ba7e66?mod=bar_FV"
+      },
+      {
+        "title": "Cloudflare's Upgrade Signals More Room to Run for Cybersecurity Stocks",
+        "source": "",
+        "date": "Dec-11-26 03:06PM",
+        "url": "https://www.barrons.com/articles/cloudflare-stock-upgrade-cybersecurity-ai-cf917c37?mod=bar_FV"
       }
     ],
     "RPD": [
+      {
+        "title": "Rapid7 Collaborates With NVIDIA to Bring AI Security Testing Capability to Metasploit",
+        "source": "",
+        "date": "Today 09:00AM",
+        "url": "/news/434258/rapid7-collaborates-with-nvidia-to-bring-ai-security-testing-capability-to-metasploit"
+      },
       {
         "title": "FRC publishes first report on UK corporate reporting and audit health",
         "source": "",

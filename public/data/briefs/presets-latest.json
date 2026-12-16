@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-16T13:36:59.587Z",
-  "et": "2026-12-16 08:36 ET",
+  "generatedAt": "2026-12-16T14:16:41.359Z",
+  "et": "2026-12-16 09:16 ET",
   "date": "2026-12-16",
   "phase": "premarket",
   "mode": "Live Intraday (481 quotes from https://themepulse.vercel.app)",
@@ -272,7 +272,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "tags": [],
-          "topHeadline": "ClickHouse raises $500m Series E at $25bn valuation"
+          "topHeadline": "Palo Alto Networks vs. CrowdStrike: which has the stronger AI moat"
         },
         {
           "ticker": "NTSK",
@@ -456,7 +456,7 @@
             "8W",
             "PP2"
           ],
-          "topHeadline": "FRC publishes first report on UK corporate reporting and audit health"
+          "topHeadline": "Rapid7 Collaborates With NVIDIA to Bring AI Security Testing Capability to Metasploit"
         },
         {
           "ticker": "RSKD",
