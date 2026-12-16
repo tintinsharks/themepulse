@@ -1,33 +1,33 @@
 {
-  "id": "zanger-2026-12-15-1831",
-  "generatedAt": "2026-12-15T23:31:51.908Z",
+  "id": "zanger-2026-12-16-0123",
+  "generatedAt": "2026-12-16T06:23:10.507Z",
   "stamp": {
-    "date": "2026-12-15",
-    "hhmm": "1831",
-    "pretty": "2026-12-15 18:31 ET",
-    "hours": 18,
-    "minutes": 31,
-    "day": 2
+    "date": "2026-12-16",
+    "hhmm": "0123",
+    "pretty": "2026-12-16 01:23 ET",
+    "hours": 1,
+    "minutes": 23,
+    "day": 3
   },
   "clock": {
     "rth": false,
-    "today": "2026-12-15",
+    "today": "2026-12-16",
     "session": "2026-12-15"
   },
-  "mode": "Live Intraday (485 quotes from https://themepulse.vercel.app)",
+  "mode": "Live Intraday (481 quotes from https://themepulse.vercel.app)",
   "phase": {
     "id": "midday",
     "label": "INTRADAY UPDATE",
     "subtitle": "Fresh breakouts, volume flow & tape health check",
     "accent": "#4ade80"
   },
-  "pipelineDate": "2026-12-15",
-  "subject": "🎯 Best Setups: NET, PANW, FIGS · 17 BO · ⚠️ 8 DMG | SPY -1.3% QQQ -0.8% — 18:31 ET",
+  "pipelineDate": "2026-12-16",
+  "subject": "🎯 Best Setups: NET, PANW, FIGS · 17 BO · ⚠️ 8 DMG | SPY -1.3% QQQ -0.8% — 01:23 ET",
   "breakoutCount": 17,
   "moverCount": 18,
   "market": {
     "decision": "NO",
-    "score": 13,
+    "score": 12,
     "positionSize": "NONE",
     "regime": "Downtrend",
     "indices": [
@@ -67,45 +67,45 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 688.16,
-        "change": -0.41,
-        "changePct": -0.06
+        "price": 687.7,
+        "change": -0.87,
+        "changePct": -0.13
       },
       {
         "name": "Nasdaq 100",
-        "price": 626.39,
-        "change": -0.14,
-        "changePct": -0.02
-      },
-      {
-        "name": "Russell 2000",
-        "price": 256.1396,
-        "change": -0.43,
+        "price": 625.4366,
+        "change": -1.09,
         "changePct": -0.17
       },
       {
+        "name": "Russell 2000",
+        "price": 256.3299,
+        "change": -0.24,
+        "changePct": -0.09
+      },
+      {
         "name": "Dow",
-        "price": 476.8498,
-        "change": -0.71,
-        "changePct": -0.15
+        "price": 476.7901,
+        "change": -0.77,
+        "changePct": -0.16
       },
       {
         "name": "Crude Oil",
-        "price": 75.56,
-        "change": -0.52,
-        "changePct": -0.68349
+        "price": 75.91,
+        "change": -0.17,
+        "changePct": -0.22345
       },
       {
         "name": "Gold",
-        "price": 3717.7,
-        "change": -7.2,
-        "changePct": -0.19329
+        "price": 3701.9,
+        "change": -36.2,
+        "changePct": -0.96841
       },
       {
         "name": "BTC/USD",
-        "price": 44234.76,
-        "change": -1462.486,
-        "changePct": -3.20038
+        "price": 44522.08,
+        "change": 283.193,
+        "changePct": 0.64014
       }
     ],
     "vix": {
@@ -115,7 +115,7 @@
     },
     "tnx": {
       "price": 4.84,
-      "change": -0.43
+      "change": -0.41
     },
     "sectors": {
       "positive": 0,
@@ -158,132 +158,35 @@
     "breadth": {
       "pctAbove50": 29,
       "pctAbove200": 41,
-      "up4": 96,
-      "down4": 183,
-      "t2108": 30.4,
+      "up4": 44,
+      "down4": 108,
+      "t2108": 29.7,
       "ratio5d": 0,
       "liveAdv": 164,
-      "liveDec": 317,
+      "liveDec": 313,
       "livePctAdv": 34
     },
     "fomc": {
-      "value": "42d away",
+      "value": "41d away",
       "label": "Clear"
     },
     "commentary": [
-      "Market Quality 13/100 (NO · NONE size · Downtrend). Defensive tape — capital preservation mode; avoid forcing breakouts.",
+      "Market Quality 12/100 (NO · NONE size · Downtrend). Defensive tape — capital preservation mode; avoid forcing breakouts.",
       "Index action: SPY -1.27% (CR 0%) · QQQ -0.83% (CR 1%) · IWM -1.27% (CR 3%) · DIA -1.60% (CR 1%). QQQ leading vs DIA lagging. Indices are fading near session lows — watch for failed breakouts.",
-      "Breadth & rotation: 34% of liquid leaders green intraday (164↑ / 317↓); 0/11 sectors positive (leaders: XLRE -0.1%, XLU -0.6%; laggards: XLE -2.3%, XLB -2.2%); 29% of stocks >50MA; Stockbee 4% movers 96↑ vs 183↓ (T2108 30.4%).",
-      "Tape & risk: VIX 25.40 (+3.2%) — high volatility · 10Y yield 4.84% (-0.4%) · Breakout hold rate 12/58 (21%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 17 breakouts firing against a weak tape — demand top RS/CR and tight risk."
+      "Breadth & rotation: 34% of liquid leaders green intraday (164↑ / 313↓); 0/11 sectors positive (leaders: XLRE -0.1%, XLU -0.6%; laggards: XLE -2.3%, XLB -2.2%); 29% of stocks >50MA; Stockbee 4% movers 44↑ vs 108↓ (T2108 29.7%).",
+      "Tape & risk: VIX 25.40 (+3.2%) — high volatility · 10Y yield 4.84% (-0.4%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 17 breakouts firing against a weak tape — demand top RS/CR and tight risk."
     ]
   },
   "delta": {
-    "hasPriorState": true,
+    "hasPriorState": false,
     "newBreakoutCount": 0,
-    "fadedCount": 12,
-    "fadedBreakouts": [
-      {
-        "ticker": "INCY",
-        "theme": "Healthcare",
-        "prevChg": 5.90153,
-        "chg": -4.82747,
-        "cr": 8,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "RPD",
-        "theme": "Cyber",
-        "prevChg": 8.25581,
-        "chg": -0.21482,
-        "cr": 50,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "UTI",
-        "theme": "Consumer",
-        "prevChg": 13.30902,
-        "chg": -4.58568,
-        "cr": 2,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "SNPS",
-        "theme": "Software",
-        "prevChg": 4.26437,
-        "chg": -1.39566,
-        "cr": 47,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "LQDA",
-        "theme": "Healthcare",
-        "prevChg": 8.21581,
-        "chg": 2.68222,
-        "cr": 46,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "PRCT",
-        "theme": "Robotics",
-        "prevChg": 5.24991,
-        "chg": 1.0591,
-        "cr": 36,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "GH",
-        "theme": "Healthcare",
-        "prevChg": 2.38227,
-        "chg": 0.78968,
-        "cr": 55,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "SBUX",
-        "theme": "Consumer",
-        "prevChg": 1.62515,
-        "chg": -1.4651,
-        "cr": 9,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "ELVN",
-        "theme": "Healthcare",
-        "prevChg": 2.64604,
-        "chg": -0.79318,
-        "cr": 3,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "VRDN",
-        "theme": "Healthcare",
-        "prevChg": 4.79578,
-        "chg": 0.77948,
-        "cr": 23,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "EIX",
-        "theme": "Utilities",
-        "prevChg": 3.72814,
-        "chg": 0.71565,
-        "cr": 37,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "SKYD",
-        "theme": "Internet",
-        "prevChg": 9.63173,
-        "chg": 0.2584,
-        "cr": 10,
-        "reason": "dropped from breakout"
-      }
-    ],
+    "fadedCount": 0,
+    "fadedBreakouts": [],
     "holdRate": {
       "holding": 12,
       "active": 17,
-      "totalToday": 58,
-      "pct": 21
+      "totalToday": 17,
+      "pct": 71
     }
   },
   "portfolioAlerts": {
@@ -417,10 +320,10 @@
     {
       "ticker": "NXL",
       "company": "Nexalin Technology, Inc. Common Stock",
-      "chg": 40.13,
-      "volume": 2483155,
+      "chg": 44.13,
+      "volume": 10808006,
       "category": "DOG",
-      "headline": "Nuix Limited (NXL.AX) Stock Price, News, Quote & History - Yahoo! Finance Canada [12/14/2026 9:16 AM]"
+      "headline": "After-Hours Stock Movers: Postmarket Gainers and Losers - ChartMill [12/15/2026 10:00 PM]"
     },
     {
       "ticker": "ATPC",
@@ -454,7 +357,7 @@
       },
       {
         "theme": "AI Infra",
-        "avgChg": 0.58,
+        "avgChg": 0.59,
         "pctGreen": 52,
         "count": 85,
         "breakouts": 1,
@@ -476,7 +379,7 @@
       },
       {
         "theme": "Healthcare",
-        "avgChg": -0.37,
+        "avgChg": -0.36,
         "pctGreen": 41,
         "count": 279,
         "breakouts": 10,
@@ -566,7 +469,7 @@
         "eps": 16,
         "epsTip": "EPS Rating 16 — last qtr -100% · prior qtr -100% · 3-yr median -100%/yr",
         "epsAccel": false,
-        "earningsDays": 48,
+        "earningsDays": 47,
         "earningsDisplay": "~2/2/2027",
         "adr": 9.2,
         "off52": -39.9,
@@ -629,7 +532,7 @@
         "eps": 91,
         "epsTip": "EPS Rating 91 — last qtr +200% · prior qtr +200% · 3-yr median -100%/yr",
         "epsAccel": false,
-        "earningsDays": 47,
+        "earningsDays": 46,
         "earningsDisplay": "~2/1/2027",
         "adr": 4.8,
         "off52": -15.3,
@@ -689,7 +592,7 @@
         "eps": 88,
         "epsTip": "EPS Rating 88 — last qtr +59% · prior qtr +42% · 3-yr median +100%/yr",
         "epsAccel": false,
-        "earningsDays": 48,
+        "earningsDays": 47,
         "earningsDisplay": "~2/2/2027",
         "adr": 7.8,
         "off52": -27.5,
@@ -749,7 +652,7 @@
         "eps": 62,
         "epsTip": "EPS Rating 62 — last qtr -11% · prior qtr +84% · 3-yr median -3%/yr (incl. −10 for 1 down yr)",
         "epsAccel": false,
-        "earningsDays": 73,
+        "earningsDays": 72,
         "earningsDisplay": "~2/27/2027",
         "adr": 4,
         "off52": -15.6,
@@ -814,7 +717,7 @@
         "eps": 75,
         "epsTip": "EPS Rating 75 — last qtr +41% · prior qtr -9% · 3-yr median +61%/yr (incl. −10 for 1 down yr)",
         "epsAccel": false,
-        "earningsDays": -13,
+        "earningsDays": -14,
         "earningsDisplay": "~12/3/2026",
         "adr": 5.5,
         "off52": -9.8,
@@ -874,7 +777,7 @@
         "eps": 20,
         "epsTip": "EPS Rating 20 — last qtr +12% · prior qtr -61% · 3-yr median -130%/yr (incl. −30 for 3 down yr)",
         "epsAccel": false,
-        "earningsDays": 48,
+        "earningsDays": 47,
         "earningsDisplay": "~2/2/2027",
         "adr": 3.9,
         "off52": -8.2,
@@ -939,7 +842,7 @@
         "eps": 47,
         "epsTip": "EPS Rating 47 — last qtr -5% · prior qtr +2% · 3-yr median +8%/yr",
         "epsAccel": false,
-        "earningsDays": 46,
+        "earningsDays": 45,
         "earningsDisplay": "~1/31/2027",
         "adr": 2.9,
         "off52": -9.3,
@@ -999,7 +902,7 @@
         "eps": 75,
         "epsTip": "EPS Rating 75 — last qtr +133% · prior qtr +40% · 3-yr median -53%/yr (incl. −20 for 2 down yr)",
         "epsAccel": false,
-        "earningsDays": 48,
+        "earningsDays": 47,
         "earningsDisplay": "~2/2/2027",
         "adr": 4.1,
         "off52": -8.6,
@@ -1056,14 +959,6 @@
         ]
       },
       {
-        "theme": "Healthcare",
-        "layer": "Providers + Facilities",
-        "rank": 91,
-        "flags": [
-          "exiting"
-        ]
-      },
-      {
         "theme": "Software",
         "layer": "Vertical SaaS",
         "rank": 90,
@@ -1106,7 +1001,7 @@
       "eps": null,
       "epsTip": "",
       "epsAccel": false,
-      "earningsDays": 47,
+      "earningsDays": 46,
       "earningsDisplay": "~2/1/2027",
       "adr": 7,
       "off52": -17.3,
@@ -1171,7 +1066,7 @@
       "eps": 96,
       "epsTip": "EPS Rating 96 — last qtr +200% · prior qtr +200% · 3-yr median -10%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 48,
+      "earningsDays": 47,
       "earningsDisplay": "~2/2/2027",
       "adr": 5,
       "off52": -10,
@@ -1231,7 +1126,7 @@
       "eps": 94,
       "epsTip": "EPS Rating 94 — last qtr +109% · prior qtr +53% · 3-yr median +120%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 41,
+      "earningsDays": 40,
       "earningsDisplay": "~1/26/2027",
       "adr": 4,
       "off52": -12.3,
@@ -1296,7 +1191,7 @@
       "eps": 16,
       "epsTip": "EPS Rating 16 — last qtr -100% · prior qtr -100% · 3-yr median -100%/yr",
       "epsAccel": false,
-      "earningsDays": 41,
+      "earningsDays": 40,
       "earningsDisplay": "~1/26/2027",
       "adr": 5.1,
       "off52": -12.5,
@@ -1365,7 +1260,7 @@
       "eps": 84,
       "epsTip": "EPS Rating 84 — last qtr +200% · prior qtr +132% · 3-yr median -110%/yr (incl. −10 for 1 down yr) · accelerating",
       "epsAccel": true,
-      "earningsDays": 47,
+      "earningsDays": 46,
       "earningsDisplay": "~2/1/2027",
       "adr": 4.4,
       "off52": -11.3,
@@ -1434,7 +1329,7 @@
       "eps": 45,
       "epsTip": "EPS Rating 45 — last qtr +185% · prior qtr -100% · 3-yr median -100%/yr",
       "epsAccel": false,
-      "earningsDays": 47,
+      "earningsDays": 46,
       "earningsDisplay": "~2/1/2027",
       "adr": 4.6,
       "off52": -7.4,
@@ -1499,7 +1394,7 @@
       "eps": 20,
       "epsTip": "EPS Rating 20 — last qtr -100% · prior qtr -100% · 3-yr median -21%/yr (incl. −20 for 2 down yr)",
       "epsAccel": false,
-      "earningsDays": 53,
+      "earningsDays": 52,
       "earningsDisplay": "~2/7/2027",
       "adr": 2.8,
       "off52": -6.4,
@@ -1581,7 +1476,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": 48,
+        "earningsDays": 47,
         "earningsDisplay": "~2/2/2027",
         "topHeadline": "Inside the Bull Case for Cloudflare's Growth Run",
         "topHeadlineSource": null,
@@ -1590,7 +1485,7 @@
           {
             "title": "Inside the Bull Case for Cloudflare's Growth Run",
             "source": "",
-            "date": "Today 05:49PM",
+            "date": "Dec-15-26 05:49PM",
             "url": "https://www.barrons.com/articles/cloudflare-stock-growth-bull-case-d8ae65ba?mod=bar_FV"
           },
           {
@@ -1632,7 +1527,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 47,
+        "earningsDays": 46,
         "earningsDisplay": "~2/1/2027",
         "topHeadline": "Herbalife aims to pay down debt over next three years, CFO says",
         "topHeadlineSource": null,
@@ -1683,7 +1578,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": 75,
+        "earningsDays": 74,
         "earningsDisplay": "~3/1/2027",
         "topHeadline": "Netskope Announces Skylight Agent Action Control for Endpoint to Control AI Agents Running Locally on Devices",
         "topHeadlineSource": null,
@@ -1734,7 +1629,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 48,
+        "earningsDays": 47,
         "earningsDisplay": "~2/2/2027",
         "topHeadline": "A10 Networks stock drops after $100M share offering announcement",
         "topHeadlineSource": null,
@@ -1785,7 +1680,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": -7,
+        "earningsDays": -8,
         "earningsDisplay": "~12/9/2026",
         "topHeadline": "ClickHouse raises $500m Series E at $25bn valuation",
         "topHeadlineSource": null,
@@ -1794,7 +1689,7 @@
           {
             "title": "ClickHouse raises $500m Series E at $25bn valuation",
             "source": "",
-            "date": "Today 05:19AM",
+            "date": "Dec-15-26 05:19AM",
             "url": "https://finance.yahoo.com/news/clickhouse-raises-500m-series-e-101926786.html"
           },
           {
@@ -1836,7 +1731,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 40,
+        "earningsDays": 39,
         "earningsDisplay": "~1/25/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1860,7 +1755,7 @@
         "thrust": 0.5,
         "zvr": 0.87,
         "cr": 90,
-        "rs": 99,
+        "rs": 98,
         "eps": 22,
         "adr": 9.1,
         "off52": -10.9,
@@ -1874,7 +1769,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 53,
+        "earningsDays": 52,
         "earningsDisplay": "~2/7/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1912,7 +1807,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": true,
-        "earningsDays": 48,
+        "earningsDays": 47,
         "earningsDisplay": "~2/2/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1950,7 +1845,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": 40,
+        "earningsDays": 39,
         "earningsDisplay": "~1/25/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1988,7 +1883,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": true,
         "rsl": true,
-        "earningsDays": -9,
+        "earningsDays": -10,
         "earningsDisplay": "~12/7/2026",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -2026,7 +1921,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 41,
+        "earningsDays": 40,
         "earningsDisplay": "~1/26/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -2064,7 +1959,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 47,
+        "earningsDays": 46,
         "earningsDisplay": "~2/1/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -2102,7 +1997,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": 46,
+        "earningsDays": 45,
         "earningsDisplay": "~1/31/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -2140,7 +2035,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 48,
+        "earningsDays": 47,
         "earningsDisplay": "~2/2/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -2178,7 +2073,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 48,
+        "earningsDays": 47,
         "earningsDisplay": "~2/2/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -2216,7 +2111,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 48,
+        "earningsDays": 47,
         "earningsDisplay": "~2/2/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -2254,7 +2149,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 40,
+        "earningsDays": 39,
         "earningsDisplay": "~1/25/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -2292,7 +2187,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 47,
+        "earningsDays": 46,
         "earningsDisplay": "~2/1/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -2330,7 +2225,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 52,
+        "earningsDays": 51,
         "earningsDisplay": "~2/6/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -2368,7 +2263,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": 46,
+        "earningsDays": 45,
         "earningsDisplay": "~1/31/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -2524,7 +2419,7 @@
             "ticker": "NET",
             "title": "Inside the Bull Case for Cloudflare's Growth Run",
             "source": "",
-            "date": "Today 05:49PM",
+            "date": "Dec-15-26 05:49PM",
             "url": "https://www.barrons.com/articles/cloudflare-stock-growth-bull-case-d8ae65ba?mod=bar_FV"
           },
           {
@@ -2538,7 +2433,7 @@
             "ticker": "PANW",
             "title": "ClickHouse raises $500m Series E at $25bn valuation",
             "source": "",
-            "date": "Today 05:19AM",
+            "date": "Dec-15-26 05:19AM",
             "url": "https://finance.yahoo.com/news/clickhouse-raises-500m-series-e-101926786.html"
           }
         ],
@@ -2699,7 +2594,7 @@
         "pctGreen": 50,
         "avgChg": 2.08,
         "avgZvr": 0.45,
-        "avgRs": 96,
+        "avgRs": 95,
         "avgScore": 39,
         "breakoutCount": 0,
         "pp2Count": 1,
@@ -2728,7 +2623,7 @@
             "aPlusScore": 60,
             "chg": 4.87446,
             "zvr": 0.87,
-            "rs": 99,
+            "rs": 98,
             "isBreakout": false
           },
           {
@@ -2912,7 +2807,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": true,
-          "earningsDays": 68,
+          "earningsDays": 67,
           "is2dt": false,
           "is8w": false,
           "tags": [
@@ -2944,7 +2839,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 48,
+          "earningsDays": 47,
           "is2dt": true,
           "is8w": false,
           "tags": [
@@ -2977,7 +2872,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 48,
+          "earningsDays": 47,
           "is2dt": true,
           "is8w": true,
           "tags": [
@@ -3010,7 +2905,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 47,
+          "earningsDays": 46,
           "is2dt": true,
           "is8w": true,
           "tags": [
@@ -3044,7 +2939,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 41,
+          "earningsDays": 40,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -3076,7 +2971,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 48,
+          "earningsDays": 47,
           "is2dt": false,
           "is8w": false,
           "tags": [
@@ -3108,7 +3003,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 42,
+          "earningsDays": 41,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -3141,7 +3036,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 40,
+          "earningsDays": 39,
           "is2dt": false,
           "is8w": false,
           "tags": [],
@@ -3182,7 +3077,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 47,
+          "earningsDays": 46,
           "is2dt": false,
           "is8w": false,
           "tags": [
@@ -3214,43 +3109,11 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": true,
-          "earningsDays": -7,
+          "earningsDays": -8,
           "is2dt": false,
           "is8w": false,
           "tags": [],
           "topHeadline": "ClickHouse raises $500m Series E at $25bn valuation"
-        },
-        {
-          "ticker": "ATEX",
-          "company": "Anterix Inc.",
-          "theme": "Telecom",
-          "layer": "Carriers",
-          "tier": "lead",
-          "grade": "A",
-          "aPlusScore": 65,
-          "thrust": 0.5,
-          "price": 103.38,
-          "chg": 4.87446,
-          "fromOpen": 4.869141813755329,
-          "zvr": 0.87,
-          "cr": 90,
-          "rs": 99,
-          "eps": 22,
-          "epsAccel": false,
-          "adr": 9.1,
-          "off52": -10.9,
-          "sma20Pct": 9.14,
-          "breakoutTypes": [],
-          "isBreakout": false,
-          "qualifiesZanger": false,
-          "inAdr5Liq": false,
-          "earningsDays": 53,
-          "is2dt": false,
-          "is8w": false,
-          "tags": [
-            "PP2"
-          ],
-          "topHeadline": null
         },
         {
           "ticker": "NTSK",
@@ -3276,13 +3139,45 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": true,
-          "earningsDays": 75,
+          "earningsDays": 74,
           "is2dt": false,
           "is8w": false,
           "tags": [
             "PP5"
           ],
           "topHeadline": "Netskope Announces Skylight Agent Action Control for Endpoint to Control AI Agents Running Locally on Devices"
+        },
+        {
+          "ticker": "ATEX",
+          "company": "Anterix Inc.",
+          "theme": "Telecom",
+          "layer": "Carriers",
+          "tier": "lead",
+          "grade": "A",
+          "aPlusScore": 65,
+          "thrust": 0.5,
+          "price": 103.38,
+          "chg": 4.87446,
+          "fromOpen": 4.869141813755329,
+          "zvr": 0.87,
+          "cr": 90,
+          "rs": 98,
+          "eps": 22,
+          "epsAccel": false,
+          "adr": 9.1,
+          "off52": -10.9,
+          "sma20Pct": 9.14,
+          "breakoutTypes": [],
+          "isBreakout": false,
+          "qualifiesZanger": false,
+          "inAdr5Liq": false,
+          "earningsDays": 52,
+          "is2dt": false,
+          "is8w": false,
+          "tags": [
+            "PP2"
+          ],
+          "topHeadline": null
         },
         {
           "ticker": "ATEN",
@@ -3308,7 +3203,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 48,
+          "earningsDays": 47,
           "is2dt": false,
           "is8w": false,
           "tags": [
@@ -3340,7 +3235,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 40,
+          "earningsDays": 39,
           "is2dt": true,
           "is8w": true,
           "tags": [
@@ -3374,7 +3269,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 41,
+          "earningsDays": 40,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -3407,7 +3302,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 48,
+          "earningsDays": 47,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -3426,39 +3321,6 @@
       "accent": "#0891b2",
       "totalMatched": 7,
       "picks": [
-        {
-          "ticker": "RSKD",
-          "company": "Riskified Ltd.",
-          "theme": "Software",
-          "layer": "Application Software",
-          "tier": "lead",
-          "grade": "C",
-          "aPlusScore": 17,
-          "thrust": 0,
-          "price": 10.18,
-          "chg": -0.39139,
-          "fromOpen": -1.737451737451734,
-          "zvr": 0.39,
-          "cr": 8,
-          "rs": 98,
-          "eps": 16,
-          "epsAccel": false,
-          "adr": 5,
-          "off52": -8.5,
-          "sma20Pct": -0.16,
-          "breakoutTypes": [],
-          "isBreakout": false,
-          "qualifiesZanger": false,
-          "inAdr5Liq": false,
-          "earningsDays": 54,
-          "is2dt": true,
-          "is8w": true,
-          "tags": [
-            "2DT",
-            "8W"
-          ],
-          "topHeadline": null
-        },
         {
           "ticker": "RPD",
           "company": "Rapid7, Inc.",
@@ -3483,13 +3345,46 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 52,
+          "earningsDays": 51,
           "is2dt": true,
           "is8w": true,
           "tags": [
             "2DT",
             "8W",
             "PP2"
+          ],
+          "topHeadline": null
+        },
+        {
+          "ticker": "RSKD",
+          "company": "Riskified Ltd.",
+          "theme": "Software",
+          "layer": "Application Software",
+          "tier": "lead",
+          "grade": "C",
+          "aPlusScore": 17,
+          "thrust": 0,
+          "price": 10.18,
+          "chg": -0.39139,
+          "fromOpen": -1.737451737451734,
+          "zvr": 0.39,
+          "cr": 8,
+          "rs": 97,
+          "eps": 16,
+          "epsAccel": false,
+          "adr": 5,
+          "off52": -8.5,
+          "sma20Pct": -0.16,
+          "breakoutTypes": [],
+          "isBreakout": false,
+          "qualifiesZanger": false,
+          "inAdr5Liq": false,
+          "earningsDays": 53,
+          "is2dt": true,
+          "is8w": true,
+          "tags": [
+            "2DT",
+            "8W"
           ],
           "topHeadline": null
         },
@@ -3517,7 +3412,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 48,
+          "earningsDays": 47,
           "is2dt": true,
           "is8w": false,
           "tags": [
@@ -3540,7 +3435,7 @@
           "fromOpen": -2.7309236947791193,
           "zvr": 0.5,
           "cr": 46,
-          "rs": 94,
+          "rs": 93,
           "eps": 12,
           "epsAccel": false,
           "adr": 7.6,
@@ -3550,7 +3445,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": true,
-          "earningsDays": -7,
+          "earningsDays": -8,
           "is2dt": true,
           "is8w": true,
           "tags": [
@@ -3584,7 +3479,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 40,
+          "earningsDays": 39,
           "is2dt": true,
           "is8w": true,
           "tags": [
@@ -3618,7 +3513,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 40,
+          "earningsDays": 39,
           "is2dt": true,
           "is8w": false,
           "tags": [
@@ -3650,7 +3545,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": true,
-          "earningsDays": 46,
+          "earningsDays": 45,
           "is2dt": true,
           "is8w": true,
           "tags": [
@@ -3666,12 +3561,12 @@
       "OKTA",
       "SG",
       "CHYM",
-      "RSKD",
       "RPD",
+      "RSKD",
       "HLF",
       "PANW",
-      "ATEX",
-      "NTSK"
+      "NTSK",
+      "ATEX"
     ]
   },
   "bestSetups": {
@@ -3710,7 +3605,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": 48,
+        "earningsDays": 47,
         "earningsDisplay": "~2/2/2027",
         "topHeadline": "Inside the Bull Case for Cloudflare's Growth Run",
         "topHeadlineSource": null,
@@ -3719,7 +3614,7 @@
           {
             "title": "Inside the Bull Case for Cloudflare's Growth Run",
             "source": "",
-            "date": "Today 05:49PM",
+            "date": "Dec-15-26 05:49PM",
             "url": "https://www.barrons.com/articles/cloudflare-stock-growth-bull-case-d8ae65ba?mod=bar_FV"
           },
           {
@@ -3782,7 +3677,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": -7,
+        "earningsDays": -8,
         "earningsDisplay": "~12/9/2026",
         "topHeadline": "ClickHouse raises $500m Series E at $25bn valuation",
         "topHeadlineSource": null,
@@ -3791,7 +3686,7 @@
           {
             "title": "ClickHouse raises $500m Series E at $25bn valuation",
             "source": "",
-            "date": "Today 05:19AM",
+            "date": "Dec-15-26 05:19AM",
             "url": "https://finance.yahoo.com/news/clickhouse-raises-500m-series-e-101926786.html"
           },
           {
@@ -3857,7 +3752,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": true,
-        "earningsDays": 48,
+        "earningsDays": 47,
         "earningsDisplay": "~2/2/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -3915,7 +3810,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 48,
+        "earningsDays": 47,
         "earningsDisplay": "~2/2/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -3960,7 +3855,7 @@
         "thrust": 0.5,
         "zvr": 0.87,
         "cr": 90,
-        "rs": 99,
+        "rs": 98,
         "eps": 22,
         "adr": 9.1,
         "off52": -10.9,
@@ -3974,7 +3869,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 53,
+        "earningsDays": 52,
         "earningsDisplay": "~2/7/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -4039,7 +3934,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 52,
+        "earningsDays": 51,
         "earningsDisplay": "~2/6/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -4088,7 +3983,7 @@
         "fromOpen": -2.7309236947791193,
         "zvr": 0.5,
         "cr": 46,
-        "rs": 94,
+        "rs": 93,
         "eps": 12,
         "epsAccel": false,
         "adr": 7.6,
@@ -4098,7 +3993,7 @@
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": true,
-        "earningsDays": -7,
+        "earningsDays": -8,
         "is2dt": true,
         "is8w": true,
         "tags": [
@@ -4150,7 +4045,7 @@
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": true,
-        "earningsDays": 68,
+        "earningsDays": 67,
         "is2dt": false,
         "is8w": false,
         "tags": [
@@ -4206,7 +4101,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": 46,
+        "earningsDays": 45,
         "earningsDisplay": "~1/31/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -4245,26 +4140,24 @@
     "fourOfFiveCount": 3
   },
   "headlines": {
-    "MOH": [
+    "PVLA": [
       {
-        "title": "Molina Healthcare Announces Updated Date and Time for Issuance of Fourth Quarter and Year-End 2026 Earnings Release",
+        "title": "Palvella Therapeutics Announces First Patient Dosed in Phase 3 VIRTA Trial of QTORIN Rapamycin in Cutaneous Venous Malformations",
         "source": "",
-        "date": "Today 04:15PM",
-        "url": "/news/433915/molina-healthcare-announces-updated-date-and-time-for-issuance-of-fourth-quarter-and-year-end-2026-earnings-release"
-      }
-    ],
-    "BBNX": [
-      {
-        "title": "Beta Bionics Initiates Fully Closed-Loop iLet Bionic Pancreas (iLet FCL) Pivotal Study in Adults with Type 1 and Type 2 Diabetes",
-        "source": "",
-        "date": "Dec-07-26 04:03PM",
-        "url": "/news/430824/beta-bionics-initiates-fully-closed-loop-ilet-bionic-pancreas-ilet-fcl-pivotal-study-in-adults-with-type-1-and-type-2-diabetes"
+        "date": "Dec-15-26 07:30AM",
+        "url": "/news/433559/palvella-therapeutics-announces-first-patient-dosed-in-phase-3-virta-trial-of-qtorin-rapamycin-in-cutaneous-venous-malformations"
       },
       {
-        "title": "Beta Bionics Announces FDA Clearance of 3D Intelligence, its Next-Generation Insulin Dosing Algorithm",
+        "title": "Palvella Therapeutics Expands Development of QTORIN Rapamycin into mTOR-Driven Epidermal Nevi",
         "source": "",
-        "date": "Dec-03-26 07:30AM",
-        "url": "/news/429610/beta-bionics-announces-fda-clearance-of-3d-intelligence-its-next-generation-insulin-dosing-algorithm"
+        "date": "Dec-10-26 07:30AM",
+        "url": "/news/432185/palvella-therapeutics-expands-development-of-qtorin-rapamycin-into-mtor-driven-epidermal-nevi"
+      },
+      {
+        "title": "Palvella Therapeutics to Host Webcast to Introduce New Indication for QTORIN Rapamycin",
+        "source": "",
+        "date": "Dec-09-26 05:00PM",
+        "url": "/news/431997/palvella-therapeutics-to-host-webcast-to-introduce-new-indication-for-qtorin-rapamycin"
       }
     ],
     "NTSK": [
@@ -4287,39 +4180,53 @@
         "url": "https://www.marketwatch.com/story/hackers-could-steal-your-data-and-unlock-it-years-later-unless-a-y2k-style-tech-overhaul-takes-place-d82e094e?mod=mw_FV"
       }
     ],
-    "MIRM": [
+    "HLF": [
       {
-        "title": "Mirum Pharmaceuticals Reports Inducement Grants Under Nasdaq Listing Rule 5635(c)(4)",
+        "title": "Herbalife aims to pay down debt over next three years, CFO says",
         "source": "",
-        "date": "Dec-14-26 04:01PM",
-        "url": "https://www.businesswire.com/news/home/20261214610909/en/"
+        "date": "Dec-04-26 06:49AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/herbalife-aims-pay-down-debt-114922118.html"
+      },
+      {
+        "title": "Are you getting another payment from these recent FTC settlements?",
+        "source": "",
+        "date": "Dec-02-26 10:23AM",
+        "url": "https://finance.yahoo.com/economy/policy/articles/getting-another-payment-recent-ftc-152324425.html"
       }
     ],
-    "NET": [
+    "MOH": [
       {
-        "title": "Inside the Bull Case for Cloudflare's Growth Run",
+        "title": "Molina Healthcare Announces Updated Date and Time for Issuance of Fourth Quarter and Year-End 2026 Earnings Release",
         "source": "",
-        "date": "Today 05:49PM",
-        "url": "https://www.barrons.com/articles/cloudflare-stock-growth-bull-case-d8ae65ba?mod=bar_FV"
+        "date": "Dec-15-26 04:15PM",
+        "url": "/news/433915/molina-healthcare-announces-updated-date-and-time-for-issuance-of-fourth-quarter-and-year-end-2026-earnings-release"
+      }
+    ],
+    "MANE": [
+      {
+        "title": "MANE Stock Clocks Double-Digit Gains After Rival Abscis Hair-Loss Data: Citi Says It Wont Change The Longer-Term Competitive Picture",
+        "source": "",
+        "date": "Dec-15-26 12:51PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/mane-stock-clocks-double-digit-175124162.html"
       },
       {
-        "title": "Cloudflare has an edge over Akamai on AI infrastructure costs, Jefferies says",
+        "title": "A New Hair-Loss Treatment Just Hit a Snag-and It's Hammering This Biotech Stock",
         "source": "",
-        "date": "01:57PM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/2-cloudflare-edge-over-akamai-185700593.html"
+        "date": "12:28PM",
+        "url": "https://www.barrons.com/articles/absci-stock-hair-loss-drug-trial-results-875ebe5c?mod=bar_FV"
       },
       {
-        "title": "Cloudflare stock jumps after landing an $8.6B AI deal, its biggest ever",
+        "title": "Absci Plummets On Mixed Hair-Loss Data, Sending Rival Veradermics Flying",
         "source": "",
-        "date": "10:41AM",
-        "url": "https://finance.yahoo.com/markets/stocks/article/cloudflare-stock-jumps-after-landing-an-86b-ai-deal-its-biggest-ever-154118466.html"
+        "date": "09:46AM",
+        "url": "https://www.investors.com/news/technology/absci-stock-hair-loss-veradermics?mod=IBD_FV"
       }
     ],
     "IRDM": [
       {
         "title": "RKLB, IRDM Stocks Edge Higher After FCC Clears Rocket Lab's $8B Iridium Takeover",
         "source": "",
-        "date": "Today 04:34PM",
+        "date": "Dec-15-26 04:34PM",
         "url": "https://finance.yahoo.com/markets/stocks/articles/rklb-irdm-stocks-edge-higher-213436044.html"
       },
       {
@@ -4333,20 +4240,6 @@
         "source": "",
         "date": "Dec-03-26 12:47PM",
         "url": "https://finance.yahoo.com/markets/stocks/articles/yorkville-ives-initiates-coverage-rklb-174720510.html"
-      }
-    ],
-    "HLF": [
-      {
-        "title": "Herbalife aims to pay down debt over next three years, CFO says",
-        "source": "",
-        "date": "Dec-04-26 06:49AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/herbalife-aims-pay-down-debt-114922118.html"
-      },
-      {
-        "title": "Are you getting another payment from these recent FTC settlements?",
-        "source": "",
-        "date": "Dec-02-26 10:23AM",
-        "url": "https://finance.yahoo.com/economy/policy/articles/getting-another-payment-recent-ftc-152324425.html"
       }
     ],
     "ATEN": [
@@ -4369,51 +4262,31 @@
         "url": "https://www.businesswire.com/news/home/20261204476988/en/"
       }
     ],
-    "RLAY": [
+    "NET": [
       {
-        "title": "Why Relay Therapeutics, Up 131% This Year, Just Broke Out",
+        "title": "Inside the Bull Case for Cloudflare's Growth Run",
         "source": "",
-        "date": "Today 02:11PM",
-        "url": "https://www.investors.com/news/technology/relay-therapeutics-stock-vascular-anomalies-priority-review?mod=IBD_FV"
+        "date": "Dec-15-26 05:49PM",
+        "url": "https://www.barrons.com/articles/cloudflare-stock-growth-bull-case-d8ae65ba?mod=bar_FV"
       },
       {
-        "title": "RLAY Stock Surges To Near 4-Year Highs  BofA Sees Best-In-Class Potential In Zovegalisib For Vascular Anomalies",
+        "title": "Cloudflare has an edge over Akamai on AI infrastructure costs, Jefferies says",
         "source": "",
-        "date": "12:25PM",
-        "url": "https://finance.yahoo.com/healthcare/articles/rlay-stock-surges-near-4-172547366.html"
+        "date": "01:57PM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/2-cloudflare-edge-over-akamai-185700593.html"
       },
       {
-        "title": "Relay Therapeutics gains as experimental drug shrinks vascular lesions in Phase 2 trial",
+        "title": "Cloudflare stock jumps after landing an $8.6B AI deal, its biggest ever",
         "source": "",
-        "date": "11:58AM",
-        "url": "https://finance.yahoo.com/healthcare/articles/relay-therapeutics-gains-experimental-drug-165800706.html"
-      }
-    ],
-    "PVLA": [
-      {
-        "title": "Palvella Therapeutics Announces First Patient Dosed in Phase 3 VIRTA Trial of QTORIN Rapamycin in Cutaneous Venous Malformations",
-        "source": "",
-        "date": "Today 07:30AM",
-        "url": "/news/433559/palvella-therapeutics-announces-first-patient-dosed-in-phase-3-virta-trial-of-qtorin-rapamycin-in-cutaneous-venous-malformations"
-      },
-      {
-        "title": "Palvella Therapeutics Expands Development of QTORIN Rapamycin into mTOR-Driven Epidermal Nevi",
-        "source": "",
-        "date": "Dec-10-26 07:30AM",
-        "url": "/news/432185/palvella-therapeutics-expands-development-of-qtorin-rapamycin-into-mtor-driven-epidermal-nevi"
-      },
-      {
-        "title": "Palvella Therapeutics to Host Webcast to Introduce New Indication for QTORIN Rapamycin",
-        "source": "",
-        "date": "Dec-09-26 05:00PM",
-        "url": "/news/431997/palvella-therapeutics-to-host-webcast-to-introduce-new-indication-for-qtorin-rapamycin"
+        "date": "10:41AM",
+        "url": "https://finance.yahoo.com/markets/stocks/article/cloudflare-stock-jumps-after-landing-an-86b-ai-deal-its-biggest-ever-154118466.html"
       }
     ],
     "PANW": [
       {
         "title": "ClickHouse raises $500m Series E at $25bn valuation",
         "source": "",
-        "date": "Today 05:19AM",
+        "date": "Dec-15-26 05:19AM",
         "url": "https://finance.yahoo.com/news/clickhouse-raises-500m-series-e-101926786.html"
       },
       {
@@ -4429,24 +4302,26 @@
         "url": "https://finance.yahoo.com/technology/articles/database-startup-clickhouse-targets-2028-170058771.html"
       }
     ],
-    "MANE": [
+    "BBNX": [
       {
-        "title": "MANE Stock Clocks Double-Digit Gains After Rival Abscis Hair-Loss Data: Citi Says It Wont Change The Longer-Term Competitive Picture",
+        "title": "Beta Bionics Initiates Fully Closed-Loop iLet Bionic Pancreas (iLet FCL) Pivotal Study in Adults with Type 1 and Type 2 Diabetes",
         "source": "",
-        "date": "Today 12:51PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/mane-stock-clocks-double-digit-175124162.html"
+        "date": "Dec-07-26 04:03PM",
+        "url": "/news/430824/beta-bionics-initiates-fully-closed-loop-ilet-bionic-pancreas-ilet-fcl-pivotal-study-in-adults-with-type-1-and-type-2-diabetes"
       },
       {
-        "title": "A New Hair-Loss Treatment Just Hit a Snag-and It's Hammering This Biotech Stock",
+        "title": "Beta Bionics Announces FDA Clearance of 3D Intelligence, its Next-Generation Insulin Dosing Algorithm",
         "source": "",
-        "date": "12:28PM",
-        "url": "https://www.barrons.com/articles/absci-stock-hair-loss-drug-trial-results-875ebe5c?mod=bar_FV"
-      },
+        "date": "Dec-03-26 07:30AM",
+        "url": "/news/429610/beta-bionics-announces-fda-clearance-of-3d-intelligence-its-next-generation-insulin-dosing-algorithm"
+      }
+    ],
+    "MIRM": [
       {
-        "title": "Absci Plummets On Mixed Hair-Loss Data, Sending Rival Veradermics Flying",
+        "title": "Mirum Pharmaceuticals Reports Inducement Grants Under Nasdaq Listing Rule 5635(c)(4)",
         "source": "",
-        "date": "09:46AM",
-        "url": "https://www.investors.com/news/technology/absci-stock-hair-loss-veradermics?mod=IBD_FV"
+        "date": "Dec-14-26 04:01PM",
+        "url": "https://www.businesswire.com/news/home/20261214610909/en/"
       }
     ],
     "MGNI": [
@@ -4467,6 +4342,26 @@
         "source": "",
         "date": "04:30AM",
         "url": "/news/430942/magnite-to-acquire-yospace-adding-leading-dynamic-ad-insertion-technology-to-its-full-stack-ctv-platform"
+      }
+    ],
+    "RLAY": [
+      {
+        "title": "Why Relay Therapeutics, Up 131% This Year, Just Broke Out",
+        "source": "",
+        "date": "Dec-15-26 02:11PM",
+        "url": "https://www.investors.com/news/technology/relay-therapeutics-stock-vascular-anomalies-priority-review?mod=IBD_FV"
+      },
+      {
+        "title": "RLAY Stock Surges To Near 4-Year Highs  BofA Sees Best-In-Class Potential In Zovegalisib For Vascular Anomalies",
+        "source": "",
+        "date": "12:25PM",
+        "url": "https://finance.yahoo.com/healthcare/articles/rlay-stock-surges-near-4-172547366.html"
+      },
+      {
+        "title": "Relay Therapeutics gains as experimental drug shrinks vascular lesions in Phase 2 trial",
+        "source": "",
+        "date": "11:58AM",
+        "url": "https://finance.yahoo.com/healthcare/articles/relay-therapeutics-gains-experimental-drug-165800706.html"
       }
     ]
   },
@@ -4608,9 +4503,7 @@
       "rank": 91,
       "w1": 91,
       "m1": 91,
-      "flags": [
-        "exiting"
-      ]
+      "flags": []
     },
     {
       "theme": "Software",
@@ -4709,7 +4602,7 @@
       "eps": 12,
       "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 48,
+      "earningsDays": 47,
       "earningsDisplay": "~2/2/2027",
       "adr": 5.8,
       "off52": -1.3,
@@ -4785,7 +4678,7 @@
       "eps": 6,
       "epsTip": "EPS Rating 6 — last qtr -100% · prior qtr -100% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
       "epsAccel": false,
-      "earningsDays": 53,
+      "earningsDays": 52,
       "earningsDisplay": "~2/7/2027",
       "adr": 5.1,
       "off52": -6,
@@ -4851,7 +4744,7 @@
       "eps": 22,
       "epsTip": "EPS Rating 22 — last qtr -75% · prior qtr -95% · 3-yr median 0%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 34,
+      "earningsDays": 33,
       "earningsDisplay": "~1/19/2027",
       "adr": 5.1,
       "off52": -12.7,
@@ -4926,7 +4819,7 @@
       "eps": 16,
       "epsTip": "EPS Rating 16 — last qtr -100% · prior qtr -100% · 3-yr median -100%/yr",
       "epsAccel": false,
-      "earningsDays": 47,
+      "earningsDays": 46,
       "earningsDisplay": "~2/1/2027",
       "adr": 3.9,
       "off52": -13.7,
@@ -5001,7 +4894,7 @@
       "eps": 12,
       "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 46,
+      "earningsDays": 45,
       "earningsDisplay": "~1/31/2027",
       "adr": 4.8,
       "off52": -2.8,
@@ -5067,7 +4960,7 @@
       "eps": 6,
       "epsTip": "EPS Rating 6 — last qtr -100% · prior qtr -100% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
       "epsAccel": false,
-      "earningsDays": 40,
+      "earningsDays": 39,
       "earningsDisplay": "~1/25/2027",
       "adr": 10.1,
       "off52": -25.8,
@@ -5133,7 +5026,7 @@
       "eps": 91,
       "epsTip": "EPS Rating 91 — last qtr +186% · prior qtr -55% · 3-yr median +71%/yr",
       "epsAccel": false,
-      "earningsDays": 33,
+      "earningsDays": 32,
       "earningsDisplay": "~1/18/2027",
       "adr": 2.8,
       "off52": -15.9,
@@ -5198,7 +5091,7 @@
       "eps": 12,
       "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 48,
+      "earningsDays": 47,
       "earningsDisplay": "~2/2/2027",
       "adr": 7.4,
       "off52": -11.6,
@@ -5272,7 +5165,7 @@
       "eps": 23,
       "epsTip": "EPS Rating 23 — last qtr -100% · prior qtr +117% · 3-yr median -100%/yr",
       "epsAccel": false,
-      "earningsDays": 48,
+      "earningsDays": 47,
       "earningsDisplay": "~2/2/2027",
       "adr": 4,
       "off52": -1.3,
@@ -5337,7 +5230,7 @@
       "eps": 71,
       "epsTip": "EPS Rating 71 — last qtr +71% · prior qtr -37% · 3-yr median +34%/yr (incl. −10 for 1 down yr) · accelerating",
       "epsAccel": true,
-      "earningsDays": 46,
+      "earningsDays": 45,
       "earningsDisplay": "~1/31/2027",
       "adr": 6.7,
       "off52": -46.4,
@@ -5411,7 +5304,7 @@
       "eps": 12,
       "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 48,
+      "earningsDays": 47,
       "earningsDisplay": "~2/2/2027",
       "adr": 5.4,
       "off52": -18.6,
@@ -5485,7 +5378,7 @@
       "eps": 91,
       "epsTip": "EPS Rating 91 — last qtr +39% · prior qtr +54% · 3-yr median +127%/yr",
       "epsAccel": false,
-      "earningsDays": 45,
+      "earningsDays": 44,
       "earningsDisplay": "~1/30/2027",
       "adr": 3.6,
       "off52": -5.2,
@@ -5554,7 +5447,7 @@
       "eps": 72,
       "epsTip": "EPS Rating 72 — last qtr +48% · prior qtr +25% · 3-yr median +20%/yr · accelerating",
       "epsAccel": true,
-      "earningsDays": 42,
+      "earningsDays": 41,
       "earningsDisplay": "~1/27/2027",
       "adr": 2.8,
       "off52": -22.4,
@@ -5627,7 +5520,7 @@
       "eps": 12,
       "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 48,
+      "earningsDays": 47,
       "earningsDisplay": "~2/2/2027",
       "adr": 6.2,
       "off52": -4.9,
@@ -5700,7 +5593,7 @@
       "eps": 41,
       "epsTip": "EPS Rating 41 — last qtr +5% · prior qtr +7% · 3-yr median -20%/yr (incl. −20 for 2 down yr)",
       "epsAccel": false,
-      "earningsDays": 47,
+      "earningsDays": 46,
       "earningsDisplay": "~2/1/2027",
       "adr": 4.5,
       "off52": -9.8,
@@ -5764,7 +5657,7 @@
       "eps": 39,
       "epsTip": "EPS Rating 39 — last qtr -54% · prior qtr +21% · 3-yr median +14%/yr",
       "epsAccel": false,
-      "earningsDays": 49,
+      "earningsDays": 48,
       "earningsDisplay": "~2/3/2027",
       "adr": 3.3,
       "off52": -2.3,
@@ -5833,7 +5726,7 @@
       "eps": 68,
       "epsTip": "EPS Rating 68 — last qtr +29% · prior qtr +20% · 3-yr median +25%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 40,
+      "earningsDays": 39,
       "earningsDisplay": "~1/25/2027",
       "adr": 2.9,
       "off52": -9.6,
@@ -5902,7 +5795,7 @@
       "eps": 69,
       "epsTip": "EPS Rating 69 — last qtr +38% · prior qtr +39% · 3-yr median +6%/yr",
       "epsAccel": false,
-      "earningsDays": 33,
+      "earningsDays": 32,
       "earningsDisplay": "~1/18/2027",
       "adr": 2.7,
       "off52": -22.9,

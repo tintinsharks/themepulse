@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-15T23:31:51.908Z",
-  "et": "2026-12-15 18:31 ET",
-  "date": "2026-12-15",
+  "generatedAt": "2026-12-16T06:23:10.507Z",
+  "et": "2026-12-16 01:23 ET",
+  "date": "2026-12-16",
   "phase": "midday",
-  "mode": "Live Intraday (485 quotes from https://themepulse.vercel.app)",
-  "pipelineDate": "2026-12-15",
+  "mode": "Live Intraday (481 quotes from https://themepulse.vercel.app)",
+  "pipelineDate": "2026-12-16",
   "links": {
     "pullback": "https://themepulse.vercel.app/?view=brief&preset=pullback",
     "early": "https://themepulse.vercel.app/?view=brief&preset=early",
@@ -226,7 +226,7 @@
       "subtitle": ">50d · RS ≥ 85 · ADR ≥ 3.5% · Fresh + EMA + ≤15% 52wH · no chases",
       "url": "https://themepulse.vercel.app/?view=brief&preset=early",
       "totalMatched": 15,
-      "quickCopy": "HLF,PANW,ATEX,NTSK,ATEN,CHEF,SLDE,FIGS",
+      "quickCopy": "HLF,PANW,NTSK,ATEX,ATEN,CHEF,SLDE,FIGS",
       "picks": [
         {
           "ticker": "HLF",
@@ -275,30 +275,6 @@
           "topHeadline": "ClickHouse raises $500m Series E at $25bn valuation"
         },
         {
-          "ticker": "ATEX",
-          "grade": "A",
-          "aPlusScore": 65,
-          "thrust": 0.5,
-          "rs": 99,
-          "eps": 22,
-          "chg": 4.87446,
-          "fromOpen": 4.869141813755329,
-          "sma20Pct": 9.14,
-          "zvr": 0.87,
-          "cr": 90,
-          "adr": 9.1,
-          "off52": -10.9,
-          "theme": "Telecom",
-          "layer": "Carriers",
-          "breakoutTypes": [],
-          "isBreakout": false,
-          "qualifiesZanger": false,
-          "tags": [
-            "PP2"
-          ],
-          "topHeadline": null
-        },
-        {
           "ticker": "NTSK",
           "grade": "A",
           "aPlusScore": 65,
@@ -321,6 +297,30 @@
             "PP5"
           ],
           "topHeadline": "Netskope Announces Skylight Agent Action Control for Endpoint to Control AI Agents Running Locally on Devices"
+        },
+        {
+          "ticker": "ATEX",
+          "grade": "A",
+          "aPlusScore": 65,
+          "thrust": 0.5,
+          "rs": 98,
+          "eps": 22,
+          "chg": 4.87446,
+          "fromOpen": 4.869141813755329,
+          "sma20Pct": 9.14,
+          "zvr": 0.87,
+          "cr": 90,
+          "adr": 9.1,
+          "off52": -10.9,
+          "theme": "Telecom",
+          "layer": "Carriers",
+          "breakoutTypes": [],
+          "isBreakout": false,
+          "qualifiesZanger": false,
+          "tags": [
+            "PP2"
+          ],
+          "topHeadline": null
         },
         {
           "ticker": "ATEN",
@@ -430,33 +430,8 @@
       "subtitle": ">50d · 2DT · RS ≥ 80 · ADR ≥ 3.5% · Fresh + EMA + ≤15% 52wH",
       "url": "https://themepulse.vercel.app/?view=brief&preset=tight",
       "totalMatched": 7,
-      "quickCopy": "RSKD,RPD,SG,SAIL,CHEF,PI,ANET",
+      "quickCopy": "RPD,RSKD,SG,SAIL,CHEF,PI,ANET",
       "picks": [
-        {
-          "ticker": "RSKD",
-          "grade": "C",
-          "aPlusScore": 17,
-          "thrust": 0,
-          "rs": 98,
-          "eps": 16,
-          "chg": -0.39139,
-          "fromOpen": -1.737451737451734,
-          "sma20Pct": -0.16,
-          "zvr": 0.39,
-          "cr": 8,
-          "adr": 5,
-          "off52": -8.5,
-          "theme": "Software",
-          "layer": "Application Software",
-          "breakoutTypes": [],
-          "isBreakout": false,
-          "qualifiesZanger": false,
-          "tags": [
-            "2DT",
-            "8W"
-          ],
-          "topHeadline": null
-        },
         {
           "ticker": "RPD",
           "grade": "C",
@@ -480,6 +455,31 @@
             "2DT",
             "8W",
             "PP2"
+          ],
+          "topHeadline": null
+        },
+        {
+          "ticker": "RSKD",
+          "grade": "C",
+          "aPlusScore": 17,
+          "thrust": 0,
+          "rs": 97,
+          "eps": 16,
+          "chg": -0.39139,
+          "fromOpen": -1.737451737451734,
+          "sma20Pct": -0.16,
+          "zvr": 0.39,
+          "cr": 8,
+          "adr": 5,
+          "off52": -8.5,
+          "theme": "Software",
+          "layer": "Application Software",
+          "breakoutTypes": [],
+          "isBreakout": false,
+          "qualifiesZanger": false,
+          "tags": [
+            "2DT",
+            "8W"
           ],
           "topHeadline": null
         },
@@ -513,7 +513,7 @@
           "grade": "C",
           "aPlusScore": 22,
           "thrust": 0,
-          "rs": 94,
+          "rs": 93,
           "eps": 12,
           "chg": -0.45212,
           "fromOpen": -2.7309236947791193,
@@ -788,7 +788,7 @@
         "grade": "B",
         "aPlusScore": 60,
         "thrust": 0.5,
-        "rs": 99,
+        "rs": 98,
         "eps": 22,
         "chg": 4.87446,
         "fromOpen": 4.869141813755329,
