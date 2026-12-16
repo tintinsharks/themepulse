@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-16-1126.json",
+  "latest": "zanger-2026-12-16-1639.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-16-1639",
+      "file": "zanger-2026-12-16-1639.json",
+      "date": "2026-12-16",
+      "et": "2026-12-16 16:39 ET",
+      "phase": "close",
+      "label": "2026-12-16 16:39 ET · CLOSING BELL WRAP",
+      "subject": "🏁 EOD Best Setups: EXTR, ANET, SONO · 63 BO (48 NEW) | SPY +1.1% QQQ +2.0% — 16:39 ET",
+      "breakoutCount": 63,
+      "moverCount": 66,
+      "decision": "NO",
+      "score": 46
+    },
     {
       "id": "zanger-2026-12-16-1126",
       "file": "zanger-2026-12-16-1126.json",
@@ -195,19 +208,6 @@
       "moverCount": 21,
       "decision": "NO",
       "score": 27
-    },
-    {
-      "id": "zanger-2026-12-15-0916",
-      "file": "zanger-2026-12-15-0916.json",
-      "date": "2026-12-15",
-      "et": "2026-12-15 09:16 ET",
-      "phase": "premarket",
-      "label": "2026-12-15 09:16 ET · PRE-MARKET BRIEF",
-      "subject": "☀️ Pre-Market Brief: 6 Gappers · 8 On Deck | S&P +0.7% NQ +1.0% — 09:16 ET",
-      "breakoutCount": 17,
-      "moverCount": 18,
-      "decision": "NO",
-      "score": 29
     }
   ]
 }
