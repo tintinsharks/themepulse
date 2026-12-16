@@ -1,15 +1,15 @@
 {
   "date": "2026-12-16",
-  "generated": "2026-12-16 13:29",
-  "vix": 24.38,
+  "generated": "2026-12-16 21:32",
+  "vix": 23.77,
   "vixChg": null,
-  "tenYearYield": 4.872,
-  "yieldBps": 3,
-  "dxy": 105.97,
-  "dxyChg": 0.051,
+  "tenYearYield": 4.894,
+  "yieldBps": 6,
+  "dxy": 106.584,
+  "dxyChg": 0.863,
   "putCallRatio": null,
-  "regime": "CAUTION",
-  "regimeReason": "Caution warranted: elevated vol",
+  "regime": "RISK-OFF",
+  "regimeReason": "Risk-off environment: elevated vol, yields rising, dollar strong",
   "t2108": null,
   "ratio5d": null
 }

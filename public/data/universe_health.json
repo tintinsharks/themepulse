@@ -1,15 +1,16 @@
 {
- "generated": "2026-12-16T13:36",
- "universe": 2939,
- "in_layer": 2408,
+ "generated": "2026-12-16T21:37",
+ "universe": 2937,
+ "in_layer": 2412,
  "layers": 161,
  "checks": [
   {
    "id": "dead_curated",
    "label": "Curated layer tickers missing from the universe",
-   "count": 5,
+   "count": 6,
    "items": [
     "Battery Materials:LAC",
+    "GLP-1 / Metabolic:ALT",
     "Lithium:LAC",
     "Luxury + Apparel:ELA",
     "Oil Field Equipment:VAL",
@@ -37,9 +38,10 @@
   {
    "id": "unplaced_liquid",
    "label": "Liquid (\u2265$10M/day) names in no layer",
-   "count": 1,
+   "count": 2,
    "items": [
-    "JMUB"
+    "JMUB",
+    "GLPI"
    ],
    "status": "warn",
    "note": ""
@@ -88,14 +90,15 @@
   },
   {
    "id": "stale_prices",
-   "label": "Liquid names whose price history is behind 2026-12-15",
-   "count": 6,
+   "label": "Liquid names whose price history is behind 2026-12-16",
+   "count": 7,
    "items": [
     "ARQQ",
     "CWH",
+    "HTZ",
+    "METC",
     "OGN",
     "RCAT",
-    "TCBI",
     "UAMY"
    ],
    "status": "ok",

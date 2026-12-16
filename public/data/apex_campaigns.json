@@ -19,7 +19,7 @@
   "entered": "2026-12-03",
   "px": 86.66,
   "layer": "Diagnostics",
-  "peak": 86.66,
+  "peak": 87.45,
   "last_seen": "2026-12-16",
   "ondeck": true
  },
@@ -161,7 +161,7 @@
   "entered": "2026-12-09",
   "px": 43.21,
   "layer": "Cloud + Network Sec",
-  "peak": 43.21,
+  "peak": 44.62,
   "last_seen": "2026-12-16",
   "ondeck": true
  },
@@ -212,7 +212,7 @@
   "px": 466.61,
   "layer": "Platform + Endpoint",
   "peak": 466.61,
-  "last_seen": "2026-12-11",
+  "last_seen": "2026-12-16",
   "ondeck": true
  },
  "S": {
