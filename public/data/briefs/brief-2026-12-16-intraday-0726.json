@@ -1,0 +1,690 @@
+{
+  "id": "brief-2026-12-16-intraday-0726",
+  "date": "2026-12-16",
+  "session": "intraday",
+  "label": "Intraday Brief — Dec 16, 2026 (7:26 AM PT)",
+  "headline": "QQQ (+1.41%, 1.40x vol) tests Day 16 FTD threshold as Memory (SNDK, P) & Cyber (PANW, RBRK, RDWR, NET) lead; CRTO/EXK buyout-capped, LAES -25% on offering",
+  "regime": {
+    "gate": "RED LIGHT",
+    "posture": "Defensive (FTD Watch)",
+    "score": 29,
+    "exposure": "0-20%",
+    "rallyAttemptDay": 16,
+    "indexes": [
+      {
+        "ticker": "SPY",
+        "price": 691.37,
+        "chgPct": 0.41,
+        "cr": 74,
+        "distDays": 8
+      },
+      {
+        "ticker": "QQQ",
+        "price": 635.35,
+        "chgPct": 1.41,
+        "cr": 52,
+        "distDays": 7
+      },
+      {
+        "ticker": "IWM",
+        "price": 256.19,
+        "chgPct": -0.15,
+        "cr": 43,
+        "distDays": 8
+      }
+    ]
+  },
+  "macroTape": {
+    "vix": {
+      "value": 24.68,
+      "chgPct": -2.83
+    },
+    "us10y": {
+      "value": 4.87,
+      "chgPct": null
+    },
+    "wti": {
+      "value": 77.42,
+      "chgPct": 1.76
+    },
+    "dxy": {
+      "value": 30.45,
+      "chgPct": 0.61
+    }
+  },
+  "breakouts": [
+    {
+      "ticker": "SKHY",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 7.3,
+      "zvr": 1.8,
+      "thrust": 2.1,
+      "cr": 91,
+      "rs": 34,
+      "layer": "Semiconductors",
+      "note": "Chip rebound leader; RS 34 laggard"
+    },
+    {
+      "ticker": "GEV",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 7,
+      "zvr": 1.4,
+      "thrust": 2,
+      "cr": 81,
+      "rs": 39,
+      "layer": "Grid Equipment + EPC",
+      "note": "AI power bounce; RS 39"
+    },
+    {
+      "ticker": "ICHR",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 11.6,
+      "zvr": 1.3,
+      "thrust": 1.9,
+      "cr": 82,
+      "rs": 13,
+      "layer": "Semiconductors",
+      "note": "Low-RS bounce; skip"
+    },
+    {
+      "ticker": "TSEM",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 8.4,
+      "zvr": 1.4,
+      "thrust": 1.7,
+      "cr": 81,
+      "rs": 16,
+      "layer": "Foundries",
+      "note": "Low-RS bounce; skip"
+    },
+    {
+      "ticker": "P",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 8,
+      "zvr": 1.4,
+      "thrust": 1.6,
+      "cr": 78,
+      "rs": 94,
+      "layer": "Memory + Storage",
+      "note": "Standout RS 94 in Rank-98 layer on 1.4x ZVR"
+    },
+    {
+      "ticker": "SNDK",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 9.3,
+      "zvr": 1.7,
+      "thrust": 1.6,
+      "cr": 64,
+      "rs": 96,
+      "layer": "Memory + Storage",
+      "note": "Standout RS 96, 1.7x ZVR, +3.4% from open"
+    },
+    {
+      "ticker": "AEHR",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 9.3,
+      "zvr": 1.4,
+      "thrust": 1.2,
+      "cr": 66,
+      "rs": 37,
+      "layer": "Semi Equipment",
+      "note": "RS 37 bounce"
+    },
+    {
+      "ticker": "AMD",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 6.4,
+      "zvr": 1.4,
+      "thrust": 1.2,
+      "cr": 78,
+      "rs": 83,
+      "layer": "Compute Silicon",
+      "note": "RS 83 liquid bid on 1.4x ZVR"
+    },
+    {
+      "ticker": "BE",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 5.7,
+      "zvr": 1.8,
+      "thrust": 1.2,
+      "cr": 65,
+      "rs": 80,
+      "layer": "Wind / Hydrogen",
+      "note": "RS 80 on 1.8x ZVR"
+    },
+    {
+      "ticker": "ENTG",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 7.8,
+      "zvr": 1.1,
+      "thrust": 1.1,
+      "cr": 86,
+      "rs": 86,
+      "layer": "Semi Equipment",
+      "note": "RS 86 liquid rebound"
+    },
+    {
+      "ticker": "MPWR",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 6.4,
+      "zvr": 1.1,
+      "thrust": 1.1,
+      "cr": 87,
+      "rs": 82,
+      "layer": "Analog",
+      "note": "RS 82 strong CR 87%"
+    },
+    {
+      "ticker": "ANF",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 4.6,
+      "zvr": 1.2,
+      "thrust": 1,
+      "cr": 100,
+      "rs": 97,
+      "layer": "Luxury + Apparel",
+      "note": "Standout RS 97 Leader, 100% CR, +4.8% off open"
+    },
+    {
+      "ticker": "MU",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 6.7,
+      "zvr": 1.1,
+      "thrust": 1,
+      "cr": 69,
+      "rs": 96,
+      "layer": "Memory + Storage",
+      "note": "Pre-ER run (Thu AMC, ±13.6% implied)"
+    },
+    {
+      "ticker": "BJRI",
+      "types": [
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 2.2,
+      "zvr": 1.4,
+      "thrust": 0.7,
+      "cr": 95,
+      "rs": 92,
+      "layer": "Restaurants + QSR",
+      "note": "Standout RS 92 Leader in Rank-90 layer, 1.4x ZVR, 95% CR"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "MGNI",
+      "price": null,
+      "chgPct": 3.4,
+      "zvr": 0.85,
+      "cr": 87,
+      "rs": 95,
+      "alerts": [
+        "2Q DECEL"
+      ],
+      "note": "+3.77% off open on CRTO M&A sympathy"
+    },
+    {
+      "list": "PORT",
+      "ticker": "RPD",
+      "price": null,
+      "chgPct": 2.64,
+      "zvr": 1.06,
+      "cr": 54,
+      "rs": 97,
+      "alerts": [
+        "LATE 4B+"
+      ],
+      "note": "Constructive bid in #1 Threat Ops"
+    },
+    {
+      "list": "PORT",
+      "ticker": "FLYW",
+      "price": null,
+      "chgPct": 1.89,
+      "zvr": 0.5,
+      "cr": 97,
+      "rs": 93,
+      "alerts": [
+        "WAIT VOL"
+      ],
+      "note": "97% CR on light vol"
+    },
+    {
+      "list": "PORT",
+      "ticker": "QQQ",
+      "price": 635.35,
+      "chgPct": 1.27,
+      "zvr": 1.4,
+      "cr": 57,
+      "rs": 48,
+      "alerts": [
+        "BELOW 10W VOL",
+        "RS <70"
+      ],
+      "note": "FTD Watch: 1.40x vol & >+1.2%"
+    },
+    {
+      "list": "PORT",
+      "ticker": "SEZL",
+      "price": null,
+      "chgPct": 0.57,
+      "zvr": 0.68,
+      "cr": 79,
+      "rs": 91,
+      "alerts": [],
+      "note": "Stabilizing on light vol"
+    },
+    {
+      "list": "PORT",
+      "ticker": "CROX",
+      "price": null,
+      "chgPct": 0.37,
+      "zvr": 1.83,
+      "cr": 79,
+      "rs": 86,
+      "alerts": [
+        "VOL SURGE"
+      ],
+      "note": "High-vol stabilization (1.83x)"
+    },
+    {
+      "list": "PORT",
+      "ticker": "SG",
+      "price": null,
+      "chgPct": 0.16,
+      "zvr": 1.97,
+      "cr": 100,
+      "rs": 96,
+      "alerts": [
+        "VOL SURGE"
+      ],
+      "note": "1.97x vol at highs"
+    },
+    {
+      "list": "PORT",
+      "ticker": "PRCH",
+      "price": null,
+      "chgPct": -1.09,
+      "zvr": 2.82,
+      "cr": 31,
+      "rs": 97,
+      "alerts": [
+        "LATE 4B+",
+        "HEAVY SELL"
+      ],
+      "note": "2.82x ZVR selling; respect stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "IPAR",
+      "price": null,
+      "chgPct": -1.49,
+      "zvr": 0.38,
+      "cr": 41,
+      "rs": 89,
+      "alerts": [
+        "2Q DECEL"
+      ],
+      "note": "-4.46% from open"
+    },
+    {
+      "list": "FLG",
+      "ticker": "OKTA",
+      "price": null,
+      "chgPct": 1.55,
+      "zvr": 0.73,
+      "cr": 62,
+      "rs": 97,
+      "alerts": [
+        "LATE 4B+"
+      ],
+      "note": "#1 Liquid Leader extending"
+    },
+    {
+      "list": "FLG",
+      "ticker": "APPN",
+      "price": null,
+      "chgPct": -2.87,
+      "zvr": 1.72,
+      "cr": 17,
+      "rs": 96,
+      "alerts": [
+        "HEAVY SELL"
+      ],
+      "note": "1.72x ZVR selling near lows"
+    }
+  ],
+  "layerUpdates": {
+    "summary": "15 Leading vs 7 Breaking Down (1 Emerging, 16 Weakening, 107 Lagging of 146 layers) — Leading expanded from 12 to 15 with Threat Ops #1 (100▲) and Comm Equipment surging to 84▲.",
+    "rows": [
+      {
+        "layer": "Threat Operations",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 100,
+        "delta1w": 1,
+        "todayPct": -0.5,
+        "thrust": -0.1,
+        "leaders": [
+          "RPD"
+        ],
+        "note": "Flipped to #1 rank"
+      },
+      {
+        "layer": "Platform + Endpoint",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": -1,
+        "todayPct": 0.8,
+        "thrust": 0.7,
+        "leaders": [
+          "PANW",
+          "ZS",
+          "OKTA"
+        ],
+        "note": "6/10 green despite LAES -25%"
+      },
+      {
+        "layer": "Cloud + Network Sec",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": 0,
+        "todayPct": 1.4,
+        "thrust": 1.2,
+        "leaders": [
+          "RBRK",
+          "RDWR",
+          "NET"
+        ],
+        "note": "5/6 green; institutional bid"
+      },
+      {
+        "layer": "Comm Equipment",
+        "theme": "Telecom",
+        "status": "Emerging",
+        "rank": 84,
+        "delta1w": 23,
+        "todayPct": 1.2,
+        "thrust": 0.4,
+        "leaders": [
+          "EXTR",
+          "UI",
+          "PI",
+          "FEIM"
+        ],
+        "note": "13/17 green; surging emergence"
+      },
+      {
+        "layer": "Staffing + HR",
+        "theme": "Industrials",
+        "status": "Breaking Down",
+        "rank": 52,
+        "delta1w": -16,
+        "todayPct": -0.5,
+        "thrust": -0.3,
+        "leaders": [
+          "ADP"
+        ],
+        "note": "Persistent breakdown"
+      },
+      {
+        "layer": "E&P International",
+        "theme": "Energy",
+        "status": "Breaking Down",
+        "rank": 48,
+        "delta1w": -24,
+        "todayPct": -0.5,
+        "thrust": -0.3,
+        "leaders": [],
+        "note": "Lagging WTI bounce"
+      },
+      {
+        "layer": "Oil Field Equipment",
+        "theme": "Energy",
+        "status": "Breaking Down",
+        "rank": 36,
+        "delta1w": -18,
+        "todayPct": 2.4,
+        "thrust": 1.2,
+        "leaders": [
+          "SDRL"
+        ],
+        "note": "Oversold WTI bounce (12/13 green)"
+      }
+    ]
+  },
+  "intradayMovers": {
+    "baselineTimePT": "07:26",
+    "carryover": [],
+    "freshThisHour": [
+      {
+        "ticker": "SNDK",
+        "chgPct": 9.3,
+        "fromOpenPct": 3.4,
+        "zvr": 1.7,
+        "rs": 96,
+        "status": "Building",
+        "note": "Memory + Storage (98) breakout"
+      },
+      {
+        "ticker": "P",
+        "chgPct": 8,
+        "fromOpenPct": 2.7,
+        "zvr": 1.4,
+        "rs": 94,
+        "status": "Building",
+        "note": "Memory + Storage (98) breakout"
+      },
+      {
+        "ticker": "ANF",
+        "chgPct": 4.6,
+        "fromOpenPct": 4.8,
+        "zvr": 1.2,
+        "rs": 97,
+        "status": "Building",
+        "note": "100% CR reversal"
+      },
+      {
+        "ticker": "CRTO",
+        "chgPct": 5.5,
+        "fromOpenPct": -0.1,
+        "zvr": 31.3,
+        "rs": 96,
+        "status": "Buyout-Capped",
+        "note": "AppLovin $27.50/sh cash offer (skip)"
+      },
+      {
+        "ticker": "FRVO",
+        "chgPct": 15.8,
+        "fromOpenPct": 5.7,
+        "zvr": 3.4,
+        "rs": 69,
+        "status": "Building",
+        "note": "$4.8B DOE geothermal loan"
+      },
+      {
+        "ticker": "JBL",
+        "chgPct": 15.2,
+        "fromOpenPct": -4.6,
+        "zvr": 6.7,
+        "rs": 60,
+        "status": "Fading Gap",
+        "note": "Q1 beat; fading -4.6% off open"
+      },
+      {
+        "ticker": "EXK",
+        "chgPct": 13.5,
+        "fromOpenPct": -2.4,
+        "zvr": 12,
+        "rs": 31,
+        "status": "Buyout-Capped",
+        "note": "First Majestic $2.6B acquisition (skip)"
+      },
+      {
+        "ticker": "LAES",
+        "chgPct": -25.2,
+        "fromOpenPct": -2.6,
+        "zvr": 2.7,
+        "rs": 95,
+        "status": "Breakdown",
+        "note": "$150M registered direct offering at $3.00"
+      }
+    ],
+    "fadedDropped": []
+  },
+  "leadingPulse": {
+    "breakouts": [
+      {
+        "ticker": "NTSK",
+        "chgPct": 5.6,
+        "zvr": 1,
+        "rs": 99,
+        "note": "Liquid Leader extending; thin vol"
+      },
+      {
+        "ticker": "FFIV",
+        "chgPct": 5.3,
+        "zvr": 1.5,
+        "rs": 96,
+        "note": "1.5x ZVR breakout; flagged CHASE"
+      },
+      {
+        "ticker": "PANW",
+        "chgPct": 4,
+        "zvr": 0.9,
+        "rs": 97,
+        "note": "Leading Platform + Endpoint"
+      },
+      {
+        "ticker": "EXTR",
+        "chgPct": 3.91,
+        "zvr": null,
+        "rs": 93,
+        "note": "Leading Emerging Comm Equipment"
+      },
+      {
+        "ticker": "RBRK",
+        "chgPct": 3.58,
+        "zvr": null,
+        "rs": 91,
+        "note": "Leading Cloud + Network Sec"
+      },
+      {
+        "ticker": "RDWR",
+        "chgPct": 2.15,
+        "zvr": null,
+        "rs": 97,
+        "note": "Holding strong in Cloud + Network Sec"
+      },
+      {
+        "ticker": "NET",
+        "chgPct": 1.39,
+        "zvr": null,
+        "rs": 95,
+        "note": "Day-2 continuation after $8.6B AI deal"
+      }
+    ],
+    "holdingTight": [
+      {
+        "ticker": "OKTA",
+        "chgPct": 1.5,
+        "zvr": 0.7,
+        "rs": 97,
+        "note": "#1 Liquid Leader (A 72)"
+      },
+      {
+        "ticker": "GCT",
+        "chgPct": 0.7,
+        "zvr": 0.6,
+        "rs": 96,
+        "note": "#1 Strongest Stock"
+      },
+      {
+        "ticker": "S",
+        "chgPct": -0.24,
+        "zvr": null,
+        "rs": 98,
+        "note": "Tight pause"
+      },
+      {
+        "ticker": "OSPN",
+        "chgPct": -0.31,
+        "zvr": null,
+        "rs": 96,
+        "note": "Tight coil"
+      }
+    ],
+    "pullbacks": [
+      {
+        "ticker": "LAES",
+        "chgPct": -25.2,
+        "zvr": 2.7,
+        "rs": 95,
+        "note": "Stop violation on $150M offering"
+      },
+      {
+        "ticker": "QNT",
+        "chgPct": -4,
+        "zvr": 1,
+        "rs": 93,
+        "note": "Pullback"
+      },
+      {
+        "ticker": "PCOR",
+        "chgPct": -1.6,
+        "zvr": 2.7,
+        "rs": null,
+        "note": "Heavy-volume distribution"
+      }
+    ]
+  }
+}
