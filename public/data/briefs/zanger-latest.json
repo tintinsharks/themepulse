@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-16-0157",
-  "generatedAt": "2026-12-16T06:57:48.524Z",
+  "id": "zanger-2026-12-16-0227",
+  "generatedAt": "2026-12-16T07:27:58.670Z",
   "stamp": {
     "date": "2026-12-16",
-    "hhmm": "0157",
-    "pretty": "2026-12-16 01:57 ET",
-    "hours": 1,
-    "minutes": 57,
+    "hhmm": "0227",
+    "pretty": "2026-12-16 02:27 ET",
+    "hours": 2,
+    "minutes": 27,
     "day": 3
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-16",
-  "subject": "🎯 Best Setups: NET, PANW, FIGS · 17 BO · ⚠️ 8 DMG | SPY -1.3% QQQ -0.8% — 01:57 ET",
+  "subject": "🎯 Best Setups: NET, PANW, FIGS · 17 BO · ⚠️ 8 DMG | SPY -1.3% QQQ -0.8% — 02:27 ET",
   "breakoutCount": 17,
   "moverCount": 18,
   "market": {
@@ -91,21 +91,21 @@
       },
       {
         "name": "Crude Oil",
-        "price": 75.97,
-        "change": -0.11,
-        "changePct": -0.14458
+        "price": 76.14,
+        "change": 0.06,
+        "changePct": 0.07886435
       },
       {
         "name": "Gold",
-        "price": 3701.8,
-        "change": -36.3,
-        "changePct": -0.97108
+        "price": 3697.1,
+        "change": -41,
+        "changePct": -1.09681
       },
       {
         "name": "BTC/USD",
-        "price": 44334.56,
-        "change": 95.673,
-        "changePct": 0.21626
+        "price": 44195.5,
+        "change": -43.387,
+        "changePct": -0.09807435
       }
     ],
     "vix": {
@@ -4140,78 +4140,24 @@
     "fourOfFiveCount": 3
   },
   "headlines": {
-    "MANE": [
+    "RLAY": [
       {
-        "title": "MANE Stock Clocks Double-Digit Gains After Rival Abscis Hair-Loss Data: Citi Says It Wont Change The Longer-Term Competitive Picture",
+        "title": "Why Relay Therapeutics, Up 131% This Year, Just Broke Out",
         "source": "",
-        "date": "Dec-15-26 12:51PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/mane-stock-clocks-double-digit-175124162.html"
+        "date": "Dec-15-26 02:11PM",
+        "url": "https://www.investors.com/news/technology/relay-therapeutics-stock-vascular-anomalies-priority-review?mod=IBD_FV"
       },
       {
-        "title": "A New Hair-Loss Treatment Just Hit a Snag-and It's Hammering This Biotech Stock",
+        "title": "RLAY Stock Surges To Near 4-Year Highs  BofA Sees Best-In-Class Potential In Zovegalisib For Vascular Anomalies",
         "source": "",
-        "date": "12:28PM",
-        "url": "https://www.barrons.com/articles/absci-stock-hair-loss-drug-trial-results-875ebe5c?mod=bar_FV"
+        "date": "12:25PM",
+        "url": "https://finance.yahoo.com/healthcare/articles/rlay-stock-surges-near-4-172547366.html"
       },
       {
-        "title": "Absci Plummets On Mixed Hair-Loss Data, Sending Rival Veradermics Flying",
+        "title": "Relay Therapeutics gains as experimental drug shrinks vascular lesions in Phase 2 trial",
         "source": "",
-        "date": "09:46AM",
-        "url": "https://www.investors.com/news/technology/absci-stock-hair-loss-veradermics?mod=IBD_FV"
-      }
-    ],
-    "HLF": [
-      {
-        "title": "Herbalife aims to pay down debt over next three years, CFO says",
-        "source": "",
-        "date": "Dec-04-26 06:49AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/herbalife-aims-pay-down-debt-114922118.html"
-      },
-      {
-        "title": "Are you getting another payment from these recent FTC settlements?",
-        "source": "",
-        "date": "Dec-02-26 10:23AM",
-        "url": "https://finance.yahoo.com/economy/policy/articles/getting-another-payment-recent-ftc-152324425.html"
-      }
-    ],
-    "IRDM": [
-      {
-        "title": "RKLB, IRDM Stocks Edge Higher After FCC Clears Rocket Lab's $8B Iridium Takeover",
-        "source": "",
-        "date": "Dec-15-26 04:34PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/rklb-irdm-stocks-edge-higher-213436044.html"
-      },
-      {
-        "title": "RKLB Stock In Spotlight As Lockheed Books Missile Defense Test  Rocket Lab Revisits Iridiums FCC Clash With SpaceX",
-        "source": "",
-        "date": "Dec-10-26 10:03PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/rklb-stock-spotlight-lockheed-books-030301794.html"
-      },
-      {
-        "title": "Yorkville Ives Initiates Coverage Of RKLB Stock  Highlights Markets Recognition Of Generational Shift In US Military, Space Technology",
-        "source": "",
-        "date": "Dec-03-26 12:47PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/yorkville-ives-initiates-coverage-rklb-174720510.html"
-      }
-    ],
-    "PVLA": [
-      {
-        "title": "Palvella Therapeutics Announces First Patient Dosed in Phase 3 VIRTA Trial of QTORIN Rapamycin in Cutaneous Venous Malformations",
-        "source": "",
-        "date": "Dec-15-26 07:30AM",
-        "url": "/news/433559/palvella-therapeutics-announces-first-patient-dosed-in-phase-3-virta-trial-of-qtorin-rapamycin-in-cutaneous-venous-malformations"
-      },
-      {
-        "title": "Palvella Therapeutics Expands Development of QTORIN Rapamycin into mTOR-Driven Epidermal Nevi",
-        "source": "",
-        "date": "Dec-10-26 07:30AM",
-        "url": "/news/432185/palvella-therapeutics-expands-development-of-qtorin-rapamycin-into-mtor-driven-epidermal-nevi"
-      },
-      {
-        "title": "Palvella Therapeutics to Host Webcast to Introduce New Indication for QTORIN Rapamycin",
-        "source": "",
-        "date": "Dec-09-26 05:00PM",
-        "url": "/news/431997/palvella-therapeutics-to-host-webcast-to-introduce-new-indication-for-qtorin-rapamycin"
+        "date": "11:58AM",
+        "url": "https://finance.yahoo.com/healthcare/articles/relay-therapeutics-gains-experimental-drug-165800706.html"
       }
     ],
     "NTSK": [
@@ -4234,64 +4180,58 @@
         "url": "https://www.marketwatch.com/story/hackers-could-steal-your-data-and-unlock-it-years-later-unless-a-y2k-style-tech-overhaul-takes-place-d82e094e?mod=mw_FV"
       }
     ],
-    "ATEN": [
+    "MGNI": [
       {
-        "title": "A10 Networks stock drops after $100M share offering announcement",
+        "title": "Zee 5 Partners with Magnite to Strengthen Streaming Monetisation Strategy",
         "source": "",
-        "date": "Dec-09-26 09:52AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/a10-networks-stock-drops-100m-145214892.html"
+        "date": "Dec-09-26 12:00AM",
+        "url": "/news/431550/zee-5-partners-with-magnite-to-strengthen-streaming-monetisation-strategy"
       },
       {
-        "title": "A10 Networks Announces Pricing of $100.0 Million Offering of Common Stock",
+        "title": "Magnite To Acquire Yospace, Expanding Its Connected TV Advertising Technology Capabilities",
         "source": "",
-        "date": "06:38AM",
-        "url": "/news/431597/a10-networks-announces-pricing-of-1000-million-offering-of-common-stock"
+        "date": "Dec-08-26 07:44AM",
+        "url": "https://finance.yahoo.com/media-advertising/articles/magnite-acquire-yospace-expanding-connected-124403001.html"
       },
       {
-        "title": "A10 Networks Supports Post-quantum Readiness for Mission-critical Applications",
+        "title": "Magnite to Acquire Yospace, Adding Leading Dynamic Ad Insertion Technology to Its Full Stack CTV Platform",
         "source": "",
-        "date": "Dec-04-26 09:00AM",
-        "url": "https://www.businesswire.com/news/home/20261204476988/en/"
+        "date": "04:30AM",
+        "url": "/news/430942/magnite-to-acquire-yospace-adding-leading-dynamic-ad-insertion-technology-to-its-full-stack-ctv-platform"
       }
     ],
-    "PANW": [
+    "BBNX": [
       {
-        "title": "ClickHouse raises $500m Series E at $25bn valuation",
+        "title": "Beta Bionics Initiates Fully Closed-Loop iLet Bionic Pancreas (iLet FCL) Pivotal Study in Adults with Type 1 and Type 2 Diabetes",
         "source": "",
-        "date": "Dec-15-26 05:19AM",
-        "url": "https://finance.yahoo.com/news/clickhouse-raises-500m-series-e-101926786.html"
+        "date": "Dec-07-26 04:03PM",
+        "url": "/news/430824/beta-bionics-initiates-fully-closed-loop-ilet-bionic-pancreas-ilet-fcl-pivotal-study-in-adults-with-type-1-and-type-2-diabetes"
       },
       {
-        "title": "Palo Alto Networks CEO says the genies out of the bottle as AI-powered attacks have his 300-plus cyber incident responders working 80-hour weeks",
+        "title": "Beta Bionics Announces FDA Clearance of 3D Intelligence, its Next-Generation Insulin Dosing Algorithm",
         "source": "",
-        "date": "Dec-14-26 06:22PM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/palo-alto-networks-ceo-says-232246680.html"
-      },
-      {
-        "title": "Database startup ClickHouse targets 2028 IPO following $500M round - Bloomberg",
-        "source": "",
-        "date": "12:00PM",
-        "url": "https://finance.yahoo.com/technology/articles/database-startup-clickhouse-targets-2028-170058771.html"
+        "date": "Dec-03-26 07:30AM",
+        "url": "/news/429610/beta-bionics-announces-fda-clearance-of-3d-intelligence-its-next-generation-insulin-dosing-algorithm"
       }
     ],
-    "RLAY": [
+    "MANE": [
       {
-        "title": "Why Relay Therapeutics, Up 131% This Year, Just Broke Out",
+        "title": "MANE Stock Clocks Double-Digit Gains After Rival Abscis Hair-Loss Data: Citi Says It Wont Change The Longer-Term Competitive Picture",
         "source": "",
-        "date": "Dec-15-26 02:11PM",
-        "url": "https://www.investors.com/news/technology/relay-therapeutics-stock-vascular-anomalies-priority-review?mod=IBD_FV"
+        "date": "Dec-15-26 12:51PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/mane-stock-clocks-double-digit-175124162.html"
       },
       {
-        "title": "RLAY Stock Surges To Near 4-Year Highs  BofA Sees Best-In-Class Potential In Zovegalisib For Vascular Anomalies",
+        "title": "A New Hair-Loss Treatment Just Hit a Snag-and It's Hammering This Biotech Stock",
         "source": "",
-        "date": "12:25PM",
-        "url": "https://finance.yahoo.com/healthcare/articles/rlay-stock-surges-near-4-172547366.html"
+        "date": "12:28PM",
+        "url": "https://www.barrons.com/articles/absci-stock-hair-loss-drug-trial-results-875ebe5c?mod=bar_FV"
       },
       {
-        "title": "Relay Therapeutics gains as experimental drug shrinks vascular lesions in Phase 2 trial",
+        "title": "Absci Plummets On Mixed Hair-Loss Data, Sending Rival Veradermics Flying",
         "source": "",
-        "date": "11:58AM",
-        "url": "https://finance.yahoo.com/healthcare/articles/relay-therapeutics-gains-experimental-drug-165800706.html"
+        "date": "09:46AM",
+        "url": "https://www.investors.com/news/technology/absci-stock-hair-loss-veradermics?mod=IBD_FV"
       }
     ],
     "MOH": [
@@ -4308,20 +4248,6 @@
         "source": "",
         "date": "Dec-14-26 04:01PM",
         "url": "https://www.businesswire.com/news/home/20261214610909/en/"
-      }
-    ],
-    "BBNX": [
-      {
-        "title": "Beta Bionics Initiates Fully Closed-Loop iLet Bionic Pancreas (iLet FCL) Pivotal Study in Adults with Type 1 and Type 2 Diabetes",
-        "source": "",
-        "date": "Dec-07-26 04:03PM",
-        "url": "/news/430824/beta-bionics-initiates-fully-closed-loop-ilet-bionic-pancreas-ilet-fcl-pivotal-study-in-adults-with-type-1-and-type-2-diabetes"
-      },
-      {
-        "title": "Beta Bionics Announces FDA Clearance of 3D Intelligence, its Next-Generation Insulin Dosing Algorithm",
-        "source": "",
-        "date": "Dec-03-26 07:30AM",
-        "url": "/news/429610/beta-bionics-announces-fda-clearance-of-3d-intelligence-its-next-generation-insulin-dosing-algorithm"
       }
     ],
     "NET": [
@@ -4344,24 +4270,98 @@
         "url": "https://finance.yahoo.com/markets/stocks/article/cloudflare-stock-jumps-after-landing-an-86b-ai-deal-its-biggest-ever-154118466.html"
       }
     ],
-    "MGNI": [
+    "IRDM": [
       {
-        "title": "Zee 5 Partners with Magnite to Strengthen Streaming Monetisation Strategy",
+        "title": "RKLB, IRDM Stocks Edge Higher After FCC Clears Rocket Lab's $8B Iridium Takeover",
         "source": "",
-        "date": "Dec-09-26 12:00AM",
-        "url": "/news/431550/zee-5-partners-with-magnite-to-strengthen-streaming-monetisation-strategy"
+        "date": "Dec-15-26 04:34PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/rklb-irdm-stocks-edge-higher-213436044.html"
       },
       {
-        "title": "Magnite To Acquire Yospace, Expanding Its Connected TV Advertising Technology Capabilities",
+        "title": "RKLB Stock In Spotlight As Lockheed Books Missile Defense Test  Rocket Lab Revisits Iridiums FCC Clash With SpaceX",
         "source": "",
-        "date": "Dec-08-26 07:44AM",
-        "url": "https://finance.yahoo.com/media-advertising/articles/magnite-acquire-yospace-expanding-connected-124403001.html"
+        "date": "Dec-10-26 10:03PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/rklb-stock-spotlight-lockheed-books-030301794.html"
       },
       {
-        "title": "Magnite to Acquire Yospace, Adding Leading Dynamic Ad Insertion Technology to Its Full Stack CTV Platform",
+        "title": "Yorkville Ives Initiates Coverage Of RKLB Stock  Highlights Markets Recognition Of Generational Shift In US Military, Space Technology",
         "source": "",
-        "date": "04:30AM",
-        "url": "/news/430942/magnite-to-acquire-yospace-adding-leading-dynamic-ad-insertion-technology-to-its-full-stack-ctv-platform"
+        "date": "Dec-03-26 12:47PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/yorkville-ives-initiates-coverage-rklb-174720510.html"
+      }
+    ],
+    "ATEN": [
+      {
+        "title": "A10 Networks stock drops after $100M share offering announcement",
+        "source": "",
+        "date": "Dec-09-26 09:52AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/a10-networks-stock-drops-100m-145214892.html"
+      },
+      {
+        "title": "A10 Networks Announces Pricing of $100.0 Million Offering of Common Stock",
+        "source": "",
+        "date": "06:38AM",
+        "url": "/news/431597/a10-networks-announces-pricing-of-1000-million-offering-of-common-stock"
+      },
+      {
+        "title": "A10 Networks Supports Post-quantum Readiness for Mission-critical Applications",
+        "source": "",
+        "date": "Dec-04-26 09:00AM",
+        "url": "https://www.businesswire.com/news/home/20261204476988/en/"
+      }
+    ],
+    "PVLA": [
+      {
+        "title": "Palvella Therapeutics Announces First Patient Dosed in Phase 3 VIRTA Trial of QTORIN Rapamycin in Cutaneous Venous Malformations",
+        "source": "",
+        "date": "Dec-15-26 07:30AM",
+        "url": "/news/433559/palvella-therapeutics-announces-first-patient-dosed-in-phase-3-virta-trial-of-qtorin-rapamycin-in-cutaneous-venous-malformations"
+      },
+      {
+        "title": "Palvella Therapeutics Expands Development of QTORIN Rapamycin into mTOR-Driven Epidermal Nevi",
+        "source": "",
+        "date": "Dec-10-26 07:30AM",
+        "url": "/news/432185/palvella-therapeutics-expands-development-of-qtorin-rapamycin-into-mtor-driven-epidermal-nevi"
+      },
+      {
+        "title": "Palvella Therapeutics to Host Webcast to Introduce New Indication for QTORIN Rapamycin",
+        "source": "",
+        "date": "Dec-09-26 05:00PM",
+        "url": "/news/431997/palvella-therapeutics-to-host-webcast-to-introduce-new-indication-for-qtorin-rapamycin"
+      }
+    ],
+    "HLF": [
+      {
+        "title": "Herbalife aims to pay down debt over next three years, CFO says",
+        "source": "",
+        "date": "Dec-04-26 06:49AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/herbalife-aims-pay-down-debt-114922118.html"
+      },
+      {
+        "title": "Are you getting another payment from these recent FTC settlements?",
+        "source": "",
+        "date": "Dec-02-26 10:23AM",
+        "url": "https://finance.yahoo.com/economy/policy/articles/getting-another-payment-recent-ftc-152324425.html"
+      }
+    ],
+    "PANW": [
+      {
+        "title": "ClickHouse raises $500m Series E at $25bn valuation",
+        "source": "",
+        "date": "Dec-15-26 05:19AM",
+        "url": "https://finance.yahoo.com/news/clickhouse-raises-500m-series-e-101926786.html"
+      },
+      {
+        "title": "Palo Alto Networks CEO says the genies out of the bottle as AI-powered attacks have his 300-plus cyber incident responders working 80-hour weeks",
+        "source": "",
+        "date": "Dec-14-26 06:22PM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/palo-alto-networks-ceo-says-232246680.html"
+      },
+      {
+        "title": "Database startup ClickHouse targets 2028 IPO following $500M round - Bloomberg",
+        "source": "",
+        "date": "12:00PM",
+        "url": "https://finance.yahoo.com/technology/articles/database-startup-clickhouse-targets-2028-170058771.html"
       }
     ]
   },
