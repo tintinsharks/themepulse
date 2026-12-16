@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-16-0227.json",
+  "latest": "zanger-2026-12-16-0836.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-16-0836",
+      "file": "zanger-2026-12-16-0836.json",
+      "date": "2026-12-16",
+      "et": "2026-12-16 08:36 ET",
+      "phase": "premarket",
+      "label": "2026-12-16 08:36 ET · PRE-MARKET BRIEF",
+      "subject": "☀️ Pre-Market Brief: 6 Gappers · 7 On Deck | S&P +0.6% NQ +1.4% — 08:36 ET",
+      "breakoutCount": 17,
+      "moverCount": 18,
+      "decision": "NO",
+      "score": 24
+    },
     {
       "id": "zanger-2026-12-16-0227",
       "file": "zanger-2026-12-16-0227.json",
@@ -191,19 +204,6 @@
       "phase": "midday",
       "label": "2026-12-15 05:59 ET · INTRADAY UPDATE",
       "subject": "🎯 Best Setups: RPD, BJRI, BH · 17 BO · ⚠️ 8 DMG | SPY -1.1% QQQ -1.4% — 05:59 ET",
-      "breakoutCount": 17,
-      "moverCount": 18,
-      "decision": "NO",
-      "score": 28
-    },
-    {
-      "id": "zanger-2026-12-15-0541",
-      "file": "zanger-2026-12-15-0541.json",
-      "date": "2026-12-15",
-      "et": "2026-12-15 05:41 ET",
-      "phase": "midday",
-      "label": "2026-12-15 05:41 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: RPD, BJRI, BH · 17 BO · ⚠️ 8 DMG | SPY -1.1% QQQ -1.4% — 05:41 ET",
       "breakoutCount": 17,
       "moverCount": 18,
       "decision": "NO",
