@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-16-0147",
-  "generatedAt": "2026-12-16T06:47:29.960Z",
+  "id": "zanger-2026-12-16-0157",
+  "generatedAt": "2026-12-16T06:57:48.524Z",
   "stamp": {
     "date": "2026-12-16",
-    "hhmm": "0147",
-    "pretty": "2026-12-16 01:47 ET",
+    "hhmm": "0157",
+    "pretty": "2026-12-16 01:57 ET",
     "hours": 1,
-    "minutes": 47,
+    "minutes": 57,
     "day": 3
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-16",
-  "subject": "🎯 Best Setups: NET, PANW, FIGS · 17 BO · ⚠️ 8 DMG | SPY -1.3% QQQ -0.8% — 01:47 ET",
+  "subject": "🎯 Best Setups: NET, PANW, FIGS · 17 BO · ⚠️ 8 DMG | SPY -1.3% QQQ -0.8% — 01:57 ET",
   "breakoutCount": 17,
   "moverCount": 18,
   "market": {
@@ -91,21 +91,21 @@
       },
       {
         "name": "Crude Oil",
-        "price": 76.09,
-        "change": 0.01,
-        "changePct": 0.01314406
+        "price": 75.97,
+        "change": -0.11,
+        "changePct": -0.14458
       },
       {
         "name": "Gold",
-        "price": 3698.7,
-        "change": -39.4,
-        "changePct": -1.05401
+        "price": 3701.8,
+        "change": -36.3,
+        "changePct": -0.97108
       },
       {
         "name": "BTC/USD",
-        "price": 44327.23,
-        "change": 88.343,
-        "changePct": 0.1997
+        "price": 44334.56,
+        "change": 95.673,
+        "changePct": 0.21626
       }
     ],
     "vix": {
@@ -4140,6 +4140,60 @@
     "fourOfFiveCount": 3
   },
   "headlines": {
+    "MANE": [
+      {
+        "title": "MANE Stock Clocks Double-Digit Gains After Rival Abscis Hair-Loss Data: Citi Says It Wont Change The Longer-Term Competitive Picture",
+        "source": "",
+        "date": "Dec-15-26 12:51PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/mane-stock-clocks-double-digit-175124162.html"
+      },
+      {
+        "title": "A New Hair-Loss Treatment Just Hit a Snag-and It's Hammering This Biotech Stock",
+        "source": "",
+        "date": "12:28PM",
+        "url": "https://www.barrons.com/articles/absci-stock-hair-loss-drug-trial-results-875ebe5c?mod=bar_FV"
+      },
+      {
+        "title": "Absci Plummets On Mixed Hair-Loss Data, Sending Rival Veradermics Flying",
+        "source": "",
+        "date": "09:46AM",
+        "url": "https://www.investors.com/news/technology/absci-stock-hair-loss-veradermics?mod=IBD_FV"
+      }
+    ],
+    "HLF": [
+      {
+        "title": "Herbalife aims to pay down debt over next three years, CFO says",
+        "source": "",
+        "date": "Dec-04-26 06:49AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/herbalife-aims-pay-down-debt-114922118.html"
+      },
+      {
+        "title": "Are you getting another payment from these recent FTC settlements?",
+        "source": "",
+        "date": "Dec-02-26 10:23AM",
+        "url": "https://finance.yahoo.com/economy/policy/articles/getting-another-payment-recent-ftc-152324425.html"
+      }
+    ],
+    "IRDM": [
+      {
+        "title": "RKLB, IRDM Stocks Edge Higher After FCC Clears Rocket Lab's $8B Iridium Takeover",
+        "source": "",
+        "date": "Dec-15-26 04:34PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/rklb-irdm-stocks-edge-higher-213436044.html"
+      },
+      {
+        "title": "RKLB Stock In Spotlight As Lockheed Books Missile Defense Test  Rocket Lab Revisits Iridiums FCC Clash With SpaceX",
+        "source": "",
+        "date": "Dec-10-26 10:03PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/rklb-stock-spotlight-lockheed-books-030301794.html"
+      },
+      {
+        "title": "Yorkville Ives Initiates Coverage Of RKLB Stock  Highlights Markets Recognition Of Generational Shift In US Military, Space Technology",
+        "source": "",
+        "date": "Dec-03-26 12:47PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/yorkville-ives-initiates-coverage-rklb-174720510.html"
+      }
+    ],
     "PVLA": [
       {
         "title": "Palvella Therapeutics Announces First Patient Dosed in Phase 3 VIRTA Trial of QTORIN Rapamycin in Cutaneous Venous Malformations",
@@ -4180,26 +4234,24 @@
         "url": "https://www.marketwatch.com/story/hackers-could-steal-your-data-and-unlock-it-years-later-unless-a-y2k-style-tech-overhaul-takes-place-d82e094e?mod=mw_FV"
       }
     ],
-    "MOH": [
+    "ATEN": [
       {
-        "title": "Molina Healthcare Announces Updated Date and Time for Issuance of Fourth Quarter and Year-End 2026 Earnings Release",
+        "title": "A10 Networks stock drops after $100M share offering announcement",
         "source": "",
-        "date": "Dec-15-26 04:15PM",
-        "url": "/news/433915/molina-healthcare-announces-updated-date-and-time-for-issuance-of-fourth-quarter-and-year-end-2026-earnings-release"
-      }
-    ],
-    "BBNX": [
-      {
-        "title": "Beta Bionics Initiates Fully Closed-Loop iLet Bionic Pancreas (iLet FCL) Pivotal Study in Adults with Type 1 and Type 2 Diabetes",
-        "source": "",
-        "date": "Dec-07-26 04:03PM",
-        "url": "/news/430824/beta-bionics-initiates-fully-closed-loop-ilet-bionic-pancreas-ilet-fcl-pivotal-study-in-adults-with-type-1-and-type-2-diabetes"
+        "date": "Dec-09-26 09:52AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/a10-networks-stock-drops-100m-145214892.html"
       },
       {
-        "title": "Beta Bionics Announces FDA Clearance of 3D Intelligence, its Next-Generation Insulin Dosing Algorithm",
+        "title": "A10 Networks Announces Pricing of $100.0 Million Offering of Common Stock",
         "source": "",
-        "date": "Dec-03-26 07:30AM",
-        "url": "/news/429610/beta-bionics-announces-fda-clearance-of-3d-intelligence-its-next-generation-insulin-dosing-algorithm"
+        "date": "06:38AM",
+        "url": "/news/431597/a10-networks-announces-pricing-of-1000-million-offering-of-common-stock"
+      },
+      {
+        "title": "A10 Networks Supports Post-quantum Readiness for Mission-critical Applications",
+        "source": "",
+        "date": "Dec-04-26 09:00AM",
+        "url": "https://www.businesswire.com/news/home/20261204476988/en/"
       }
     ],
     "PANW": [
@@ -4222,66 +4274,6 @@
         "url": "https://finance.yahoo.com/technology/articles/database-startup-clickhouse-targets-2028-170058771.html"
       }
     ],
-    "NET": [
-      {
-        "title": "Inside the Bull Case for Cloudflare's Growth Run",
-        "source": "",
-        "date": "Dec-15-26 05:49PM",
-        "url": "https://www.barrons.com/articles/cloudflare-stock-growth-bull-case-d8ae65ba?mod=bar_FV"
-      },
-      {
-        "title": "Cloudflare has an edge over Akamai on AI infrastructure costs, Jefferies says",
-        "source": "",
-        "date": "01:57PM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/2-cloudflare-edge-over-akamai-185700593.html"
-      },
-      {
-        "title": "Cloudflare stock jumps after landing an $8.6B AI deal, its biggest ever",
-        "source": "",
-        "date": "10:41AM",
-        "url": "https://finance.yahoo.com/markets/stocks/article/cloudflare-stock-jumps-after-landing-an-86b-ai-deal-its-biggest-ever-154118466.html"
-      }
-    ],
-    "IRDM": [
-      {
-        "title": "RKLB, IRDM Stocks Edge Higher After FCC Clears Rocket Lab's $8B Iridium Takeover",
-        "source": "",
-        "date": "Dec-15-26 04:34PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/rklb-irdm-stocks-edge-higher-213436044.html"
-      },
-      {
-        "title": "RKLB Stock In Spotlight As Lockheed Books Missile Defense Test  Rocket Lab Revisits Iridiums FCC Clash With SpaceX",
-        "source": "",
-        "date": "Dec-10-26 10:03PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/rklb-stock-spotlight-lockheed-books-030301794.html"
-      },
-      {
-        "title": "Yorkville Ives Initiates Coverage Of RKLB Stock  Highlights Markets Recognition Of Generational Shift In US Military, Space Technology",
-        "source": "",
-        "date": "Dec-03-26 12:47PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/yorkville-ives-initiates-coverage-rklb-174720510.html"
-      }
-    ],
-    "MANE": [
-      {
-        "title": "MANE Stock Clocks Double-Digit Gains After Rival Abscis Hair-Loss Data: Citi Says It Wont Change The Longer-Term Competitive Picture",
-        "source": "",
-        "date": "Dec-15-26 12:51PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/mane-stock-clocks-double-digit-175124162.html"
-      },
-      {
-        "title": "A New Hair-Loss Treatment Just Hit a Snag-and It's Hammering This Biotech Stock",
-        "source": "",
-        "date": "12:28PM",
-        "url": "https://www.barrons.com/articles/absci-stock-hair-loss-drug-trial-results-875ebe5c?mod=bar_FV"
-      },
-      {
-        "title": "Absci Plummets On Mixed Hair-Loss Data, Sending Rival Veradermics Flying",
-        "source": "",
-        "date": "09:46AM",
-        "url": "https://www.investors.com/news/technology/absci-stock-hair-loss-veradermics?mod=IBD_FV"
-      }
-    ],
     "RLAY": [
       {
         "title": "Why Relay Therapeutics, Up 131% This Year, Just Broke Out",
@@ -4302,6 +4294,14 @@
         "url": "https://finance.yahoo.com/healthcare/articles/relay-therapeutics-gains-experimental-drug-165800706.html"
       }
     ],
+    "MOH": [
+      {
+        "title": "Molina Healthcare Announces Updated Date and Time for Issuance of Fourth Quarter and Year-End 2026 Earnings Release",
+        "source": "",
+        "date": "Dec-15-26 04:15PM",
+        "url": "/news/433915/molina-healthcare-announces-updated-date-and-time-for-issuance-of-fourth-quarter-and-year-end-2026-earnings-release"
+      }
+    ],
     "MIRM": [
       {
         "title": "Mirum Pharmaceuticals Reports Inducement Grants Under Nasdaq Listing Rule 5635(c)(4)",
@@ -4310,38 +4310,38 @@
         "url": "https://www.businesswire.com/news/home/20261214610909/en/"
       }
     ],
-    "HLF": [
+    "BBNX": [
       {
-        "title": "Herbalife aims to pay down debt over next three years, CFO says",
+        "title": "Beta Bionics Initiates Fully Closed-Loop iLet Bionic Pancreas (iLet FCL) Pivotal Study in Adults with Type 1 and Type 2 Diabetes",
         "source": "",
-        "date": "Dec-04-26 06:49AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/herbalife-aims-pay-down-debt-114922118.html"
+        "date": "Dec-07-26 04:03PM",
+        "url": "/news/430824/beta-bionics-initiates-fully-closed-loop-ilet-bionic-pancreas-ilet-fcl-pivotal-study-in-adults-with-type-1-and-type-2-diabetes"
       },
       {
-        "title": "Are you getting another payment from these recent FTC settlements?",
+        "title": "Beta Bionics Announces FDA Clearance of 3D Intelligence, its Next-Generation Insulin Dosing Algorithm",
         "source": "",
-        "date": "Dec-02-26 10:23AM",
-        "url": "https://finance.yahoo.com/economy/policy/articles/getting-another-payment-recent-ftc-152324425.html"
+        "date": "Dec-03-26 07:30AM",
+        "url": "/news/429610/beta-bionics-announces-fda-clearance-of-3d-intelligence-its-next-generation-insulin-dosing-algorithm"
       }
     ],
-    "ATEN": [
+    "NET": [
       {
-        "title": "A10 Networks stock drops after $100M share offering announcement",
+        "title": "Inside the Bull Case for Cloudflare's Growth Run",
         "source": "",
-        "date": "Dec-09-26 09:52AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/a10-networks-stock-drops-100m-145214892.html"
+        "date": "Dec-15-26 05:49PM",
+        "url": "https://www.barrons.com/articles/cloudflare-stock-growth-bull-case-d8ae65ba?mod=bar_FV"
       },
       {
-        "title": "A10 Networks Announces Pricing of $100.0 Million Offering of Common Stock",
+        "title": "Cloudflare has an edge over Akamai on AI infrastructure costs, Jefferies says",
         "source": "",
-        "date": "06:38AM",
-        "url": "/news/431597/a10-networks-announces-pricing-of-1000-million-offering-of-common-stock"
+        "date": "01:57PM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/2-cloudflare-edge-over-akamai-185700593.html"
       },
       {
-        "title": "A10 Networks Supports Post-quantum Readiness for Mission-critical Applications",
+        "title": "Cloudflare stock jumps after landing an $8.6B AI deal, its biggest ever",
         "source": "",
-        "date": "Dec-04-26 09:00AM",
-        "url": "https://www.businesswire.com/news/home/20261204476988/en/"
+        "date": "10:41AM",
+        "url": "https://finance.yahoo.com/markets/stocks/article/cloudflare-stock-jumps-after-landing-an-86b-ai-deal-its-biggest-ever-154118466.html"
       }
     ],
     "MGNI": [
