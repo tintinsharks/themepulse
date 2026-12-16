@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-16-1710.json",
+  "latest": "zanger-2026-12-16-1745.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-16-1745",
+      "file": "zanger-2026-12-16-1745.json",
+      "date": "2026-12-16",
+      "et": "2026-12-16 17:45 ET",
+      "phase": "midday",
+      "label": "2026-12-16 17:45 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: EXTR, ANET, SONO · 64 BO | SPY +1.1% QQQ +2.0% — 17:45 ET",
+      "breakoutCount": 64,
+      "moverCount": 67,
+      "decision": "NO",
+      "score": 46
+    },
     {
       "id": "zanger-2026-12-16-1710",
       "file": "zanger-2026-12-16-1710.json",
@@ -195,19 +208,6 @@
       "moverCount": 23,
       "decision": "NO",
       "score": 28
-    },
-    {
-      "id": "zanger-2026-12-15-1311",
-      "file": "zanger-2026-12-15-1311.json",
-      "date": "2026-12-15",
-      "et": "2026-12-15 13:11 ET",
-      "phase": "midday",
-      "label": "2026-12-15 13:11 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: RGR, SG, FIGS · 22 BO (10 NEW) | SPY -0.4% QQQ +0.4% — 13:11 ET",
-      "breakoutCount": 22,
-      "moverCount": 25,
-      "decision": "NO",
-      "score": 32
     }
   ]
 }

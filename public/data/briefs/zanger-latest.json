@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-16-1710",
-  "generatedAt": "2026-12-16T22:10:12.480Z",
+  "id": "zanger-2026-12-16-1745",
+  "generatedAt": "2026-12-16T22:45:11.822Z",
   "stamp": {
     "date": "2026-12-16",
-    "hhmm": "1710",
-    "pretty": "2026-12-16 17:10 ET",
+    "hhmm": "1745",
+    "pretty": "2026-12-16 17:45 ET",
     "hours": 17,
-    "minutes": 10,
+    "minutes": 45,
     "day": 3
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-16",
-  "subject": "🎯 Best Setups: EXTR, ANET, SONO · 64 BO (1 NEW) | SPY +1.1% QQQ +2.0% — 17:10 ET",
+  "subject": "🎯 Best Setups: EXTR, ANET, SONO · 64 BO | SPY +1.1% QQQ +2.0% — 17:45 ET",
   "breakoutCount": 64,
   "moverCount": 67,
   "market": {
@@ -67,27 +67,27 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 697.0707,
-        "change": 0.97,
-        "changePct": 0.14
+        "price": 696.64,
+        "change": 0.54,
+        "changePct": 0.08
       },
       {
         "name": "Nasdaq 100",
-        "price": 640.1,
-        "change": 1.26,
-        "changePct": 0.2
+        "price": 640.35999,
+        "change": 1.52,
+        "changePct": 0.24
       },
       {
         "name": "Russell 2000",
-        "price": 258.79,
-        "change": 0.33,
-        "changePct": 0.13
+        "price": 258.76,
+        "change": 0.3,
+        "changePct": 0.12
       },
       {
         "name": "Dow",
-        "price": 479.6,
-        "change": 0.17,
-        "changePct": 0.04
+        "price": 479.75,
+        "change": 0.32,
+        "changePct": 0.07
       },
       {
         "name": "Crude Oil",
@@ -103,9 +103,9 @@
       },
       {
         "name": "BTC/USD",
-        "price": 43968.44,
-        "change": -270.447,
-        "changePct": -0.61133
+        "price": 44037.45,
+        "change": -201.437,
+        "changePct": -0.45534
       }
     ],
     "vix": {
@@ -179,7 +179,7 @@
   },
   "delta": {
     "hasPriorState": true,
-    "newBreakoutCount": 1,
+    "newBreakoutCount": 0,
     "fadedCount": 12,
     "fadedBreakouts": [
       {
@@ -3819,24 +3819,52 @@
     "fourOfFiveCount": 3
   },
   "headlines": {
-    "KOD": [
+    "AVPT": [
       {
-        "title": "KOD Stock Drops Overnight: Kodiak Sciences Seeks Fresh Capital Through 3M Share Sale After Phase 3 Success",
+        "title": "Agentic AI Adoption: AvePoint CRO Taylor Davenport and Chief Strategy & Customer Officer Ali Rohani, Live at NYSE",
         "source": "",
-        "date": "Dec-15-26 10:14PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/kod-stock-drops-overnight-kodiak-031456030.html"
+        "date": "Dec-15-26 12:34PM",
+        "url": "/news/433832/agentic-ai-adoption-avepoint-cro-taylor-davenport-and-chief-strategy-customer-officer-ali-rohani-live-at-nyse"
+      }
+    ],
+    "GH": [
+      {
+        "title": "Guardant Health Announces Partnership with Pheast Therapeutics to Guide Early Clinical Development with Insights from Guardant Infinity Platform",
+        "source": "",
+        "date": "Dec-15-26 04:30PM",
+        "url": "/news/433937/guardant-health-announces-partnership-with-pheast-therapeutics-to-guide-early-clinical-development-with-insights-from-guardant-infinity-platform"
       },
       {
-        "title": "Kodiak Sciences Announces Proposed Public Offering of Common Stock",
+        "title": "Hilton Upgraded, Stanley Black & Decker Downgraded: Updated Rankings on Top Blue-Chip Stocks",
         "source": "",
-        "date": "05:50PM",
-        "url": "/news/433961/kodiak-sciences-announces-proposed-public-offering-of-common-stock"
+        "date": "Dec-07-26 10:35AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/hilton-upgraded-stanley-black-decker-153550503.html"
       },
       {
-        "title": "Kodiak Sciences shares rise as Keyzelody meets goals in Phase 3 eye disease trial",
+        "title": "Guardant Health Highlights Depth of Breast Cancer Research with 29 Abstracts at the 2026 San Antonio Breast Cancer Symposium",
         "source": "",
-        "date": "11:25AM",
-        "url": "https://finance.yahoo.com/healthcare/articles/kodiak-sciences-shares-rise-keyzelody-162500510.html"
+        "date": "08:00AM",
+        "url": "https://www.businesswire.com/news/home/20261206997798/en/"
+      }
+    ],
+    "ALKS": [
+      {
+        "title": "ALKS Stock Clocks Best Day In Over 10 Years After Outstanding Mid-Stage Sleep Disorder Trial Data",
+        "source": "",
+        "date": "Today 04:51PM",
+        "url": "https://finance.yahoo.com/healthcare/articles/alks-stock-clocks-best-day-215119267.html"
+      },
+      {
+        "title": "Mizuhos top biotech picks for 2027: Six stocks to watch",
+        "source": "",
+        "date": "03:04PM",
+        "url": "https://finance.yahoo.com/healthcare/articles/mizuho-top-biotech-picks-2027-200449642.html"
+      },
+      {
+        "title": "Alkermes pops on new data for sleep drug",
+        "source": "",
+        "date": "12:14PM",
+        "url": "https://finance.yahoo.com/healthcare/articles/alkermes-pops-data-sleep-drug-171400242.html"
       }
     ],
     "OKTA": [
@@ -3859,92 +3887,32 @@
         "url": "https://www.barrons.com/articles/meta-microsoft-outages-cybersecurity-stocks-c4ba7e66?mod=bar_FV"
       }
     ],
-    "DLTR": [
+    "PVLA": [
       {
-        "title": "Dollar Tree on track to close 75 stores, open 400 by the end of 2026",
+        "title": "Palvella Therapeutics Announces First Patient Dosed in Phase 3 VIRTA Trial of QTORIN Rapamycin in Cutaneous Venous Malformations",
         "source": "",
-        "date": "Dec-10-26 12:50PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/dollar-tree-track-close-75-175055647.html"
+        "date": "Dec-15-26 07:30AM",
+        "url": "/news/433559/palvella-therapeutics-announces-first-patient-dosed-in-phase-3-virta-trial-of-qtorin-rapamycin-in-cutaneous-venous-malformations"
       },
       {
-        "title": "Is Costco Stock a Buy Ahead of Q1 Earnings?",
+        "title": "Palvella Therapeutics Expands Development of QTORIN Rapamycin into mTOR-Driven Epidermal Nevi",
         "source": "",
-        "date": "Dec-09-26 02:10PM",
-        "url": "/news/431935/is-costco-stock-a-buy-ahead-of-q1-earnings"
+        "date": "Dec-10-26 07:30AM",
+        "url": "/news/432185/palvella-therapeutics-expands-development-of-qtorin-rapamycin-into-mtor-driven-epidermal-nevi"
       },
       {
-        "title": "Squishies, Pokemon Cards Top Christmas Lists. These Retailers Benefit.",
+        "title": "Palvella Therapeutics to Host Webcast to Introduce New Indication for QTORIN Rapamycin",
         "source": "",
-        "date": "Dec-07-26 03:34PM",
-        "url": "https://www.barrons.com/articles/squishies-pokemon-christmas-walmart-amazon-d0ebfe09?mod=bar_FV"
+        "date": "Dec-09-26 05:00PM",
+        "url": "/news/431997/palvella-therapeutics-to-host-webcast-to-introduce-new-indication-for-qtorin-rapamycin"
       }
     ],
-    "ORKA": [
+    "EXTR": [
       {
-        "title": "Oruka Therapeutics Announces Pricing of Upsized $800 Million Underwritten Public Offering",
+        "title": "Exclusive: Extreme Networks CEO on building a bigger business in the AI era",
         "source": "",
-        "date": "Dec-15-26 10:40PM",
-        "url": "/news/433992/oruka-therapeutics-announces-pricing-of-upsized-800-million-underwritten-public-offering"
-      },
-      {
-        "title": "Oruka Therapeutics Announces Proposed $500 Million Public Offering of its Common Stock",
-        "source": "",
-        "date": "Dec-14-26 04:50PM",
-        "url": "/news/433409/oruka-therapeutics-announces-proposed-500-million-public-offering-of-its-common-stock"
-      },
-      {
-        "title": "Oruka hits home run as psoriasis drug shows potential for once-yearly dosing",
-        "source": "",
-        "date": "03:05PM",
-        "url": "https://finance.yahoo.com/healthcare/articles/oruka-hits-home-run-psoriasis-200500536.html"
-      }
-    ],
-    "ALKS": [
-      {
-        "title": "Mizuhos top biotech picks for 2027: Six stocks to watch",
-        "source": "",
-        "date": "Today 03:04PM",
-        "url": "https://finance.yahoo.com/healthcare/articles/mizuho-top-biotech-picks-2027-200449642.html"
-      },
-      {
-        "title": "Alkermes pops on new data for sleep drug",
-        "source": "",
-        "date": "12:14PM",
-        "url": "https://finance.yahoo.com/healthcare/articles/alkermes-pops-data-sleep-drug-171400242.html"
-      },
-      {
-        "title": "Alkermes Rises And Shines On A First In Sleep-Wake Disorders",
-        "source": "",
-        "date": "09:32AM",
-        "url": "https://www.investors.com/news/technology/alkermes-stock-idiopathic-hypersomnia-treatment?mod=IBD_FV"
-      }
-    ],
-    "AVPT": [
-      {
-        "title": "Agentic AI Adoption: AvePoint CRO Taylor Davenport and Chief Strategy & Customer Officer Ali Rohani, Live at NYSE",
-        "source": "",
-        "date": "Dec-15-26 12:34PM",
-        "url": "/news/433832/agentic-ai-adoption-avepoint-cro-taylor-davenport-and-chief-strategy-customer-officer-ali-rohani-live-at-nyse"
-      }
-    ],
-    "CRTO": [
-      {
-        "title": "AppLovin's $1.5B Criteo deal could boost growth, Wedbush says",
-        "source": "",
-        "date": "Today 02:29PM",
-        "url": "https://finance.yahoo.com/media-advertising/articles/applovins-1-5b-criteo-deal-192900621.html"
-      },
-      {
-        "title": "AppLovin Makes Its Move: $1.5 Billion Takeover Offer For Parisian Ad Play Criteo",
-        "source": "",
-        "date": "01:51PM",
-        "url": "https://www.investors.com/news/applovin-stock-1-5-billion-takeover-offer-for-parisian-ad-play-criteo?mod=IBD_FV"
-      },
-      {
-        "title": "Are CRTO, LITE, ATLC, SYBX Obtaining Fair Deals for their Shareholders?",
-        "source": "",
-        "date": "01:33PM",
-        "url": "/news/434368/are-crto-lite-atlc-sybx-obtaining-fair-deals-for-their-shareholders"
+        "date": "Dec-15-26 02:00PM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-extreme-networks-ceo-building-190050066.html"
       }
     ],
     "ANET": [
@@ -3967,6 +3935,102 @@
         "url": "/news/432901/top-analyst-reports-for-arista-alibaba-qualcomm"
       }
     ],
+    "TGLS": [
+      {
+        "title": "Tecnoglass Announces Fourth Quarter 2026 Dividend",
+        "source": "",
+        "date": "Dec-10-26 07:00AM",
+        "url": "/news/432161/tecnoglass-announces-fourth-quarter-2026-dividend"
+      }
+    ],
+    "CRTO": [
+      {
+        "title": "AppLovin's $1.5B Criteo deal could boost growth, Wedbush says",
+        "source": "",
+        "date": "Today 02:29PM",
+        "url": "https://finance.yahoo.com/media-advertising/articles/applovins-1-5b-criteo-deal-192900621.html"
+      },
+      {
+        "title": "AppLovin Makes Its Move: $1.5 Billion Takeover Offer For Parisian Ad Play Criteo",
+        "source": "",
+        "date": "01:51PM",
+        "url": "https://www.investors.com/news/applovin-stock-1-5-billion-takeover-offer-for-parisian-ad-play-criteo?mod=IBD_FV"
+      },
+      {
+        "title": "Are CRTO, LITE, ATLC, SYBX Obtaining Fair Deals for their Shareholders?",
+        "source": "",
+        "date": "01:33PM",
+        "url": "/news/434368/are-crto-lite-atlc-sybx-obtaining-fair-deals-for-their-shareholders"
+      }
+    ],
+    "ORKA": [
+      {
+        "title": "Oruka Therapeutics Announces Pricing of Upsized $800 Million Underwritten Public Offering",
+        "source": "",
+        "date": "Dec-15-26 10:40PM",
+        "url": "/news/433992/oruka-therapeutics-announces-pricing-of-upsized-800-million-underwritten-public-offering"
+      },
+      {
+        "title": "Oruka Therapeutics Announces Proposed $500 Million Public Offering of its Common Stock",
+        "source": "",
+        "date": "Dec-14-26 04:50PM",
+        "url": "/news/433409/oruka-therapeutics-announces-proposed-500-million-public-offering-of-its-common-stock"
+      },
+      {
+        "title": "Oruka hits home run as psoriasis drug shows potential for once-yearly dosing",
+        "source": "",
+        "date": "03:05PM",
+        "url": "https://finance.yahoo.com/healthcare/articles/oruka-hits-home-run-psoriasis-200500536.html"
+      }
+    ],
+    "DLTR": [
+      {
+        "title": "Dollar Tree on track to close 75 stores, open 400 by the end of 2026",
+        "source": "",
+        "date": "Dec-10-26 12:50PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/dollar-tree-track-close-75-175055647.html"
+      },
+      {
+        "title": "Is Costco Stock a Buy Ahead of Q1 Earnings?",
+        "source": "",
+        "date": "Dec-09-26 02:10PM",
+        "url": "/news/431935/is-costco-stock-a-buy-ahead-of-q1-earnings"
+      },
+      {
+        "title": "Squishies, Pokemon Cards Top Christmas Lists. These Retailers Benefit.",
+        "source": "",
+        "date": "Dec-07-26 03:34PM",
+        "url": "https://www.barrons.com/articles/squishies-pokemon-christmas-walmart-amazon-d0ebfe09?mod=bar_FV"
+      }
+    ],
+    "KOD": [
+      {
+        "title": "KOD Stock Drops Overnight: Kodiak Sciences Seeks Fresh Capital Through 3M Share Sale After Phase 3 Success",
+        "source": "",
+        "date": "Dec-15-26 10:14PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/kod-stock-drops-overnight-kodiak-031456030.html"
+      },
+      {
+        "title": "Kodiak Sciences Announces Proposed Public Offering of Common Stock",
+        "source": "",
+        "date": "05:50PM",
+        "url": "/news/433961/kodiak-sciences-announces-proposed-public-offering-of-common-stock"
+      },
+      {
+        "title": "Kodiak Sciences shares rise as Keyzelody meets goals in Phase 3 eye disease trial",
+        "source": "",
+        "date": "11:25AM",
+        "url": "https://finance.yahoo.com/healthcare/articles/kodiak-sciences-shares-rise-keyzelody-162500510.html"
+      }
+    ],
+    "RVTY": [
+      {
+        "title": "Revvity to Present at J.P. Morgan Healthcare Conference",
+        "source": "",
+        "date": "Dec-15-26 08:00AM",
+        "url": "/news/433623/revvity-to-present-at-jp-morgan-healthcare-conference"
+      }
+    ],
     "CDNA": [
       {
         "title": "CareDx shares jump following bullish TD Cowen coverage initiation",
@@ -3987,32 +4051,12 @@
         "url": "https://www.investors.com/research/caredx-cdna-stock-medical-testing-organ-transplant-base-earnings-growth?mod=IBD_FV"
       }
     ],
-    "RVTY": [
+    "SONO": [
       {
-        "title": "Revvity to Present at J.P. Morgan Healthcare Conference",
+        "title": "Sonos Announces Participation in Upcoming Conferences",
         "source": "",
-        "date": "Dec-15-26 08:00AM",
-        "url": "/news/433623/revvity-to-present-at-jp-morgan-healthcare-conference"
-      }
-    ],
-    "PVLA": [
-      {
-        "title": "Palvella Therapeutics Announces First Patient Dosed in Phase 3 VIRTA Trial of QTORIN Rapamycin in Cutaneous Venous Malformations",
-        "source": "",
-        "date": "Dec-15-26 07:30AM",
-        "url": "/news/433559/palvella-therapeutics-announces-first-patient-dosed-in-phase-3-virta-trial-of-qtorin-rapamycin-in-cutaneous-venous-malformations"
-      },
-      {
-        "title": "Palvella Therapeutics Expands Development of QTORIN Rapamycin into mTOR-Driven Epidermal Nevi",
-        "source": "",
-        "date": "Dec-10-26 07:30AM",
-        "url": "/news/432185/palvella-therapeutics-expands-development-of-qtorin-rapamycin-into-mtor-driven-epidermal-nevi"
-      },
-      {
-        "title": "Palvella Therapeutics to Host Webcast to Introduce New Indication for QTORIN Rapamycin",
-        "source": "",
-        "date": "Dec-09-26 05:00PM",
-        "url": "/news/431997/palvella-therapeutics-to-host-webcast-to-introduce-new-indication-for-qtorin-rapamycin"
+        "date": "Dec-03-26 04:05PM",
+        "url": "https://www.businesswire.com/news/home/20261203992292/en/"
       }
     ],
     "PANW": [
@@ -4033,50 +4077,6 @@
         "source": "",
         "date": "Dec-14-26 06:22PM",
         "url": "https://finance.yahoo.com/technology/ai/articles/palo-alto-networks-ceo-says-232246680.html"
-      }
-    ],
-    "KR": [
-      {
-        "title": "Albertsons shares fall as Wells Fargo downgrades grocery retailer",
-        "source": "",
-        "date": "Dec-15-26 09:03AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/albertsons-shares-fall-wells-fargo-140356804.html"
-      },
-      {
-        "title": "Kroger under investigation by Labor Department",
-        "source": "",
-        "date": "Dec-14-26 11:23AM",
-        "url": "https://finance.yahoo.com/economy/policy/articles/kroger-under-investigation-labor-department-162300036.html"
-      },
-      {
-        "title": "Why Consumer advocacy groups hope to block Kroger-Giant Eagle merger",
-        "source": "",
-        "date": "Dec-12-26 02:48AM",
-        "url": "https://finance.yahoo.com/economy/policy/articles/why-consumer-advocacy-groups-hope-074825862.html"
-      }
-    ],
-    "SONO": [
-      {
-        "title": "Sonos Announces Participation in Upcoming Conferences",
-        "source": "",
-        "date": "Dec-03-26 04:05PM",
-        "url": "https://www.businesswire.com/news/home/20261203992292/en/"
-      }
-    ],
-    "EXTR": [
-      {
-        "title": "Exclusive: Extreme Networks CEO on building a bigger business in the AI era",
-        "source": "",
-        "date": "Dec-15-26 02:00PM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-extreme-networks-ceo-building-190050066.html"
-      }
-    ],
-    "TGLS": [
-      {
-        "title": "Tecnoglass Announces Fourth Quarter 2026 Dividend",
-        "source": "",
-        "date": "Dec-10-26 07:00AM",
-        "url": "/news/432161/tecnoglass-announces-fourth-quarter-2026-dividend"
       }
     ]
   },
@@ -4303,70 +4303,6 @@
     }
   ],
   "zangerMovers": [
-    {
-      "ticker": "KR",
-      "company": "The Kroger Co.",
-      "theme": "Consumer",
-      "themeId": "consumer",
-      "layer": "Retail",
-      "layerStatus": "weak",
-      "layerRank": 60,
-      "layerFlags": [],
-      "tier": null,
-      "price": 67.35,
-      "chg": 1.76791,
-      "volume": 7954869,
-      "is9M": false,
-      "dollarMove": 1.17,
-      "fromOpen": 3.09199448951476,
-      "zvr": 1.2,
-      "cr": 98,
-      "rs": 73,
-      "eps": 44,
-      "epsTip": "EPS Rating 44 — last qtr +15% · prior qtr +12% · 3-yr median -24%/yr (incl. −20 for 2 down yr)",
-      "epsAccel": false,
-      "earningsDays": 0,
-      "earningsDisplay": "~12/17/2026",
-      "adr": 2.9,
-      "off52": -12.1,
-      "sma20Pct": -1.3,
-      "ext20Adr": -0.45,
-      "isFresh": false,
-      "emaStack": false,
-      "ppCount": 1,
-      "avgDollarVol": 434188157,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB$"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 50.9,
-      "alphaPts": 6,
-      "guiraoResistance": 72.31,
-      "pivotGapPct": -6.86,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": false,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 6.03,
-      "lastRevenueSurprisePct": 0.83,
-      "positiveSurpriseStreak": 2,
-      "instNetChangePct": null,
-      "udv20": 0.86,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
-    },
     {
       "ticker": "ALKS",
       "company": "Alkermes plc",
@@ -6016,6 +5952,71 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "MPWR",
+      "company": "Monolithic Power Systems, Inc.",
+      "theme": "Semiconductors",
+      "themeId": "semis",
+      "layer": "Analog",
+      "layerStatus": "lag",
+      "layerRank": 57,
+      "layerFlags": [],
+      "tier": null,
+      "price": 1382.66,
+      "chg": 7.99247,
+      "volume": 1019603,
+      "is9M": false,
+      "dollarMove": 102.33,
+      "fromOpen": 2.4238114286560863,
+      "zvr": 1.51,
+      "cr": 76,
+      "rs": 86,
+      "eps": 72,
+      "epsTip": "EPS Rating 72 — last qtr +88% · prior qtr +41% · 3-yr median -24%/yr (incl. −20 for 2 down yr) · accelerating",
+      "epsAccel": true,
+      "earningsDays": 46,
+      "earningsDisplay": "~2/1/2027",
+      "adr": 6.2,
+      "off52": -19.3,
+      "sma20Pct": 5.5,
+      "ext20Adr": 0.9,
+      "isFresh": true,
+      "emaStack": true,
+      "ppCount": 1,
+      "avgDollarVol": 1314354361,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB4%",
+        "SB$"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 58.6,
+      "alphaPts": 6,
+      "guiraoResistance": 1513.49,
+      "pivotGapPct": -8.64,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": false,
+      "peadDoubleBeat": true,
+      "lastEpsSurprisePct": 5.13,
+      "lastRevenueSurprisePct": 3.51,
+      "positiveSurpriseStreak": 19,
+      "instNetChangePct": 4.303,
+      "udv20": 0.83,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": true,
       "isNew": false,
       "isNewMover": false
     }
