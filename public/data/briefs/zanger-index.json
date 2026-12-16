@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-16-1639.json",
+  "latest": "zanger-2026-12-16-1656.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-16-1656",
+      "file": "zanger-2026-12-16-1656.json",
+      "date": "2026-12-16",
+      "et": "2026-12-16 16:56 ET",
+      "phase": "close",
+      "label": "2026-12-16 16:56 ET · CLOSING BELL WRAP",
+      "subject": "🏁 EOD Best Setups: EXTR, ANET, SONO · 63 BO | SPY +1.1% QQQ +2.0% — 16:56 ET",
+      "breakoutCount": 63,
+      "moverCount": 66,
+      "decision": "NO",
+      "score": 46
+    },
     {
       "id": "zanger-2026-12-16-1639",
       "file": "zanger-2026-12-16-1639.json",
@@ -195,19 +208,6 @@
       "moverCount": 17,
       "decision": "NO",
       "score": 17
-    },
-    {
-      "id": "zanger-2026-12-15-1136",
-      "file": "zanger-2026-12-15-1136.json",
-      "date": "2026-12-15",
-      "et": "2026-12-15 11:36 ET",
-      "phase": "midday",
-      "label": "2026-12-15 11:36 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: FIGS, CVLT, RPD · 16 BO (14 NEW) | SPY -0.3% QQQ +0.3% — 11:36 ET",
-      "breakoutCount": 16,
-      "moverCount": 21,
-      "decision": "NO",
-      "score": 27
     }
   ]
 }

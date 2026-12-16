@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-16-1639",
-  "generatedAt": "2026-12-16T21:39:14.169Z",
+  "id": "zanger-2026-12-16-1656",
+  "generatedAt": "2026-12-16T21:56:50.887Z",
   "stamp": {
     "date": "2026-12-16",
-    "hhmm": "1639",
-    "pretty": "2026-12-16 16:39 ET",
+    "hhmm": "1656",
+    "pretty": "2026-12-16 16:56 ET",
     "hours": 16,
-    "minutes": 39,
+    "minutes": 56,
     "day": 3
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#a78bfa"
   },
   "pipelineDate": "2026-12-16",
-  "subject": "🏁 EOD Best Setups: EXTR, ANET, SONO · 63 BO (48 NEW) | SPY +1.1% QQQ +2.0% — 16:39 ET",
+  "subject": "🏁 EOD Best Setups: EXTR, ANET, SONO · 63 BO | SPY +1.1% QQQ +2.0% — 16:56 ET",
   "breakoutCount": 63,
   "moverCount": 66,
   "market": {
@@ -67,27 +67,27 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 697.1267,
-        "change": 1.03,
-        "changePct": 0.15
+        "price": 696.935,
+        "change": 0.83,
+        "changePct": 0.12
       },
       {
         "name": "Nasdaq 100",
-        "price": 640.06,
-        "change": 1.22,
-        "changePct": 0.19
+        "price": 639.9833,
+        "change": 1.14,
+        "changePct": 0.18
       },
       {
         "name": "Russell 2000",
-        "price": 258.7984,
-        "change": 0.34,
-        "changePct": 0.13
+        "price": 258.62,
+        "change": 0.16,
+        "changePct": 0.06
       },
       {
         "name": "Dow",
-        "price": 479.959,
-        "change": 0.53,
-        "changePct": 0.11
+        "price": 479.88,
+        "change": 0.45,
+        "changePct": 0.09
       },
       {
         "name": "Crude Oil",
@@ -97,15 +97,15 @@
       },
       {
         "name": "Gold",
-        "price": 3678.5,
-        "change": -59.6,
-        "changePct": -1.59439
+        "price": 3679.5,
+        "change": -58.6,
+        "changePct": -1.56764
       },
       {
         "name": "BTC/USD",
-        "price": 43988.08,
-        "change": -250.807,
-        "changePct": -0.56694
+        "price": 43973.3,
+        "change": -265.587,
+        "changePct": -0.60035
       }
     ],
     "vix": {
@@ -179,7 +179,7 @@
   },
   "delta": {
     "hasPriorState": true,
-    "newBreakoutCount": 48,
+    "newBreakoutCount": 0,
     "fadedCount": 12,
     "fadedBreakouts": [
       {
@@ -359,20 +359,20 @@
       "headline": "Xenon seizure therapy scores late-stage trial win in depression [12/16/2026 7:32 AM]"
     },
     {
-      "ticker": "SMJF",
-      "company": "SMJ International Holdings Inc. Class A Ordinary Shares",
-      "chg": 25.61,
-      "volume": 619351,
-      "category": "DOG",
-      "headline": "12 Consumer Discretionary Stocks Moving In Wednesday's After-Market Session - Benzinga [12/16/2026 9:05 PM]"
-    },
-    {
       "ticker": "NXL",
       "company": "Nexalin Technology, Inc. Common Stock",
       "chg": 24.84,
       "volume": 9066828,
       "category": "DOG",
       "headline": "Nexalin Technology, Inc. (NXL) Stock Price, News, Quote & History - Yahoo! Finance Canada [12/15/2026 1:31 PM] 12 Health Care Stocks Moving In Wednesday's Pre-Market Session - Benzinga [12/16/2026 12:05 PM]"
+    },
+    {
+      "ticker": "YMAT",
+      "company": "J-Star Holding Co., Ltd. Class A Ordinary Shares",
+      "chg": 22.53,
+      "volume": 3675781,
+      "category": "DOG",
+      "headline": "J-Star Holding Co., Ltd. (YMAT) Stock Price, News, Quote & History - Yahoo! Finance Canada [12/15/2026 4:23 AM]"
     }
   ],
   "themeFlow": {
@@ -2437,7 +2437,6 @@
           }
         ],
         "driverTags": [
-          "contract / product catalysts",
           "capital return / buybacks"
         ],
         "catalysts": [
@@ -2447,23 +2446,9 @@
             "source": "",
             "date": "Dec-10-26 07:00AM",
             "url": "/news/432161/tecnoglass-announces-fourth-quarter-2026-dividend"
-          },
-          {
-            "ticker": "TPC",
-            "title": "Tutor Perini, IBD's Stock Of The Day, Rebounds From Slump And Nears Breakout",
-            "source": "",
-            "date": "Dec-15-26 12:44PM",
-            "url": "https://www.investors.com/research/ibd-stock-of-the-day/tutor-perini-stock-of-the-day-ibd-ai-sp-500-buy-point?mod=IBD_FV"
-          },
-          {
-            "ticker": "TPC",
-            "title": "Lunda Construction Awarded $48.5 Million Bridge and Highway Construction Package for the I-494: Airport to Highway 169 Project 2",
-            "source": "",
-            "date": "Dec-07-26 11:51AM",
-            "url": "/news/430787/lunda-construction-awarded-485-million-bridge-and-highway-construction-package-for-the-i-494-airport-to-highway-169-project-2"
           }
         ],
-        "why": "Concentrated in Construction Materials (1) & E&C / Heavy Civil (1) · avg +3.4%, 2 w/ multi-day PP accumulation · News drivers: contract / product catalysts, capital return / buybacks.",
+        "why": "Concentrated in Construction Materials (1) & E&C / Heavy Civil (1) · avg +3.4%, 2 w/ multi-day PP accumulation · News drivers: capital return / buybacks.",
         "aiWhy": null,
         "topTickers": [
           {
@@ -3834,6 +3819,26 @@
     "fourOfFiveCount": 3
   },
   "headlines": {
+    "ORKA": [
+      {
+        "title": "Oruka Therapeutics Announces Pricing of Upsized $800 Million Underwritten Public Offering",
+        "source": "",
+        "date": "Dec-15-26 10:40PM",
+        "url": "/news/433992/oruka-therapeutics-announces-pricing-of-upsized-800-million-underwritten-public-offering"
+      },
+      {
+        "title": "Oruka Therapeutics Announces Proposed $500 Million Public Offering of its Common Stock",
+        "source": "",
+        "date": "Dec-14-26 04:50PM",
+        "url": "/news/433409/oruka-therapeutics-announces-proposed-500-million-public-offering-of-its-common-stock"
+      },
+      {
+        "title": "Oruka hits home run as psoriasis drug shows potential for once-yearly dosing",
+        "source": "",
+        "date": "03:05PM",
+        "url": "https://finance.yahoo.com/healthcare/articles/oruka-hits-home-run-psoriasis-200500536.html"
+      }
+    ],
     "CRTO": [
       {
         "title": "AppLovin's $1.5B Criteo deal could boost growth, Wedbush says",
@@ -3854,136 +3859,24 @@
         "url": "/news/434368/are-crto-lite-atlc-sybx-obtaining-fair-deals-for-their-shareholders"
       }
     ],
-    "WDC": [
+    "GH": [
       {
-        "title": "Nvidia leads semiconductor stocks higher after China says Trump vowed to 'cooperate' in chip sector",
+        "title": "Guardant Health Announces Partnership with Pheast Therapeutics to Guide Early Clinical Development with Insights from Guardant Infinity Platform",
         "source": "",
-        "date": "Today 04:05PM",
-        "url": "https://finance.yahoo.com/markets/article/semiconductor-stocks-rise-after-china-says-trump-vows-to-cooperate-in-chip-sector-134537489.html"
+        "date": "Dec-15-26 04:30PM",
+        "url": "/news/433937/guardant-health-announces-partnership-with-pheast-therapeutics-to-guide-early-clinical-development-with-insights-from-guardant-infinity-platform"
       },
       {
-        "title": "These hardware stocks look like the safest bets in an 'AI doomsday' scenario, analyst says",
+        "title": "Hilton Upgraded, Stanley Black & Decker Downgraded: Updated Rankings on Top Blue-Chip Stocks",
         "source": "",
-        "date": "03:52PM",
-        "url": "https://www.marketwatch.com/story/these-hardware-stocks-look-like-the-safest-bets-in-an-ai-doomsday-scenario-analyst-says-2f9760a1?mod=mw_FV"
+        "date": "Dec-07-26 10:35AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/hilton-upgraded-stanley-black-decker-153550503.html"
       },
       {
-        "title": "Micron stock surges on expanded deal with Apple ahead of highly anticipated earnings",
+        "title": "Guardant Health Highlights Depth of Breast Cancer Research with 29 Abstracts at the 2026 San Antonio Breast Cancer Symposium",
         "source": "",
-        "date": "01:06PM",
-        "url": "https://finance.yahoo.com/markets/stocks/article/micron-stock-surges-on-expanded-deal-with-apple-ahead-of-highly-anticipated-earnings-180652688.html"
-      }
-    ],
-    "SONO": [
-      {
-        "title": "Sonos Announces Participation in Upcoming Conferences",
-        "source": "",
-        "date": "Dec-03-26 04:05PM",
-        "url": "https://www.businesswire.com/news/home/20261203992292/en/"
-      }
-    ],
-    "EXTR": [
-      {
-        "title": "Exclusive: Extreme Networks CEO on building a bigger business in the AI era",
-        "source": "",
-        "date": "Dec-15-26 02:00PM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-extreme-networks-ceo-building-190050066.html"
-      }
-    ],
-    "DFTX": [
-      {
-        "title": "Definium Therapeutics to Present at the 45th Annual J.P. Morgan Healthcare Conference",
-        "source": "",
-        "date": "Dec-15-26 07:00AM",
-        "url": "https://www.businesswire.com/news/home/20261214174582/en/"
-      }
-    ],
-    "TPC": [
-      {
-        "title": "Tutor Perini, IBD's Stock Of The Day, Rebounds From Slump And Nears Breakout",
-        "source": "",
-        "date": "Dec-15-26 12:44PM",
-        "url": "https://www.investors.com/research/ibd-stock-of-the-day/tutor-perini-stock-of-the-day-ibd-ai-sp-500-buy-point?mod=IBD_FV"
-      },
-      {
-        "title": "Lunda Construction Awarded $48.5 Million Bridge and Highway Construction Package for the I-494: Airport to Highway 169 Project 2",
-        "source": "",
-        "date": "Dec-07-26 11:51AM",
-        "url": "/news/430787/lunda-construction-awarded-485-million-bridge-and-highway-construction-package-for-the-i-494-airport-to-highway-169-project-2"
-      },
-      {
-        "title": "Quanta Services, Tutor Perini Lead Infrastructure Stock Comeback After AI Sell-Off",
-        "source": "",
-        "date": "Dec-04-26 03:45PM",
-        "url": "https://www.investors.com/news/quanta-services-tutor-perini-sky-harbour-api-group-ai-data-centers?mod=IBD_FV"
-      }
-    ],
-    "ANET": [
-      {
-        "title": "Arista Networks Inc. stock outperforms competitors on strong trading day",
-        "source": "",
-        "date": "Today 04:30PM",
-        "url": "https://www.marketwatch.com/data-news/arista-networks-inc-stock-outperforms-competitors-on-strong-trading-day-daa3645e-19cb0107b5a3?mod=mw_FV"
-      },
-      {
-        "title": "5 stocks poised to gain from data center post-quantum cryptography upgrades",
-        "source": "",
-        "date": "07:26AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/5-stocks-poised-gain-data-122619343.html"
-      },
-      {
-        "title": "Top Analyst Reports for Arista, Alibaba & Qualcomm",
-        "source": "",
-        "date": "Dec-11-26 04:55PM",
-        "url": "/news/432901/top-analyst-reports-for-arista-alibaba-qualcomm"
-      }
-    ],
-    "RVTY": [
-      {
-        "title": "Revvity to Present at J.P. Morgan Healthcare Conference",
-        "source": "",
-        "date": "Dec-15-26 08:00AM",
-        "url": "/news/433623/revvity-to-present-at-jp-morgan-healthcare-conference"
-      }
-    ],
-    "TMO": [
-      {
-        "title": "Goldman Sachs top tools sector picks heading into 2027",
-        "source": "",
-        "date": "Dec-11-26 02:43PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/goldman-sachs-top-tools-sector-194324138.html"
-      },
-      {
-        "title": "Magazine: Pharmas AI moment",
-        "source": "",
-        "date": "08:21AM",
-        "url": "https://finance.yahoo.com/healthcare/articles/magazine-pharma-ai-moment-132121954.html"
-      },
-      {
-        "title": "Quantum BioPharma (QNTM) Takes Different Route Into Progressive MS, Targeting Pathway Involved in Myelin Damage",
-        "source": "",
-        "date": "Dec-08-26 03:00PM",
-        "url": "https://finance.yahoo.com/healthcare/articles/quantum-biopharma-qntm-takes-different-200000802.html"
-      }
-    ],
-    "OKTA": [
-      {
-        "title": "Has Oracle Stock Finally Hit Bottom? What the Charts Tell Us.",
-        "source": "",
-        "date": "Today 01:36PM",
-        "url": "https://www.barrons.com/articles/oracle-stock-price-technical-analysis-53a456fc?mod=bar_FV"
-      },
-      {
-        "title": "Agentic AI Adoption: AvePoint CRO Taylor Davenport and Chief Strategy & Customer Officer Ali Rohani, Live at NYSE",
-        "source": "",
-        "date": "Dec-15-26 12:34PM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/agentic-ai-adoption-avepoint-cro-173403846.html"
-      },
-      {
-        "title": "Meta and Microsoft Outages Put Cybersecurity Back in the Spotlight",
-        "source": "",
-        "date": "Dec-14-26 10:53AM",
-        "url": "https://www.barrons.com/articles/meta-microsoft-outages-cybersecurity-stocks-c4ba7e66?mod=bar_FV"
+        "date": "08:00AM",
+        "url": "https://www.businesswire.com/news/home/20261206997798/en/"
       }
     ],
     "TGLS": [
@@ -4014,12 +3907,96 @@
         "url": "https://finance.yahoo.com/technology/ai/articles/palo-alto-networks-ceo-says-232246680.html"
       }
     ],
+    "KOD": [
+      {
+        "title": "KOD Stock Drops Overnight: Kodiak Sciences Seeks Fresh Capital Through 3M Share Sale After Phase 3 Success",
+        "source": "",
+        "date": "Dec-15-26 10:14PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/kod-stock-drops-overnight-kodiak-031456030.html"
+      },
+      {
+        "title": "Kodiak Sciences Announces Proposed Public Offering of Common Stock",
+        "source": "",
+        "date": "05:50PM",
+        "url": "/news/433961/kodiak-sciences-announces-proposed-public-offering-of-common-stock"
+      },
+      {
+        "title": "Kodiak Sciences shares rise as Keyzelody meets goals in Phase 3 eye disease trial",
+        "source": "",
+        "date": "11:25AM",
+        "url": "https://finance.yahoo.com/healthcare/articles/kodiak-sciences-shares-rise-keyzelody-162500510.html"
+      }
+    ],
+    "CDNA": [
+      {
+        "title": "CareDx shares jump following bullish TD Cowen coverage initiation",
+        "source": "",
+        "date": "Today 01:45PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/caredx-shares-jump-following-bullish-184534347.html"
+      },
+      {
+        "title": "CareDx Announces New AlloHeme Data at ASH 2026",
+        "source": "",
+        "date": "Dec-15-26 07:05AM",
+        "url": "/news/433552/caredx-announces-new-alloheme-data-at-ash-2026"
+      },
+      {
+        "title": "Medical Testing Stock CareDx Builds Base Amid Surging Earnings",
+        "source": "",
+        "date": "Dec-14-26 12:11PM",
+        "url": "https://www.investors.com/research/caredx-cdna-stock-medical-testing-organ-transplant-base-earnings-growth?mod=IBD_FV"
+      }
+    ],
     "AVPT": [
       {
         "title": "Agentic AI Adoption: AvePoint CRO Taylor Davenport and Chief Strategy & Customer Officer Ali Rohani, Live at NYSE",
         "source": "",
         "date": "Dec-15-26 12:34PM",
         "url": "/news/433832/agentic-ai-adoption-avepoint-cro-taylor-davenport-and-chief-strategy-customer-officer-ali-rohani-live-at-nyse"
+      }
+    ],
+    "EXTR": [
+      {
+        "title": "Exclusive: Extreme Networks CEO on building a bigger business in the AI era",
+        "source": "",
+        "date": "Dec-15-26 02:00PM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-extreme-networks-ceo-building-190050066.html"
+      }
+    ],
+    "RVTY": [
+      {
+        "title": "Revvity to Present at J.P. Morgan Healthcare Conference",
+        "source": "",
+        "date": "Dec-15-26 08:00AM",
+        "url": "/news/433623/revvity-to-present-at-jp-morgan-healthcare-conference"
+      }
+    ],
+    "SONO": [
+      {
+        "title": "Sonos Announces Participation in Upcoming Conferences",
+        "source": "",
+        "date": "Dec-03-26 04:05PM",
+        "url": "https://www.businesswire.com/news/home/20261203992292/en/"
+      }
+    ],
+    "OKTA": [
+      {
+        "title": "Has Oracle Stock Finally Hit Bottom? What the Charts Tell Us.",
+        "source": "",
+        "date": "Today 01:36PM",
+        "url": "https://www.barrons.com/articles/oracle-stock-price-technical-analysis-53a456fc?mod=bar_FV"
+      },
+      {
+        "title": "Agentic AI Adoption: AvePoint CRO Taylor Davenport and Chief Strategy & Customer Officer Ali Rohani, Live at NYSE",
+        "source": "",
+        "date": "Dec-15-26 12:34PM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/agentic-ai-adoption-avepoint-cro-173403846.html"
+      },
+      {
+        "title": "Meta and Microsoft Outages Put Cybersecurity Back in the Spotlight",
+        "source": "",
+        "date": "Dec-14-26 10:53AM",
+        "url": "https://www.barrons.com/articles/meta-microsoft-outages-cybersecurity-stocks-c4ba7e66?mod=bar_FV"
       }
     ],
     "DLTR": [
@@ -4040,6 +4017,46 @@
         "source": "",
         "date": "Dec-07-26 03:34PM",
         "url": "https://www.barrons.com/articles/squishies-pokemon-christmas-walmart-amazon-d0ebfe09?mod=bar_FV"
+      }
+    ],
+    "ALKS": [
+      {
+        "title": "Mizuhos top biotech picks for 2027: Six stocks to watch",
+        "source": "",
+        "date": "Today 03:04PM",
+        "url": "https://finance.yahoo.com/healthcare/articles/mizuho-top-biotech-picks-2027-200449642.html"
+      },
+      {
+        "title": "Alkermes pops on new data for sleep drug",
+        "source": "",
+        "date": "12:14PM",
+        "url": "https://finance.yahoo.com/healthcare/articles/alkermes-pops-data-sleep-drug-171400242.html"
+      },
+      {
+        "title": "Alkermes Rises And Shines On A First In Sleep-Wake Disorders",
+        "source": "",
+        "date": "09:32AM",
+        "url": "https://www.investors.com/news/technology/alkermes-stock-idiopathic-hypersomnia-treatment?mod=IBD_FV"
+      }
+    ],
+    "ANET": [
+      {
+        "title": "Arista Networks Inc. stock outperforms competitors on strong trading day",
+        "source": "",
+        "date": "Today 04:30PM",
+        "url": "https://www.marketwatch.com/data-news/arista-networks-inc-stock-outperforms-competitors-on-strong-trading-day-daa3645e-19cb0107b5a3?mod=mw_FV"
+      },
+      {
+        "title": "5 stocks poised to gain from data center post-quantum cryptography upgrades",
+        "source": "",
+        "date": "07:26AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/5-stocks-poised-gain-data-122619343.html"
+      },
+      {
+        "title": "Top Analyst Reports for Arista, Alibaba & Qualcomm",
+        "source": "",
+        "date": "Dec-11-26 04:55PM",
+        "url": "/news/432901/top-analyst-reports-for-arista-alibaba-qualcomm"
       }
     ]
   },
@@ -4267,6 +4284,223 @@
   ],
   "zangerMovers": [
     {
+      "ticker": "ALKS",
+      "company": "Alkermes plc",
+      "theme": "Healthcare",
+      "themeId": "health",
+      "layer": "Biotech",
+      "layerStatus": "lead",
+      "layerRank": 88,
+      "layerFlags": [
+        [
+          "exiting",
+          "5 leaders cracked this week (were RS 90+, now below the 50-day or under RS 80): ABCL, ABSI, IOVA, PRME, SLS"
+        ]
+      ],
+      "tier": "lead",
+      "price": 67.91,
+      "chg": 27.1961,
+      "volume": 11709999,
+      "is9M": true,
+      "dollarMove": 14.52,
+      "fromOpen": 11.327868852459,
+      "zvr": 5.9,
+      "cr": 87,
+      "rs": 98,
+      "eps": 20,
+      "epsTip": "EPS Rating 20 — last qtr -100% · prior qtr -100% · 3-yr median -6%/yr (incl. −10 for 1 down yr)",
+      "epsAccel": false,
+      "earningsDays": 38,
+      "earningsDisplay": "~1/24/2027",
+      "adr": 4.6,
+      "off52": -1.6,
+      "sma20Pct": 31.9,
+      "ext20Adr": 6.91,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 4,
+      "avgDollarVol": 135886829,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 99.8,
+      "alphaPts": 4,
+      "guiraoResistance": 69.01,
+      "pivotGapPct": -1.59,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": true,
+      "peadDoubleBeat": true,
+      "lastEpsSurprisePct": 210.09,
+      "lastRevenueSurprisePct": 3.59,
+      "positiveSurpriseStreak": 3,
+      "instNetChangePct": null,
+      "udv20": 3.1,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [
+        "Alkermes plc (ALKS) Stock Price, News, Quote & History - Yahoo! Finance Canada [12/12/2026 3:45 PM]"
+      ],
+      "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "KOD",
+      "company": "Kodiak Sciences Inc.",
+      "theme": "Healthcare",
+      "themeId": "health",
+      "layer": "Biotech",
+      "layerStatus": "lead",
+      "layerRank": 88,
+      "layerFlags": [
+        [
+          "exiting",
+          "5 leaders cracked this week (were RS 90+, now below the 50-day or under RS 80): ABCL, ABSI, IOVA, PRME, SLS"
+        ]
+      ],
+      "tier": "lead",
+      "price": 132.735,
+      "chg": 7.83573,
+      "volume": 2635646,
+      "is9M": false,
+      "dollarMove": 9.65,
+      "fromOpen": 11.354865771812083,
+      "zvr": 2.58,
+      "cr": 73,
+      "rs": 99,
+      "eps": 12,
+      "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
+      "epsAccel": false,
+      "earningsDays": 54,
+      "earningsDisplay": "~2/9/2027",
+      "adr": 6.3,
+      "off52": -4.2,
+      "sma20Pct": 16,
+      "ext20Adr": 2.52,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 2,
+      "avgDollarVol": 135351861,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 83.8,
+      "alphaPts": 3,
+      "guiraoResistance": 138.55,
+      "pivotGapPct": -4.2,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": false,
+      "peadDoubleBeat": false,
+      "lastEpsSurprisePct": 0.94,
+      "lastRevenueSurprisePct": null,
+      "positiveSurpriseStreak": 1,
+      "instNetChangePct": 19.53,
+      "udv20": 4.89,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": true,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "ORKA",
+      "company": "Oruka Therapeutics, Inc.",
+      "theme": "Healthcare",
+      "themeId": "health",
+      "layer": "Biotech",
+      "layerStatus": "lead",
+      "layerRank": 88,
+      "layerFlags": [
+        [
+          "exiting",
+          "5 leaders cracked this week (were RS 90+, now below the 50-day or under RS 80): ABCL, ABSI, IOVA, PRME, SLS"
+        ]
+      ],
+      "tier": "lead",
+      "price": 121.95,
+      "chg": 15.82297,
+      "volume": 6150532,
+      "is9M": false,
+      "dollarMove": 16.66,
+      "fromOpen": 14.539306846999157,
+      "zvr": 3.31,
+      "cr": 90,
+      "rs": 98,
+      "eps": 12,
+      "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
+      "epsAccel": false,
+      "earningsDays": 51,
+      "earningsDisplay": "~2/6/2027",
+      "adr": 6.4,
+      "off52": -1.5,
+      "sma20Pct": 18.8,
+      "ext20Adr": 2.96,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 4,
+      "avgDollarVol": 155009743,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 91.3,
+      "alphaPts": 2,
+      "guiraoResistance": 123.79,
+      "pivotGapPct": -1.49,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": true,
+      "peadDoubleBeat": false,
+      "lastEpsSurprisePct": -5.07,
+      "lastRevenueSurprisePct": null,
+      "positiveSurpriseStreak": 0,
+      "instNetChangePct": 11.286,
+      "udv20": 1.68,
+      "insiderClusterBuy": false,
+      "shortFloat": 11.83,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": true,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
       "ticker": "CRTO",
       "company": "Criteo S.A.",
       "theme": "Internet",
@@ -4329,8 +4563,83 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": true,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "CDNA",
+      "company": "CareDx, Inc",
+      "theme": "Healthcare",
+      "themeId": "health",
+      "layer": "Diagnostics",
+      "layerStatus": "lead",
+      "layerRank": 98,
+      "layerFlags": [
+        [
+          "exiting",
+          "2 leaders cracked this week (were RS 90+, now below the 50-day or under RS 80): GRAL, TWST"
+        ],
+        [
+          "distrib",
+          "Distribution: 6 heavy-volume down days vs 3 accumulation days across members over 10 sessions"
+        ]
+      ],
+      "tier": "lead",
+      "price": 87.45,
+      "chg": 7.03794,
+      "volume": 1821221,
+      "is9M": false,
+      "dollarMove": 5.75,
+      "fromOpen": 4.181558255897078,
+      "zvr": 1.31,
+      "cr": 81,
+      "rs": 99,
+      "eps": 82,
+      "epsTip": "EPS Rating 82 — last qtr +200% · prior qtr +126% · 3-yr median -120%/yr (incl. −20 for 2 down yr) · accelerating",
+      "epsAccel": true,
+      "earningsDays": 40,
+      "earningsDisplay": "~1/26/2027",
+      "adr": 5.7,
+      "off52": -3.8,
+      "sma20Pct": 9.1,
+      "ext20Adr": 1.59,
+      "isFresh": true,
+      "emaStack": true,
+      "ppCount": 4,
+      "avgDollarVol": 110333949,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 79.5,
+      "alphaPts": 2,
+      "guiraoResistance": 89.85,
+      "pivotGapPct": -2.67,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": true,
+      "peadDoubleBeat": true,
+      "lastEpsSurprisePct": 174.73,
+      "lastRevenueSurprisePct": 14.27,
+      "positiveSurpriseStreak": 5,
+      "instNetChangePct": null,
+      "udv20": 1.43,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": true,
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "RVTY",
@@ -4404,8 +4713,83 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "GH",
+      "company": "Guardant Health, Inc.",
+      "theme": "Healthcare",
+      "themeId": "health",
+      "layer": "Diagnostics",
+      "layerStatus": "lead",
+      "layerRank": 98,
+      "layerFlags": [
+        [
+          "exiting",
+          "2 leaders cracked this week (were RS 90+, now below the 50-day or under RS 80): GRAL, TWST"
+        ],
+        [
+          "distrib",
+          "Distribution: 6 heavy-volume down days vs 3 accumulation days across members over 10 sessions"
+        ]
+      ],
+      "tier": "lead",
+      "price": 175.28,
+      "chg": 4.83254,
+      "volume": 2778257,
+      "is9M": false,
+      "dollarMove": 8.08,
+      "fromOpen": 4.2774704027604304,
+      "zvr": 1.42,
+      "cr": 74,
+      "rs": 93,
+      "eps": 16,
+      "epsTip": "EPS Rating 16 — last qtr -100% · prior qtr -100% · 3-yr median -100%/yr",
+      "epsAccel": false,
+      "earningsDays": 40,
+      "earningsDisplay": "~1/26/2027",
+      "adr": 5.2,
+      "off52": -8.3,
+      "sma20Pct": 9.3,
+      "ext20Adr": 1.81,
+      "isFresh": true,
+      "emaStack": true,
+      "ppCount": 1,
+      "avgDollarVol": 354966035,
+      "rsl": true,
+      "rslTip": "RS line at a new 52-week high on a +4.8% close while price is -6.4% off its high — RS leading price",
+      "breakoutTypes": [
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 70.6,
+      "alphaPts": 2,
+      "guiraoResistance": 178.43,
+      "pivotGapPct": -1.77,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": true,
+      "peadDoubleBeat": true,
+      "lastEpsSurprisePct": 61.34,
+      "lastRevenueSurprisePct": 2.92,
+      "positiveSurpriseStreak": 1,
+      "instNetChangePct": null,
+      "udv20": 2.13,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": true,
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "A",
@@ -4470,8 +4854,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "SONO",
@@ -4536,8 +4920,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "ENOV",
@@ -4602,8 +4986,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "DFTX",
@@ -4668,8 +5052,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": true,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "WDC",
@@ -4738,8 +5122,78 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "PVLA",
+      "company": "Palvella Therapeutics, Inc.",
+      "theme": "Healthcare",
+      "themeId": "health",
+      "layer": "Biotech",
+      "layerStatus": "lead",
+      "layerRank": 88,
+      "layerFlags": [
+        [
+          "exiting",
+          "5 leaders cracked this week (were RS 90+, now below the 50-day or under RS 80): ABCL, ABSI, IOVA, PRME, SLS"
+        ]
+      ],
+      "tier": "lead",
+      "price": 181.2,
+      "chg": 3.54286,
+      "volume": 337125,
+      "is9M": false,
+      "dollarMove": 6.2,
+      "fromOpen": 2.56990829842636,
+      "zvr": 1.64,
+      "cr": 95,
+      "rs": 96,
+      "eps": 12,
+      "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
+      "epsAccel": false,
+      "earningsDays": 45,
+      "earningsDisplay": "~1/31/2027",
+      "adr": 4.9,
+      "off52": -0.2,
+      "sma20Pct": 13.4,
+      "ext20Adr": 2.75,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 3,
+      "avgDollarVol": 43219551,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB$",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 80,
+      "alphaPts": 8,
+      "guiraoResistance": 181.58,
+      "pivotGapPct": -0.21,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": true,
+      "overheadResistance": false,
+      "peadDoubleBeat": false,
+      "lastEpsSurprisePct": 4.49,
+      "lastRevenueSurprisePct": -42.11,
+      "positiveSurpriseStreak": 1,
+      "instNetChangePct": 14.975,
+      "udv20": 1.83,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "TMO",
@@ -4812,8 +5266,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "IQV",
@@ -4877,8 +5331,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "RDWR",
@@ -4942,8 +5396,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "RELY",
@@ -5007,8 +5461,138 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "HAE",
+      "company": "Haemonetics Corporation",
+      "theme": "Healthcare",
+      "themeId": "health",
+      "layer": "Devices",
+      "layerStatus": "weak",
+      "layerRank": 83,
+      "layerFlags": [],
+      "tier": "lead",
+      "price": 131.07,
+      "chg": 2.70334,
+      "volume": 894298,
+      "is9M": false,
+      "dollarMove": 3.45,
+      "fromOpen": 3.245372193777074,
+      "zvr": 1.84,
+      "cr": 83,
+      "rs": 95,
+      "eps": 30,
+      "epsTip": "EPS Rating 30 — last qtr +3% · prior qtr -100% · 3-yr median -8%/yr (incl. −10 for 1 down yr)",
+      "epsAccel": false,
+      "earningsDays": 47,
+      "earningsDisplay": "~2/2/2027",
+      "adr": 2.7,
+      "off52": -0.7,
+      "sma20Pct": 5.7,
+      "ext20Adr": 2.11,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 2,
+      "avgDollarVol": 86177738,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB$",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 63,
+      "alphaPts": 4,
+      "guiraoResistance": 132,
+      "pivotGapPct": -0.7,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": true,
+      "peadDoubleBeat": true,
+      "lastEpsSurprisePct": 4.65,
+      "lastRevenueSurprisePct": 3.65,
+      "positiveSurpriseStreak": 9,
+      "instNetChangePct": null,
+      "udv20": 1.68,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "CPAY",
+      "company": "Corpay, Inc.",
+      "theme": "Fintech",
+      "themeId": "fintech",
+      "layer": "Payments",
+      "layerStatus": "weak",
+      "layerRank": 67,
+      "layerFlags": [],
+      "tier": null,
+      "price": 450.02,
+      "chg": 3.99556,
+      "volume": 917950,
+      "is9M": false,
+      "dollarMove": 17.29,
+      "fromOpen": 4.7898474793340196,
+      "zvr": 1.52,
+      "cr": 95,
+      "rs": 87,
+      "eps": 58,
+      "epsTip": "EPS Rating 58 — last qtr -7% · prior qtr +49% · 3-yr median +6%/yr",
+      "epsAccel": false,
+      "earningsDays": 48,
+      "earningsDisplay": "~2/3/2027",
+      "adr": 3,
+      "off52": -6.2,
+      "sma20Pct": 0,
+      "ext20Adr": -0.01,
+      "isFresh": true,
+      "emaStack": false,
+      "ppCount": 2,
+      "avgDollarVol": 238358937,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB$",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 62.8,
+      "alphaPts": 6,
+      "guiraoResistance": 479.53,
+      "pivotGapPct": -6.15,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": false,
+      "peadDoubleBeat": true,
+      "lastEpsSurprisePct": 4.72,
+      "lastRevenueSurprisePct": 1.67,
+      "positiveSurpriseStreak": 6,
+      "instNetChangePct": null,
+      "udv20": 0.81,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "HRB",
@@ -5077,8 +5661,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "AVPT",
@@ -5142,7 +5726,7 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
+      "isNew": false,
       "isNewMover": false
     },
     {
@@ -5212,8 +5796,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "TXG",
@@ -5282,8 +5866,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": true,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "FRVO",
@@ -5347,8 +5931,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "MPWR",
@@ -5412,561 +5996,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": true,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "ENTG",
-      "company": "Entegris, Inc.",
-      "theme": "Semiconductors",
-      "themeId": "semis",
-      "layer": "Equipment",
-      "layerStatus": "lag",
-      "layerRank": 36,
-      "layerFlags": [
-        [
-          "unconfirmed",
-          "Rank rising without volume/participation confirmation"
-        ]
-      ],
-      "tier": null,
-      "price": 151.25,
-      "chg": 12.20326,
-      "volume": 3693122,
-      "is9M": false,
-      "dollarMove": 16.45,
-      "fromOpen": 5.7914247744282,
-      "zvr": 1.28,
-      "cr": 85,
-      "rs": 89,
-      "eps": 66,
-      "epsTip": "EPS Rating 66 — last qtr +74% · prior qtr +43% · 3-yr median -38%/yr (incl. −20 for 2 down yr) · accelerating",
-      "epsAccel": true,
-      "earningsDays": 45,
-      "earningsDisplay": "~1/31/2027",
-      "adr": 7.4,
-      "off52": -19.1,
-      "sma20Pct": 5.5,
-      "ext20Adr": 0.74,
-      "isFresh": true,
-      "emaStack": false,
-      "ppCount": 0,
-      "avgDollarVol": 500288482,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%",
-        "SB$"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 57.8,
-      "alphaPts": 6,
-      "guiraoResistance": 170.99,
-      "pivotGapPct": -11.54,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": false,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 19.42,
-      "lastRevenueSurprisePct": 8.68,
-      "positiveSurpriseStreak": 4,
-      "instNetChangePct": -3.595,
-      "udv20": 1.18,
-      "insiderClusterBuy": false,
-      "shortFloat": 7.27,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": true,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "PAY",
-      "company": "Paymentus Holdings, Inc.",
-      "theme": "Software",
-      "themeId": "software",
-      "layer": "IT Services",
-      "layerStatus": "weak",
-      "layerRank": 79,
-      "layerFlags": [
-        [
-          "exiting",
-          "2 leaders cracked this week (were RS 90+, now below the 50-day or under RS 80): DXC, MBGL"
-        ],
-        [
-          "distrib",
-          "Distribution: 13 heavy-volume down days vs 5 accumulation days across members over 10 sessions"
-        ]
-      ],
-      "tier": null,
-      "price": 34.91,
-      "chg": 4.11572,
-      "volume": 685186,
-      "is9M": false,
-      "dollarMove": 1.38,
-      "fromOpen": 4.709058188362314,
-      "zvr": 1.23,
-      "cr": 95,
-      "rs": 88,
-      "eps": 90,
-      "epsTip": "EPS Rating 90 — last qtr +67% · prior qtr +55% · 3-yr median +100%/yr · accelerating",
-      "epsAccel": true,
-      "earningsDays": 44,
-      "earningsDisplay": "~1/30/2027",
-      "adr": 4.3,
-      "off52": -23,
-      "sma20Pct": 2.9,
-      "ext20Adr": 0.67,
-      "isFresh": true,
-      "emaStack": true,
-      "ppCount": 1,
-      "avgDollarVol": 22199469,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%",
-        "SB$"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 52.2,
-      "alphaPts": -2,
-      "guiraoResistance": 35.6,
-      "pivotGapPct": -1.94,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": true,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 19.85,
-      "lastRevenueSurprisePct": 3.71,
-      "positiveSurpriseStreak": 17,
-      "instNetChangePct": null,
-      "udv20": 0.64,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "CTRI",
-      "company": "Centuri Holdings, Inc.",
-      "theme": "Utilities",
-      "themeId": "utilities",
-      "layer": "Gas",
-      "layerStatus": "lag",
-      "layerRank": 50,
-      "layerFlags": [],
-      "tier": null,
-      "price": 23.92,
-      "chg": 7.94224,
-      "volume": 5685597,
-      "is9M": false,
-      "dollarMove": 1.76,
-      "fromOpen": 6.64288898796257,
-      "zvr": 1.77,
-      "cr": 87,
-      "rs": 73,
-      "eps": 18,
-      "epsTip": "EPS Rating 18 — last qtr -33% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
-      "epsAccel": false,
-      "earningsDays": 45,
-      "earningsDisplay": "~1/31/2027",
-      "adr": 6.7,
-      "off52": -44.4,
-      "sma20Pct": 10.8,
-      "ext20Adr": 1.61,
-      "isFresh": true,
-      "emaStack": true,
-      "ppCount": 2,
-      "avgDollarVol": 66856734,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%",
-        "SB$"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 52.2,
-      "alphaPts": 5,
-      "guiraoResistance": 24.2,
-      "pivotGapPct": -1.16,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": true,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 85.92,
-      "lastRevenueSurprisePct": 14.73,
-      "positiveSurpriseStreak": 3,
-      "instNetChangePct": 14.831,
-      "udv20": 0.93,
-      "insiderClusterBuy": true,
-      "shortFloat": 9.5,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "EXEL",
-      "company": "Exelixis, Inc.",
-      "theme": "Healthcare",
-      "themeId": "health",
-      "layer": "Oncology",
-      "layerStatus": "lead",
-      "layerRank": 98,
-      "layerFlags": [],
-      "tier": "lead",
-      "price": 67.67,
-      "chg": 1.91265,
-      "volume": 3795991,
-      "is9M": false,
-      "dollarMove": 1.27,
-      "fromOpen": 2.6235972095844717,
-      "zvr": 1.67,
-      "cr": 73,
-      "rs": 91,
-      "eps": 78,
-      "epsTip": "EPS Rating 78 — last qtr +25% · prior qtr +42% · 3-yr median +60%/yr",
-      "epsAccel": false,
-      "earningsDays": 46,
-      "earningsDisplay": "~2/1/2027",
-      "adr": 2.7,
-      "off52": -8.2,
-      "sma20Pct": 0,
-      "ext20Adr": -0.01,
-      "isFresh": true,
-      "emaStack": false,
-      "ppCount": 1,
-      "avgDollarVol": 173761114,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB$"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 72.4,
-      "alphaPts": 2,
-      "guiraoResistance": 73.69,
-      "pivotGapPct": -8.17,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": false,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 5.98,
-      "lastRevenueSurprisePct": 1.88,
-      "positiveSurpriseStreak": 10,
-      "instNetChangePct": null,
-      "udv20": 0.71,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "MU",
-      "company": "Micron Technology, Inc.",
-      "theme": "AI Infra",
-      "themeId": "ai",
-      "layer": "Memory + Storage",
-      "layerStatus": "lead",
-      "layerRank": 96,
-      "layerFlags": [
-        [
-          "spiky",
-          "Only 3 of the last 20 sessions at 80+ — a fresh spike, not established"
-        ]
-      ],
-      "tier": null,
-      "price": 801.79,
-      "chg": 7.87477,
-      "volume": 42042605,
-      "is9M": true,
-      "dollarMove": 58.53,
-      "fromOpen": 1.6596931659693004,
-      "zvr": 1.09,
-      "cr": 73,
-      "rs": 96,
-      "eps": 98,
-      "epsTip": "EPS Rating 98 — last qtr +200% · prior qtr +200% · 3-yr median +90%/yr (incl. −10 for 1 down yr)",
-      "epsAccel": false,
-      "earningsDays": 0,
-      "earningsDisplay": "12/17/2026",
-      "adr": 7.4,
-      "off52": -36.1,
-      "sma20Pct": 14.2,
-      "ext20Adr": 1.91,
-      "isFresh": true,
-      "emaStack": false,
-      "ppCount": 0,
-      "avgDollarVol": 27311057800,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 71.6,
-      "alphaPts": 6,
-      "guiraoResistance": 853.34,
-      "pivotGapPct": -6.04,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": false,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 5.19,
-      "lastRevenueSurprisePct": 5.64,
-      "positiveSurpriseStreak": 14,
-      "instNetChangePct": 0.239,
-      "udv20": 0.86,
-      "insiderClusterBuy": false,
-      "shortFloat": 2.75,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": true,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "JBL",
-      "company": "Jabil Inc.",
-      "theme": "AI Infra",
-      "themeId": "ai",
-      "layer": "Networking + Components",
-      "layerStatus": "lag",
-      "layerRank": 61,
-      "layerFlags": [
-        [
-          "unconfirmed",
-          "Rank rising without volume/participation confirmation"
-        ]
-      ],
-      "tier": null,
-      "price": 287.09,
-      "chg": 20.84947,
-      "volume": 4655419,
-      "is9M": false,
-      "dollarMove": 49.53,
-      "fromOpen": 0.0034833495889508015,
-      "zvr": 3.78,
-      "cr": 76,
-      "rs": 79,
-      "eps": 66,
-      "epsTip": "EPS Rating 66 — last qtr +27% · prior qtr +97% · 3-yr median -33%/yr (incl. −20 for 2 down yr)",
-      "epsAccel": false,
-      "earningsDays": -1,
-      "earningsDisplay": "12/16/2026",
-      "adr": 4.4,
-      "off52": -33.1,
-      "sma20Pct": 18.3,
-      "ext20Adr": 4.18,
-      "isFresh": false,
-      "emaStack": false,
-      "ppCount": 1,
-      "avgDollarVol": 371073212,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 71,
-      "alphaPts": 4,
-      "guiraoResistance": 293.5,
-      "pivotGapPct": -2.18,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": true,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 8.11,
-      "lastRevenueSurprisePct": 9.3,
-      "positiveSurpriseStreak": 19,
-      "instNetChangePct": 1.228,
-      "udv20": 2.16,
-      "insiderClusterBuy": false,
-      "shortFloat": 3.12,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "P",
-      "company": "Everpure, Inc.",
-      "theme": "AI Infra",
-      "themeId": "ai",
-      "layer": "Memory + Storage",
-      "layerStatus": "lead",
-      "layerRank": 96,
-      "layerFlags": [
-        [
-          "spiky",
-          "Only 3 of the last 20 sessions at 80+ — a fresh spike, not established"
-        ]
-      ],
-      "tier": "lead",
-      "price": 121.21,
-      "chg": 11.93093,
-      "volume": 3012046,
-      "is9M": false,
-      "dollarMove": 12.92,
-      "fromOpen": 6.45529597751624,
-      "zvr": 1.2,
-      "cr": 89,
-      "rs": 95,
-      "eps": 86,
-      "epsTip": "EPS Rating 86 — last qtr +77% · prior qtr +57% · 3-yr median +55%/yr (incl. −10 for 1 down yr)",
-      "epsAccel": false,
-      "earningsDays": 61,
-      "earningsDisplay": "~2/16/2027",
-      "adr": 7.1,
-      "off52": -23.1,
-      "sma20Pct": 13.6,
-      "ext20Adr": 1.93,
-      "isFresh": true,
-      "emaStack": false,
-      "ppCount": 0,
-      "avgDollarVol": 416257260,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 70.7,
-      "alphaPts": 4,
-      "guiraoResistance": 122.17,
-      "pivotGapPct": -0.79,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": true,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 10.82,
-      "lastRevenueSurprisePct": 9.37,
-      "positiveSurpriseStreak": 4,
-      "instNetChangePct": null,
-      "udv20": 1.75,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": true,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "WAT",
-      "company": "Waters Corporation",
-      "theme": "Healthcare",
-      "themeId": "health",
-      "layer": "Diagnostics",
-      "layerStatus": "lead",
-      "layerRank": 98,
-      "layerFlags": [
-        [
-          "exiting",
-          "2 leaders cracked this week (were RS 90+, now below the 50-day or under RS 80): GRAL, TWST"
-        ],
-        [
-          "distrib",
-          "Distribution: 6 heavy-volume down days vs 3 accumulation days across members over 10 sessions"
-        ]
-      ],
-      "tier": "emerg",
-      "price": 480.32,
-      "chg": 4.28137,
-      "volume": 883279,
-      "is9M": false,
-      "dollarMove": 19.72,
-      "fromOpen": 2.9338019415811267,
-      "zvr": 1.08,
-      "cr": 98,
-      "rs": 88,
-      "eps": 19,
-      "epsTip": "EPS Rating 19 — last qtr -100% · prior qtr -100% · 3-yr median -21%/yr (incl. −20 for 2 down yr)",
-      "epsAccel": false,
-      "earningsDays": 52,
-      "earningsDisplay": "~2/7/2027",
-      "adr": 2.9,
-      "off52": -2.4,
-      "sma20Pct": 2.8,
-      "ext20Adr": 0.98,
-      "isFresh": true,
-      "emaStack": true,
-      "ppCount": 1,
-      "avgDollarVol": 455291070,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 64.5,
-      "alphaPts": 2,
-      "guiraoResistance": 492.17,
-      "pivotGapPct": -2.41,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": true,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 2.5,
-      "lastRevenueSurprisePct": 0.75,
-      "positiveSurpriseStreak": 14,
-      "instNetChangePct": null,
-      "udv20": 1.12,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     }
   ]
 }
