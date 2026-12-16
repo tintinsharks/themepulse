@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-16-1656",
-  "generatedAt": "2026-12-16T21:56:50.887Z",
+  "id": "zanger-2026-12-16-1710",
+  "generatedAt": "2026-12-16T22:10:12.480Z",
   "stamp": {
     "date": "2026-12-16",
-    "hhmm": "1656",
-    "pretty": "2026-12-16 16:56 ET",
-    "hours": 16,
-    "minutes": 56,
+    "hhmm": "1710",
+    "pretty": "2026-12-16 17:10 ET",
+    "hours": 17,
+    "minutes": 10,
     "day": 3
   },
   "clock": {
@@ -16,15 +16,15 @@
   },
   "mode": "Live Intraday (494 quotes from https://themepulse.vercel.app)",
   "phase": {
-    "id": "close",
-    "label": "CLOSING BELL WRAP",
-    "subtitle": "End-of-day breakout hold check & tomorrow's focus list",
-    "accent": "#a78bfa"
+    "id": "midday",
+    "label": "INTRADAY UPDATE",
+    "subtitle": "Fresh breakouts, volume flow & tape health check",
+    "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-16",
-  "subject": "🏁 EOD Best Setups: EXTR, ANET, SONO · 63 BO | SPY +1.1% QQQ +2.0% — 16:56 ET",
-  "breakoutCount": 63,
-  "moverCount": 66,
+  "subject": "🎯 Best Setups: EXTR, ANET, SONO · 64 BO (1 NEW) | SPY +1.1% QQQ +2.0% — 17:10 ET",
+  "breakoutCount": 64,
+  "moverCount": 67,
   "market": {
     "decision": "NO",
     "score": 46,
@@ -67,45 +67,45 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 696.935,
-        "change": 0.83,
-        "changePct": 0.12
+        "price": 697.0707,
+        "change": 0.97,
+        "changePct": 0.14
       },
       {
         "name": "Nasdaq 100",
-        "price": 639.9833,
-        "change": 1.14,
-        "changePct": 0.18
+        "price": 640.1,
+        "change": 1.26,
+        "changePct": 0.2
       },
       {
         "name": "Russell 2000",
-        "price": 258.62,
-        "change": 0.16,
-        "changePct": 0.06
+        "price": 258.79,
+        "change": 0.33,
+        "changePct": 0.13
       },
       {
         "name": "Dow",
-        "price": 479.88,
-        "change": 0.45,
-        "changePct": 0.09
+        "price": 479.6,
+        "change": 0.17,
+        "changePct": 0.04
       },
       {
         "name": "Crude Oil",
-        "price": 78.29,
-        "change": 2.21,
-        "changePct": 2.90484
+        "price": 78.34,
+        "change": 2.26,
+        "changePct": 2.97056
       },
       {
         "name": "Gold",
-        "price": 3679.5,
-        "change": -58.6,
-        "changePct": -1.56764
+        "price": 3638.8,
+        "change": -99.3,
+        "changePct": -2.65643
       },
       {
         "name": "BTC/USD",
-        "price": 43973.3,
-        "change": -265.587,
-        "changePct": -0.60035
+        "price": 43968.44,
+        "change": -270.447,
+        "changePct": -0.61133
       }
     ],
     "vix": {
@@ -174,12 +174,12 @@
       "Market Quality 46/100 (NO · MINIMAL size · Downtrend). Defensive tape — capital preservation mode; avoid forcing breakouts.",
       "Index action: SPY +1.09% (CR 77%) · QQQ +1.96% (CR 78%) · IWM +0.74% (CR 76%) · DIA +0.39% (CR 66%). QQQ leading vs DIA lagging. Buyers are in control near session highs.",
       "Breadth & rotation: 63% of liquid leaders green intraday (310↑ / 179↓); 8/11 sectors positive (leaders: XLK +3.0%, XLC +0.7%; laggards: XLY -0.3%, XLP -0.2%); 31% of stocks >50MA; Stockbee 4% movers 93↑ vs 175↓ (T2108 25.8%).",
-      "Tape & risk: VIX 23.77 (-6.4%) — high volatility · 10Y yield 4.89% (+1.2%) · Breakout hold rate 59/84 (70%) · ⚠️ 7 RS 90+ leaders hit hard on volume · 63 breakouts firing against a weak tape — demand top RS/CR and tight risk."
+      "Tape & risk: VIX 23.77 (-6.4%) — high volatility · 10Y yield 4.89% (+1.2%) · Breakout hold rate 60/85 (71%) · ⚠️ 7 RS 90+ leaders hit hard on volume · 64 breakouts firing against a weak tape — demand top RS/CR and tight risk."
     ]
   },
   "delta": {
     "hasPriorState": true,
-    "newBreakoutCount": 0,
+    "newBreakoutCount": 1,
     "fadedCount": 12,
     "fadedBreakouts": [
       {
@@ -280,10 +280,10 @@
       }
     ],
     "holdRate": {
-      "holding": 59,
-      "active": 63,
-      "totalToday": 84,
-      "pct": 70
+      "holding": 60,
+      "active": 64,
+      "totalToday": 85,
+      "pct": 71
     }
   },
   "portfolioAlerts": {
@@ -483,11 +483,11 @@
         "tier": null,
         "price": 3,
         "chg": -25.09363,
-        "volume": 66643475,
+        "volume": 74159200,
         "is9M": true,
         "dollarMove": -1,
         "fromOpen": -2.4390243902439046,
-        "zvr": 0.9,
+        "zvr": 1,
         "cr": 43,
         "rs": 98,
         "eps": 6,
@@ -511,7 +511,7 @@
         "inCoreBase": true,
         "reclaim50": false,
         "below50": false,
-        "score": 54.3,
+        "score": 55.2,
         "alphaPts": 2,
         "guiraoResistance": 4.65,
         "pivotGapPct": -35.48,
@@ -543,11 +543,11 @@
         "tier": "lead",
         "price": 3.49,
         "chg": -9.81912,
-        "volume": 40330046,
+        "volume": 40374257,
         "is9M": true,
         "dollarMove": -0.38,
         "fromOpen": -9.350649350649343,
-        "zvr": 1.7,
+        "zvr": 1.71,
         "cr": 23,
         "rs": 94,
         "eps": 12,
@@ -608,7 +608,7 @@
         "tier": "lead",
         "price": 355.35,
         "chg": -8.56812,
-        "volume": 2345989,
+        "volume": 2346069,
         "is9M": false,
         "dollarMove": -33.3,
         "fromOpen": 8.836140888208277,
@@ -673,7 +673,7 @@
         "tier": "lead",
         "price": 180,
         "chg": -4.67112,
-        "volume": 177745,
+        "volume": 177885,
         "is9M": false,
         "dollarMove": -8.82,
         "fromOpen": -6.740583389461685,
@@ -738,7 +738,7 @@
         "tier": "lead",
         "price": 22.94,
         "chg": -3.81551,
-        "volume": 2501990,
+        "volume": 2519446,
         "is9M": false,
         "dollarMove": -0.91,
         "fromOpen": -4.575707154742092,
@@ -766,7 +766,7 @@
         "inCoreBase": true,
         "reclaim50": false,
         "below50": false,
-        "score": 50.6,
+        "score": 50.7,
         "alphaPts": 0,
         "guiraoResistance": 27.23,
         "pivotGapPct": -15.75,
@@ -803,7 +803,7 @@
         "tier": "lead",
         "price": 28.48,
         "chg": -3.71873,
-        "volume": 790963,
+        "volume": 790970,
         "is9M": false,
         "dollarMove": -1.1,
         "fromOpen": -3.3265444670739996,
@@ -984,7 +984,7 @@
       "tier": "lead",
       "price": 120.15,
       "chg": 1.44377,
-      "volume": 28559376,
+      "volume": 28590526,
       "is9M": true,
       "dollarMove": 1.71,
       "fromOpen": -0.47216699801192474,
@@ -1049,7 +1049,7 @@
       "tier": "lead",
       "price": 144.29,
       "chg": 1.17804,
-      "volume": 599671,
+      "volume": 605038,
       "is9M": false,
       "dollarMove": 1.68,
       "fromOpen": 1.320132013201314,
@@ -1114,7 +1114,7 @@
       "tier": "emerg",
       "price": 25.04,
       "chg": 3.30033,
-      "volume": 528524,
+      "volume": 528528,
       "is9M": false,
       "dollarMove": 0.8,
       "fromOpen": 2.960526315789469,
@@ -1187,7 +1187,7 @@
         "chg": 5.14334,
         "fromOpen": 3.9166666666666794,
         "thrust": 1.8,
-        "zvr": 1.65,
+        "zvr": 1.66,
         "cr": 97,
         "rs": 93,
         "eps": 91,
@@ -1469,14 +1469,14 @@
         "layerStatus": "weak",
         "tier": null,
         "grade": "A",
-        "aPlusScore": 72,
+        "aPlusScore": 73,
         "gradeTone": "cyan",
-        "aPlusTip": "A (72/100) · Tape 21/50 (Thr +6, CR +7, Grn +8) · Struct 41/50 (RS +12, EMA/Fresh +14, PP/BO +10, Software×13 +5) · Group +5 (Layer RS 79 (+2), Ind RS 80 (+3)) · Fund 2Q EPS Decel -3 · Alpha +8 (PEAD +6, UDV +2)",
+        "aPlusTip": "A (73/100) · Tape 22/50 (Thr +7, CR +7, Grn +8) · Struct 41/50 (RS +12, EMA/Fresh +14, PP/BO +10, Software×13 +5) · Group +5 (Layer RS 79 (+2), Ind RS 80 (+3)) · Fund 2Q EPS Decel -3 · Alpha +8 (PEAD +6, UDV +2)",
         "price": 173.81,
         "chg": 2.04309,
         "fromOpen": 1.9712525667351155,
-        "thrust": 0.6,
-        "zvr": 1.33,
+        "thrust": 0.7,
+        "zvr": 1.52,
         "cr": 69,
         "rs": 88,
         "eps": 41,
@@ -1516,7 +1516,7 @@
         "chg": 3.55518,
         "fromOpen": 1.1711111111111006,
         "thrust": 0.5,
-        "zvr": 0.81,
+        "zvr": 0.83,
         "cr": 80,
         "rs": 98,
         "eps": 18,
@@ -1770,7 +1770,7 @@
         "chg": 2.38663,
         "fromOpen": 1.7190278601066922,
         "thrust": 0.3,
-        "zvr": 0.82,
+        "zvr": 0.83,
         "cr": 93,
         "rs": 95,
         "eps": 43,
@@ -2007,7 +2007,7 @@
         "chg": 2.80962,
         "fromOpen": 1.8793329064231479,
         "thrust": 0.6,
-        "zvr": 1.05,
+        "zvr": 1.06,
         "cr": 85,
         "rs": 86,
         "eps": 99,
@@ -2041,7 +2041,7 @@
         "aPlusACount": 8,
         "pctGreen": 68,
         "avgChg": 1.33,
-        "avgZvr": 0.92,
+        "avgZvr": 0.93,
         "avgRs": 93,
         "avgScore": 51,
         "breakoutCount": 3,
@@ -2084,7 +2084,7 @@
             "grade": "A+",
             "aPlusScore": 92,
             "chg": 5.14334,
-            "zvr": 1.65,
+            "zvr": 1.66,
             "rs": 93,
             "isBreakout": true
           },
@@ -2100,9 +2100,9 @@
           {
             "ticker": "CDW",
             "grade": "A",
-            "aPlusScore": 72,
+            "aPlusScore": 73,
             "chg": 2.04309,
-            "zvr": 1.33,
+            "zvr": 1.52,
             "rs": 88,
             "isBreakout": true
           },
@@ -2296,7 +2296,7 @@
             "grade": "A",
             "aPlusScore": 71,
             "chg": 3.55518,
-            "zvr": 0.81,
+            "zvr": 0.83,
             "rs": 98,
             "isBreakout": false
           },
@@ -2332,7 +2332,7 @@
             "grade": "C",
             "aPlusScore": 23,
             "chg": -0.49628,
-            "zvr": 0.85,
+            "zvr": 0.86,
             "rs": 97,
             "isBreakout": false
           }
@@ -2521,7 +2521,7 @@
             "grade": "B",
             "aPlusScore": 63,
             "chg": 2.80962,
-            "zvr": 1.05,
+            "zvr": 1.06,
             "rs": 86,
             "isBreakout": false
           },
@@ -2586,7 +2586,7 @@
             "grade": "C",
             "aPlusScore": 22,
             "chg": -9.81912,
-            "zvr": 1.7,
+            "zvr": 1.71,
             "rs": 94,
             "isBreakout": false
           },
@@ -2913,7 +2913,7 @@
           "price": 24.94,
           "chg": 5.14334,
           "fromOpen": 3.9166666666666794,
-          "zvr": 1.65,
+          "zvr": 1.66,
           "cr": 97,
           "rs": 93,
           "eps": 91,
@@ -2983,7 +2983,7 @@
           "price": 455.27,
           "chg": 3.55518,
           "fromOpen": 1.1711111111111006,
-          "zvr": 0.81,
+          "zvr": 0.83,
           "cr": 80,
           "rs": 98,
           "eps": 18,
@@ -3008,12 +3008,12 @@
           "layer": "IT Services",
           "tier": null,
           "grade": "A",
-          "aPlusScore": 72,
-          "thrust": 0.6,
+          "aPlusScore": 73,
+          "thrust": 0.7,
           "price": 173.81,
           "chg": 2.04309,
           "fromOpen": 1.9712525667351155,
-          "zvr": 1.33,
+          "zvr": 1.52,
           "cr": 69,
           "rs": 88,
           "eps": 41,
@@ -3222,7 +3222,7 @@
           "price": 32.91,
           "chg": 0.06080876,
           "fromOpen": -0.6040471156750327,
-          "zvr": 0.89,
+          "zvr": 0.9,
           "cr": 19,
           "rs": 91,
           "eps": 71,
@@ -3485,7 +3485,7 @@
         "chg": 3.55518,
         "fromOpen": 1.1711111111111006,
         "thrust": 0.5,
-        "zvr": 0.81,
+        "zvr": 0.83,
         "cr": 80,
         "rs": 98,
         "eps": 18,
@@ -3775,7 +3775,7 @@
         "price": 32.91,
         "chg": 0.06080876,
         "fromOpen": -0.6040471156750327,
-        "zvr": 0.89,
+        "zvr": 0.9,
         "cr": 19,
         "rs": 91,
         "eps": 71,
@@ -3819,94 +3819,6 @@
     "fourOfFiveCount": 3
   },
   "headlines": {
-    "ORKA": [
-      {
-        "title": "Oruka Therapeutics Announces Pricing of Upsized $800 Million Underwritten Public Offering",
-        "source": "",
-        "date": "Dec-15-26 10:40PM",
-        "url": "/news/433992/oruka-therapeutics-announces-pricing-of-upsized-800-million-underwritten-public-offering"
-      },
-      {
-        "title": "Oruka Therapeutics Announces Proposed $500 Million Public Offering of its Common Stock",
-        "source": "",
-        "date": "Dec-14-26 04:50PM",
-        "url": "/news/433409/oruka-therapeutics-announces-proposed-500-million-public-offering-of-its-common-stock"
-      },
-      {
-        "title": "Oruka hits home run as psoriasis drug shows potential for once-yearly dosing",
-        "source": "",
-        "date": "03:05PM",
-        "url": "https://finance.yahoo.com/healthcare/articles/oruka-hits-home-run-psoriasis-200500536.html"
-      }
-    ],
-    "CRTO": [
-      {
-        "title": "AppLovin's $1.5B Criteo deal could boost growth, Wedbush says",
-        "source": "",
-        "date": "Today 02:29PM",
-        "url": "https://finance.yahoo.com/media-advertising/articles/applovins-1-5b-criteo-deal-192900621.html"
-      },
-      {
-        "title": "AppLovin Makes Its Move: $1.5 Billion Takeover Offer For Parisian Ad Play Criteo",
-        "source": "",
-        "date": "01:51PM",
-        "url": "https://www.investors.com/news/applovin-stock-1-5-billion-takeover-offer-for-parisian-ad-play-criteo?mod=IBD_FV"
-      },
-      {
-        "title": "Are CRTO, LITE, ATLC, SYBX Obtaining Fair Deals for their Shareholders?",
-        "source": "",
-        "date": "01:33PM",
-        "url": "/news/434368/are-crto-lite-atlc-sybx-obtaining-fair-deals-for-their-shareholders"
-      }
-    ],
-    "GH": [
-      {
-        "title": "Guardant Health Announces Partnership with Pheast Therapeutics to Guide Early Clinical Development with Insights from Guardant Infinity Platform",
-        "source": "",
-        "date": "Dec-15-26 04:30PM",
-        "url": "/news/433937/guardant-health-announces-partnership-with-pheast-therapeutics-to-guide-early-clinical-development-with-insights-from-guardant-infinity-platform"
-      },
-      {
-        "title": "Hilton Upgraded, Stanley Black & Decker Downgraded: Updated Rankings on Top Blue-Chip Stocks",
-        "source": "",
-        "date": "Dec-07-26 10:35AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/hilton-upgraded-stanley-black-decker-153550503.html"
-      },
-      {
-        "title": "Guardant Health Highlights Depth of Breast Cancer Research with 29 Abstracts at the 2026 San Antonio Breast Cancer Symposium",
-        "source": "",
-        "date": "08:00AM",
-        "url": "https://www.businesswire.com/news/home/20261206997798/en/"
-      }
-    ],
-    "TGLS": [
-      {
-        "title": "Tecnoglass Announces Fourth Quarter 2026 Dividend",
-        "source": "",
-        "date": "Dec-10-26 07:00AM",
-        "url": "/news/432161/tecnoglass-announces-fourth-quarter-2026-dividend"
-      }
-    ],
-    "PANW": [
-      {
-        "title": "Palo Alto Networks vs. CrowdStrike: which has the stronger AI moat",
-        "source": "",
-        "date": "Today 08:20AM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/palo-alto-networks-vs-crowdstrike-132041197.html"
-      },
-      {
-        "title": "ClickHouse raises $500m Series E at $25bn valuation",
-        "source": "",
-        "date": "Dec-15-26 05:19AM",
-        "url": "https://finance.yahoo.com/news/clickhouse-raises-500m-series-e-101926786.html"
-      },
-      {
-        "title": "Palo Alto Networks CEO says the genies out of the bottle as AI-powered attacks have his 300-plus cyber incident responders working 80-hour weeks",
-        "source": "",
-        "date": "Dec-14-26 06:22PM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/palo-alto-networks-ceo-says-232246680.html"
-      }
-    ],
     "KOD": [
       {
         "title": "KOD Stock Drops Overnight: Kodiak Sciences Seeks Fresh Capital Through 3M Share Sale After Phase 3 Success",
@@ -3925,58 +3837,6 @@
         "source": "",
         "date": "11:25AM",
         "url": "https://finance.yahoo.com/healthcare/articles/kodiak-sciences-shares-rise-keyzelody-162500510.html"
-      }
-    ],
-    "CDNA": [
-      {
-        "title": "CareDx shares jump following bullish TD Cowen coverage initiation",
-        "source": "",
-        "date": "Today 01:45PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/caredx-shares-jump-following-bullish-184534347.html"
-      },
-      {
-        "title": "CareDx Announces New AlloHeme Data at ASH 2026",
-        "source": "",
-        "date": "Dec-15-26 07:05AM",
-        "url": "/news/433552/caredx-announces-new-alloheme-data-at-ash-2026"
-      },
-      {
-        "title": "Medical Testing Stock CareDx Builds Base Amid Surging Earnings",
-        "source": "",
-        "date": "Dec-14-26 12:11PM",
-        "url": "https://www.investors.com/research/caredx-cdna-stock-medical-testing-organ-transplant-base-earnings-growth?mod=IBD_FV"
-      }
-    ],
-    "AVPT": [
-      {
-        "title": "Agentic AI Adoption: AvePoint CRO Taylor Davenport and Chief Strategy & Customer Officer Ali Rohani, Live at NYSE",
-        "source": "",
-        "date": "Dec-15-26 12:34PM",
-        "url": "/news/433832/agentic-ai-adoption-avepoint-cro-taylor-davenport-and-chief-strategy-customer-officer-ali-rohani-live-at-nyse"
-      }
-    ],
-    "EXTR": [
-      {
-        "title": "Exclusive: Extreme Networks CEO on building a bigger business in the AI era",
-        "source": "",
-        "date": "Dec-15-26 02:00PM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-extreme-networks-ceo-building-190050066.html"
-      }
-    ],
-    "RVTY": [
-      {
-        "title": "Revvity to Present at J.P. Morgan Healthcare Conference",
-        "source": "",
-        "date": "Dec-15-26 08:00AM",
-        "url": "/news/433623/revvity-to-present-at-jp-morgan-healthcare-conference"
-      }
-    ],
-    "SONO": [
-      {
-        "title": "Sonos Announces Participation in Upcoming Conferences",
-        "source": "",
-        "date": "Dec-03-26 04:05PM",
-        "url": "https://www.businesswire.com/news/home/20261203992292/en/"
       }
     ],
     "OKTA": [
@@ -4019,6 +3879,26 @@
         "url": "https://www.barrons.com/articles/squishies-pokemon-christmas-walmart-amazon-d0ebfe09?mod=bar_FV"
       }
     ],
+    "ORKA": [
+      {
+        "title": "Oruka Therapeutics Announces Pricing of Upsized $800 Million Underwritten Public Offering",
+        "source": "",
+        "date": "Dec-15-26 10:40PM",
+        "url": "/news/433992/oruka-therapeutics-announces-pricing-of-upsized-800-million-underwritten-public-offering"
+      },
+      {
+        "title": "Oruka Therapeutics Announces Proposed $500 Million Public Offering of its Common Stock",
+        "source": "",
+        "date": "Dec-14-26 04:50PM",
+        "url": "/news/433409/oruka-therapeutics-announces-proposed-500-million-public-offering-of-its-common-stock"
+      },
+      {
+        "title": "Oruka hits home run as psoriasis drug shows potential for once-yearly dosing",
+        "source": "",
+        "date": "03:05PM",
+        "url": "https://finance.yahoo.com/healthcare/articles/oruka-hits-home-run-psoriasis-200500536.html"
+      }
+    ],
     "ALKS": [
       {
         "title": "Mizuhos top biotech picks for 2027: Six stocks to watch",
@@ -4039,6 +3919,34 @@
         "url": "https://www.investors.com/news/technology/alkermes-stock-idiopathic-hypersomnia-treatment?mod=IBD_FV"
       }
     ],
+    "AVPT": [
+      {
+        "title": "Agentic AI Adoption: AvePoint CRO Taylor Davenport and Chief Strategy & Customer Officer Ali Rohani, Live at NYSE",
+        "source": "",
+        "date": "Dec-15-26 12:34PM",
+        "url": "/news/433832/agentic-ai-adoption-avepoint-cro-taylor-davenport-and-chief-strategy-customer-officer-ali-rohani-live-at-nyse"
+      }
+    ],
+    "CRTO": [
+      {
+        "title": "AppLovin's $1.5B Criteo deal could boost growth, Wedbush says",
+        "source": "",
+        "date": "Today 02:29PM",
+        "url": "https://finance.yahoo.com/media-advertising/articles/applovins-1-5b-criteo-deal-192900621.html"
+      },
+      {
+        "title": "AppLovin Makes Its Move: $1.5 Billion Takeover Offer For Parisian Ad Play Criteo",
+        "source": "",
+        "date": "01:51PM",
+        "url": "https://www.investors.com/news/applovin-stock-1-5-billion-takeover-offer-for-parisian-ad-play-criteo?mod=IBD_FV"
+      },
+      {
+        "title": "Are CRTO, LITE, ATLC, SYBX Obtaining Fair Deals for their Shareholders?",
+        "source": "",
+        "date": "01:33PM",
+        "url": "/news/434368/are-crto-lite-atlc-sybx-obtaining-fair-deals-for-their-shareholders"
+      }
+    ],
     "ANET": [
       {
         "title": "Arista Networks Inc. stock outperforms competitors on strong trading day",
@@ -4057,6 +3965,118 @@
         "source": "",
         "date": "Dec-11-26 04:55PM",
         "url": "/news/432901/top-analyst-reports-for-arista-alibaba-qualcomm"
+      }
+    ],
+    "CDNA": [
+      {
+        "title": "CareDx shares jump following bullish TD Cowen coverage initiation",
+        "source": "",
+        "date": "Today 01:45PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/caredx-shares-jump-following-bullish-184534347.html"
+      },
+      {
+        "title": "CareDx Announces New AlloHeme Data at ASH 2026",
+        "source": "",
+        "date": "Dec-15-26 07:05AM",
+        "url": "/news/433552/caredx-announces-new-alloheme-data-at-ash-2026"
+      },
+      {
+        "title": "Medical Testing Stock CareDx Builds Base Amid Surging Earnings",
+        "source": "",
+        "date": "Dec-14-26 12:11PM",
+        "url": "https://www.investors.com/research/caredx-cdna-stock-medical-testing-organ-transplant-base-earnings-growth?mod=IBD_FV"
+      }
+    ],
+    "RVTY": [
+      {
+        "title": "Revvity to Present at J.P. Morgan Healthcare Conference",
+        "source": "",
+        "date": "Dec-15-26 08:00AM",
+        "url": "/news/433623/revvity-to-present-at-jp-morgan-healthcare-conference"
+      }
+    ],
+    "PVLA": [
+      {
+        "title": "Palvella Therapeutics Announces First Patient Dosed in Phase 3 VIRTA Trial of QTORIN Rapamycin in Cutaneous Venous Malformations",
+        "source": "",
+        "date": "Dec-15-26 07:30AM",
+        "url": "/news/433559/palvella-therapeutics-announces-first-patient-dosed-in-phase-3-virta-trial-of-qtorin-rapamycin-in-cutaneous-venous-malformations"
+      },
+      {
+        "title": "Palvella Therapeutics Expands Development of QTORIN Rapamycin into mTOR-Driven Epidermal Nevi",
+        "source": "",
+        "date": "Dec-10-26 07:30AM",
+        "url": "/news/432185/palvella-therapeutics-expands-development-of-qtorin-rapamycin-into-mtor-driven-epidermal-nevi"
+      },
+      {
+        "title": "Palvella Therapeutics to Host Webcast to Introduce New Indication for QTORIN Rapamycin",
+        "source": "",
+        "date": "Dec-09-26 05:00PM",
+        "url": "/news/431997/palvella-therapeutics-to-host-webcast-to-introduce-new-indication-for-qtorin-rapamycin"
+      }
+    ],
+    "PANW": [
+      {
+        "title": "Palo Alto Networks vs. CrowdStrike: which has the stronger AI moat",
+        "source": "",
+        "date": "Today 08:20AM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/palo-alto-networks-vs-crowdstrike-132041197.html"
+      },
+      {
+        "title": "ClickHouse raises $500m Series E at $25bn valuation",
+        "source": "",
+        "date": "Dec-15-26 05:19AM",
+        "url": "https://finance.yahoo.com/news/clickhouse-raises-500m-series-e-101926786.html"
+      },
+      {
+        "title": "Palo Alto Networks CEO says the genies out of the bottle as AI-powered attacks have his 300-plus cyber incident responders working 80-hour weeks",
+        "source": "",
+        "date": "Dec-14-26 06:22PM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/palo-alto-networks-ceo-says-232246680.html"
+      }
+    ],
+    "KR": [
+      {
+        "title": "Albertsons shares fall as Wells Fargo downgrades grocery retailer",
+        "source": "",
+        "date": "Dec-15-26 09:03AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/albertsons-shares-fall-wells-fargo-140356804.html"
+      },
+      {
+        "title": "Kroger under investigation by Labor Department",
+        "source": "",
+        "date": "Dec-14-26 11:23AM",
+        "url": "https://finance.yahoo.com/economy/policy/articles/kroger-under-investigation-labor-department-162300036.html"
+      },
+      {
+        "title": "Why Consumer advocacy groups hope to block Kroger-Giant Eagle merger",
+        "source": "",
+        "date": "Dec-12-26 02:48AM",
+        "url": "https://finance.yahoo.com/economy/policy/articles/why-consumer-advocacy-groups-hope-074825862.html"
+      }
+    ],
+    "SONO": [
+      {
+        "title": "Sonos Announces Participation in Upcoming Conferences",
+        "source": "",
+        "date": "Dec-03-26 04:05PM",
+        "url": "https://www.businesswire.com/news/home/20261203992292/en/"
+      }
+    ],
+    "EXTR": [
+      {
+        "title": "Exclusive: Extreme Networks CEO on building a bigger business in the AI era",
+        "source": "",
+        "date": "Dec-15-26 02:00PM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-extreme-networks-ceo-building-190050066.html"
+      }
+    ],
+    "TGLS": [
+      {
+        "title": "Tecnoglass Announces Fourth Quarter 2026 Dividend",
+        "source": "",
+        "date": "Dec-10-26 07:00AM",
+        "url": "/news/432161/tecnoglass-announces-fourth-quarter-2026-dividend"
       }
     ]
   },
@@ -4284,6 +4304,70 @@
   ],
   "zangerMovers": [
     {
+      "ticker": "KR",
+      "company": "The Kroger Co.",
+      "theme": "Consumer",
+      "themeId": "consumer",
+      "layer": "Retail",
+      "layerStatus": "weak",
+      "layerRank": 60,
+      "layerFlags": [],
+      "tier": null,
+      "price": 67.35,
+      "chg": 1.76791,
+      "volume": 7954869,
+      "is9M": false,
+      "dollarMove": 1.17,
+      "fromOpen": 3.09199448951476,
+      "zvr": 1.2,
+      "cr": 98,
+      "rs": 73,
+      "eps": 44,
+      "epsTip": "EPS Rating 44 — last qtr +15% · prior qtr +12% · 3-yr median -24%/yr (incl. −20 for 2 down yr)",
+      "epsAccel": false,
+      "earningsDays": 0,
+      "earningsDisplay": "~12/17/2026",
+      "adr": 2.9,
+      "off52": -12.1,
+      "sma20Pct": -1.3,
+      "ext20Adr": -0.45,
+      "isFresh": false,
+      "emaStack": false,
+      "ppCount": 1,
+      "avgDollarVol": 434188157,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB$"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 50.9,
+      "alphaPts": 6,
+      "guiraoResistance": 72.31,
+      "pivotGapPct": -6.86,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": false,
+      "peadDoubleBeat": true,
+      "lastEpsSurprisePct": 6.03,
+      "lastRevenueSurprisePct": 0.83,
+      "positiveSurpriseStreak": 2,
+      "instNetChangePct": null,
+      "udv20": 0.86,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "isNew": true,
+      "isNewMover": true
+    },
+    {
       "ticker": "ALKS",
       "company": "Alkermes plc",
       "theme": "Healthcare",
@@ -4300,7 +4384,7 @@
       "tier": "lead",
       "price": 67.91,
       "chg": 27.1961,
-      "volume": 11709999,
+      "volume": 11710783,
       "is9M": true,
       "dollarMove": 14.52,
       "fromOpen": 11.327868852459,
@@ -4374,7 +4458,7 @@
       "tier": "lead",
       "price": 132.735,
       "chg": 7.83573,
-      "volume": 2635646,
+      "volume": 2636200,
       "is9M": false,
       "dollarMove": 9.65,
       "fromOpen": 11.354865771812083,
@@ -4446,11 +4530,11 @@
       "tier": "lead",
       "price": 121.95,
       "chg": 15.82297,
-      "volume": 6150532,
+      "volume": 6214662,
       "is9M": false,
       "dollarMove": 16.66,
       "fromOpen": 14.539306846999157,
-      "zvr": 3.31,
+      "zvr": 3.34,
       "cr": 90,
       "rs": 98,
       "eps": 12,
@@ -4478,7 +4562,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 91.3,
+      "score": 91.6,
       "alphaPts": 2,
       "guiraoResistance": 123.79,
       "pivotGapPct": -1.49,
@@ -4512,7 +4596,7 @@
       "tier": "lead",
       "price": 26.52,
       "chg": 5.91054,
-      "volume": 23659942,
+      "volume": 23659994,
       "is9M": true,
       "dollarMove": 1.48,
       "fromOpen": 0.34052213393871433,
@@ -4567,6 +4651,77 @@
       "isNewMover": false
     },
     {
+      "ticker": "PVLA",
+      "company": "Palvella Therapeutics, Inc.",
+      "theme": "Healthcare",
+      "themeId": "health",
+      "layer": "Biotech",
+      "layerStatus": "lead",
+      "layerRank": 88,
+      "layerFlags": [
+        [
+          "exiting",
+          "5 leaders cracked this week (were RS 90+, now below the 50-day or under RS 80): ABCL, ABSI, IOVA, PRME, SLS"
+        ]
+      ],
+      "tier": "lead",
+      "price": 181.2,
+      "chg": 3.54286,
+      "volume": 438485,
+      "is9M": false,
+      "dollarMove": 6.2,
+      "fromOpen": 2.56990829842636,
+      "zvr": 2.14,
+      "cr": 95,
+      "rs": 96,
+      "eps": 12,
+      "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
+      "epsAccel": false,
+      "earningsDays": 45,
+      "earningsDisplay": "~1/31/2027",
+      "adr": 4.9,
+      "off52": -0.2,
+      "sma20Pct": 13.4,
+      "ext20Adr": 2.75,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 3,
+      "avgDollarVol": 43219551,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "ZANGER",
+        "SB$",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 87.3,
+      "alphaPts": 8,
+      "guiraoResistance": 181.58,
+      "pivotGapPct": -0.21,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": true,
+      "overheadResistance": false,
+      "peadDoubleBeat": false,
+      "lastEpsSurprisePct": 4.49,
+      "lastRevenueSurprisePct": -42.11,
+      "positiveSurpriseStreak": 1,
+      "instNetChangePct": 14.975,
+      "udv20": 1.83,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
       "ticker": "CDNA",
       "company": "CareDx, Inc",
       "theme": "Healthcare",
@@ -4587,7 +4742,7 @@
       "tier": "lead",
       "price": 87.45,
       "chg": 7.03794,
-      "volume": 1821221,
+      "volume": 1822177,
       "is9M": false,
       "dollarMove": 5.75,
       "fromOpen": 4.181558255897078,
@@ -4662,11 +4817,11 @@
       "tier": "lead",
       "price": 156.16,
       "chg": 6.27467,
-      "volume": 1407169,
+      "volume": 1412124,
       "is9M": false,
       "dollarMove": 9.22,
       "fromOpen": 5.663441369510802,
-      "zvr": 1.56,
+      "zvr": 1.57,
       "cr": 86,
       "rs": 93,
       "eps": 37,
@@ -4737,7 +4892,7 @@
       "tier": "lead",
       "price": 175.28,
       "chg": 4.83254,
-      "volume": 2778257,
+      "volume": 2782329,
       "is9M": false,
       "dollarMove": 8.08,
       "fromOpen": 4.2774704027604304,
@@ -4769,7 +4924,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 70.6,
+      "score": 70.7,
       "alphaPts": 2,
       "guiraoResistance": 178.43,
       "pivotGapPct": -1.77,
@@ -4803,11 +4958,11 @@
       "tier": "lead",
       "price": 183.41,
       "chg": 4.46248,
-      "volume": 2002840,
+      "volume": 2025046,
       "is9M": false,
       "dollarMove": 7.84,
       "fromOpen": 4.053555725753832,
-      "zvr": 1.32,
+      "zvr": 1.33,
       "cr": 94,
       "rs": 90,
       "eps": 65,
@@ -4835,7 +4990,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 62.2,
+      "score": 62.3,
       "alphaPts": 2,
       "guiraoResistance": 188.99,
       "pivotGapPct": -2.95,
@@ -4869,7 +5024,7 @@
       "tier": null,
       "price": 19.14,
       "chg": 5.92142,
-      "volume": 2553369,
+      "volume": 2553919,
       "is9M": false,
       "dollarMove": 1.07,
       "fromOpen": 6.392440244580344,
@@ -5001,7 +5156,7 @@
       "tier": null,
       "price": 35.34,
       "chg": 6.96126,
-      "volume": 2449606,
+      "volume": 2451580,
       "is9M": false,
       "dollarMove": 2.3,
       "fromOpen": 5.650224215246635,
@@ -5072,7 +5227,7 @@
       "tier": null,
       "price": 347.8,
       "chg": 11.06144,
-      "volume": 7911904,
+      "volume": 7927377,
       "is9M": false,
       "dollarMove": 34.64,
       "fromOpen": 5.075528700906351,
@@ -5103,7 +5258,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 83.8,
+      "score": 83.9,
       "alphaPts": 11,
       "guiraoResistance": 349.32,
       "pivotGapPct": -0.44,
@@ -5119,76 +5274,6 @@
       "udv20": 1.43,
       "insiderClusterBuy": false,
       "shortFloat": 10.53,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "isNew": false,
-      "isNewMover": false
-    },
-    {
-      "ticker": "PVLA",
-      "company": "Palvella Therapeutics, Inc.",
-      "theme": "Healthcare",
-      "themeId": "health",
-      "layer": "Biotech",
-      "layerStatus": "lead",
-      "layerRank": 88,
-      "layerFlags": [
-        [
-          "exiting",
-          "5 leaders cracked this week (were RS 90+, now below the 50-day or under RS 80): ABCL, ABSI, IOVA, PRME, SLS"
-        ]
-      ],
-      "tier": "lead",
-      "price": 181.2,
-      "chg": 3.54286,
-      "volume": 337125,
-      "is9M": false,
-      "dollarMove": 6.2,
-      "fromOpen": 2.56990829842636,
-      "zvr": 1.64,
-      "cr": 95,
-      "rs": 96,
-      "eps": 12,
-      "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
-      "epsAccel": false,
-      "earningsDays": 45,
-      "earningsDisplay": "~1/31/2027",
-      "adr": 4.9,
-      "off52": -0.2,
-      "sma20Pct": 13.4,
-      "ext20Adr": 2.75,
-      "isFresh": false,
-      "emaStack": true,
-      "ppCount": 3,
-      "avgDollarVol": 43219551,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB$",
-        "QMAG"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 80,
-      "alphaPts": 8,
-      "guiraoResistance": 181.58,
-      "pivotGapPct": -0.21,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": true,
-      "overheadResistance": false,
-      "peadDoubleBeat": false,
-      "lastEpsSurprisePct": 4.49,
-      "lastRevenueSurprisePct": -42.11,
-      "positiveSurpriseStreak": 1,
-      "instNetChangePct": 14.975,
-      "udv20": 1.83,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
@@ -5216,7 +5301,7 @@
       "tier": "emerg",
       "price": 698.45,
       "chg": 5.39937,
-      "volume": 2357912,
+      "volume": 2361166,
       "is9M": false,
       "dollarMove": 35.78,
       "fromOpen": 5.342141381234655,
@@ -5281,11 +5366,11 @@
       "tier": "emerg",
       "price": 267.56,
       "chg": 4.47074,
-      "volume": 1562498,
+      "volume": 1568782,
       "is9M": false,
       "dollarMove": 11.45,
       "fromOpen": 4.650526068760508,
-      "zvr": 1.28,
+      "zvr": 1.29,
       "cr": 94,
       "rs": 87,
       "eps": 50,
@@ -5346,7 +5431,7 @@
       "tier": "lead",
       "price": 44.62,
       "chg": 4.25234,
-      "volume": 860539,
+      "volume": 860580,
       "is9M": false,
       "dollarMove": 1.82,
       "fromOpen": 1.77919708029195,
@@ -5411,11 +5496,11 @@
       "tier": "lead",
       "price": 24.94,
       "chg": 5.14334,
-      "volume": 5885952,
+      "volume": 5913803,
       "is9M": false,
       "dollarMove": 1.22,
       "fromOpen": 3.9166666666666794,
-      "zvr": 1.65,
+      "zvr": 1.66,
       "cr": 97,
       "rs": 93,
       "eps": 91,
@@ -5442,7 +5527,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 67.8,
+      "score": 67.9,
       "alphaPts": 6,
       "guiraoResistance": 28,
       "pivotGapPct": -10.93,
@@ -5541,7 +5626,7 @@
       "tier": null,
       "price": 450.02,
       "chg": 3.99556,
-      "volume": 917950,
+      "volume": 918776,
       "is9M": false,
       "dollarMove": 17.29,
       "fromOpen": 4.7898474793340196,
@@ -5611,7 +5696,7 @@
       "tier": null,
       "price": 48.46,
       "chg": 4.32723,
-      "volume": 3670646,
+      "volume": 3671699,
       "is9M": false,
       "dollarMove": 2.01,
       "fromOpen": 5.07372072853427,
@@ -5676,7 +5761,7 @@
       "tier": "lead",
       "price": 18.63,
       "chg": 4.72175,
-      "volume": 2900265,
+      "volume": 2900483,
       "is9M": false,
       "dollarMove": 0.84,
       "fromOpen": 4.194630872483218,
@@ -5746,11 +5831,11 @@
       "tier": null,
       "price": 15.32,
       "chg": 5.43703,
-      "volume": 2281777,
+      "volume": 2325862,
       "is9M": false,
       "dollarMove": 0.79,
       "fromOpen": 5.219780219780223,
-      "zvr": 1.45,
+      "zvr": 1.48,
       "cr": 86,
       "rs": 81,
       "eps": 12,
@@ -5777,7 +5862,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 60.8,
+      "score": 61,
       "alphaPts": 0,
       "guiraoResistance": 16.09,
       "pivotGapPct": -4.79,
@@ -5816,7 +5901,7 @@
       "tier": null,
       "price": 71.67,
       "chg": 17.47255,
-      "volume": 3138622,
+      "volume": 3140622,
       "is9M": false,
       "dollarMove": 10.66,
       "fromOpen": 14.52540747842761,
@@ -5881,7 +5966,7 @@
       "tier": null,
       "price": 16.55,
       "chg": 22.59259,
-      "volume": 22211647,
+      "volume": 22251540,
       "is9M": true,
       "dollarMove": 3.05,
       "fromOpen": 11.899932386747825,
@@ -5912,7 +5997,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 59.1,
+      "score": 59.2,
       "alphaPts": 2,
       "guiraoResistance": 17.04,
       "pivotGapPct": -2.88,
@@ -5931,71 +6016,6 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": false,
-      "isNewMover": false
-    },
-    {
-      "ticker": "MPWR",
-      "company": "Monolithic Power Systems, Inc.",
-      "theme": "Semiconductors",
-      "themeId": "semis",
-      "layer": "Analog",
-      "layerStatus": "lag",
-      "layerRank": 57,
-      "layerFlags": [],
-      "tier": null,
-      "price": 1382.66,
-      "chg": 7.99247,
-      "volume": 1018618,
-      "is9M": false,
-      "dollarMove": 102.33,
-      "fromOpen": 2.4238114286560863,
-      "zvr": 1.5,
-      "cr": 76,
-      "rs": 86,
-      "eps": 72,
-      "epsTip": "EPS Rating 72 — last qtr +88% · prior qtr +41% · 3-yr median -24%/yr (incl. −20 for 2 down yr) · accelerating",
-      "epsAccel": true,
-      "earningsDays": 46,
-      "earningsDisplay": "~2/1/2027",
-      "adr": 6.2,
-      "off52": -19.3,
-      "sma20Pct": 5.5,
-      "ext20Adr": 0.9,
-      "isFresh": true,
-      "emaStack": true,
-      "ppCount": 1,
-      "avgDollarVol": 1314354361,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%",
-        "SB$"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 58.6,
-      "alphaPts": 6,
-      "guiraoResistance": 1513.49,
-      "pivotGapPct": -8.64,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": false,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 5.13,
-      "lastRevenueSurprisePct": 3.51,
-      "positiveSurpriseStreak": 19,
-      "instNetChangePct": 4.303,
-      "udv20": 0.83,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": true,
       "isNew": false,
       "isNewMover": false
     }
