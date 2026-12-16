@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-15T21:37",
- "universe": 2938,
+ "generated": "2026-12-16T06:21",
+ "universe": 2939,
  "in_layer": 2408,
  "layers": 161,
  "checks": [
@@ -70,11 +70,9 @@
   {
    "id": "young_unranked",
    "label": "Listings 2\u201312 months old with no RS rank",
-   "count": 4,
+   "count": 2,
    "items": [
     "YSS(2026-01-29)",
-    "CMCSV(2025-12-15)",
-    "VSNTV(2025-12-15)",
     "AACI(2026-03-27)"
    ],
    "status": "warn",
