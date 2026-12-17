@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-17-am.json",
+  "latest": "brief-2026-12-17-intraday-1320.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-17-intraday-1320",
+      "date": "2026-12-17",
+      "session": "intraday",
+      "label": "Intraday Closing Bell — 1:20 PM PT",
+      "file": "brief-2026-12-17-intraday-1320.json",
+      "regime": "MINIMAL"
+    },
     {
       "id": "brief-2026-12-17-am",
       "date": "2026-12-17",
@@ -712,14 +720,6 @@
       "label": "Tue Dec 1 — 7:12 AM PT Intraday (Hour 1)",
       "file": "brief-2026-12-01-intraday-0712.json",
       "regime": "50%–65% Selective Exposure (Day-7 FTD Uptrend; SPY & QQQ Above 200d SMAs; VIX 20.12 [-8.38%])"
-    },
-    {
-      "id": "brief-2026-12-01-am",
-      "date": "2026-12-01",
-      "session": "am",
-      "label": "Tue Dec 1 — Premarket",
-      "file": "brief-2026-12-01-am.json",
-      "regime": "50%–65% Selective Exposure (Day-7 FTD Uptrend; SPY Gapping Above $733.34 200d SMA; VIX Low 20.28)"
     }
   ]
 }
