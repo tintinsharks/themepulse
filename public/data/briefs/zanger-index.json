@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-17-1802.json",
+  "latest": "zanger-2026-12-17-1831.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-17-1831",
+      "file": "zanger-2026-12-17-1831.json",
+      "date": "2026-12-17",
+      "et": "2026-12-17 18:31 ET",
+      "phase": "midday",
+      "label": "2026-12-17 18:31 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: ENTG, RPD, SAIL · 78 BO | SPY +3.3% QQQ +4.5% — 18:31 ET",
+      "breakoutCount": 78,
+      "moverCount": 81,
+      "decision": "NO",
+      "score": 52
+    },
     {
       "id": "zanger-2026-12-17-1802",
       "file": "zanger-2026-12-17-1802.json",
@@ -195,19 +208,6 @@
       "moverCount": 15,
       "decision": "NO",
       "score": 27
-    },
-    {
-      "id": "zanger-2026-12-16-1041",
-      "file": "zanger-2026-12-16-1041.json",
-      "date": "2026-12-16",
-      "et": "2026-12-16 10:41 ET",
-      "phase": "open",
-      "label": "2026-12-16 10:41 ET · OPENING RANGE SCAN",
-      "subject": "🔔 Open Best Setups: EXTR, ANF, BJRI · 18 BO (17 NEW) · ⚠️ 8 DMG | SPY +0.2% QQQ +0.9% — 10:41 ET",
-      "breakoutCount": 18,
-      "moverCount": 19,
-      "decision": "NO",
-      "score": 23
     }
   ]
 }

@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-17-1802",
-  "generatedAt": "2026-12-17T23:02:19.365Z",
+  "id": "zanger-2026-12-17-1831",
+  "generatedAt": "2026-12-17T23:31:31.357Z",
   "stamp": {
     "date": "2026-12-17",
-    "hhmm": "1802",
-    "pretty": "2026-12-17 18:02 ET",
+    "hhmm": "1831",
+    "pretty": "2026-12-17 18:31 ET",
     "hours": 18,
-    "minutes": 2,
+    "minutes": 31,
     "day": 4
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-17",
-  "subject": "🎯 Best Setups: ENTG, RPD, SAIL · 78 BO | SPY +3.3% QQQ +4.5% — 18:02 ET",
+  "subject": "🎯 Best Setups: ENTG, RPD, SAIL · 78 BO | SPY +3.3% QQQ +4.5% — 18:31 ET",
   "breakoutCount": 78,
   "moverCount": 81,
   "market": {
@@ -67,45 +67,45 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 716.68,
-        "change": -2.46,
-        "changePct": -0.34
+        "price": 715.755,
+        "change": -3.38,
+        "changePct": -0.47
       },
       {
         "name": "Nasdaq 100",
-        "price": 662.74,
-        "change": -4.65,
-        "changePct": -0.7
+        "price": 661.507,
+        "change": -5.88,
+        "changePct": -0.88
       },
       {
         "name": "Russell 2000",
-        "price": 264.58,
-        "change": -0.34,
-        "changePct": -0.13
+        "price": 264.39999,
+        "change": -0.52,
+        "changePct": -0.2
       },
       {
         "name": "Dow",
-        "price": 490.17,
-        "change": -0.06,
-        "changePct": -0.01
+        "price": 490.0636,
+        "change": -0.17,
+        "changePct": -0.03
       },
       {
         "name": "Crude Oil",
-        "price": 80.57,
-        "change": -0.34,
-        "changePct": -0.42022
+        "price": 80.43,
+        "change": -0.48,
+        "changePct": -0.59325
       },
       {
         "name": "Gold",
-        "price": 3734.6,
-        "change": 95.8,
-        "changePct": 2.63274
+        "price": 3709.6,
+        "change": -25,
+        "changePct": -0.66942
       },
       {
         "name": "BTC/USD",
-        "price": 45533.62,
-        "change": 1551.88,
-        "changePct": 3.52846
+        "price": 45068.32,
+        "change": 1086.58,
+        "changePct": 2.47053
       }
     ],
     "vix": {
@@ -3681,58 +3681,12 @@
     "fourOfFiveCount": 4
   },
   "headlines": {
-    "CMPS": [
+    "SYRE": [
       {
-        "title": "Compass Pathways Plans To Donate Yet-To-Be-Approved Depression Treatment To Veterans  Retail Says Move Sets The Stage For FDA Approval",
+        "title": "Spyre Therapeutics Announces Grants of Inducement Awards",
         "source": "",
-        "date": "Today 11:53AM",
-        "url": "https://finance.yahoo.com/healthcare/articles/compass-pathways-plans-donate-yet-165319772.html"
-      },
-      {
-        "title": "Compass Pathways Expands Long-Standing Relationship with U.S. Department of Veterans Affairs with Plans to Donate COMP360 Psilocybin Post Approval",
-        "source": "",
-        "date": "06:30AM",
-        "url": "/news/434554/compass-pathways-expands-long-standing-relationship-with-us-department-of-veterans-affairs-with-plans-to-donate-comp360-psilocybin-post-approval"
-      }
-    ],
-    "MPWR": [
-      {
-        "title": "Monolithic Power Systems Inc. stock outperforms competitors on strong trading day",
-        "source": "",
-        "date": "Dec-16-26 04:30PM",
-        "url": "https://www.marketwatch.com/data-news/monolithic-power-systems-inc-stock-outperforms-competitors-on-strong-trading-day-f3a917b0-2e12c89066d5?mod=mw_FV"
-      },
-      {
-        "title": "Monolithic Power Systems Inc. stock underperforms Monday when compared to competitors",
-        "source": "",
-        "date": "Dec-14-26 04:30PM",
-        "url": "https://www.marketwatch.com/data-news/monolithic-power-systems-inc-stock-underperforms-monday-when-compared-to-competitors-1da7769c-52b529820b09?mod=mw_FV"
-      },
-      {
-        "title": "Monolithic Power Systems Inc. stock outperforms competitors on strong trading day",
-        "source": "",
-        "date": "Dec-11-26 04:30PM",
-        "url": "https://www.marketwatch.com/data-news/monolithic-power-systems-inc-stock-outperforms-competitors-on-strong-trading-day-6dcd8213-6e616fa11bba?mod=mw_FV"
-      }
-    ],
-    "ZETA": [
-      {
-        "title": "Zeta Global stock rises on $400M share repurchase program",
-        "source": "",
-        "date": "Dec-16-26 06:00PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/zeta-global-stock-rises-400m-230026892.html"
-      },
-      {
-        "title": "Zeta Global Announces $400 Million Stock Repurchase Program",
-        "source": "",
-        "date": "04:05PM",
-        "url": "/news/434421/zeta-global-announces-400-million-stock-repurchase-program"
-      },
-      {
-        "title": "Zeta Global and Palantir Expand Strategic Partnership to Include Tealium, Advancing Customer Data and AI Sovereignty",
-        "source": "",
-        "date": "Dec-15-26 08:30AM",
-        "url": "/news/433670/zeta-global-and-palantir-expand-strategic-partnership-to-include-tealium-advancing-customer-data-and-ai-sovereignty"
+        "date": "Dec-04-26 04:05PM",
+        "url": "/news/430334/spyre-therapeutics-announces-grants-of-inducement-awards"
       }
     ],
     "CSCO": [
@@ -3755,6 +3709,88 @@
         "url": "https://www.barrons.com/articles/broadcom-cisco-microsoft-ai-chip-stock-picks-bc5415e9?mod=bar_FV"
       }
     ],
+    "EXTR": [
+      {
+        "title": "Exclusive: Extreme Networks CEO on building a bigger business in the AI era",
+        "source": "",
+        "date": "Dec-15-26 02:00PM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-extreme-networks-ceo-building-190050066.html"
+      }
+    ],
+    "ENTG": [
+      {
+        "title": "Outlook 2027: 5 Stocks to Watch Next Year",
+        "source": "",
+        "date": "Dec-11-26 02:56PM",
+        "url": "/news/432877/outlook-2027-5-stocks-to-watch-next-year"
+      },
+      {
+        "title": "Broadcom Is Emerging as Wall Street's New Favorite AI Chip Stock",
+        "source": "",
+        "date": "12:56PM",
+        "url": "https://www.barrons.com/articles/broadcom-nvidia-chip-stocks-wall-street-596f2651?mod=bar_FV"
+      },
+      {
+        "title": "5 Defensive Chip Stocks to Buy, According to Citi",
+        "source": "",
+        "date": "Dec-10-26 08:57AM",
+        "url": "https://www.barrons.com/articles/chip-stocks-buy-broadcom-texas-instruments-5d5e8511?mod=bar_FV"
+      }
+    ],
+    "RPD": [
+      {
+        "title": "Rapid7 Collaborates With NVIDIA to Bring AI Security Testing Capability to Metasploit",
+        "source": "",
+        "date": "Dec-16-26 09:00AM",
+        "url": "/news/434258/rapid7-collaborates-with-nvidia-to-bring-ai-security-testing-capability-to-metasploit"
+      },
+      {
+        "title": "FRC publishes first report on UK corporate reporting and audit health",
+        "source": "",
+        "date": "Dec-15-26 08:23AM",
+        "url": "https://finance.yahoo.com/economy/policy/articles/frc-publishes-first-report-uk-132300324.html"
+      },
+      {
+        "title": "Rapid7 Predicts AI Accountability and Exposure Intelligence Will Shape Cybersecurity in 2027",
+        "source": "",
+        "date": "Dec-10-26 09:00AM",
+        "url": "/news/432356/rapid7-predicts-ai-accountability-and-exposure-intelligence-will-shape-cybersecurity-in-2027"
+      }
+    ],
+    "TXN": [
+      {
+        "title": "Texas Instruments Inc. stock underperforms Thursday when compared to competitors despite daily gains",
+        "source": "",
+        "date": "Today 04:30PM",
+        "url": "https://www.marketwatch.com/data-news/texas-instruments-inc-stock-underperforms-thursday-when-compared-to-competitors-despite-daily-gains-d63077d8-45ed60928ff5?mod=mw_FV"
+      },
+      {
+        "title": "Texas Instruments Inc. stock underperforms Monday when compared to competitors",
+        "source": "",
+        "date": "Dec-14-26 04:30PM",
+        "url": "https://www.marketwatch.com/data-news/texas-instruments-inc-stock-underperforms-monday-when-compared-to-competitors-4f392662-fc92465e182b?mod=mw_FV"
+      },
+      {
+        "title": "Citis top semiconductor stock picks for 2027",
+        "source": "",
+        "date": "02:58PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/citi-top-semiconductor-stock-picks-195838169.html"
+      }
+    ],
+    "CMPS": [
+      {
+        "title": "Compass Pathways Plans To Donate Yet-To-Be-Approved Depression Treatment To Veterans  Retail Says Move Sets The Stage For FDA Approval",
+        "source": "",
+        "date": "Today 11:53AM",
+        "url": "https://finance.yahoo.com/healthcare/articles/compass-pathways-plans-donate-yet-165319772.html"
+      },
+      {
+        "title": "Compass Pathways Expands Long-Standing Relationship with U.S. Department of Veterans Affairs with Plans to Donate COMP360 Psilocybin Post Approval",
+        "source": "",
+        "date": "06:30AM",
+        "url": "/news/434554/compass-pathways-expands-long-standing-relationship-with-us-department-of-veterans-affairs-with-plans-to-donate-comp360-psilocybin-post-approval"
+      }
+    ],
     "IOT": [
       {
         "title": "Samsara Frontline Cup Goes Global in 2027",
@@ -3773,6 +3809,26 @@
         "source": "",
         "date": "Dec-09-26 09:00AM",
         "url": "/news/431776/samsara-announces-2026-impact-report"
+      }
+    ],
+    "XENE": [
+      {
+        "title": "Xenon Pharmaceuticals stock up 25% on Phase III MDD victory",
+        "source": "",
+        "date": "Today 09:38AM",
+        "url": "https://finance.yahoo.com/healthcare/articles/xenon-pharmaceuticals-stock-25-phase-143811616.html"
+      },
+      {
+        "title": "XENE Stock Gets Wall Street Price Target Hikes After Surprisingly Good Depression Trial Results",
+        "source": "",
+        "date": "07:38AM",
+        "url": "https://finance.yahoo.com/healthcare/articles/xene-stock-gets-wall-street-123834078.html"
+      },
+      {
+        "title": "Xenon bounces back with surprise win in depression study",
+        "source": "",
+        "date": "Dec-16-26 11:50AM",
+        "url": "https://finance.yahoo.com/healthcare/articles/xenon-bounces-back-surprise-win-165000030.html"
       }
     ],
     "MGNI": [
@@ -3795,24 +3851,44 @@
         "url": "/news/430942/magnite-to-acquire-yospace-adding-leading-dynamic-ad-insertion-technology-to-its-full-stack-ctv-platform"
       }
     ],
-    "APH": [
+    "ZETA": [
       {
-        "title": "Why GE Vernova's Dividend Hike Was Strategically Brilliant",
+        "title": "Zeta Global stock rises on $400M share repurchase program",
         "source": "",
-        "date": "Today 03:25PM",
-        "url": "https://www.barrons.com/articles/ge-vernova-stock-dividend-hike-energy-d94fb811?mod=bar_FV"
+        "date": "Dec-16-26 06:00PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/zeta-global-stock-rises-400m-230026892.html"
       },
       {
-        "title": "Generac Holdings Inc. stock outperforms competitors on strong trading day",
+        "title": "Zeta Global Announces $400 Million Stock Repurchase Program",
+        "source": "",
+        "date": "04:05PM",
+        "url": "/news/434421/zeta-global-announces-400-million-stock-repurchase-program"
+      },
+      {
+        "title": "Zeta Global and Palantir Expand Strategic Partnership to Include Tealium, Advancing Customer Data and AI Sovereignty",
+        "source": "",
+        "date": "Dec-15-26 08:30AM",
+        "url": "/news/433670/zeta-global-and-palantir-expand-strategic-partnership-to-include-tealium-advancing-customer-data-and-ai-sovereignty"
+      }
+    ],
+    "MPWR": [
+      {
+        "title": "Monolithic Power Systems Inc. stock outperforms competitors on strong trading day",
         "source": "",
         "date": "Dec-16-26 04:30PM",
-        "url": "https://www.marketwatch.com/data-news/generac-holdings-inc-stock-outperforms-competitors-on-strong-trading-day-43393b94-0ffcefc39b11?mod=mw_FV"
+        "url": "https://www.marketwatch.com/data-news/monolithic-power-systems-inc-stock-outperforms-competitors-on-strong-trading-day-f3a917b0-2e12c89066d5?mod=mw_FV"
       },
       {
-        "title": "Which AI data center stocks are best positioned to outperform into 2027?",
+        "title": "Monolithic Power Systems Inc. stock underperforms Monday when compared to competitors",
         "source": "",
-        "date": "Dec-11-26 09:18AM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/ai-data-center-stocks-best-141852478.html"
+        "date": "Dec-14-26 04:30PM",
+        "url": "https://www.marketwatch.com/data-news/monolithic-power-systems-inc-stock-underperforms-monday-when-compared-to-competitors-1da7769c-52b529820b09?mod=mw_FV"
+      },
+      {
+        "title": "Monolithic Power Systems Inc. stock outperforms competitors on strong trading day",
+        "source": "",
+        "date": "Dec-11-26 04:30PM",
+        "url": "https://www.marketwatch.com/data-news/monolithic-power-systems-inc-stock-outperforms-competitors-on-strong-trading-day-6dcd8213-6e616fa11bba?mod=mw_FV"
       }
     ],
     "TLN": [
@@ -3823,24 +3899,18 @@
         "url": "https://finance.yahoo.com/markets/stocks/articles/goldman-sachs-lists-top-u-151045675.html"
       }
     ],
-    "XENE": [
+    "TENB": [
       {
-        "title": "Xenon Pharmaceuticals stock up 25% on Phase III MDD victory",
+        "title": "Tenable Brings AI Model Independence to Exposure Management",
         "source": "",
-        "date": "Today 09:38AM",
-        "url": "https://finance.yahoo.com/healthcare/articles/xenon-pharmaceuticals-stock-25-phase-143811616.html"
+        "date": "Today 09:00AM",
+        "url": "/news/434774/tenable-brings-ai-model-independence-to-exposure-management"
       },
       {
-        "title": "XENE Stock Gets Wall Street Price Target Hikes After Surprisingly Good Depression Trial Results",
+        "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
         "source": "",
-        "date": "07:38AM",
-        "url": "https://finance.yahoo.com/healthcare/articles/xene-stock-gets-wall-street-123834078.html"
-      },
-      {
-        "title": "Xenon bounces back with surprise win in depression study",
-        "source": "",
-        "date": "Dec-16-26 11:50AM",
-        "url": "https://finance.yahoo.com/healthcare/articles/xenon-bounces-back-surprise-win-165000030.html"
+        "date": "Dec-10-26 07:00AM",
+        "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
       }
     ],
     "STX": [
@@ -3883,6 +3953,26 @@
         "url": "https://www.barrons.com/articles/cloudflare-stock-growth-bull-case-d8ae65ba?mod=bar_FV"
       }
     ],
+    "APH": [
+      {
+        "title": "Why GE Vernova's Dividend Hike Was Strategically Brilliant",
+        "source": "",
+        "date": "Today 03:25PM",
+        "url": "https://www.barrons.com/articles/ge-vernova-stock-dividend-hike-energy-d94fb811?mod=bar_FV"
+      },
+      {
+        "title": "Generac Holdings Inc. stock outperforms competitors on strong trading day",
+        "source": "",
+        "date": "Dec-16-26 04:30PM",
+        "url": "https://www.marketwatch.com/data-news/generac-holdings-inc-stock-outperforms-competitors-on-strong-trading-day-43393b94-0ffcefc39b11?mod=mw_FV"
+      },
+      {
+        "title": "Which AI data center stocks are best positioned to outperform into 2027?",
+        "source": "",
+        "date": "Dec-11-26 09:18AM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/ai-data-center-stocks-best-141852478.html"
+      }
+    ],
     "SAIL": [
       {
         "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
@@ -3901,96 +3991,6 @@
         "source": "",
         "date": "Dec-08-26 04:07PM",
         "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
-      }
-    ],
-    "RPD": [
-      {
-        "title": "Rapid7 Collaborates With NVIDIA to Bring AI Security Testing Capability to Metasploit",
-        "source": "",
-        "date": "Dec-16-26 09:00AM",
-        "url": "/news/434258/rapid7-collaborates-with-nvidia-to-bring-ai-security-testing-capability-to-metasploit"
-      },
-      {
-        "title": "FRC publishes first report on UK corporate reporting and audit health",
-        "source": "",
-        "date": "Dec-15-26 08:23AM",
-        "url": "https://finance.yahoo.com/economy/policy/articles/frc-publishes-first-report-uk-132300324.html"
-      },
-      {
-        "title": "Rapid7 Predicts AI Accountability and Exposure Intelligence Will Shape Cybersecurity in 2027",
-        "source": "",
-        "date": "Dec-10-26 09:00AM",
-        "url": "/news/432356/rapid7-predicts-ai-accountability-and-exposure-intelligence-will-shape-cybersecurity-in-2027"
-      }
-    ],
-    "SYRE": [
-      {
-        "title": "Spyre Therapeutics Announces Grants of Inducement Awards",
-        "source": "",
-        "date": "Dec-04-26 04:05PM",
-        "url": "/news/430334/spyre-therapeutics-announces-grants-of-inducement-awards"
-      }
-    ],
-    "ENTG": [
-      {
-        "title": "Outlook 2027: 5 Stocks to Watch Next Year",
-        "source": "",
-        "date": "Dec-11-26 02:56PM",
-        "url": "/news/432877/outlook-2027-5-stocks-to-watch-next-year"
-      },
-      {
-        "title": "Broadcom Is Emerging as Wall Street's New Favorite AI Chip Stock",
-        "source": "",
-        "date": "12:56PM",
-        "url": "https://www.barrons.com/articles/broadcom-nvidia-chip-stocks-wall-street-596f2651?mod=bar_FV"
-      },
-      {
-        "title": "5 Defensive Chip Stocks to Buy, According to Citi",
-        "source": "",
-        "date": "Dec-10-26 08:57AM",
-        "url": "https://www.barrons.com/articles/chip-stocks-buy-broadcom-texas-instruments-5d5e8511?mod=bar_FV"
-      }
-    ],
-    "TXN": [
-      {
-        "title": "Texas Instruments Inc. stock underperforms Thursday when compared to competitors despite daily gains",
-        "source": "",
-        "date": "Today 04:30PM",
-        "url": "https://www.marketwatch.com/data-news/texas-instruments-inc-stock-underperforms-thursday-when-compared-to-competitors-despite-daily-gains-d63077d8-45ed60928ff5?mod=mw_FV"
-      },
-      {
-        "title": "Texas Instruments Inc. stock underperforms Monday when compared to competitors",
-        "source": "",
-        "date": "Dec-14-26 04:30PM",
-        "url": "https://www.marketwatch.com/data-news/texas-instruments-inc-stock-underperforms-monday-when-compared-to-competitors-4f392662-fc92465e182b?mod=mw_FV"
-      },
-      {
-        "title": "Citis top semiconductor stock picks for 2027",
-        "source": "",
-        "date": "02:58PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/citi-top-semiconductor-stock-picks-195838169.html"
-      }
-    ],
-    "EXTR": [
-      {
-        "title": "Exclusive: Extreme Networks CEO on building a bigger business in the AI era",
-        "source": "",
-        "date": "Dec-15-26 02:00PM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-extreme-networks-ceo-building-190050066.html"
-      }
-    ],
-    "TENB": [
-      {
-        "title": "Tenable Brings AI Model Independence to Exposure Management",
-        "source": "",
-        "date": "Today 09:00AM",
-        "url": "/news/434774/tenable-brings-ai-model-independence-to-exposure-management"
-      },
-      {
-        "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
-        "source": "",
-        "date": "Dec-10-26 07:00AM",
-        "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
       }
     ]
   },
