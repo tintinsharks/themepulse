@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-16T23:42:12.658Z",
-  "et": "2026-12-16 18:42 ET",
-  "date": "2026-12-16",
+  "generatedAt": "2026-12-17T08:28:31.758Z",
+  "et": "2026-12-17 03:28 ET",
+  "date": "2026-12-17",
   "phase": "midday",
   "mode": "Live Intraday (494 quotes from https://themepulse.vercel.app)",
-  "pipelineDate": "2026-12-16",
+  "pipelineDate": "2026-12-17",
   "links": {
     "pullback": "https://themepulse.vercel.app/?view=brief&preset=pullback",
     "early": "https://themepulse.vercel.app/?view=brief&preset=early",
@@ -25,9 +25,9 @@
         {
           "ticker": "RSKD",
           "grade": "B",
-          "aPlusScore": 61,
+          "aPlusScore": 60,
           "thrust": 0.1,
-          "rs": 98,
+          "rs": 97,
           "eps": 16,
           "chg": 1.17878,
           "fromOpen": 1.0299166257969672,
@@ -337,7 +337,7 @@
           "grade": "A",
           "aPlusScore": 70,
           "thrust": 1,
-          "rs": 97,
+          "rs": 96,
           "eps": 96,
           "chg": 3.06777,
           "fromOpen": 2.785388127853894,
@@ -672,7 +672,7 @@
         ],
         "isBreakout": true,
         "qualifiesZanger": true,
-        "topHeadline": "Arista Networks Inc. stock outperforms competitors on strong trading day"
+        "topHeadline": "Dow Jones Futures Rise With Micron Earnings, Lutnick Testimony Due; Seven New Buys"
       },
       {
         "ticker": "CDW",
@@ -741,7 +741,7 @@
         "grade": "A",
         "aPlusScore": 70,
         "thrust": 1,
-        "rs": 97,
+        "rs": 96,
         "eps": 96,
         "chg": 3.06777,
         "fromOpen": 2.785388127853894,

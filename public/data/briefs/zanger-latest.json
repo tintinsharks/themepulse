@@ -1,17 +1,17 @@
 {
-  "id": "zanger-2026-12-16-1842",
-  "generatedAt": "2026-12-16T23:42:12.658Z",
+  "id": "zanger-2026-12-17-0328",
+  "generatedAt": "2026-12-17T08:28:31.758Z",
   "stamp": {
-    "date": "2026-12-16",
-    "hhmm": "1842",
-    "pretty": "2026-12-16 18:42 ET",
-    "hours": 18,
-    "minutes": 42,
-    "day": 3
+    "date": "2026-12-17",
+    "hhmm": "0328",
+    "pretty": "2026-12-17 03:28 ET",
+    "hours": 3,
+    "minutes": 28,
+    "day": 4
   },
   "clock": {
     "rth": false,
-    "today": "2026-12-16",
+    "today": "2026-12-17",
     "session": "2026-12-16"
   },
   "mode": "Live Intraday (494 quotes from https://themepulse.vercel.app)",
@@ -21,13 +21,13 @@
     "subtitle": "Fresh breakouts, volume flow & tape health check",
     "accent": "#4ade80"
   },
-  "pipelineDate": "2026-12-16",
-  "subject": "🎯 Best Setups: EXTR, ANET, SONO · 64 BO | SPY +1.1% QQQ +2.0% — 18:42 ET",
+  "pipelineDate": "2026-12-17",
+  "subject": "🎯 Best Setups: EXTR, ANET, SONO · 64 BO | SPY +1.1% QQQ +2.0% — 03:28 ET",
   "breakoutCount": 64,
   "moverCount": 67,
   "market": {
     "decision": "NO",
-    "score": 46,
+    "score": 47,
     "positionSize": "MINIMAL",
     "regime": "Downtrend",
     "indices": [
@@ -67,45 +67,45 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 697.4771,
-        "change": 1.33,
-        "changePct": 0.19
+        "price": 697.3232,
+        "change": 1.17,
+        "changePct": 0.17
       },
       {
         "name": "Nasdaq 100",
-        "price": 640.58,
-        "change": 1.64,
+        "price": 640.572,
+        "change": 1.63,
         "changePct": 0.26
       },
       {
         "name": "Russell 2000",
-        "price": 258.71,
-        "change": 0.17,
+        "price": 258.7285,
+        "change": 0.19,
         "changePct": 0.07
       },
       {
         "name": "Dow",
-        "price": 480.1,
-        "change": 0.67,
-        "changePct": 0.14
+        "price": 480.1991,
+        "change": 0.77,
+        "changePct": 0.16
       },
       {
         "name": "Crude Oil",
-        "price": 78.34,
-        "change": 0,
-        "changePct": 0
+        "price": 79.33,
+        "change": 0.99,
+        "changePct": 1.26372
       },
       {
         "name": "Gold",
-        "price": 3688.9,
-        "change": 50.1,
-        "changePct": 1.37683
+        "price": 3691.5,
+        "change": 52.7,
+        "changePct": 1.44828
       },
       {
         "name": "BTC/USD",
-        "price": 43918.65,
-        "change": -320.237,
-        "changePct": -0.72388
+        "price": 45062.28,
+        "change": 1080.54,
+        "changePct": 2.45679
       }
     ],
     "vix": {
@@ -115,7 +115,7 @@
     },
     "tnx": {
       "price": 4.89,
-      "change": 1.16
+      "change": 1.18
     },
     "sectors": {
       "positive": 8,
@@ -158,132 +158,35 @@
     "breadth": {
       "pctAbove50": 31,
       "pctAbove200": 43,
-      "up4": 93,
-      "down4": 175,
-      "t2108": 25.8,
+      "up4": 325,
+      "down4": 142,
+      "t2108": 27.3,
       "ratio5d": 0,
       "liveAdv": 310,
       "liveDec": 179,
       "livePctAdv": 63
     },
     "fomc": {
-      "value": "41d away",
+      "value": "40d away",
       "label": "Clear"
     },
     "commentary": [
-      "Market Quality 46/100 (NO · MINIMAL size · Downtrend). Defensive tape — capital preservation mode; avoid forcing breakouts.",
+      "Market Quality 47/100 (NO · MINIMAL size · Downtrend). Defensive tape — capital preservation mode; avoid forcing breakouts.",
       "Index action: SPY +1.10% (CR 77%) · QQQ +1.98% (CR 79%) · IWM +0.77% (CR 78%) · DIA +0.39% (CR 66%). QQQ leading vs DIA lagging. Buyers are in control near session highs.",
-      "Breadth & rotation: 63% of liquid leaders green intraday (310↑ / 179↓); 8/11 sectors positive (leaders: XLK +3.0%, XLC +0.7%; laggards: XLY -0.3%, XLP -0.2%); 31% of stocks >50MA; Stockbee 4% movers 93↑ vs 175↓ (T2108 25.8%).",
-      "Tape & risk: VIX 23.77 (-6.4%) — high volatility · 10Y yield 4.89% (+1.2%) · Breakout hold rate 60/85 (71%) · ⚠️ 7 RS 90+ leaders hit hard on volume · 64 breakouts firing against a weak tape — demand top RS/CR and tight risk."
+      "Breadth & rotation: 63% of liquid leaders green intraday (310↑ / 179↓); 8/11 sectors positive (leaders: XLK +3.0%, XLC +0.7%; laggards: XLY -0.3%, XLP -0.2%); 31% of stocks >50MA; Stockbee 4% movers 325↑ vs 142↓ (T2108 27.3%).",
+      "Tape & risk: VIX 23.77 (-6.4%) — high volatility · 10Y yield 4.89% (+1.2%) · ⚠️ 7 RS 90+ leaders hit hard on volume · 64 breakouts firing against a weak tape — demand top RS/CR and tight risk."
     ]
   },
   "delta": {
-    "hasPriorState": true,
+    "hasPriorState": false,
     "newBreakoutCount": 0,
-    "fadedCount": 12,
-    "fadedBreakouts": [
-      {
-        "ticker": "RLAY",
-        "theme": "Healthcare",
-        "prevChg": 16.49642,
-        "chg": 3.28803,
-        "cr": 93,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "MANE",
-        "theme": "Healthcare",
-        "prevChg": 14.3068,
-        "chg": -1.48128,
-        "cr": 37,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "MIRM",
-        "theme": "Healthcare",
-        "prevChg": 4.46927,
-        "chg": 0.04456328,
-        "cr": 59,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "BBNX",
-        "theme": "Healthcare",
-        "prevChg": 11.12132,
-        "chg": -2.93631,
-        "cr": 4,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "IRDM",
-        "theme": "Space",
-        "prevChg": 4.81691,
-        "chg": 0.76939,
-        "cr": 57,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "NET",
-        "theme": "Cyber",
-        "prevChg": 10.3197,
-        "chg": 1.62427,
-        "cr": 54,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "XERS",
-        "theme": "Healthcare",
-        "prevChg": 5.52659,
-        "chg": -0.79051,
-        "cr": 33,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "BRBR",
-        "theme": "Consumer",
-        "prevChg": 6.06061,
-        "chg": -0.39216,
-        "cr": 71,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "AMLX",
-        "theme": "Healthcare",
-        "prevChg": 5.84703,
-        "chg": 2.23947,
-        "cr": 87,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "KRYS",
-        "theme": "Healthcare",
-        "prevChg": 2.45929,
-        "chg": -6.38967,
-        "cr": 8,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "RBC",
-        "theme": "Industrials",
-        "prevChg": 2.01696,
-        "chg": 0.3607,
-        "cr": 52,
-        "reason": "dropped from breakout"
-      },
-      {
-        "ticker": "PRAX",
-        "theme": "Healthcare",
-        "prevChg": 7.03663,
-        "chg": -8.56812,
-        "cr": 75,
-        "reason": "dropped from breakout"
-      }
-    ],
+    "fadedCount": 0,
+    "fadedBreakouts": [],
     "holdRate": {
       "holding": 60,
       "active": 64,
-      "totalToday": 85,
-      "pct": 71
+      "totalToday": 64,
+      "pct": 94
     }
   },
   "portfolioAlerts": {
@@ -412,7 +315,7 @@
       },
       {
         "theme": "Quantum",
-        "avgChg": 1.53,
+        "avgChg": 1.54,
         "pctGreen": 64,
         "count": 11,
         "breakouts": 0,
@@ -493,7 +396,7 @@
         "eps": 6,
         "epsTip": "EPS Rating 6 — last qtr -100% · prior qtr -100% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
         "epsAccel": false,
-        "earningsDays": -4,
+        "earningsDays": -5,
         "earningsDisplay": "~12/13/2026",
         "adr": 20.8,
         "off52": -45.3,
@@ -502,7 +405,7 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 0,
-        "avgDollarVol": 70219852,
+        "avgDollarVol": 70701210,
         "rsl": false,
         "rslTip": null,
         "breakoutTypes": [],
@@ -524,7 +427,7 @@
         "lastRevenueSurprisePct": 1.37,
         "positiveSurpriseStreak": 0,
         "instNetChangePct": null,
-        "udv20": 3.46,
+        "udv20": 3.35,
         "insiderClusterBuy": false,
         "shortFloat": null,
         "frameworkScore": null,
@@ -553,7 +456,7 @@
         "eps": 12,
         "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
         "epsAccel": false,
-        "earningsDays": 33,
+        "earningsDays": 32,
         "earningsDisplay": "~1/19/2027",
         "adr": 7.8,
         "off52": -11,
@@ -562,7 +465,7 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 3,
-        "avgDollarVol": 79758670,
+        "avgDollarVol": 79764851,
         "rsl": false,
         "rslTip": null,
         "breakoutTypes": [],
@@ -618,16 +521,16 @@
         "eps": 12,
         "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
         "epsAccel": false,
-        "earningsDays": 47,
+        "earningsDays": 46,
         "earningsDisplay": "~2/2/2027",
         "adr": 6.5,
         "off52": -13.1,
         "sma20Pct": -1.5,
-        "ext20Adr": -0.23,
+        "ext20Adr": -0.22,
         "isFresh": false,
         "emaStack": false,
         "ppCount": 3,
-        "avgDollarVol": 215264559,
+        "avgDollarVol": 215265348,
         "rsl": false,
         "rslTip": null,
         "breakoutTypes": [],
@@ -683,7 +586,7 @@
         "eps": 83,
         "epsTip": "EPS Rating 83 — last qtr +2% · prior qtr +106% · 3-yr median +69%/yr (incl. −10 for 1 down yr)",
         "epsAccel": false,
-        "earningsDays": 51,
+        "earningsDays": 50,
         "earningsDisplay": "~2/6/2027",
         "adr": 10.7,
         "off52": -9.1,
@@ -692,7 +595,7 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 0,
-        "avgDollarVol": 34024122,
+        "avgDollarVol": 34024680,
         "rsl": false,
         "rslTip": null,
         "breakoutTypes": [],
@@ -748,7 +651,7 @@
         "eps": 6,
         "epsTip": "EPS Rating 6 — last qtr -100% · prior qtr -100% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
         "epsAccel": false,
-        "earningsDays": 55,
+        "earningsDays": 54,
         "earningsDisplay": "~2/10/2027",
         "adr": 5.6,
         "off52": -15.8,
@@ -757,7 +660,7 @@
         "isFresh": false,
         "emaStack": false,
         "ppCount": 2,
-        "avgDollarVol": 62161570,
+        "avgDollarVol": 62169604,
         "rsl": false,
         "rslTip": null,
         "breakoutTypes": [],
@@ -813,7 +716,7 @@
         "eps": 12,
         "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
         "epsAccel": false,
-        "earningsDays": 46,
+        "earningsDays": 45,
         "earningsDisplay": "~2/1/2027",
         "adr": 6.3,
         "off52": -22.2,
@@ -822,7 +725,7 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 1,
-        "avgDollarVol": 36635739,
+        "avgDollarVol": 36635760,
         "rsl": false,
         "rslTip": null,
         "breakoutTypes": [],
@@ -873,7 +776,7 @@
         "eps": 80,
         "epsTip": "EPS Rating 80 — last qtr +200% · prior qtr +110% · 3-yr median -120%/yr (incl. −20 for 2 down yr) · accelerating",
         "epsAccel": true,
-        "earningsDays": 52,
+        "earningsDays": 51,
         "earningsDisplay": "~2/7/2027",
         "adr": 4.5,
         "off52": -6.2,
@@ -882,7 +785,7 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 2,
-        "avgDollarVol": 23916866,
+        "avgDollarVol": 23916858,
         "rsl": false,
         "rslTip": null,
         "breakoutTypes": [],
@@ -994,7 +897,7 @@
       "eps": 67,
       "epsTip": "EPS Rating 67 — last qtr +53% · prior qtr +35% · 3-yr median -10%/yr (incl. −10 for 1 down yr) · accelerating",
       "epsAccel": true,
-      "earningsDays": 74,
+      "earningsDays": 73,
       "earningsDisplay": "~3/1/2027",
       "adr": 4.1,
       "off52": -7.8,
@@ -1003,7 +906,7 @@
       "isFresh": false,
       "emaStack": true,
       "ppCount": 0,
-      "avgDollarVol": 2606713339,
+      "avgDollarVol": 2608863121,
       "rsl": true,
       "rslTip": "RS line at a new 52-week high on a +1.4% close while price is -6.9% off its high — RS leading price",
       "breakoutTypes": [],
@@ -1059,7 +962,7 @@
       "eps": 84,
       "epsTip": "EPS Rating 84 — last qtr +200% · prior qtr +132% · 3-yr median -110%/yr (incl. −10 for 1 down yr) · accelerating",
       "epsAccel": true,
-      "earningsDays": 46,
+      "earningsDays": 45,
       "earningsDisplay": "~2/1/2027",
       "adr": 4.5,
       "off52": -10.3,
@@ -1068,7 +971,7 @@
       "isFresh": true,
       "emaStack": true,
       "ppCount": 2,
-      "avgDollarVol": 99278069,
+      "avgDollarVol": 99293447,
       "rsl": true,
       "rslTip": "RS line at a new 52-week high on a +1.2% close while price is -9.0% off its high — RS leading price",
       "breakoutTypes": [],
@@ -1124,7 +1027,7 @@
       "eps": 16,
       "epsTip": "EPS Rating 16 — last qtr -100% · prior qtr -100% · 3-yr median -100%/yr",
       "epsAccel": false,
-      "earningsDays": 47,
+      "earningsDays": 46,
       "earningsDisplay": "~2/2/2027",
       "adr": 4.9,
       "off52": -13.7,
@@ -1133,7 +1036,7 @@
       "isFresh": true,
       "emaStack": true,
       "ppCount": 1,
-      "avgDollarVol": 23822318,
+      "avgDollarVol": 23822306,
       "rsl": true,
       "rslTip": "RS line at a new 52-week high on a +3.3% close while price is -7.3% off its high — RS leading price",
       "breakoutTypes": [],
@@ -1197,7 +1100,7 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 3,
-        "avgDollarVol": 81310463,
+        "avgDollarVol": 81391642,
         "breakoutTypes": [
           "SB4%",
           "SB$"
@@ -1206,7 +1109,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 46,
+        "earningsDays": 45,
         "earningsDisplay": "~2/1/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1238,7 +1141,7 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 4,
-        "avgDollarVol": 31837846,
+        "avgDollarVol": 31838164,
         "breakoutTypes": [
           "SB4%",
           "SB$",
@@ -1248,7 +1151,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 39,
+        "earningsDays": 38,
         "earningsDisplay": "~1/25/2027",
         "topHeadline": "Sonos Announces Participation in Upcoming Conferences",
         "topHeadlineSource": null,
@@ -1287,7 +1190,7 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 1,
-        "avgDollarVol": 48863364,
+        "avgDollarVol": 48863746,
         "breakoutTypes": [
           "SB4%"
         ],
@@ -1295,7 +1198,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 55,
+        "earningsDays": 54,
         "earningsDisplay": "~2/10/2027",
         "topHeadline": "Exclusive: Extreme Networks CEO on building a bigger business in the AI era",
         "topHeadlineSource": null,
@@ -1334,13 +1237,13 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 3,
-        "avgDollarVol": 331091220,
+        "avgDollarVol": 331092209,
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 68,
+        "earningsDays": 67,
         "earningsDisplay": "~2/23/2027",
         "topHeadline": "Dollar Tree on track to close 75 stores, open 400 by the end of 2026",
         "topHeadlineSource": null,
@@ -1385,7 +1288,7 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 0,
-        "avgDollarVol": 55604759,
+        "avgDollarVol": 55625675,
         "breakoutTypes": [
           "SB4%",
           "QMAG"
@@ -1394,7 +1297,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 47,
+        "earningsDays": 46,
         "earningsDisplay": "~2/2/2027",
         "topHeadline": "Agentic AI Adoption: AvePoint CRO Taylor Davenport and Chief Strategy & Customer Officer Ali Rohani, Live at NYSE",
         "topHeadlineSource": null,
@@ -1433,7 +1336,7 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 0,
-        "avgDollarVol": 1598565252,
+        "avgDollarVol": 1599506795,
         "breakoutTypes": [
           "SB4%"
         ],
@@ -1441,23 +1344,23 @@
         "qualifiesZanger": true,
         "inAdr5Liq": true,
         "rsl": true,
-        "earningsDays": 45,
+        "earningsDays": 44,
         "earningsDisplay": "~1/31/2027",
-        "topHeadline": "Arista Networks Inc. stock outperforms competitors on strong trading day",
+        "topHeadline": "Dow Jones Futures Rise With Micron Earnings, Lutnick Testimony Due; Seven New Buys",
         "topHeadlineSource": null,
-        "topHeadlineUrl": "https://www.marketwatch.com/data-news/arista-networks-inc-stock-outperforms-competitors-on-strong-trading-day-daa3645e-19cb0107b5a3?mod=mw_FV",
+        "topHeadlineUrl": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-ai-stocks-micron-earnings-lutnick-testimony-tesla-california?mod=IBD_FV",
         "headlines": [
+          {
+            "title": "Dow Jones Futures Rise With Micron Earnings, Lutnick Testimony Due; Seven New Buys",
+            "source": "",
+            "date": "Dec-16-26 08:55PM",
+            "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-ai-stocks-micron-earnings-lutnick-testimony-tesla-california?mod=IBD_FV"
+          },
           {
             "title": "Arista Networks Inc. stock outperforms competitors on strong trading day",
             "source": "",
-            "date": "Today 04:30PM",
+            "date": "04:30PM",
             "url": "https://www.marketwatch.com/data-news/arista-networks-inc-stock-outperforms-competitors-on-strong-trading-day-daa3645e-19cb0107b5a3?mod=mw_FV"
-          },
-          {
-            "title": "5 stocks poised to gain from data center post-quantum cryptography upgrades",
-            "source": "",
-            "date": "07:26AM",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/5-stocks-poised-gain-data-122619343.html"
           }
         ]
       },
@@ -1486,7 +1389,7 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 3,
-        "avgDollarVol": 263940086,
+        "avgDollarVol": 264760945,
         "breakoutTypes": [
           "SB$"
         ],
@@ -1494,7 +1397,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 46,
+        "earningsDays": 45,
         "earningsDisplay": "~2/1/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1526,13 +1429,13 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 1,
-        "avgDollarVol": 3373662742,
+        "avgDollarVol": 3375358040,
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": -8,
+        "earningsDays": -9,
         "earningsDisplay": "~12/9/2026",
         "topHeadline": "Palo Alto Networks vs. CrowdStrike: which has the stronger AI moat",
         "topHeadlineSource": null,
@@ -1541,7 +1444,7 @@
           {
             "title": "Palo Alto Networks vs. CrowdStrike: which has the stronger AI moat",
             "source": "",
-            "date": "Today 08:20AM",
+            "date": "Dec-16-26 08:20AM",
             "url": "https://finance.yahoo.com/technology/ai/articles/palo-alto-networks-vs-crowdstrike-132041197.html"
           },
           {
@@ -1577,13 +1480,13 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 2,
-        "avgDollarVol": 898555333,
+        "avgDollarVol": 898596755,
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": 67,
+        "earningsDays": 66,
         "earningsDisplay": "~2/22/2027",
         "topHeadline": "Has Oracle Stock Finally Hit Bottom? What the Charts Tell Us.",
         "topHeadlineSource": null,
@@ -1592,7 +1495,7 @@
           {
             "title": "Has Oracle Stock Finally Hit Bottom? What the Charts Tell Us.",
             "source": "",
-            "date": "Today 01:36PM",
+            "date": "Dec-16-26 01:36PM",
             "url": "https://www.barrons.com/articles/oracle-stock-price-technical-analysis-53a456fc?mod=bar_FV"
           },
           {
@@ -1620,7 +1523,7 @@
         "thrust": 1,
         "zvr": 1.63,
         "cr": 67,
-        "rs": 97,
+        "rs": 96,
         "eps": 96,
         "adr": 4.9,
         "off52": -7.2,
@@ -1628,13 +1531,13 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 2,
-        "avgDollarVol": 88888084,
+        "avgDollarVol": 88890370,
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 47,
+        "earningsDays": 46,
         "earningsDisplay": "~2/2/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1666,13 +1569,13 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 1,
-        "avgDollarVol": 54878052,
+        "avgDollarVol": 54878113,
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 47,
+        "earningsDays": 46,
         "earningsDisplay": "~2/2/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1704,13 +1607,13 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 1,
-        "avgDollarVol": 119507073,
+        "avgDollarVol": 119508396,
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 39,
+        "earningsDays": 38,
         "earningsDisplay": "~1/25/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1742,13 +1645,13 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 5,
-        "avgDollarVol": 302202662,
+        "avgDollarVol": 302359530,
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": 74,
+        "earningsDays": 73,
         "earningsDisplay": "~3/1/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1780,13 +1683,13 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 2,
-        "avgDollarVol": 177979850,
+        "avgDollarVol": 178051815,
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": 46,
+        "earningsDays": 45,
         "earningsDisplay": "~2/1/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1803,7 +1706,7 @@
         "grade": "A",
         "aPlusScore": 66,
         "gradeTone": "cyan",
-        "aPlusTip": "A (66/100) · Tape 20/50 (Thr +6, CR +6, Grn +8) · Struct 43/50 (RS +14, EMA/Fresh +14, PP/BO +10, Consumer×6 +5) · Group +6 (Ind RS 90 (+3), #2/7 (+3)) · Fund 2Q EPS Decel -3",
+        "aPlusTip": "A (66/100) · Tape 20/50 (Thr +6, CR +6, Grn +8) · Struct 43/50 (RS +14, EMA/Fresh +14, PP/BO +10, Consumer×6 +5) · Group +6 (Ind RS 91 (+3), #2/7 (+3)) · Fund 2Q EPS Decel -3",
         "price": 55.08,
         "chg": 1.81146,
         "fromOpen": 2.0000000000000018,
@@ -1818,7 +1721,7 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 3,
-        "avgDollarVol": 33840664,
+        "avgDollarVol": 33840712,
         "breakoutTypes": [
           "SB$"
         ],
@@ -1826,7 +1729,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": -7,
+        "earningsDays": -8,
         "earningsDisplay": "~12/10/2026",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1858,14 +1761,14 @@
         "isFresh": true,
         "emaStack": false,
         "ppCount": 1,
-        "avgDollarVol": 225096145,
+        "avgDollarVol": 225097297,
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": -14,
-        "earningsDisplay": "~12/3/2026",
+        "earningsDays": 75,
+        "earningsDisplay": "~3/3/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
         "topHeadlineUrl": null,
@@ -1896,13 +1799,13 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 4,
-        "avgDollarVol": 32462454,
+        "avgDollarVol": 32462512,
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 47,
+        "earningsDays": 46,
         "earningsDisplay": "~2/2/2027",
         "topHeadline": "Tecnoglass Announces Fourth Quarter 2026 Dividend",
         "topHeadlineSource": null,
@@ -1941,13 +1844,13 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 1,
-        "avgDollarVol": 105639670,
+        "avgDollarVol": 105639641,
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 40,
+        "earningsDays": 39,
         "earningsDisplay": "~1/26/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1964,7 +1867,7 @@
         "grade": "B",
         "aPlusScore": 63,
         "gradeTone": "amber",
-        "aPlusTip": "B (63/100) · Tape 25/50 (Thr +6, CR +11, Grn +8) · Struct 36/50 (RS +15, EMA/Fresh +14, PP/BO +2, Consumer×6 +5) · Group -6 (Layer RS 34 (-2), Ind RS 24 (-2), Wash-Over -2) · Alpha +8 (PEAD +6, UDV +2)",
+        "aPlusTip": "B (63/100) · Tape 25/50 (Thr +6, CR +11, Grn +8) · Struct 36/50 (RS +15, EMA/Fresh +14, PP/BO +2, Consumer×6 +5) · Group -6 (Layer RS 34 (-2), Ind RS 25 (-2), Wash-Over -2) · Alpha +8 (PEAD +6, UDV +2)",
         "price": 181.95,
         "chg": 4.16786,
         "fromOpen": 4.382995812058965,
@@ -1979,14 +1882,14 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 1,
-        "avgDollarVol": 228115113,
+        "avgDollarVol": 228214058,
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": -14,
-        "earningsDisplay": "~12/3/2026",
+        "earningsDays": 75,
+        "earningsDisplay": "~3/3/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
         "topHeadlineUrl": null,
@@ -2017,13 +1920,13 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 0,
-        "avgDollarVol": 4198685586,
+        "avgDollarVol": 4200493901,
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 44,
+        "earningsDays": 43,
         "earningsDisplay": "~1/30/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -2042,7 +1945,7 @@
         "pctGreen": 68,
         "avgChg": 1.33,
         "avgZvr": 0.93,
-        "avgRs": 93,
+        "avgRs": 92,
         "avgScore": 51,
         "breakoutCount": 3,
         "pp2Count": 7,
@@ -2208,7 +2111,7 @@
             "aPlusScore": 70,
             "chg": 3.06777,
             "zvr": 1.63,
-            "rs": 97,
+            "rs": 96,
             "isBreakout": false
           },
           {
@@ -2270,7 +2173,7 @@
             "ticker": "PANW",
             "title": "Palo Alto Networks vs. CrowdStrike: which has the stronger AI moat",
             "source": "",
-            "date": "Today 08:20AM",
+            "date": "Dec-16-26 08:20AM",
             "url": "https://finance.yahoo.com/technology/ai/articles/palo-alto-networks-vs-crowdstrike-132041197.html"
           },
           {
@@ -2284,7 +2187,7 @@
             "ticker": "OKTA",
             "title": "Has Oracle Stock Finally Hit Bottom? What the Charts Tell Us.",
             "source": "",
-            "date": "Today 01:36PM",
+            "date": "Dec-16-26 01:36PM",
             "url": "https://www.barrons.com/articles/oracle-stock-price-technical-analysis-53a456fc?mod=bar_FV"
           }
         ],
@@ -2638,14 +2541,14 @@
           "layer": "Application Software",
           "tier": "lead",
           "grade": "B",
-          "aPlusScore": 61,
+          "aPlusScore": 60,
           "thrust": 0.1,
           "price": 10.3,
           "chg": 1.17878,
           "fromOpen": 1.0299166257969672,
           "zvr": 0.53,
           "cr": 89,
-          "rs": 98,
+          "rs": 97,
           "eps": 16,
           "epsAccel": false,
           "adr": 4.8,
@@ -2655,7 +2558,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 53,
+          "earningsDays": 52,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2687,7 +2590,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 45,
+          "earningsDays": 44,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2719,7 +2622,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 40,
+          "earningsDays": 39,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2751,7 +2654,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 47,
+          "earningsDays": 46,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2784,7 +2687,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 67,
+          "earningsDays": 66,
           "is2dt": true,
           "is8w": true,
           "tags": [
@@ -2818,7 +2721,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 47,
+          "earningsDays": 46,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2850,7 +2753,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 39,
+          "earningsDays": 38,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2882,7 +2785,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": -14,
+          "earningsDays": 75,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2928,7 +2831,7 @@
           "isBreakout": true,
           "qualifiesZanger": true,
           "inAdr5Liq": false,
-          "earningsDays": 46,
+          "earningsDays": 45,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2962,7 +2865,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 68,
+          "earningsDays": 67,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2995,7 +2898,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": true,
-          "earningsDays": -8,
+          "earningsDays": -9,
           "is2dt": false,
           "is8w": false,
           "tags": [],
@@ -3027,7 +2930,7 @@
           "isBreakout": true,
           "qualifiesZanger": true,
           "inAdr5Liq": false,
-          "earningsDays": 46,
+          "earningsDays": 45,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -3051,7 +2954,7 @@
           "fromOpen": 2.785388127853894,
           "zvr": 1.63,
           "cr": 67,
-          "rs": 97,
+          "rs": 96,
           "eps": 96,
           "epsAccel": false,
           "adr": 4.9,
@@ -3061,7 +2964,7 @@
           "isBreakout": false,
           "qualifiesZanger": true,
           "inAdr5Liq": false,
-          "earningsDays": 47,
+          "earningsDays": 46,
           "is2dt": false,
           "is8w": false,
           "tags": [
@@ -3093,7 +2996,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 47,
+          "earningsDays": 46,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -3125,7 +3028,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 47,
+          "earningsDays": 46,
           "is2dt": false,
           "is8w": false,
           "tags": [
@@ -3157,7 +3060,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 39,
+          "earningsDays": 38,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -3200,7 +3103,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 47,
+          "earningsDays": 46,
           "is2dt": true,
           "is8w": true,
           "tags": [
@@ -3234,7 +3137,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 47,
+          "earningsDays": 46,
           "is2dt": true,
           "is8w": false,
           "tags": [
@@ -3284,7 +3187,7 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 1,
-        "avgDollarVol": 48863364,
+        "avgDollarVol": 48863746,
         "breakoutTypes": [
           "SB4%"
         ],
@@ -3292,7 +3195,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 55,
+        "earningsDays": 54,
         "earningsDisplay": "~2/10/2027",
         "topHeadline": "Exclusive: Extreme Networks CEO on building a bigger business in the AI era",
         "topHeadlineSource": null,
@@ -3352,7 +3255,7 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 0,
-        "avgDollarVol": 1598565252,
+        "avgDollarVol": 1599506795,
         "breakoutTypes": [
           "SB4%"
         ],
@@ -3360,23 +3263,23 @@
         "qualifiesZanger": true,
         "inAdr5Liq": true,
         "rsl": true,
-        "earningsDays": 45,
+        "earningsDays": 44,
         "earningsDisplay": "~1/31/2027",
-        "topHeadline": "Arista Networks Inc. stock outperforms competitors on strong trading day",
+        "topHeadline": "Dow Jones Futures Rise With Micron Earnings, Lutnick Testimony Due; Seven New Buys",
         "topHeadlineSource": null,
-        "topHeadlineUrl": "https://www.marketwatch.com/data-news/arista-networks-inc-stock-outperforms-competitors-on-strong-trading-day-daa3645e-19cb0107b5a3?mod=mw_FV",
+        "topHeadlineUrl": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-ai-stocks-micron-earnings-lutnick-testimony-tesla-california?mod=IBD_FV",
         "headlines": [
+          {
+            "title": "Dow Jones Futures Rise With Micron Earnings, Lutnick Testimony Due; Seven New Buys",
+            "source": "",
+            "date": "Dec-16-26 08:55PM",
+            "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-ai-stocks-micron-earnings-lutnick-testimony-tesla-california?mod=IBD_FV"
+          },
           {
             "title": "Arista Networks Inc. stock outperforms competitors on strong trading day",
             "source": "",
-            "date": "Today 04:30PM",
+            "date": "04:30PM",
             "url": "https://www.marketwatch.com/data-news/arista-networks-inc-stock-outperforms-competitors-on-strong-trading-day-daa3645e-19cb0107b5a3?mod=mw_FV"
-          },
-          {
-            "title": "5 stocks poised to gain from data center post-quantum cryptography upgrades",
-            "source": "",
-            "date": "07:26AM",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/5-stocks-poised-gain-data-122619343.html"
           }
         ],
         "stopPx": 189.82,
@@ -3426,7 +3329,7 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 4,
-        "avgDollarVol": 31837846,
+        "avgDollarVol": 31838164,
         "breakoutTypes": [
           "SB4%",
           "SB$",
@@ -3436,7 +3339,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 39,
+        "earningsDays": 38,
         "earningsDisplay": "~1/25/2027",
         "topHeadline": "Sonos Announces Participation in Upcoming Conferences",
         "topHeadlineSource": null,
@@ -3495,13 +3398,13 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 1,
-        "avgDollarVol": 3373662742,
+        "avgDollarVol": 3375358040,
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": -8,
+        "earningsDays": -9,
         "earningsDisplay": "~12/9/2026",
         "topHeadline": "Palo Alto Networks vs. CrowdStrike: which has the stronger AI moat",
         "topHeadlineSource": null,
@@ -3510,7 +3413,7 @@
           {
             "title": "Palo Alto Networks vs. CrowdStrike: which has the stronger AI moat",
             "source": "",
-            "date": "Today 08:20AM",
+            "date": "Dec-16-26 08:20AM",
             "url": "https://finance.yahoo.com/technology/ai/articles/palo-alto-networks-vs-crowdstrike-132041197.html"
           },
           {
@@ -3562,7 +3465,7 @@
         "thrust": 1,
         "zvr": 1.63,
         "cr": 67,
-        "rs": 97,
+        "rs": 96,
         "eps": 96,
         "adr": 4.9,
         "off52": -7.2,
@@ -3570,13 +3473,13 @@
         "isFresh": true,
         "emaStack": true,
         "ppCount": 2,
-        "avgDollarVol": 88888084,
+        "avgDollarVol": 88890370,
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 47,
+        "earningsDays": 46,
         "earningsDisplay": "~2/2/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -3630,14 +3533,14 @@
         "isFresh": true,
         "emaStack": false,
         "ppCount": 1,
-        "avgDollarVol": 225096145,
+        "avgDollarVol": 225097297,
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": -14,
-        "earningsDisplay": "~12/3/2026",
+        "earningsDays": 75,
+        "earningsDisplay": "~3/3/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
         "topHeadlineUrl": null,
@@ -3670,14 +3573,14 @@
         "layer": "Application Software",
         "tier": "lead",
         "grade": "B",
-        "aPlusScore": 61,
+        "aPlusScore": 60,
         "thrust": 0.1,
         "price": 10.3,
         "chg": 1.17878,
         "fromOpen": 1.0299166257969672,
         "zvr": 0.53,
         "cr": 89,
-        "rs": 98,
+        "rs": 97,
         "eps": 16,
         "epsAccel": false,
         "adr": 4.8,
@@ -3687,7 +3590,7 @@
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": false,
-        "earningsDays": 53,
+        "earningsDays": 52,
         "is2dt": false,
         "is8w": true,
         "tags": [
@@ -3736,7 +3639,7 @@
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": false,
-        "earningsDays": 67,
+        "earningsDays": 66,
         "is2dt": true,
         "is8w": true,
         "tags": [
@@ -3787,7 +3690,7 @@
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": false,
-        "earningsDays": 47,
+        "earningsDays": 46,
         "is2dt": true,
         "is8w": false,
         "tags": [
@@ -3819,6 +3722,46 @@
     "fourOfFiveCount": 3
   },
   "headlines": {
+    "ORKA": [
+      {
+        "title": "Oruka Therapeutics Announces Pricing of Upsized $800 Million Underwritten Public Offering",
+        "source": "",
+        "date": "Dec-15-26 10:40PM",
+        "url": "/news/433992/oruka-therapeutics-announces-pricing-of-upsized-800-million-underwritten-public-offering"
+      },
+      {
+        "title": "Oruka Therapeutics Announces Proposed $500 Million Public Offering of its Common Stock",
+        "source": "",
+        "date": "Dec-14-26 04:50PM",
+        "url": "/news/433409/oruka-therapeutics-announces-proposed-500-million-public-offering-of-its-common-stock"
+      },
+      {
+        "title": "Oruka hits home run as psoriasis drug shows potential for once-yearly dosing",
+        "source": "",
+        "date": "03:05PM",
+        "url": "https://finance.yahoo.com/healthcare/articles/oruka-hits-home-run-psoriasis-200500536.html"
+      }
+    ],
+    "CRTO": [
+      {
+        "title": "AppLovin's $1.5B Criteo deal could boost growth, Wedbush says",
+        "source": "",
+        "date": "Dec-16-26 02:29PM",
+        "url": "https://finance.yahoo.com/media-advertising/articles/applovins-1-5b-criteo-deal-192900621.html"
+      },
+      {
+        "title": "AppLovin Makes Its Move: $1.5 Billion Takeover Offer For Parisian Ad Play Criteo",
+        "source": "",
+        "date": "01:51PM",
+        "url": "https://www.investors.com/news/applovin-stock-1-5-billion-takeover-offer-for-parisian-ad-play-criteo?mod=IBD_FV"
+      },
+      {
+        "title": "Are CRTO, LITE, ATLC, SYBX Obtaining Fair Deals for their Shareholders?",
+        "source": "",
+        "date": "01:33PM",
+        "url": "/news/434368/are-crto-lite-atlc-sybx-obtaining-fair-deals-for-their-shareholders"
+      }
+    ],
     "GH": [
       {
         "title": "Guardant Health Announces Partnership with Pheast Therapeutics to Guide Early Clinical Development with Insights from Guardant Infinity Platform",
@@ -3847,24 +3790,12 @@
         "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-extreme-networks-ceo-building-190050066.html"
       }
     ],
-    "KOD": [
+    "RVTY": [
       {
-        "title": "KOD Stock Drops Overnight: Kodiak Sciences Seeks Fresh Capital Through 3M Share Sale After Phase 3 Success",
+        "title": "Revvity to Present at J.P. Morgan Healthcare Conference",
         "source": "",
-        "date": "Dec-15-26 10:14PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/kod-stock-drops-overnight-kodiak-031456030.html"
-      },
-      {
-        "title": "Kodiak Sciences Announces Proposed Public Offering of Common Stock",
-        "source": "",
-        "date": "05:50PM",
-        "url": "/news/433961/kodiak-sciences-announces-proposed-public-offering-of-common-stock"
-      },
-      {
-        "title": "Kodiak Sciences shares rise as Keyzelody meets goals in Phase 3 eye disease trial",
-        "source": "",
-        "date": "11:25AM",
-        "url": "https://finance.yahoo.com/healthcare/articles/kodiak-sciences-shares-rise-keyzelody-162500510.html"
+        "date": "Dec-15-26 08:00AM",
+        "url": "/news/433623/revvity-to-present-at-jp-morgan-healthcare-conference"
       }
     ],
     "PVLA": [
@@ -3887,12 +3818,24 @@
         "url": "/news/431997/palvella-therapeutics-to-host-webcast-to-introduce-new-indication-for-qtorin-rapamycin"
       }
     ],
-    "RVTY": [
+    "ANET": [
       {
-        "title": "Revvity to Present at J.P. Morgan Healthcare Conference",
+        "title": "Dow Jones Futures Rise With Micron Earnings, Lutnick Testimony Due; Seven New Buys",
         "source": "",
-        "date": "Dec-15-26 08:00AM",
-        "url": "/news/433623/revvity-to-present-at-jp-morgan-healthcare-conference"
+        "date": "Dec-16-26 08:55PM",
+        "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-ai-stocks-micron-earnings-lutnick-testimony-tesla-california?mod=IBD_FV"
+      },
+      {
+        "title": "Arista Networks Inc. stock outperforms competitors on strong trading day",
+        "source": "",
+        "date": "04:30PM",
+        "url": "https://www.marketwatch.com/data-news/arista-networks-inc-stock-outperforms-competitors-on-strong-trading-day-daa3645e-19cb0107b5a3?mod=mw_FV"
+      },
+      {
+        "title": "5 stocks poised to gain from data center post-quantum cryptography upgrades",
+        "source": "",
+        "date": "07:26AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/5-stocks-poised-gain-data-122619343.html"
       }
     ],
     "AVPT": [
@@ -3903,32 +3846,44 @@
         "url": "/news/433832/agentic-ai-adoption-avepoint-cro-taylor-davenport-and-chief-strategy-customer-officer-ali-rohani-live-at-nyse"
       }
     ],
-    "TGLS": [
+    "CDNA": [
       {
-        "title": "Tecnoglass Announces Fourth Quarter 2026 Dividend",
+        "title": "CareDx shares jump following bullish TD Cowen coverage initiation",
         "source": "",
-        "date": "Dec-10-26 07:00AM",
-        "url": "/news/432161/tecnoglass-announces-fourth-quarter-2026-dividend"
+        "date": "Dec-16-26 01:45PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/caredx-shares-jump-following-bullish-184534347.html"
+      },
+      {
+        "title": "CareDx Announces New AlloHeme Data at ASH 2026",
+        "source": "",
+        "date": "Dec-15-26 07:05AM",
+        "url": "/news/433552/caredx-announces-new-alloheme-data-at-ash-2026"
+      },
+      {
+        "title": "Medical Testing Stock CareDx Builds Base Amid Surging Earnings",
+        "source": "",
+        "date": "Dec-14-26 12:11PM",
+        "url": "https://www.investors.com/research/caredx-cdna-stock-medical-testing-organ-transplant-base-earnings-growth?mod=IBD_FV"
       }
     ],
-    "ANET": [
+    "ALKS": [
       {
-        "title": "Arista Networks Inc. stock outperforms competitors on strong trading day",
+        "title": "ALKS Stock Clocks Best Day In Over 10 Years After Outstanding Mid-Stage Sleep Disorder Trial Data",
         "source": "",
-        "date": "Today 04:30PM",
-        "url": "https://www.marketwatch.com/data-news/arista-networks-inc-stock-outperforms-competitors-on-strong-trading-day-daa3645e-19cb0107b5a3?mod=mw_FV"
+        "date": "Dec-16-26 04:51PM",
+        "url": "https://finance.yahoo.com/healthcare/articles/alks-stock-clocks-best-day-215119267.html"
       },
       {
-        "title": "5 stocks poised to gain from data center post-quantum cryptography upgrades",
+        "title": "Mizuhos top biotech picks for 2027: Six stocks to watch",
         "source": "",
-        "date": "07:26AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/5-stocks-poised-gain-data-122619343.html"
+        "date": "03:04PM",
+        "url": "https://finance.yahoo.com/healthcare/articles/mizuho-top-biotech-picks-2027-200449642.html"
       },
       {
-        "title": "Top Analyst Reports for Arista, Alibaba & Qualcomm",
+        "title": "Alkermes pops on new data for sleep drug",
         "source": "",
-        "date": "Dec-11-26 04:55PM",
-        "url": "/news/432901/top-analyst-reports-for-arista-alibaba-qualcomm"
+        "date": "12:14PM",
+        "url": "https://finance.yahoo.com/healthcare/articles/alkermes-pops-data-sleep-drug-171400242.html"
       }
     ],
     "DLTR": [
@@ -3951,31 +3906,11 @@
         "url": "https://www.barrons.com/articles/squishies-pokemon-christmas-walmart-amazon-d0ebfe09?mod=bar_FV"
       }
     ],
-    "ALKS": [
-      {
-        "title": "ALKS Stock Clocks Best Day In Over 10 Years After Outstanding Mid-Stage Sleep Disorder Trial Data",
-        "source": "",
-        "date": "Today 04:51PM",
-        "url": "https://finance.yahoo.com/healthcare/articles/alks-stock-clocks-best-day-215119267.html"
-      },
-      {
-        "title": "Mizuhos top biotech picks for 2027: Six stocks to watch",
-        "source": "",
-        "date": "03:04PM",
-        "url": "https://finance.yahoo.com/healthcare/articles/mizuho-top-biotech-picks-2027-200449642.html"
-      },
-      {
-        "title": "Alkermes pops on new data for sleep drug",
-        "source": "",
-        "date": "12:14PM",
-        "url": "https://finance.yahoo.com/healthcare/articles/alkermes-pops-data-sleep-drug-171400242.html"
-      }
-    ],
     "PANW": [
       {
         "title": "Palo Alto Networks vs. CrowdStrike: which has the stronger AI moat",
         "source": "",
-        "date": "Today 08:20AM",
+        "date": "Dec-16-26 08:20AM",
         "url": "https://finance.yahoo.com/technology/ai/articles/palo-alto-networks-vs-crowdstrike-132041197.html"
       },
       {
@@ -3991,11 +3926,39 @@
         "url": "https://finance.yahoo.com/technology/ai/articles/palo-alto-networks-ceo-says-232246680.html"
       }
     ],
+    "SONO": [
+      {
+        "title": "Sonos Announces Participation in Upcoming Conferences",
+        "source": "",
+        "date": "Dec-03-26 04:05PM",
+        "url": "https://www.businesswire.com/news/home/20261203992292/en/"
+      }
+    ],
+    "KOD": [
+      {
+        "title": "Kodiak Sciences Announces Pricing of Upsized Public Offering of Common Stock",
+        "source": "",
+        "date": "Dec-16-26 10:45PM",
+        "url": "/news/434501/kodiak-sciences-announces-pricing-of-upsized-public-offering-of-common-stock"
+      },
+      {
+        "title": "KOD Stock Drops Overnight: Kodiak Sciences Seeks Fresh Capital Through 3M Share Sale After Phase 3 Success",
+        "source": "",
+        "date": "Dec-15-26 10:14PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/kod-stock-drops-overnight-kodiak-031456030.html"
+      },
+      {
+        "title": "Kodiak Sciences Announces Proposed Public Offering of Common Stock",
+        "source": "",
+        "date": "05:50PM",
+        "url": "/news/433961/kodiak-sciences-announces-proposed-public-offering-of-common-stock"
+      }
+    ],
     "OKTA": [
       {
         "title": "Has Oracle Stock Finally Hit Bottom? What the Charts Tell Us.",
         "source": "",
-        "date": "Today 01:36PM",
+        "date": "Dec-16-26 01:36PM",
         "url": "https://www.barrons.com/articles/oracle-stock-price-technical-analysis-53a456fc?mod=bar_FV"
       },
       {
@@ -4011,72 +3974,12 @@
         "url": "https://www.barrons.com/articles/meta-microsoft-outages-cybersecurity-stocks-c4ba7e66?mod=bar_FV"
       }
     ],
-    "SONO": [
+    "TGLS": [
       {
-        "title": "Sonos Announces Participation in Upcoming Conferences",
+        "title": "Tecnoglass Announces Fourth Quarter 2026 Dividend",
         "source": "",
-        "date": "Dec-03-26 04:05PM",
-        "url": "https://www.businesswire.com/news/home/20261203992292/en/"
-      }
-    ],
-    "CRTO": [
-      {
-        "title": "AppLovin's $1.5B Criteo deal could boost growth, Wedbush says",
-        "source": "",
-        "date": "Today 02:29PM",
-        "url": "https://finance.yahoo.com/media-advertising/articles/applovins-1-5b-criteo-deal-192900621.html"
-      },
-      {
-        "title": "AppLovin Makes Its Move: $1.5 Billion Takeover Offer For Parisian Ad Play Criteo",
-        "source": "",
-        "date": "01:51PM",
-        "url": "https://www.investors.com/news/applovin-stock-1-5-billion-takeover-offer-for-parisian-ad-play-criteo?mod=IBD_FV"
-      },
-      {
-        "title": "Are CRTO, LITE, ATLC, SYBX Obtaining Fair Deals for their Shareholders?",
-        "source": "",
-        "date": "01:33PM",
-        "url": "/news/434368/are-crto-lite-atlc-sybx-obtaining-fair-deals-for-their-shareholders"
-      }
-    ],
-    "ORKA": [
-      {
-        "title": "Oruka Therapeutics Announces Pricing of Upsized $800 Million Underwritten Public Offering",
-        "source": "",
-        "date": "Dec-15-26 10:40PM",
-        "url": "/news/433992/oruka-therapeutics-announces-pricing-of-upsized-800-million-underwritten-public-offering"
-      },
-      {
-        "title": "Oruka Therapeutics Announces Proposed $500 Million Public Offering of its Common Stock",
-        "source": "",
-        "date": "Dec-14-26 04:50PM",
-        "url": "/news/433409/oruka-therapeutics-announces-proposed-500-million-public-offering-of-its-common-stock"
-      },
-      {
-        "title": "Oruka hits home run as psoriasis drug shows potential for once-yearly dosing",
-        "source": "",
-        "date": "03:05PM",
-        "url": "https://finance.yahoo.com/healthcare/articles/oruka-hits-home-run-psoriasis-200500536.html"
-      }
-    ],
-    "CDNA": [
-      {
-        "title": "CareDx shares jump following bullish TD Cowen coverage initiation",
-        "source": "",
-        "date": "Today 01:45PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/caredx-shares-jump-following-bullish-184534347.html"
-      },
-      {
-        "title": "CareDx Announces New AlloHeme Data at ASH 2026",
-        "source": "",
-        "date": "Dec-15-26 07:05AM",
-        "url": "/news/433552/caredx-announces-new-alloheme-data-at-ash-2026"
-      },
-      {
-        "title": "Medical Testing Stock CareDx Builds Base Amid Surging Earnings",
-        "source": "",
-        "date": "Dec-14-26 12:11PM",
-        "url": "https://www.investors.com/research/caredx-cdna-stock-medical-testing-organ-transplant-base-earnings-growth?mod=IBD_FV"
+        "date": "Dec-10-26 07:00AM",
+        "url": "/news/432161/tecnoglass-announces-fourth-quarter-2026-dividend"
       }
     ]
   },
@@ -4330,7 +4233,7 @@
       "eps": 20,
       "epsTip": "EPS Rating 20 — last qtr -100% · prior qtr -100% · 3-yr median -6%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 38,
+      "earningsDays": 37,
       "earningsDisplay": "~1/24/2027",
       "adr": 4.6,
       "off52": -1.6,
@@ -4339,7 +4242,7 @@
       "isFresh": false,
       "emaStack": true,
       "ppCount": 4,
-      "avgDollarVol": 135886829,
+      "avgDollarVol": 135926626,
       "rsl": false,
       "rslTip": null,
       "breakoutTypes": [
@@ -4355,8 +4258,8 @@
       "below50": false,
       "score": 99.8,
       "alphaPts": 4,
-      "guiraoResistance": 69.01,
-      "pivotGapPct": -1.59,
+      "guiraoResistance": 69.02,
+      "pivotGapPct": -1.61,
       "guiraoSetup": false,
       "consolValid": false,
       "pivotCleared": false,
@@ -4366,7 +4269,7 @@
       "lastRevenueSurprisePct": 3.59,
       "positiveSurpriseStreak": 3,
       "instNetChangePct": null,
-      "udv20": 3.1,
+      "udv20": 3.11,
       "insiderClusterBuy": false,
       "shortFloat": null,
       "frameworkScore": null,
@@ -4404,7 +4307,7 @@
       "eps": 12,
       "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 54,
+      "earningsDays": 53,
       "earningsDisplay": "~2/9/2027",
       "adr": 6.3,
       "off52": -4.2,
@@ -4413,7 +4316,7 @@
       "isFresh": false,
       "emaStack": true,
       "ppCount": 2,
-      "avgDollarVol": 135351861,
+      "avgDollarVol": 135359231,
       "rsl": false,
       "rslTip": null,
       "breakoutTypes": [
@@ -4476,7 +4379,7 @@
       "eps": 12,
       "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 51,
+      "earningsDays": 50,
       "earningsDisplay": "~2/6/2027",
       "adr": 6.4,
       "off52": -1.7,
@@ -4485,7 +4388,7 @@
       "isFresh": false,
       "emaStack": true,
       "ppCount": 4,
-      "avgDollarVol": 155009743,
+      "avgDollarVol": 155166479,
       "rsl": false,
       "rslTip": null,
       "breakoutTypes": [
@@ -4500,8 +4403,8 @@
       "below50": false,
       "score": 91.5,
       "alphaPts": 2,
-      "guiraoResistance": 123.79,
-      "pivotGapPct": -1.65,
+      "guiraoResistance": 123.8,
+      "pivotGapPct": -1.66,
       "guiraoSetup": false,
       "consolValid": false,
       "pivotCleared": false,
@@ -4514,72 +4417,6 @@
       "udv20": 1.68,
       "insiderClusterBuy": false,
       "shortFloat": 11.83,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": true,
-      "isNew": false,
-      "isNewMover": false
-    },
-    {
-      "ticker": "CRTO",
-      "company": "Criteo S.A.",
-      "theme": "Internet",
-      "themeId": "internet",
-      "layer": "Adtech",
-      "layerStatus": "weak",
-      "layerRank": 82,
-      "layerFlags": [],
-      "tier": "lead",
-      "price": 26.52,
-      "chg": 5.91054,
-      "volume": 23659994,
-      "is9M": true,
-      "dollarMove": 1.48,
-      "fromOpen": 0.34052213393871433,
-      "zvr": 16.05,
-      "cr": 71,
-      "rs": 96,
-      "eps": 58,
-      "epsTip": "EPS Rating 58 — last qtr -42% · prior qtr -77% · 3-yr median +115%/yr",
-      "epsAccel": false,
-      "earningsDays": 46,
-      "earningsDisplay": "~2/1/2027",
-      "adr": 6.7,
-      "off52": -0.3,
-      "sma20Pct": 24.3,
-      "ext20Adr": 3.64,
-      "isFresh": false,
-      "emaStack": true,
-      "ppCount": 6,
-      "avgDollarVol": 34190615,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "ZANGER",
-        "SB4%",
-        "QMAG"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 89.8,
-      "alphaPts": 7,
-      "guiraoResistance": 26.6,
-      "pivotGapPct": -0.3,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": true,
-      "overheadResistance": false,
-      "peadDoubleBeat": false,
-      "lastEpsSurprisePct": -25.22,
-      "lastRevenueSurprisePct": 0.5,
-      "positiveSurpriseStreak": 0,
-      "instNetChangePct": null,
-      "udv20": 6.34,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": true,
@@ -4613,7 +4450,7 @@
       "eps": 12,
       "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 45,
+      "earningsDays": 44,
       "earningsDisplay": "~1/31/2027",
       "adr": 4.9,
       "off52": -0.2,
@@ -4622,7 +4459,7 @@
       "isFresh": false,
       "emaStack": true,
       "ppCount": 3,
-      "avgDollarVol": 43219551,
+      "avgDollarVol": 43586934,
       "rsl": false,
       "rslTip": null,
       "breakoutTypes": [
@@ -4648,12 +4485,78 @@
       "lastRevenueSurprisePct": -42.11,
       "positiveSurpriseStreak": 1,
       "instNetChangePct": 14.975,
-      "udv20": 1.83,
+      "udv20": 1.9,
       "insiderClusterBuy": false,
       "shortFloat": null,
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "CRTO",
+      "company": "Criteo S.A.",
+      "theme": "Internet",
+      "themeId": "internet",
+      "layer": "Adtech",
+      "layerStatus": "weak",
+      "layerRank": 82,
+      "layerFlags": [],
+      "tier": "lead",
+      "price": 26.52,
+      "chg": 5.91054,
+      "volume": 23659994,
+      "is9M": true,
+      "dollarMove": 1.48,
+      "fromOpen": 0.34052213393871433,
+      "zvr": 16.05,
+      "cr": 71,
+      "rs": 96,
+      "eps": 58,
+      "epsTip": "EPS Rating 58 — last qtr -42% · prior qtr -77% · 3-yr median +115%/yr",
+      "epsAccel": false,
+      "earningsDays": 45,
+      "earningsDisplay": "~2/1/2027",
+      "adr": 6.7,
+      "off52": -0.8,
+      "sma20Pct": 24.3,
+      "ext20Adr": 3.62,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 6,
+      "avgDollarVol": 34505332,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "ZANGER",
+        "SB4%",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 80.7,
+      "alphaPts": -2,
+      "guiraoResistance": 26.73,
+      "pivotGapPct": -0.79,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": true,
+      "peadDoubleBeat": false,
+      "lastEpsSurprisePct": -25.22,
+      "lastRevenueSurprisePct": 0.5,
+      "positiveSurpriseStreak": 0,
+      "instNetChangePct": null,
+      "udv20": 6.44,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": true,
       "isNew": false,
       "isNewMover": false
     },
@@ -4688,7 +4591,7 @@
       "eps": 82,
       "epsTip": "EPS Rating 82 — last qtr +200% · prior qtr +126% · 3-yr median -120%/yr (incl. −20 for 2 down yr) · accelerating",
       "epsAccel": true,
-      "earningsDays": 40,
+      "earningsDays": 39,
       "earningsDisplay": "~1/26/2027",
       "adr": 5.7,
       "off52": -3.8,
@@ -4697,7 +4600,7 @@
       "isFresh": true,
       "emaStack": true,
       "ppCount": 4,
-      "avgDollarVol": 110333949,
+      "avgDollarVol": 110339509,
       "rsl": false,
       "rslTip": null,
       "breakoutTypes": [
@@ -4763,7 +4666,7 @@
       "eps": 37,
       "epsTip": "EPS Rating 37 — last qtr 0% · prior qtr +6% · 3-yr median -34%/yr (incl. −20 for 2 down yr)",
       "epsAccel": false,
-      "earningsDays": 52,
+      "earningsDays": 51,
       "earningsDisplay": "~2/7/2027",
       "adr": 3.4,
       "off52": -9.1,
@@ -4772,7 +4675,7 @@
       "isFresh": true,
       "emaStack": false,
       "ppCount": 1,
-      "avgDollarVol": 227059047,
+      "avgDollarVol": 227074760,
       "rsl": true,
       "rslTip": "RS line at a new 52-week high on a +6.3% close while price is -5.8% off its high — RS leading price",
       "breakoutTypes": [
@@ -4838,7 +4741,7 @@
       "eps": 16,
       "epsTip": "EPS Rating 16 — last qtr -100% · prior qtr -100% · 3-yr median -100%/yr",
       "epsAccel": false,
-      "earningsDays": 40,
+      "earningsDays": 39,
       "earningsDisplay": "~1/26/2027",
       "adr": 5.2,
       "off52": -8.3,
@@ -4847,7 +4750,7 @@
       "isFresh": true,
       "emaStack": true,
       "ppCount": 1,
-      "avgDollarVol": 354966035,
+      "avgDollarVol": 354980559,
       "rsl": true,
       "rslTip": "RS line at a new 52-week high on a +4.8% close while price is -6.4% off its high — RS leading price",
       "breakoutTypes": [
@@ -4862,8 +4765,8 @@
       "below50": false,
       "score": 70.7,
       "alphaPts": 2,
-      "guiraoResistance": 178.43,
-      "pivotGapPct": -1.77,
+      "guiraoResistance": 178.57,
+      "pivotGapPct": -1.84,
       "guiraoSetup": false,
       "consolValid": false,
       "pivotCleared": false,
@@ -4904,7 +4807,7 @@
       "eps": 65,
       "epsTip": "EPS Rating 65 — last qtr +9% · prior qtr +60% · 3-yr median +3%/yr",
       "epsAccel": false,
-      "earningsDays": 73,
+      "earningsDays": 72,
       "earningsDisplay": "~2/28/2027",
       "adr": 2.7,
       "off52": -3,
@@ -4913,7 +4816,7 @@
       "isFresh": true,
       "emaStack": true,
       "ppCount": 1,
-      "avgDollarVol": 364671212,
+      "avgDollarVol": 365542373,
       "rsl": false,
       "rslTip": null,
       "breakoutTypes": [
@@ -4939,7 +4842,7 @@
       "lastRevenueSurprisePct": 2.57,
       "positiveSurpriseStreak": 3,
       "instNetChangePct": null,
-      "udv20": 1.2,
+      "udv20": 1.21,
       "insiderClusterBuy": false,
       "shortFloat": null,
       "frameworkScore": null,
@@ -4970,7 +4873,7 @@
       "eps": 2,
       "epsTip": "EPS Rating 2 — last qtr -100% · prior qtr -100% · 3-yr median -130%/yr (incl. −30 for 3 down yr)",
       "epsAccel": false,
-      "earningsDays": 39,
+      "earningsDays": 38,
       "earningsDisplay": "~1/25/2027",
       "adr": 4.5,
       "off52": -5.5,
@@ -4979,7 +4882,7 @@
       "isFresh": true,
       "emaStack": true,
       "ppCount": 4,
-      "avgDollarVol": 31837846,
+      "avgDollarVol": 31838164,
       "rsl": false,
       "rslTip": null,
       "breakoutTypes": [
@@ -5036,7 +4939,7 @@
       "eps": 2,
       "epsTip": "EPS Rating 2 — last qtr -100% · prior qtr -100% · 3-yr median -130%/yr (incl. −30 for 3 down yr)",
       "epsAccel": false,
-      "earningsDays": 47,
+      "earningsDays": 46,
       "earningsDisplay": "~2/2/2027",
       "adr": 4.8,
       "off52": -10.7,
@@ -5045,7 +4948,7 @@
       "isFresh": true,
       "emaStack": true,
       "ppCount": 3,
-      "avgDollarVol": 39649689,
+      "avgDollarVol": 39649692,
       "rsl": false,
       "rslTip": null,
       "breakoutTypes": [
@@ -5102,7 +5005,7 @@
       "eps": 6,
       "epsTip": "EPS Rating 6 — last qtr -100% · prior qtr -100% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
       "epsAccel": false,
-      "earningsDays": 47,
+      "earningsDays": 46,
       "earningsDisplay": "~2/2/2027",
       "adr": 6.6,
       "off52": -28.9,
@@ -5111,7 +5014,7 @@
       "isFresh": true,
       "emaStack": false,
       "ppCount": 0,
-      "avgDollarVol": 67470496,
+      "avgDollarVol": 67472330,
       "rsl": false,
       "rslTip": null,
       "breakoutTypes": [
@@ -5137,7 +5040,7 @@
       "lastRevenueSurprisePct": null,
       "positiveSurpriseStreak": 1,
       "instNetChangePct": null,
-      "udv20": 2.31,
+      "udv20": 2.32,
       "insiderClusterBuy": false,
       "shortFloat": 19.93,
       "frameworkScore": null,
@@ -5173,7 +5076,7 @@
       "eps": 99,
       "epsTip": "EPS Rating 99 — last qtr +200% · prior qtr +200% · 3-yr median +100%/yr",
       "epsAccel": false,
-      "earningsDays": 55,
+      "earningsDays": 54,
       "earningsDisplay": "~2/10/2027",
       "adr": 6.8,
       "off52": -56.5,
@@ -5182,7 +5085,7 @@
       "isFresh": false,
       "emaStack": false,
       "ppCount": 0,
-      "avgDollarVol": 2721307471,
+      "avgDollarVol": 2721715065,
       "rsl": false,
       "rslTip": null,
       "breakoutTypes": [
@@ -5243,11 +5146,11 @@
       "fromOpen": 5.342141381234655,
       "zvr": 1.26,
       "cr": 94,
-      "rs": 87,
+      "rs": 88,
       "eps": 50,
       "epsTip": "EPS Rating 50 — last qtr +9% · prior qtr +11% · 3-yr median -3%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 41,
+      "earningsDays": 40,
       "earningsDisplay": "~1/27/2027",
       "adr": 2.8,
       "off52": -4,
@@ -5256,7 +5159,7 @@
       "isFresh": true,
       "emaStack": false,
       "ppCount": 1,
-      "avgDollarVol": 1454817064,
+      "avgDollarVol": 1455025034,
       "rsl": false,
       "rslTip": null,
       "breakoutTypes": [
@@ -5268,7 +5171,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 75.2,
+      "score": 75.4,
       "alphaPts": 6,
       "guiraoResistance": 727.56,
       "pivotGapPct": -4,
@@ -5312,7 +5215,7 @@
       "eps": 50,
       "epsTip": "EPS Rating 50 — last qtr -1% · prior qtr +15% · 3-yr median +4%/yr",
       "epsAccel": false,
-      "earningsDays": 38,
+      "earningsDays": 37,
       "earningsDisplay": "~1/24/2027",
       "adr": 3.4,
       "off52": -6,
@@ -5321,7 +5224,7 @@
       "isFresh": true,
       "emaStack": false,
       "ppCount": 0,
-      "avgDollarVol": 372276003,
+      "avgDollarVol": 372634554,
       "rsl": false,
       "rslTip": null,
       "breakoutTypes": [
@@ -5377,7 +5280,7 @@
       "eps": 56,
       "epsTip": "EPS Rating 56 — last qtr -60% · prior qtr -20% · 3-yr median +90%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 39,
+      "earningsDays": 38,
       "earningsDisplay": "~1/25/2027",
       "adr": 5.8,
       "off52": -1.6,
@@ -5386,7 +5289,7 @@
       "isFresh": false,
       "emaStack": true,
       "ppCount": 3,
-      "avgDollarVol": 21042648,
+      "avgDollarVol": 21042702,
       "rsl": false,
       "rslTip": null,
       "breakoutTypes": [
@@ -5442,7 +5345,7 @@
       "eps": 91,
       "epsTip": "EPS Rating 91 — last qtr +200% · prior qtr +200% · 3-yr median -100%/yr",
       "epsAccel": false,
-      "earningsDays": 46,
+      "earningsDays": 45,
       "earningsDisplay": "~2/1/2027",
       "adr": 4.7,
       "off52": -10.9,
@@ -5451,7 +5354,7 @@
       "isFresh": true,
       "emaStack": true,
       "ppCount": 3,
-      "avgDollarVol": 81310463,
+      "avgDollarVol": 81391642,
       "rsl": false,
       "rslTip": null,
       "breakoutTypes": [
@@ -5507,16 +5410,16 @@
       "eps": 30,
       "epsTip": "EPS Rating 30 — last qtr +3% · prior qtr -100% · 3-yr median -8%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 47,
+      "earningsDays": 46,
       "earningsDisplay": "~2/2/2027",
       "adr": 2.7,
       "off52": -0.7,
       "sma20Pct": 5.7,
-      "ext20Adr": 2.11,
+      "ext20Adr": 2.1,
       "isFresh": false,
       "emaStack": true,
       "ppCount": 2,
-      "avgDollarVol": 86177738,
+      "avgDollarVol": 86178006,
       "rsl": false,
       "rslTip": null,
       "breakoutTypes": [
@@ -5572,7 +5475,7 @@
       "eps": 58,
       "epsTip": "EPS Rating 58 — last qtr -7% · prior qtr +49% · 3-yr median +6%/yr",
       "epsAccel": false,
-      "earningsDays": 48,
+      "earningsDays": 47,
       "earningsDisplay": "~2/3/2027",
       "adr": 3,
       "off52": -6.2,
@@ -5581,7 +5484,7 @@
       "isFresh": true,
       "emaStack": false,
       "ppCount": 2,
-      "avgDollarVol": 238358937,
+      "avgDollarVol": 238366588,
       "rsl": false,
       "rslTip": null,
       "breakoutTypes": [
@@ -5642,7 +5545,7 @@
       "eps": 59,
       "epsTip": "EPS Rating 59 — last qtr +4% · prior qtr +24% · 3-yr median +15%/yr",
       "epsAccel": false,
-      "earningsDays": 55,
+      "earningsDays": 54,
       "earningsDisplay": "~2/10/2027",
       "adr": 4,
       "off52": -17.4,
@@ -5651,7 +5554,7 @@
       "isFresh": true,
       "emaStack": true,
       "ppCount": 2,
-      "avgDollarVol": 89906815,
+      "avgDollarVol": 89908127,
       "rsl": false,
       "rslTip": null,
       "breakoutTypes": [
@@ -5707,7 +5610,7 @@
       "eps": 90,
       "epsTip": "EPS Rating 90 — last qtr +200% · prior qtr +200% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 47,
+      "earningsDays": 46,
       "earningsDisplay": "~2/2/2027",
       "adr": 4.1,
       "off52": -3.4,
@@ -5716,7 +5619,7 @@
       "isFresh": true,
       "emaStack": true,
       "ppCount": 0,
-      "avgDollarVol": 55604759,
+      "avgDollarVol": 55625675,
       "rsl": false,
       "rslTip": null,
       "breakoutTypes": [
@@ -5741,7 +5644,7 @@
       "lastRevenueSurprisePct": 1.32,
       "positiveSurpriseStreak": 0,
       "instNetChangePct": null,
-      "udv20": 1.83,
+      "udv20": 1.84,
       "insiderClusterBuy": false,
       "shortFloat": null,
       "frameworkScore": null,
@@ -5777,7 +5680,7 @@
       "eps": 12,
       "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 47,
+      "earningsDays": 46,
       "earningsDisplay": "~2/2/2027",
       "adr": 6,
       "off52": -24.2,
@@ -5786,7 +5689,7 @@
       "isFresh": true,
       "emaStack": true,
       "ppCount": 2,
-      "avgDollarVol": 32038218,
+      "avgDollarVol": 32051737,
       "rsl": false,
       "rslTip": null,
       "breakoutTypes": [
@@ -5847,7 +5750,7 @@
       "eps": 12,
       "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 47,
+      "earningsDays": 46,
       "earningsDisplay": "~2/2/2027",
       "adr": 8,
       "off52": -30.3,
@@ -5856,7 +5759,7 @@
       "isFresh": false,
       "emaStack": false,
       "ppCount": 0,
-      "avgDollarVol": 220526179,
+      "avgDollarVol": 220530734,
       "rsl": false,
       "rslTip": null,
       "breakoutTypes": [
@@ -5912,7 +5815,7 @@
       "eps": null,
       "epsTip": "",
       "epsAccel": false,
-      "earningsDays": 54,
+      "earningsDays": 53,
       "earningsDisplay": "~2/9/2027",
       "adr": 10.3,
       "off52": -61.2,
@@ -5921,7 +5824,7 @@
       "isFresh": false,
       "emaStack": false,
       "ppCount": 3,
-      "avgDollarVol": 147629881,
+      "avgDollarVol": 147649527,
       "rsl": false,
       "rslTip": null,
       "breakoutTypes": [
@@ -5977,7 +5880,7 @@
       "eps": 72,
       "epsTip": "EPS Rating 72 — last qtr +88% · prior qtr +41% · 3-yr median -24%/yr (incl. −20 for 2 down yr) · accelerating",
       "epsAccel": true,
-      "earningsDays": 46,
+      "earningsDays": 45,
       "earningsDisplay": "~2/1/2027",
       "adr": 6.2,
       "off52": -19.3,
@@ -5986,7 +5889,7 @@
       "isFresh": true,
       "emaStack": true,
       "ppCount": 1,
-      "avgDollarVol": 1314354361,
+      "avgDollarVol": 1315780768,
       "rsl": false,
       "rslTip": null,
       "breakoutTypes": [
@@ -6011,7 +5914,7 @@
       "lastRevenueSurprisePct": 3.51,
       "positiveSurpriseStreak": 19,
       "instNetChangePct": 4.303,
-      "udv20": 0.83,
+      "udv20": 0.84,
       "insiderClusterBuy": false,
       "shortFloat": null,
       "frameworkScore": null,
