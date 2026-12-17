@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-17T08:27",
- "universe": 2938,
- "in_layer": 2412,
+ "generated": "2026-12-17T18:24",
+ "universe": 2934,
+ "in_layer": 2419,
  "layers": 161,
  "checks": [
   {
@@ -38,10 +38,9 @@
   {
    "id": "unplaced_liquid",
    "label": "Liquid (\u2265$10M/day) names in no layer",
-   "count": 2,
+   "count": 1,
    "items": [
-    "JMUB",
-    "GLPI"
+    "JMUB"
    ],
    "status": "warn",
    "note": ""
@@ -49,7 +48,7 @@
   {
    "id": "untagged",
    "label": "Liquid (\u2265$25M/day) non-REITs with no theme tag",
-   "count": 14,
+   "count": 15,
    "items": [
     "SKHY",
     "CBRS",
@@ -57,14 +56,15 @@
     "VYLR",
     "SUNB",
     "MMED",
+    "QNT",
     "JMUB",
     "JCPB",
-    "QNT",
+    "FRVO",
     "FDXF",
     "BSP",
-    "FRVO",
+    "MBGL",
     "HTHT",
-    "MBGL"
+    "DFAC"
    ],
    "status": "warn",
    "note": ""
@@ -90,11 +90,13 @@
   },
   {
    "id": "stale_prices",
-   "label": "Liquid names whose price history is behind 2026-12-16",
-   "count": 5,
+   "label": "Liquid names whose price history is behind 2026-12-17",
+   "count": 7,
    "items": [
     "ARQQ",
     "CWH",
+    "IRDM",
+    "KDK",
     "OGN",
     "RCAT",
     "UAMY"

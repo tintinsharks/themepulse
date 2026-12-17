@@ -37,7 +37,7 @@
   "entered": "2026-11-24",
   "px": 212.08,
   "layer": "Oncology",
-  "peak": 253.34,
+  "peak": 268.83,
   "last_seen": "2026-12-17",
   "ondeck": false
  },
@@ -165,7 +165,7 @@
   "entered": "2026-12-09",
   "px": 43.21,
   "layer": "Cloud + Network Sec",
-  "peak": 44.62,
+  "peak": 45.63,
   "last_seen": "2026-12-17",
   "ondeck": true
  },
@@ -224,7 +224,7 @@
   "px": 32.22,
   "layer": "Platform + Endpoint",
   "peak": 33.68,
-  "last_seen": "2026-12-16",
+  "last_seen": "2026-12-17",
   "ondeck": true
  },
  "DHT": {
@@ -291,6 +291,22 @@
   "layer": "Streaming / Media",
   "peak": 40.65,
   "last_seen": "2026-12-15",
+  "ondeck": false
+ },
+ "MU": {
+  "entered": "2026-12-17",
+  "px": 836.77,
+  "layer": "Memory + Storage",
+  "peak": 836.77,
+  "last_seen": "2026-12-17",
+  "ondeck": true
+ },
+ "SNDK": {
+  "entered": "2026-12-17",
+  "px": 97.61,
+  "layer": "Memory + Storage",
+  "peak": 97.61,
+  "last_seen": "2026-12-17",
   "ondeck": false
  }
 }
