@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-16-pm.json",
+  "latest": "brief-2026-12-17-am.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-17-am",
+      "date": "2026-12-17",
+      "session": "am",
+      "label": "Dec 17 Premarket",
+      "file": "brief-2026-12-17-am.json",
+      "regime": "Market Update"
+    },
     {
       "id": "brief-2026-12-16-pm",
       "date": "2026-12-16",
@@ -712,14 +720,6 @@
       "label": "Tue Dec 1 — Premarket",
       "file": "brief-2026-12-01-am.json",
       "regime": "50%–65% Selective Exposure (Day-7 FTD Uptrend; SPY Gapping Above $733.34 200d SMA; VIX Low 20.28)"
-    },
-    {
-      "id": "brief-2026-11-30-pm",
-      "date": "2026-11-30",
-      "session": "pm",
-      "label": "Postmarket Brief — 2026-11-30",
-      "file": "brief-2026-11-30-pm.json",
-      "regime": "Constructive / Selective Offense (50%-65% Exposure)"
     }
   ]
 }
