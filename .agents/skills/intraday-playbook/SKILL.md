@@ -15,18 +15,24 @@ Use this skill whenever the user asks to run the **ThemePulse intraday playbook*
    ```
    - Automatically skips weekends and US market holidays (pass `--force` only when testing after hours).
    - Because `--require-live` connects to `https://themepulse.vercel.app`, if the first sandboxed attempt exits with code 2 (`live quotes required but unavailable`), retry the same command outside the sandbox so it pulls live quotes and 30m ORH bars.
-   - Authenticates to `https://themepulse.vercel.app/api/auth` using `TP_PIN` from `.env.local`, pulls live quotes via `/api/live`, runs live 30m Opening Range High (`ORH`) checks via `/api/ohlc` during RTH, and saves the briefing to `reports/playbook-YYYY-MM-DD-HHMM-PT.md` and `reports/playbook-latest.md`.
+   - Authenticates to `https://themepulse.vercel.app/api/auth` using `TP_PIN` from `.env.local`, pulls live quotes via `/api/live`, batches up to 48 candidates through `/api/ohlc` (`30m`, `5d`) for live 30m Opening Range (`ORH`) and Armed/Triggered pivot levels (including after-close `--force` runs), and saves the briefing to `reports/playbook-YYYY-MM-DD-HHMM-PT.md` and `reports/playbook-latest.md`.
 
 2. **Synthesize the desk callout for the current session phase (with strict execution guardrails)**:
-   - **Tape, Market Gate & Afternoon Event Risk FIRST**:
-     - Lead with the **Market Gate** (`decision`, `score/100`, `regime`, `VIX`, `10Y`), `SPY`/`QQQ`/`IWM`/`DIA` (`Chg%`, `CR%`, MA status), and **`Leader Damage`** count.
+   - **Tape, Staleness, Market Gate & Afternoon Event Risk FIRST**:
+     - Lead with the **Market Gate** (`decision`, `score/100`, `regime`, `VIX`, `10Y`), `SPY`/`QQQ`/`IWM`/`DIA` (`Chg%`, `Opn%`, `CR%`, MA status), and **`Leader Damage`** count, and surface any `⚠️ STALE PIPELINE` warning before sizing entries.
      - **🚨 `Leader Damage ≥ 8` Early-Warning Siren**: Whenever `Leader Damage` hits `≥ 8` — **even while `SPY`/`QQQ` are still green** — immediately call out **ACTIVE DISTRIBUTION TRAP**, freeze all new buys, and tighten stops on open positions (proven 60-minute leading indicator before full index reversals).
      - **🔴 RED LIGHT Hard Power-Hour Entry Rule**: Whenever Market Gate is `NO` (score < 55) or ≥2 major indexes sit below their 50d/200d (no confirmed FTD), enforce **NO NEW ENTRIES BEFORE POWER HOUR (`12:30 PM PT / 3:30 PM ET`, `CR ≥ 75%`, `ZVR ≥ 1.3×`)** — **explicitly including morning analyst-upgrade gaps even on `A+` institutional leaders** (e.g., `SN` BTIG $300 PT), which institutions routinely use as exit liquidity in downtrends. Treat all morning strength strictly as **Watchlist Only**.
      - **Same-Day & Overnight Binary Catalysts / EOD Squat Cut**: Check for afternoon Fed speakers, Treasury auctions, AMC sector bellwether earnings, and next-morning CPI/PPI/FOMC prints. When Market Gate is `NO` / `Size: NONE`, explicitly advise cutting or trimming any active position printing a failed-gap / weak-CR (`CR < 25%`) squat before the bell rather than carrying it overnight into binary macro risk.
-   - **Top 2–3 Surging Themes/Layers Right Now**: Call out the strongest `🔥 Surging Live` non-Healthcare layers (`Med%`, `vsSPY`, `green/n`, `Vol×`, active breakouts) and note any `ROC²` inflections (`↗`/`▲`) confirming the move.
-   - **Mandatory Volume-Conviction Split on Actionable Tickers** *(NEVER lump thin-volume morning pops with real institutional breakouts)*:
+   - **👑 TML Live Pulse & Breadth (Section 1B)**: Report the institutional True Market Leaders breadth verdict (`BROAD LEADER STRENGTH` / `MIXED / SELECTIVE` / `LEADER DISTRIBUTION`, `% green`, `CR ≥ 65%`, `Med vsSPY`) and highlight the top non-Healthcare TMLs (plus 1-line Healthcare/Biotech summary).
+   - **🔥 Cross-Scanner Leaders, Armed 30m Pivots & Specialist Triggers (Section 1C)**:
+     - Call out top multi-family **Cross-Scanner Leaders** (Confluence, O'Neil, Elite RS, Classic Mom, EP/PEG, 13F, 30m Pivot, ATR Alpha / RS Blue Dot context).
+     - Highlight **🎯 Tight Armed / Triggered 30m Pivots (`<= 2.0%` risk)** with exact `$entry / Stop $stop · risk% · OR status`.
+     - Note **⚡ Specialist Triggers**: **Day-0 EP / BGU** breakaway gaps and **DE-Ready PEGs** (or top consolidating PEGs on deck).
+     - Call out **🗜 VCS 80+ Critical Compression & Coiled Ranges** showing multi-day tight bases, 13d consolidation ranges, and `⚡ BO CONFIRMED` volume breakouts (`ZVR ≥ 1.5×`).
+   - **Top 2–3 Surging Themes/Layers Right Now (Leadership vs. Relief Bounce Split)**: Call out the strongest `🔥 Surging Live` non-Healthcare **True Leadership** layers (`Lyr RS ≥ 50` or `ROC² ≥ +5`; report `Med%`, `vsSPY`, `green/n`, `Vol×`, active breakouts), separate out **↩️ Downtrend Relief Bounces** (`Lyr RS < 50` & `ROC² < +5`), and note any `ROC²` inflections (`↗`/`▲`) confirming the move.
+   - **Mandatory Volume-Conviction Split on Top 3–5 Actionable Tickers** *(NEVER lump thin-volume morning pops with real institutional breakouts)*:
      - **✅ Volume-Confirmed (`ZVR ≥ 1.3×`, `CR ≥ 75%`)**: Highlight separately as the only true institutional bids.
-     - **⚠️ Unconfirmed / Squat Risk (`ZVR < 1.2×` on `+2.5%+` move)**: Call out explicitly as **`⚠️ THIN VOL — DO NOT CHASE`** (e.g., `+5%` on `0.8×–0.9×` ZVR). Demand `ZVR ≥ 1.3×` or Power Hour `CR ≥ 75%` confirmation before treating it as actionable.
+     - **⚠️ Unconfirmed / Squat Risk (`ZVR < 1.2×` on `+2.5%+` move, or `GAP FADE`)**: Call out explicitly as **`⚠️ THIN VOL — DO NOT CHASE`** (e.g., `+5%` on `0.8×–0.9×` ZVR) or **`⚠️ GAP FADE`**. Demand `ZVR ≥ 1.3×` or Power Hour `CR ≥ 75%` confirmation before treating it as actionable.
      - **Structure, Extension & Entry-Cushion Audit**: Always surface any `⚠️ CHASE` (`+4%+` above prior close on `< 1.5× ZVR`), `⚠️ EXT/THIN BASE` (`≥ +90%` in 90d with `< 3w` base / invalid consolidation), `⚠️ UNPROFITABLE` (negative profit margin turnaround beta), or `⚠️ WEAK CR` (`< 65%`), and give exact **LOD / 20d SMA stop cushion** so entries never start underwater.
      - Match the current Pacific Time window:
        - **7:05 AM PT (Open Thrust)**: `Tight Bases (2DT)` & `Early` with `ORH`, **`ZVR ≥ 1.5×–2.0×`**, and green `vsSPY` (skip thin-vol gaps under RED LIGHT).
@@ -34,8 +40,8 @@ Use this skill whenever the user asks to run the **ThemePulse intraday playbook*
        - **10:00 AM PT (Midday Rotation)**: Newly surging layers + `ROC²` inflections + `Leader Damage` check + afternoon Fed/macro check.
        - **11:00 AM PT (Afternoon Leaders & Pullbacks)**: Leaders holding gains (`CR ≥ 65%`, `vsSPY > 0`) + `Pullback` setups **excluding** `⚠️` rolling-over `ROC² < -15↘` layers.
        - **12:30 PM PT (Power Hour)**: Highest-probability entries — `Tight Bases`, `Early`, `Pullback`, and `★ Go-To` holding **`CR ≥ 75%`** on **`ZVR ≥ 1.5×`**.
-   - **Catalyst Check**: If web search is available and any top 3 ticker has no live headline in the scan output, run a quick news check (`<TICKER> stock news today`) to confirm the catalyst and note any earnings risk.
-   - **Avoid List**: Briefly note rolling-over `ROC²` layers (`↘`), thin-vol squat traps, or fading/damaged leaders so the user avoids traps.
+   - **Earnings / Peer-ER & Catalyst Guardrails**: Call out any `⚠️ ER Xd` or `⚠️ Peer ER: <PEER> (Xd)` flags surfaced across tables; if web search is available and any top 3 ticker has no live headline in the scan output, run a quick news check (`<TICKER> stock news today`) to confirm the catalyst and note any earnings risk.
+   - **Avoid List & Quarantined Buyout Pins**: Briefly note rolling-over `ROC²` layers (`↘`), thin-vol squat / gap-fade traps, fading/damaged leaders, and any **🚫 Quarantined Buyout Pins** (automatically excluded from actionable queues and Quick Copy).
    - **Quick Copy**: Include a clean comma-separated TradingView watchlist string of the top 5–8 tickers and link to `reports/playbook-latest.md`.
 
 3. **Systematic Sync to Google Sheets (`ThemePulse Setup Performance Tracker`)** *(when `gsheets` is available and the user asks to log or during EOD/key intraday reviews)*:

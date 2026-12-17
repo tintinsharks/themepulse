@@ -36,9 +36,11 @@ import {
   etClock,
   scoreZangerCandidate,
   computeDruckenmillerRoc2,
+  computeLayerDayFlow,
   computeLiveLayerHeat,
   sessionElapsedFrac,
 } from "../src/lead/math.js";
+import { loadPipelineBundle } from "./pipeline-loader.mjs";
 import {
   buildGoToBriefingAnalysis,
   buildPresetScreensDigest,
@@ -273,18 +275,9 @@ export function isMarketScanWindow(now = new Date()) {
 
 export async function runZangerScan({ offline = false, write = true, now = new Date(), stateFile = null } = {}) {
   loadEnvLocal();
-  const dash = readJson("public/dashboard_data.json");
-  const rot = readJson("public/data/rs_rotation.json");
-  const hist = readJson("public/data/rank_history.json") || {};
-  const chain = readJson("public/data/chain_layers.json") || [];
-  const lb = readJson("public/data/layer_breadth.json") || {};
-  const profiles = readJson("public/data/rvol_profiles.json") || null;
-  const monitor = readJson("public/market_monitor.json") || null;
+  const bundle = await loadPipelineBundle({ root: ROOT, baseUrl: BASE_URL, offline });
+  const { dash, rot, hist, chain, lb, profiles, monitor, pipelineSource, pipelineDate } = bundle;
   const prevState = stateFile ? readJson(stateFile) : null;
-
-  if (!dash?.stocks || !rot?.layers) {
-    throw new Error("Missing public/dashboard_data.json or public/data/rs_rotation.json");
-  }
 
   const rawMap = {};
   for (const s of dash.stocks) {
@@ -324,7 +317,8 @@ export async function runZangerScan({ offline = false, write = true, now = new D
     const conf = layerConfirm(lb?.layers?.[key]);
     const held = rankHeld(ph);
     const trend = rankTrend(ph);
-    const row = { ...l, key, tks, st, peak, stats, conf, held, trend };
+    const dayFlow = computeLayerDayFlow(tks, stockMap, { isLive: false, volFrac: 1 });
+    const row = { ...l, key, tks, hist: ph, st, peak, stats, conf, held, trend, today: dayFlow.today, dayFlow };
     row.flags = layerFlags(row);
     return row;
   });
@@ -346,7 +340,7 @@ export async function runZangerScan({ offline = false, write = true, now = new D
     .filter((l) => l.st === "emerg" && (l.conf?.passed?.length ?? 0) >= 2)
     .sort((a, b) => b.now - a.now);
 
-  // Build candidate pool: liquid above-50d names in leading/emerging layers + RS>=70 + Go-To candidates + prior-hour breakouts
+  // Build candidate pool: liquid above-50d names in leading/emerging layers + RS>=70 + institutional TMLs + Go-To candidates + EP/PEG setups + prior-hour breakouts
   const poolSet = new Set();
   for (const [t, s] of Object.entries(stockMap)) {
     if (!(s.close > 0) || pinReason(s)) continue;
@@ -357,12 +351,26 @@ export async function runZangerScan({ offline = false, write = true, now = new D
       }
     }
     if (
+      (s.market_cap_raw ?? 0) >= 10e9 &&
+      (s.avg_dollar_vol_raw ?? 0) >= 100e6 &&
+      (s.rs_rank ?? 0) >= 88 &&
+      s.above_50ma
+    ) {
+      poolSet.add(t);
+    }
+    if (
       (s.avg_dollar_vol_raw ?? 0) >= DEFAULT_GOTO_PRESET.minDollarVol &&
       (s.off_52w_high ?? -99) >= -15 &&
       (s.adr20 ?? s.adr_pct ?? 0) >= DEFAULT_GOTO_PRESET.minAdr
     ) {
       poolSet.add(t);
     }
+  }
+  for (const sig of dash.ep_signals || []) {
+    if (sig?.ticker && stockMap[sig.ticker]) poolSet.add(sig.ticker);
+  }
+  for (const peg of dash.peg_setups || []) {
+    if (peg?.ticker && stockMap[peg.ticker]) poolSet.add(peg.ticker);
   }
   for (const t of prevState?.seenBreakouts || []) {
     if (stockMap[t]) poolSet.add(t);
@@ -529,6 +537,22 @@ export async function runZangerScan({ offline = false, write = true, now = new D
     isLive: isLiveQuotesNow,
     volFrac: isLiveQuotesNow ? sessionElapsedFrac(now) : 1,
   });
+  if (isLiveQuotesNow) {
+    for (const l of layers) {
+      const h = liveLayerHeat.byKey.get(l.key);
+      if (h?.hasLive) {
+        l.today = h.medChg;
+        l.dayFlow = {
+          ...(l.dayFlow || {}),
+          today: h.medChg,
+          pctGreen: h.pctGreen,
+          pctUp: h.pctGreen,
+          surging: h.isSurging,
+          rvol: h.avgZvr ?? l.dayFlow?.rvol ?? null,
+        };
+      }
+    }
+  }
 
   const HEALTH_RE = /\b(health|biotech|pharma|medtech|medical|oncology|genomics|glp-1|therapeutics|hospital|managed care|diagnostics|life sci)/i;
   const roc2All = (layers || [])
@@ -557,11 +581,12 @@ export async function runZangerScan({ offline = false, write = true, now = new D
     spyChg,
   });
 
+  const resolvedPipelineDate = dash.date || pipelineDate;
   const scanCtx = {
     stamp,
     mode,
     clock,
-    pipelineDate: dash.date,
+    pipelineDate: resolvedPipelineDate,
     leadingLayers,
     emergingLayers,
     zangerMovers,
@@ -605,7 +630,9 @@ export async function runZangerScan({ offline = false, write = true, now = new D
     clock,
     mode,
     phase,
-    pipelineDate: dash.date,
+    pipelineDate: resolvedPipelineDate,
+    pipelineLastRun: pipelineDate,
+    pipelineSource,
     reportPath,
     market,
     spyChg,
@@ -616,6 +643,14 @@ export async function runZangerScan({ offline = false, write = true, now = new D
     tickerLayer,
     allScored: allUnfilteredScored,
     hasLiveQuotes: isLiveQuotesNow,
+    stockMap,
+    liveQuotes,
+    tiers,
+    profiles,
+    themes: dash.themes || [],
+    epSignals: dash.ep_signals || [],
+    pegSetups: dash.peg_setups || [],
+    historicalEarningsMovers: dash.historical_earnings_movers || [],
     _token: token,
     delta: {
       hasPriorState: delta.hasPriorState,
@@ -913,7 +948,21 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   }
 
   if (flags.has("--json")) {
-    console.log(JSON.stringify({ ...res, markdown: undefined, emailHtml: undefined }, null, 2));
+    const {
+      markdown: _md,
+      emailHtml: _html,
+      _token: _tok,
+      stockMap: _stockMap,
+      liveQuotes: _liveQuotes,
+      tiers: _tiers,
+      profiles: _profiles,
+      themes: _themes,
+      epSignals: _epSignals,
+      pegSetups: _pegSetups,
+      historicalEarningsMovers: _historicalEarningsMovers,
+      ...jsonOut
+    } = res;
+    console.log(JSON.stringify(jsonOut, null, 2));
   } else {
     console.log(res.markdown);
     if (res.reportPath) console.error(`\nSaved report: ${res.reportPath}`);

@@ -288,7 +288,8 @@ export function ChartPanelInline({
   }, []);
   useEffect(() => {
     const onChartTf = (e) => {
-      const next = e?.detail;
+      const raw = e?.detail;
+      const next = raw === "1d" ? "D" : raw === "1wk" ? "W" : raw;
       if (next === "30m" || next === "D" || next === "W") {
         setTf(next);
         try { localStorage.setItem("themepulse-chart-tf", next); } catch {}

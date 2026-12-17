@@ -10,6 +10,7 @@ import { useAriaTheme } from "../themeContext.js";
 import { computeRvolAtTime, detectRvolAtTimeSurge, formatEtTime } from "../lead/pivot30mMath.js";
 import { detectChartPatterns } from "../lead/patternMath.js";
 import { analyzeAdxcellenceBars, computeDmiAdx, detectDmiChartSetups } from "../lead/adxcellenceMath.js";
+import { computeVcsSeries, analyzeVcsLatest, VCS_COLORS } from "../lead/vcsMath.js";
 
 export { computeVcpSeries };
 
@@ -255,6 +256,7 @@ export function DailyChartSVG({
   const svgRef = React.useRef(null);
   const containerRef = React.useRef(null);
   const dragRef = React.useRef(null);
+  const pendingVcsRef = React.useRef(0);
   const [containerW, setContainerW] = useState(900);
   const [containerH, setContainerH] = useState(380);
   const [volSubTab, setVolSubTab] = useState(() => (isIntraday ? "rvol" : "vol"));
@@ -320,8 +322,38 @@ export function DailyChartSVG({
   useEffect(() => {
     setVolSubTab((prev) => {
       if (isIntraday) return prev === "rsi" ? "rsi" : "rvol";
+      if (pendingVcsRef.current && Date.now() - pendingVcsRef.current < 1000) {
+        pendingVcsRef.current = 0;
+        return "vcs";
+      }
       return prev === "rvol" ? "vol" : prev;
     });
+  }, [isIntraday]);
+
+  // External sub-pane sync (e.g., VCS Scanner clicking a ticker switches to "vcs")
+  useEffect(() => {
+    const onSubTab = (e) => {
+      const raw = typeof e?.detail === "string"
+        ? e.detail
+        : (e?.detail?.tab ?? e?.detail?.subTab ?? e?.detail?.subtab);
+      const tab = typeof raw === "string" ? raw.toLowerCase() : "";
+      if (tab === "vcs") {
+        if (!isIntraday) {
+          pendingVcsRef.current = 0;
+          setVolSubTab("vcs");
+        } else {
+          pendingVcsRef.current = Date.now();
+        }
+      } else if (tab === "vol" || tab === "rsi" || tab === "dmi") {
+        pendingVcsRef.current = 0;
+        setVolSubTab(tab);
+      } else if (tab === "rvol" && isIntraday) {
+        pendingVcsRef.current = 0;
+        setVolSubTab("rvol");
+      }
+    };
+    window.addEventListener("tp-chart-subtab", onSubTab);
+    return () => window.removeEventListener("tp-chart-subtab", onSubTab);
   }, [isIntraday]);
 
   // Pre-compute MAs and VCP scores on the full dataset (expensive, only when ohlc changes)
@@ -391,6 +423,10 @@ export function DailyChartSVG({
       }
     }
 
+    // Volatility Contraction Score (VCS) — non-intraday charts only
+    const vcsSeries = !isIntraday ? computeVcsSeries(ohlc) : null;
+    const vcsLatest = !isIntraday ? analyzeVcsLatest(ohlc) : null;
+
     return {
       ema10: calcEMA(fullC, 10),
       ema20: calcEMA(fullC, 20),
@@ -407,9 +443,11 @@ export function DailyChartSVG({
       dmiSeries,
       dmiSetups,
       adxAnalysis,
+      vcsSeries,
+      vcsLatest,
       totalBars: ohlc.length,
     };
-  }, [ohlc]);
+  }, [ohlc, isIntraday]);
 
   // Render the visible window
   const chartData = useMemo(() => {
@@ -426,10 +464,11 @@ export function DailyChartSVG({
     const dmiH = showDmi && volSubTab !== "dmi" && precomputed.dmiSeries ? 88 : 0;
     const dmiGap = dmiH > 0 ? 8 : 0;
     // Price panel fills the available container height while reserving exact space
-    // for the legend row + optional RVol@T persistence strip (or daily RS legend) + optional dedicated DMI pane.
+    // for the legend row + optional RVol@T / VCS readout strip (or daily RS legend) + optional dedicated DMI pane.
     const hasRvolStrip = Boolean(isIntraday && volSubTab === "rvol" && rvolAtTime?.summary);
+    const hasVcsStrip = Boolean(!isIntraday && volSubTab === "vcs" && precomputed.vcsSeries?.length);
     const hasRsStrip = Boolean(!isIntraday && showRS);
-    const footerReserve = 24 + (hasRvolStrip ? 26 : 0) + (hasRsStrip ? 18 : 0);
+    const footerReserve = 24 + (hasRvolStrip ? 26 : 0) + (hasVcsStrip ? 26 : 0) + (hasRsStrip ? 18 : 0);
     const priceH = Math.max(170, Math.min(900, (containerH || 380) - volH - volGap - dmiH - dmiGap - pad.t - pad.b - footerReserve));
     const totalH = priceH + volGap + volH + dmiGap + dmiH + pad.t + pad.b;
     const chartRight = W - pad.r;
@@ -1113,6 +1152,103 @@ export function DailyChartSVG({
       );
     }
 
+    // ── 13-Bar VCS Consolidation Range Box & Breakout Trigger on Price Panel ──
+    let vcsBoxBgEl = null;
+    let vcsBoxFgEl = null;
+    const vcsLatest = !isIntraday ? precomputed.vcsLatest : null;
+    const vcsBoxActive = Boolean(
+      !isIntraday &&
+      vcsLatest?.ok &&
+      (vcsLatest.score >= 80 || (volSubTab === "vcs" && vcsLatest.score >= 60)) &&
+      vcsLatest.range?.high > 0 &&
+      vcsLatest.range?.low > 0
+    );
+    if (vcsBoxActive) {
+      const rHi = vcsLatest.range.high;
+      const rLo = vcsLatest.range.low;
+      if (rHi >= pMin && rHi <= pMax && rLo >= pMin && rLo <= pMax) {
+        const boxStartGlobal = Math.max(0, total - Math.min(13, total));
+        const visStart = Math.max(0, boxStartGlobal - start);
+        const visEnd = Math.min(bars.length - 1, total - 1 - start);
+        if (visStart <= visEnd && visEnd >= 0) {
+          const isCrit = vcsLatest.score >= 80;
+          const bx0 = pad.l + visStart * (bw + gap);
+          const bx1 = pad.l + visEnd * (bw + gap) + bw;
+          const boxW = Math.max(2, bx1 - bx0);
+          const yTop = py(rHi);
+          const yBot = py(rLo);
+          const boxH = Math.max(2, yBot - yTop);
+          const fillCol = isCrit ? "rgba(0,230,118,0.08)" : "rgba(41,98,255,0.07)";
+          const strokeCol = isCrit ? VCS_COLORS.high : VCS_COLORS.low;
+          const borderCol = isCrit ? "rgba(0,230,118,0.28)" : "rgba(41,98,255,0.28)";
+          const rngStr = vcsLatest.range.pct != null ? ` (${vcsLatest.range.pct.toFixed(1)}% rng)` : "";
+          const boLbl = `VCS BO $${fmtPrice(rHi)}${rngStr}`;
+          const boLblW = boLbl.length * 4.7 + 9;
+          const boLblX = Math.max(pad.l + 2, Math.min(chartRight - boLblW - 2, bx0));
+          let boLblY = Math.max(pad.t + 10, Math.min(pad.t + priceH - 4, yTop - 3));
+          if (activePivotPx != null && activePivotPx >= pMin && activePivotPx <= pMax) {
+            const pvY = Math.max(pad.t + 10, Math.min(pad.t + priceH - 4, py(activePivotPx) - 3));
+            if (Math.abs(boLblY - pvY) < 13 && boLblX + boLblW > chartRight - 110) {
+              boLblY = yTop + 12 <= pad.t + priceH - 2 ? yTop + 12 : Math.max(pad.t + 10, boLblY - 13);
+            }
+          }
+          const tipText = `VCS ${vcsLatest.score.toFixed(1)} ${vcsLatest.label} · ${vcsLatest.daysTight}d tight · ${vcsLatest.isHigherLow ? "HL ✓" : "LL ×0.75"} · 13-bar range $${fmtPrice(rLo)}–$${fmtPrice(rHi)}${rngStr}`;
+          vcsBoxBgEl = (
+            <rect
+              key="vcs_range_box"
+              x={bx0}
+              y={yTop}
+              width={boxW}
+              height={boxH}
+              fill={fillCol}
+              stroke={borderCol}
+              strokeWidth={0.75}
+              rx={1.5}
+            />
+          );
+          vcsBoxFgEl = (
+            <g key="vcs_bo_trigger">
+              <title>{tipText}</title>
+              <line
+                x1={bx0}
+                y1={yTop}
+                x2={chartRight}
+                y2={yTop}
+                stroke={strokeCol}
+                strokeWidth={1}
+                strokeDasharray="4,3"
+                opacity={0.78}
+              />
+              <rect
+                x={boLblX}
+                y={boLblY - 8.5}
+                width={boLblW}
+                height={11}
+                rx={2}
+                fill={CH_ARIA.bg}
+                fillOpacity={0.92}
+                stroke={strokeCol}
+                strokeWidth={0.7}
+                opacity={0.95}
+              />
+              <text
+                x={boLblX + boLblW / 2}
+                y={boLblY - 0.8}
+                textAnchor="middle"
+                fontSize={7}
+                fontWeight={700}
+                fontFamily="ui-monospace,monospace"
+                fill={strokeCol}
+                opacity={0.98}
+              >
+                {boLbl}
+              </text>
+            </g>
+          );
+        }
+      }
+    }
+
     const sepY = pad.t + priceH + volGap / 2;
 
     // RSI path for the indicator pane
@@ -1223,6 +1359,50 @@ export function DailyChartSVG({
         lastCumY,
         lastCumVal,
         refLevels,
+      };
+    }
+
+    // ── Volatility Contraction Score (VCS) Histogram sub-pane (0–100) on D/W charts ──
+    const vcsSlice = !isIntraday && precomputed.vcsSeries?.length ? precomputed.vcsSeries.slice(start, end) : null;
+    let vcsPane = null;
+    if (vcsSlice && vcsSlice.length) {
+      const vcsY = (sc) => volTop + (1 - Math.max(0, Math.min(100, sc)) / 100) * volH;
+      const vcsBarElements = [];
+      const barBot = volTop + volH;
+      vcsSlice.forEach((v, i) => {
+        if (!v) return;
+        const sc = v.score ?? 0;
+        if (sc <= 0) return;
+        const x = pad.l + i * (bw + gap);
+        const yTop = vcsY(sc);
+        const hBar = Math.max(1, barBot - yTop);
+        const op = sc >= 80 ? 0.92 : sc >= 60 ? 0.82 : 0.55;
+        vcsBarElements.push(
+          <rect
+            key={`vcsb_${i}`}
+            x={x}
+            y={yTop}
+            width={bw}
+            height={hBar}
+            fill={v.color || VCS_COLORS.base}
+            opacity={op}
+            rx={0.4}
+          />
+        );
+      });
+      const lastVcs = vcsSlice[vcsSlice.length - 1] || null;
+      const lastVcsScore = lastVcs ? lastVcs.score : null;
+      const lastVcsY = lastVcsScore != null ? vcsY(lastVcsScore) : null;
+      const lastVcsColor = lastVcs?.color || VCS_COLORS.base;
+      vcsPane = {
+        vcsBarElements,
+        y80: vcsY(80),
+        y60: vcsY(60),
+        y0: barBot,
+        lastVcs,
+        lastVcsScore,
+        lastVcsY,
+        lastVcsColor,
       };
     }
 
@@ -1378,6 +1558,7 @@ export function DailyChartSVG({
       lastDot: bars.length ? { x: pad.l + (bars.length - 1) * (bw + gap) + bw / 2, y: py(bars[bars.length - 1].close), color: bars[bars.length - 1].close >= bars[bars.length - 1].open ? "#2bb886" : "#f87171" } : null,
       candleElements, volElements, erMarkers, yAxisElements, xAxisElements,
       cprElements, pivotBgElements, orElements, pivotElements, guiraoPivotEl,
+      vcsBoxBgEl, vcsBoxFgEl,
       maEma21hi: isIntraday ? null : maPoints(ema21hi),
       maEma21lo: isIntraday ? null : maPoints(ema21lo),
       maEma21close: isIntraday ? null : maPoints(ema21close),
@@ -1390,7 +1571,7 @@ export function DailyChartSVG({
       endDate: isIntraday ? fmtEtBarLabel(bars[bars.length - 1]) : bars[bars.length - 1]?.date,
       pMin, pMax, pRange, py, effectiveLog, padT: pad.t, padL: pad.l, priceH, violMarker,
       volTop, volH, y60, y40, rsiPathD, lastRsiX, lastRsiY, lastRsi,
-      rsiOverboughtPathD, rsiOversoldPathD, rvolPane, rvolSlice,
+      rsiOverboughtPathD, rsiOversoldPathD, rvolPane, rvolSlice, vcsPane, vcsSlice,
       dmiSubPane, dmiBottomPane, dmiCandleMarkers,
     };
   }, [ohlc, precomputed, quarters, visibleCount, endIdx, containerW, containerH, benchMap, owned, CH_ARIA, isIntraday, logScale, pivot30, showCpr, showDmi, rvolAtTime, rvolSurge, volSubTab, showRS, stock, guiraoResistance, patternResult]);
@@ -1474,7 +1655,7 @@ export function DailyChartSVG({
     const liveAdxY = pane.lastAdxY;
     const collides25 = liveAdxY != null && Math.abs(pane.y25 - liveAdxY) < 9;
     const collides15 = liveAdxY != null && Math.abs(pane.y15 - liveAdxY) < 9;
-    const headerX = isDedicated ? 4 : (isIntraday ? 114 : 74);
+    const headerX = isDedicated ? 4 : (isIntraday ? 114 : 96);
     const headerY = isDedicated ? sepTop + 11 : chartData.sepY + 11;
     const adxSetup = pane.adxAnalysis;
     const primaryType = adxSetup?.primary?.type || null;
@@ -1806,6 +1987,7 @@ export function DailyChartSVG({
         {chartData.yAxisElements}
         {chartData.cprElements}
         {chartData.pivotBgElements}
+        {chartData.vcsBoxBgEl}
         <line x1={0} y1={chartData.sepY} x2={chartData.chartRight} y2={chartData.sepY} stroke={CH_ARIA.borderLight} strokeWidth={0.5} />
         <line x1={chartData.chartRight} y1={0} x2={chartData.chartRight} y2={chartData.totalH} stroke={CH_ARIA.borderLight} strokeWidth={0.5} />
         {isIntraday ? (
@@ -1839,6 +2021,7 @@ export function DailyChartSVG({
         {chartData.orElements}
         {chartData.pivotElements}
         {chartData.guiraoPivotEl}
+        {chartData.vcsBoxFgEl}
         {chartData.lastDot && (
           <circle cx={chartData.lastDot.x} cy={chartData.lastDot.y} r={2.6} fill={chartData.lastDot.color} filter="url(#tpGlow)">
             <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite" />
@@ -1858,7 +2041,9 @@ export function DailyChartSVG({
           const rvTxt = rvPt && rvPt.rvolBar != null
             ? `  RVol ${rvPt.rvolBar.toFixed(1)}x${rvPt.rvolCum != null ? ` Cum ${rvPt.rvolCum.toFixed(1)}x` : ""}`
             : "";
-          const txt = `${tsLabel}   O ${fmtP(b.open)}  H ${fmtP(b.high)}  L ${fmtP(b.low)}  C ${fmtP(b.close)}${chg != null ? `  ${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%` : ""}  V ${fmtV(b.volume)}${rvTxt}`;
+          const vcsPt = !isIntraday && volSubTab === "vcs" ? chartData.vcsSlice?.[hoverI] : null;
+          const vcsTxt = vcsPt != null ? `  VCS ${vcsPt.score.toFixed(1)}` : "";
+          const txt = `${tsLabel}   O ${fmtP(b.open)}  H ${fmtP(b.high)}  L ${fmtP(b.low)}  C ${fmtP(b.close)}${chg != null ? `  ${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%` : ""}  V ${fmtV(b.volume)}${rvTxt}${vcsTxt}`;
           const tw = txt.length * 5.1 + 12;
           const left = cx <= chartData.chartRight / 2;
           const bx = left ? Math.min(cx + 10, chartData.chartRight - tw - 4) : Math.max(4, cx - 10 - tw);
@@ -1869,7 +2054,7 @@ export function DailyChartSVG({
               <circle cx={cx} cy={cy} r={2.6} fill={up ? "#2bb886" : "#f87171"} stroke={CH_ARIA.bg} strokeWidth={0.8} />
               <rect x={bx} y={chartData.padT + 2} width={tw} height={15} rx={3} fill={CH_ARIA.bg} opacity={0.94} stroke={CH_ARIA.borderLight} strokeWidth={0.6} />
               <text x={bx + 6} y={chartData.padT + 12.5} fontSize={8} fill={CH_ARIA.text} fontFamily="ui-monospace,monospace">
-                {tsLabel}   O {fmtP(b.open)}  H {fmtP(b.high)}  L {fmtP(b.low)}  C <tspan fill={up ? "#2bb886" : "#f87171"} fontWeight="700">{fmtP(b.close)}</tspan>{chg != null ? <tspan fill={up ? "#2bb886" : "#f87171"}>{`  ${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%`}</tspan> : null}  V {fmtV(b.volume)}{rvPt && rvPt.rvolBar != null ? <tspan fill={rvPt.rvolBar >= 2 ? "#22c55e" : "#fb923c"} fontWeight="700">{rvTxt}</tspan> : null}
+                {tsLabel}   O {fmtP(b.open)}  H {fmtP(b.high)}  L {fmtP(b.low)}  C <tspan fill={up ? "#2bb886" : "#f87171"} fontWeight="700">{fmtP(b.close)}</tspan>{chg != null ? <tspan fill={up ? "#2bb886" : "#f87171"}>{`  ${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%`}</tspan> : null}  V {fmtV(b.volume)}{rvPt && rvPt.rvolBar != null ? <tspan fill={rvPt.rvolBar >= 2 ? "#22c55e" : "#fb923c"} fontWeight="700">{rvTxt}</tspan> : null}{vcsPt != null ? <tspan fill={vcsPt.color || VCS_COLORS.base} fontWeight="700">{vcsTxt}</tspan> : null}
               </text>
             </g>
           );
@@ -2001,8 +2186,52 @@ export function DailyChartSVG({
           );
         })()}
         {volSubTab === "dmi" && chartData.dmiSubPane && renderDmiPane(chartData.dmiSubPane, false)}
+        {!isIntraday && volSubTab === "vcs" && chartData.vcsPane && (() => {
+          const { padL, chartRight, volTop, volH } = chartData;
+          const { vcsBarElements, y80, y60, y0, lastVcsScore, lastVcsY, lastVcsColor } = chartData.vcsPane;
+          const pillY = lastVcsY != null ? Math.max(volTop + 6.5, Math.min(volTop + volH - 6.5, lastVcsY)) : null;
+          const collides = (ry) => pillY != null && Math.abs(ry - pillY) < 10;
+          const pillTextColor = lastVcsColor === VCS_COLORS.high ? "#06120c" : "#ffffff";
+          return (
+            <>
+              <line x1={padL} y1={y80} x2={chartRight} y2={y80}
+                stroke={VCS_COLORS.high} strokeWidth={0.7} strokeDasharray="2,3" opacity={0.38} />
+              <line x1={padL} y1={y60} x2={chartRight} y2={y60}
+                stroke="#94a3b8" strokeWidth={0.7} strokeDasharray="2,3" opacity={0.55} />
+              {vcsBarElements}
+              {!collides(y80) && (
+                <text x={chartRight + 4} y={y80 + 2.5} fontSize={7}
+                  fill={VCS_COLORS.high} fontFamily="ui-monospace,monospace" opacity={0.78}>
+                  80
+                </text>
+              )}
+              {!collides(y60) && (
+                <text x={chartRight + 4} y={y60 + 2.5} fontSize={7}
+                  fill="#94a3b8" fontFamily="ui-monospace,monospace" opacity={0.85}>
+                  60
+                </text>
+              )}
+              {!collides(y0 - 3) && (
+                <text x={chartRight + 4} y={y0 - 1} fontSize={7}
+                  fill={CH_ARIA.textMuted} fontFamily="ui-monospace,monospace" opacity={0.7}>
+                  0
+                </text>
+              )}
+              {lastVcsScore != null && pillY != null && (
+                <g>
+                  <rect x={chartRight + 2} y={pillY - 6} width={34} height={12} rx={2.5}
+                    fill={lastVcsColor} opacity={0.96} />
+                  <text x={chartRight + 19} y={pillY + 2.6} textAnchor="middle" fontSize={7.2} fontWeight={800}
+                    fill={pillTextColor} fontFamily="ui-monospace,monospace">
+                    {lastVcsScore.toFixed(1)}
+                  </text>
+                </g>
+              )}
+            </>
+          );
+        })()}
         {chartData.dmiBottomPane && renderDmiPane(chartData.dmiBottomPane, true)}
-        {/* Indicator pane tab toggles (RVol@T on 30m + Vol + RSI + DMI) */}
+        {/* Indicator pane tab toggles (RVol@T on 30m + Vol + RSI + DMI + VCS on D/W) */}
         {isIntraday && (
           <text x={4} y={chartData.sepY + 11} fontSize={8} fontFamily="ui-monospace,monospace" fontWeight={700}
             fill={volSubTab === "rvol" ? "#fb923c" : "#4a4a5a"}
@@ -2029,6 +2258,25 @@ export function DailyChartSVG({
             DMI
           </text>
         )}
+        {!isIntraday && (() => {
+          const latestScore = precomputed?.vcsLatest?.ok ? precomputed.vcsLatest.score : null;
+          const vcsBtnFill = volSubTab === "vcs"
+            ? (latestScore != null && latestScore >= 80
+                ? VCS_COLORS.high
+                : latestScore != null && latestScore >= 60
+                  ? VCS_COLORS.low
+                  : "#38bdf8")
+            : "#4a4a5a";
+          return (
+            <text x={precomputed?.dmiSeries ? 70 : 48} y={chartData.sepY + 11} fontSize={8} fontFamily="ui-monospace,monospace" fontWeight={700}
+              fill={vcsBtnFill}
+              style={{ cursor: "pointer", userSelect: "none" }}
+              onMouseDown={(e) => { e.stopPropagation(); setVolSubTab("vcs"); }}>
+              <title>Volatility Contraction Score (0–100): ≥80 Critical (#00E676), 60–80 Developing (#2962FF), &lt;60 Expansion</title>
+              VCS
+            </text>
+          );
+        })()}
         {chartData.erMarkers}
         {stopLines.map((sl, i) => {
           if (!sl?.price || sl.price <= 0) return null;
@@ -2088,6 +2336,40 @@ export function DailyChartSVG({
                 {chartData.startDate} → {chartData.endDate} · {chartData.barCount}d
               </span>
             )}
+            {volSubTab !== "vcs" && precomputed?.vcsLatest?.ok && precomputed.vcsLatest.score >= 60 && (() => {
+              const vl = precomputed.vcsLatest;
+              const isCrit = vl.score >= 80;
+              const pillCol = isCrit ? VCS_COLORS.high : VCS_COLORS.low;
+              const pillBg = isCrit ? "rgba(0,230,118,0.12)" : "rgba(41,98,255,0.14)";
+              const pillBorder = isCrit ? "rgba(0,230,118,0.45)" : "rgba(41,98,255,0.45)";
+              const rngStr = vl.range?.pct != null ? ` · Range ${vl.range.pct.toFixed(1)}%` : "";
+              const tip = `VCS ${vl.score.toFixed(1)} (${vl.label}) · ${vl.daysTight}d tight · ${vl.isHigherLow ? "HL ✓" : "LL ×0.75"}${rngStr} — click to open VCS sub-pane`;
+              return (
+                <button
+                  type="button"
+                  title={tip}
+                  onClick={() => setVolSubTab("vcs")}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 3,
+                    padding: "0 5px",
+                    height: 14,
+                    borderRadius: 3,
+                    border: `1px solid ${pillBorder}`,
+                    background: pillBg,
+                    color: pillCol,
+                    fontSize: 8,
+                    fontWeight: 800,
+                    fontFamily: "ui-monospace,monospace",
+                    cursor: "pointer",
+                    lineHeight: "12px",
+                  }}
+                >
+                  VCS {Math.round(vl.score)}
+                </button>
+              );
+            })()}
             <span style={{ display: "inline-flex", alignItems: "center", gap: 10, marginLeft: "auto" }}>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}><span style={{ width: 8, height: 8, background: "#2563eb", borderRadius: 1, display: "inline-block" }} />PP 10d</span>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}><span style={{ width: 8, height: 8, background: "#0d9488", borderRadius: 1, display: "inline-block" }} />PP 5d</span>
@@ -2163,6 +2445,69 @@ export function DailyChartSVG({
             <span title={`Completed prior sessions averaged (target ${s.lookback})`} style={{ marginLeft: "auto" }}>
               Days <strong style={{ color: s.isShort ? "#fbbf24" : "#94a3b8" }}>{s.daysAvg}{s.isShort ? " (short)" : ""}</strong>
             </span>
+          </div>
+        );
+      })()}
+      {!isIntraday && volSubTab === "vcs" && chartData.vcsPane && (() => {
+        const v = (hoverI != null ? chartData.vcsSlice?.[hoverI] : null) ?? chartData.vcsPane.lastVcs;
+        if (!v) return null;
+        const zoneLabel = v.zone === "critical" ? "CRITICAL" : v.zone === "developing" ? "DEVELOPING" : "EXPANSION";
+        const scoreCol = v.color || VCS_COLORS.base;
+        const hlCol = v.isHigherLow ? VCS_COLORS.high : "#f59e0b";
+        const fmtR = (val) => (val != null ? `${val.toFixed(2)}×` : "—");
+        const fmtP = (val) => (val >= 1000 ? val.toFixed(0) : val >= 100 ? val.toFixed(1) : val.toFixed(2));
+        return (
+          <div style={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            gap: 6,
+            padding: "2px 8px 5px",
+            fontSize: 9,
+            fontFamily: "ui-monospace,monospace",
+            color: "#8a8a9a",
+            borderTop: `1px solid ${CH_ARIA.border}`,
+          }}>
+            <span style={{ color: scoreCol, fontWeight: 800 }}>
+              VCS {v.score.toFixed(1)} {zoneLabel}
+            </span>
+            <span style={{ opacity: 0.45 }}>·</span>
+            <span title="Consecutive sessions with smoothed physics score ≥ 70">
+              <strong style={{ color: v.daysTight >= 3 ? CH_ARIA.text : "#94a3b8" }}>{v.daysTight}d</strong> tight
+            </span>
+            <span style={{ opacity: 0.45 }}>·</span>
+            <span
+              title={v.isHigherLow
+                ? "Higher-low base structure confirmed (13-bar low ≥ prior 63-bar base low)"
+                : "Lower-low base structure — 0.75× VCS score penalty applied"}
+              style={{ color: hlCol, fontWeight: 700 }}
+            >
+              {v.isHigherLow ? "HL ✓" : "LL ×0.75"}
+            </span>
+            <span style={{ opacity: 0.45 }}>·</span>
+            <span title="13d True Range SMA ÷ 63d True Range SMA (lower = tighter bars)">
+              ATR <strong style={{ color: CH_ARIA.text }}>{fmtR(v.ratioATR)}</strong>
+            </span>
+            <span style={{ opacity: 0.45 }}>·</span>
+            <span title="13d Close StDev ÷ 63d Close StDev (lower = calmer closes)">
+              Std <strong style={{ color: CH_ARIA.text }}>{fmtR(v.ratioStd)}</strong>
+            </span>
+            <span style={{ opacity: 0.45 }}>·</span>
+            <span title="5d Volume SMA ÷ 50d Volume SMA (lower = volume dry-up)">
+              Vol <strong style={{ color: CH_ARIA.text }}>{fmtR(v.volRatio)}</strong>
+            </span>
+            <span style={{ opacity: 0.45 }}>·</span>
+            <span title="13d Kaufman efficiency ratio (lower = sideways coil, higher = trending penalty)">
+              Eff <strong style={{ color: CH_ARIA.text }}>{v.efficiency != null ? v.efficiency.toFixed(2) : "—"}</strong>
+            </span>
+            {v.rangePct != null && v.rangeLow != null && v.rangeHigh != null && (
+              <span
+                title={`13-bar consolidation range: $${fmtP(v.rangeLow)} – $${fmtP(v.rangeHigh)}`}
+                style={{ marginLeft: "auto" }}
+              >
+                Rng <strong style={{ color: v.rangePct <= 6 ? VCS_COLORS.high : CH_ARIA.text }}>{v.rangePct.toFixed(1)}%</strong>
+              </span>
+            )}
           </div>
         );
       })()}

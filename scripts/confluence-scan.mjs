@@ -29,31 +29,33 @@ import {
   withEpsRating,
 } from "../src/lead/math.js";
 import { buildConfluenceScan, filterConfluenceMode } from "../src/lead/confluenceMath.js";
+import { loadPipelineBundle } from "./pipeline-loader.mjs";
 import { runZangerScan } from "./zanger-scan.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 
-const readJson = (rel) => {
-  const p = path.join(ROOT, rel);
-  if (!fs.existsSync(p)) return null;
-  try { return JSON.parse(fs.readFileSync(p, "utf8")); } catch { return null; }
-};
+function loadEnvLocal() {
+  if (process.env.TP_PIN) return;
+  const envPath = path.join(ROOT, ".env.local");
+  if (!fs.existsSync(envPath)) return;
+  for (const line of fs.readFileSync(envPath, "utf8").split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
+    if (!m || process.env[m[1]]) continue;
+    process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
+  }
+}
 
 const fmtPct = (v, d = 1) =>
   typeof v === "number" && Number.isFinite(v) ? `${v >= 0 ? "+" : ""}${v.toFixed(d)}%` : "—";
 
-function buildEodContext() {
-  const dash = readJson("public/dashboard_data.json");
-  const rot = readJson("public/data/rs_rotation.json");
-  const hist = readJson("public/data/rank_history.json") || {};
-  const chain = readJson("public/data/chain_layers.json") || [];
-  const lb = readJson("public/data/layer_breadth.json") || {};
-  const profiles = readJson("public/data/rvol_profiles.json") || null;
-
-  if (!dash?.stocks || !rot?.layers) {
-    throw new Error("Missing public/dashboard_data.json or public/data/rs_rotation.json");
-  }
+async function buildContext({ offline = false } = {}) {
+  const { dash, rot, hist, chain, lb, profiles, pipelineDate, pipelineSource } =
+    await loadPipelineBundle({
+      root: ROOT,
+      baseUrl: process.env.TP_BASE_URL || "https://themepulse.vercel.app",
+      offline,
+    });
 
   const rawMap = {};
   for (const s of dash.stocks) {
@@ -102,7 +104,8 @@ function buildEodContext() {
     tiers,
     profiles,
     themes: dash.themes || [],
-    pipelineDate: dash.pipeline_meta?.last_run || dash.generated || "unknown",
+    pipelineDate: pipelineDate || dash.pipeline_meta?.last_run || dash.generated || "unknown",
+    pipelineSource,
   };
 }
 
@@ -154,6 +157,7 @@ function formatMarkdown({ scan, rows, mode, pipelineDate, dataMode, limit }) {
 }
 
 async function main() {
+  loadEnvLocal();
   const args = process.argv.slice(2);
   const asJson = args.includes("--json");
   const offline = args.includes("--offline");
@@ -174,24 +178,23 @@ async function main() {
   const opts = { excludeRollover: !includeRollover, noHealth };
 
   if (!offline && process.env.TP_PIN) {
-    // Reuse live quote hydration from zanger-scan when TP_PIN is configured.
+    // Reuse fresh pipeline bundle & live quote hydration from zanger-scan when TP_PIN is configured.
     const zRes = await runZangerScan({ offline: false, write: false });
-    const ctx = buildEodContext();
-    // Preserve live dayFlow / quotes via zRes.allScored
     scan = buildConfluenceScan({
-      stockMap: ctx.stockMap,
-      layers: ctx.layers,
-      tickerLayer: ctx.tickerLayer,
-      tiers: ctx.tiers,
-      profiles: ctx.profiles,
-      themes: ctx.themes,
+      stockMap: zRes.stockMap,
+      layers: zRes.layers,
+      tickerLayer: zRes.tickerLayer,
+      tiers: zRes.tiers,
+      profiles: zRes.profiles,
+      themes: zRes.themes,
       allScored: zRes.allScored,
       opts,
     });
-    pipelineDate = zRes.pipelineDate || ctx.pipelineDate;
-    dataMode = zRes.liveCount > 0 ? `LIVE (${zRes.liveCount} quotes)` : "EOD";
+    pipelineDate = zRes.pipelineLastRun || zRes.pipelineDate || "unknown";
+    const liveCount = zRes.liveQuotes?.size || 0;
+    dataMode = liveCount > 0 ? `LIVE (${liveCount} quotes)` : `EOD (${zRes.pipelineSource || "local"})`;
   } else {
-    const ctx = buildEodContext();
+    const ctx = await buildContext({ offline });
     scan = buildConfluenceScan({
       stockMap: ctx.stockMap,
       layers: ctx.layers,
@@ -202,7 +205,7 @@ async function main() {
       opts,
     });
     pipelineDate = ctx.pipelineDate;
-    dataMode = "EOD";
+    dataMode = ctx.pipelineSource === "remote" ? "EOD (remote)" : "EOD";
   }
 
   const rows = filterConfluenceMode(scan.rows, mode);

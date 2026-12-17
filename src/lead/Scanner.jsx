@@ -19,6 +19,7 @@ import {
   evalSetupGrade,
   fmtDollarVol,
   isHealthcareItem,
+  pinReason,
   rsLeads,
   stockThrust,
   td,
@@ -80,6 +81,8 @@ import {
 } from "./adxcellenceMath.js";
 import AdxcellenceScannerView from "./AdxcellenceScannerView.jsx";
 import { ohlcStore } from "../ohlcStore.js";
+import { analyzeVcsLatest, scoreVcsCandidate } from "./vcsMath.js";
+import VcsScannerView from "./VcsScannerView.jsx";
 
 // ── Scanner: Elite RS + 30m Pivot + EP/BGU + preset momentum & Stockbee scans
 const PIVOT30_SCAN = "pivot30";
@@ -129,7 +132,17 @@ const ADX_ACCENT = "#f59e0b";
 const VALID_ADX_MODES = new Set(ADX_MODES.map(([k]) => k));
 const ADX_MODE_NOTES = Object.fromEntries(ADX_MODES.map(([k, , tip]) => [k, tip]));
 
-const VALID_SCANS = new Set([...ALL_SCANS.map(([k]) => k), PIVOT30_SCAN, EP_SCAN, INST13F_SCAN, ONEIL_SCAN, CONFLUENCE_SCAN, ATR_SCAN, ADX_SCAN]);
+const VCS_SCAN = "vcs";
+const VCS_ACCENT = "#00E676";
+const VCS_MAX = 72;
+const VCS_BATCH_SIZE = 24;
+const VCS_CONCURRENCY = 2;
+const VCS_NOTE =
+  "Volatility Contraction Score (VCS 80+ Critical · 60–80 Developing) — 13d vs 63d ATR/StDev/Volume compression, efficiency & higher-low structure · click any row to open Daily chart + VCS pane";
+const VALID_VCS_UNIVERSES = new Set(["both", "tml", "elite", "user"]);
+const VALID_VCS_MODES = new Set(["all60", "crit80", "boready"]);
+
+const VALID_SCANS = new Set([...ALL_SCANS.map(([k]) => k), PIVOT30_SCAN, EP_SCAN, INST13F_SCAN, ONEIL_SCAN, CONFLUENCE_SCAN, ATR_SCAN, ADX_SCAN, VCS_SCAN]);
 const ELITE_IDS = new Set(ELITE_RS_SCANS.map(([k]) => k));
 
 function normTicker(x) {
@@ -138,6 +151,7 @@ function normTicker(x) {
 }
 
 function defaultSortFor(k) {
+  if (k === VCS_SCAN) return { k: "vcsScore", d: -1 };
   if (k === PIVOT30_SCAN || k === EP_SCAN || k === ONEIL_SCAN || k === CONFLUENCE_SCAN || k === ADX_SCAN) return { k: "score", d: -1 };
   if (k === ATR_SCAN) return { k: "rs", d: -1 };
   if (k === INST13F_SCAN) return { k: "netPct", d: -1 };
@@ -381,6 +395,45 @@ function ScannerPanel({
   };
   const [adxOhlcMap, setAdxOhlcMap] = useState(() => new Map());
   const [adxHydrating, setAdxHydrating] = useState(false);
+
+  // VCS 80+ Volatility Contraction Scanner state
+  const [vcsUniverse, setVcsUniverse] = useState(() => {
+    try {
+      const saved = localStorage.getItem("tp-vcs-univ");
+      if (VALID_VCS_UNIVERSES.has(saved)) return saved;
+    } catch { /* ignore */ }
+    return "both";
+  });
+  const pickVcsUniverse = (k) => {
+    setVcsUniverse(k);
+    try { localStorage.setItem("tp-vcs-univ", k); } catch { /* ignore */ }
+  };
+  const [vcsMode, setVcsMode] = useState(() => {
+    try {
+      const saved = localStorage.getItem("tp-vcs-mode");
+      if (VALID_VCS_MODES.has(saved)) return saved;
+    } catch { /* ignore */ }
+    return "all60";
+  });
+  const pickVcsMode = (k) => {
+    setVcsMode(k);
+    try { localStorage.setItem("tp-vcs-mode", k); } catch { /* ignore */ }
+  };
+  const [vcsHlOnly, setVcsHlOnly] = useState(() => {
+    try { return localStorage.getItem("tp-vcs-hl") === "1"; } catch { return false; }
+  });
+  const toggleVcsHlOnly = () => {
+    setVcsHlOnly((prev) => {
+      const next = !prev;
+      try { localStorage.setItem("tp-vcs-hl", next ? "1" : "0"); } catch { /* ignore */ }
+      return next;
+    });
+  };
+  const [vcsBars, setVcsBars] = useState({});
+  const [vcsLoading, setVcsLoading] = useState(false);
+  const [vcsErr, setVcsErr] = useState(null);
+  const [vcsUpdatedAt, setVcsUpdatedAt] = useState(null);
+  const [vcsNonce, setVcsNonce] = useState(0);
 
   // Power filters (inside existing filter strip — zero extra rows)
   const [searchQuery, setSearchQuery] = useState("");
@@ -680,6 +733,141 @@ function ScannerPanel({
     return () => clearInterval(id);
   }, [scan]);
 
+  // VCS 80+ candidate universes (capped at 72, excluding buyout pins, respecting No Health & ADR filters)
+  const vcsTmlCandidates = useMemo(() => {
+    const arr = [];
+    Object.values(stockMap || {}).forEach((s) => {
+      if (!passesFilters(s) || pinReason(s)) return;
+      const mcap = s.market_cap_raw ?? 0;
+      const adv = s.avg_dollar_vol_raw ?? 0;
+      const rs = s.rs_rank ?? 0;
+      if (mcap < 10e9 || adv < 100e6 || rs < 88) return;
+      arr.push({ t: s.ticker, rs, adv });
+    });
+    arr.sort((a, b) => b.rs - a.rs || b.adv - a.adv || a.t.localeCompare(b.t));
+    return arr.slice(0, VCS_MAX).map((x) => x.t);
+  }, [stockMap, passesFilters]);
+
+  const vcsEliteCandidates = useMemo(() => {
+    const arr = [];
+    Object.values(stockMap || {}).forEach((s) => {
+      if (!passesFilters(s) || pinReason(s)) return;
+      const rs = s.rs_rank ?? 0;
+      const adv = s.avg_dollar_vol_raw ?? 0;
+      if (rs < 90 || adv < 20e6) return;
+      arr.push({ t: s.ticker, rs, adv });
+    });
+    arr.sort((a, b) => b.rs - a.rs || b.adv - a.adv || a.t.localeCompare(b.t));
+    return arr.slice(0, VCS_MAX).map((x) => x.t);
+  }, [stockMap, passesFilters]);
+
+  const vcsUserCandidates = useMemo(() => {
+    const out = [];
+    for (const t of userTickers) {
+      if (out.length >= VCS_MAX) break;
+      if (hideFlagged && flaggedSet.has(normTicker(t))) continue;
+      const s = stockMap?.[t];
+      if (s && (!passesFilters(s) || pinReason(s))) continue;
+      out.push(t);
+    }
+    return out;
+  }, [userTickers, stockMap, passesFilters, hideFlagged, flaggedSet]);
+
+  const vcsCandidates = useMemo(() => {
+    if (vcsUniverse === "user") return vcsUserCandidates.slice(0, VCS_MAX);
+    if (vcsUniverse === "tml") return vcsTmlCandidates.slice(0, VCS_MAX);
+    if (vcsUniverse === "elite") return vcsEliteCandidates.slice(0, VCS_MAX);
+    const seen = new Set();
+    const out = [];
+    for (const t of vcsUserCandidates) {
+      if (out.length >= VCS_MAX) break;
+      if (!seen.has(t)) {
+        seen.add(t);
+        out.push(t);
+      }
+    }
+    for (const t of vcsEliteCandidates) {
+      if (out.length >= VCS_MAX) break;
+      if (!seen.has(t)) {
+        seen.add(t);
+        out.push(t);
+      }
+    }
+    return out;
+  }, [vcsUniverse, vcsUserCandidates, vcsTmlCandidates, vcsEliteCandidates]);
+
+  const vcsCandidatesKey = vcsCandidates.join(",");
+
+  // Fetch daily OHLC bars in chunked 24-ticker batches (concurrency 2) while VCS 80+ tab is active
+  useEffect(() => {
+    if (scan !== VCS_SCAN) return undefined;
+    if (!vcsCandidatesKey) {
+      setVcsBars({});
+      setVcsErr(null);
+      setVcsLoading(false);
+      return undefined;
+    }
+    const ac = new AbortController();
+    const tickers = vcsCandidatesKey.split(",").filter(Boolean);
+    const chunks = [];
+    for (let i = 0; i < tickers.length; i += VCS_BATCH_SIZE) {
+      chunks.push(tickers.slice(i, i + VCS_BATCH_SIZE));
+    }
+
+    setVcsLoading(true);
+    setVcsErr(null);
+
+    let alive = true;
+    let okBatches = 0;
+    let lastErr = null;
+    let nextIdx = 0;
+
+    const runWorker = async () => {
+      while (alive && !ac.signal.aborted && nextIdx < chunks.length) {
+        const chunk = chunks[nextIdx++];
+        try {
+          const r = await authFetch(
+            `/api/ohlc?tickers=${encodeURIComponent(chunk.join(","))}&interval=1d`,
+            { cache: "no-store", signal: ac.signal },
+          );
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          const d = await r.json();
+          if (ac.signal.aborted || !alive) return;
+          if (!d?.ok || !d?.items) {
+            lastErr = d?.error || "Daily OHLC data unavailable";
+            continue;
+          }
+          okBatches += 1;
+          setVcsBars((prev) => ({ ...prev, ...d.items }));
+        } catch (err) {
+          if (ac.signal.aborted || !alive) return;
+          lastErr = err?.message || "Failed to load daily bars";
+        }
+      }
+    };
+
+    const workers = Array.from(
+      { length: Math.min(VCS_CONCURRENCY, chunks.length) },
+      () => runWorker(),
+    );
+
+    Promise.all(workers).then(() => {
+      if (ac.signal.aborted || !alive) return;
+      if (okBatches > 0) {
+        setVcsUpdatedAt(new Date());
+        if (lastErr) setVcsErr(`Partial daily load: ${lastErr}`);
+      } else {
+        setVcsErr(lastErr || "Daily OHLC data unavailable");
+      }
+      setVcsLoading(false);
+    });
+
+    return () => {
+      alive = false;
+      ac.abort();
+    };
+  }, [scan, vcsCandidatesKey, vcsNonce]);
+
   // Pass 1 on pipeline data (cheap) to know which names to quote live
   const pre = useMemo(() => {
     const m = {};
@@ -836,6 +1024,7 @@ function ScannerPanel({
 
   const live = useMemo(() => {
     if (scan === PIVOT30_SCAN) return pivotCandidates;
+    if (scan === VCS_SCAN) return vcsCandidates;
     if (scan === EP_SCAN) return epCandidates;
     if (scan === INST13F_SCAN) return inst13f.rows.slice(0, 80).map((r) => r.ticker);
     if (scan === ONEIL_SCAN) return (oneilPre[oneilMode]?.rows || []).slice(0, 80).map((r) => r.t);
@@ -867,7 +1056,7 @@ function ScannerPanel({
       ) set.add(t);
     }
     return [...set];
-  }, [pre, scan, stockMap, pivotCandidates, epCandidates, inst13f.rows, oneilPre, oneilMode, confluencePre.rows, atrPre, atrMode, adxPre, adxMode]);
+  }, [pre, scan, stockMap, pivotCandidates, vcsCandidates, epCandidates, inst13f.rows, oneilPre, oneilMode, confluencePre.rows, atrPre, atrMode, adxPre, adxMode]);
 
   const { quotes, at } = useScanQuotes(live, true);
 
@@ -886,7 +1075,7 @@ function ScannerPanel({
   }, [pre, quotes, stockMap, profiles, passesFilters]);
 
   const rawRows = useMemo(() => {
-    if (scan === PIVOT30_SCAN || scan === EP_SCAN || scan === INST13F_SCAN || scan === ONEIL_SCAN || scan === CONFLUENCE_SCAN || scan === ATR_SCAN || scan === ADX_SCAN) return [];
+    if (scan === PIVOT30_SCAN || scan === VCS_SCAN || scan === EP_SCAN || scan === INST13F_SCAN || scan === ONEIL_SCAN || scan === CONFLUENCE_SCAN || scan === ATR_SCAN || scan === ADX_SCAN) return [];
     const out = [];
     Object.values(stockMap || {}).forEach((s) => {
       if (!passesFilters(s)) return;
@@ -1448,56 +1637,227 @@ function ScannerPanel({
     };
   }, [adxLive, stockMap, passesFilters]);
 
+  // Evaluated VCS 80+ rows across daily OHLC bars
+  const { vcsAllRows, vcsLoadedCount, vcsCounts } = useMemo(() => {
+    let loaded = 0;
+    let critical = 0;
+    let developing = 0;
+    let all60 = 0;
+    let crit80 = 0;
+    let boready = 0;
+    const out = [];
+
+    for (const t of vcsCandidates) {
+      const bars = vcsBars?.[t];
+      if (!Array.isArray(bars) || !bars.length) continue;
+      loaded += 1;
+      if (scan !== VCS_SCAN) {
+        const s = stockMap?.[t] || null;
+        const q = quotes.get(t);
+        const px = q?.rthPrice ?? q?.price ?? s?.close ?? null;
+        const zvr = s
+          ? (zvrFor(s, q, profiles) ?? (s.rel_volume > 0 ? +s.rel_volume.toFixed(2) : null))
+          : null;
+        const vcs = analyzeVcsLatest(bars, { livePrice: px, liveZvr: zvr });
+        if (vcs?.ok) {
+          if (vcs.score >= 80) critical += 1;
+          else if (vcs.score >= 60) developing += 1;
+          const scored = scoreVcsCandidate(vcs, s || { ticker: t }, q, zvr);
+          if (vcs.score >= 60 || scored.actionable) all60 += 1;
+        }
+        continue;
+      }
+
+      const s = stockMap?.[t] || null;
+      const L = tickerLayer?.[t];
+      const q = quotes.get(t);
+      const px = q?.rthPrice ?? q?.price ?? s?.close ?? null;
+      const chg = q?.change ?? s?.change_pct ?? null;
+      const zvr = s
+        ? (zvrFor(s, q, profiles) ?? (s.rel_volume > 0 ? +s.rel_volume.toFixed(2) : null))
+        : null;
+      const vcs = analyzeVcsLatest(bars, { livePrice: px, liveZvr: zvr });
+      if (!vcs?.ok) continue;
+
+      const scored = scoreVcsCandidate(vcs, s || { ticker: t }, q, zvr);
+      const gradeEval = s
+        ? evalSetupGrade({
+            s,
+            q,
+            layer: L,
+            tiers: effectiveTiers,
+            profiles,
+            stockMap,
+            tickerLayer,
+            rsLayers: layers,
+          })
+        : null;
+
+      const vcsScore = vcs.score;
+      const breakingOut = Boolean(vcs.range?.breakingOut);
+      const breakoutConfirmed = Boolean(vcs.range?.breakoutConfirmed);
+      const distToBo = vcs.range?.distToBreakoutPct ?? null;
+      const isCrit = vcsScore >= 80;
+      const isDev = vcsScore >= 60 && vcsScore < 80;
+      const passesAll60 = vcsScore >= 60 || scored.actionable;
+      const passesCrit80 = vcsScore >= 80 || (breakingOut && (vcs.prevScore ?? 0) >= 80);
+      const passesBoReady = passesAll60 && (breakingOut || (distToBo != null && distToBo <= 3));
+
+      if (isCrit) critical += 1;
+      else if (isDev) developing += 1;
+      if (passesAll60) all60 += 1;
+      if (passesCrit80) crit80 += 1;
+      if (passesBoReady) boready += 1;
+
+      out.push({
+        t,
+        s,
+        srcTag: pfSet.has(t) ? "P" : wlSet.has(t) ? "W" : null,
+        vcs,
+        scored,
+        vcsScore,
+        prevScore: vcs.prevScore ?? null,
+        delta: vcs.delta ?? null,
+        zone: vcs.zone,
+        zoneLabel: vcs.label,
+        rankScore: scored.rankScore ?? 0,
+        badge: scored.badge,
+        tone: scored.tone,
+        actionable: Boolean(scored.actionable),
+        daysTight: vcs.daysTight ?? 0,
+        isHigherLow: Boolean(vcs.isHigherLow),
+        hlSort: vcs.isHigherLow ? 1 : 0,
+        ratioATR: vcs.components?.ratioATR ?? null,
+        ratioStd: vcs.components?.ratioStd ?? null,
+        volRatio: vcs.components?.volRatio ?? null,
+        efficiency: vcs.components?.efficiency ?? null,
+        smoothPhysics: vcs.components?.smoothPhysics ?? null,
+        consistencyScore: vcs.components?.consistencyScore ?? 0,
+        rangeHigh: vcs.range?.high ?? null,
+        rangeLow: vcs.range?.low ?? null,
+        rangePct: vcs.range?.pct ?? null,
+        distToBo,
+        breakingOut,
+        breakoutConfirmed,
+        passesAll60,
+        passesCrit80,
+        passesBoReady,
+        px,
+        chg,
+        zvr,
+        rs: s?.rs_rank ?? null,
+        gradeEval,
+        gradeScore: gradeEval?.score ?? null,
+        rsl: s ? rsLeads(s) : null,
+        layer: L?.name || s?.industry || "",
+        layerSt: L?.st || null,
+      });
+    }
+
+    return {
+      vcsAllRows: out,
+      vcsLoadedCount: loaded,
+      vcsCounts: { critical, developing, all60, crit80, boready },
+    };
+  }, [scan, vcsCandidates, vcsBars, stockMap, tickerLayer, quotes, profiles, effectiveTiers, layers, pfSet, wlSet]);
+
+  const vcsDisplayRows = useMemo(() => {
+    if (scan !== VCS_SCAN) return [];
+    const out = vcsAllRows.filter((r) => {
+      if (vcsMode === "crit80" && !r.passesCrit80) return false;
+      else if (vcsMode === "boready" && !r.passesBoReady) return false;
+      else if (vcsMode === "all60" && !r.passesAll60) return false;
+      if (vcsHlOnly && !r.isHigherLow) return false;
+      if (!matchesSearchAndLayer(r.t, r.layer)) return false;
+      return true;
+    });
+
+    const { k, d } = sort;
+    out.sort((x, y) => {
+      const a = x[k];
+      const b = y[k];
+      if (a == null && b == null) return (y.vcsScore - x.vcsScore) || (y.rankScore - x.rankScore) || x.t.localeCompare(y.t);
+      if (a == null) return 1;
+      if (b == null) return -1;
+      if (typeof a === "string" || typeof b === "string") {
+        return String(a).localeCompare(String(b)) * d || (y.vcsScore - x.vcsScore) || x.t.localeCompare(y.t);
+      }
+      return (a - b) * d || (y.vcsScore - x.vcsScore) || (y.rankScore - x.rankScore) || x.t.localeCompare(y.t);
+    });
+    return out;
+  }, [scan, vcsAllRows, vcsMode, vcsHlOnly, matchesSearchAndLayer, sort]);
+
   const copyTickers = useMemo(
     () => (
       scan === PIVOT30_SCAN
         ? pivotDisplayRows
-        : scan === EP_SCAN
-          ? epDisplayRows
-          : scan === INST13F_SCAN
-            ? instDisplayRows
-            : scan === ONEIL_SCAN
-              ? oneilDisplayRows
-              : scan === CONFLUENCE_SCAN
-                ? confluenceDisplayRows
-                : scan === ATR_SCAN
-                  ? atrDisplayRows
-                  : scan === ADX_SCAN
-                    ? adxDisplayRows
-                    : rows
+        : scan === VCS_SCAN
+          ? vcsDisplayRows
+          : scan === EP_SCAN
+            ? epDisplayRows
+            : scan === INST13F_SCAN
+              ? instDisplayRows
+              : scan === ONEIL_SCAN
+                ? oneilDisplayRows
+                : scan === CONFLUENCE_SCAN
+                  ? confluenceDisplayRows
+                  : scan === ATR_SCAN
+                    ? atrDisplayRows
+                    : scan === ADX_SCAN
+                      ? adxDisplayRows
+                      : rows
     ).map((r) => r.t),
-    [scan, pivotDisplayRows, epDisplayRows, instDisplayRows, oneilDisplayRows, confluenceDisplayRows, atrDisplayRows, adxDisplayRows, rows]
+    [scan, pivotDisplayRows, vcsDisplayRows, epDisplayRows, instDisplayRows, oneilDisplayRows, confluenceDisplayRows, atrDisplayRows, adxDisplayRows, rows]
   );
 
   const exportCsv = useCallback(() => {
-    const src = scan === PIVOT30_SCAN ? pivotDisplayRows : scan === EP_SCAN ? epDisplayRows : scan === ADX_SCAN ? adxDisplayRows : [];
-    if (!src.length) return;
-    const lines = ["Ticker,Setup,Entry/Trigger,Stop,Risk%"];
-    for (const r of src) {
-      let setup = "";
-      let entryVal = null;
-      let stopVal = r.stop ?? null;
-      let riskVal = r.riskPct ?? null;
-      if (scan === PIVOT30_SCAN) {
-        setup = r.badge || r.state || "";
-        entryVal = r.entry ?? null;
-      } else if (scan === ADX_SCAN) {
-        setup = `${r.type} ${r.status}${r.fractalTag ? ` (${r.fractalTag})` : ""}`;
-        entryVal = r.trigger ?? null;
-      } else if (epMode === "live") {
-        setup = [r.kind, r.status].filter(Boolean).join(" ");
-        entryVal = r.px ?? null;
-      } else {
-        setup = r.pattern || "PEG";
-        entryVal = r.deTrigger ?? r.px ?? null;
+    let lines = null;
+    if (scan === VCS_SCAN) {
+      if (!vcsDisplayRows.length) return;
+      lines = ["Ticker,VCS,Zone,DaysTight,HL,RangeHigh,RangeLow,Range%,DistToBO%"];
+      for (const r of vcsDisplayRows) {
+        lines.push([
+          csvCell(r.t),
+          csvCell(r.vcsScore != null && Number.isFinite(r.vcsScore) ? r.vcsScore.toFixed(1) : ""),
+          csvCell(r.zoneLabel || ""),
+          csvCell(r.daysTight != null ? r.daysTight : ""),
+          csvCell(r.isHigherLow == null ? "" : (r.isHigherLow ? "HL" : "LL")),
+          csvCell(r.rangeHigh != null && Number.isFinite(r.rangeHigh) ? r.rangeHigh.toFixed(2) : ""),
+          csvCell(r.rangeLow != null && Number.isFinite(r.rangeLow) ? r.rangeLow.toFixed(2) : ""),
+          csvCell(r.rangePct != null && Number.isFinite(r.rangePct) ? `${r.rangePct.toFixed(1)}%` : ""),
+          csvCell(r.distToBo != null && Number.isFinite(r.distToBo) ? `${r.distToBo.toFixed(1)}%` : ""),
+        ].join(","));
       }
-      lines.push([
-        csvCell(r.t),
-        csvCell(setup),
-        csvCell(entryVal != null && Number.isFinite(entryVal) ? entryVal.toFixed(2) : ""),
-        csvCell(stopVal != null && Number.isFinite(stopVal) ? stopVal.toFixed(2) : ""),
-        csvCell(riskVal != null && Number.isFinite(riskVal) ? `-${Math.abs(riskVal).toFixed(1)}%` : ""),
-      ].join(","));
+    } else {
+      const src = scan === PIVOT30_SCAN ? pivotDisplayRows : scan === EP_SCAN ? epDisplayRows : scan === ADX_SCAN ? adxDisplayRows : [];
+      if (!src.length) return;
+      lines = ["Ticker,Setup,Entry/Trigger,Stop,Risk%"];
+      for (const r of src) {
+        let setup = "";
+        let entryVal = null;
+        let stopVal = r.stop ?? null;
+        let riskVal = r.riskPct ?? null;
+        if (scan === PIVOT30_SCAN) {
+          setup = r.badge || r.state || "";
+          entryVal = r.entry ?? null;
+        } else if (scan === ADX_SCAN) {
+          setup = `${r.type} ${r.status}${r.fractalTag ? ` (${r.fractalTag})` : ""}`;
+          entryVal = r.trigger ?? null;
+        } else if (epMode === "live") {
+          setup = [r.kind, r.status].filter(Boolean).join(" ");
+          entryVal = r.px ?? null;
+        } else {
+          setup = r.pattern || "PEG";
+          entryVal = r.deTrigger ?? r.px ?? null;
+        }
+        lines.push([
+          csvCell(r.t),
+          csvCell(setup),
+          csvCell(entryVal != null && Number.isFinite(entryVal) ? entryVal.toFixed(2) : ""),
+          csvCell(stopVal != null && Number.isFinite(stopVal) ? stopVal.toFixed(2) : ""),
+          csvCell(riskVal != null && Number.isFinite(riskVal) ? `-${Math.abs(riskVal).toFixed(1)}%` : ""),
+        ].join(","));
+      }
     }
     const csvText = lines.join("\n");
     try {
@@ -1519,7 +1879,7 @@ function ScannerPanel({
     setCsvCopied(true);
     if (csvTimerRef.current) clearTimeout(csvTimerRef.current);
     csvTimerRef.current = setTimeout(() => setCsvCopied(false), 1800);
-  }, [scan, epMode, pivotDisplayRows, epDisplayRows, adxDisplayRows]);
+  }, [scan, epMode, pivotDisplayRows, epDisplayRows, adxDisplayRows, vcsDisplayRows]);
 
   const col = (k, label, title, align = "right") => (
     <th
@@ -1585,10 +1945,24 @@ function ScannerPanel({
     } catch { /* ignore */ }
   };
 
+  const onVcsRowClick = (r) => {
+    const ticker = typeof r === "string" ? r : r?.t;
+    if (!ticker) return;
+    onTicker(ticker);
+    try {
+      window.dispatchEvent(new CustomEvent("tp-chart-tf", { detail: "D" }));
+      window.dispatchEvent(new CustomEvent("tp-chart-subtab", { detail: "vcs" }));
+    } catch { /* ignore */ }
+  };
+
   const pivotPillActive = scan === PIVOT30_SCAN;
   const pivotPillCount = pivotUpdatedAt
     ? pivotActionableRows.length
     : pivotCandidates.length;
+  const vcsPillActive = scan === VCS_SCAN;
+  const vcsPillCount = vcsLoadedCount > 0
+    ? (vcsCounts.critical > 0 ? `${vcsCounts.critical}·${vcsCounts.all60}` : vcsCounts.all60)
+    : vcsCandidates.length;
   const epPillActive = scan === EP_SCAN;
   const epPillCount = epLiveRows.length > 0
     ? `${epLiveRows.length}·${epPegRows.length}`
@@ -1613,12 +1987,16 @@ function ScannerPanel({
       }
       right={
         <div style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-          {(scan === PIVOT30_SCAN || scan === EP_SCAN || scan === ADX_SCAN) && (
+          {(scan === PIVOT30_SCAN || scan === EP_SCAN || scan === ADX_SCAN || scan === VCS_SCAN) && (
             <button
               type="button"
               onClick={exportCsv}
               disabled={!copyTickers.length}
-              title="Download & copy Ticker,Setup,Entry/Trigger,Stop,Risk% as CSV"
+              title={
+                scan === VCS_SCAN
+                  ? "Download & copy Ticker,VCS,Zone,DaysTight,HL,RangeHigh,RangeLow,Range%,DistToBO% as CSV"
+                  : "Download & copy Ticker,Setup,Entry/Trigger,Stop,Risk% as CSV"
+              }
               style={{
                 background: csvCopied ? `${A.green}1f` : "transparent",
                 border: `1px solid ${csvCopied ? A.green : A.border}`,
@@ -1842,6 +2220,30 @@ function ScannerPanel({
             {adxCounts.all}
           </span>
         </button>
+        <button
+          key={VCS_SCAN}
+          type="button"
+          onClick={() => pick(VCS_SCAN)}
+          title={VCS_NOTE}
+          style={{
+            background: vcsPillActive ? `${VCS_ACCENT}20` : "transparent",
+            border: `1px solid ${vcsPillActive ? VCS_ACCENT : A.border}`,
+            color: vcsPillActive ? VCS_ACCENT : A.textDim,
+            borderRadius: 14,
+            padding: "3px 10px",
+            fontSize: 11,
+            fontWeight: vcsPillActive ? 700 : 600,
+            cursor: "pointer",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 5,
+          }}
+        >
+          <span>🗜 VCS 80+</span>
+          <span style={{ color: vcsPillActive ? VCS_ACCENT : A.textMuted, fontFamily: MONO, fontSize: 10.5, fontWeight: 500 }}>
+            {vcsPillCount}
+          </span>
+        </button>
       </div>
 
       {/* Row 2: Classic Momentum & Stockbee Scans */}
@@ -1885,7 +2287,9 @@ function ScannerPanel({
                       ? `ATR Alpha (${atrLb.toUpperCase()} Low) · ${ATR_MODE_NOTES[atrMode] || "Volatility-Normalized Group Leadership"}`
                       : scan === ADX_SCAN
                         ? `ADXcellence DMI(13,8) · ${ADX_MODE_NOTES[adxMode] || "Dr. Charles Schaap ADXpress & ADXtender"}`
-                        : SCAN_NOTES[scan]}
+                        : scan === VCS_SCAN
+                          ? VCS_NOTE
+                          : SCAN_NOTES[scan]}
           {" "}· <span style={{ color: "#fbbf24" }}>●</span> Elite RS (≥95)
           {" "}· <span style={{ color: A.blue || "#3b82f6" }}>●</span> RS line new 52w high before price
         </div>
@@ -2012,7 +2416,7 @@ function ScannerPanel({
           >
             ⚑ Hide Flagged{flaggedSet.size > 0 ? ` (${flaggedSet.size})` : ""}
           </button>
-          {scan !== PIVOT30_SCAN && scan !== EP_SCAN && scan !== INST13F_SCAN && scan !== ONEIL_SCAN && scan !== CONFLUENCE_SCAN && scan !== ATR_SCAN && scan !== ADX_SCAN && (
+          {scan !== PIVOT30_SCAN && scan !== VCS_SCAN && scan !== EP_SCAN && scan !== INST13F_SCAN && scan !== ONEIL_SCAN && scan !== CONFLUENCE_SCAN && scan !== ATR_SCAN && scan !== ADX_SCAN && (
             <ConfirmedOnlyBtn
               A={A}
               active={confirmedOnly}
@@ -2919,6 +3323,33 @@ function ScannerPanel({
           chartTicker={chartTicker}
           onTicker={onTicker}
           onLayer={onLayer}
+          stockMap={stockMap}
+          wlSet={wlSet}
+          onToggleWatch={toggleWatchlist}
+        />
+      ) : scan === VCS_SCAN ? (
+        <VcsScannerView
+          A={A}
+          universe={vcsUniverse}
+          onUniverse={pickVcsUniverse}
+          mode={vcsMode}
+          onMode={pickVcsMode}
+          hlOnly={vcsHlOnly}
+          onToggleHlOnly={toggleVcsHlOnly}
+          counts={vcsCounts}
+          rows={vcsDisplayRows}
+          totalCandidates={vcsCandidates.length}
+          loadedCount={vcsLoadedCount}
+          loading={vcsLoading}
+          error={vcsErr}
+          updatedAt={vcsUpdatedAt}
+          onRefresh={() => setVcsNonce((n) => n + 1)}
+          sort={sort}
+          setSort={setSort}
+          chartTicker={chartTicker}
+          onRowClick={onVcsRowClick}
+          onLayer={onLayer}
+          onInspectGrade={setWhyEval}
           stockMap={stockMap}
           wlSet={wlSet}
           onToggleWatch={toggleWatchlist}

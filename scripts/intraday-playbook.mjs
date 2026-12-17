@@ -2,11 +2,13 @@
 // ThemePulse — Intraday Playbook Runner (5 Pacific Time Checkpoints)
 //
 // Executes the complete ThemePulse intraday playbook against live quotes:
-//   1. Tape & Risk Guardrail (SPY/QQQ/IWM, VIX/10Y/WTI, Leader Damage alarm)
+//   1. Tape & Risk Guardrail (SPY/QQQ/IWM, Market Monitor, Leader Damage, Pipeline Staleness)
+//   1B. 👑 True Market Leaders (TML) Live Pulse & Breadth Verdict
+//   1C. 🔥 Cross-Scanner Leaders, Tight Armed 30m Pivots, Day-0 EP / DE-Ready PEGs, Buyout Pin Quarantine
 //   2. 🔥 Surging Live Layers (computeLiveLayerHeat — spots intraday rotations before EOD)
 //   3. Druckenmiller ROC² Inflections & Rollovers (flags consumer/housing traps)
-//   4. Tuned Preset Queues (Tight Bases 2DT, Early, ★ Go-To, Pullback w/ ROC² warning)
-//   5. Live 30m ORH Breakout Tags & Green-Only vsSPY Outperformers
+//   4. Tuned Preset Queues (Tight Bases 2DT, Early, ★ Go-To, Pullback w/ ROC² + Earnings Guardrails)
+//   5. Live 30m Pivot / ORH Tags & Green-Only vsSPY Outperformers
 //
 // Usage:
 //   node scripts/intraday-playbook.mjs            # live quotes if TP_PIN set, skips holidays/weekends
@@ -18,10 +20,19 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { runZangerScan, isUsMarketHoliday } from "./zanger-scan.mjs";
-import { computeDruckenmillerRoc2 } from "../src/lead/math.js";
+import { computeDruckenmillerRoc2, isOperatingEquity, zvrFor } from "../src/lead/math.js";
 import { buildTier1ConfluenceSetups } from "../src/lead/gotoAnalysis.js";
-import { analyze30mPivot } from "../src/lead/pivot30mMath.js";
+import { analyze30mPivot, score30mSetup } from "../src/lead/pivot30mMath.js";
 import { evaluateExecutionFlags, partitionSurgingLayers } from "../src/lead/executionGuardrails.js";
+import { analyzeVcsLatest } from "../src/lead/vcsMath.js";
+import { buildConfluenceScan } from "../src/lead/confluenceMath.js";
+import {
+  buildCrossScannerLeaders,
+  buildEarningsGuardrails,
+  buildTrueMarketLeadersPulse,
+  computePipelineStaleness,
+  formatEarningsTag,
+} from "../src/lead/playbookLeadersMath.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -94,30 +105,23 @@ function getPlaybookPhase(pt) {
   };
 }
 
-async function fetch30mOrhSet(tickers, token, priceByTicker) {
-  const orhSet = new Set();
-  if (!token || !tickers.length) return orhSet;
-  const list = [...new Set(tickers)].slice(0, 24);
-  try {
-    const r = await fetch(
-      `${BASE_URL}/api/ohlc?tickers=${encodeURIComponent(list.join(","))}&interval=30m&range=5d`,
-      {
-        headers: { Authorization: `Bearer ${token}` },
-        signal: AbortSignal.timeout(15000),
-      }
-    );
-    if (!r.ok) return orhSet;
-    const d = await r.json().catch(() => null);
-    const byTk = d?.tickers || d?.data || {};
-    for (const tk of list) {
-      const entry = byTk[tk];
-      const bars = Array.isArray(entry) ? entry : entry?.bars;
-      if (!Array.isArray(bars) || !bars.length) continue;
-      const pv = analyze30mPivot(bars, { livePrice: priceByTicker.get(tk) });
-      if (pv?.openingRange?.status === "ORH_BO") orhSet.add(tk);
-    }
-  } catch { /* non-fatal */ }
-  return orhSet;
+function formatPivotCell(pv, isOrh = false) {
+  if (!pv) return isOrh ? "ORH" : "—";
+  const st = pv.state || pv.badge;
+  const hasLevels = typeof pv.entry === "number" && typeof pv.stop === "number";
+  const levelsStr = hasLevels
+    ? ` $${pv.entry.toFixed(2)}/$${pv.stop.toFixed(2)}${typeof pv.riskPct === "number" ? ` (${pv.riskPct.toFixed(1)}%)` : ""}`
+    : "";
+  const orFlag = pv.orStatus === "ORH_BO" || isOrh;
+  if (st === "TRIGGERED") {
+    return `${orFlag ? "ORH · " : ""}TRIGGERED${levelsStr}`;
+  }
+  if (st === "ARMED") {
+    return `${orFlag ? "ORH · " : ""}ARMED${levelsStr}`;
+  }
+  if (orFlag) return "ORH";
+  if (st === "PULLBACK") return "PULLBACK";
+  return "—";
 }
 
 function loadDashboardMeta() {
@@ -129,12 +133,314 @@ function loadDashboardMeta() {
   }
 }
 
-function buildMarkdown({ pt, phase, res, orhSet }) {
+function formatPivotSigPrefix(pv, isOrh = false) {
+  const orFlag = pv?.orStatus === "ORH_BO" || isOrh;
+  if (pv?.state === "TRIGGERED") return orFlag ? "ORH+30m-TRIG " : "30m-TRIG ";
+  if (pv?.state === "ARMED") return orFlag ? "ORH+30m-ARMED " : "30m-ARMED ";
+  if (orFlag) return "ORH ";
+  return "";
+}
+
+function formatVcsFlag(vcs) {
+  if (!vcs || typeof vcs !== "object") return "";
+  const score = typeof vcs.score === "number" && Number.isFinite(vcs.score) ? vcs.score : null;
+  const breakingOut = Boolean(vcs.breakingOut || vcs.range?.breakingOut);
+  const breakoutConfirmed = Boolean(vcs.breakoutConfirmed || vcs.range?.breakoutConfirmed);
+  if (breakoutConfirmed) return "⚡VCS BO";
+  if (score != null && score >= 80) {
+    const days = typeof vcs.daysTight === "number" && vcs.daysTight > 0 ? ` ${vcs.daysTight}d` : "";
+    return `VCS ${Math.round(score)}🟢${days}`;
+  }
+  if (score != null && score >= 60) {
+    return `VCS ${Math.round(score)}🔵`;
+  }
+  if (breakingOut) return "VCS BO";
+  return "";
+}
+
+export function select30mPivotCandidates(res, now = new Date()) {
+  const stockMap = res?.stockMap || {};
+  const liveQuotes = res?.liveQuotes || new Map();
+
+  // 1. Top institutional TML candidates (mcap >= 10B, adv >= 100M, rs >= 90, above50, off52 >= -15, top 16)
+  const tmlCandidates = [];
+  for (const [k, s] of Object.entries(stockMap)) {
+    if (!s || !isOperatingEquity(s)) continue;
+    const tk = s.ticker || k;
+    const mcap = typeof s.market_cap_raw === "number" ? s.market_cap_raw : 0;
+    const adv = typeof s.avg_dollar_vol_raw === "number" ? s.avg_dollar_vol_raw : 0;
+    const rs = typeof s.rs_rank === "number" ? s.rs_rank : 0;
+    if (mcap < 10e9 || adv < 100e6 || rs < 90) continue;
+
+    const q = liveQuotes instanceof Map ? liveQuotes.get(tk) : liveQuotes?.[tk];
+    const px = q?.rthPrice ?? q?.price ?? s.px_live ?? s.close ?? s.price;
+    if (typeof px !== "number" || !Number.isFinite(px) || px <= 0) continue;
+
+    const sma50Lvl =
+      typeof s.sma50_lvl === "number" && s.sma50_lvl > 0
+        ? s.sma50_lvl
+        : typeof s.close === "number" && s.close > 0 && typeof s.sma50_pct === "number"
+          ? s.close / (1 + s.sma50_pct / 100)
+          : null;
+    const sma50Pct = sma50Lvl ? ((px / sma50Lvl) - 1) * 100 : s.sma50_pct;
+    const above50 = typeof sma50Pct === "number" ? sma50Pct > 0 : Boolean(s.above_50ma);
+    if (!above50) continue;
+
+    const hi52 = Math.max(s.hi52_lvl || 0, q?.yearHigh || 0) || null;
+    const off52 = hi52 ? ((px / hi52) - 1) * 100 : (s.off_52w_high ?? s.pct_from_high);
+    if (typeof off52 !== "number" || !Number.isFinite(off52) || off52 < -15) continue;
+
+    tmlCandidates.push({ ticker: tk, rs, mcap });
+  }
+  tmlCandidates.sort((a, b) => b.rs - a.rs || b.mcap - a.mcap || a.ticker.localeCompare(b.ticker));
+
+  // 2. Confluence APEX candidates (if pre-available or derivable from stockMap)
+  let apexTickers = [];
+  if (Array.isArray(res?.confluence?.rows)) {
+    apexTickers = res.confluence.rows
+      .filter((r) => r.conviction === "APEX")
+      .slice(0, 8)
+      .map((r) => r.t || r.ticker);
+  } else if (Object.keys(stockMap).length > 0) {
+    try {
+      const conf = buildConfluenceScan({
+        stockMap,
+        layers: res?.layers || [],
+        tickerLayer: res?.tickerLayer || {},
+        tiers: res?.tiers || null,
+        quotes: liveQuotes,
+        profiles: res?.profiles || null,
+        themes: res?.themes || [],
+        allScored: res?.allScored || null,
+        now,
+      });
+      apexTickers = (conf.rows || [])
+        .filter((r) => r.conviction === "APEX")
+        .slice(0, 8)
+        .map((r) => r.t);
+    } catch { /* non-fatal */ }
+  }
+
+  const ordered = [
+    ...tmlCandidates.slice(0, 16).map((c) => c.ticker),
+    ...(res?.bestSetups?.tier1 || []).slice(0, 8).map((p) => p.ticker),
+    ...(res?.presetScreens?.tightBases?.picks || []).slice(0, 8).map((p) => p.ticker),
+    ...(res?.presetScreens?.early?.picks || []).slice(0, 8).map((p) => p.ticker),
+    ...(res?.goToAnalysis?.leaders || []).slice(0, 8).map((p) => p.ticker),
+    ...apexTickers,
+    ...(res?.bestSetups?.coiledWatch || []).slice(0, 8).map((p) => p.ticker),
+  ];
+
+  return [...new Set(ordered.filter(Boolean))].slice(0, 48);
+}
+
+export async function fetch30mPivots(tickers, token, opts = {}) {
+  const orhSet = new Set();
+  const pivotByTicker = new Map();
+  if (!token || !Array.isArray(tickers) || !tickers.length) {
+    return { orhSet, pivotByTicker };
+  }
+
+  // Support either options object or legacy Map (priceByTicker) as 3rd argument
+  const isMapArg = opts instanceof Map;
+  const priceByTicker = isMapArg ? opts : (opts?.priceByTicker || new Map());
+  const stockMap = isMapArg ? {} : (opts?.stockMap || {});
+  const baseUrl = (isMapArg ? BASE_URL : (opts?.baseUrl || BASE_URL)).replace(/\/$/, "");
+  const fetchFn = isMapArg ? globalThis.fetch : (opts?.fetchImpl || globalThis.fetch);
+
+  const list = [...new Set(tickers.filter(Boolean))].slice(0, 48);
+  const chunks = [];
+  for (let i = 0; i < list.length; i += 24) {
+    chunks.push(list.slice(i, i + 24));
+  }
+
+  await Promise.all(
+    chunks.map(async (chunk) => {
+      try {
+        const r = await fetchFn(
+          `${baseUrl}/api/ohlc?tickers=${encodeURIComponent(chunk.join(","))}&interval=30m&range=5d`,
+          {
+            headers: { Authorization: `Bearer ${token}` },
+            signal: AbortSignal.timeout(15000),
+          }
+        );
+        if (!r?.ok) return;
+        const d = await r.json().catch(() => null);
+        const byTk = d?.items || d?.tickers || d?.data || {};
+        for (const tk of chunk) {
+          const entry = byTk[tk];
+          const bars = Array.isArray(entry) ? entry : entry?.bars;
+          if (!Array.isArray(bars) || !bars.length) continue;
+
+          const stock =
+            stockMap instanceof Map ? (stockMap.get(tk) || {}) : (stockMap?.[tk] || {});
+          const livePrice =
+            priceByTicker instanceof Map ? priceByTicker.get(tk) : priceByTicker?.[tk];
+          const adr20 =
+            typeof stock.adr20 === "number" && Number.isFinite(stock.adr20)
+              ? stock.adr20
+              : typeof stock.adr_pct === "number" && Number.isFinite(stock.adr_pct)
+                ? stock.adr_pct
+                : undefined;
+
+          const analysis = analyze30mPivot(bars, { livePrice, adr20 });
+          if (!analysis?.ok) continue;
+
+          const orStatus = analysis.openingRange?.status || null;
+          if (orStatus === "ORH_BO") orhSet.add(tk);
+
+          const scored = score30mSetup(analysis, stock);
+          const p = analysis.pivot || {};
+          pivotByTicker.set(tk, {
+            state: p.state || null,
+            badge: scored.badge,
+            score: scored.score,
+            actionable: scored.actionable,
+            entry: p.entry ?? null,
+            stop: p.stop ?? null,
+            riskPct: p.riskPct ?? null,
+            target2R: p.target2R ?? null,
+            distToEntryPct: p.distToEntryPct ?? null,
+            orStatus,
+            summary: analysis.summary || "",
+          });
+        }
+      } catch { /* non-fatal */ }
+    })
+  );
+
+  return { orhSet, pivotByTicker };
+}
+
+export async function fetchDailyVcsMap(
+  tickers,
+  token,
+  {
+    priceByTicker = new Map(),
+    zvrByTicker = new Map(),
+    baseUrl = BASE_URL,
+    fetchImpl = globalThis.fetch,
+  } = {}
+) {
+  const vcsByTicker = new Map();
+  if (!token || !Array.isArray(tickers) || !tickers.length) {
+    return vcsByTicker;
+  }
+
+  const resolvedBase = (baseUrl || BASE_URL).replace(/\/$/, "");
+  const fetchFn = fetchImpl || globalThis.fetch;
+  const list = [...new Set(tickers.filter(Boolean))].slice(0, 48);
+  const chunks = [];
+  for (let i = 0; i < list.length; i += 24) {
+    chunks.push(list.slice(i, i + 24));
+  }
+
+  await Promise.all(
+    chunks.map(async (chunk) => {
+      try {
+        const r = await fetchFn(
+          `${resolvedBase}/api/ohlc?tickers=${encodeURIComponent(chunk.join(","))}&interval=1d`,
+          {
+            headers: { Authorization: `Bearer ${token}` },
+            signal: AbortSignal.timeout(15000),
+          }
+        );
+        if (!r?.ok) return;
+        const d = await r.json().catch(() => null);
+        const byTk = d?.items || d?.tickers || d?.data || {};
+        for (const tk of chunk) {
+          const entry = byTk[tk];
+          const bars = Array.isArray(entry) ? entry : entry?.bars;
+          if (!Array.isArray(bars) || !bars.length) continue;
+
+          const livePrice =
+            priceByTicker instanceof Map ? priceByTicker.get(tk) : priceByTicker?.[tk];
+          const liveZvr =
+            zvrByTicker instanceof Map ? zvrByTicker.get(tk) : zvrByTicker?.[tk];
+
+          const vcs = analyzeVcsLatest(bars, { livePrice, liveZvr });
+          if (vcs?.ok) {
+            vcsByTicker.set(tk, vcs);
+          }
+        }
+      } catch { /* non-fatal */ }
+    })
+  );
+
+  return vcsByTicker;
+}
+
+export function buildMarkdown({
+  pt,
+  phase,
+  res,
+  orhSet = new Set(),
+  pivotByTicker = new Map(),
+  vcsByTicker = new Map(),
+  now = new Date(),
+}) {
   const lines = [];
   const dashMeta = loadDashboardMeta();
   const spyChg = typeof res.spyChg === "number" && Number.isFinite(res.spyChg) ? res.spyChg : null;
+  const stockMap = res.stockMap || {};
+  const liveQuotes = res.liveQuotes || new Map();
+  const tickerLayer = res.tickerLayer || {};
+  const layers = res.layers || [];
+
+  const effectiveOrhSet = new Set(orhSet instanceof Set ? orhSet : []);
+  if (pivotByTicker instanceof Map) {
+    for (const [tk, pv] of pivotByTicker.entries()) {
+      if (pv?.orStatus === "ORH_BO" || pv?.openingRange?.status === "ORH_BO") {
+        effectiveOrhSet.add(tk);
+      }
+    }
+  }
+
+  // Synthesize core playbook intelligence
+  const staleness = computePipelineStaleness(res.pipelineLastRun || res.pipelineDate, now);
+  const earningsGuardrails = buildEarningsGuardrails({ stockMap, tickerLayer });
+  const tmlPulse = buildTrueMarketLeadersPulse({
+    stockMap,
+    liveQuotes,
+    tickerLayer,
+    layers,
+    profiles: res.profiles || null,
+    pivotByTicker,
+    vcsByTicker,
+    spyChg,
+    earningsGuardrails,
+    now,
+  });
+  const crossLeaders = buildCrossScannerLeaders({
+    stockMap,
+    liveQuotes,
+    layers,
+    tickerLayer,
+    tiers: res.tiers || null,
+    profiles: res.profiles || null,
+    themes: res.themes || [],
+    allScored: res.allScored || null,
+    epSignals: res.epSignals || null,
+    pegSetups: res.pegSetups || null,
+    historicalEarningsMovers: res.historicalEarningsMovers || null,
+    pivotByTicker,
+    vcsByTicker,
+    earningsGuardrails,
+    now,
+  });
+
+  const quarantinedPins = new Set((crossLeaders.buyoutPins || []).map((p) => p.ticker));
+
+  const scoredByTicker = new Map();
+  for (const r of res.allScored || []) {
+    if (r?.ticker) scoredByTicker.set(r.ticker, r);
+  }
+  for (const r of res.goToAnalysis?.leaders || []) {
+    if (r?.ticker && !scoredByTicker.has(r.ticker)) scoredByTicker.set(r.ticker, r);
+  }
+
   const layerByNameTheme = new Map();
-  for (const l of res.layers || []) {
+  for (const l of layers) {
     const d2 = computeDruckenmillerRoc2(l);
     layerByNameTheme.set(`${l.theme}|${l.name}`, { l, d2 });
   }
@@ -142,13 +448,23 @@ function buildMarkdown({ pt, phase, res, orhSet }) {
     const k = `${row.theme}|${row.layer}`;
     const hit = layerByNameTheme.get(k);
     if (hit) return hit;
-    const tl = res.tickerLayer?.[row.ticker];
+    const tl = tickerLayer?.[row.ticker];
     if (tl) return { l: tl, d2: computeDruckenmillerRoc2(tl) };
     return null;
   };
+  const getLayerKey = (row, lm) =>
+    lm?.l?.key ||
+    (lm?.l?.theme && lm?.l?.name ? `${lm.l.theme}|${lm.l.name}` : null) ||
+    (row?.theme && row?.layer ? `${row.theme}|${row.layer}` : null);
 
   lines.push(`# ThemePulse Intraday Playbook — ${phase.title}`);
-  lines.push(`_${pt.pretty} · ET: ${res.stamp?.pretty || ""} · Mode: **${res.mode}** · Pipeline: ${res.pipelineDate}_`);
+  lines.push(
+    `_${pt.pretty} · ET: ${res.stamp?.pretty || ""} · Mode: **${res.mode}** · Pipeline: ${res.pipelineDate || staleness.pipelineDate || "—"} (${res.pipelineSource || "local"})_`
+  );
+  if (staleness.stale) {
+    lines.push("");
+    lines.push(`> ⚠️ **${staleness.label}** — refresh pipeline before sizing entries.`);
+  }
   lines.push("");
   lines.push(`> **Phase Focus**: ${phase.focus}`);
   lines.push("");
@@ -194,32 +510,218 @@ function buildMarkdown({ pt, phase, res, orhSet }) {
   }
   lines.push("");
 
-  // 1b. 🎯 Tier-1 Best Setups (5-Point Multi-Screen Confluence)
-  const scoredByTicker = Object.fromEntries((res.allScored || []).map((r) => [r.ticker, r]));
-  const stockMapFromRes = Object.fromEntries((res.allScored || []).map((r) => [r.ticker, { close: r.price, rs_rank: r.rs, eps_rating: r.eps, off_52w_high: r.off52, adr20: r.adr }]));
-  const bestSetups = buildTier1ConfluenceSetups({
+  // 1B. 👑 True Market Leaders (TML) Live Pulse
+  if (tmlPulse.breadth.total > 0) {
+    lines.push("## 1B. 👑 True Market Leaders (TML) Live Pulse");
+    lines.push(
+      `**TML Breadth (${tmlPulse.breadth.verdict})**: ${tmlPulse.breadth.green}/${tmlPulse.breadth.total} green (${tmlPulse.breadth.pctGreen}%) · CR ≥ 65%: ${tmlPulse.breadth.pctCr65}% · Med vsSPY: ${fmtPct(tmlPulse.breadth.medianVsSpy)} (Non-Health: ${tmlPulse.nonHealthBreadth.green}/${tmlPulse.nonHealthBreadth.total}, ${tmlPulse.nonHealthBreadth.pctGreen}%)`
+    );
+    lines.push("");
+    const topTmlNonHealth = tmlPulse.nonHealth.slice(0, 12);
+    if (topTmlNonHealth.length) {
+      lines.push("| Ticker | Theme · Layer | Px | Chg% | vsSPY | ZVR | CR | RS/EPS | 30m Pivot | Flags |");
+      lines.push("|--------|---------------|---:|-----:|------:|----:|---:|-------:|-----------|-------|");
+      for (const r of topTmlNonHealth) {
+        const pvCell = formatPivotCell(r.pivot || pivotByTicker.get(r.ticker), effectiveOrhSet.has(r.ticker));
+        const vcsFlag = formatVcsFlag(r.vcs || (vcsByTicker instanceof Map ? vcsByTicker.get(r.ticker) : vcsByTicker?.[r.ticker]));
+        const flags = [
+          r.erTag,
+          vcsFlag,
+          r.roc2 != null && r.roc2 <= -15 ? "⚠️ ROC²↘" : "",
+        ].filter(Boolean).join(" · ") || "—";
+        lines.push(
+          `| **${r.ticker}** | ${r.theme} · ${r.layer} | ${r.px != null ? `$${r.px.toFixed(2)}` : "—"} | ${fmtPct(r.chg)} | ${fmtPct(r.vsSpy)} | ${fmtNum(r.zvr, 1, "×")} | ${r.cr != null ? `${r.cr}%` : "—"} | ${r.rs ?? "—"}/${r.eps ?? "—"} | ${pvCell} | ${flags} |`
+        );
+      }
+      lines.push("");
+    }
+    if (tmlPulse.health.length) {
+      lines.push(
+        `- **Healthcare/Biotech TMLs**: ${tmlPulse.health
+          .slice(0, 6)
+          .map((r) => `**${r.ticker}** (${r.layer}, ${fmtPct(r.chg)}, RS ${r.rs}${r.erTag ? `, ${r.erTag}` : ""})`)
+          .join(" · ")}`
+      );
+    }
+    if (topTmlNonHealth.length) {
+      lines.push(`- **Quick Copy (TMLs)**: \`${topTmlNonHealth.map((r) => r.ticker).join(",")}\``);
+    }
+    lines.push("");
+  }
+
+  // 1C. 🔥 Cross-Scanner Leaders, Armed 30m Pivots & Specialist Triggers
+  const hasCrossSection =
+    crossLeaders.nonHealth.length > 0 ||
+    crossLeaders.health.length > 0 ||
+    crossLeaders.armedPivots.length > 0 ||
+    (crossLeaders.vcsCoiled || []).length > 0 ||
+    crossLeaders.epDay0.length > 0 ||
+    crossLeaders.deReady.length > 0 ||
+    crossLeaders.pegWatch.length > 0 ||
+    crossLeaders.buyoutPins.length > 0;
+
+  if (hasCrossSection) {
+    lines.push("## 1C. 🔥 Cross-Scanner Leaders, Armed 30m Pivots & Specialist Triggers");
+    const topCrossNonHealth = crossLeaders.nonHealth.slice(0, 8);
+    if (topCrossNonHealth.length) {
+      lines.push("| Ticker | Scans (Fam) | Grade / Conf | Px | Chg% | ZVR | CR | RS | Lyr / ROC² | 30m Pivot | Flags |");
+      lines.push("|--------|-------------|--------------|---:|-----:|----:|---:|---:|------------|-----------|-------|");
+      for (const r of topCrossNonHealth) {
+        const sc = scoredByTicker.get(r.ticker);
+        const hitsPreview = r.hits.slice(0, 4).join("+") + (r.hits.length > 4 ? `+${r.hits.length - 4}` : "");
+        const scansCell = `${r.familyCount}F: ${hitsPreview}`;
+        const gradeConf = [
+          sc?.grade ? `${sc.grade} ${sc.aPlusScore ?? ""}`.trim() : null,
+          r.conviction || null,
+          `M${Math.round(r.metaScore)}`,
+        ].filter(Boolean).join(" · ");
+        const lyrRoc = `${r.layerRs ?? "—"} / ${r.roc2 != null ? fmtSigned(r.roc2, 0) : "—"}`;
+        const pvCell = formatPivotCell(r.pivot || pivotByTicker.get(r.ticker), effectiveOrhSet.has(r.ticker));
+        const vcsFlag = formatVcsFlag(r.vcs || (vcsByTicker instanceof Map ? vcsByTicker.get(r.ticker) : vcsByTicker?.[r.ticker]));
+        const flags = [
+          r.nextLeader ? "NextLead" : "",
+          vcsFlag,
+          r.erTag,
+          r.roc2 != null && r.roc2 <= -15 ? "⚠️ ROC²↘" : "",
+        ].filter(Boolean).join(" · ") || "—";
+        lines.push(
+          `| **${r.ticker}** | ${scansCell} | ${gradeConf} | ${r.px != null ? `$${r.px.toFixed(2)}` : "—"} | ${fmtPct(r.chg)} | ${fmtNum(r.zvr, 1, "×")} | ${r.cr != null ? `${r.cr}%` : "—"} | ${r.rs ?? "—"} | ${lyrRoc} | ${pvCell} | ${flags} |`
+        );
+      }
+      lines.push("");
+    }
+    if (crossLeaders.health.length) {
+      lines.push(
+        `- **Healthcare/Biotech Cross-Scanner Leaders**: ${crossLeaders.health
+          .slice(0, 5)
+          .map((r) => `**${r.ticker}** (${r.familyCount}F${r.conviction ? ` ${r.conviction}` : ""}, M${Math.round(r.metaScore)}, ${fmtPct(r.chg)}, RS ${r.rs}${r.erTag ? `, ${r.erTag}` : ""})`)
+          .join(" · ")}`
+      );
+    }
+    if (crossLeaders.armedPivots.length) {
+      lines.push(
+        `- **🎯 Tight Armed / Triggered 30m Pivots (\`<= 2.0%\` risk)**: ${crossLeaders.armedPivots
+          .map((p) => {
+            const rawPv = pivotByTicker.get(p.ticker);
+            const orStatus = rawPv?.orStatus || rawPv?.openingRange?.status || "—";
+            const erTxt = p.erTag ? ` · ${p.erTag}` : "";
+            return `**${p.ticker}** (${p.badge || p.state} $${p.entry != null ? p.entry.toFixed(2) : "—"} / Stop $${p.stop != null ? p.stop.toFixed(2) : "—"} · ${p.riskPct != null ? `${p.riskPct.toFixed(1)}%` : "—"} · OR ${orStatus}${erTxt})`;
+          })
+          .join(" · ")}`
+      );
+    }
+    if (crossLeaders.epDay0.length || crossLeaders.deReady.length || crossLeaders.pegWatch.length) {
+      if (crossLeaders.epDay0.length) {
+        lines.push(
+          `- **⚡ Specialist Triggers — Day-0 EP / BGU**: ${crossLeaders.epDay0
+            .slice(0, 5)
+            .map((e) => `**${e.ticker}** (${e.kind} ${e.status}, Gap ${fmtPct(e.gapPct)}, ZVR ${fmtNum(e.zvr, 1, "×")}, CR ${e.cr ?? "—"}%${e.stop != null ? `, Stop $${e.stop.toFixed(2)}` : ""}${e.erTag ? `, ${e.erTag}` : ""})`)
+            .join(" · ")}`
+        );
+      }
+      if (crossLeaders.deReady.length) {
+        lines.push(
+          `- **⚡ Specialist Triggers — DE-Ready PEG**: ${crossLeaders.deReady
+            .map((d) => {
+              const pat = d.fullPattern || (d.pattern && d.pattern !== "DE READY" ? d.pattern : "");
+              return `**${d.ticker}** (DE-READY${pat ? ` ${pat}` : ""}, Day ${d.daysSince ?? "—"}, Gap ${fmtPct(d.gapPct)}${d.deTrigger != null ? `, Trig $${d.deTrigger.toFixed(2)}` : ""}${d.stop != null ? ` / Stop $${d.stop.toFixed(2)}` : ""}${d.erTag ? `, ${d.erTag}` : ""})`;
+            })
+            .join(" · ")}`
+        );
+      } else if (crossLeaders.pegWatch.length) {
+        lines.push(
+          `- **⚡ Specialist Watch — Consolidating PEGs**: ${crossLeaders.pegWatch
+            .slice(0, 3)
+            .map((d) => `**${d.ticker}** (${d.pattern}, Day ${d.daysSince ?? "—"}, Gap ${fmtPct(d.gapPct)}, RS ${d.rs ?? "—"}${d.erTag ? `, ${d.erTag}` : ""})`)
+            .join(" · ")}`
+        );
+      }
+    }
+    if (crossLeaders.buyoutPins.length) {
+      const mnaFirst = [...crossLeaders.buyoutPins].sort((a, b) => {
+        const aMna = /M&A|buyout/i.test(a.reason || "") ? 1 : 0;
+        const bMna = /M&A|buyout/i.test(b.reason || "") ? 1 : 0;
+        return bMna - aMna;
+      });
+      const shown = mnaFirst.slice(0, 8);
+      const extra = mnaFirst.length - shown.length;
+      lines.push(
+        `- **🚫 Quarantined Buyout Pins (Skipped)**: ${shown
+          .map((p) => `**${p.ticker}** — ${p.reason}${p.chg != null ? ` (${fmtPct(p.chg)}${p.zvr != null ? `, ZVR ${p.zvr.toFixed(1)}×` : ""})` : ""}`)
+          .join(" · ")}${extra > 0 ? ` · _(+${extra} more pinned)_` : ""}`
+      );
+    }
+    if (topCrossNonHealth.length) {
+      lines.push(`- **Quick Copy (Cross-Scanner)**: \`${topCrossNonHealth.map((r) => r.ticker).join(",")}\``);
+    }
+    const topVcsCoiled = (crossLeaders.vcsCoiled || []).slice(0, 8);
+    if (topVcsCoiled.length) {
+      lines.push("");
+      lines.push("### 🗜 VCS 80+ Critical Compression & Coiled Ranges");
+      lines.push("| Ticker | VCS | Tight | Struct | 13d Range | Dist to BO | ZVR | RS | Theme · Layer |");
+      lines.push("|--------|----:|------:|:------:|-----------|------------|----:|---:|---------------|");
+      for (const v of topVcsCoiled) {
+        const vcsCell = `${Math.round(v.score)}${v.score >= 80 ? "🟢" : v.score >= 60 ? "🔵" : ""}`;
+        const tightCell = `${v.daysTight ?? 0}d`;
+        const structCell = v.isHigherLow ? "HL" : "LL";
+        const rangeCell =
+          v.range?.low != null && v.range?.high != null
+            ? `$${v.range.low.toFixed(2)}–$${v.range.high.toFixed(2)}${v.range.pct != null ? ` (${v.range.pct.toFixed(1)}%)` : ""}`
+            : "—";
+        const distCell = v.breakoutConfirmed
+          ? "**⚡ BO CONFIRMED**"
+          : v.breakingOut
+            ? `**BO**${v.range?.distToBreakoutPct != null ? ` (${fmtPct(v.range.distToBreakoutPct)})` : ""}`
+            : v.range?.distToBreakoutPct != null
+              ? fmtPct(v.range.distToBreakoutPct)
+              : "—";
+        const themeLayer = `${v.theme} · ${v.layer}${v.erTag ? ` · ${v.erTag}` : ""}`;
+        lines.push(
+          `| **${v.ticker}** | ${vcsCell} | ${tightCell} | ${structCell} | ${rangeCell} | ${distCell} | ${fmtNum(v.zvr, 1, "×")} | ${v.rs ?? "—"} | ${themeLayer} |`
+        );
+      }
+      lines.push(`- **Quick Copy (VCS)**: \`${topVcsCoiled.map((v) => v.ticker).join(",")}\``);
+    }
+    lines.push("");
+  }
+
+  // Tier-1 Best Setups (5-Point Multi-Screen Confluence)
+  const stockMapFromRes = Object.fromEntries(
+    (res.allScored || []).map((r) => [r.ticker, { close: r.price, rs_rank: r.rs, eps_rating: r.eps, off_52w_high: r.off52, adr20: r.adr }])
+  );
+  const effectiveStockMap = Object.keys(stockMap).length ? stockMap : stockMapFromRes;
+  const bestSetupsRaw = buildTier1ConfluenceSetups({
     goToAnalysis: res.goToAnalysis,
     presetScreens: res.presetScreens,
     liveLayerHeat: res.liveLayerHeat,
-    layers: res.layers,
-    tickerLayer: res.tickerLayer,
-    stockMap: stockMapFromRes,
+    layers,
+    tickerLayer,
+    stockMap: effectiveStockMap,
     spyChg,
-    orhSet,
+    orhSet: effectiveOrhSet,
   });
-  if (bestSetups.tier1.length || bestSetups.coiledWatch.length) {
-    lines.push(`## 🎯 Tier-1 Best Setups (Top ${bestSetups.tier1.length} Multi-Screen Confluence)`);
+  const tier1Filtered = (bestSetupsRaw.tier1 || []).filter((p) => !quarantinedPins.has(p.ticker));
+  const coiledFiltered = (bestSetupsRaw.coiledWatch || []).filter((c) => !quarantinedPins.has(c.ticker));
+  const tier1QuickCopy = [...new Set([...tier1Filtered.map((p) => p.ticker), ...coiledFiltered.map((c) => c.ticker)])].join(",");
+
+  if (tier1Filtered.length || coiledFiltered.length) {
+    lines.push(`## 🎯 Tier-1 Best Setups (Top ${tier1Filtered.length} Multi-Screen Confluence)`);
     const volConfirmedTickers = [];
     const thinVolTickers = [];
-    if (bestSetups.tier1.length) {
+    if (tier1Filtered.length) {
       lines.push("| Score | Ticker | Grade | Screens | Px / Stop | Chg% | vsSPY | ZVR | CR | RS / Lyr / ROC² | Execution Check | Why |");
       lines.push("|:-----:|--------|-------|---------|----------:|-----:|------:|----:|---:|-----------------|-----------------|-----|");
-      for (const p of bestSetups.tier1) {
+      for (const p of tier1Filtered) {
         const rocStr = p.roc2 != null ? `${fmtSigned(p.roc2, 0)}${p.roc2Mark}` : "—";
-        const scoredRow = scoredByTicker[p.ticker] || {};
+        const lm = getLayerMeta(p);
+        const layerKey = getLayerKey(p, lm);
+        const erTag = formatEarningsTag(p.ticker, layerKey, earningsGuardrails);
+        const pv = pivotByTicker.get(p.ticker);
+        const scoredRow = scoredByTicker.get(p.ticker) || {};
+        const execMeta = { ...(dashMeta[p.ticker] || {}), ...(stockMap[p.ticker] || {}) };
         const exec = evaluateExecutionFlags(
           { ...p, fromOpen: p.fromOpen ?? scoredRow.fromOpen },
-          dashMeta[p.ticker] || {}
+          execMeta
         );
         if (exec.volConfirmed) volConfirmedTickers.push(p.ticker);
         else {
@@ -227,20 +729,37 @@ function buildMarkdown({ pt, phase, res, orhSet }) {
           const gapNote = exec.flags.some((f) => f.code === "GAP_FADE") ? ", GAP FADE" : "";
           thinVolTickers.push(`${p.ticker} (${fmtNum(p.zvr, 1, "×")}${crNote}${gapNote})`);
         }
+        const whyParts = [...(p.confluenceTags || [])];
+        if (pv && (pv.state === "TRIGGERED" || pv.state === "ARMED")) {
+          whyParts.push(formatPivotCell(pv, false));
+        }
+        if (erTag) whyParts.push(erTag);
         lines.push(
-          `| **${p.confluenceScore}/5** | **${p.ticker}** | ${p.grade || ""} ${p.aPlusScore ?? ""} | ${(p.screens || []).join("+")} | ${p.price != null ? `$${p.price.toFixed(2)}` : "—"} / ${p.stopPx != null ? `$${p.stopPx.toFixed(2)}` : "—"} | ${fmtPct(p.chg)} | ${fmtPct(p.vsSpy)} | ${fmtNum(p.zvr, 1, "×")} | ${p.cr != null ? `${p.cr}%` : "—"} | ${p.rs ?? "—"} / ${p.layerRs ?? "—"} / ${rocStr} | ${exec.label} | ${(p.confluenceTags || []).join(" · ")} |`
+          `| **${p.confluenceScore}/5** | **${p.ticker}** | ${p.grade || ""} ${p.aPlusScore ?? ""} | ${(p.screens || []).join("+")} | ${p.price != null ? `$${p.price.toFixed(2)}` : "—"} / ${p.stopPx != null ? `$${p.stopPx.toFixed(2)}` : "—"} | ${fmtPct(p.chg)} | ${fmtPct(p.vsSpy)} | ${fmtNum(p.zvr, 1, "×")} | ${p.cr != null ? `${p.cr}%` : "—"} | ${p.rs ?? "—"} / ${p.layerRs ?? "—"} / ${rocStr} | ${exec.label} | ${whyParts.join(" · ") || "—"} |`
         );
       }
-      lines.push(`- **✅ Volume-Confirmed (\`ZVR ≥ 1.3×\`, \`CR ≥ 75%\`)**: ${volConfirmedTickers.length ? volConfirmedTickers.map((t) => `**${t}**`).join(", ") : "_None right now — wait for volume or Power Hour_"}`);
+      lines.push(
+        `- **✅ Volume-Confirmed (\`ZVR ≥ 1.3×\`, \`CR ≥ 75%\`)**: ${volConfirmedTickers.length ? volConfirmedTickers.map((t) => `**${t}**`).join(", ") : "_None right now — wait for volume or Power Hour_"}`
+      );
       if (thinVolTickers.length) {
-        lines.push(`- **⚠️ Unconfirmed / Squat Risk (\`ZVR < 1.3×\`, \`CR < 75%\`, or \`GAP FADE\`)**: ${thinVolTickers.join(", ")} — *do not chase morning pops without institutional volume*`);
+        lines.push(
+          `- **⚠️ Unconfirmed / Squat Risk (\`ZVR < 1.3×\`, \`CR < 75%\`, or \`GAP FADE\`)**: ${thinVolTickers.join(", ")} — *do not chase morning pops without institutional volume*`
+        );
       }
     }
-    if (bestSetups.coiledWatch.length) {
-      lines.push(`- **⚡ Coiled On Deck**: ${bestSetups.coiledWatch.map((c) => `**${c.ticker}** (${(c.screens || []).join("+")}, RS ${c.rs}, ${fmtPct(c.chg)}, CR ${c.cr ?? "—"}%)`).join(" · ")}`);
+    if (coiledFiltered.length) {
+      lines.push(
+        `- **⚡ Coiled On Deck**: ${coiledFiltered
+          .map((c) => {
+            const lm = getLayerMeta(c);
+            const erTag = formatEarningsTag(c.ticker, getLayerKey(c, lm), earningsGuardrails);
+            return `**${c.ticker}** (${(c.screens || []).join("+")}, RS ${c.rs}, ${fmtPct(c.chg)}, CR ${c.cr ?? "—"}%${erTag ? `, ${erTag}` : ""})`;
+          })
+          .join(" · ")}`
+      );
     }
-    if (bestSetups.quickCopy) {
-      lines.push(`- **Quick Copy**: \`${bestSetups.quickCopy}\``);
+    if (tier1QuickCopy) {
+      lines.push(`- **Quick Copy**: \`${tier1QuickCopy}\``);
     }
     lines.push("");
   }
@@ -286,7 +805,7 @@ function buildMarkdown({ pt, phase, res, orhSet }) {
   lines.push("");
 
   // 3. Druckenmiller ROC² Inflections & Rollovers
-  const roc2Rows = (res.layers || [])
+  const roc2Rows = layers
     .map((l) => ({ l, d2: computeDruckenmillerRoc2(l) }))
     .filter(({ d2 }) => d2 != null);
   const inflecting = roc2Rows
@@ -317,30 +836,36 @@ function buildMarkdown({ pt, phase, res, orhSet }) {
 
   // Helper to render preset tables
   const renderTable = (title, picks, { warnRollover = false } = {}) => {
+    const cleanPicks = (picks || []).filter((p) => !quarantinedPins.has(p.ticker));
     lines.push(`### ${title}`);
-    if (!picks?.length) {
+    if (!cleanPicks.length) {
       lines.push("_No setups currently match._");
       lines.push("");
       return;
     }
     lines.push("| Sig | Ticker | Theme · Layer | A+ | Chg% | Opn% | vsSPY | ZVR | CR | RS | Lyr RS / ROC² | Exec | Catalyst |");
     lines.push("|-----|--------|---------------|---:|-----:|-----:|------:|----:|---:|---:|---------------|------|----------|");
-    for (const p of picks) {
+    for (const p of cleanPicks) {
       const vsSpy = spyChg != null && typeof p.chg === "number" ? +(p.chg - spyChg).toFixed(1) : null;
       const lm = getLayerMeta(p);
+      const layerKey = getLayerKey(p, lm);
       const lyrRs = lm?.l?.now ?? "—";
       const d2 = lm?.d2;
       const rocStr = d2 ? `${fmtSigned(d2.roc2, 0)}${d2.mark}` : "—";
       const rolloverWarn = warnRollover && d2 && d2.roc2 <= -15 && (d2.regime === "rollover" || d2.regime === "falling") ? " ⚠️" : "";
-      const orhTag = orhSet.has(p.ticker) ? "ORH " : "";
+      const pv = pivotByTicker.get(p.ticker);
+      const pivotPrefix = formatPivotSigPrefix(pv, effectiveOrhSet.has(p.ticker));
       const baseSig = p.breakoutTypes?.length ? p.breakoutTypes.join("+") : (p.tags?.length ? p.tags.join("·") : p.qualifiesZanger ? "VOL" : "—");
-      const exec = evaluateExecutionFlags(p, dashMeta[p.ticker] || {});
-      const hl = p.topHeadline ? String(p.topHeadline).slice(0, 60) : "—";
+      const execMeta = { ...(dashMeta[p.ticker] || {}), ...(stockMap[p.ticker] || {}) };
+      const exec = evaluateExecutionFlags(p, execMeta);
+      const erTag = formatEarningsTag(p.ticker, layerKey, earningsGuardrails);
+      const baseHl = p.topHeadline ? String(p.topHeadline).slice(0, 60) : "";
+      const hl = [erTag, baseHl].filter(Boolean).join(" · ") || "—";
       lines.push(
-        `| ${orhTag}${baseSig} | **${p.ticker}**${p.isBreakout ? " 🔥" : ""} | ${p.theme} · ${p.layer} | **${p.grade} ${p.aPlusScore}** | ${fmtPct(p.chg)} | ${fmtPct(p.fromOpen)} | ${fmtPct(vsSpy)} | ${fmtNum(p.zvr, 1, "×")} | ${p.cr != null ? `${p.cr}%` : "—"} | ${p.rs ?? "—"} | ${lyrRs} / ${rocStr}${rolloverWarn} | ${exec.label} | ${hl} |`
+        `| ${pivotPrefix}${baseSig} | **${p.ticker}**${p.isBreakout ? " 🔥" : ""} | ${p.theme} · ${p.layer} | **${p.grade} ${p.aPlusScore}** | ${fmtPct(p.chg)} | ${fmtPct(p.fromOpen)} | ${fmtPct(vsSpy)} | ${fmtNum(p.zvr, 1, "×")} | ${p.cr != null ? `${p.cr}%` : "—"} | ${p.rs ?? "—"} | ${lyrRs} / ${rocStr}${rolloverWarn} | ${exec.label} | ${hl} |`
       );
     }
-    lines.push(`- **Quick Copy**: \`${picks.map((p) => p.ticker).join(",")}\``);
+    lines.push(`- **Quick Copy**: \`${cleanPicks.map((p) => p.ticker).join(",")}\``);
     lines.push("");
   };
 
@@ -374,17 +899,26 @@ function buildMarkdown({ pt, phase, res, orhSet }) {
   // 5. Green-Only vsSPY Outperformers (top 8)
   if (spyChg != null && Array.isArray(res.allScored)) {
     const vsSpyLeaders = res.allScored
-      .filter((r) => r.inCoreBase && (r.chg ?? 0) > 0 && (r.chg - spyChg) >= 1.5 && (r.zvr ?? 0) >= 1.2 && (r.cr ?? 0) >= 60)
+      .filter((r) => !quarantinedPins.has(r.ticker) && r.inCoreBase && (r.chg ?? 0) > 0 && (r.chg - spyChg) >= 1.5 && (r.zvr ?? 0) >= 1.2 && (r.cr ?? 0) >= 60)
       .sort((a, b) => (b.chg - spyChg) - (a.chg - spyChg) || (b.zvr ?? 0) - (a.zvr ?? 0))
       .slice(0, 8);
     if (vsSpyLeaders.length) {
       lines.push("## 5. Strongest Green Outperformers vs SPY (Live RS)");
       lines.push(
         vsSpyLeaders
-          .map(
-            (r) =>
-              `- **${r.ticker}** (${r.theme} · ${r.layer}): **${fmtPct(r.chg)}** (**${fmtPct(r.chg - spyChg)} vsSPY** · ZVR ${fmtNum(r.zvr, 1, "×")} · CR ${r.cr ?? "—"}% · RS ${r.rs ?? "—"})${orhSet.has(r.ticker) ? " · **30m ORH**" : ""}`
-          )
+          .map((r) => {
+            const lm = getLayerMeta(r);
+            const erTag = formatEarningsTag(r.ticker, getLayerKey(r, lm), earningsGuardrails);
+            const pv = pivotByTicker.get(r.ticker);
+            const pvTag =
+              pv?.state === "TRIGGERED" || pv?.state === "ARMED"
+                ? ` · **${formatPivotCell(pv, effectiveOrhSet.has(r.ticker))}**`
+                : effectiveOrhSet.has(r.ticker)
+                  ? " · **30m ORH**"
+                  : "";
+            const erSuffix = erTag ? ` · ${erTag}` : "";
+            return `- **${r.ticker}** (${r.theme} · ${r.layer}): **${fmtPct(r.chg)}** (**${fmtPct(r.chg - spyChg)} vsSPY** · ZVR ${fmtNum(r.zvr, 1, "×")} · CR ${r.cr ?? "—"}% · RS ${r.rs ?? "—"})${pvTag}${erSuffix}`;
+          })
           .join("\n")
       );
       lines.push("");
@@ -417,21 +951,49 @@ async function main() {
     process.exit(2);
   }
 
-  // Fetch 30m ORH breakouts for top candidates when live RTH & authenticated
+  // Build freshest live price & ZVR maps for 30m pivot and daily VCS analysis across all TML & queue candidates
   const priceByTicker = new Map();
-  for (const r of res.allScored || []) {
-    if (r?.ticker && r.price > 0) priceByTicker.set(r.ticker, r.price);
+  const zvrByTicker = new Map();
+  for (const [tk, s] of Object.entries(res.stockMap || {})) {
+    const px = s?.px_live ?? s?.close ?? s?.price;
+    if (typeof px === "number" && Number.isFinite(px) && px > 0) priceByTicker.set(tk, px);
+    const rel = s?.rel_volume;
+    if (typeof rel === "number" && Number.isFinite(rel) && rel > 0) zvrByTicker.set(tk, rel);
   }
-  const orhCandidates = [
-    ...(res.presetScreens?.tightBases?.picks || []).slice(0, 8).map((p) => p.ticker),
-    ...(res.presetScreens?.early?.picks || []).slice(0, 8).map((p) => p.ticker),
-    ...(res.goToAnalysis?.leaders || []).slice(0, 8).map((p) => p.ticker),
-  ];
-  const orhSet = !offline && res._token && res.clock?.rth
-    ? await fetch30mOrhSet(orhCandidates, res._token, priceByTicker)
-    : new Set();
+  for (const r of res.allScored || []) {
+    if (r?.ticker && typeof r.price === "number" && r.price > 0) priceByTicker.set(r.ticker, r.price);
+    if (r?.ticker && typeof r.zvr === "number" && Number.isFinite(r.zvr) && r.zvr > 0) {
+      zvrByTicker.set(r.ticker, r.zvr);
+    }
+  }
+  if (res.liveQuotes instanceof Map) {
+    for (const [tk, q] of res.liveQuotes.entries()) {
+      const px = q?.rthPrice ?? q?.price;
+      if (typeof px === "number" && Number.isFinite(px) && px > 0) priceByTicker.set(tk, px);
+      const s = res.stockMap?.[tk];
+      const liveZvr = s && q?.volume > 0 ? zvrFor(s, q, res.profiles, now) : q?.zvr;
+      if (typeof liveZvr === "number" && Number.isFinite(liveZvr) && liveZvr > 0) {
+        zvrByTicker.set(tk, liveZvr);
+      }
+    }
+  }
 
-  const md = buildMarkdown({ pt, phase, res, orhSet });
+  // Fetch 30m pivots & daily VCS in parallel whenever live & authenticated (including power-hour / after-close --force runs)
+  const pivotCandidates = select30mPivotCandidates(res, now);
+  const [{ orhSet, pivotByTicker }, vcsByTicker] = !offline && res._token
+    ? await Promise.all([
+        fetch30mPivots(pivotCandidates, res._token, {
+          priceByTicker,
+          stockMap: res.stockMap || {},
+        }),
+        fetchDailyVcsMap(pivotCandidates, res._token, {
+          priceByTicker,
+          zvrByTicker,
+        }),
+      ])
+    : [{ orhSet: new Set(), pivotByTicker: new Map() }, new Map()];
+
+  const md = buildMarkdown({ pt, phase, res, orhSet, pivotByTicker, vcsByTicker, now });
   if (!noWrite) {
     const reportsDir = path.join(ROOT, "reports");
     fs.mkdirSync(reportsDir, { recursive: true });
@@ -443,7 +1005,11 @@ async function main() {
   process.stdout.write(`${md}\n`);
 }
 
-main().catch((err) => {
-  console.error("intraday-playbook error:", err?.message || err);
-  process.exit(1);
-});
+const isDirectRun =
+  process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isDirectRun) {
+  main().catch((err) => {
+    console.error("intraday-playbook error:", err?.message || err);
+    process.exit(1);
+  });
+}
