@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-17-1626.json",
+  "latest": "zanger-2026-12-17-1745.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-17-1745",
+      "file": "zanger-2026-12-17-1745.json",
+      "date": "2026-12-17",
+      "et": "2026-12-17 17:45 ET",
+      "phase": "midday",
+      "label": "2026-12-17 17:45 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: ENTG, RPD, SAIL · 78 BO (1 NEW) | SPY +3.3% QQQ +4.5% — 17:45 ET",
+      "breakoutCount": 78,
+      "moverCount": 81,
+      "decision": "NO",
+      "score": 52
+    },
     {
       "id": "zanger-2026-12-17-1626",
       "file": "zanger-2026-12-17-1626.json",
@@ -191,19 +204,6 @@
       "phase": "premarket",
       "label": "2026-12-16 09:16 ET · PRE-MARKET BRIEF",
       "subject": "☀️ Pre-Market Brief: 6 Gappers · 7 On Deck | S&P +0.7% NQ +1.6% — 09:16 ET",
-      "breakoutCount": 17,
-      "moverCount": 18,
-      "decision": "NO",
-      "score": 24
-    },
-    {
-      "id": "zanger-2026-12-16-0836",
-      "file": "zanger-2026-12-16-0836.json",
-      "date": "2026-12-16",
-      "et": "2026-12-16 08:36 ET",
-      "phase": "premarket",
-      "label": "2026-12-16 08:36 ET · PRE-MARKET BRIEF",
-      "subject": "☀️ Pre-Market Brief: 6 Gappers · 7 On Deck | S&P +0.6% NQ +1.4% — 08:36 ET",
       "breakoutCount": 17,
       "moverCount": 18,
       "decision": "NO",

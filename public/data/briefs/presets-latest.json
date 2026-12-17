@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-17T21:26:52.570Z",
-  "et": "2026-12-17 16:26 ET",
+  "generatedAt": "2026-12-17T22:45:14.146Z",
+  "et": "2026-12-17 17:45 ET",
   "date": "2026-12-17",
-  "phase": "close",
+  "phase": "midday",
   "mode": "Live Intraday (740 quotes from https://themepulse.vercel.app)",
   "pipelineDate": "2026-12-17",
   "links": {
@@ -81,7 +81,7 @@
           "chg": -1.2,
           "fromOpen": -1.9062748212867353,
           "sma20Pct": -1.16,
-          "zvr": 1.12,
+          "zvr": 1.14,
           "cr": 8,
           "adr": 6.2,
           "off52": -14.8,
@@ -155,7 +155,7 @@
           "chg": 1.61113,
           "fromOpen": 0.31266992930940596,
           "sma20Pct": -4.45,
-          "zvr": 0.87,
+          "zvr": 0.88,
           "cr": 91,
           "adr": 3.8,
           "off52": -11,
@@ -282,7 +282,7 @@
             "8W",
             "PP2"
           ],
-          "topHeadline": "Cloudflare Publishes Top Internet Trends for 2026"
+          "topHeadline": "NetApp Inc. stock outperforms competitors on strong trading day"
         },
         {
           "ticker": "AMC",
@@ -393,7 +393,7 @@
           "chg": 1.70103,
           "fromOpen": 0.6967163455713132,
           "sma20Pct": 2.69,
-          "zvr": 0.49,
+          "zvr": 0.5,
           "cr": 81,
           "adr": 5.7,
           "off52": -8.7,
@@ -475,7 +475,7 @@
           "chg": 1.85719,
           "fromOpen": 1.2547051442910906,
           "sma20Pct": 1.33,
-          "zvr": 1.21,
+          "zvr": 1.28,
           "cr": 50,
           "adr": 5.4,
           "off52": -3.9,
@@ -524,7 +524,7 @@
           "chg": -0.91251,
           "fromOpen": -0.8060182697474438,
           "sma20Pct": 4.79,
-          "zvr": 1.02,
+          "zvr": 1.06,
           "cr": 10,
           "adr": 3.9,
           "off52": -4.3,
@@ -549,7 +549,7 @@
           "chg": 1.09338,
           "fromOpen": 0.4994124559341895,
           "sma20Pct": 0.81,
-          "zvr": 0.77,
+          "zvr": 0.78,
           "cr": 47,
           "adr": 4,
           "off52": -7.4,
@@ -574,7 +574,7 @@
           "chg": -1.6183,
           "fromOpen": -0.843644544431954,
           "sma20Pct": 1.77,
-          "zvr": 0.99,
+          "zvr": 1.01,
           "cr": 7,
           "adr": 4.2,
           "off52": -13.6,
@@ -771,7 +771,7 @@
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
-        "topHeadline": "Cloudflare Publishes Top Internet Trends for 2026"
+        "topHeadline": "NetApp Inc. stock outperforms competitors on strong trading day"
       },
       {
         "ticker": "IOT",
