@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-16T21:37",
- "universe": 2937,
+ "generated": "2026-12-17T08:27",
+ "universe": 2938,
  "in_layer": 2412,
  "layers": 161,
  "checks": [
@@ -91,12 +91,10 @@
   {
    "id": "stale_prices",
    "label": "Liquid names whose price history is behind 2026-12-16",
-   "count": 7,
+   "count": 5,
    "items": [
     "ARQQ",
     "CWH",
-    "HTZ",
-    "METC",
     "OGN",
     "RCAT",
     "UAMY"

@@ -5,14 +5,16 @@
   "layer": "Threat Operations",
   "peak": 25.3,
   "last_seen": "2026-12-11",
-  "ondeck": false
+  "ondeck": false,
+  "exited": "2026-12-17",
+  "exit_px": 24.72
  },
  "TENB": {
   "entered": "2026-11-24",
   "px": 45.81,
   "layer": "Threat Operations",
   "peak": 57.54,
-  "last_seen": "2026-12-16",
+  "last_seen": "2026-12-17",
   "ondeck": false
  },
  "CDNA": {
@@ -20,7 +22,7 @@
   "px": 86.66,
   "layer": "Diagnostics",
   "peak": 87.45,
-  "last_seen": "2026-12-16",
+  "last_seen": "2026-12-17",
   "ondeck": true
  },
  "TWST": {
@@ -28,7 +30,7 @@
   "px": 120.67,
   "layer": "Diagnostics",
   "peak": 120.67,
-  "last_seen": "2026-12-16",
+  "last_seen": "2026-12-17",
   "ondeck": false
  },
  "MRNA": {
@@ -36,7 +38,7 @@
   "px": 212.08,
   "layer": "Oncology",
   "peak": 253.34,
-  "last_seen": "2026-12-16",
+  "last_seen": "2026-12-17",
   "ondeck": false
  },
  "TGTX": {
@@ -45,7 +47,9 @@
   "layer": "Oncology",
   "peak": 70.82,
   "last_seen": "2026-12-11",
-  "ondeck": false
+  "ondeck": false,
+  "exited": "2026-12-17",
+  "exit_px": 62.91
  },
  "OKTA": {
   "entered": "2026-11-24",
@@ -162,7 +166,7 @@
   "px": 43.21,
   "layer": "Cloud + Network Sec",
   "peak": 44.62,
-  "last_seen": "2026-12-16",
+  "last_seen": "2026-12-17",
   "ondeck": true
  },
  "ZS": {
@@ -170,7 +174,7 @@
   "px": 260.46,
   "layer": "Cloud + Network Sec",
   "peak": 302.75,
-  "last_seen": "2026-12-16",
+  "last_seen": "2026-12-17",
   "ondeck": false
  },
  "NET": {
@@ -188,7 +192,7 @@
   "px": 17.19,
   "layer": "Threat Operations",
   "peak": 19.35,
-  "last_seen": "2026-12-16",
+  "last_seen": "2026-12-17",
   "ondeck": true
  },
  "LAES": {
@@ -196,7 +200,7 @@
   "px": 3.01,
   "layer": "Platform + Endpoint",
   "peak": 4.0,
-  "last_seen": "2026-12-16",
+  "last_seen": "2026-12-17",
   "ondeck": false
  },
  "QLYS": {
@@ -212,7 +216,7 @@
   "px": 466.61,
   "layer": "Platform + Endpoint",
   "peak": 466.61,
-  "last_seen": "2026-12-16",
+  "last_seen": "2026-12-17",
   "ondeck": true
  },
  "S": {
@@ -245,14 +249,16 @@
   "layer": "Tankers",
   "peak": 104.77,
   "last_seen": "2026-12-11",
-  "ondeck": true
+  "ondeck": true,
+  "exited": "2026-12-17",
+  "exit_px": 93.89
  },
  "REGN": {
   "entered": "2026-12-11",
   "px": 1047.16,
   "layer": "Oncology",
   "peak": 1047.16,
-  "last_seen": "2026-12-16",
+  "last_seen": "2026-12-17",
   "ondeck": true
  },
  "RVMD": {

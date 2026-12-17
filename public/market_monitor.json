@@ -1,21 +1,21 @@
 {
-  "date": "2026-12-15",
-  "generated": "2026-12-16 21:36",
-  "total_stocks": 3495,
+  "date": "2026-12-16",
+  "generated": "2026-12-17 08:24",
+  "total_stocks": 4352,
   "current": {
-    "date": "2026-12-15",
-    "up_4pct": 93,
-    "down_4pct": 175,
-    "up_25q": 201,
-    "down_25q": 679,
-    "up_25m": 100,
-    "down_25m": 149,
-    "up_50m": 37,
-    "down_50m": 14,
-    "up_13_34d": 315,
-    "down_13_34d": 1197,
-    "t2108": 25.8,
-    "total_stocks": 3495,
+    "date": "2026-12-16",
+    "up_4pct": 325,
+    "down_4pct": 142,
+    "up_25q": 271,
+    "down_25q": 779,
+    "up_25m": 156,
+    "down_25m": 129,
+    "up_50m": 46,
+    "down_50m": 10,
+    "up_13_34d": 366,
+    "down_13_34d": 1478,
+    "t2108": 27.3,
+    "total_stocks": 4352,
     "ratio_5d": 0,
     "ratio_10d": 0
   },
@@ -252,347 +252,365 @@
   },
   "history": [
     {
-      "date": "2026-12-15",
-      "up_4pct": 93,
-      "down_4pct": 175,
-      "up_25q": 201,
-      "down_25q": 679,
-      "up_25m": 100,
-      "down_25m": 149,
-      "up_50m": 37,
-      "down_50m": 14,
-      "up_13_34d": 315,
-      "down_13_34d": 1197,
-      "t2108": 25.8,
-      "total_stocks": 3495,
-      "ratio_5d": 0.53,
-      "ratio_10d": 0.53
+      "date": "2026-12-16",
+      "up_4pct": 325,
+      "down_4pct": 142,
+      "up_25q": 271,
+      "down_25q": 779,
+      "up_25m": 156,
+      "down_25m": 129,
+      "up_50m": 46,
+      "down_50m": 10,
+      "up_13_34d": 366,
+      "down_13_34d": 1478,
+      "t2108": 27.3,
+      "total_stocks": 4352,
+      "ratio_5d": 2.29,
+      "ratio_10d": 2.29
     }
   ],
   "theme_breadth": [
     {
+      "theme": "AI INFRASTRUCTURE",
+      "up_4pct": 84,
+      "down_4pct": 2,
+      "net": 82
+    },
+    {
+      "theme": "SEMICONDUCTORS",
+      "up_4pct": 55,
+      "down_4pct": 1,
+      "net": 54
+    },
+    {
+      "theme": "INDUSTRIAL",
+      "up_4pct": 43,
+      "down_4pct": 6,
+      "net": 37
+    },
+    {
       "theme": "HEALTHCARE",
-      "up_4pct": 16,
-      "down_4pct": 10,
+      "up_4pct": 39,
+      "down_4pct": 11,
+      "net": 28
+    },
+    {
+      "theme": "ENERGY",
+      "up_4pct": 27,
+      "down_4pct": 3,
+      "net": 24
+    },
+    {
+      "theme": "PHOTONICS",
+      "up_4pct": 9,
+      "down_4pct": 0,
+      "net": 9
+    },
+    {
+      "theme": "RESHORING",
+      "up_4pct": 8,
+      "down_4pct": 0,
+      "net": 8
+    },
+    {
+      "theme": "OTHER",
+      "up_4pct": 7,
+      "down_4pct": 0,
+      "net": 7
+    },
+    {
+      "theme": "TELECOM",
+      "up_4pct": 8,
+      "down_4pct": 1,
+      "net": 7
+    },
+    {
+      "theme": "POWER GRID",
+      "up_4pct": 6,
+      "down_4pct": 0,
       "net": 6
     },
     {
-      "theme": "AI INFRASTRUCTURE",
-      "up_4pct": 8,
-      "down_4pct": 3,
+      "theme": "E-COMMERCE",
+      "up_4pct": 6,
+      "down_4pct": 1,
       "net": 5
     },
     {
-      "theme": "CYBER",
-      "up_4pct": 5,
-      "down_4pct": 0,
-      "net": 5
+      "theme": "FINTECH",
+      "up_4pct": 12,
+      "down_4pct": 8,
+      "net": 4
     },
     {
-      "theme": "CLOUD",
-      "up_4pct": 3,
+      "theme": "ROBOTICS",
+      "up_4pct": 4,
       "down_4pct": 0,
+      "net": 4
+    },
+    {
+      "theme": "EV",
+      "up_4pct": 4,
+      "down_4pct": 1,
       "net": 3
     },
     {
-      "theme": "QUANTUM",
+      "theme": "SOFTWARE",
+      "up_4pct": 14,
+      "down_4pct": 11,
+      "net": 3
+    },
+    {
+      "theme": "TRANSPORT & LOGISTICS",
+      "up_4pct": 5,
+      "down_4pct": 2,
+      "net": 3
+    },
+    {
+      "theme": "CLOUD",
       "up_4pct": 2,
       "down_4pct": 0,
       "net": 2
     },
     {
-      "theme": "PHOTONICS",
+      "theme": "CONSUMER",
+      "up_4pct": 7,
+      "down_4pct": 6,
+      "net": 1
+    },
+    {
+      "theme": "CYBER",
       "up_4pct": 1,
       "down_4pct": 0,
       "net": 1
     },
     {
-      "theme": "REITS",
+      "theme": "FIBER OPTICS",
       "up_4pct": 1,
       "down_4pct": 0,
       "net": 1
     },
     {
-      "theme": "TELECOM",
+      "theme": "GLP-1 / OBESITY",
       "up_4pct": 2,
       "down_4pct": 1,
       "net": 1
     },
     {
-      "theme": "SEMICONDUCTORS",
+      "theme": "QUANTUM",
       "up_4pct": 2,
-      "down_4pct": 3,
-      "net": -1
+      "down_4pct": 2,
+      "net": 0
     },
     {
       "theme": "SPACE",
-      "up_4pct": 1,
-      "down_4pct": 2,
+      "up_4pct": 0,
+      "down_4pct": 1,
       "net": -1
     },
     {
-      "theme": "AUTONOMOUS SYSTEMS",
-      "up_4pct": 1,
-      "down_4pct": 3,
+      "theme": "VR/AR",
+      "up_4pct": 0,
+      "down_4pct": 1,
+      "net": -1
+    },
+    {
+      "theme": "COMMODITIES",
+      "up_4pct": 3,
+      "down_4pct": 5,
       "net": -2
     },
     {
-      "theme": "GLP-1 / OBESITY",
-      "up_4pct": 0,
-      "down_4pct": 3,
-      "net": -3
-    },
-    {
-      "theme": "OTHER",
+      "theme": "DEFENSE",
       "up_4pct": 1,
       "down_4pct": 4,
       "net": -3
     },
     {
-      "theme": "COMMODITIES",
-      "up_4pct": 1,
-      "down_4pct": 5,
-      "net": -4
-    },
-    {
-      "theme": "ENERGY",
-      "up_4pct": 3,
-      "down_4pct": 7,
-      "net": -4
-    },
-    {
-      "theme": "DEFENSE",
-      "up_4pct": 1,
-      "down_4pct": 6,
-      "net": -5
-    },
-    {
-      "theme": "EV",
-      "up_4pct": 1,
-      "down_4pct": 6,
-      "net": -5
-    },
-    {
-      "theme": "SOFTWARE",
-      "up_4pct": 11,
-      "down_4pct": 16,
-      "net": -5
-    },
-    {
       "theme": "DIGITAL ENTERTAINMENT",
-      "up_4pct": 2,
-      "down_4pct": 8,
-      "net": -6
-    },
-    {
-      "theme": "TRANSPORT & LOGISTICS",
-      "up_4pct": 0,
-      "down_4pct": 7,
-      "net": -7
-    },
-    {
-      "theme": "E-COMMERCE",
-      "up_4pct": 0,
-      "down_4pct": 10,
-      "net": -10
-    },
-    {
-      "theme": "FINTECH",
-      "up_4pct": 5,
-      "down_4pct": 16,
-      "net": -11
-    },
-    {
-      "theme": "CONSUMER",
       "up_4pct": 3,
-      "down_4pct": 15,
-      "net": -12
-    },
-    {
-      "theme": "INDUSTRIAL",
-      "up_4pct": 2,
-      "down_4pct": 21,
-      "net": -19
+      "down_4pct": 6,
+      "net": -3
     }
   ],
   "theme_breadth_history": {
     "CYBER": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 79.0
       }
     ],
     "CLOUD": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 47.0
       }
     ],
     "REITS": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 50.0
       }
     ],
     "TRANSPORT & LOGISTICS": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 24.0
       }
     ],
     "SOCIAL MEDIA": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 38.0
       }
     ],
     "DIGITAL ENTERTAINMENT": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 45.0
       }
     ],
     "HEALTHCARE": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 45.0
       }
     ],
     "TELECOM": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 52.0
       }
     ],
     "CONSUMER": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 28.0
       }
     ],
     "DEFENSE": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 52.0
       }
     ],
     "POWER GRID": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 24.0
       }
     ],
     "SOFTWARE": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 33.0
       }
     ],
     "INDUSTRIAL": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 26.0
       }
     ],
     "AI INFRASTRUCTURE": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 25.0
       }
     ],
     "PHOTONICS": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 38.0
       }
     ],
     "QUANTUM": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 33.0
       }
     ],
     "RESHORING": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 15.0
       }
     ],
     "GLP-1 / OBESITY": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 16.0
       }
     ],
     "SEMICONDUCTORS": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 19.0
       }
     ],
     "E-COMMERCE": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 30.0
       }
     ],
     "ENERGY": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 14.0
       }
     ],
     "ROBOTICS": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 20.0
       }
     ],
     "FIBER OPTICS": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 0.0
       }
     ],
     "FINTECH": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 12.0
       }
     ],
     "VR/AR": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 20.0
       }
     ],
     "OTHER": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 47.0
       }
     ],
     "SPACE": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 38.0
       }
     ],
     "AUTONOMOUS SYSTEMS": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 36.0
       }
     ],
     "EV": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 6.0
       }
     ],
     "COMMODITIES": [
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "breadth": 7.0
       }
     ]
