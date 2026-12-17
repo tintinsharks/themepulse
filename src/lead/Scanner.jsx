@@ -16,9 +16,11 @@ import {
   TierCtx,
   TierMark,
   closingRange,
+  computeDruckenmillerRoc2,
   evalSetupGrade,
   fmtDollarVol,
   isHealthcareItem,
+  isOperatingEquity,
   pinReason,
   rsLeads,
   stockThrust,
@@ -83,6 +85,13 @@ import AdxcellenceScannerView from "./AdxcellenceScannerView.jsx";
 import { ohlcStore } from "../ohlcStore.js";
 import { analyzeVcsLatest, scoreVcsCandidate } from "./vcsMath.js";
 import VcsScannerView from "./VcsScannerView.jsx";
+import {
+  buildEarningsGuardrails,
+  buildTrueMarketLeadersPulse,
+  detectIntradayBuyoutPin,
+  formatEarningsTag,
+} from "./playbookLeadersMath.js";
+import TmlScannerView from "./TmlScannerView.jsx";
 
 // ── Scanner: Elite RS + 30m Pivot + EP/BGU + preset momentum & Stockbee scans
 const PIVOT30_SCAN = "pivot30";
@@ -142,7 +151,13 @@ const VCS_NOTE =
 const VALID_VCS_UNIVERSES = new Set(["both", "tml", "elite", "user"]);
 const VALID_VCS_MODES = new Set(["all60", "crit80", "boready"]);
 
-const VALID_SCANS = new Set([...ALL_SCANS.map(([k]) => k), PIVOT30_SCAN, EP_SCAN, INST13F_SCAN, ONEIL_SCAN, CONFLUENCE_SCAN, ATR_SCAN, ADX_SCAN, VCS_SCAN]);
+const TML_SCAN = "tml";
+const TML_ACCENT = "#fbbf24";
+const TML_NOTE =
+  "True Market Leaders (👑 Institutional $10B+ · $100M+ ADV · RS 90+ & 🚀 High-Beta $1B–$10B · $25M+ ADV · RS 95+) — live breadth verdict, Druckenmiller ROC², earnings guardrails & 30m/VCS overlays · click any row for Daily chart";
+const VALID_TML_SCOPES = new Set(["inst", "mid", "all"]);
+
+const VALID_SCANS = new Set([...ALL_SCANS.map(([k]) => k), PIVOT30_SCAN, EP_SCAN, INST13F_SCAN, ONEIL_SCAN, CONFLUENCE_SCAN, ATR_SCAN, ADX_SCAN, VCS_SCAN, TML_SCAN]);
 const ELITE_IDS = new Set(ELITE_RS_SCANS.map(([k]) => k));
 
 function normTicker(x) {
@@ -151,12 +166,80 @@ function normTicker(x) {
 }
 
 function defaultSortFor(k) {
+  if (k === TML_SCAN) return { k: "rs", d: -1 };
   if (k === VCS_SCAN) return { k: "vcsScore", d: -1 };
   if (k === PIVOT30_SCAN || k === EP_SCAN || k === ONEIL_SCAN || k === CONFLUENCE_SCAN || k === ADX_SCAN) return { k: "score", d: -1 };
   if (k === ATR_SCAN) return { k: "rs", d: -1 };
   if (k === INST13F_SCAN) return { k: "netPct", d: -1 };
   if (k === "s20") return { k: "ago", d: 1 };
   return { k: "gradeScore", d: -1 };
+}
+
+const TML_LAYER_ST_PRI = { lead: 3, emerg: 2, weak: 1, lag: 0, brk: -1 };
+
+function buildTmlLayerFallback(layers = []) {
+  const map = new Map();
+  for (const l of Array.isArray(layers) ? layers : []) {
+    if (!l || typeof l !== "object") continue;
+    const tks = Array.isArray(l.tks)
+      ? l.tks
+      : Array.isArray(l.holds)
+        ? l.holds.map((h) => h?.t).filter(Boolean)
+        : [];
+    const pri = TML_LAYER_ST_PRI[l.st] ?? 0;
+    for (const t of tks) {
+      const prev = map.get(t);
+      const prevPri = prev ? (TML_LAYER_ST_PRI[prev.st] ?? 0) : -99;
+      if (!prev || pri > prevPri || (pri === prevPri && (l.now ?? 0) > (prev.now ?? 0))) {
+        map.set(t, l);
+      }
+    }
+  }
+  return map;
+}
+
+function computeTmlBreadthStats(rows) {
+  const total = rows.length;
+  let green = 0;
+  let cr65Count = 0;
+  const vsSpys = [];
+  for (const r of rows) {
+    if (r.chg != null && Number.isFinite(r.chg) && r.chg > 0) green++;
+    if (r.cr != null && Number.isFinite(r.cr) && r.cr >= 65) cr65Count++;
+    if (r.vsSpy != null && Number.isFinite(r.vsSpy)) vsSpys.push(r.vsSpy);
+  }
+  vsSpys.sort((a, b) => a - b);
+  let medianVsSpy = null;
+  if (vsSpys.length) {
+    const mid = vsSpys.length >> 1;
+    const med = vsSpys.length % 2 ? vsSpys[mid] : (vsSpys[mid - 1] + vsSpys[mid]) / 2;
+    medianVsSpy = Math.round(med * 100) / 100;
+  }
+  const pctGreen = total > 0 ? Math.round((green / total) * 100) : 0;
+  const pctCr65 = total > 0 ? Math.round((cr65Count / total) * 100) : 0;
+  let verdict = "LEADER DISTRIBUTION";
+  if (pctGreen >= 65 && pctCr65 >= 50) verdict = "BROAD LEADER STRENGTH";
+  else if (pctGreen >= 45) verdict = "MIXED / SELECTIVE";
+  return { total, green, pctGreen, cr65Count, pctCr65, medianVsSpy, verdict };
+}
+
+function buildTmlFlagsText({ erTag, roc2, pivot, vcs }) {
+  const parts = [];
+  if (erTag) parts.push(erTag.replace(/^⚠️\s*/, ""));
+  if (roc2 != null && roc2 <= -15) parts.push("ROC2↘");
+  if (
+    pivot &&
+    (pivot.actionable ||
+      pivot.state === "TRIGGERED" ||
+      pivot.state === "ARMED" ||
+      pivot.orStatus === "ORH_BO")
+  ) {
+    parts.push(`30m ${pivot.badge || pivot.state}`);
+  }
+  if (vcs && (vcs.score >= 60 || vcs.breakingOut)) {
+    parts.push(`VCS ${Math.round(vcs.score)}${vcs.breakingOut ? " BO" : ""}`);
+  }
+  return parts.join(" | ");
 }
 
 function toneHex(tone, A) {
@@ -434,6 +517,24 @@ function ScannerPanel({
   const [vcsErr, setVcsErr] = useState(null);
   const [vcsUpdatedAt, setVcsUpdatedAt] = useState(null);
   const [vcsNonce, setVcsNonce] = useState(0);
+
+  // True Market Leaders (👑 TML) tab state
+  const [tmlScope, setTmlScope] = useState(() => {
+    try {
+      const saved = localStorage.getItem("tp-tml-scope");
+      if (VALID_TML_SCOPES.has(saved)) return saved;
+    } catch { /* ignore */ }
+    return "inst";
+  });
+  const [tmlGreenOnly, setTmlGreenOnly] = useState(false);
+  const [tmlCr65Only, setTmlCr65Only] = useState(false);
+  const [tmlHideEr3d, setTmlHideEr3d] = useState(false);
+  const [tmlTheme, setTmlTheme] = useState(null);
+  const pickTmlScope = (k) => {
+    setTmlScope(k);
+    setTmlTheme(null);
+    try { localStorage.setItem("tp-tml-scope", k); } catch { /* ignore */ }
+  };
 
   // Power filters (inside existing filter strip — zero extra rows)
   const [searchQuery, setSearchQuery] = useState("");
@@ -1022,7 +1123,25 @@ function ScannerPanel({
     };
   }, [scan, adxHydrateKey]);
 
+  // Pre-pass candidate net for TML live quote polling (all Institutional TML + High-Beta Leaders)
+  const tmlLiveCandidates = useMemo(() => {
+    const out = [];
+    for (const s of Object.values(stockMap || {})) {
+      if (!s || !isOperatingEquity(s) || !passesFilters(s) || pinReason(s)) continue;
+      const mcap = s.market_cap_raw ?? 0;
+      const adv = s.avg_dollar_vol_raw ?? 0;
+      const rs = s.rs_rank ?? 0;
+      const off = s.off_52w_high ?? s.pct_from_high ?? -99;
+      const s50 = s.sma50_pct ?? (s.above_50ma ? 1 : -99);
+      const isInst = mcap >= 10e9 && adv >= 100e6 && rs >= 90 && s50 >= -2 && off >= -18;
+      const isMid = mcap >= 1e9 && mcap < 10e9 && adv >= 25e6 && rs >= 95 && s50 >= -2 && off >= -15;
+      if (isInst || isMid) out.push(s.ticker);
+    }
+    return out;
+  }, [stockMap, passesFilters]);
+
   const live = useMemo(() => {
+    if (scan === TML_SCAN) return tmlLiveCandidates;
     if (scan === PIVOT30_SCAN) return pivotCandidates;
     if (scan === VCS_SCAN) return vcsCandidates;
     if (scan === EP_SCAN) return epCandidates;
@@ -1056,7 +1175,7 @@ function ScannerPanel({
       ) set.add(t);
     }
     return [...set];
-  }, [pre, scan, stockMap, pivotCandidates, vcsCandidates, epCandidates, inst13f.rows, oneilPre, oneilMode, confluencePre.rows, atrPre, atrMode, adxPre, adxMode]);
+  }, [pre, scan, stockMap, tmlLiveCandidates, pivotCandidates, vcsCandidates, epCandidates, inst13f.rows, oneilPre, oneilMode, confluencePre.rows, atrPre, atrMode, adxPre, adxMode]);
 
   const { quotes, at } = useScanQuotes(live, true);
 
@@ -1075,7 +1194,7 @@ function ScannerPanel({
   }, [pre, quotes, stockMap, profiles, passesFilters]);
 
   const rawRows = useMemo(() => {
-    if (scan === PIVOT30_SCAN || scan === VCS_SCAN || scan === EP_SCAN || scan === INST13F_SCAN || scan === ONEIL_SCAN || scan === CONFLUENCE_SCAN || scan === ATR_SCAN || scan === ADX_SCAN) return [];
+    if (scan === TML_SCAN || scan === PIVOT30_SCAN || scan === VCS_SCAN || scan === EP_SCAN || scan === INST13F_SCAN || scan === ONEIL_SCAN || scan === CONFLUENCE_SCAN || scan === ATR_SCAN || scan === ADX_SCAN) return [];
     const out = [];
     Object.values(stockMap || {}).forEach((s) => {
       if (!passesFilters(s)) return;
@@ -1787,32 +1906,421 @@ function ScannerPanel({
     return out;
   }, [scan, vcsAllRows, vcsMode, vcsHlOnly, matchesSearchAndLayer, sort]);
 
+  // True Market Leaders (👑 TML): Institutional ($10B+ · $100M+ ADV · RS 90+) & High-Beta ($1B–$10B · $25M+ ADV · RS 95+)
+  const tmlData = useMemo(() => {
+    const earningsGuardrails = buildEarningsGuardrails({ stockMap, tickerLayer });
+    const layerFallback = buildTmlLayerFallback(layers || []);
+    const isTmlActive = scan === TML_SCAN;
+    const spyValid = typeof spyChg === "number" && Number.isFinite(spyChg) ? spyChg : null;
+
+    // Build optional 30m Pivot & VCS overlay maps from already-fetched bars (zero extra API calls)
+    const pivotByTicker = new Map();
+    const vcsByTicker = new Map();
+    if (isTmlActive) {
+      for (const [t, bars] of Object.entries(pivotBars || {})) {
+        if (!Array.isArray(bars) || !bars.length) continue;
+        const s = stockMap?.[t];
+        const q = quotes.get(t);
+        const px = q?.rthPrice ?? q?.price ?? s?.close ?? null;
+        const analysis = analyze30mPivot(bars, { livePrice: px, adr20: s?.adr20 ?? s?.adr_pct });
+        if (analysis?.ok) pivotByTicker.set(t, analysis);
+      }
+      for (const [t, bars] of Object.entries(vcsBars || {})) {
+        if (!Array.isArray(bars) || !bars.length) continue;
+        const s = stockMap?.[t];
+        const q = quotes.get(t);
+        const px = q?.rthPrice ?? q?.price ?? s?.close ?? null;
+        const zvr = s
+          ? (zvrFor(s, q, profiles) ?? (s.rel_volume > 0 ? +s.rel_volume.toFixed(2) : null))
+          : null;
+        const vcs = analyzeVcsLatest(bars, { livePrice: px, liveZvr: zvr });
+        if (vcs?.ok) vcsByTicker.set(t, vcs);
+      }
+    }
+
+    const pulse = buildTrueMarketLeadersPulse({
+      stockMap,
+      liveQuotes: quotes,
+      tickerLayer,
+      layers: layers || [],
+      profiles,
+      pivotByTicker,
+      vcsByTicker,
+      spyChg: spyValid,
+      earningsGuardrails,
+    });
+
+    const instRows = [];
+    const seenInst = new Set();
+    for (const r of pulse.all || []) {
+      const t = r.ticker;
+      const s = stockMap?.[t];
+      if (!s || !passesFilters(s)) continue;
+      seenInst.add(t);
+      const q = quotes.get(t);
+      const L = tickerLayer?.[t] || layerFallback.get(t) || null;
+      const ownEr = earningsGuardrails.byTicker.get(t);
+      const gradeEval = isTmlActive
+        ? evalSetupGrade({
+            s,
+            q,
+            layer: L,
+            tiers: effectiveTiers,
+            profiles,
+            stockMap,
+            tickerLayer,
+            rsLayers: layers,
+          })
+        : null;
+      const flagsText = buildTmlFlagsText({
+        erTag: r.erTag,
+        roc2: r.roc2,
+        pivot: r.pivot,
+        vcs: r.vcs,
+      });
+      instRows.push({
+        t,
+        tier: "inst",
+        s,
+        company: r.company || s.company || "",
+        srcTag: pfSet.has(t) ? "P" : wlSet.has(t) ? "W" : null,
+        mcapB: r.mcapB,
+        advM: r.advM,
+        px: r.px,
+        chg: r.chg,
+        vsSpy: r.vsSpy,
+        zvr: r.zvr,
+        cr: r.cr,
+        rs: r.rs,
+        eps: r.eps,
+        epsTip: s.eps_tip || "",
+        epsAcc: Boolean(s.eps_accel),
+        r3m: typeof s.return_3m === "number" && Number.isFinite(s.return_3m) ? s.return_3m : null,
+        off52: r.off52,
+        theme: r.theme,
+        layer: r.layer,
+        layerKey: r.layerKey,
+        layerSt: r.layerSt,
+        roc2: r.roc2,
+        isHealth: r.isHealth,
+        pivot: r.pivot,
+        vcs: r.vcs,
+        erTag: r.erTag,
+        ownErDays: ownEr ? ownEr.days : (s.earnings_days ?? null),
+        gradeEval,
+        gradeScore: gradeEval?.score ?? null,
+        rsl: rsLeads(s),
+        flagsText,
+      });
+    }
+
+    // High-Beta Leaders: $1B–$10B MCap, ADV >= $25M, RS >= 95, >50d SMA, off52 >= -12%, operating non-pinned
+    const midRows = [];
+    for (const [key, s] of Object.entries(stockMap || {})) {
+      if (!s || !isOperatingEquity(s) || !passesFilters(s)) continue;
+      const t = s.ticker || key;
+      if (seenInst.has(t)) continue;
+
+      const mcap = typeof s.market_cap_raw === "number" && Number.isFinite(s.market_cap_raw) ? s.market_cap_raw : 0;
+      const adv = typeof s.avg_dollar_vol_raw === "number" && Number.isFinite(s.avg_dollar_vol_raw) ? s.avg_dollar_vol_raw : 0;
+      const rs = typeof s.rs_rank === "number" && Number.isFinite(s.rs_rank) ? s.rs_rank : 0;
+      if (mcap < 1e9 || mcap >= 10e9 || adv < 25e6 || rs < 95) continue;
+
+      const q = quotes.get(t);
+      const px = q?.rthPrice ?? q?.price ?? s.px_live ?? s.close ?? s.price ?? null;
+      if (px == null || !Number.isFinite(px) || px <= 0) continue;
+
+      const sma50Lvl =
+        (typeof s.sma50_lvl === "number" && Number.isFinite(s.sma50_lvl) ? s.sma50_lvl : null) ??
+        (s.close > 0 && typeof s.sma50_pct === "number" ? s.close / (1 + s.sma50_pct / 100) : null);
+      const sma50Pct = sma50Lvl ? ((px / sma50Lvl) - 1) * 100 : (typeof s.sma50_pct === "number" ? s.sma50_pct : null);
+      const above50 = sma50Pct != null ? sma50Pct > 0 : Boolean(s.above_50ma);
+      if (!above50) continue;
+
+      const hi52 = Math.max(s.hi52_lvl || 0, q?.yearHigh || 0) || null;
+      const off52Raw = hi52 && px > 0 ? ((px / hi52) - 1) * 100 : (s.off_52w_high ?? s.pct_from_high ?? null);
+      if (off52Raw == null || !Number.isFinite(off52Raw) || off52Raw < -12) continue;
+
+      const zvrRaw = q && q.volume > 0 ? zvrFor(s, q, profiles) : null;
+      const zvr = zvrRaw != null
+        ? Math.round(zvrRaw * 100) / 100
+        : (s.rel_volume > 0 ? Math.round(s.rel_volume * 100) / 100 : null);
+      if (detectIntradayBuyoutPin({ stock: s, quote: q, zvr }).isPin) continue;
+
+      const chgRaw =
+        q?.change != null && Number.isFinite(q.change)
+          ? q.change
+          : q?.previousClose > 0 && px > 0
+            ? ((px / q.previousClose) - 1) * 100
+            : (s.chg_live ?? s.change_pct ?? null);
+      const chg = chgRaw != null && Number.isFinite(chgRaw) ? Math.round(chgRaw * 100) / 100 : null;
+      const vsSpy = chg != null && spyValid != null ? Math.round((chg - spyValid) * 100) / 100 : null;
+      const cr = closingRange(q, s);
+
+      const L = tickerLayer?.[t] || layerFallback.get(t) || null;
+      const theme = L?.theme || s.sector || "—";
+      const layer = L?.name || s.industry || "—";
+      const layerKey = L?.key?.trim()
+        ? L.key.trim()
+        : L?.theme && L?.name
+          ? `${L.theme}|${L.name}`
+          : theme !== "—" && layer !== "—"
+            ? `${theme}|${layer}`
+            : null;
+      const layerSt = L?.st || null;
+      const roc2 = computeDruckenmillerRoc2(L)?.roc2 ?? null;
+      const isHealth = isHealthcareItem({
+        theme,
+        themeId: L?.themeId,
+        layer,
+        sector: s.sector,
+        industry: s.industry,
+      });
+      const erTag = formatEarningsTag(t, layerKey, earningsGuardrails);
+      const ownEr = earningsGuardrails.byTicker.get(t);
+
+      let pivot = null;
+      const rawPivot = pivotByTicker.get(t);
+      if (rawPivot?.ok) {
+        const scored = score30mSetup(rawPivot, s);
+        const pv = rawPivot.pivot || {};
+        pivot = {
+          state: pv.state ?? null,
+          badge: scored.badge || pv.state || (rawPivot.openingRange?.status === "ORH_BO" ? "ORH BO" : null),
+          orStatus: rawPivot.openingRange?.status ?? null,
+          entry: pv.entry ?? null,
+          stop: pv.stop ?? null,
+          riskPct: pv.riskPct ?? null,
+          actionable: Boolean(scored.actionable),
+        };
+      }
+
+      let vcs = null;
+      const rawVcs = vcsByTicker.get(t);
+      if (rawVcs?.ok && typeof rawVcs.score === "number") {
+        vcs = {
+          score: Math.round(rawVcs.score * 100) / 100,
+          zone: rawVcs.zone,
+          shortLabel: rawVcs.shortLabel,
+          daysTight: rawVcs.daysTight ?? 0,
+          breakingOut: Boolean(rawVcs.range?.breakingOut),
+        };
+      }
+
+      const gradeEval = isTmlActive
+        ? evalSetupGrade({
+            s,
+            q,
+            layer: L,
+            tiers: effectiveTiers,
+            profiles,
+            stockMap,
+            tickerLayer,
+            rsLayers: layers,
+          })
+        : null;
+      const flagsText = buildTmlFlagsText({ erTag, roc2, pivot, vcs });
+
+      midRows.push({
+        t,
+        tier: "mid",
+        s,
+        company: s.company || "",
+        srcTag: pfSet.has(t) ? "P" : wlSet.has(t) ? "W" : null,
+        mcapB: Math.round((mcap / 1e9) * 10) / 10,
+        advM: Math.round(adv / 1e6),
+        px: Math.round(px * 100) / 100,
+        chg,
+        vsSpy,
+        zvr,
+        cr,
+        rs,
+        eps: typeof s.eps_rating === "number" && Number.isFinite(s.eps_rating) ? s.eps_rating : null,
+        epsTip: s.eps_tip || "",
+        epsAcc: Boolean(s.eps_accel),
+        r3m: typeof s.return_3m === "number" && Number.isFinite(s.return_3m) ? s.return_3m : null,
+        off52: Math.round(off52Raw * 10) / 10,
+        theme,
+        layer,
+        layerKey,
+        layerSt,
+        roc2,
+        isHealth,
+        pivot,
+        vcs,
+        erTag,
+        ownErDays: ownEr ? ownEr.days : (s.earnings_days ?? null),
+        gradeEval,
+        gradeScore: gradeEval?.score ?? null,
+        rsl: rsLeads(s),
+        flagsText,
+      });
+    }
+
+    const allRows = [...instRows, ...midRows];
+    return {
+      instRows,
+      midRows,
+      allRows,
+      counts: {
+        inst: instRows.length,
+        mid: midRows.length,
+        all: allRows.length,
+      },
+    };
+  }, [
+    scan,
+    stockMap,
+    quotes,
+    tickerLayer,
+    layers,
+    profiles,
+    pivotBars,
+    vcsBars,
+    spyChg,
+    passesFilters,
+    effectiveTiers,
+    pfSet,
+    wlSet,
+  ]);
+
+  const {
+    tmlDisplayRows,
+    tmlBreadth,
+    tmlNonHealthBreadth,
+    tmlThemeClusters,
+    tmlPreThemeCount,
+  } = useMemo(() => {
+    if (scan !== TML_SCAN) {
+      return {
+        tmlDisplayRows: [],
+        tmlBreadth: null,
+        tmlNonHealthBreadth: null,
+        tmlThemeClusters: [],
+        tmlPreThemeCount: 0,
+      };
+    }
+    const base =
+      tmlScope === "inst"
+        ? tmlData.instRows
+        : tmlScope === "mid"
+          ? tmlData.midRows
+          : tmlData.allRows;
+
+    const scoped = base.filter((r) => matchesSearchAndLayer(r.t, `${r.theme} ${r.layer}`));
+    const breadthStats = computeTmlBreadthStats(scoped);
+    const nonHealthStats = computeTmlBreadthStats(scoped.filter((r) => !r.isHealth));
+
+    const preTheme = scoped.filter((r) => {
+      if (tmlGreenOnly && !(r.chg != null && r.chg > 0)) return false;
+      if (tmlCr65Only && !(r.cr != null && r.cr >= 65)) return false;
+      if (tmlHideEr3d && r.ownErDays != null && r.ownErDays >= 0 && r.ownErDays <= 3) return false;
+      return true;
+    });
+
+    const themeMap = new Map();
+    for (const r of preTheme) {
+      if (!r.theme || r.theme === "—") continue;
+      let entry = themeMap.get(r.theme);
+      if (!entry) {
+        entry = { theme: r.theme, count: 0, greenCount: 0 };
+        themeMap.set(r.theme, entry);
+      }
+      entry.count += 1;
+      if (r.chg != null && r.chg > 0) entry.greenCount += 1;
+    }
+    const clusters = [...themeMap.values()].sort(
+      (a, b) => b.count - a.count || b.greenCount - a.greenCount || a.theme.localeCompare(b.theme)
+    );
+
+    const filtered = tmlTheme ? preTheme.filter((r) => r.theme === tmlTheme) : [...preTheme];
+    const { k, d } = sort;
+    filtered.sort((x, y) => {
+      const a = x[k];
+      const b = y[k];
+      if (k === "t" || k === "layer" || k === "flagsText") {
+        const av = String(a || "");
+        const bv = String(b || "");
+        if (!av && !bv) return (y.rs - x.rs) || x.t.localeCompare(y.t);
+        if (!av) return 1;
+        if (!bv) return -1;
+        return av.localeCompare(bv) * d || (y.rs - x.rs) || x.t.localeCompare(y.t);
+      }
+      if (a == null && b == null) return (y.rs - x.rs) || ((y.vsSpy ?? y.chg ?? -999) - (x.vsSpy ?? x.chg ?? -999)) || x.t.localeCompare(y.t);
+      if (a == null) return 1;
+      if (b == null) return -1;
+      return (a - b) * d || (y.rs - x.rs) || ((y.vsSpy ?? y.chg ?? -999) - (x.vsSpy ?? x.chg ?? -999)) || x.t.localeCompare(y.t);
+    });
+
+    return {
+      tmlDisplayRows: filtered,
+      tmlBreadth: breadthStats,
+      tmlNonHealthBreadth: nonHealthStats,
+      tmlThemeClusters: clusters,
+      tmlPreThemeCount: preTheme.length,
+    };
+  }, [
+    scan,
+    tmlScope,
+    tmlData,
+    matchesSearchAndLayer,
+    tmlGreenOnly,
+    tmlCr65Only,
+    tmlHideEr3d,
+    tmlTheme,
+    sort,
+  ]);
+
   const copyTickers = useMemo(
     () => (
-      scan === PIVOT30_SCAN
-        ? pivotDisplayRows
-        : scan === VCS_SCAN
-          ? vcsDisplayRows
-          : scan === EP_SCAN
-            ? epDisplayRows
-            : scan === INST13F_SCAN
-              ? instDisplayRows
-              : scan === ONEIL_SCAN
-                ? oneilDisplayRows
-                : scan === CONFLUENCE_SCAN
-                  ? confluenceDisplayRows
-                  : scan === ATR_SCAN
-                    ? atrDisplayRows
-                    : scan === ADX_SCAN
-                      ? adxDisplayRows
-                      : rows
+      scan === TML_SCAN
+        ? tmlDisplayRows
+        : scan === PIVOT30_SCAN
+          ? pivotDisplayRows
+          : scan === VCS_SCAN
+            ? vcsDisplayRows
+            : scan === EP_SCAN
+              ? epDisplayRows
+              : scan === INST13F_SCAN
+                ? instDisplayRows
+                : scan === ONEIL_SCAN
+                  ? oneilDisplayRows
+                  : scan === CONFLUENCE_SCAN
+                    ? confluenceDisplayRows
+                    : scan === ATR_SCAN
+                      ? atrDisplayRows
+                      : scan === ADX_SCAN
+                        ? adxDisplayRows
+                        : rows
     ).map((r) => r.t),
-    [scan, pivotDisplayRows, vcsDisplayRows, epDisplayRows, instDisplayRows, oneilDisplayRows, confluenceDisplayRows, atrDisplayRows, adxDisplayRows, rows]
+    [scan, tmlDisplayRows, pivotDisplayRows, vcsDisplayRows, epDisplayRows, instDisplayRows, oneilDisplayRows, confluenceDisplayRows, atrDisplayRows, adxDisplayRows, rows]
   );
 
   const exportCsv = useCallback(() => {
     let lines = null;
-    if (scan === VCS_SCAN) {
+    if (scan === TML_SCAN) {
+      if (!tmlDisplayRows.length) return;
+      lines = ["Ticker,Tier,MCapB,ADVM,Px,Chg%,vsSPY,ZVR,CR%,RS,EPS,Off52%,Layer,ROC2,Flags"];
+      for (const r of tmlDisplayRows) {
+        lines.push([
+          csvCell(r.t),
+          csvCell(r.tier === "inst" ? "Institutional TML" : "High-Beta Leader"),
+          csvCell(r.mcapB != null && Number.isFinite(r.mcapB) ? r.mcapB.toFixed(1) : ""),
+          csvCell(r.advM != null && Number.isFinite(r.advM) ? Math.round(r.advM) : ""),
+          csvCell(r.px != null && Number.isFinite(r.px) ? r.px.toFixed(2) : ""),
+          csvCell(r.chg != null && Number.isFinite(r.chg) ? `${r.chg > 0 ? "+" : ""}${r.chg.toFixed(2)}%` : ""),
+          csvCell(r.vsSpy != null && Number.isFinite(r.vsSpy) ? `${r.vsSpy > 0 ? "+" : ""}${r.vsSpy.toFixed(2)}%` : ""),
+          csvCell(r.zvr != null && Number.isFinite(r.zvr) ? `${r.zvr.toFixed(2)}x` : ""),
+          csvCell(r.cr != null && Number.isFinite(r.cr) ? `${r.cr}%` : ""),
+          csvCell(r.rs ?? ""),
+          csvCell(r.eps ?? ""),
+          csvCell(r.off52 != null && Number.isFinite(r.off52) ? `${r.off52.toFixed(1)}%` : ""),
+          csvCell(r.layer || ""),
+          csvCell(r.roc2 != null && Number.isFinite(r.roc2) ? Math.round(r.roc2) : ""),
+          csvCell(r.flagsText || ""),
+        ].join(","));
+      }
+    } else if (scan === VCS_SCAN) {
       if (!vcsDisplayRows.length) return;
       lines = ["Ticker,VCS,Zone,DaysTight,HL,RangeHigh,RangeLow,Range%,DistToBO%"];
       for (const r of vcsDisplayRows) {
@@ -1879,7 +2387,7 @@ function ScannerPanel({
     setCsvCopied(true);
     if (csvTimerRef.current) clearTimeout(csvTimerRef.current);
     csvTimerRef.current = setTimeout(() => setCsvCopied(false), 1800);
-  }, [scan, epMode, pivotDisplayRows, epDisplayRows, adxDisplayRows, vcsDisplayRows]);
+  }, [scan, epMode, tmlDisplayRows, pivotDisplayRows, epDisplayRows, adxDisplayRows, vcsDisplayRows]);
 
   const col = (k, label, title, align = "right") => (
     <th
@@ -1955,6 +2463,20 @@ function ScannerPanel({
     } catch { /* ignore */ }
   };
 
+  const onTmlRowClick = (r) => {
+    const ticker = typeof r === "string" ? r : r?.t;
+    if (!ticker) return;
+    onTicker(ticker);
+    try {
+      window.dispatchEvent(new CustomEvent("tp-chart-tf", { detail: "D" }));
+    } catch { /* ignore */ }
+  };
+
+  const tmlPillActive = scan === TML_SCAN;
+  const tmlPillCount = tmlData.counts.mid > 0
+    ? `${tmlData.counts.inst}·${tmlData.counts.mid}`
+    : tmlData.counts.inst;
+
   const pivotPillActive = scan === PIVOT30_SCAN;
   const pivotPillCount = pivotUpdatedAt
     ? pivotActionableRows.length
@@ -1987,15 +2509,17 @@ function ScannerPanel({
       }
       right={
         <div style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-          {(scan === PIVOT30_SCAN || scan === EP_SCAN || scan === ADX_SCAN || scan === VCS_SCAN) && (
+          {(scan === TML_SCAN || scan === PIVOT30_SCAN || scan === EP_SCAN || scan === ADX_SCAN || scan === VCS_SCAN) && (
             <button
               type="button"
               onClick={exportCsv}
               disabled={!copyTickers.length}
               title={
-                scan === VCS_SCAN
-                  ? "Download & copy Ticker,VCS,Zone,DaysTight,HL,RangeHigh,RangeLow,Range%,DistToBO% as CSV"
-                  : "Download & copy Ticker,Setup,Entry/Trigger,Stop,Risk% as CSV"
+                scan === TML_SCAN
+                  ? "Download & copy Ticker,Tier,MCapB,ADVM,Px,Chg%,vsSPY,ZVR,CR%,RS,EPS,Off52%,Layer,ROC2,Flags as CSV"
+                  : scan === VCS_SCAN
+                    ? "Download & copy Ticker,VCS,Zone,DaysTight,HL,RangeHigh,RangeLow,Range%,DistToBO% as CSV"
+                    : "Download & copy Ticker,Setup,Entry/Trigger,Stop,Risk% as CSV"
               }
               style={{
                 background: csvCopied ? `${A.green}1f` : "transparent",
@@ -2244,6 +2768,30 @@ function ScannerPanel({
             {vcsPillCount}
           </span>
         </button>
+        <button
+          key={TML_SCAN}
+          type="button"
+          onClick={() => pick(TML_SCAN)}
+          title={TML_NOTE}
+          style={{
+            background: tmlPillActive ? `${TML_ACCENT}20` : "transparent",
+            border: `1px solid ${tmlPillActive ? TML_ACCENT : A.border}`,
+            color: tmlPillActive ? TML_ACCENT : A.textDim,
+            borderRadius: 14,
+            padding: "3px 10px",
+            fontSize: 11,
+            fontWeight: tmlPillActive ? 700 : 600,
+            cursor: "pointer",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 5,
+          }}
+        >
+          <span>👑 TML</span>
+          <span style={{ color: tmlPillActive ? TML_ACCENT : A.textMuted, fontFamily: MONO, fontSize: 10.5, fontWeight: 500 }}>
+            {tmlPillCount}
+          </span>
+        </button>
       </div>
 
       {/* Row 2: Classic Momentum & Stockbee Scans */}
@@ -2289,7 +2837,9 @@ function ScannerPanel({
                         ? `ADXcellence DMI(13,8) · ${ADX_MODE_NOTES[adxMode] || "Dr. Charles Schaap ADXpress & ADXtender"}`
                         : scan === VCS_SCAN
                           ? VCS_NOTE
-                          : SCAN_NOTES[scan]}
+                          : scan === TML_SCAN
+                            ? TML_NOTE
+                            : SCAN_NOTES[scan]}
           {" "}· <span style={{ color: "#fbbf24" }}>●</span> Elite RS (≥95)
           {" "}· <span style={{ color: A.blue || "#3b82f6" }}>●</span> RS line new 52w high before price
         </div>
@@ -2416,7 +2966,7 @@ function ScannerPanel({
           >
             ⚑ Hide Flagged{flaggedSet.size > 0 ? ` (${flaggedSet.size})` : ""}
           </button>
-          {scan !== PIVOT30_SCAN && scan !== VCS_SCAN && scan !== EP_SCAN && scan !== INST13F_SCAN && scan !== ONEIL_SCAN && scan !== CONFLUENCE_SCAN && scan !== ATR_SCAN && scan !== ADX_SCAN && (
+          {scan !== TML_SCAN && scan !== PIVOT30_SCAN && scan !== VCS_SCAN && scan !== EP_SCAN && scan !== INST13F_SCAN && scan !== ONEIL_SCAN && scan !== CONFLUENCE_SCAN && scan !== ATR_SCAN && scan !== ADX_SCAN && (
             <ConfirmedOnlyBtn
               A={A}
               active={confirmedOnly}
@@ -3348,6 +3898,35 @@ function ScannerPanel({
           setSort={setSort}
           chartTicker={chartTicker}
           onRowClick={onVcsRowClick}
+          onLayer={onLayer}
+          onInspectGrade={setWhyEval}
+          stockMap={stockMap}
+          wlSet={wlSet}
+          onToggleWatch={toggleWatchlist}
+        />
+      ) : scan === TML_SCAN ? (
+        <TmlScannerView
+          A={A}
+          scope={tmlScope}
+          onScope={pickTmlScope}
+          counts={tmlData.counts}
+          breadth={tmlBreadth}
+          nonHealthBreadth={tmlNonHealthBreadth}
+          greenOnly={tmlGreenOnly}
+          onToggleGreenOnly={() => setTmlGreenOnly((v) => !v)}
+          cr65Only={tmlCr65Only}
+          onToggleCr65Only={() => setTmlCr65Only((v) => !v)}
+          hideEr3d={tmlHideEr3d}
+          onToggleHideEr3d={() => setTmlHideEr3d((v) => !v)}
+          themeClusters={tmlThemeClusters}
+          totalClusterRows={tmlPreThemeCount}
+          activeTheme={tmlTheme}
+          onSelectTheme={setTmlTheme}
+          rows={tmlDisplayRows}
+          sort={sort}
+          setSort={setSort}
+          chartTicker={chartTicker}
+          onRowClick={onTmlRowClick}
           onLayer={onLayer}
           onInspectGrade={setWhyEval}
           stockMap={stockMap}
