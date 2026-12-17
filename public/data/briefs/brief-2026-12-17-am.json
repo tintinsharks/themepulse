@@ -1,0 +1,701 @@
+{
+  "id": "brief-2026-12-17-am",
+  "date": "2026-12-17",
+  "session": "am",
+  "label": "Dec 17 Premarket",
+  "headline": "QQQ +1.88% PM tests Day 17 FTD follow-through as chips surge ahead of MU earnings; ECB hikes 25 bps & US claims drop to 181K",
+  "regime": {
+    "gate": "NO",
+    "status": "RED LIGHT — READ-ONLY UNTIL 12:30 PM PT POWER HOUR",
+    "score": 47,
+    "exposure": "MINIMAL (0-20% pilot; 20-40% FTD ceiling on confirmed breakouts)",
+    "ftdStatus": "QQQ Day 17 FTD on 2026-12-16 (+1.98%); PM $650.93 (+1.88%) testing 21E reclaim; fails below $606.23",
+    "stageDistribution": {
+      "stage1": 42,
+      "stage2": 511,
+      "stage3": 430,
+      "stage4": 1929,
+      "total": 2912
+    },
+    "breadth": {
+      "above20dPct": 31,
+      "above50dPct": 29.7,
+      "nh": 24,
+      "nl": 92,
+      "adv": 2237,
+      "dec": 939,
+      "damagedLeaders": 7,
+      "leadingLayers": 21,
+      "breakingDownLayers": 9
+    },
+    "indexes": [
+      {
+        "ticker": "QQQ",
+        "price": 638.94,
+        "pmPrice": 650.93,
+        "chgPct": 1.98,
+        "pmChgPct": 1.88,
+        "vs21ePct": -1.8,
+        "vs50dPct": -6.2,
+        "vs200dPct": -6.9,
+        "distDays": 7,
+        "cr": 79,
+        "note": "Day 17 FTD; PM +1.88%"
+      },
+      {
+        "ticker": "SPY",
+        "price": 696.15,
+        "pmPrice": 704.5,
+        "chgPct": 1.1,
+        "pmChgPct": 1.2,
+        "vs21ePct": -3.3,
+        "vs50dPct": -6.4,
+        "vs200dPct": -5.3,
+        "distDays": 8,
+        "cr": 77,
+        "note": "Rally Attempt Day 17; PM +1.20%"
+      },
+      {
+        "ticker": "IWM",
+        "price": 258.54,
+        "pmPrice": 259.87,
+        "chgPct": 0.77,
+        "pmChgPct": 0.51,
+        "vs21ePct": -3.6,
+        "vs50dPct": -5.5,
+        "vs200dPct": -7.7,
+        "distDays": 8,
+        "cr": 78,
+        "note": "Below key MAs; PM +0.51%"
+      }
+    ]
+  },
+  "macroTape": {
+    "vix": {
+      "value": 22.09,
+      "chgPct": -7.07
+    },
+    "us10y": {
+      "value": 4.95,
+      "chgPct": 1.14
+    },
+    "wtiCrude": {
+      "value": 80.54,
+      "chgPct": 2.81
+    },
+    "dxy": {
+      "proxy": "UUP",
+      "value": 30.5,
+      "chgPct": 0.79
+    },
+    "note": "ECB hiked 25 bps to 2.75% deposit rate; BoE held at 4.00%; US jobless claims fell to 181K and Philly Fed slipped to 2.3; 10Y at 4.95% pressures homebuilders while WTI reclaims $80.54."
+  },
+  "breakouts": [
+    {
+      "ticker": "ALKS",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG",
+        "🌙"
+      ],
+      "price": 67.91,
+      "chgPct": 27.2,
+      "zvr": 5.9,
+      "thrust": 34.9,
+      "cr": 87,
+      "rs": 98,
+      "layer": "Biotech",
+      "note": "Extended 1-day gap; wait for flag"
+    },
+    {
+      "ticker": "EXK",
+      "types": [
+        "SB4%",
+        "🌙"
+      ],
+      "price": 7.79,
+      "chgPct": 16.4,
+      "zvr": 6.8,
+      "thrust": 18.4,
+      "cr": 79,
+      "rs": 45,
+      "layer": "Precious Metals",
+      "note": "Buyout-pinned by AG all-stock deal (Skip)"
+    },
+    {
+      "ticker": "JBL",
+      "types": [
+        "SB4%",
+        "🌙"
+      ],
+      "price": 287.42,
+      "chgPct": 20.8,
+      "zvr": 3.8,
+      "thrust": 17.9,
+      "cr": 76,
+      "rs": 79,
+      "layer": "Networking + Components",
+      "note": "Post-earnings gap extended"
+    },
+    {
+      "ticker": "CRTO",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "QMAG"
+      ],
+      "price": 26.52,
+      "chgPct": 5.9,
+      "zvr": 16.1,
+      "thrust": 14.2,
+      "cr": 71,
+      "rs": 96,
+      "layer": "Adtech",
+      "note": "Cleared $25.79 52W high on 16.1x volume"
+    },
+    {
+      "ticker": "ORKA",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 121.75,
+      "chgPct": 15.6,
+      "zvr": 3.3,
+      "thrust": 8.2,
+      "cr": 89,
+      "rs": 98,
+      "layer": "Biotech",
+      "note": "Absorbed $800M secondary at $100; PM $124.00"
+    },
+    {
+      "ticker": "FRVO",
+      "types": [
+        "SB4%",
+        "SB$",
+        "🌙"
+      ],
+      "price": 14.89,
+      "chgPct": 22.6,
+      "zvr": 2.9,
+      "thrust": 6.4,
+      "cr": 78,
+      "rs": 84,
+      "layer": "Electric",
+      "note": "Extended (+22.6%); PM +10.3%"
+    },
+    {
+      "ticker": "TRMB",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 7.5,
+      "zvr": 2.4,
+      "thrust": 6.1,
+      "cr": 62,
+      "rs": 54,
+      "layer": "Networking + Components",
+      "note": "Low RS (54)"
+    },
+    {
+      "ticker": "STM",
+      "types": [
+        "SB4%",
+        "🌙"
+      ],
+      "price": 43.84,
+      "chgPct": 9.7,
+      "zvr": 1.8,
+      "thrust": 4.1,
+      "cr": 80,
+      "rs": 71,
+      "layer": "Analog",
+      "note": "AWS multibillion-dollar AI laser chip deal"
+    },
+    {
+      "ticker": "GRAL",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 99.33,
+      "chgPct": 14.2,
+      "zvr": 2.1,
+      "thrust": 4,
+      "cr": 94,
+      "rs": 88,
+      "layer": "Diagnostics",
+      "note": "PM $101.26 (+2.16%), 212K PM vol"
+    },
+    {
+      "ticker": "ICHR",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 18.5,
+      "zvr": 1.7,
+      "thrust": 4,
+      "cr": 89,
+      "rs": 24,
+      "layer": "Semiconductors",
+      "note": "Low-RS oversold bounce"
+    },
+    {
+      "ticker": "FLNC",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 16.1,
+      "zvr": 2.3,
+      "thrust": 3.4,
+      "cr": 80,
+      "rs": 23,
+      "layer": "Energy Storage + Fuel Cell",
+      "note": "Low-RS bounce"
+    },
+    {
+      "ticker": "SNX",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 7.1,
+      "zvr": 2,
+      "thrust": 3.3,
+      "cr": 87,
+      "rs": 75,
+      "layer": "Distribution",
+      "note": "EPS 84; ER 12/23 AMC (±4.8%)"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "WATCH",
+      "ticker": "SEZL",
+      "price": 146.98,
+      "chgPct": 3.62,
+      "zvr": 0.68,
+      "cr": 93,
+      "rs": 93,
+      "alerts": [],
+      "note": "Hold/watch; wait for >=1.3x volume breakout"
+    },
+    {
+      "list": "PORT",
+      "ticker": "MGNI",
+      "price": null,
+      "chgPct": 3.45,
+      "zvr": 1.19,
+      "cr": 74,
+      "rs": 95,
+      "alerts": [
+        "2Q DECEL"
+      ],
+      "note": "TP A 66; trail stop cleanly"
+    },
+    {
+      "list": "PORT",
+      "ticker": "QQQ",
+      "price": 638.94,
+      "chgPct": 1.98,
+      "zvr": 1.09,
+      "cr": 79,
+      "rs": 50,
+      "alerts": [
+        "RS <70"
+      ],
+      "note": "PM $650.93 (+1.88%) testing 21E reclaim"
+    },
+    {
+      "list": "PORT",
+      "ticker": "IPAR",
+      "price": null,
+      "chgPct": -1.52,
+      "zvr": 1.77,
+      "cr": 47,
+      "rs": 89,
+      "alerts": [
+        "HEAVY SELL",
+        "2Q DECEL"
+      ],
+      "note": "1.77x distribution; trim/tighten stop at open"
+    },
+    {
+      "list": "PORT",
+      "ticker": "RPD",
+      "price": null,
+      "chgPct": -0.59,
+      "zvr": 1.22,
+      "cr": 25,
+      "rs": 97,
+      "alerts": [
+        "LATE 4B+"
+      ],
+      "note": "Weak 25% CR; monitor support"
+    },
+    {
+      "list": "PORT",
+      "ticker": "PRCH",
+      "price": null,
+      "chgPct": -0.09,
+      "zvr": 1.2,
+      "cr": 79,
+      "rs": 97,
+      "alerts": [
+        "LATE 4B+"
+      ],
+      "note": "Late-stage alert; defend trend"
+    },
+    {
+      "list": "PORT",
+      "ticker": "SN",
+      "price": null,
+      "chgPct": -0.28,
+      "zvr": 0.7,
+      "cr": 74,
+      "rs": 97,
+      "alerts": [
+        "2Q DECEL"
+      ],
+      "note": "Flat digestion; 2Q decel alert"
+    },
+    {
+      "list": "FLG",
+      "ticker": "CPAY",
+      "price": 450.02,
+      "chgPct": 4,
+      "zvr": 1.52,
+      "cr": 95,
+      "rs": 87,
+      "alerts": [
+        "BO",
+        "VOL SURGE"
+      ],
+      "note": "Confirmed FLG Gold breakout (TP A+ 80)"
+    },
+    {
+      "list": "FLG",
+      "ticker": "BBY",
+      "price": null,
+      "chgPct": 2.63,
+      "zvr": 1.38,
+      "cr": 86,
+      "rs": 79,
+      "alerts": [
+        "BO",
+        "VOL SURGE"
+      ],
+      "note": "Confirmed FLG Red breakout"
+    },
+    {
+      "list": "FLG",
+      "ticker": "CART",
+      "price": null,
+      "chgPct": 1.45,
+      "zvr": 1.3,
+      "cr": 91,
+      "rs": 87,
+      "alerts": [
+        "VOL SURGE"
+      ],
+      "note": "Confirmed FLG Blue volume push"
+    },
+    {
+      "list": "FLG",
+      "ticker": "SWK",
+      "price": null,
+      "chgPct": 1.34,
+      "zvr": 1.36,
+      "cr": 83,
+      "rs": 76,
+      "alerts": [
+        "VOL SURGE"
+      ],
+      "note": "Confirmed FLG Gold volume push"
+    }
+  ],
+  "layerUpdates": {
+    "summary": "21 Leading | 3 Emerging | 21 Weakening | 9 Breaking Down | 107 Lagging (161 layers) — Cyber (100/99/99), Diagnostics (98, +5.3% 20/21), and Memory + Storage (96, +11.1% 7/7) lead while Comm Equipment (86, +33 1W) is confirmed Emerging.",
+    "rows": [
+      {
+        "layer": "Platform + Endpoint",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 100,
+        "delta1w": 0,
+        "todayPct": 1.4,
+        "thrust": 2.1,
+        "leaders": [
+          "PANW",
+          "OKTA",
+          "S",
+          "LAES"
+        ],
+        "note": "7/10 green; #1 ranked layer"
+      },
+      {
+        "layer": "Cloud + Network Sec",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": 1,
+        "todayPct": 1.5,
+        "thrust": 1.9,
+        "leaders": [
+          "RDWR",
+          "ZS",
+          "NET",
+          "RBRK"
+        ],
+        "note": "5/6 green"
+      },
+      {
+        "layer": "Diagnostics",
+        "theme": "Healthcare",
+        "status": "Leading",
+        "rank": 98,
+        "delta1w": 0,
+        "todayPct": 5.3,
+        "thrust": 5.2,
+        "leaders": [
+          "CDNA",
+          "TWST",
+          "GH",
+          "GRAL"
+        ],
+        "note": "20/21 green surge"
+      },
+      {
+        "layer": "Memory + Storage",
+        "theme": "AI Infra",
+        "status": "Leading",
+        "rank": 96,
+        "delta1w": 25,
+        "todayPct": 11.1,
+        "thrust": 17.3,
+        "leaders": [
+          "MU",
+          "WDC",
+          "SNDK",
+          "P"
+        ],
+        "note": "7/7 green; MU reports tonight AMC"
+      },
+      {
+        "layer": "Comm Equipment",
+        "theme": "Telecom",
+        "status": "Emerging",
+        "rank": 86,
+        "delta1w": 33,
+        "todayPct": 3.2,
+        "thrust": 3.2,
+        "leaders": [
+          "FEIM",
+          "EXTR",
+          "PI",
+          "UI"
+        ],
+        "note": "15/17 green; confirmed emergence"
+      },
+      {
+        "layer": "Oil Majors",
+        "theme": "Energy",
+        "status": "Breaking Down",
+        "rank": 55,
+        "delta1w": -21,
+        "todayPct": 0.1,
+        "thrust": 0.1,
+        "leaders": [
+          "WBI",
+          "COP",
+          "SHEL",
+          "CVX"
+        ],
+        "note": "Watch bounce with WTI reclaiming $80.54"
+      }
+    ]
+  },
+  "focusSetups": [
+    {
+      "ticker": "PANW",
+      "grade": "A",
+      "price": 455.27,
+      "pmPrice": 465.65,
+      "pivot": 468.8,
+      "stop": 423.4,
+      "rs": 98,
+      "eps": null,
+      "layer": "Platform + Endpoint (100)",
+      "note": "PM +2.28% approaching $481.24 52W high; SI 2.4 DTC"
+    },
+    {
+      "ticker": "ANET",
+      "grade": "A",
+      "price": 204.11,
+      "pmPrice": 210.01,
+      "pivot": 211,
+      "stop": 189.82,
+      "rs": 90,
+      "eps": null,
+      "layer": "Networking + Components (61)",
+      "note": "PM +2.89%, 3.4% off $217.41 52W high; TP A 78"
+    },
+    {
+      "ticker": "CPAY",
+      "grade": "A",
+      "price": 450.02,
+      "pmPrice": null,
+      "pivot": 451.18,
+      "stop": 418.52,
+      "rs": 87,
+      "eps": null,
+      "layer": "Payments (67)",
+      "note": "Confirmed FLG Gold breakout (1.52x ZVR, 95% CR, 5.9% SI)"
+    },
+    {
+      "ticker": "GH",
+      "grade": "A-",
+      "price": 175.28,
+      "pmPrice": 177.32,
+      "pivot": 178.57,
+      "stop": 163.01,
+      "rs": 93,
+      "eps": null,
+      "layer": "Diagnostics (98)",
+      "note": "1.4x ZVR breakout in Rank-98 Diagnostics (20/21 green)"
+    },
+    {
+      "ticker": "OKTA",
+      "grade": "A-",
+      "price": 209.54,
+      "pmPrice": null,
+      "pivot": 211.96,
+      "stop": 194.87,
+      "rs": 97,
+      "eps": null,
+      "layer": "Platform + Endpoint (100)",
+      "note": "Wait for >=1.3x volume breakout; SI 4.36% / 2.1 DTC"
+    },
+    {
+      "ticker": "WMG",
+      "grade": "A-",
+      "price": 33.13,
+      "pmPrice": null,
+      "pivot": 33.45,
+      "stop": 30.81,
+      "rs": 84,
+      "eps": 95,
+      "layer": "Streaming / Media (96)",
+      "note": "#1 Bullish Anticipation (TP A 73) below $35.40 52W high"
+    },
+    {
+      "ticker": "ORKA",
+      "grade": "B",
+      "price": 121.75,
+      "pmPrice": 124,
+      "pivot": 118.72,
+      "stop": 113.23,
+      "rs": 98,
+      "eps": 12,
+      "layer": "Biotech (88)",
+      "note": "Absorbed $800M secondary at $100; SI 14.1% / 6.8 DTC; Dec data risk"
+    }
+  ],
+  "extendedMovers": [
+    {
+      "ticker": "XENE",
+      "chgPct": 28.4,
+      "price": 54.35,
+      "note": "Extended PM mover (1.1M vol)"
+    },
+    {
+      "ticker": "JBL",
+      "chgPct": 20.64,
+      "price": 286.6,
+      "note": "Extended post-earnings gap"
+    },
+    {
+      "ticker": "ALKS",
+      "chgPct": 14.35,
+      "price": 61.05,
+      "note": "Extended biotech gap"
+    },
+    {
+      "ticker": "NVDA",
+      "chgPct": 5.66,
+      "price": 130.26,
+      "note": "PM rebound (15.4M vol) off 52W lows ahead of Lutnick testimony"
+    }
+  ],
+  "breakdowns": [
+    {
+      "ticker": "ANNX",
+      "chgPct": -44.4,
+      "note": "Phase 3 clinical update selloff"
+    },
+    {
+      "ticker": "LAES",
+      "chgPct": -25.09,
+      "note": "Cyber damaged leader"
+    },
+    {
+      "ticker": "MLKN",
+      "chgPct": -17.83,
+      "note": "PM drop on FY27 EPS cut"
+    },
+    {
+      "ticker": "PRAX",
+      "chgPct": -15.16,
+      "note": "PM weakness / 3.6x prior distribution"
+    },
+    {
+      "ticker": "AG",
+      "chgPct": -10.37,
+      "note": "EXK all-stock M&A dilution"
+    },
+    {
+      "ticker": "LEN",
+      "chgPct": -7.33,
+      "note": "PM drop on Q4 orders -20% & ~11% Q1 GM guide"
+    }
+  ],
+  "radar": [
+    {
+      "date": "2026-12-17",
+      "event": "BMO: ACN, CTAS (±6.0%), KMX (±12.2%), FDS (±8.1%), GIS (±5.5%), BB (±15.0%); AMC: MU (±11.2-13.6%), NKE (±9.9%), AVO (±13.1%)"
+    },
+    {
+      "date": "2026-12-18",
+      "event": "BoJ Rate Decision & Quadruple Witching; CCL (±7.2%), DRI (±5.8%)"
+    },
+    {
+      "date": "2026-12-23",
+      "event": "U.S. PCE Inflation (8:30 AM ET) & SNX AMC (±4.8%)"
+    },
+    {
+      "date": "2026-12-24",
+      "event": "NYSE/Nasdaq 1:00 PM ET Early Close (Closed Dec 25)"
+    }
+  ],
+  "skipTraps": [
+    "EXK",
+    "ALKS",
+    "XENE",
+    "JBL",
+    "WOR",
+    "FRVO",
+    "ICHR",
+    "FLNC",
+    "TRMB"
+  ],
+  "watchlist": "PANW,ANET,CPAY,GH,OKTA,WMG,ORKA,GRAL,CRTO,RDWR,PLTR,SEZL,SONO,FROG,NAVN"
+}
