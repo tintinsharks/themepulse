@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-18-1517.json",
+  "latest": "zanger-2026-12-18-1627.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-18-1627",
+      "file": "zanger-2026-12-18-1627.json",
+      "date": "2026-12-18",
+      "et": "2026-12-18 16:27 ET",
+      "phase": "close",
+      "label": "2026-12-18 16:27 ET · CLOSING BELL WRAP",
+      "subject": "🏁 EOD Best Setups: GDYN, CHKP, GTLB · 141 BO (38 NEW) · ⚠️ 8 DMG | SPY +1.5% QQQ +1.6% — 16:27 ET",
+      "breakoutCount": 141,
+      "moverCount": 157,
+      "decision": "CAUTION",
+      "score": 68
+    },
     {
       "id": "zanger-2026-12-18-1517",
       "file": "zanger-2026-12-18-1517.json",
@@ -193,19 +206,6 @@
       "subject": "🎯 Best Setups: ENTG, RPD, SAIL · 78 BO (1 NEW) | SPY +3.3% QQQ +4.5% — 17:45 ET",
       "breakoutCount": 78,
       "moverCount": 81,
-      "decision": "NO",
-      "score": 52
-    },
-    {
-      "id": "zanger-2026-12-17-1626",
-      "file": "zanger-2026-12-17-1626.json",
-      "date": "2026-12-17",
-      "et": "2026-12-17 16:26 ET",
-      "phase": "close",
-      "label": "2026-12-17 16:26 ET · CLOSING BELL WRAP",
-      "subject": "🏁 EOD Best Setups: ENTG, RPD, SAIL · 77 BO (16 NEW) | SPY +3.3% QQQ +4.5% — 16:26 ET",
-      "breakoutCount": 77,
-      "moverCount": 78,
       "decision": "NO",
       "score": 52
     }
