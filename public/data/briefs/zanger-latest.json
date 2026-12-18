@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-18-1821",
-  "generatedAt": "2026-12-18T23:21:40.180Z",
+  "id": "zanger-2026-12-18-1852",
+  "generatedAt": "2026-12-18T23:52:12.775Z",
   "stamp": {
     "date": "2026-12-18",
-    "hhmm": "1821",
-    "pretty": "2026-12-18 18:21 ET",
+    "hhmm": "1852",
+    "pretty": "2026-12-18 18:52 ET",
     "hours": 18,
-    "minutes": 21,
+    "minutes": 52,
     "day": 5
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-18",
-  "subject": "🎯 Best Setups: GDYN, CHKP, GTLB · 143 BO · ⚠️ 8 DMG | SPY +1.5% QQQ +1.6% — 18:21 ET",
+  "subject": "🎯 Best Setups: GDYN, CHKP, GTLB · 143 BO · ⚠️ 8 DMG | SPY +1.5% QQQ +1.6% — 18:52 ET",
   "breakoutCount": 143,
   "moverCount": 160,
   "market": {
@@ -67,27 +67,27 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 727.16,
-        "change": -0.23,
-        "changePct": -0.03
+        "price": 728.4697,
+        "change": 1.08,
+        "changePct": 0.15
       },
       {
         "name": "Nasdaq 100",
-        "price": 677.7912,
-        "change": -0.11,
-        "changePct": -0.02
+        "price": 679.09,
+        "change": 1.19,
+        "changePct": 0.18
       },
       {
         "name": "Russell 2000",
-        "price": 266.98,
-        "change": 0.17,
-        "changePct": 0.06
+        "price": 267.35,
+        "change": 0.54,
+        "changePct": 0.2
       },
       {
         "name": "Dow",
-        "price": 495.7,
-        "change": 0.36,
-        "changePct": 0.07
+        "price": 495.8,
+        "change": 0.46,
+        "changePct": 0.09
       },
       {
         "name": "Crude Oil",
@@ -103,9 +103,9 @@
       },
       {
         "name": "BTC/USD",
-        "price": 45621.08,
-        "change": 851.61,
-        "changePct": 1.90221
+        "price": 45758.4,
+        "change": 988.93,
+        "changePct": 2.20894
       }
     ],
     "vix": {
@@ -3993,32 +3993,18 @@
     "fourOfFiveCount": 2
   },
   "headlines": {
-    "PLTR": [
+    "NSIT": [
       {
-        "title": "How Palantir went from CIA-backed startup to S&P 500 AI stock",
+        "title": "Lands End Growth Initiatives Gain Traction; Focus Shifts to Margin Recovery  Quarterly Report",
         "source": "",
-        "date": "Today 02:21PM",
-        "url": "https://qz.com/how-palantir-went-from-cia-backed-startup-to-sp-500-ai-stock"
+        "date": "Dec-09-26 02:41PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/lands-end-growth-initiatives-gain-194149242.html"
       },
       {
-        "title": "Citis names preferred software picks after AI summit",
+        "title": "Lands End Growth Initiatives Gain Traction; Focus Shifts to Margin Recovery  Downloadable Report",
         "source": "",
-        "date": "Dec-17-26 01:15PM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/citi-names-preferred-software-picks-181530414.html"
-      },
-      {
-        "title": "Why Is UBS Bullish on SpaceX Stock After a 35% Drop?",
-        "source": "",
-        "date": "06:07AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/why-ubs-bullish-spacex-stock-110700472.html"
-      }
-    ],
-    "GDYN": [
-      {
-        "title": "Grid Dynamics to Host Analyst & Investor Day on March 24, 2027",
-        "source": "",
-        "date": "Dec-09-26 09:15AM",
-        "url": "/news/431803/grid-dynamics-to-host-analyst-investor-day-on-march-24-2027"
+        "date": "Dec-07-26 09:34AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/lands-end-growth-initiatives-gain-143405123.html"
       }
     ],
     "APP": [
@@ -4041,60 +4027,6 @@
         "url": "https://finance.yahoo.com/media-advertising/articles/applovins-1-5b-criteo-deal-192900621.html"
       }
     ],
-    "FLR": [
-      {
-        "title": "Fluor stock gains after winning Azerbaijan refinery contract",
-        "source": "",
-        "date": "Dec-16-26 05:57PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/fluor-stock-gains-winning-azerbaijan-225735121.html"
-      },
-      {
-        "title": "Fluor Awarded Project Management Consulting Contract for Integrated Refinery and Petrochemical Project in Azerbaijan",
-        "source": "",
-        "date": "04:02PM",
-        "url": "/news/434399/fluor-awarded-project-management-consulting-contract-for-integrated-refinery-and-petrochemical-project-in-azerbaijan"
-      },
-      {
-        "title": "Fluor secures engineering and procurement contract for carbon capture project in Saskatchewan, Canada",
-        "source": "",
-        "date": "Dec-14-26 06:21AM",
-        "url": "https://finance.yahoo.com/energy/articles/fluor-secures-engineering-procurement-contract-112125180.html"
-      }
-    ],
-    "DLTR": [
-      {
-        "title": "Dollar General's Next CEO Gets a Clean Slate. Citi Says Buy.",
-        "source": "",
-        "date": "Dec-17-26 12:40PM",
-        "url": "https://www.barrons.com/articles/dollar-general-stock-ceo-retail-1b829a0f?mod=bar_FV"
-      },
-      {
-        "title": "Dollar Tree on track to close 75 stores, open 400 by the end of 2026",
-        "source": "",
-        "date": "Dec-10-26 12:50PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/dollar-tree-track-close-75-175055647.html"
-      },
-      {
-        "title": "Is Costco Stock a Buy Ahead of Q1 Earnings?",
-        "source": "",
-        "date": "Dec-09-26 02:10PM",
-        "url": "/news/431935/is-costco-stock-a-buy-ahead-of-q1-earnings"
-      }
-    ],
-    "QLYS": [
-      {
-        "title": "Online Threats, Strong Sales Send Qualys Shares Higher",
-        "source": "",
-        "date": "Dec-11-26 07:32AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/online-threats-strong-sales-send-123247054.html"
-      },
-      {
-        "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
-        "source": "",
-        "date": "Dec-10-26 07:00AM",
-        "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
-      }
-    ],
     "CSCO": [
       {
         "title": "Dow up 700 points on gains for shares of Cisco, 3M",
@@ -4115,28 +4047,6 @@
         "url": "https://www.marketwatch.com/data-news/ibm-cisco-share-gains-lead-dow-s-nearly-550-point-rally-758b2d7f-1922db1d5261?mod=mw_FV"
       }
     ],
-    "NSIT": [
-      {
-        "title": "Lands End Growth Initiatives Gain Traction; Focus Shifts to Margin Recovery  Quarterly Report",
-        "source": "",
-        "date": "Dec-09-26 02:41PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/lands-end-growth-initiatives-gain-194149242.html"
-      },
-      {
-        "title": "Lands End Growth Initiatives Gain Traction; Focus Shifts to Margin Recovery  Downloadable Report",
-        "source": "",
-        "date": "Dec-07-26 09:34AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/lands-end-growth-initiatives-gain-143405123.html"
-      }
-    ],
-    "AVPT": [
-      {
-        "title": "Agentic AI Adoption: AvePoint CRO Taylor Davenport and Chief Strategy & Customer Officer Ali Rohani, Live at NYSE",
-        "source": "",
-        "date": "Dec-15-26 12:34PM",
-        "url": "/news/433832/agentic-ai-adoption-avepoint-cro-taylor-davenport-and-chief-strategy-customer-officer-ali-rohani-live-at-nyse"
-      }
-    ],
     "INSW": [
       {
         "title": "Buy the Dip in These Shipping Stocks Following Their Massive Dividends: ECO, INSW",
@@ -4149,20 +4059,6 @@
         "source": "",
         "date": "Dec-10-26 06:00PM",
         "url": "https://finance.yahoo.com/energy/articles/five-oil-stocks-watch-2027-230000872.html"
-      }
-    ],
-    "TPC": [
-      {
-        "title": "Tutor Perini, IBD's Stock Of The Day, Rebounds From Slump And Nears Breakout",
-        "source": "",
-        "date": "Dec-15-26 12:44PM",
-        "url": "https://www.investors.com/research/ibd-stock-of-the-day/tutor-perini-stock-of-the-day-ibd-ai-sp-500-buy-point?mod=IBD_FV"
-      },
-      {
-        "title": "Lunda Construction Awarded $48.5 Million Bridge and Highway Construction Package for the I-494: Airport to Highway 169 Project 2",
-        "source": "",
-        "date": "Dec-07-26 11:51AM",
-        "url": "/news/430787/lunda-construction-awarded-485-million-bridge-and-highway-construction-package-for-the-i-494-airport-to-highway-169-project-2"
       }
     ],
     "RPD": [
@@ -4185,6 +4081,40 @@
         "url": "/news/432356/rapid7-predicts-ai-accountability-and-exposure-intelligence-will-shape-cybersecurity-in-2027"
       }
     ],
+    "QLYS": [
+      {
+        "title": "Online Threats, Strong Sales Send Qualys Shares Higher",
+        "source": "",
+        "date": "Dec-11-26 07:32AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/online-threats-strong-sales-send-123247054.html"
+      },
+      {
+        "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
+        "source": "",
+        "date": "Dec-10-26 07:00AM",
+        "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
+      }
+    ],
+    "FLR": [
+      {
+        "title": "Fluor stock gains after winning Azerbaijan refinery contract",
+        "source": "",
+        "date": "Dec-16-26 05:57PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/fluor-stock-gains-winning-azerbaijan-225735121.html"
+      },
+      {
+        "title": "Fluor Awarded Project Management Consulting Contract for Integrated Refinery and Petrochemical Project in Azerbaijan",
+        "source": "",
+        "date": "04:02PM",
+        "url": "/news/434399/fluor-awarded-project-management-consulting-contract-for-integrated-refinery-and-petrochemical-project-in-azerbaijan"
+      },
+      {
+        "title": "Fluor secures engineering and procurement contract for carbon capture project in Saskatchewan, Canada",
+        "source": "",
+        "date": "Dec-14-26 06:21AM",
+        "url": "https://finance.yahoo.com/energy/articles/fluor-secures-engineering-procurement-contract-112125180.html"
+      }
+    ],
     "ATEN": [
       {
         "title": "A10 Networks stock drops after $100M share offering announcement",
@@ -4197,6 +4127,26 @@
         "source": "",
         "date": "06:38AM",
         "url": "/news/431597/a10-networks-announces-pricing-of-1000-million-offering-of-common-stock"
+      }
+    ],
+    "PLTR": [
+      {
+        "title": "How Palantir went from CIA-backed startup to S&P 500 AI stock",
+        "source": "",
+        "date": "Today 02:21PM",
+        "url": "https://qz.com/how-palantir-went-from-cia-backed-startup-to-sp-500-ai-stock"
+      },
+      {
+        "title": "Citis names preferred software picks after AI summit",
+        "source": "",
+        "date": "Dec-17-26 01:15PM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/citi-names-preferred-software-picks-181530414.html"
+      },
+      {
+        "title": "Why Is UBS Bullish on SpaceX Stock After a 35% Drop?",
+        "source": "",
+        "date": "06:07AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/why-ubs-bullish-spacex-stock-110700472.html"
       }
     ],
     "BCO": [
@@ -4213,6 +4163,36 @@
         "url": "https://finance.yahoo.com/markets/stocks/articles/boeing-shares-down-777x-engine-160000923.html"
       }
     ],
+    "GEN": [
+      {
+        "title": "Norton VPN Eliminates the Need to Switch Locations with Industry-first Automatic Content Anywhere Feature",
+        "source": "",
+        "date": "Dec-10-26 09:00AM",
+        "url": "/news/432344/norton-vpn-eliminates-the-need-to-switch-locations-with-industry-first-automatic-content-anywhere-feature"
+      },
+      {
+        "title": "Gen Reveals Predictions for 2027 as AI Rewrites the Rules of Cybercrime",
+        "source": "",
+        "date": "Dec-09-26 09:00AM",
+        "url": "/news/431755/gen-reveals-predictions-for-2027-as-ai-rewrites-the-rules-of-cybercrime"
+      }
+    ],
+    "GDYN": [
+      {
+        "title": "Grid Dynamics to Host Analyst & Investor Day on March 24, 2027",
+        "source": "",
+        "date": "Dec-09-26 09:15AM",
+        "url": "/news/431803/grid-dynamics-to-host-analyst-investor-day-on-march-24-2027"
+      }
+    ],
+    "AVPT": [
+      {
+        "title": "Agentic AI Adoption: AvePoint CRO Taylor Davenport and Chief Strategy & Customer Officer Ali Rohani, Live at NYSE",
+        "source": "",
+        "date": "Dec-15-26 12:34PM",
+        "url": "/news/433832/agentic-ai-adoption-avepoint-cro-taylor-davenport-and-chief-strategy-customer-officer-ali-rohani-live-at-nyse"
+      }
+    ],
     "TENB": [
       {
         "title": "Tenable Brings AI Model Independence to Exposure Management",
@@ -4227,18 +4207,38 @@
         "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
       }
     ],
-    "GEN": [
+    "DLTR": [
       {
-        "title": "Norton VPN Eliminates the Need to Switch Locations with Industry-first Automatic Content Anywhere Feature",
+        "title": "Dollar General's Next CEO Gets a Clean Slate. Citi Says Buy.",
         "source": "",
-        "date": "Dec-10-26 09:00AM",
-        "url": "/news/432344/norton-vpn-eliminates-the-need-to-switch-locations-with-industry-first-automatic-content-anywhere-feature"
+        "date": "Dec-17-26 12:40PM",
+        "url": "https://www.barrons.com/articles/dollar-general-stock-ceo-retail-1b829a0f?mod=bar_FV"
       },
       {
-        "title": "Gen Reveals Predictions for 2027 as AI Rewrites the Rules of Cybercrime",
+        "title": "Dollar Tree on track to close 75 stores, open 400 by the end of 2026",
         "source": "",
-        "date": "Dec-09-26 09:00AM",
-        "url": "/news/431755/gen-reveals-predictions-for-2027-as-ai-rewrites-the-rules-of-cybercrime"
+        "date": "Dec-10-26 12:50PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/dollar-tree-track-close-75-175055647.html"
+      },
+      {
+        "title": "Is Costco Stock a Buy Ahead of Q1 Earnings?",
+        "source": "",
+        "date": "Dec-09-26 02:10PM",
+        "url": "/news/431935/is-costco-stock-a-buy-ahead-of-q1-earnings"
+      }
+    ],
+    "TPC": [
+      {
+        "title": "Tutor Perini, IBD's Stock Of The Day, Rebounds From Slump And Nears Breakout",
+        "source": "",
+        "date": "Dec-15-26 12:44PM",
+        "url": "https://www.investors.com/research/ibd-stock-of-the-day/tutor-perini-stock-of-the-day-ibd-ai-sp-500-buy-point?mod=IBD_FV"
+      },
+      {
+        "title": "Lunda Construction Awarded $48.5 Million Bridge and Highway Construction Package for the I-494: Airport to Highway 169 Project 2",
+        "source": "",
+        "date": "Dec-07-26 11:51AM",
+        "url": "/news/430787/lunda-construction-awarded-485-million-bridge-and-highway-construction-package-for-the-i-494-airport-to-highway-169-project-2"
       }
     ]
   },
