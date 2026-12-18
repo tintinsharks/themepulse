@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-18-1722",
-  "generatedAt": "2026-12-18T22:22:38.331Z",
+  "id": "zanger-2026-12-18-1743",
+  "generatedAt": "2026-12-18T22:43:15.247Z",
   "stamp": {
     "date": "2026-12-18",
-    "hhmm": "1722",
-    "pretty": "2026-12-18 17:22 ET",
+    "hhmm": "1743",
+    "pretty": "2026-12-18 17:43 ET",
     "hours": 17,
-    "minutes": 22,
+    "minutes": 43,
     "day": 5
   },
   "clock": {
@@ -22,9 +22,9 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-18",
-  "subject": "🎯 Best Setups: GDYN, CHKP, GTLB · 144 BO (2 NEW) · ⚠️ 8 DMG | SPY +1.5% QQQ +1.6% — 17:22 ET",
-  "breakoutCount": 144,
-  "moverCount": 162,
+  "subject": "🎯 Best Setups: GDYN, CHKP, GTLB · 143 BO · ⚠️ 8 DMG | SPY +1.5% QQQ +1.6% — 17:43 ET",
+  "breakoutCount": 143,
+  "moverCount": 161,
   "market": {
     "decision": "CAUTION",
     "score": 68,
@@ -67,27 +67,27 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 727.049,
-        "change": -0.28,
-        "changePct": -0.04
+        "price": 726.89,
+        "change": -0.44,
+        "changePct": -0.06
       },
       {
         "name": "Nasdaq 100",
-        "price": 677.4,
-        "change": -0.5,
-        "changePct": -0.07
+        "price": 677.86,
+        "change": -0.04,
+        "changePct": -0.01
       },
       {
         "name": "Russell 2000",
-        "price": 266.79,
-        "change": -0.01,
-        "changePct": 0
+        "price": 266.7,
+        "change": -0.1,
+        "changePct": -0.04
       },
       {
         "name": "Dow",
-        "price": 495.6,
-        "change": 0.09,
-        "changePct": 0.02
+        "price": 495.34,
+        "change": -0.17,
+        "changePct": -0.03
       },
       {
         "name": "Crude Oil",
@@ -103,9 +103,9 @@
       },
       {
         "name": "BTC/USD",
-        "price": 45722.64,
-        "change": 953.17,
-        "changePct": 2.12906
+        "price": 45764.47,
+        "change": 995,
+        "changePct": 2.2225
       }
     ],
     "vix": {
@@ -179,7 +179,7 @@
   },
   "delta": {
     "hasPriorState": true,
-    "newBreakoutCount": 2,
+    "newBreakoutCount": 0,
     "fadedCount": 12,
     "fadedBreakouts": [
       {
@@ -281,7 +281,7 @@
     ],
     "holdRate": {
       "holding": 120,
-      "active": 144,
+      "active": 143,
       "totalToday": 300,
       "pct": 40
     }
@@ -3993,184 +3993,24 @@
     "fourOfFiveCount": 2
   },
   "headlines": {
-    "ORKA": [
+    "APP": [
       {
-        "title": "Oruka Therapeutics Announces Closing of Upsized $920 Million Underwritten Public Offering Including Full Exercise of Underwriters' Option to Purchase Additional Shares",
+        "title": "3 AI Stocks Leading the Market Rebound (META, APP, ANET)",
         "source": "",
-        "date": "Dec-17-26 04:05PM",
-        "url": "/news/434972/oruka-therapeutics-announces-closing-of-upsized-920-million-underwritten-public-offering-including-full-exercise-of-underwriters-option-to-purchase-additional-shares"
+        "date": "Today 01:33PM",
+        "url": "/news/435320/3-ai-stocks-leading-the-market-rebound-meta-app-anet"
       },
       {
-        "title": "Oruka Therapeutics Announces Pricing of Upsized $800 Million Underwritten Public Offering",
+        "title": "AppLovin could accelerate access to big brands with $1.5 billion Criteo deal",
         "source": "",
-        "date": "Dec-15-26 10:40PM",
-        "url": "/news/433992/oruka-therapeutics-announces-pricing-of-upsized-800-million-underwritten-public-offering"
+        "date": "Dec-17-26 03:00PM",
+        "url": "https://finance.yahoo.com/media-advertising/articles/applovin-could-accelerate-access-big-200000136.html"
       },
       {
-        "title": "Oruka Therapeutics Announces Proposed $500 Million Public Offering of its Common Stock",
+        "title": "AppLovin's $1.5B Criteo deal could boost growth, Wedbush says",
         "source": "",
-        "date": "Dec-14-26 04:50PM",
-        "url": "/news/433409/oruka-therapeutics-announces-proposed-500-million-public-offering-of-its-common-stock"
-      }
-    ],
-    "TPC": [
-      {
-        "title": "Tutor Perini, IBD's Stock Of The Day, Rebounds From Slump And Nears Breakout",
-        "source": "",
-        "date": "Dec-15-26 12:44PM",
-        "url": "https://www.investors.com/research/ibd-stock-of-the-day/tutor-perini-stock-of-the-day-ibd-ai-sp-500-buy-point?mod=IBD_FV"
-      },
-      {
-        "title": "Lunda Construction Awarded $48.5 Million Bridge and Highway Construction Package for the I-494: Airport to Highway 169 Project 2",
-        "source": "",
-        "date": "Dec-07-26 11:51AM",
-        "url": "/news/430787/lunda-construction-awarded-485-million-bridge-and-highway-construction-package-for-the-i-494-airport-to-highway-169-project-2"
-      }
-    ],
-    "AVPT": [
-      {
-        "title": "Agentic AI Adoption: AvePoint CRO Taylor Davenport and Chief Strategy & Customer Officer Ali Rohani, Live at NYSE",
-        "source": "",
-        "date": "Dec-15-26 12:34PM",
-        "url": "/news/433832/agentic-ai-adoption-avepoint-cro-taylor-davenport-and-chief-strategy-customer-officer-ali-rohani-live-at-nyse"
-      }
-    ],
-    "GEN": [
-      {
-        "title": "Norton VPN Eliminates the Need to Switch Locations with Industry-first Automatic Content Anywhere Feature",
-        "source": "",
-        "date": "Dec-10-26 09:00AM",
-        "url": "/news/432344/norton-vpn-eliminates-the-need-to-switch-locations-with-industry-first-automatic-content-anywhere-feature"
-      },
-      {
-        "title": "Gen Reveals Predictions for 2027 as AI Rewrites the Rules of Cybercrime",
-        "source": "",
-        "date": "Dec-09-26 09:00AM",
-        "url": "/news/431755/gen-reveals-predictions-for-2027-as-ai-rewrites-the-rules-of-cybercrime"
-      }
-    ],
-    "BCO": [
-      {
-        "title": "Brink's Agrees to Sell NoteMachine/TestLink UK to Hyosung",
-        "source": "",
-        "date": "Today 07:00AM",
-        "url": "/news/435128/brinks-agrees-to-sell-notemachinetestlink-uk-to-hyosung"
-      },
-      {
-        "title": "Boeing shares down as 777X engine seal fix fails testing",
-        "source": "",
-        "date": "Dec-14-26 11:00AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/boeing-shares-down-777x-engine-160000923.html"
-      }
-    ],
-    "PLTR": [
-      {
-        "title": "How Palantir went from CIA-backed startup to S&P 500 AI stock",
-        "source": "",
-        "date": "Today 02:21PM",
-        "url": "https://qz.com/how-palantir-went-from-cia-backed-startup-to-sp-500-ai-stock"
-      },
-      {
-        "title": "Citis names preferred software picks after AI summit",
-        "source": "",
-        "date": "Dec-17-26 01:15PM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/citi-names-preferred-software-picks-181530414.html"
-      },
-      {
-        "title": "Why Is UBS Bullish on SpaceX Stock After a 35% Drop?",
-        "source": "",
-        "date": "06:07AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/why-ubs-bullish-spacex-stock-110700472.html"
-      }
-    ],
-    "ATEN": [
-      {
-        "title": "A10 Networks stock drops after $100M share offering announcement",
-        "source": "",
-        "date": "Dec-09-26 09:52AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/a10-networks-stock-drops-100m-145214892.html"
-      },
-      {
-        "title": "A10 Networks Announces Pricing of $100.0 Million Offering of Common Stock",
-        "source": "",
-        "date": "06:38AM",
-        "url": "/news/431597/a10-networks-announces-pricing-of-1000-million-offering-of-common-stock"
-      }
-    ],
-    "CSCO": [
-      {
-        "title": "Dow up 700 points on gains for shares of Cisco, 3M",
-        "source": "",
-        "date": "Today 12:48PM",
-        "url": "https://www.marketwatch.com/data-news/dow-up-700-points-on-gains-for-shares-of-cisco-3m-532d7aa5-f8d17da1268b?mod=mw_FV"
-      },
-      {
-        "title": "Dow up nearly 850 points on gains for shares of Cisco, IBM",
-        "source": "",
-        "date": "11:47AM",
-        "url": "https://www.marketwatch.com/data-news/dow-up-nearly-850-points-on-gains-for-shares-of-cisco-ibm-61bfb40c-caef929326b9?mod=mw_FV"
-      },
-      {
-        "title": "IBM, Cisco share gains lead Dow's nearly 550-point rally",
-        "source": "",
-        "date": "10:46AM",
-        "url": "https://www.marketwatch.com/data-news/ibm-cisco-share-gains-lead-dow-s-nearly-550-point-rally-758b2d7f-1922db1d5261?mod=mw_FV"
-      }
-    ],
-    "NAVN": [
-      {
-        "title": "Navan earnings analysis: questions answered and next catalysts",
-        "source": "",
-        "date": "Dec-09-26 03:26PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/navan-earnings-analysis-questions-answered-202653788.html"
-      },
-      {
-        "title": "Navan's strong 2028 outlook can lift shares further, Jefferies says",
-        "source": "",
-        "date": "02:45PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/navans-strong-2028-outlook-lift-194500077.html"
-      },
-      {
-        "title": "Navan Isn't Getting Squeezed by AI. In Fact, Margins at the Travel Platform Rose Because of AI.",
-        "source": "",
-        "date": "01:30PM",
-        "url": "https://www.barrons.com/articles/navan-earnings-stock-price-ai-5b7de635?mod=bar_FV"
-      }
-    ],
-    "TENB": [
-      {
-        "title": "Tenable Brings AI Model Independence to Exposure Management",
-        "source": "",
-        "date": "Dec-17-26 09:00AM",
-        "url": "/news/434774/tenable-brings-ai-model-independence-to-exposure-management"
-      },
-      {
-        "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
-        "source": "",
-        "date": "Dec-10-26 07:00AM",
-        "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
-      }
-    ],
-    "QLYS": [
-      {
-        "title": "Online Threats, Strong Sales Send Qualys Shares Higher",
-        "source": "",
-        "date": "Dec-11-26 07:32AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/online-threats-strong-sales-send-123247054.html"
-      },
-      {
-        "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
-        "source": "",
-        "date": "Dec-10-26 07:00AM",
-        "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
-      }
-    ],
-    "GDYN": [
-      {
-        "title": "Grid Dynamics to Host Analyst & Investor Day on March 24, 2027",
-        "source": "",
-        "date": "Dec-09-26 09:15AM",
-        "url": "/news/431803/grid-dynamics-to-host-analyst-investor-day-on-march-24-2027"
+        "date": "Dec-16-26 02:29PM",
+        "url": "https://finance.yahoo.com/media-advertising/articles/applovins-1-5b-criteo-deal-192900621.html"
       }
     ],
     "DLTR": [
@@ -4207,6 +4047,118 @@
         "url": "https://finance.yahoo.com/markets/stocks/articles/lands-end-growth-initiatives-gain-143405123.html"
       }
     ],
+    "ATEN": [
+      {
+        "title": "A10 Networks stock drops after $100M share offering announcement",
+        "source": "",
+        "date": "Dec-09-26 09:52AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/a10-networks-stock-drops-100m-145214892.html"
+      },
+      {
+        "title": "A10 Networks Announces Pricing of $100.0 Million Offering of Common Stock",
+        "source": "",
+        "date": "06:38AM",
+        "url": "/news/431597/a10-networks-announces-pricing-of-1000-million-offering-of-common-stock"
+      }
+    ],
+    "GDYN": [
+      {
+        "title": "Grid Dynamics to Host Analyst & Investor Day on March 24, 2027",
+        "source": "",
+        "date": "Dec-09-26 09:15AM",
+        "url": "/news/431803/grid-dynamics-to-host-analyst-investor-day-on-march-24-2027"
+      }
+    ],
+    "AVPT": [
+      {
+        "title": "Agentic AI Adoption: AvePoint CRO Taylor Davenport and Chief Strategy & Customer Officer Ali Rohani, Live at NYSE",
+        "source": "",
+        "date": "Dec-15-26 12:34PM",
+        "url": "/news/433832/agentic-ai-adoption-avepoint-cro-taylor-davenport-and-chief-strategy-customer-officer-ali-rohani-live-at-nyse"
+      }
+    ],
+    "TENB": [
+      {
+        "title": "Tenable Brings AI Model Independence to Exposure Management",
+        "source": "",
+        "date": "Dec-17-26 09:00AM",
+        "url": "/news/434774/tenable-brings-ai-model-independence-to-exposure-management"
+      },
+      {
+        "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
+        "source": "",
+        "date": "Dec-10-26 07:00AM",
+        "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
+      }
+    ],
+    "INSW": [
+      {
+        "title": "Buy the Dip in These Shipping Stocks Following Their Massive Dividends: ECO, INSW",
+        "source": "",
+        "date": "Dec-14-26 04:30PM",
+        "url": "/news/433439/buy-the-dip-in-these-shipping-stocks-following-their-massive-dividends-eco-insw"
+      },
+      {
+        "title": "Five Oil Stocks to Watch as the 2027 Glut Forecasts Pile Up",
+        "source": "",
+        "date": "Dec-10-26 06:00PM",
+        "url": "https://finance.yahoo.com/energy/articles/five-oil-stocks-watch-2027-230000872.html"
+      }
+    ],
+    "CSCO": [
+      {
+        "title": "Dow up 700 points on gains for shares of Cisco, 3M",
+        "source": "",
+        "date": "Today 12:48PM",
+        "url": "https://www.marketwatch.com/data-news/dow-up-700-points-on-gains-for-shares-of-cisco-3m-532d7aa5-f8d17da1268b?mod=mw_FV"
+      },
+      {
+        "title": "Dow up nearly 850 points on gains for shares of Cisco, IBM",
+        "source": "",
+        "date": "11:47AM",
+        "url": "https://www.marketwatch.com/data-news/dow-up-nearly-850-points-on-gains-for-shares-of-cisco-ibm-61bfb40c-caef929326b9?mod=mw_FV"
+      },
+      {
+        "title": "IBM, Cisco share gains lead Dow's nearly 550-point rally",
+        "source": "",
+        "date": "10:46AM",
+        "url": "https://www.marketwatch.com/data-news/ibm-cisco-share-gains-lead-dow-s-nearly-550-point-rally-758b2d7f-1922db1d5261?mod=mw_FV"
+      }
+    ],
+    "PLTR": [
+      {
+        "title": "How Palantir went from CIA-backed startup to S&P 500 AI stock",
+        "source": "",
+        "date": "Today 02:21PM",
+        "url": "https://qz.com/how-palantir-went-from-cia-backed-startup-to-sp-500-ai-stock"
+      },
+      {
+        "title": "Citis names preferred software picks after AI summit",
+        "source": "",
+        "date": "Dec-17-26 01:15PM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/citi-names-preferred-software-picks-181530414.html"
+      },
+      {
+        "title": "Why Is UBS Bullish on SpaceX Stock After a 35% Drop?",
+        "source": "",
+        "date": "06:07AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/why-ubs-bullish-spacex-stock-110700472.html"
+      }
+    ],
+    "BCO": [
+      {
+        "title": "Brink's Agrees to Sell NoteMachine/TestLink UK to Hyosung",
+        "source": "",
+        "date": "Today 07:00AM",
+        "url": "/news/435128/brinks-agrees-to-sell-notemachinetestlink-uk-to-hyosung"
+      },
+      {
+        "title": "Boeing shares down as 777X engine seal fix fails testing",
+        "source": "",
+        "date": "Dec-14-26 11:00AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/boeing-shares-down-777x-engine-160000923.html"
+      }
+    ],
     "RPD": [
       {
         "title": "Rapid7 Collaborates With NVIDIA to Bring AI Security Testing Capability to Metasploit",
@@ -4225,6 +4177,48 @@
         "source": "",
         "date": "Dec-10-26 09:00AM",
         "url": "/news/432356/rapid7-predicts-ai-accountability-and-exposure-intelligence-will-shape-cybersecurity-in-2027"
+      }
+    ],
+    "GEN": [
+      {
+        "title": "Norton VPN Eliminates the Need to Switch Locations with Industry-first Automatic Content Anywhere Feature",
+        "source": "",
+        "date": "Dec-10-26 09:00AM",
+        "url": "/news/432344/norton-vpn-eliminates-the-need-to-switch-locations-with-industry-first-automatic-content-anywhere-feature"
+      },
+      {
+        "title": "Gen Reveals Predictions for 2027 as AI Rewrites the Rules of Cybercrime",
+        "source": "",
+        "date": "Dec-09-26 09:00AM",
+        "url": "/news/431755/gen-reveals-predictions-for-2027-as-ai-rewrites-the-rules-of-cybercrime"
+      }
+    ],
+    "QLYS": [
+      {
+        "title": "Online Threats, Strong Sales Send Qualys Shares Higher",
+        "source": "",
+        "date": "Dec-11-26 07:32AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/online-threats-strong-sales-send-123247054.html"
+      },
+      {
+        "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
+        "source": "",
+        "date": "Dec-10-26 07:00AM",
+        "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
+      }
+    ],
+    "TPC": [
+      {
+        "title": "Tutor Perini, IBD's Stock Of The Day, Rebounds From Slump And Nears Breakout",
+        "source": "",
+        "date": "Dec-15-26 12:44PM",
+        "url": "https://www.investors.com/research/ibd-stock-of-the-day/tutor-perini-stock-of-the-day-ibd-ai-sp-500-buy-point?mod=IBD_FV"
+      },
+      {
+        "title": "Lunda Construction Awarded $48.5 Million Bridge and Highway Construction Package for the I-494: Airport to Highway 169 Project 2",
+        "source": "",
+        "date": "Dec-07-26 11:51AM",
+        "url": "/news/430787/lunda-construction-awarded-485-million-bridge-and-highway-construction-package-for-the-i-494-airport-to-highway-169-project-2"
       }
     ],
     "FLR": [
@@ -4468,139 +4462,6 @@
     }
   ],
   "zangerMovers": [
-    {
-      "ticker": "NAVN",
-      "company": "Navan, Inc.",
-      "theme": "Software",
-      "themeId": "software",
-      "layer": "Application Software",
-      "layerStatus": "lag",
-      "layerRank": 51,
-      "layerFlags": [],
-      "tier": "lead",
-      "price": 34.04,
-      "chg": 7.41559,
-      "volume": 5883294,
-      "is9M": false,
-      "dollarMove": 2.35,
-      "fromOpen": 7.660193560630013,
-      "zvr": 1.01,
-      "cr": 100,
-      "rs": 97,
-      "eps": 12,
-      "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
-      "epsAccel": false,
-      "earningsDays": -10,
-      "earningsDisplay": "~12/9/2026",
-      "adr": 5.6,
-      "off52": -2.5,
-      "sma20Pct": 14.5,
-      "ext20Adr": 2.6,
-      "isFresh": false,
-      "emaStack": true,
-      "ppCount": 2,
-      "avgDollarVol": 100259488,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 52.7,
-      "alphaPts": 4,
-      "guiraoResistance": 34.93,
-      "pivotGapPct": -2.55,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": true,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 37.22,
-      "lastRevenueSurprisePct": 7.5,
-      "positiveSurpriseStreak": 5,
-      "instNetChangePct": null,
-      "udv20": 1.85,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": true,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "ORKA",
-      "company": "Oruka Therapeutics, Inc.",
-      "theme": "Healthcare",
-      "themeId": "health",
-      "layer": "Biotech",
-      "layerStatus": "lag",
-      "layerRank": 86,
-      "layerFlags": [
-        [
-          "exiting",
-          "6 leaders cracked this week (were RS 90+, now below the 50-day or under RS 80): ABCL, ABSI, IOVA, PRAX, RPRX, SLS"
-        ]
-      ],
-      "tier": "lead",
-      "price": 119.61,
-      "chg": 2.66072,
-      "volume": 2899988,
-      "is9M": false,
-      "dollarMove": 3.1,
-      "fromOpen": 3.17432933666868,
-      "zvr": 1.22,
-      "cr": 61,
-      "rs": 98,
-      "eps": 12,
-      "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
-      "epsAccel": false,
-      "earningsDays": 49,
-      "earningsDisplay": "~2/6/2027",
-      "adr": 6.5,
-      "off52": -3.9,
-      "sma20Pct": 14.2,
-      "ext20Adr": 2.19,
-      "isFresh": false,
-      "emaStack": true,
-      "ppCount": 4,
-      "avgDollarVol": 152458296,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB$"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 49.5,
-      "alphaPts": 3,
-      "guiraoResistance": 124.44,
-      "pivotGapPct": -3.88,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": false,
-      "peadDoubleBeat": false,
-      "lastEpsSurprisePct": -5.07,
-      "lastRevenueSurprisePct": null,
-      "positiveSurpriseStreak": 0,
-      "instNetChangePct": 11.286,
-      "udv20": 1.52,
-      "insiderClusterBuy": false,
-      "shortFloat": 11.83,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": true,
-      "isNew": true,
-      "isNewMover": true
-    },
     {
       "ticker": "PLTR",
       "company": "Palantir Technologies Inc.",
@@ -6160,6 +6021,138 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "GRND",
+      "company": "Grindr Inc.",
+      "theme": "Software",
+      "themeId": "software",
+      "layer": "Application Software",
+      "layerStatus": "lag",
+      "layerRank": 51,
+      "layerFlags": [],
+      "tier": "lead",
+      "price": 18.46,
+      "chg": 7.20093,
+      "volume": 3357115,
+      "is9M": false,
+      "dollarMove": 1.24,
+      "fromOpen": 6.520484708597829,
+      "zvr": 1.81,
+      "cr": 85,
+      "rs": 92,
+      "eps": 26,
+      "epsTip": "EPS Rating 26 — last qtr +25% · prior qtr +7% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
+      "epsAccel": false,
+      "earningsDays": 46,
+      "earningsDisplay": "~2/3/2027",
+      "adr": 5,
+      "off52": -1.2,
+      "sma20Pct": 18.4,
+      "ext20Adr": 3.72,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 0,
+      "avgDollarVol": 35643116,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 58.7,
+      "alphaPts": -2,
+      "guiraoResistance": 18.67,
+      "pivotGapPct": -1.12,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": true,
+      "peadDoubleBeat": false,
+      "lastEpsSurprisePct": -121.82,
+      "lastRevenueSurprisePct": 3.47,
+      "positiveSurpriseStreak": 0,
+      "instNetChangePct": null,
+      "udv20": 2.12,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "LIFE",
+      "company": "Ethos Technologies Inc.",
+      "theme": "Financials",
+      "themeId": "financials",
+      "layer": "Insurance",
+      "layerStatus": "brk",
+      "layerRank": 40,
+      "layerFlags": [],
+      "tier": "lead",
+      "price": 45.06,
+      "chg": 6.80256,
+      "volume": 3689180,
+      "is9M": false,
+      "dollarMove": 2.87,
+      "fromOpen": 8.906344410876144,
+      "zvr": 1.53,
+      "cr": 79,
+      "rs": 98,
+      "eps": null,
+      "epsTip": "",
+      "epsAccel": false,
+      "earningsDays": 44,
+      "earningsDisplay": "~2/1/2027",
+      "adr": 7.3,
+      "off52": -9.8,
+      "sma20Pct": 23.3,
+      "ext20Adr": 3.18,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 1,
+      "avgDollarVol": 78555938,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 58.3,
+      "alphaPts": 4,
+      "guiraoResistance": 45.95,
+      "pivotGapPct": -1.94,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": true,
+      "peadDoubleBeat": true,
+      "lastEpsSurprisePct": 503.82,
+      "lastRevenueSurprisePct": 39.14,
+      "positiveSurpriseStreak": 2,
+      "instNetChangePct": null,
+      "udv20": 3.26,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": true,
       "isNew": false,
       "isNewMover": false
     }
