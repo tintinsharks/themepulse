@@ -1,0 +1,711 @@
+{
+  "id": "brief-2026-12-18-intraday-0911",
+  "date": "2026-12-18",
+  "session": "intraday",
+  "label": "Intraday Brief — Fri Dec 18, 2026 9:11 AM PT (Hour 3 Midday)",
+  "headline": "SPY (+1.51%) & QQQ (+1.28%) climb for 3rd straight hour (80% BO hold) as BB (+15%, Thr +15.8), ATEN (+9.6%), ANET (+3.5%, CR 100%) & SEZL (+5.1%) accelerate under RED LIGHT (59/100)",
+  "regime": {
+    "gate": "RED LIGHT",
+    "score": 59,
+    "posture": "NO · 59/100 · MINIMAL (LEADER DAMAGE 8 · O'NEIL WARNING; WAIT FOR 12:30 PM PT POWER HOUR)",
+    "uptrends": "0/6",
+    "ftdStatus": "Dual FTD holding: SPY 12/17 + QQQ 12/16; Today BO Hold Rate 80% (40/50), 5D 92%",
+    "indexes": [
+      {
+        "symbol": "SPY",
+        "price": 727.51,
+        "chgPct": 1.51,
+        "cr": 95
+      },
+      {
+        "symbol": "QQQ",
+        "price": 675.8,
+        "chgPct": 1.28,
+        "cr": 93
+      },
+      {
+        "symbol": "IWM",
+        "price": 267.94,
+        "chgPct": 1.17,
+        "cr": 95
+      }
+    ]
+  },
+  "macroTape": [
+    {
+      "name": "VIX",
+      "value": "17.97",
+      "chg": "-11.83%",
+      "note": "Broke below 18 on steady midday bid"
+    },
+    {
+      "name": "US 10Y Yield",
+      "value": "4.98%",
+      "chg": "+0.30%",
+      "note": "Holding just below 5.00%"
+    },
+    {
+      "name": "WTI Crude",
+      "value": "$80.92",
+      "chg": "+0.01%",
+      "note": "Flat"
+    },
+    {
+      "name": "DXY",
+      "value": "30.41",
+      "chg": "+0.25%",
+      "note": "Steady"
+    }
+  ],
+  "breakouts": [
+    {
+      "ticker": "BB",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": null,
+      "chgPct": 15,
+      "zvr": 6.2,
+      "thrust": 15.8,
+      "cr": 93,
+      "rs": 99,
+      "layer": "Infrastructure Software",
+      "note": "Accelerating (+12% to +15%, -1.1% 52WH) on Q3 beat & raised FY guide"
+    },
+    {
+      "ticker": "KMX",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 8.8,
+      "zvr": 2.6,
+      "thrust": 5.1,
+      "cr": 91,
+      "rs": 91,
+      "layer": "Autos + Dealers",
+      "note": "Building (+7.9% to +8.8%, CR 91%)"
+    },
+    {
+      "ticker": "RDWR",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": null,
+      "chgPct": 9.1,
+      "zvr": 3.1,
+      "thrust": 4.9,
+      "cr": 82,
+      "rs": 98,
+      "layer": "Cloud + Network Sec",
+      "note": "Holding tight after 52WH breakout & BofA cyber coverage"
+    },
+    {
+      "ticker": "ATEN",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": null,
+      "chgPct": 9.6,
+      "zvr": 3,
+      "thrust": 4.8,
+      "cr": 93,
+      "rs": 98,
+      "layer": "Infrastructure Software",
+      "note": "Accelerating (+7.9% to +9.6%, CR 74% to 93%)"
+    },
+    {
+      "ticker": "NSIT",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": null,
+      "chgPct": 4.7,
+      "zvr": 4.4,
+      "thrust": 3.6,
+      "cr": 93,
+      "rs": 95,
+      "layer": "Distribution",
+      "note": "3-hr steady build (+3.2% -> +4.2% -> +4.7%, EPS 86)"
+    },
+    {
+      "ticker": "ENR",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 4.4,
+      "zvr": 2.6,
+      "thrust": 3,
+      "cr": 93,
+      "rs": 87,
+      "layer": "Electrical + Fire/Safety",
+      "note": "Holding 93% CR; weak layer"
+    },
+    {
+      "ticker": "GRND",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": null,
+      "chgPct": 6.9,
+      "zvr": 2,
+      "thrust": 2.9,
+      "cr": 91,
+      "rs": 93,
+      "layer": "Application Software",
+      "note": "Fresh Hr 3 quad-tag BO at 91% CR"
+    },
+    {
+      "ticker": "LOAR",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 4.2,
+      "zvr": 2.8,
+      "thrust": 2.9,
+      "cr": 92,
+      "rs": 83,
+      "layer": "Aerospace Aftermarket",
+      "note": "Fresh Hr 3 defense/aero BO on 2.8x ZVR"
+    },
+    {
+      "ticker": "COKE",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 5.1,
+      "zvr": 2,
+      "thrust": 2.8,
+      "cr": 96,
+      "rs": 86,
+      "layer": "Food + Beverages",
+      "note": "Fresh defensive BO (96% CR)"
+    },
+    {
+      "ticker": "FFIV",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": null,
+      "chgPct": 6.4,
+      "zvr": 2.4,
+      "thrust": 2.8,
+      "cr": 77,
+      "rs": 96,
+      "layer": "Infrastructure Software",
+      "note": "Holding tight (+7.0% to +6.4%)"
+    },
+    {
+      "ticker": "QLYS",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": null,
+      "chgPct": 7.6,
+      "zvr": 2.5,
+      "thrust": 2.8,
+      "cr": 82,
+      "rs": 97,
+      "layer": "Threat Operations",
+      "note": "Holding rock-solid across all 3 hours"
+    },
+    {
+      "ticker": "TENB",
+      "types": [
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "price": null,
+      "chgPct": 9.2,
+      "zvr": 1.9,
+      "thrust": 2.8,
+      "cr": 80,
+      "rs": 97,
+      "layer": "Threat Operations",
+      "note": "Sustained cyber leader (A+ 100)"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "RPD",
+      "price": null,
+      "chgPct": 9.19,
+      "zvr": 1.79,
+      "cr": 96,
+      "rs": 97,
+      "alerts": [
+        "CLIMAX TOP"
+      ],
+      "note": "Renewed climax surge (-0.3% 52WH); harvest partial profits"
+    },
+    {
+      "list": "PORT",
+      "ticker": "SEZL",
+      "price": null,
+      "chgPct": 5.08,
+      "zvr": 1.37,
+      "cr": 95,
+      "rs": 92,
+      "alerts": [
+        "BUILDING"
+      ],
+      "note": "#1 Strongest Stock accelerating every hour"
+    },
+    {
+      "list": "PORT",
+      "ticker": "GEN",
+      "price": null,
+      "chgPct": 4.18,
+      "zvr": 1.65,
+      "cr": 92,
+      "rs": 84,
+      "alerts": [
+        "VOL OK"
+      ],
+      "note": "Only confirmed Focus name (1/9); hold"
+    },
+    {
+      "list": "PORT",
+      "ticker": "MGNI",
+      "price": null,
+      "chgPct": 1.15,
+      "zvr": 1.26,
+      "cr": 82,
+      "rs": 96,
+      "alerts": [
+        "2Q DECEL"
+      ],
+      "note": "Reclaimed highs (-0.5% 52WH) after Hr 2 dip"
+    },
+    {
+      "list": "PORT",
+      "ticker": "SG",
+      "price": null,
+      "chgPct": -0.85,
+      "zvr": 1.17,
+      "cr": 8,
+      "rs": 94,
+      "alerts": [
+        "CR 8% +2",
+        "STOP ALERT"
+      ],
+      "note": "Back on stop alert at 8% CR"
+    },
+    {
+      "list": "PORT",
+      "ticker": "INTA",
+      "price": null,
+      "chgPct": -0.83,
+      "zvr": 0.95,
+      "cr": 12,
+      "rs": 84,
+      "alerts": [
+        "SQUATTING"
+      ],
+      "note": "Faded from +2.28% to red (CR 12%)"
+    },
+    {
+      "list": "PORT",
+      "ticker": "BOX",
+      "price": null,
+      "chgPct": 1.18,
+      "zvr": 1.54,
+      "cr": 40,
+      "rs": 94,
+      "alerts": [
+        "CR 40%"
+      ],
+      "note": "Midday fade from +2.50% / CR 96%"
+    },
+    {
+      "list": "PORT",
+      "ticker": "PRCH",
+      "price": null,
+      "chgPct": 3.02,
+      "zvr": 1.29,
+      "cr": 80,
+      "rs": 97,
+      "alerts": [
+        "LATE 4B+",
+        "WAIT VOL"
+      ],
+      "note": "Holding constructive gains"
+    },
+    {
+      "list": "PORT",
+      "ticker": "FLYW",
+      "price": null,
+      "chgPct": 2.17,
+      "zvr": 2.58,
+      "cr": 73,
+      "rs": 90,
+      "alerts": [
+        "VOL DRY"
+      ],
+      "note": "Holding reversal on 2.58x ZVR"
+    },
+    {
+      "list": "FLG",
+      "ticker": "OKTA",
+      "price": null,
+      "chgPct": 5.45,
+      "zvr": 1.29,
+      "cr": 62,
+      "rs": 96,
+      "alerts": [
+        "CHASE +2",
+        "LATE 4B+"
+      ],
+      "note": "Cooling off morning highs"
+    },
+    {
+      "list": "FLG",
+      "ticker": "APPN",
+      "price": null,
+      "chgPct": 0.7,
+      "zvr": 2.33,
+      "cr": 67,
+      "rs": 97,
+      "alerts": [
+        "CR 67%",
+        "LATE 4B+"
+      ],
+      "note": "Faded from +2.37%"
+    },
+    {
+      "list": "FLG",
+      "ticker": "AMPL",
+      "price": null,
+      "chgPct": -1,
+      "zvr": 1.3,
+      "cr": 11,
+      "rs": 98,
+      "alerts": [
+        "CR 11% +1",
+        "2Q DECEL"
+      ],
+      "note": "Broke down to -1.00% (CR 11%)"
+    }
+  ],
+  "layerUpdates": {
+    "summary": "14 Leading vs 7 Breaking Down (4 Emerging, 17 Weakening, 104 Lagging) — Staffing + HR slipped back into Breaking Down and E-Commerce exited Emerging; Cyber holds #1-#3 leadership (+5.5% to +6.8%) while Memory + Storage stays Weakening (Rank 87, -4.2%).",
+    "rows": [
+      {
+        "layer": "Platform + Endpoint",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 100,
+        "delta1w": 0,
+        "todayPct": 5.7,
+        "thrust": 8.7,
+        "leaders": [
+          "LAES",
+          "PANW",
+          "S"
+        ],
+        "note": "9/10 green"
+      },
+      {
+        "layer": "Cloud + Network Sec",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": 1,
+        "todayPct": 5.5,
+        "thrust": 6.5,
+        "leaders": [
+          "RDWR",
+          "NET",
+          "ZS"
+        ],
+        "note": "6/6 green"
+      },
+      {
+        "layer": "Threat Operations",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": 0,
+        "todayPct": 6.8,
+        "thrust": 7.8,
+        "leaders": [
+          "RPD",
+          "TENB",
+          "OSPN"
+        ],
+        "note": "6/6 green, top daily %"
+      },
+      {
+        "layer": "Autonomous + AI Defense",
+        "theme": "Defense",
+        "status": "Leading",
+        "rank": 97,
+        "delta1w": 3,
+        "todayPct": 4.9,
+        "thrust": 8.4,
+        "leaders": [
+          "PLTR",
+          "BAH",
+          "CACI"
+        ],
+        "note": "6/6 green, expanded +3.5% -> +4.5% -> +4.9%"
+      },
+      {
+        "layer": "Memory + Storage",
+        "theme": "AI Infra",
+        "status": "Weakening",
+        "rank": 87,
+        "delta1w": 26,
+        "todayPct": -4.2,
+        "thrust": -7.9,
+        "leaders": [
+          "MU",
+          "SNDK",
+          "WDC"
+        ],
+        "note": "Still Weakening despite slight bounce"
+      },
+      {
+        "layer": "Staffing + HR",
+        "theme": "Industrials",
+        "status": "Breaking Down",
+        "rank": 57,
+        "delta1w": -17,
+        "todayPct": 2.3,
+        "thrust": 1.8,
+        "leaders": [],
+        "note": "Slipped back into Breaking Down"
+      }
+    ]
+  },
+  "intradayMovers": {
+    "carryover": [
+      {
+        "ticker": "BB",
+        "progression": "7:24 +12.0% (8.6x) -> 8:23 +12.0% (6.8x) -> 9:11 +15.0% (6.2x)",
+        "chgPct": 15,
+        "zvr": 6.2,
+        "cr": 93,
+        "rs": 99,
+        "eps": 91,
+        "status": "Building / Accumulating"
+      },
+      {
+        "ticker": "ATEN",
+        "progression": "8:23 +7.9% (3.1x) -> 9:11 +9.6% (3.0x)",
+        "chgPct": 9.6,
+        "zvr": 3,
+        "cr": 93,
+        "rs": 98,
+        "eps": 37,
+        "status": "Building / Accumulating"
+      },
+      {
+        "ticker": "NSIT",
+        "progression": "7:24 +3.2% (5.1x) -> 8:23 +4.2% (4.6x) -> 9:11 +4.7% (4.4x)",
+        "chgPct": 4.7,
+        "zvr": 4.4,
+        "cr": 93,
+        "rs": 95,
+        "eps": 86,
+        "status": "Building / Accumulating"
+      },
+      {
+        "ticker": "KMX",
+        "progression": "8:23 +7.9% (2.9x) -> 9:11 +8.8% (2.6x)",
+        "chgPct": 8.8,
+        "zvr": 2.6,
+        "cr": 91,
+        "rs": 91,
+        "eps": 27,
+        "status": "Building / Accumulating"
+      },
+      {
+        "ticker": "CCL",
+        "progression": "7:24 +6.5% (5.3x) -> 8:23 +6.8% (4.6x) -> 9:11 +6.9% (4.1x)",
+        "chgPct": 6.9,
+        "zvr": 4.1,
+        "cr": 78,
+        "rs": 83,
+        "eps": 85,
+        "status": "Building / Accumulating"
+      },
+      {
+        "ticker": "RDWR",
+        "progression": "8:23 +10.2% (3.4x) -> 9:11 +9.1% (3.1x)",
+        "chgPct": 9.1,
+        "zvr": 3.1,
+        "cr": 82,
+        "rs": 98,
+        "eps": 56,
+        "status": "Holding Tight"
+      },
+      {
+        "ticker": "QNT",
+        "progression": "7:24 +12.4% -> 8:23 +10.9% -> 9:11 +11.7% (1.6x)",
+        "chgPct": 11.7,
+        "zvr": 1.6,
+        "cr": 84,
+        "rs": 99,
+        "eps": 16,
+        "status": "Holding Tight"
+      },
+      {
+        "ticker": "MU",
+        "progression": "7:24 -9.7% -> 8:23 -8.9% -> 9:11 -8.0% (1.5x)",
+        "chgPct": -8,
+        "zvr": 1.5,
+        "cr": 68,
+        "rs": 93,
+        "eps": 98,
+        "status": "Fading / Reversing"
+      }
+    ],
+    "freshThisHour": [
+      {
+        "ticker": "GRND",
+        "chgPct": 6.9,
+        "zvr": 2,
+        "cr": 91,
+        "rs": 93,
+        "layer": "Application Software",
+        "status": "Building / Accumulating"
+      },
+      {
+        "ticker": "LOAR",
+        "chgPct": 4.2,
+        "zvr": 2.8,
+        "cr": 92,
+        "rs": 83,
+        "layer": "Aerospace Aftermarket",
+        "status": "Building / Accumulating"
+      },
+      {
+        "ticker": "COKE",
+        "chgPct": 5.1,
+        "zvr": 2,
+        "cr": 96,
+        "rs": 86,
+        "layer": "Food + Beverages",
+        "status": "Building / Accumulating"
+      }
+    ],
+    "fadedOrDropped": [
+      {
+        "ticker": "INTA",
+        "note": "Faded +2.28% -> +0.19% -> -0.83% (CR 12%)"
+      },
+      {
+        "ticker": "AMPL",
+        "note": "Faded +1.72% -> -0.29% -> -1.00% (CR 11%)"
+      },
+      {
+        "ticker": "BOX",
+        "note": "Cooled +2.50% (CR 96%) -> +1.18% (CR 40%)"
+      }
+    ]
+  },
+  "leadingPulse": [
+    {
+      "ticker": "ANET",
+      "chgPct": 3.5,
+      "zvr": 1.8,
+      "cr": 100,
+      "rs": 93,
+      "eps": 73,
+      "signal": "BUILDING BREAKOUT",
+      "note": "Accelerated +2.0% -> +3.5% at 100% CR"
+    },
+    {
+      "ticker": "PLTR",
+      "chgPct": 5,
+      "zvr": 2.4,
+      "cr": 86,
+      "rs": 93,
+      "eps": 99,
+      "signal": "HOLDING BREAKOUT",
+      "note": "VOL OK above $195.95 pivot"
+    },
+    {
+      "ticker": "IOT",
+      "chgPct": 5.8,
+      "zvr": null,
+      "cr": null,
+      "rs": 84,
+      "eps": 90,
+      "signal": "BUILDING",
+      "note": "Expanded +3.6% -> +5.8%"
+    },
+    {
+      "ticker": "QLYS",
+      "chgPct": 7.5,
+      "zvr": 2.5,
+      "cr": 80,
+      "rs": 97,
+      "eps": 60,
+      "signal": "HOLDING BREAKOUT",
+      "note": "Sustained across all 3 hours"
+    },
+    {
+      "ticker": "TENB",
+      "chgPct": 8.9,
+      "zvr": 1.9,
+      "cr": 76,
+      "rs": 97,
+      "eps": 73,
+      "signal": "HOLDING BREAKOUT",
+      "note": "A+ 100 cyber leader"
+    },
+    {
+      "ticker": "PANW",
+      "chgPct": 5.3,
+      "zvr": 1.7,
+      "cr": 46,
+      "rs": 98,
+      "eps": 18,
+      "signal": "COOLING CR",
+      "note": "CR fell 100% -> 76% -> 46%; watch afternoon reclaim"
+    },
+    {
+      "ticker": "RBRK",
+      "chgPct": 4.9,
+      "zvr": 1.8,
+      "cr": 37,
+      "rs": 95,
+      "eps": 6,
+      "signal": "COOLING CR",
+      "note": "CR faded to 37%"
+    }
+  ]
+}
