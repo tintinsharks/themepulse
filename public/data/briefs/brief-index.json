@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-18-intraday-1208.json",
+  "latest": "brief-2026-12-18-intraday-1317.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-18-intraday-1317",
+      "date": "2026-12-18",
+      "session": "intraday",
+      "label": "Intraday Brief — 1:17 PM PT (Hour 7 — Closing Bell)",
+      "file": "brief-2026-12-18-intraday-1317.json",
+      "regime": "Market Update"
+    },
     {
       "id": "brief-2026-12-18-intraday-1208",
       "date": "2026-12-18",
@@ -712,14 +720,6 @@
       "label": "Postmarket Brief — Wed, Dec 2, 2026 (3:12 PM PT / 6:12 PM ET)",
       "file": "brief-2026-12-02-pm.json",
       "regime": "Confirmed Uptrend (75%–90% Target Equity Exposure — IWM Leads at +0.53% with 74% CR, SPY & QQQ Hold Above 200d SMAs, VIX Hits Multi-Week Low 18.19; 22 Leading vs. 8 Breaking Down Layers)"
-    },
-    {
-      "id": "brief-2026-12-02-am",
-      "date": "2026-12-02",
-      "session": "am",
-      "label": "Premarket Brief — Wed, Dec 2, 2026 (6:29 AM PT / 9:29 AM ET)",
-      "file": "brief-2026-12-02-am.json",
-      "regime": "Confirmed Uptrend (75%–90% Target Equity Exposure — SPY & QQQ Hold Above 200d SMAs; 19 Leading vs. 9 Breaking Down Layers; Buy Pivot Retests, Do Not Chase Extended Hardware)"
     }
   ]
 }
