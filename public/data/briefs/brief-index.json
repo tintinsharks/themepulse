@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-17-pm.json",
+  "latest": "brief-2026-12-18-am.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-18-am",
+      "date": "2026-12-18",
+      "session": "am",
+      "label": "Premarket Brief — Fri Dec 18, 2026",
+      "file": "brief-2026-12-18-am.json",
+      "regime": "NO · 51-53/100 · MINIMAL (READ-ONLY UNTIL 12:30 PM PT POWER HOUR; 20-40% PILOT CAP)"
+    },
     {
       "id": "brief-2026-12-17-pm",
       "date": "2026-12-17",
@@ -712,14 +720,6 @@
       "label": "Tue Dec 1 — 9:22 AM PT Intraday (Hour 3 Midday)",
       "file": "brief-2026-12-01-intraday-0922.json",
       "regime": "55%–70% Selective Exposure (Day-7 FTD Uptrend; SPY & QQQ Above 200d SMAs; IWM +0.88%; VIX Sub-20 at 19.82 [Low 19.45])"
-    },
-    {
-      "id": "brief-2026-12-01-intraday-0800",
-      "date": "2026-12-01",
-      "session": "intraday",
-      "label": "Tue Dec 1 — 8:00 AM PT Intraday (Hour 2)",
-      "file": "brief-2026-12-01-intraday-0800.json",
-      "regime": "55%–70% Selective Exposure (Day-7 FTD Uptrend; SPY & QQQ Expanding Above 200d SMAs; VIX Sub-20 at 19.76 [-10.02%])"
     }
   ]
 }
