@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-18-intraday-0724.json",
+  "latest": "brief-2026-12-18-intraday-0823.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-18-intraday-0823",
+      "date": "2026-12-18",
+      "session": "intraday",
+      "label": "Intraday Brief — Fri Dec 18, 2026 8:23 AM PT (Hour 2)",
+      "file": "brief-2026-12-18-intraday-0823.json",
+      "regime": "NO · 59/100 · MINIMAL (Cockpit 57/100 · LEADER DAMAGE 8; READ-ONLY UNTIL 12:30 PM PT POWER HOUR)"
+    },
     {
       "id": "brief-2026-12-18-intraday-0724",
       "date": "2026-12-18",
@@ -711,14 +719,6 @@
       "session": "intraday",
       "label": "Tuesday, Dec 1, 2026 — 11:17 AM PT (2:17 PM ET • Hour 5 Intraday Brief)",
       "file": "brief-2026-12-01-intraday-1117.json",
-      "regime": "Market Update"
-    },
-    {
-      "id": "brief-2026-12-01-intraday-1002",
-      "date": "2026-12-01",
-      "session": "intraday",
-      "label": "Tuesday, Dec 1, 2026 — 10:02 AM PT (1:02 PM ET • Hour 4 Intraday Brief)",
-      "file": "brief-2026-12-01-intraday-1002.json",
       "regime": "Market Update"
     }
   ]
