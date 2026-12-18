@@ -10,6 +10,7 @@
 import {
   computeDruckenmillerRoc2,
   isHealthcareItem,
+  pinReason,
   scoreAPlusSetup,
   scoreZangerCandidate,
   stockThrust,
@@ -28,12 +29,13 @@ import {
 import { resolveGroupScoreOpts } from "./oneilMath.js";
 import { buildAtrAlphaUniverse } from "./atrStrengthMath.js";
 import { evaluateAdxcellenceProxy } from "./adxcellenceMath.js";
+import { classifyVcsZone } from "./vcsMath.js";
 
 export const CONFLUENCE_MODES = [
   ["dual", "Dual Engine", "Both Theme/Layer Tail-Wind AND Breakout/Setup Engine firing simultaneously"],
   ["apex", "Apex Only", "Highest-conviction setups (Score ≥ 70 · Dual Engine · 4+ independent signals)"],
   ["breakout", "Breakouts", "Active Zanger / Stockbee / Qullamaggie breakouts backed by theme tailwind"],
-  ["coiled", "Pre-Breakout", "Tight Bases (2DT), Early Wake-Up, or 50d Pullbacks in accelerating themes"],
+  ["coiled", "Pre-Breakout", "Tight Bases (2DT), Early Wake-Up, 50d Pullbacks, or VCS 80+ coils in accelerating themes"],
   ["all", "All Signals", "Every qualifying leader scoring ≥ 35 across either engine"],
 ];
 
@@ -70,6 +72,57 @@ function tierOfRow(row, tiers) {
   return null;
 }
 
+function toFiniteNum(v) {
+  if (v == null || v === "") return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+}
+
+function getVcsEntry(vcsByTicker, ticker) {
+  if (!vcsByTicker || !ticker) return null;
+  if (vcsByTicker instanceof Map) return vcsByTicker.get(ticker) ?? null;
+  if (typeof vcsByTicker === "object" && Object.prototype.hasOwnProperty.call(vcsByTicker, ticker)) {
+    return vcsByTicker[ticker] ?? null;
+  }
+  return null;
+}
+
+function resolveVcsForRow(ticker, s, r, vcsByTicker) {
+  // Exclude buyout-pinned names whose collapsed ADR artificially inflates VCS.
+  if (s && pinReason(s)) {
+    return { score: null, zone: null, isHigherLow: true, breakoutConfirmed: false, daysTight: 0 };
+  }
+
+  const raw = getVcsEntry(vcsByTicker, ticker);
+  if (raw && typeof raw === "object" && raw.ok !== false) {
+    const liveScore = toFiniteNum(raw.score);
+    const breakoutConfirmed = Boolean(raw.breakoutConfirmed ?? raw.range?.breakoutConfirmed);
+    if (liveScore != null || breakoutConfirmed) {
+      const score = liveScore ?? toFiniteNum(s?.vcs_score ?? r?.vcs_score);
+      return {
+        score,
+        zone: score != null ? classifyVcsZone(score).zone : null,
+        isHigherLow: raw.isHigherLow !== false,
+        breakoutConfirmed,
+        daysTight: toFiniteNum(raw.daysTight) ?? 0,
+      };
+    }
+  }
+
+  const eodScore = toFiniteNum(s?.vcs_score ?? r?.vcs_score);
+  if (eodScore != null) {
+    return {
+      score: eodScore,
+      zone: classifyVcsZone(eodScore).zone,
+      isHigherLow: s?.vcs_higher_low !== false,
+      breakoutConfirmed: false,
+      daysTight: toFiniteNum(s?.vcs_days_tight) ?? 0,
+    };
+  }
+
+  return { score: null, zone: null, isHigherLow: true, breakoutConfirmed: false, daysTight: 0 };
+}
+
 /**
  * Run the dual-engine ThemePulse Confluence Scan.
  *
@@ -85,6 +138,7 @@ export function buildConfluenceScan({
   profiles = null,
   themes = [],
   allScored = null,
+  vcsByTicker = null,
   opts = {},
   now = new Date(),
 } = {}) {
@@ -399,6 +453,43 @@ export function buildConfluenceScan({
       });
     }
 
+    const vcs = resolveVcsForRow(r.ticker, s, r, vcsByTicker);
+    const vcsScore = vcs.score;
+    const vcsZone = vcs.zone;
+    let isVcsCoiled = false;
+    if (vcs.breakoutConfirmed) {
+      setupPts += 8;
+      signals.push({
+        id: "vcs_bo",
+        group: "setup",
+        label: "🗜 VCS BO",
+        pts: 8,
+        tone: "green",
+        tip: `VCS Compression Breakout confirmed${vcsScore != null ? ` (VCS ${Math.round(vcsScore)}` : ""}${vcs.daysTight > 0 ? `${vcsScore != null ? " · " : " ("}${vcs.daysTight}d tight` : ""}${vcsScore != null || vcs.daysTight > 0 ? ")" : ""}`,
+      });
+    } else if (vcsScore != null && vcsScore >= 80 && vcs.isHigherLow !== false) {
+      setupPts += 6;
+      isVcsCoiled = true;
+      signals.push({
+        id: "vcs80",
+        group: "setup",
+        label: "🗜 VCS 80+",
+        pts: 6,
+        tone: "green",
+        tip: `VCS Critical Compression (${Math.round(vcsScore)}/100${vcs.daysTight > 0 ? ` · ${vcs.daysTight}d tight` : ""} · higher-low coil)`,
+      });
+    } else if (vcsScore != null && vcsScore >= 60 && vcs.isHigherLow !== false) {
+      setupPts += 3;
+      signals.push({
+        id: "vcs60",
+        group: "setup",
+        label: `🗜 VCS ${Math.round(vcsScore)}`,
+        pts: 3,
+        tone: "cyan",
+        tip: `VCS Developing Compression (${Math.round(vcsScore)}/100${vcs.daysTight > 0 ? ` · ${vcs.daysTight}d tight` : ""})`,
+      });
+    }
+
     setupPts = Math.max(0, Math.min(55, setupPts));
 
     const score = Math.max(0, Math.min(100, tailwindPts + setupPts));
@@ -415,7 +506,12 @@ export function buildConfluenceScan({
     else if (score >= 52 && isDualConfluence && signalCount >= 3) conviction = "HIGH";
 
     const thrust = stockThrust(r.chg, r.zvr, r.adr);
-    const isCoiled = Boolean(tightBaseSet.has(r.ticker) || earlySet.has(r.ticker) || pullbackSet.has(r.ticker));
+    const isCoiled = Boolean(
+      tightBaseSet.has(r.ticker) ||
+      earlySet.has(r.ticker) ||
+      pullbackSet.has(r.ticker) ||
+      isVcsCoiled
+    );
 
     rows.push({
       t: r.ticker,
@@ -446,6 +542,8 @@ export function buildConfluenceScan({
       is2dt,
       isEarly,
       isPullback,
+      vcsScore,
+      vcsZone,
       grade: ap.grade,
       aPlusScore: ap.score,
       thrust,
@@ -523,6 +621,7 @@ export function buildConfluenceScan({
     breakout: rows.filter((r) => r.isBreakout && r.tailwindCount >= 1).length,
     coiled: rows.filter((r) => r.isCoiled && r.tailwindCount >= 1).length,
     all: rows.length,
+    vcsCritical: rows.filter((r) => r.vcsScore != null && r.vcsScore >= 80).length,
     rolloverExcluded,
   };
 

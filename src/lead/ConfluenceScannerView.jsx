@@ -16,6 +16,7 @@ import {
 } from "./core.jsx";
 import { CONFLUENCE_MODES } from "./confluenceMath.js";
 import { getBlueDotInfo } from "./atrStrengthMath.js";
+import { VCS_COLORS } from "./vcsMath.js";
 
 const CONF_ACCENT = "#10b981";
 
@@ -30,13 +31,43 @@ function toneColor(tone, A) {
   return A.textMuted;
 }
 
+function signalStyle(sig, A) {
+  if (sig?.id === "vcs_bo") {
+    return {
+      color: VCS_COLORS.high,
+      bg: `${VCS_COLORS.high}26`,
+      border: `${VCS_COLORS.high}88`,
+    };
+  }
+  if (sig?.id === "vcs80") {
+    return {
+      color: VCS_COLORS.high,
+      bg: `${VCS_COLORS.high}1d`,
+      border: `${VCS_COLORS.high}66`,
+    };
+  }
+  if (sig?.id === "vcs60") {
+    return {
+      color: VCS_COLORS.low,
+      bg: `${VCS_COLORS.low}22`,
+      border: `${VCS_COLORS.low}77`,
+    };
+  }
+  const color = toneColor(sig?.tone, A);
+  return {
+    color,
+    bg: `${color}1d`,
+    border: `${color}55`,
+  };
+}
+
 function convictionColor(conviction, A) {
   if (conviction === "APEX") return A.green;
   if (conviction === "HIGH") return "#fbbf24";
   return A.cyan || "#38bdf8";
 }
 
-function Pill({ label, color, title }) {
+function Pill({ label, color, bg, border, title }) {
   return (
     <span
       title={title}
@@ -48,8 +79,8 @@ function Pill({ label, color, title }) {
         fontWeight: 800,
         fontFamily: MONO,
         color,
-        background: `${color}1d`,
-        border: `1px solid ${color}55`,
+        background: bg || `${color}1d`,
+        border: `1px solid ${border || `${color}55`}`,
         whiteSpace: "nowrap",
       }}
     >
@@ -161,6 +192,28 @@ export function ConfluenceScannerView({
               </button>
             );
           })}
+          {(counts?.vcsCritical ?? 0) > 0 && (
+            <span
+              title={`${counts.vcsCritical} confluence row${counts.vcsCritical === 1 ? "" : "s"} in Critical VCS compression (≥ 80)`}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 4,
+                padding: "2.5px 7px",
+                borderRadius: 6,
+                fontSize: 10,
+                fontFamily: MONO,
+                fontWeight: 700,
+                color: VCS_COLORS.high,
+                background: `${VCS_COLORS.high}1a`,
+                border: `1px solid ${VCS_COLORS.high}66`,
+                whiteSpace: "nowrap",
+              }}
+            >
+              <span>🗜 VCS 80+</span>
+              <span>{counts.vcsCritical}</span>
+            </span>
+          )}
         </div>
         <div style={{ display: "inline-flex", flexWrap: "wrap", alignItems: "center", gap: 5 }}>
           <ToggleChip
@@ -344,9 +397,19 @@ export function ConfluenceScannerView({
 
                     <td style={std("left")}>
                       <div style={{ display: "flex", flexWrap: "wrap", gap: 3 }}>
-                        {suSigs.length ? suSigs.map((sig) => (
-                          <Pill key={sig.id} label={sig.label} color={toneColor(sig.tone, A)} title={sig.tip} />
-                        )) : <span style={{ color: A.textMuted, fontSize: 10 }}>—</span>}
+                        {suSigs.length ? suSigs.map((sig) => {
+                          const st = signalStyle(sig, A);
+                          return (
+                            <Pill
+                              key={sig.id}
+                              label={sig.label}
+                              color={st.color}
+                              bg={st.bg}
+                              border={st.border}
+                              title={sig.tip}
+                            />
+                          );
+                        }) : <span style={{ color: A.textMuted, fontSize: 10 }}>—</span>}
                       </div>
                     </td>
 
