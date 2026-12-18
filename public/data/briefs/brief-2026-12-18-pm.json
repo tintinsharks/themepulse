@@ -1,0 +1,665 @@
+{
+  "id": "brief-2026-12-18-pm",
+  "date": "2026-12-18",
+  "session": "pm",
+  "label": "Postmarket Brief — Fri Dec 18, 2026",
+  "headline": "Quad-Witching ($7.7T) rally lifts SPY (+1.48%, 21EMA reclaim) & QQQ (+1.57%, CR 100%) as VIX drops -14.7% to 17.39; Cyber, Adtech, Tankers & Steel lead 67% BO hold rate while 8 biotech/memory leaders show damage.",
+  "regime": {
+    "gate": "CAUTION",
+    "score": 68,
+    "status": "Chop · Size: REDUCED (20%-40% pilot ceiling)",
+    "marketHealth": "RED LIGHT — Defensive / Stage 4 Bear (0/6 uptrends)",
+    "ftd": "Dual FTDs active (SPY 12/17 +3.3%, QQQ 12/16 +1.98%)",
+    "leaderDamage": 8,
+    "boHoldRate": "67% (32/48 held; 100% afternoon Power Window)",
+    "indexes": [
+      {
+        "ticker": "SPY",
+        "price": 727.39,
+        "chgPct": 1.48,
+        "cr": 92,
+        "vs21e": "+1.0%",
+        "vs50d": "-2.0%",
+        "distDays": 7
+      },
+      {
+        "ticker": "QQQ",
+        "price": 677.9,
+        "chgPct": 1.57,
+        "cr": 100,
+        "vs21e": "+3.5%",
+        "vs50d": "-0.0%",
+        "distDays": 4
+      },
+      {
+        "ticker": "IWM",
+        "price": 266.8,
+        "chgPct": 0.71,
+        "cr": 68,
+        "vs21e": "-0.4%",
+        "vs50d": "-2.3%",
+        "distDays": 7
+      }
+    ]
+  },
+  "macroTape": {
+    "vix": {
+      "value": 17.39,
+      "chgPct": -14.67
+    },
+    "us10y": {
+      "value": 4.98,
+      "unit": "%"
+    },
+    "wti": {
+      "value": 80.69,
+      "chgPct": -0.27
+    },
+    "dxy": {
+      "value": 30.49,
+      "chgPct": 0.49
+    },
+    "note": "VIX drop below 18 supports Cyber/Software BOs; ~5% 10Y yield caps duration multiples; ~$81 WTI supports Tankers & Midstream."
+  },
+  "focusSetups": [
+    {
+      "ticker": "INSW",
+      "grade": "A+",
+      "theme": "Shipping",
+      "layer": "Tankers + Oil Shipping",
+      "rs": 94,
+      "eps": 95,
+      "price": 103.05,
+      "chgPct": 5.12,
+      "rvol": 3,
+      "cr": 90,
+      "pivot": 103.56,
+      "stop": 95.84,
+      "dollarVolM": 243,
+      "shortInterest": "8.1% (3.88 DTC)",
+      "catalyst": "#1 Strongest Stock (A+ 98); QMAG BO"
+    },
+    {
+      "ticker": "NUE",
+      "grade": "A",
+      "theme": "Materials",
+      "layer": "Steel",
+      "rs": 86,
+      "eps": 83,
+      "price": 266.66,
+      "chgPct": 5.1,
+      "rvol": 2.4,
+      "cr": 97,
+      "pivot": 267.24,
+      "stop": 247.99,
+      "dollarVolM": 986,
+      "shortInterest": "1.99% (2.8 DTC)",
+      "catalyst": "QMAG BO; Wells Fargo PT raised to $311"
+    },
+    {
+      "ticker": "ATEN",
+      "grade": "A",
+      "theme": "Cyber",
+      "layer": "Cloud + Network Sec",
+      "rs": 97,
+      "eps": null,
+      "price": 44.19,
+      "chgPct": 9.08,
+      "rvol": 3.13,
+      "cr": 86,
+      "pivot": 44.73,
+      "stop": 41.1,
+      "dollarVolM": 328,
+      "shortInterest": null,
+      "catalyst": "New 52wH BO + RS-Line New High; Cyber group confirmation"
+    },
+    {
+      "ticker": "NSIT",
+      "grade": "A",
+      "theme": "Tech",
+      "layer": "IT Distribution",
+      "rs": 94,
+      "eps": 86,
+      "price": 173.86,
+      "chgPct": 4.6,
+      "rvol": 2.61,
+      "cr": 88,
+      "pivot": 175.28,
+      "stop": 161.69,
+      "dollarVolM": 212,
+      "shortInterest": null,
+      "catalyst": "Confirmed institutional BO; dual RS/EPS leader"
+    },
+    {
+      "ticker": "PLTR",
+      "grade": "A-",
+      "theme": "Defense",
+      "layer": "Autonomous + AI Defense",
+      "rs": 93,
+      "eps": 99,
+      "price": 204.26,
+      "chgPct": 4.86,
+      "rvol": 2.52,
+      "cr": 83,
+      "pivot": 206.32,
+      "stop": 189.96,
+      "dollarVolM": 8610,
+      "shortInterest": "2.42% (2.4 DTC)",
+      "catalyst": "Liquid leader BO; AH $205.02 (+0.37%); logged Dec 16"
+    },
+    {
+      "ticker": "ZETA",
+      "grade": "A-",
+      "theme": "Internet",
+      "layer": "Adtech",
+      "rs": 96,
+      "eps": null,
+      "price": 38.92,
+      "chgPct": 3.48,
+      "rvol": 1.7,
+      "cr": 94,
+      "pivot": 39.04,
+      "stop": 36.2,
+      "dollarVolM": 259,
+      "shortInterest": "7.6% (3.41 DTC)",
+      "catalyst": "FLG confirmed BO at 52wH; Adtech flipped to New Leader"
+    },
+    {
+      "ticker": "COKE",
+      "grade": "A-",
+      "theme": "Consumer",
+      "layer": "Beverages",
+      "rs": 86,
+      "eps": null,
+      "price": 223.96,
+      "chgPct": 4.93,
+      "rvol": 3.8,
+      "cr": 89,
+      "pivot": 225.21,
+      "stop": 208.28,
+      "dollarVolM": 419,
+      "shortInterest": null,
+      "catalyst": "Top-2 Thrust (+5.2) new 52wH BO"
+    },
+    {
+      "ticker": "TPC",
+      "grade": "A-",
+      "theme": "Industrials",
+      "layer": "Infrastructure + Construction",
+      "rs": 85,
+      "eps": 71,
+      "price": 99.5,
+      "chgPct": 5.63,
+      "rvol": 3.6,
+      "cr": 92,
+      "pivot": 100.09,
+      "stop": 92.54,
+      "dollarVolM": 192,
+      "shortInterest": null,
+      "catalyst": "Top-3 Thrust (+4.9) BO approaching 52wH"
+    },
+    {
+      "ticker": "CHKP",
+      "grade": "A-",
+      "theme": "Cyber",
+      "layer": "Cloud + Network Sec",
+      "rs": 87,
+      "eps": null,
+      "price": 176.25,
+      "chgPct": 5.58,
+      "rvol": 1.6,
+      "cr": 88,
+      "pivot": 177.1,
+      "stop": 163.91,
+      "dollarVolM": 431,
+      "shortInterest": "7.08% (3.82 DTC)",
+      "catalyst": "PM gap (+2.4%) held +5.58% on WF PT hike"
+    },
+    {
+      "ticker": "RBRK",
+      "grade": "B",
+      "theme": "Cyber",
+      "layer": "Cloud + Network Sec",
+      "rs": 94,
+      "eps": null,
+      "price": 131.25,
+      "chgPct": 9.67,
+      "rvol": 1.8,
+      "cr": 99,
+      "pivot": 131.38,
+      "stop": 122.06,
+      "dollarVolM": 955,
+      "shortInterest": "12.31M shares",
+      "catalyst": "Cyber BO (CR 99%); Grade B due to negative GAAP EPS"
+    }
+  ],
+  "breakouts": [
+    {
+      "ticker": "PLUS",
+      "types": [
+        "QMAG"
+      ],
+      "price": null,
+      "chgPct": 5.7,
+      "zvr": 4.3,
+      "thrust": 6.7,
+      "cr": 74,
+      "rs": 82,
+      "layer": "IT Distribution",
+      "note": "#1 Thrust high-RS QMAG breakout"
+    },
+    {
+      "ticker": "COKE",
+      "types": [
+        "BO"
+      ],
+      "price": 223.96,
+      "chgPct": 4.93,
+      "zvr": 3.8,
+      "thrust": 5.2,
+      "cr": 89,
+      "rs": 86,
+      "layer": "Beverages",
+      "note": "New 52wH defensive breakout"
+    },
+    {
+      "ticker": "TPC",
+      "types": [
+        "BO"
+      ],
+      "price": 99.5,
+      "chgPct": 5.63,
+      "zvr": 3.6,
+      "thrust": 4.9,
+      "cr": 92,
+      "rs": 85,
+      "layer": "Infrastructure",
+      "note": "High-CR infrastructure breakout"
+    },
+    {
+      "ticker": "RPD",
+      "types": [
+        "BO"
+      ],
+      "price": null,
+      "chgPct": 7.39,
+      "zvr": 4.89,
+      "thrust": 4.3,
+      "cr": 64,
+      "rs": 98,
+      "layer": "Threat Operations",
+      "note": "PORT holding; CLIMAX TOP warning"
+    },
+    {
+      "ticker": "INSW",
+      "types": [
+        "QMAG"
+      ],
+      "price": 103.05,
+      "chgPct": 5.12,
+      "zvr": 3,
+      "thrust": 4.1,
+      "cr": 90,
+      "rs": 94,
+      "layer": "Tankers",
+      "note": "#1 Strongest Stock A+ 98 QMAG BO"
+    },
+    {
+      "ticker": "NUE",
+      "types": [
+        "QMAG"
+      ],
+      "price": 266.66,
+      "chgPct": 5.1,
+      "zvr": 2.4,
+      "thrust": 3.5,
+      "cr": 97,
+      "rs": 86,
+      "layer": "Steel",
+      "note": "WF PT raise to $311; CR 97%"
+    },
+    {
+      "ticker": "TENB",
+      "types": [
+        "BO"
+      ],
+      "price": null,
+      "chgPct": 7.8,
+      "zvr": 2.6,
+      "thrust": 3.2,
+      "cr": 62,
+      "rs": 98,
+      "layer": "Threat Operations",
+      "note": "BofA cyber sector lift"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "RPD",
+      "price": null,
+      "chgPct": 7.39,
+      "zvr": 4.89,
+      "cr": 64,
+      "rs": 98,
+      "alerts": [
+        "BO",
+        "VOL SURGE"
+      ],
+      "note": "CLIMAX TOP flag; consider trimming 1/3 into strength"
+    },
+    {
+      "list": "PORT",
+      "ticker": "SEZL",
+      "price": null,
+      "chgPct": 4.57,
+      "zvr": 1.19,
+      "cr": 87,
+      "rs": 93,
+      "alerts": [
+        "BO"
+      ],
+      "note": "PORT/WL clean hold; RS 93 / EPS 88"
+    },
+    {
+      "list": "PORT",
+      "ticker": "GEN",
+      "price": 32,
+      "chgPct": 3.73,
+      "zvr": 2.51,
+      "cr": 70,
+      "rs": 85,
+      "alerts": [
+        "VOL SURGE"
+      ],
+      "note": "Solid Cyber Platform follow-through"
+    },
+    {
+      "list": "PORT",
+      "ticker": "MGNI",
+      "price": null,
+      "chgPct": -0.27,
+      "zvr": 6.2,
+      "cr": 27,
+      "rs": null,
+      "alerts": [
+        "HEAVY SELL",
+        "SQUATTING"
+      ],
+      "note": "Heavy 6.2x MOC reversal + 2Q DECEL"
+    },
+    {
+      "list": "PORT",
+      "ticker": "IPAR",
+      "price": null,
+      "chgPct": -0.25,
+      "zvr": 2.02,
+      "cr": 46,
+      "rs": null,
+      "alerts": [
+        "SQUATTING"
+      ],
+      "note": "MOC reversal + 2Q DECEL"
+    },
+    {
+      "list": "FLG",
+      "ticker": "ZETA",
+      "price": 38.92,
+      "chgPct": 3.48,
+      "zvr": 1.7,
+      "cr": 94,
+      "rs": 96,
+      "alerts": [
+        "BO"
+      ],
+      "note": "Confirmed breakout at 52wH"
+    },
+    {
+      "list": "FLG",
+      "ticker": "CDNA",
+      "price": 88.1,
+      "chgPct": -1.59,
+      "zvr": 5.64,
+      "cr": 18,
+      "rs": 99,
+      "alerts": [
+        "HEAVY SELL"
+      ],
+      "note": "5.64x volume distribution close"
+    }
+  ],
+  "layerUpdates": {
+    "summary": "16 Leading vs. 6 Breaking Down (4 Emerging, 15 Weakening, 105 Lagging); rotation into Adtech and Defense/Cloud Cyber out of Healthcare/Biotech.",
+    "rows": [
+      {
+        "layer": "Adtech",
+        "theme": "Internet",
+        "status": "Leading",
+        "rank": 89,
+        "delta1w": 4,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "ZETA",
+          "CRTO"
+        ],
+        "note": "Flipped to New Leader (85->89)"
+      },
+      {
+        "layer": "Defense Cyber",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 88,
+        "delta1w": 4,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "PLTR",
+          "ATEN",
+          "RBRK"
+        ],
+        "note": "Flipped to New Leader (84->88)"
+      },
+      {
+        "layer": "Comm Equipment",
+        "theme": "Tech",
+        "status": "Emerging",
+        "rank": 82,
+        "delta1w": 33,
+        "todayPct": 2.4,
+        "thrust": null,
+        "leaders": [
+          "EXTR",
+          "UI",
+          "MSI",
+          "FEIM"
+        ],
+        "note": "Top Emerging layer (+33 1W)"
+      },
+      {
+        "layer": "Midstream + Pipelines",
+        "theme": "Energy",
+        "status": "Emerging",
+        "rank": 78,
+        "delta1w": 9,
+        "todayPct": 2.2,
+        "thrust": null,
+        "leaders": [
+          "KNTK",
+          "TRGP",
+          "TRP",
+          "WMB"
+        ],
+        "note": "Supported by ~$81 WTI"
+      },
+      {
+        "layer": "AI Connectivity",
+        "theme": "Semis",
+        "status": "Emerging",
+        "rank": 75,
+        "delta1w": 48,
+        "todayPct": -1.8,
+        "thrust": null,
+        "leaders": [
+          "AVGO",
+          "ALAB"
+        ],
+        "note": "Mixed; AAOI/CRDO pulled back"
+      },
+      {
+        "layer": "Towers + Infra",
+        "theme": "REIT/Infra",
+        "status": "Emerging",
+        "rank": 71,
+        "delta1w": 19,
+        "todayPct": 2.2,
+        "thrust": null,
+        "leaders": [
+          "CCI",
+          "AMT",
+          "SBAC",
+          "UNIT"
+        ],
+        "note": "Emerging defensive infra"
+      },
+      {
+        "layer": "Specialty Pharma",
+        "theme": "Healthcare",
+        "status": "Weakening",
+        "rank": 76,
+        "delta1w": -13,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [],
+        "note": "Lost Leadership (89->76)"
+      },
+      {
+        "layer": "Data Platforms",
+        "theme": "Software",
+        "status": "Breaking Down",
+        "rank": 59,
+        "delta1w": -2,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [],
+        "note": "Broke Down (61->59)"
+      },
+      {
+        "layer": "Rental + Leasing",
+        "theme": "Industrials",
+        "status": "Breaking Down",
+        "rank": 52,
+        "delta1w": -22,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [],
+        "note": "Broke Down (74->52)"
+      }
+    ]
+  },
+  "extendedMovers": [
+    {
+      "ticker": "FLNG",
+      "session": "AH",
+      "price": 21.73,
+      "chgPct": 4.02,
+      "volume": "128K",
+      "note": "After-hours tanker strength"
+    },
+    {
+      "ticker": "NAVI",
+      "session": "AH",
+      "price": 5.66,
+      "chgPct": 3.66,
+      "volume": "2.3M",
+      "note": "+$100M buyback authorization"
+    },
+    {
+      "ticker": "BKSY",
+      "session": "AH",
+      "price": 17.64,
+      "chgPct": -4.7,
+      "volume": "195K",
+      "note": "After-hours pullback"
+    },
+    {
+      "ticker": "YDES",
+      "session": "AH",
+      "price": 7.94,
+      "chgPct": -4.34,
+      "volume": "6K",
+      "note": "Thin AH dip"
+    },
+    {
+      "ticker": "METC",
+      "session": "AH",
+      "price": 5.84,
+      "chgPct": -2.83,
+      "volume": "651K",
+      "note": "After-hours weakness"
+    }
+  ],
+  "breakdowns": [
+    {
+      "ticker": "PEPG",
+      "chgPct": -10.91,
+      "note": "Leader Damage Watch (Biotech)"
+    },
+    {
+      "ticker": "KOD",
+      "chgPct": -9.91,
+      "note": "Leader Damage Watch (Biotech)"
+    },
+    {
+      "ticker": "UPBD",
+      "chgPct": -7.5,
+      "note": "Leader Damage Watch (2.3x vol)"
+    },
+    {
+      "ticker": "XENE",
+      "chgPct": -7.17,
+      "note": "Leader Damage Watch (Biotech)"
+    },
+    {
+      "ticker": "MU",
+      "chgPct": -6.22,
+      "note": "Post-ER gap-down squat (1.7x vol)"
+    }
+  ],
+  "radar": [
+    {
+      "date": "2026-12-21",
+      "event": "S&P 500, MidCap 400, SmallCap 600 & Nasdaq-100 rebalance effective before open; PBOC LPR"
+    },
+    {
+      "date": "2026-12-23",
+      "event": "Final Q3 US GDP (est. 4.3%), Nov Core PCE (est. 3.3%-3.4% YoY), Durable Goods Orders"
+    },
+    {
+      "date": "2026-12-24",
+      "event": "Christmas Eve Early Close (1:00 PM ET stocks / 2:00 PM ET bonds)"
+    },
+    {
+      "date": "2026-12-25",
+      "event": "US Markets Closed (Christmas Day)"
+    }
+  ],
+  "skipTraps": [
+    {
+      "ticker": "RPD",
+      "reason": "CLIMAX TOP on 4.89x volume (CR 64%) — avoid chasing"
+    },
+    {
+      "ticker": "VOYG",
+      "reason": "Sub-80 RS (RS 7) Quad-Witching MOC spike (+19.1%)"
+    },
+    {
+      "ticker": "DAN",
+      "reason": "Sub-80 RS (RS 9) Quad-Witching MOC spike (+11.7%)"
+    },
+    {
+      "ticker": "MU",
+      "reason": "Post-earnings distribution squat (-6.22%, 1.7x vol)"
+    }
+  ]
+}
