@@ -1,0 +1,785 @@
+{
+  "id": "brief-2026-12-18-am",
+  "date": "2026-12-18",
+  "session": "am",
+  "label": "Premarket Brief — Fri Dec 18, 2026",
+  "headline": "NEW SPY FTD (+3.30%) joins QQQ FTD, but BoJ 1.50% hike, Quad Witching & MU -6.51% PM test tech under RED LIGHT (51-53/100)",
+  "regime": {
+    "gate": "RED LIGHT",
+    "score": 52,
+    "posture": "NO · 51-53/100 · MINIMAL (READ-ONLY UNTIL 12:30 PM PT POWER HOUR; 20-40% PILOT CAP)",
+    "uptrends": "0/6",
+    "ftdStatus": "Dual FTD: NEW SPY 2026-12-17 (+3.30%, invalid < $686.75) + QQQ 2026-12-16 (+1.98%, invalid < $606.23)",
+    "indexes": [
+      {
+        "symbol": "SPY",
+        "price": 719.14,
+        "chgPct": 3.3,
+        "cr": 100,
+        "vs21e": -0.1,
+        "vs50d": -3.2,
+        "vs200d": -2.2,
+        "distDays": 8,
+        "futuresPct": -0.4
+      },
+      {
+        "symbol": "QQQ",
+        "price": 667.39,
+        "chgPct": 4.45,
+        "cr": 100,
+        "vs21e": 2.3,
+        "vs50d": -1.8,
+        "vs200d": -2.8,
+        "distDays": 6,
+        "futuresPct": -0.4
+      },
+      {
+        "symbol": "IWM",
+        "price": 264.92,
+        "chgPct": 2.47,
+        "cr": 100,
+        "vs21e": -1.2,
+        "vs50d": -3.1,
+        "vs200d": -5.4,
+        "distDays": 8,
+        "futuresPct": 0.09
+      }
+    ],
+    "breadth": {
+      "above20d": 47.3,
+      "above50d": 39,
+      "t2108": 34.4,
+      "stage2Pct": 20,
+      "stage4Pct": 64,
+      "stockbeeUp": 497,
+      "stockbeeDown": 26,
+      "nhNl": "112 vs 194 (live PM 29/38)"
+    }
+  },
+  "macroTape": [
+    {
+      "name": "VIX",
+      "value": "20.35",
+      "chg": "-0.15%",
+      "note": "Elevated into 2026's largest Quadruple Witching expiry"
+    },
+    {
+      "name": "US 10Y Yield",
+      "value": "4.99%",
+      "chg": "+0.32%",
+      "note": "Pinned near 5% after BoJ 25 bps hike to 1.50%; headwind for housing/LEN"
+    },
+    {
+      "name": "WTI Crude",
+      "value": "$80.93",
+      "chg": "+0.02%",
+      "note": "Flat crude while Oil Majors flipped into Breaking Down"
+    },
+    {
+      "name": "DXY",
+      "value": "30.34",
+      "chg": "-0.52%",
+      "note": "Modestly softer despite BoJ hike as Ueda gave no timing for next move"
+    }
+  ],
+  "focusSetups": [
+    {
+      "ticker": "CPAY",
+      "grade": "A",
+      "theme": "Payments",
+      "price": 462.51,
+      "chgPct": 2.78,
+      "zvr": 1.96,
+      "cr": 81,
+      "adr": 3,
+      "rs": 89,
+      "eps": 58,
+      "pivot": 451.18,
+      "buyZoneMax": 473.74,
+      "stop": 418.52,
+      "dollarVolM": 555,
+      "shortIntPct": 5.98,
+      "dtc": 8.1,
+      "status": "IN BUY ZONE",
+      "note": "Confirmed Flagged A+ 87; tight ADR with 8.1 DTC squeeze fuel"
+    },
+    {
+      "ticker": "ANET",
+      "grade": "A",
+      "theme": "Networking + Components",
+      "price": 219.67,
+      "chgPct": 7.62,
+      "zvr": 1.23,
+      "cr": 98,
+      "adr": 5.6,
+      "rs": 93,
+      "eps": 73,
+      "pivot": 211,
+      "buyZoneMax": 221.55,
+      "stop": 189.82,
+      "dollarVolM": 1900,
+      "shortIntPct": 1.14,
+      "dtc": 1.7,
+      "status": "IN BUY ZONE",
+      "note": "AI Connectivity (+60 5D) & Comm Equip (+46 5D) leadership; watch open dip"
+    },
+    {
+      "ticker": "ZETA",
+      "grade": "A",
+      "theme": "Analytics / Adtech",
+      "price": 37.58,
+      "chgPct": 9.5,
+      "zvr": 1.29,
+      "cr": 85,
+      "adr": 6.6,
+      "rs": 96,
+      "eps": 43,
+      "pivot": 36.5,
+      "buyZoneMax": 38.33,
+      "stop": 34.95,
+      "dollarVolM": null,
+      "shortIntPct": 7.55,
+      "dtc": 3,
+      "status": "IN BUY ZONE",
+      "note": "#1 Liquid Leader (A+ 86); peer MGNI (+5.61%, 1.54x ZVR) confirms"
+    },
+    {
+      "ticker": "PLTR",
+      "grade": "A",
+      "theme": "Autonomous + AI Defense",
+      "price": 194.8,
+      "chgPct": 6.47,
+      "zvr": 1.22,
+      "cr": 88,
+      "adr": 4.8,
+      "rs": 90,
+      "eps": 99,
+      "pivot": 195.95,
+      "buyZoneMax": 205.75,
+      "stop": 181.16,
+      "dollarVolM": 3900,
+      "shortIntPct": 2.42,
+      "dtc": 2.4,
+      "status": "-0.6% TO PIVOT",
+      "note": "#2 Liquid Leader (A 78); wait for Power Hour reclaim above $195.95 on >=1.3x ZVR"
+    },
+    {
+      "ticker": "PANW",
+      "grade": "A-",
+      "theme": "Platform + Endpoint",
+      "price": 465.99,
+      "chgPct": 2.35,
+      "zvr": 0.64,
+      "cr": 96,
+      "adr": 5.6,
+      "rs": 99,
+      "eps": 18,
+      "pivot": 468.8,
+      "buyZoneMax": 492.24,
+      "stop": 423.4,
+      "dollarVolM": null,
+      "shortIntPct": 2.46,
+      "dtc": 2.38,
+      "status": "-0.6% TO PIVOT",
+      "note": "#1 Leading layer (Rank 100); SAIL/NET/RBRK confirm, needs volume"
+    },
+    {
+      "ticker": "GH",
+      "grade": "A-",
+      "theme": "Diagnostics",
+      "price": 178.01,
+      "chgPct": 1.56,
+      "zvr": 1.06,
+      "cr": 60,
+      "adr": null,
+      "rs": 93,
+      "eps": null,
+      "pivot": 178.57,
+      "buyZoneMax": 187.5,
+      "stop": 163.01,
+      "dollarVolM": null,
+      "shortIntPct": null,
+      "dtc": null,
+      "status": "-0.3% TO PIVOT",
+      "note": "Tight base near trigger; peer TEM +8.38% PM adds diagnostics tailwind"
+    },
+    {
+      "ticker": "OKTA",
+      "grade": "B",
+      "theme": "Platform + Endpoint",
+      "price": 212.77,
+      "chgPct": 1.54,
+      "zvr": 0.78,
+      "cr": 48,
+      "adr": 7.4,
+      "rs": 97,
+      "eps": 88,
+      "pivot": 211.96,
+      "buyZoneMax": 222.56,
+      "stop": 194.87,
+      "dollarVolM": null,
+      "shortIntPct": 4.36,
+      "dtc": 2.1,
+      "status": "GAP FADE +2",
+      "note": "Weak CR (48%) & light volume; wait for strong-volume reclaim"
+    }
+  ],
+  "breakouts": [
+    {
+      "ticker": "BXMT",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 8.5,
+      "zvr": 1.9,
+      "thrust": 4.4,
+      "cr": null,
+      "rs": 15,
+      "layer": "REITs / Financials",
+      "note": "Top thrust bounce; low RS laggard (skip)"
+    },
+    {
+      "ticker": "ONTO",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 10.6,
+      "zvr": 2.6,
+      "thrust": 4.2,
+      "cr": null,
+      "rs": 29,
+      "layer": "Semiconductors",
+      "note": "Heavy 2.6x volume; watch MU sympathy drag"
+    },
+    {
+      "ticker": "UNIT",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 17.8,
+      "zvr": 2.1,
+      "thrust": 4.2,
+      "cr": null,
+      "rs": 3,
+      "layer": "Telecom / Infra",
+      "note": "Deep Stage 4 spike (RS 3); skip trap"
+    },
+    {
+      "ticker": "WERN",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 6.6,
+      "zvr": 2.1,
+      "thrust": 3.6,
+      "cr": null,
+      "rs": 15,
+      "layer": "Freight / Transport",
+      "note": "Oversold relief rally; lacks RS sponsorship"
+    },
+    {
+      "ticker": "ESI",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 6.6,
+      "zvr": 1.9,
+      "thrust": 3.3,
+      "cr": null,
+      "rs": 62,
+      "layer": "Specialty Chemicals",
+      "note": "Highest RS in top-10 thrust; monitor base build"
+    },
+    {
+      "ticker": "GDS",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 10.5,
+      "zvr": 2.2,
+      "thrust": 3,
+      "cr": null,
+      "rs": 2,
+      "layer": "Data Centers",
+      "note": "Stage 4 bounce (RS 2); skip"
+    },
+    {
+      "ticker": "UMC",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 7.3,
+      "zvr": 1.8,
+      "thrust": 3,
+      "cr": null,
+      "rs": 45,
+      "layer": "Semiconductors",
+      "note": "Foundry bounce below RS 80 threshold"
+    },
+    {
+      "ticker": "CRDO",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 15.7,
+      "zvr": 1.6,
+      "thrust": 2.8,
+      "cr": null,
+      "rs": 4,
+      "layer": "AI Connectivity",
+      "note": "EPS 96 rebounding off lows; wait for right side"
+    },
+    {
+      "ticker": "HOOD",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 12.1,
+      "zvr": 1.3,
+      "thrust": 2.6,
+      "cr": null,
+      "rs": 10,
+      "layer": "Fintech / Crypto",
+      "note": "High-beta bounce; BTC -1.48% headwind"
+    },
+    {
+      "ticker": "MTZ",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 9.1,
+      "zvr": 1.6,
+      "thrust": 2.3,
+      "cr": null,
+      "rs": 21,
+      "layer": "Infrastructure",
+      "note": "EPS 95 bounce; still below Stage 2 RS"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "WATCH",
+      "ticker": "SG",
+      "price": null,
+      "chgPct": -1.2,
+      "zvr": 1.14,
+      "cr": 8,
+      "rs": null,
+      "alerts": [
+        "HEAVY SELL",
+        "STOP ALERT"
+      ],
+      "note": "Weak 8% CR on 1.14x vol; honor stop"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "FLYW",
+      "price": null,
+      "chgPct": -2.32,
+      "zvr": null,
+      "cr": 3,
+      "rs": null,
+      "alerts": [
+        "STOP ALERT"
+      ],
+      "note": "Closed at lows (CR 3%); honor stop"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "AMPL",
+      "price": null,
+      "chgPct": 4.89,
+      "zvr": null,
+      "cr": null,
+      "rs": null,
+      "alerts": [
+        "THIN VOL +2"
+      ],
+      "note": "Price strong but lacks volume confirmation"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "GEN",
+      "price": null,
+      "chgPct": 1.58,
+      "zvr": 1.39,
+      "cr": 57,
+      "rs": null,
+      "alerts": [
+        "SQUATTING"
+      ],
+      "note": "Volume ok (1.39x) but middling 57% CR"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "PRCH",
+      "price": null,
+      "chgPct": 1.36,
+      "zvr": null,
+      "cr": 97,
+      "rs": null,
+      "alerts": [
+        "WAIT VOL"
+      ],
+      "note": "Strong 97% CR; waiting on volume expansion"
+    },
+    {
+      "list": "WATCH",
+      "ticker": "OKTA",
+      "price": 212.77,
+      "chgPct": 1.54,
+      "zvr": 0.78,
+      "cr": 48,
+      "rs": 97,
+      "alerts": [
+        "GAP FADE +2"
+      ],
+      "note": "Weak 48% CR; wait for tight reclaim"
+    },
+    {
+      "list": "FLG",
+      "ticker": "CPAY",
+      "price": 462.51,
+      "chgPct": 2.78,
+      "zvr": 1.96,
+      "cr": 81,
+      "rs": 89,
+      "alerts": [
+        "BO",
+        "VOL OK"
+      ],
+      "note": "Confirmed Flagged A+ 87 in buy zone"
+    },
+    {
+      "list": "FLG",
+      "ticker": "MGNI",
+      "price": null,
+      "chgPct": 5.61,
+      "zvr": 1.54,
+      "cr": 89,
+      "rs": 96,
+      "alerts": [
+        "BO",
+        "VOL OK"
+      ],
+      "note": "Confirmed Flagged A+ 84 (EPS 94)"
+    },
+    {
+      "list": "FLG",
+      "ticker": "WWW",
+      "price": null,
+      "chgPct": 5.53,
+      "zvr": 1.81,
+      "cr": 98,
+      "rs": 86,
+      "alerts": [
+        "BO",
+        "VOL OK"
+      ],
+      "note": "Confirmed Flagged A 74 (EPS 86)"
+    },
+    {
+      "list": "FLG",
+      "ticker": "SKWD",
+      "price": null,
+      "chgPct": 3.38,
+      "zvr": 1.5,
+      "cr": 99,
+      "rs": null,
+      "alerts": [
+        "BO",
+        "VOL OK"
+      ],
+      "note": "Confirmed Flagged B 61"
+    },
+    {
+      "list": "FLG",
+      "ticker": "TRV",
+      "price": null,
+      "chgPct": 1.49,
+      "zvr": 1.51,
+      "cr": 100,
+      "rs": null,
+      "alerts": [
+        "BO",
+        "VOL OK"
+      ],
+      "note": "Confirmed Flagged B 53"
+    }
+  ],
+  "layerUpdates": {
+    "summary": "14 Leading | 5 Emerging | 18 Weakening | 6 Breaking Down (+1) | 103 Lagging across 146 layers; Oil Majors and Waste + Environment flipped into Breaking Down while Analog (+62 5D) and AI Connectivity (+60 5D) led short-term rotation.",
+    "rows": [
+      {
+        "layer": "Platform + Endpoint",
+        "theme": "Cybersecurity",
+        "status": "Leading",
+        "rank": 100,
+        "delta1w": 0,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "PANW",
+          "OKTA",
+          "SAIL"
+        ],
+        "note": "#1 Leading layer"
+      },
+      {
+        "layer": "Cloud + Network Sec",
+        "theme": "Cybersecurity",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": 0,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "NET",
+          "RBRK"
+        ],
+        "note": "Top-tier cyber breadth"
+      },
+      {
+        "layer": "Memory + Storage",
+        "theme": "Semiconductors",
+        "status": "Leading",
+        "rank": 98,
+        "delta1w": 37,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "MU",
+          "SNDK"
+        ],
+        "note": "ROC2 +60; stress-tested today by MU -6.51% PM"
+      },
+      {
+        "layer": "Autonomous + AI Defense",
+        "theme": "Defense / AI",
+        "status": "Leading",
+        "rank": 95,
+        "delta1w": 0,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "PLTR"
+        ],
+        "note": "Leading group near breakout"
+      },
+      {
+        "layer": "Compute Hardware",
+        "theme": "AI Infrastructure",
+        "status": "Leading",
+        "rank": 94,
+        "delta1w": 12,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "ANET"
+        ],
+        "note": "Strong 1W leadership"
+      },
+      {
+        "layer": "Analog",
+        "theme": "Semiconductors",
+        "status": "Emerging",
+        "rank": 83,
+        "delta1w": 62,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [],
+        "note": "Fastest 5D riser (21 to 83)"
+      },
+      {
+        "layer": "AI Connectivity",
+        "theme": "AI Infrastructure",
+        "status": "Emerging",
+        "rank": 79,
+        "delta1w": 60,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "CRDO"
+        ],
+        "note": "Surged 19 to 79 in 5D"
+      },
+      {
+        "layer": "Oil Majors",
+        "theme": "Energy",
+        "status": "Breaking Down",
+        "rank": 59,
+        "delta1w": -14,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [],
+        "note": "Newly flipped into Breaking Down"
+      },
+      {
+        "layer": "Waste + Environment",
+        "theme": "Industrials",
+        "status": "Breaking Down",
+        "rank": 58,
+        "delta1w": -12,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [],
+        "note": "Newly flipped into Breaking Down"
+      }
+    ]
+  },
+  "extendedMovers": [
+    {
+      "ticker": "WOLF",
+      "session": "PM",
+      "price": 28.52,
+      "chgPct": 31.79,
+      "catalyst": "2.1M PM surge"
+    },
+    {
+      "ticker": "MRNA",
+      "session": "PM",
+      "price": 266.8,
+      "chgPct": 20.82,
+      "catalyst": "Bladder cancer trial results (6.2M vol, RS 99)"
+    },
+    {
+      "ticker": "KMX",
+      "session": "PM",
+      "price": 53.99,
+      "chgPct": 9.25,
+      "catalyst": "Pre-market rally"
+    },
+    {
+      "ticker": "NVTS",
+      "session": "PM",
+      "price": null,
+      "chgPct": 9.15,
+      "catalyst": "$100M X-FAB SiC pact"
+    },
+    {
+      "ticker": "IMO",
+      "session": "AH",
+      "price": 118.55,
+      "chgPct": 7.14,
+      "catalyst": "Higher 2027 output guidance"
+    },
+    {
+      "ticker": "PRGS",
+      "session": "AH",
+      "price": 30.7,
+      "chgPct": -17.61,
+      "catalyst": "After-hours selloff"
+    },
+    {
+      "ticker": "MLKN",
+      "session": "PM",
+      "price": 13.89,
+      "chgPct": -16.07,
+      "catalyst": "FY27 sales outlook cut to $3.76B"
+    },
+    {
+      "ticker": "LEN",
+      "session": "PM",
+      "price": 64.68,
+      "chgPct": -7.51,
+      "catalyst": "Weak Q4 / housing pressure"
+    },
+    {
+      "ticker": "MU",
+      "session": "PM",
+      "price": 803.81,
+      "chgPct": -6.51,
+      "catalyst": "Cautious NAND/consumer commentary despite Q1 beat ($39.93 EPS / $63.61B rev)"
+    },
+    {
+      "ticker": "SNDK",
+      "session": "PM",
+      "price": 91.28,
+      "chgPct": -5.9,
+      "catalyst": "Memory sympathy drop with MU (13.4M vol)"
+    },
+    {
+      "ticker": "NKE",
+      "session": "PM",
+      "price": 33.37,
+      "chgPct": -1.89,
+      "catalyst": "Q2 revenue miss ($11B, 8.9M vol)"
+    }
+  ],
+  "breakdowns": [
+    {
+      "ticker": "SG",
+      "chgPct": -1.2,
+      "note": "Cockpit stop alert; CR 8% on 1.14x vol"
+    },
+    {
+      "ticker": "FLYW",
+      "chgPct": -2.32,
+      "note": "Cockpit stop alert; CR 3%"
+    },
+    {
+      "ticker": "ORKA",
+      "chgPct": -4.3,
+      "note": "Damaged leader"
+    },
+    {
+      "ticker": "TGLS",
+      "chgPct": -3.45,
+      "note": "Damaged leader"
+    },
+    {
+      "ticker": "LAES",
+      "chgPct": -3.33,
+      "note": "Damaged leader"
+    },
+    {
+      "ticker": "MBX",
+      "chgPct": -3.2,
+      "note": "Damaged leader"
+    }
+  ],
+  "radar": [
+    {
+      "date": "2026-12-18",
+      "event": "BoJ 25 bps hike to 1.50% (done), Quadruple Witching, UMich Consumer Sentiment Final; CCL (+/-7.2%), DRI (+/-5.8%)"
+    },
+    {
+      "date": "2026-12-21",
+      "event": "Anthropic (ANT) enters Nasdaq-100"
+    },
+    {
+      "date": "2026-12-22",
+      "event": "U.S. Consumer Confidence (10:00 AM ET)"
+    },
+    {
+      "date": "2026-12-23",
+      "event": "U.S. PCE Inflation (8:30 AM ET) & SNX AMC (+/-4.8%)"
+    },
+    {
+      "date": "2026-12-24",
+      "event": "NYSE/Nasdaq 1:00 PM ET Early Close + FINRA Short Interest"
+    },
+    {
+      "date": "2026-12-25",
+      "event": "U.S. Markets Closed (Christmas Day)"
+    }
+  ],
+  "skipTraps": [
+    "MU / SNDK: Post-earnings gap-downs (-6.51% / -5.9% PM) stress-testing Memory + Storage",
+    "WOLF (+31.79%) / MRNA (+20.82%): Vertical news gaps with no tight-stop entry",
+    "OKTA: GAP FADE +2 with weak 48% CR on light volume",
+    "SG / FLYW: Active Cockpit stop alerts (CR 8% / 3%)",
+    "UNIT (RS 3), GDS (RS 2), CRDO (RS 4), HOOD (RS 10): Low-RS oversold thrust spikes"
+  ],
+  "watchlist": "CPAY,ANET,ZETA,PLTR,PANW,GH,OKTA,WWW,MGNI,SAIL,NET,IOT,RBRK,PWR,QNST,FROG,CACI"
+}
