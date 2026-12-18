@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-18-1317.json",
+  "latest": "zanger-2026-12-18-1320.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-18-1320",
+      "file": "zanger-2026-12-18-1320.json",
+      "date": "2026-12-18",
+      "et": "2026-12-18 13:20 ET",
+      "phase": "midday",
+      "label": "2026-12-18 13:20 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: NSIT, BJRI, CDW · 102 BO (3 NEW) · ⚠️ 8 DMG | SPY +1.3% QQQ +1.2% — 13:20 ET",
+      "breakoutCount": 102,
+      "moverCount": 114,
+      "decision": "CAUTION",
+      "score": 67
+    },
     {
       "id": "zanger-2026-12-18-1317",
       "file": "zanger-2026-12-18-1317.json",
@@ -193,19 +206,6 @@
       "subject": "🎯 Best Setups: SAIL, QLYS, FROG · 75 BO (1 NEW) | SPY +3.0% QQQ +4.1% — 13:37 ET",
       "breakoutCount": 75,
       "moverCount": 81,
-      "decision": "NO",
-      "score": 52
-    },
-    {
-      "id": "zanger-2026-12-17-1326",
-      "file": "zanger-2026-12-17-1326.json",
-      "date": "2026-12-17",
-      "et": "2026-12-17 13:26 ET",
-      "phase": "midday",
-      "label": "2026-12-17 13:26 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: SAIL, ENTG, GEO · 77 BO (57 NEW) | SPY +3.1% QQQ +4.1% — 13:26 ET",
-      "breakoutCount": 77,
-      "moverCount": 84,
       "decision": "NO",
       "score": 52
     }
