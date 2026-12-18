@@ -1,22 +1,15 @@
 {
- "generated": "2026-12-17T18:24",
- "universe": 2934,
- "in_layer": 2419,
+ "generated": "2026-12-18T08:11",
+ "universe": 2937,
+ "in_layer": 2428,
  "layers": 161,
  "checks": [
   {
    "id": "dead_curated",
    "label": "Curated layer tickers missing from the universe",
-   "count": 6,
-   "items": [
-    "Battery Materials:LAC",
-    "GLP-1 / Metabolic:ALT",
-    "Lithium:LAC",
-    "Luxury + Apparel:ELA",
-    "Oil Field Equipment:VAL",
-    "Specialty Metals:MEC"
-   ],
-   "status": "warn",
+   "count": 0,
+   "items": [],
+   "status": "ok",
    "note": "acquired / renamed / delisted, or a new listing not yet ingested"
   },
   {
@@ -38,9 +31,11 @@
   {
    "id": "unplaced_liquid",
    "label": "Liquid (\u2265$10M/day) names in no layer",
-   "count": 1,
+   "count": 3,
    "items": [
-    "JMUB"
+    "JMUB",
+    "GLPI",
+    "LAC"
    ],
    "status": "warn",
    "note": ""
@@ -63,8 +58,8 @@
     "FDXF",
     "BSP",
     "MBGL",
-    "HTHT",
-    "DFAC"
+    "DFAC",
+    "HTHT"
    ],
    "status": "warn",
    "note": ""
@@ -72,9 +67,8 @@
   {
    "id": "young_unranked",
    "label": "Listings 2\u201312 months old with no RS rank",
-   "count": 2,
+   "count": 1,
    "items": [
-    "YSS(2026-01-29)",
     "AACI(2026-03-27)"
    ],
    "status": "warn",
@@ -91,14 +85,13 @@
   {
    "id": "stale_prices",
    "label": "Liquid names whose price history is behind 2026-12-17",
-   "count": 7,
+   "count": 6,
    "items": [
     "ARQQ",
     "CWH",
     "IRDM",
     "KDK",
     "OGN",
-    "RCAT",
     "UAMY"
    ],
    "status": "ok",
