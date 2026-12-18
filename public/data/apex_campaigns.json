@@ -38,7 +38,7 @@
   "px": 212.08,
   "layer": "Oncology",
   "peak": 268.83,
-  "last_seen": "2026-12-17",
+  "last_seen": "2026-12-18",
   "ondeck": false
  },
  "TGTX": {
@@ -165,7 +165,7 @@
   "entered": "2026-12-09",
   "px": 43.21,
   "layer": "Cloud + Network Sec",
-  "peak": 45.63,
+  "peak": 48.13,
   "last_seen": "2026-12-18",
   "ondeck": true
  },
@@ -191,7 +191,7 @@
   "entered": "2026-12-02",
   "px": 17.19,
   "layer": "Threat Operations",
-  "peak": 19.35,
+  "peak": 20.29,
   "last_seen": "2026-12-18",
   "ondeck": true
  },
@@ -215,7 +215,7 @@
   "entered": "2026-12-04",
   "px": 466.61,
   "layer": "Platform + Endpoint",
-  "peak": 466.61,
+  "peak": 486.77,
   "last_seen": "2026-12-18",
   "ondeck": true
  },
@@ -223,7 +223,7 @@
   "entered": "2026-12-08",
   "px": 32.22,
   "layer": "Platform + Endpoint",
-  "peak": 33.68,
+  "peak": 34.15,
   "last_seen": "2026-12-18",
   "ondeck": true
  },
@@ -258,7 +258,7 @@
   "px": 1047.16,
   "layer": "Oncology",
   "peak": 1047.16,
-  "last_seen": "2026-12-17",
+  "last_seen": "2026-12-18",
   "ondeck": true
  },
  "RVMD": {
@@ -306,6 +306,22 @@
   "px": 97.61,
   "layer": "Memory + Storage",
   "peak": 97.61,
+  "last_seen": "2026-12-18",
+  "ondeck": false
+ },
+ "BAH": {
+  "entered": "2026-12-18",
+  "px": 106.95,
+  "layer": "Autonomous + AI Defense",
+  "peak": 106.95,
+  "last_seen": "2026-12-18",
+  "ondeck": true
+ },
+ "PLTR": {
+  "entered": "2026-12-18",
+  "px": 203.4,
+  "layer": "Autonomous + AI Defense",
+  "peak": 203.4,
   "last_seen": "2026-12-18",
   "ondeck": false
  }

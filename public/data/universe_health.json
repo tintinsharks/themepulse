@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-18T08:11",
- "universe": 2937,
- "in_layer": 2428,
+ "generated": "2026-12-18T18:08",
+ "universe": 2928,
+ "in_layer": 2416,
  "layers": 161,
  "checks": [
   {
@@ -50,10 +50,10 @@
     "HONA",
     "VYLR",
     "SUNB",
-    "MMED",
     "QNT",
-    "JMUB",
+    "MMED",
     "JCPB",
+    "JMUB",
     "FRVO",
     "FDXF",
     "BSP",
@@ -84,14 +84,14 @@
   },
   {
    "id": "stale_prices",
-   "label": "Liquid names whose price history is behind 2026-12-17",
+   "label": "Liquid names whose price history is behind 2026-12-18",
    "count": 6,
    "items": [
-    "ARQQ",
-    "CWH",
     "IRDM",
     "KDK",
-    "OGN",
+    "METC",
+    "MKTX",
+    "TE",
     "UAMY"
    ],
    "status": "ok",
