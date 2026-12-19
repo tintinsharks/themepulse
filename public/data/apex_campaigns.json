@@ -14,7 +14,7 @@
   "px": 45.81,
   "layer": "Threat Operations",
   "peak": 57.54,
-  "last_seen": "2026-12-18",
+  "last_seen": "2026-12-19",
   "ondeck": false
  },
  "CDNA": {
@@ -166,7 +166,7 @@
   "px": 43.21,
   "layer": "Cloud + Network Sec",
   "peak": 48.13,
-  "last_seen": "2026-12-18",
+  "last_seen": "2026-12-19",
   "ondeck": true
  },
  "ZS": {
@@ -174,7 +174,7 @@
   "px": 260.46,
   "layer": "Cloud + Network Sec",
   "peak": 302.75,
-  "last_seen": "2026-12-18",
+  "last_seen": "2026-12-19",
   "ondeck": false
  },
  "NET": {
@@ -191,8 +191,8 @@
   "entered": "2026-12-02",
   "px": 17.19,
   "layer": "Threat Operations",
-  "peak": 20.29,
-  "last_seen": "2026-12-18",
+  "peak": 20.34,
+  "last_seen": "2026-12-19",
   "ondeck": true
  },
  "LAES": {
@@ -200,7 +200,7 @@
   "px": 3.01,
   "layer": "Platform + Endpoint",
   "peak": 4.0,
-  "last_seen": "2026-12-17",
+  "last_seen": "2026-12-19",
   "ondeck": false
  },
  "QLYS": {
@@ -224,7 +224,7 @@
   "px": 32.22,
   "layer": "Platform + Endpoint",
   "peak": 34.15,
-  "last_seen": "2026-12-18",
+  "last_seen": "2026-12-19",
   "ondeck": true
  },
  "DHT": {
@@ -240,18 +240,16 @@
   "px": 50.43,
   "layer": "Tankers",
   "peak": 51.58,
-  "last_seen": "2026-12-14",
+  "last_seen": "2026-12-19",
   "ondeck": false
  },
  "INSW": {
-  "entered": "2026-12-10",
-  "px": 104.77,
+  "entered": "2026-12-19",
+  "px": 103.05,
   "layer": "Tankers",
-  "peak": 104.77,
-  "last_seen": "2026-12-11",
-  "ondeck": true,
-  "exited": "2026-12-17",
-  "exit_px": 93.89
+  "peak": 103.05,
+  "last_seen": "2026-12-19",
+  "ondeck": true
  },
  "REGN": {
   "entered": "2026-12-11",
@@ -313,16 +311,16 @@
   "entered": "2026-12-18",
   "px": 106.95,
   "layer": "Autonomous + AI Defense",
-  "peak": 106.95,
-  "last_seen": "2026-12-18",
+  "peak": 107.1,
+  "last_seen": "2026-12-19",
   "ondeck": true
  },
  "PLTR": {
   "entered": "2026-12-18",
   "px": 203.4,
   "layer": "Autonomous + AI Defense",
-  "peak": 203.4,
-  "last_seen": "2026-12-18",
+  "peak": 204.26,
+  "last_seen": "2026-12-19",
   "ondeck": false
  }
 }

@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-18",
-  "generated": "2026-12-18 18:03",
-  "vix": 18.21,
+  "date": "2026-12-19",
+  "generated": "2026-12-19 08:00",
+  "vix": 17.39,
   "vixChg": null,
-  "tenYearYield": 4.98,
+  "tenYearYield": 4.979,
   "yieldBps": 1,
-  "dxy": 105.945,
-  "dxyChg": -0.673,
+  "dxy": 106.441,
+  "dxyChg": 0.396,
   "putCallRatio": null,
   "regime": "MIXED",
-  "regimeReason": "Leaning bullish but mixed: moderate vol, dollar weak",
+  "regimeReason": "Leaning bullish but mixed: moderate vol",
   "t2108": null,
   "ratio5d": null
 }
