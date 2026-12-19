@@ -9,6 +9,9 @@ import {
   computeDiagnostics,
   parseFidelityActivityCsv,
   rootTickerOf,
+  computeMaxDrawdown,
+  buildBenchmarkSeries,
+  DEFAULT_STARTING_CAPITAL,
 } from "./expectancyMath.js";
 
 test("baseline 2026 Jan–Dec 18 expectancy matches verified Z30-271367 audit", () => {
@@ -92,4 +95,34 @@ test("Fidelity Activity CSV parser groups multi-fill campaigns & ignores SPAXX/G
   assert.equal(parsed.campaigns[0].type, "L");
   assert.ok(Math.abs((parsed.campaigns[0].proc - parsed.campaigns[0].cost) - (-492.65)) < 0.02);
   assert.equal(parsed.openCount, 1); // S still open
+});
+
+test("computeMaxDrawdown and buildBenchmarkSeries align SPY/QQQ YTD performance accurately", () => {
+  const rows = simulateCampaigns(getBaselineCampaigns());
+  const dd = computeMaxDrawdown(rows, { baseCapital: DEFAULT_STARTING_CAPITAL });
+  assert.ok(dd.dollars < -10000, `Expected meaningful peak-to-trough drawdown, got ${dd.dollars}`);
+  assert.ok(dd.pct < -3 && dd.pct > -20, `Expected drawdown % between -3% and -20%, got ${dd.pct}`);
+
+  const syntheticSpy = [
+    { date: "2025-12-31", close: 600 },
+    { date: "2026-01-15", close: 612 },
+    { date: "2026-01-30", close: 618 },
+    { date: "2026-06-30", close: 645 },
+    { date: "2026-12-01", close: 678 },
+    { date: "2026-12-18", close: 690 },
+  ];
+  const bench = buildBenchmarkSeries(syntheticSpy, rows, { year: 2026, baseCapital: DEFAULT_STARTING_CAPITAL });
+  assert.ok(bench);
+  assert.equal(bench.points.length, rows.length + 1);
+  assert.equal(bench.points[0].pct, 0);
+  assert.ok(Math.abs(bench.ytdPct - 15.0) < 0.01, `Expected +15.0% YTD, got ${bench.ytdPct}`);
+  assert.ok(Math.abs(bench.ytdDollars - (0.15 * DEFAULT_STARTING_CAPITAL)) < 1);
+
+  // Sub-slice (Dec Only) anchors to prior-month close (Jun 30 = 645 in synthetic set -> 690 = +6.98%)
+  const decRows = simulateCampaigns(getBaselineCampaigns(), { vehicle: "Dec" });
+  const decBench = buildBenchmarkSeries(syntheticSpy, decRows, { year: 2026, baseCapital: DEFAULT_STARTING_CAPITAL });
+  assert.ok(decBench);
+  assert.equal(decBench.points.length, decRows.length + 1);
+  assert.equal(decBench.points[0].pct, 0);
+  assert.ok(Math.abs(decBench.ytdPct - ((690 / 645 - 1) * 100)) < 0.01);
 });

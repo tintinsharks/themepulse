@@ -12,14 +12,18 @@
 import { useMemo, useRef, useState } from "react";
 import { FONT_MONO, FONT_SANS } from "../styles.js";
 import {
+  BASE_CAPITAL_STORAGE_KEY,
+  DEFAULT_STARTING_CAPITAL,
   DOL_CAP_STEPS,
   EXTRA_TRADES_STORAGE_KEY,
   MONTHS,
   PCT_CAP_STEPS,
   VEHICLE_LABELS,
+  buildBenchmarkSeries,
   computeDiagnostics,
   computeDistributionBuckets,
   computeExpectancyStats,
+  computeMaxDrawdown,
   computeMonthlyBreakdown,
   getBaselineCampaigns,
   normalizeCampaign,
@@ -36,6 +40,22 @@ function fmtDollar(v, showSign = true) {
   return (n >= 0 ? "+" : "-") + str;
 }
 
+function fmtPct(v, showSign = true) {
+  const n = Number(v) || 0;
+  const abs = Math.abs(n).toFixed(1) + "%";
+  if (!showSign) return abs;
+  return (n >= 0 ? "+" : "-") + abs;
+}
+
+function readBaseCapital() {
+  try {
+    const n = Number(localStorage.getItem(BASE_CAPITAL_STORAGE_KEY));
+    return Number.isFinite(n) && n >= 1000 ? n : DEFAULT_STARTING_CAPITAL;
+  } catch {
+    return DEFAULT_STARTING_CAPITAL;
+  }
+}
+
 function readExtraCampaigns() {
   try {
     const raw = JSON.parse(localStorage.getItem(EXTRA_TRADES_STORAGE_KEY) || "[]");
@@ -48,6 +68,7 @@ function readExtraCampaigns() {
 
 export default function ExpectancyPanel({
   A,
+  idxBars,
   onTicker,
   chartOpen = false,
   onToggleChart,
@@ -58,6 +79,21 @@ export default function ExpectancyPanel({
   const [dolIdx, setDolIdx] = useState(0);
   const [pctIdx, setPctIdx] = useState(0);
   const [twoStrike, setTwoStrike] = useState(false);
+
+  // Performance & benchmark overlay controls
+  const [chartMode, setChartMode] = useState("pct"); // "pct" | "usd"
+  const [showSpy, setShowSpy] = useState(true);
+  const [showQqq, setShowQqq] = useState(true);
+  const [baseCapital, setBaseCapital] = useState(readBaseCapital);
+
+  const handleBaseCapitalChange = (raw) => {
+    const n = Number(String(raw).replace(/[^0-9.]/g, ""));
+    if (!Number.isFinite(n) || n <= 0) return;
+    setBaseCapital(n);
+    try {
+      localStorage.setItem(BASE_CAPITAL_STORAGE_KEY, String(n));
+    } catch { /* storage blocked */ }
+  };
 
   // Ledger controls
   const [search, setSearch] = useState("");
@@ -99,6 +135,23 @@ export default function ExpectancyPanel({
   const actStats = useMemo(() => computeExpectancyStats(rows, false), [rows]);
   const simStats = useMemo(() => computeExpectancyStats(rows, true), [rows]);
   const curStats = simOn ? simStats : actStats;
+  const maxDd = useMemo(
+    () => computeMaxDrawdown(rows, { useSim: simOn, baseCapital }),
+    [rows, simOn, baseCapital]
+  );
+
+  const spyBench = useMemo(
+    () => buildBenchmarkSeries(idxBars?.SPY, rows, { year: 2026, baseCapital }),
+    [idxBars?.SPY, rows, baseCapital]
+  );
+  const qqqBench = useMemo(
+    () => buildBenchmarkSeries(idxBars?.QQQ, rows, { year: 2026, baseCapital }),
+    [idxBars?.QQQ, rows, baseCapital]
+  );
+  const curReturnPct = baseCapital > 0 ? (curStats.net / baseCapital) * 100 : 0;
+  const actReturnPct = baseCapital > 0 ? (actStats.net / baseCapital) * 100 : 0;
+  const alphaSpy = spyBench ? curReturnPct - spyBench.ytdPct : null;
+  const alphaQqq = qqqBench ? curReturnPct - qqqBench.ytdPct : null;
 
   const monthly = useMemo(() => computeMonthlyBreakdown(rows, simOn), [rows, simOn]);
   const buckets = useMemo(() => computeDistributionBuckets(rows, simOn), [rows, simOn]);
@@ -128,19 +181,21 @@ export default function ExpectancyPanel({
     return out;
   }, [rows, search, monthFilter, resultFilter, sortBy]);
 
-  // Cumulative curve geometry
+  // Cumulative curve geometry (% Performance or $ P&L + optional SPY/QQQ overlays)
   const curve = useMemo(() => {
     const W = 960;
-    const H = 250;
+    const H = 260;
     const padL = 62;
     const padR = 16;
     const padT = 16;
     const padB = 26;
+    const cap = baseCapital > 0 ? baseCapital : DEFAULT_STARTING_CAPITAL;
+    const isPct = chartMode === "pct";
 
     let runA = 0;
     let runS = 0;
-    const ptsA = [{ x: 0, y: 0, d: null }];
-    const ptsS = [{ x: 0, y: 0, d: null }];
+    const ptsA = [{ x: 0, usd: 0, pct: 0, v: 0, d: null }];
+    const ptsS = [{ x: 0, usd: 0, pct: 0, v: 0, d: null }];
     const mStarts = [];
     let prevM = "";
 
@@ -151,31 +206,57 @@ export default function ExpectancyPanel({
       }
       runA += d.pnl;
       runS += d.spnl;
-      ptsA.push({ x: i + 1, y: runA, d });
-      ptsS.push({ x: i + 1, y: runS, d });
+      const pctA = (runA / cap) * 100;
+      const pctS = (runS / cap) * 100;
+      ptsA.push({ x: i + 1, usd: runA, pct: pctA, v: isPct ? pctA : runA, d });
+      ptsS.push({ x: i + 1, usd: runS, pct: pctS, v: isPct ? pctS : runS, d });
     });
 
-    const allY = [...ptsA.map((p) => p.y), ...(simOn ? ptsS.map((p) => p.y) : [])];
+    const ptsSpy = showSpy && spyBench
+      ? spyBench.points.map((p) => ({ ...p, v: isPct ? p.pct : p.dollars }))
+      : null;
+    const ptsQqq = showQqq && qqqBench
+      ? qqqBench.points.map((p) => ({ ...p, v: isPct ? p.pct : p.dollars }))
+      : null;
+
+    const allY = [
+      ...ptsA.map((p) => p.v),
+      ...(simOn ? ptsS.map((p) => p.v) : []),
+      ...(ptsSpy ? ptsSpy.map((p) => p.v) : []),
+      ...(ptsQqq ? ptsQqq.map((p) => p.v) : []),
+    ];
     const minY = Math.min(0, ...allY);
-    const maxY = Math.max(1000, ...allY);
+    const maxY = Math.max(isPct ? 5 : 1000, ...allY);
     const rngY = maxY - minY || 1;
     const sx = (x) => padL + (x / Math.max(1, rows.length)) * (W - padL - padR);
     const sy = (y) => padT + (1 - (y - minY) / rngY) * (H - padT - padB);
     const y0 = sy(0);
 
-    const pathA = ptsA.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p.x).toFixed(1)},${sy(p.y).toFixed(1)}`).join(" ");
+    const toPath = (pts) =>
+      pts.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p.x).toFixed(1)},${sy(p.v).toFixed(1)}`).join(" ");
+
+    const pathA = toPath(ptsA);
     const areaA = `${pathA} L${sx(rows.length).toFixed(1)},${y0.toFixed(1)} L${sx(0).toFixed(1)},${y0.toFixed(1)} Z`;
-    const pathS = simOn
-      ? ptsS.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p.x).toFixed(1)},${sy(p.y).toFixed(1)}`).join(" ")
-      : "";
+    const pathS = simOn ? toPath(ptsS) : "";
+    const pathSpy = ptsSpy ? toPath(ptsSpy) : "";
+    const pathQqq = ptsQqq ? toPath(ptsQqq) : "";
 
     const yTicks = [0, 1, 2, 3, 4].map((k) => {
       const val = minY + (rngY * k) / 4;
-      return { val, y: sy(val) };
+      const label = isPct
+        ? `${val >= 0 ? "+" : ""}${val.toFixed(0)}%`
+        : `${val < 0 ? "-" : ""}$${Math.round(Math.abs(val) / 1000)}k`;
+      return { val, y: sy(val), label };
     });
 
-    return { W, H, padL, padR, padT, padB, ptsA, ptsS, mStarts, sx, sy, y0, pathA, areaA, pathS, yTicks };
-  }, [rows, simOn]);
+    return {
+      W, H, padL, padR, padT, padB,
+      ptsA, ptsS, ptsSpy, ptsQqq,
+      mStarts, sx, sy, y0,
+      pathA, areaA, pathS, pathSpy, pathQqq,
+      yTicks,
+    };
+  }, [rows, simOn, chartMode, baseCapital, showSpy, showQqq, spyBench, qqqBench]);
 
   const handleTickerClick = (label) => {
     const sym = rootTickerOf(label);
@@ -291,6 +372,8 @@ export default function ExpectancyPanel({
 
   const hoveredA = hoverIdx != null ? curve.ptsA[hoverIdx] : null;
   const hoveredS = hoverIdx != null ? curve.ptsS[hoverIdx] : null;
+  const hoveredSpy = hoverIdx != null && curve.ptsSpy ? curve.ptsSpy[hoverIdx] : null;
+  const hoveredQqq = hoverIdx != null && curve.ptsQqq ? curve.ptsQqq[hoverIdx] : null;
 
   const maxBucketSum = Math.max(1, ...buckets.map((b) => Math.abs(b.sum)));
   const maxWinVal = topWinners.length ? topWinners[0][simOn ? "spnl" : "pnl"] : 1;
@@ -340,9 +423,6 @@ export default function ExpectancyPanel({
             >
               {allCampaigns.length} Active Campaigns · Jan–Dec 18, 2026
             </span>
-          </div>
-          <div style={{ fontSize: 11, color: A.textMuted, marginTop: 3 }}>
-            Economic cash-flow basis (flat→flat, wash-sale adjusted, legacy pre-2026 GME excluded). Click any ticker to inspect chart.
           </div>
         </div>
 
@@ -571,22 +651,32 @@ export default function ExpectancyPanel({
         </div>
       </div>
 
-      {/* 6 Reactive KPI Cards */}
+      {/* 7 Reactive KPI Cards (Performance + Expectancy) */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
           gap: 10,
         }}
       >
         {[
+          {
+            label: "Performance (Realized)",
+            val: fmtPct(curReturnPct),
+            color: curReturnPct >= 0 ? A.green : A.red,
+            sub: alphaSpy != null && alphaQqq != null
+              ? `vs SPY ${fmtPct(alphaSpy)} · QQQ ${fmtPct(alphaQqq)}`
+              : simOn
+                ? `Act ${fmtPct(actReturnPct)} on ${fmtDollar(baseCapital, false)}`
+                : `on ${fmtDollar(baseCapital, false)} base`,
+          },
           {
             label: "Net Realized P&L",
             val: fmtDollar(curStats.net),
             color: curStats.net >= 0 ? A.green : A.red,
             sub: simOn
               ? `Act ${fmtDollar(actStats.net)} (${fmtDollar(simStats.net - actStats.net)})`
-              : `${curStats.n} closed campaigns`,
+              : `Max DD ${fmtDollar(maxDd.dollars)} (${fmtPct(maxDd.pct)})`,
           },
           {
             label: "Win / Loss Rate",
@@ -631,23 +721,87 @@ export default function ExpectancyPanel({
         ))}
       </div>
 
-      {/* Interactive Cumulative Equity Curve */}
+      {/* Interactive Performance & Cumulative Equity Curve with SPY / QQQ Overlay */}
       <div style={cardStyle}>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 8 }}>
-          <span style={{ fontSize: 13, fontWeight: 700 }}>
-            Cumulative Realized Equity Curve
-          </span>
-          <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 11, color: A.textMuted }}>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+            <span style={{ fontSize: 13, fontWeight: 700 }}>
+              {chartMode === "pct" ? "Cumulative Performance (%)" : "Cumulative Realized P&L ($)"}
+            </span>
+            <div style={{ display: "inline-flex", gap: 3, padding: 2, borderRadius: 6, border: `1px solid ${A.border}`, background: A.bg }}>
+              <button
+                type="button"
+                onClick={() => setChartMode("pct")}
+                style={{ ...pillBtn(chartMode === "pct"), padding: "2px 8px", border: "none" }}
+              >
+                % Perf
+              </button>
+              <button
+                type="button"
+                onClick={() => setChartMode("usd")}
+                style={{ ...pillBtn(chartMode === "usd"), padding: "2px 8px", border: "none" }}
+              >
+                $ P&amp;L
+              </button>
+            </div>
+            <label style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 11, color: A.textMuted }}>
+              <span>Base $</span>
+              <input
+                type="number"
+                step="1000"
+                min="1000"
+                value={Math.round(baseCapital)}
+                onChange={(e) => handleBaseCapitalChange(e.target.value)}
+                style={{ ...inputStyle, width: 88, padding: "2px 6px", fontSize: 11 }}
+                title="Starting account equity used to compute % performance and scaled SPY/QQQ overlay"
+              />
+            </label>
+          </div>
+
+          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", fontSize: 11 }}>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 5, color: A.textDim, fontFamily: FONT_MONO }}>
               <span style={{ width: 12, height: 2, background: A.blue, display: "inline-block" }} />
-              Actual
+              Acct {fmtPct(actReturnPct)}
             </span>
             {simOn && (
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 5, color: A.green }}>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 5, color: A.green, fontFamily: FONT_MONO }}>
                 <span style={{ width: 12, height: 0, borderTop: `2px dashed ${A.green}`, display: "inline-block" }} />
-                Simulated ({fmtDollar(simStats.net - actStats.net)})
+                Sim {fmtPct(curReturnPct)}
               </span>
             )}
+            <button
+              type="button"
+              onClick={() => setShowSpy((v) => !v)}
+              style={{
+                ...pillBtn(showSpy, A.yellow),
+                padding: "2px 8px",
+                fontFamily: FONT_MONO,
+                background: showSpy ? "rgba(251,191,36,0.14)" : "transparent",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 5,
+              }}
+              title="Toggle SPY benchmark overlay"
+            >
+              <span style={{ width: 8, height: 2, background: A.yellow, display: "inline-block" }} />
+              SPY{spyBench ? ` ${fmtPct(spyBench.ytdPct)}` : ""}
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowQqq((v) => !v)}
+              style={{
+                ...pillBtn(showQqq, A.cyan),
+                padding: "2px 8px",
+                fontFamily: FONT_MONO,
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 5,
+              }}
+              title="Toggle QQQ benchmark overlay"
+            >
+              <span style={{ width: 8, height: 2, background: A.cyan, display: "inline-block" }} />
+              QQQ{qqqBench ? ` ${fmtPct(qqqBench.ytdPct)}` : ""}
+            </button>
           </div>
         </div>
 
@@ -675,7 +829,7 @@ export default function ExpectancyPanel({
                   fontSize="11.5"
                   fontFamily={FONT_MONO}
                 >
-                  {t.val < 0 ? "-" : ""}${Math.round(Math.abs(t.val) / 1000)}k
+                  {t.label}
                 </text>
               </g>
             ))}
@@ -706,7 +860,13 @@ export default function ExpectancyPanel({
             })}
 
             <path d={curve.areaA} fill={A.blue} opacity="0.12" />
-            <path d={curve.pathA} fill="none" stroke={A.blue} strokeWidth="2.3" strokeLinejoin="round" />
+            {curve.pathSpy && (
+              <path d={curve.pathSpy} fill="none" stroke={A.yellow} strokeWidth="1.8" opacity="0.9" strokeLinejoin="round" />
+            )}
+            {curve.pathQqq && (
+              <path d={curve.pathQqq} fill="none" stroke={A.cyan} strokeWidth="1.8" opacity="0.9" strokeLinejoin="round" />
+            )}
+            <path d={curve.pathA} fill="none" stroke={A.blue} strokeWidth="2.4" strokeLinejoin="round" />
 
             {simOn && (
               <path
@@ -730,9 +890,15 @@ export default function ExpectancyPanel({
                   strokeWidth="1"
                   opacity="0.4"
                 />
-                <circle cx={curve.sx(hoveredA.x)} cy={curve.sy(hoveredA.y)} r="4.5" fill={A.blue} />
+                {hoveredSpy && (
+                  <circle cx={curve.sx(hoveredSpy.x)} cy={curve.sy(hoveredSpy.v)} r="3.8" fill={A.yellow} />
+                )}
+                {hoveredQqq && (
+                  <circle cx={curve.sx(hoveredQqq.x)} cy={curve.sy(hoveredQqq.v)} r="3.8" fill={A.cyan} />
+                )}
+                <circle cx={curve.sx(hoveredA.x)} cy={curve.sy(hoveredA.v)} r="4.5" fill={A.blue} />
                 {simOn && hoveredS && (
-                  <circle cx={curve.sx(hoveredS.x)} cy={curve.sy(hoveredS.y)} r="4.5" fill={A.green} />
+                  <circle cx={curve.sx(hoveredS.x)} cy={curve.sy(hoveredS.v)} r="4.5" fill={A.green} />
                 )}
               </>
             )}
@@ -768,15 +934,27 @@ export default function ExpectancyPanel({
             >
               #{hoveredA.x} · {hoveredA.d.m} <strong>{hoveredA.d.t}</strong>{" "}
               <span style={{ color: hoveredA.d.pnl >= 0 ? A.green : A.red }}>
-                {fmtDollar(hoveredA.d.pnl)} ({hoveredA.d.pct >= 0 ? "+" : ""}{hoveredA.d.pct.toFixed(1)}%)
+                {fmtDollar(hoveredA.d.pnl)}
               </span>{" "}
-              · Cum: {fmtDollar(hoveredA.y)}
+              · Acct: <strong>{fmtPct(hoveredA.pct)}</strong> ({fmtDollar(hoveredA.usd)})
               {simOn && hoveredS && (
                 <>
                   {" · "}
                   <span style={{ color: A.green }}>
-                    Sim: {fmtDollar(hoveredS.y)}{hoveredA.d.skipped ? " (skipped)" : ""}
+                    Sim: {fmtPct(hoveredS.pct)}{hoveredA.d.skipped ? " (skip)" : ""}
                   </span>
+                </>
+              )}
+              {hoveredSpy && (
+                <>
+                  {" · "}
+                  <span style={{ color: A.yellow }}>SPY: {fmtPct(hoveredSpy.pct)}</span>
+                </>
+              )}
+              {hoveredQqq && (
+                <>
+                  {" · "}
+                  <span style={{ color: A.cyan }}>QQQ: {fmtPct(hoveredQqq.pct)}</span>
                 </>
               )}
             </div>

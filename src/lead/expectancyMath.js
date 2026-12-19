@@ -19,6 +19,8 @@ export const VEHICLE_LABELS = {
 };
 
 export const EXTRA_TRADES_STORAGE_KEY = "tp-expectancy-extra-v1";
+export const BASE_CAPITAL_STORAGE_KEY = "tp-expectancy-capital-v1";
+export const DEFAULT_STARTING_CAPITAL = 276331.27; // Official Fidelity Z30-271367 Jan 1, 2026 beginning value
 
 // Verified active closed round-trip campaigns — Fidelity Individual TOD (Z30-271367)
 // Jan 1 – Dec 18, 2026 (253 campaigns; excludes multi-year legacy GME hold & open Dec positions).
@@ -506,5 +508,120 @@ export function parseFidelityActivityCsv(csvText, { ignoreSymbols = ["SPAXX", "F
     openCount: Object.keys(pos).length,
     skippedRows,
     error: null,
+  };
+}
+
+// ── Performance & Benchmark (SPY / QQQ) Overlay Helpers ─────────────────────
+
+/** Compute peak-to-trough Max Drawdown ($ and % of baseCapital) across chronological rows. */
+export function computeMaxDrawdown(rows, { useSim = false, baseCapital = DEFAULT_STARTING_CAPITAL } = {}) {
+  const key = useSim ? "spnl" : "pnl";
+  let run = 0;
+  let peak = 0;
+  let maxDd = 0;
+  for (const d of rows) {
+    run += d[key] || 0;
+    if (run > peak) peak = run;
+    const dd = run - peak; // <= 0
+    if (dd < maxDd) maxDd = dd;
+  }
+  const cap = baseCapital > 0 ? baseCapital : DEFAULT_STARTING_CAPITAL;
+  return {
+    dollars: maxDd,
+    pct: (maxDd / cap) * 100,
+  };
+}
+
+/**
+ * Align daily OHLC bars for a benchmark (SPY / QQQ) onto the chronological
+ * campaign axis (`0..rows.length`) so both start at 0% on Jan 1 (anchored to
+ * the last trading close of `year - 1`, or first bar of `year` if unavailable).
+ *
+ * Returns `{ points: [{ x, pct, dollars, date }], ytdPct, ytdDollars }` or `null`
+ * if insufficient bars exist.
+ */
+export function buildBenchmarkSeries(bars, rows, {
+  year = 2026,
+  baseCapital = DEFAULT_STARTING_CAPITAL,
+} = {}) {
+  if (!Array.isArray(bars) || !bars.length || !Array.isArray(rows) || !rows.length) {
+    return null;
+  }
+
+  const valid = bars
+    .filter((b) => b && typeof b.date === "string" && Number.isFinite(Number(b.close)) && Number(b.close) > 0)
+    .map((b) => ({ date: b.date.slice(0, 10), close: Number(b.close) }))
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  const yearPrefix = `${year}-`;
+  const yearBars = valid.filter((b) => b.date.startsWith(yearPrefix));
+  if (!yearBars.length) return null;
+
+  // Anchor to last trading day of prior year (exact YTD basis); fallback to first trading day of year
+  const priorBars = valid.filter((b) => b.date < `${year}-01-01`);
+  const anchorClose = priorBars.length ? priorBars[priorBars.length - 1].close : yearBars[0].close;
+  if (!(anchorClose > 0)) return null;
+
+  // Group year bars by month abbreviation ("Jan".."Dec")
+  const byMonth = {};
+  for (const b of yearBars) {
+    const moIdx = Number(b.date.slice(5, 7)) - 1;
+    const m = MONTHS[moIdx];
+    if (m) (byMonth[m] ||= []).push(b);
+  }
+
+  // Count how many campaigns occur in each month within `rows`
+  const monthCounts = {};
+  for (const r of rows) {
+    monthCounts[r.m] = (monthCounts[r.m] || 0) + 1;
+  }
+
+  const cap = baseCapital > 0 ? baseCapital : DEFAULT_STARTING_CAPITAL;
+  const points = [{ x: 0, pct: 0, dollars: 0, date: `${year}-01-01` }];
+  const monthSeen = {};
+  let lastClose = anchorClose;
+  let lastDate = `${year}-01-01`;
+
+  // If the user filtered to a single month (e.g. Dec Only), anchor benchmark to start of first shown month
+  const firstMonth = rows[0]?.m;
+  const isSingleSubSlice = firstMonth && firstMonth !== "Jan";
+  let effectiveAnchor = anchorClose;
+  if (isSingleSubSlice) {
+    const firstMoIdx = MONTHS.indexOf(firstMonth);
+    const cutoff = `${year}-${String(firstMoIdx + 1).padStart(2, "0")}-01`;
+    const beforeSlice = valid.filter((b) => b.date < cutoff);
+    if (beforeSlice.length) {
+      effectiveAnchor = beforeSlice[beforeSlice.length - 1].close;
+    } else if (byMonth[firstMonth]?.length) {
+      effectiveAnchor = byMonth[firstMonth][0].close;
+    }
+    lastClose = effectiveAnchor;
+  }
+
+  rows.forEach((r, i) => {
+    monthSeen[r.m] = (monthSeen[r.m] || 0) + 1;
+    const k = monthSeen[r.m];
+    const totalInMo = monthCounts[r.m] || 1;
+    const mBars = byMonth[r.m];
+    if (mBars && mBars.length) {
+      const frac = totalInMo === 1 ? 1 : k / totalInMo;
+      const bIdx = Math.min(mBars.length - 1, Math.max(0, Math.round(frac * (mBars.length - 1))));
+      lastClose = mBars[bIdx].close;
+      lastDate = mBars[bIdx].date;
+    }
+    const pct = ((lastClose / effectiveAnchor) - 1) * 100;
+    points.push({
+      x: i + 1,
+      pct,
+      dollars: (pct / 100) * cap,
+      date: lastDate,
+    });
+  });
+
+  const last = points[points.length - 1];
+  return {
+    points,
+    ytdPct: last.pct,
+    ytdDollars: last.dollars,
   };
 }
