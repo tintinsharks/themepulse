@@ -41,7 +41,6 @@ import {
 } from "./ExecutionGuardrailUI.jsx";
 import {
   ALL_SCANS,
-  CLASSIC_SCANS,
   ELITE_RS_SCANS,
   SCAN_NOTES,
   evalScanHits,
@@ -142,7 +141,6 @@ const VALID_ADX_MODES = new Set(ADX_MODES.map(([k]) => k));
 const ADX_MODE_NOTES = Object.fromEntries(ADX_MODES.map(([k, , tip]) => [k, tip]));
 
 const VCS_SCAN = "vcs";
-const VCS_ACCENT = "#00E676";
 const VCS_MAX = 72;
 const VCS_BATCH_SIZE = 24;
 const VCS_CONCURRENCY = 2;
@@ -157,7 +155,55 @@ const TML_NOTE =
   "True Market Leaders (👑 Institutional $10B+ · $100M+ ADV · RS 90+ & 🚀 High-Beta $1B–$10B · $25M+ ADV · RS 95+) — live breadth verdict, Druckenmiller ROC², earnings guardrails & 30m/VCS overlays · click any row for Daily chart";
 const VALID_TML_SCOPES = new Set(["inst", "mid", "all"]);
 
-const VALID_SCANS = new Set([...ALL_SCANS.map(([k]) => k), PIVOT30_SCAN, EP_SCAN, INST13F_SCAN, ONEIL_SCAN, CONFLUENCE_SCAN, ATR_SCAN, ADX_SCAN, VCS_SCAN, TML_SCAN]);
+// Consolidated 3-Mode Scanner Architecture (26 pills → 3 focused modes, 4–6 pills visible at a time)
+const SCAN_GROUPS = [
+  {
+    id: "leaders",
+    label: "👑 Leaders",
+    accent: "#fbbf24",
+    tip: "Core leader discovery: My 2026 DNA, True Market Leaders, Theme Confluence, ATR Alpha / RS Blue Dot, Next Leaders & O'Neil CAN SLIM",
+    scans: ["mydna", TML_SCAN, CONFLUENCE_SCAN, ATR_SCAN, "nextlead", ONEIL_SCAN],
+  },
+  {
+    id: "setups",
+    label: "🎯 Entry Setups",
+    accent: "#fb923c",
+    tip: "Actionable breakout, pullback & gap triggers: ADXcellence (ADXpress/ADXtender), 30m Pivot, EP/BGU & Stockbee 20% Study",
+    scans: [ADX_SCAN, PIVOT30_SCAN, EP_SCAN, "s20"],
+  },
+  {
+    id: "momentum",
+    label: "⚡ Classic Momentum",
+    accent: "#4ade80",
+    tip: "Pure momentum & liquidity screens plus Red-Tape RS divergence and 13F institutional accumulation",
+    scans: ["m1m", "m3m", "m6m", "adr5liq", "grnred", INST13F_SCAN],
+  },
+];
+
+const ACTIVE_GROUP_SCANS = new Set(SCAN_GROUPS.flatMap((g) => g.scans));
+const SCAN_TO_GROUP = Object.fromEntries(
+  SCAN_GROUPS.flatMap((g) => g.scans.map((k) => [k, g.id]))
+);
+const RETIRED_SCAN_MAP = {
+  bluedot: ATR_SCAN,
+  rs95: "mydna",
+  resil: "mydna",
+  rsvol: "mydna",
+  vcs: ADX_SCAN,
+  antic: ADX_SCAN,
+  m1w: "m1m",
+  hot: "m1m",
+  strong: "adr5liq",
+  liquid: "adr5liq",
+};
+
+function resolveInitialScan(raw) {
+  if (ACTIVE_GROUP_SCANS.has(raw)) return raw;
+  const mapped = RETIRED_SCAN_MAP[raw];
+  if (mapped && ACTIVE_GROUP_SCANS.has(mapped)) return mapped;
+  return "mydna";
+}
+
 const ELITE_IDS = new Set(ELITE_RS_SCANS.map(([k]) => k));
 
 function normTicker(x) {
@@ -345,17 +391,20 @@ function ScannerPanel({
   const [whyEval, setWhyEval] = useState(null);
   const [scan, setScan] = useState(() => {
     try {
-      const saved = localStorage.getItem("tp-scan-tab");
-      if (VALID_SCANS.has(saved)) return saved;
+      return resolveInitialScan(localStorage.getItem("tp-scan-tab"));
     } catch { /* ignore */ }
-    return "bluedot";
+    return "mydna";
   });
   const [sort, setSort] = useState(() => {
     try {
-      const saved = localStorage.getItem("tp-scan-tab");
-      if (VALID_SCANS.has(saved)) return defaultSortFor(saved);
+      return defaultSortFor(resolveInitialScan(localStorage.getItem("tp-scan-tab")));
     } catch { /* ignore */ }
-    return defaultSortFor("bluedot");
+    return defaultSortFor("mydna");
+  });
+  const lastByGroupRef = useRef({
+    leaders: "mydna",
+    setups: ADX_SCAN,
+    momentum: "m1m",
   });
   const [minAdr, setMinAdr] = useState(null);
   const [noHealth, setNoHealth] = useState(() => {
@@ -579,9 +628,18 @@ function ScannerPanel({
   };
 
   const pick = (k) => {
+    const grp = SCAN_TO_GROUP[k];
+    if (grp) lastByGroupRef.current[grp] = k;
     setScan(k);
     setSort(defaultSortFor(k));
     try { localStorage.setItem("tp-scan-tab", k); } catch { /* ignore */ }
+  };
+
+  const pickGroup = (groupId) => {
+    const grp = SCAN_GROUPS.find((g) => g.id === groupId);
+    if (!grp) return;
+    const target = lastByGroupRef.current[groupId] || grp.scans[0];
+    pick(ACTIVE_GROUP_SCANS.has(target) ? target : grp.scans[0]);
   };
 
   const profiles = useRvolProfiles();
@@ -2546,23 +2604,62 @@ function ScannerPanel({
     } catch { /* ignore */ }
   };
 
-  const tmlPillActive = scan === TML_SCAN;
   const tmlPillCount = tmlData.counts.mid > 0
     ? `${tmlData.counts.inst}·${tmlData.counts.mid}`
     : tmlData.counts.inst;
-
-  const pivotPillActive = scan === PIVOT30_SCAN;
   const pivotPillCount = pivotUpdatedAt
     ? pivotActionableRows.length
     : pivotCandidates.length;
-  const vcsPillActive = scan === VCS_SCAN;
-  const vcsPillCount = vcsLoadedCount > 0
-    ? (vcsCounts.critical > 0 ? `${vcsCounts.critical}·${vcsCounts.all60}` : vcsCounts.all60)
-    : vcsCandidates.length;
-  const epPillActive = scan === EP_SCAN;
   const epPillCount = epLiveRows.length > 0
     ? `${epLiveRows.length}·${epPegRows.length}`
     : epPegRows.length;
+
+  const activeGroupId = SCAN_TO_GROUP[scan] || "leaders";
+  const activeGroup = SCAN_GROUPS.find((g) => g.id === activeGroupId) || SCAN_GROUPS[0];
+
+  const scanMeta = {
+    mydna: { label: "🧬 My 2026 DNA", accent: "#f59e0b", count: counts.mydna, tip: SCAN_NOTES.mydna },
+    [TML_SCAN]: { label: "👑 TML", accent: TML_ACCENT, count: tmlPillCount, tip: TML_NOTE },
+    [CONFLUENCE_SCAN]: {
+      label: "⚡ Confluence",
+      accent: CONFLUENCE_ACCENT,
+      count: confluenceCounts.apex ? `${confluenceCounts.apex}★·${confluenceCounts.dual}` : confluenceCounts.dual,
+      tip: "Dual-Engine Confluence Scan: Theme & Layer Tail-Wind × Breakout & Setup Engine (★ Go-To/Zanger/2DT/Early/Pullback)",
+    },
+    [ATR_SCAN]: {
+      label: "👑 ATR Alpha · 🔵",
+      accent: ATR_ACCENT,
+      count: atrCounts.bluedot,
+      tip: "ATR Alpha Focus: RS 🔵 Leaders inside broadly participating strong groups + Group Leaders with 1-click Multi-Chart Wall",
+    },
+    nextlead: { label: "🌱 Next Leaders", accent: "#34d399", count: counts.nextlead, tip: SCAN_NOTES.nextlead },
+    [ONEIL_SCAN]: {
+      label: "O'Neil CAN SLIM",
+      accent: ONEIL_ACCENT,
+      count: oneilPre.counts[oneilMode] ?? oneilPre.counts.canslim,
+      tip: "O'Neil CAN SLIM Suite: C+A Leaders, New IPOs, S·Supply, Top-3 Groups, 1B/2B Bases & Vol % Rise",
+    },
+    [ADX_SCAN]: {
+      label: "📈 ADXcellence",
+      accent: ADX_ACCENT,
+      count: adxCounts.all,
+      tip: "Dr. Charles Schaap ADXcellence Studio: ADXpress (early momentum emergence) & ADXtender (20 EMA continuation) with Wilder DMI(13,8)",
+    },
+    [PIVOT30_SCAN]: { label: "30m Pivot", accent: PIVOT30_ACCENT, count: pivotPillCount, tip: PIVOT30_NOTE },
+    [EP_SCAN]: { label: "⚡ EP / BGU", accent: EP_ACCENT, count: epPillCount, tip: EP_NOTE },
+    s20: { label: "20% Study", accent: "#34d399", count: counts.s20, tip: SCAN_NOTES.s20 },
+    m1m: { label: "Momentum 1M", accent: A.green, count: counts.m1m, tip: SCAN_NOTES.m1m },
+    m3m: { label: "Momentum 3M", accent: A.green, count: counts.m3m, tip: SCAN_NOTES.m3m },
+    m6m: { label: "Momentum 6M", accent: A.green, count: counts.m6m, tip: SCAN_NOTES.m6m },
+    adr5liq: { label: "ADR 5%+ Liquid", accent: "#38bdf8", count: counts.adr5liq, tip: SCAN_NOTES.adr5liq },
+    grnred: { label: "Green on Red", accent: "#f472b6", count: counts.grnred, tip: SCAN_NOTES.grnred, hotDot: redTape },
+    [INST13F_SCAN]: {
+      label: "13F Net %",
+      accent: INST13F_ACCENT,
+      count: `${inst13f.counts.up}↑·${inst13f.counts.down}↓`,
+      tip: INST13F_NOTE,
+    },
+  };
 
   return (
     <Card
@@ -2617,21 +2714,76 @@ function ScannerPanel({
       }
     >
       <MarketGuardrailBanner A={A} brief={latestBrief} breadth={breadth} />
-      {/* Row 1: Elite Relative Strength Scans + 30m Pivot */}
-      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 5, marginBottom: 6 }}>
-        <span style={{ fontSize: 10, fontWeight: 800, color: "#fbbf24", letterSpacing: 0.5, marginRight: 2 }}>ELITE RS</span>
-        {ELITE_RS_SCANS.map(([k, label, accent]) => {
+
+      {/* Row 1: Consolidated 3-Mode Switcher (Leaders · Entry Setups · Classic Momentum) */}
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, marginBottom: 7 }}>
+        <div
+          style={{
+            display: "inline-flex",
+            flexWrap: "wrap",
+            gap: 3,
+            padding: 3,
+            borderRadius: 10,
+            border: `1px solid ${A.border}`,
+            background: A.bg,
+          }}
+        >
+          {SCAN_GROUPS.map((g) => {
+            const isActive = g.id === activeGroupId;
+            const showRedDot = g.id === "momentum" && redTape && !isActive;
+            return (
+              <button
+                key={g.id}
+                type="button"
+                onClick={() => pickGroup(g.id)}
+                title={g.tip}
+                style={{
+                  background: isActive ? `${g.accent}22` : "transparent",
+                  border: `1px solid ${isActive ? `${g.accent}88` : "transparent"}`,
+                  color: isActive ? g.accent : A.textDim,
+                  borderRadius: 7,
+                  padding: "4px 11px",
+                  fontSize: 11.5,
+                  fontWeight: isActive ? 700 : 600,
+                  cursor: "pointer",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                <span>{g.label}</span>
+                <span style={{ fontFamily: MONO, fontSize: 10, color: isActive ? g.accent : A.textMuted, opacity: 0.85 }}>
+                  {g.scans.length}
+                </span>
+                {showRedDot && (
+                  <span
+                    title="SPY or QQQ is red today — Green on Red scan is active inside Classic Momentum"
+                    style={{ width: 6, height: 6, borderRadius: 3, background: "#f472b6", display: "inline-block" }}
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Row 2: Active Mode Sub-Pills (only 4–6 crisp scans visible at once) */}
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 5, marginBottom: 8 }}>
+        {activeGroup.scans.map((k) => {
+          const m = scanMeta[k];
+          if (!m) return null;
           const active = scan === k;
-          const isHotRed = k === "grnred" && redTape;
           return (
             <button
               key={k}
               type="button"
               onClick={() => pick(k)}
+              title={m.tip}
               style={{
-                background: active ? `${accent}20` : "transparent",
-                border: `1px solid ${active ? accent : A.border}`,
-                color: active ? accent : A.textDim,
+                background: active ? `${m.accent}20` : "transparent",
+                border: `1px solid ${active ? m.accent : A.border}`,
+                color: active ? m.accent : A.textDim,
                 borderRadius: 14,
                 padding: "3px 10px",
                 fontSize: 11,
@@ -2642,254 +2794,19 @@ function ScannerPanel({
                 gap: 5,
               }}
             >
-              <span>{label}</span>
-              <span style={{ color: active ? accent : A.textMuted, fontFamily: MONO, fontSize: 10.5, fontWeight: 500 }}>{counts[k]}</span>
-              {isHotRed && (
-                <span title="SPY or QQQ is red today — prime Green-on-Red Tape conditions" style={{ width: 6, height: 6, borderRadius: 3, background: "#f472b6", display: "inline-block" }} />
+              <span>{m.label}</span>
+              <span style={{ color: active ? m.accent : A.textMuted, fontFamily: MONO, fontSize: 10.5, fontWeight: 500 }}>
+                {m.count}
+              </span>
+              {m.hotDot && (
+                <span
+                  title="SPY or QQQ is red today — prime Green-on-Red Tape conditions"
+                  style={{ width: 6, height: 6, borderRadius: 3, background: "#f472b6", display: "inline-block" }}
+                />
               )}
             </button>
           );
         })}
-        <button
-          key={PIVOT30_SCAN}
-          type="button"
-          onClick={() => pick(PIVOT30_SCAN)}
-          title={PIVOT30_NOTE}
-          style={{
-            background: pivotPillActive ? `${PIVOT30_ACCENT}20` : "transparent",
-            border: `1px solid ${pivotPillActive ? PIVOT30_ACCENT : A.border}`,
-            color: pivotPillActive ? PIVOT30_ACCENT : A.textDim,
-            borderRadius: 14,
-            padding: "3px 10px",
-            fontSize: 11,
-            fontWeight: pivotPillActive ? 700 : 600,
-            cursor: "pointer",
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 5,
-          }}
-        >
-          <span>30m Pivot</span>
-          <span style={{ color: pivotPillActive ? PIVOT30_ACCENT : A.textMuted, fontFamily: MONO, fontSize: 10.5, fontWeight: 500 }}>
-            {pivotPillCount}
-          </span>
-        </button>
-        <button
-          key={EP_SCAN}
-          type="button"
-          onClick={() => pick(EP_SCAN)}
-          title={EP_NOTE}
-          style={{
-            background: epPillActive ? `${EP_ACCENT}20` : "transparent",
-            border: `1px solid ${epPillActive ? EP_ACCENT : A.border}`,
-            color: epPillActive ? EP_ACCENT : A.textDim,
-            borderRadius: 14,
-            padding: "3px 10px",
-            fontSize: 11,
-            fontWeight: epPillActive ? 700 : 600,
-            cursor: "pointer",
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 5,
-          }}
-        >
-          <span>⚡ EP / BGU</span>
-          <span style={{ color: epPillActive ? EP_ACCENT : A.textMuted, fontFamily: MONO, fontSize: 10.5, fontWeight: 500 }}>
-            {epPillCount}
-          </span>
-        </button>
-        <button
-          key={INST13F_SCAN}
-          type="button"
-          onClick={() => pick(INST13F_SCAN)}
-          title={INST13F_NOTE}
-          style={{
-            background: scan === INST13F_SCAN ? `${INST13F_ACCENT}20` : "transparent",
-            border: `1px solid ${scan === INST13F_SCAN ? INST13F_ACCENT : A.border}`,
-            color: scan === INST13F_SCAN ? INST13F_ACCENT : A.textDim,
-            borderRadius: 14,
-            padding: "3px 10px",
-            fontSize: 11,
-            fontWeight: scan === INST13F_SCAN ? 700 : 600,
-            cursor: "pointer",
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 5,
-          }}
-        >
-          <span>13F Net %</span>
-          <span style={{ color: scan === INST13F_SCAN ? INST13F_ACCENT : A.textMuted, fontFamily: MONO, fontSize: 10.5, fontWeight: 500 }}>
-            {inst13f.counts.up}↑·{inst13f.counts.down}↓
-          </span>
-        </button>
-        <button
-          key={ONEIL_SCAN}
-          type="button"
-          onClick={() => pick(ONEIL_SCAN)}
-          title="O'Neil CAN SLIM Suite: C+A Leaders, New IPOs, S·Supply, Top-3 Groups, 1B/2B Bases & Vol % Rise"
-          style={{
-            background: scan === ONEIL_SCAN ? `${ONEIL_ACCENT}20` : "transparent",
-            border: `1px solid ${scan === ONEIL_SCAN ? ONEIL_ACCENT : A.border}`,
-            color: scan === ONEIL_SCAN ? ONEIL_ACCENT : A.textDim,
-            borderRadius: 14,
-            padding: "3px 10px",
-            fontSize: 11,
-            fontWeight: scan === ONEIL_SCAN ? 700 : 600,
-            cursor: "pointer",
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 5,
-          }}
-        >
-          <span>O&apos;Neil CAN SLIM</span>
-          <span style={{ color: scan === ONEIL_SCAN ? ONEIL_ACCENT : A.textMuted, fontFamily: MONO, fontSize: 10.5, fontWeight: 500 }}>
-            {oneilPre.counts[oneilMode] ?? oneilPre.counts.canslim}
-          </span>
-        </button>
-        <button
-          key={CONFLUENCE_SCAN}
-          type="button"
-          onClick={() => pick(CONFLUENCE_SCAN)}
-          title="Dual-Engine Confluence Scan: Theme & Layer Tail-Wind (Leading/ROC²/Flow/Cluster) × Breakout & Setup Engine (★ Go-To/Zanger/2DT/Early/Pullback)"
-          style={{
-            background: scan === CONFLUENCE_SCAN ? `${CONFLUENCE_ACCENT}20` : "transparent",
-            border: `1px solid ${scan === CONFLUENCE_SCAN ? CONFLUENCE_ACCENT : A.border}`,
-            color: scan === CONFLUENCE_SCAN ? CONFLUENCE_ACCENT : A.textDim,
-            borderRadius: 14,
-            padding: "3px 10px",
-            fontSize: 11,
-            fontWeight: scan === CONFLUENCE_SCAN ? 700 : 600,
-            cursor: "pointer",
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 5,
-          }}
-        >
-          <span>⚡ Confluence</span>
-          <span style={{ color: scan === CONFLUENCE_SCAN ? CONFLUENCE_ACCENT : A.textMuted, fontFamily: MONO, fontSize: 10.5, fontWeight: 500 }}>
-            {confluenceCounts.apex ? `${confluenceCounts.apex}★·${confluenceCounts.dual}` : confluenceCounts.dual}
-          </span>
-        </button>
-        <button
-          key={ATR_SCAN}
-          type="button"
-          onClick={() => pick(ATR_SCAN)}
-          title="ATR Alpha Focus: RS 🔵 Leaders inside broadly participating strong groups + Group Leaders with 1-click Multi-Chart Wall"
-          style={{
-            background: scan === ATR_SCAN ? `${ATR_ACCENT}20` : "transparent",
-            border: `1px solid ${scan === ATR_SCAN ? ATR_ACCENT : A.border}`,
-            color: scan === ATR_SCAN ? ATR_ACCENT : A.textDim,
-            borderRadius: 14,
-            padding: "3px 10px",
-            fontSize: 11,
-            fontWeight: scan === ATR_SCAN ? 700 : 600,
-            cursor: "pointer",
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 5,
-          }}
-        >
-          <span>👑 ATR Alpha</span>
-          <span style={{ color: scan === ATR_SCAN ? ATR_ACCENT : A.textMuted, fontFamily: MONO, fontSize: 10.5, fontWeight: 500 }}>
-            {atrCounts.bluedot}
-          </span>
-        </button>
-        <button
-          key={ADX_SCAN}
-          type="button"
-          onClick={() => pick(ADX_SCAN)}
-          title="Dr. Charles Schaap ADXcellence Studio: ADXpress (early momentum emergence) & ADXtender (20 EMA continuation) with exact Wilder DMI(13,8) + Weekly→Daily fractal alignment"
-          style={{
-            background: scan === ADX_SCAN ? `${ADX_ACCENT}20` : "transparent",
-            border: `1px solid ${scan === ADX_SCAN ? ADX_ACCENT : A.border}`,
-            color: scan === ADX_SCAN ? ADX_ACCENT : A.textDim,
-            borderRadius: 14,
-            padding: "3px 10px",
-            fontSize: 11,
-            fontWeight: scan === ADX_SCAN ? 700 : 600,
-            cursor: "pointer",
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 5,
-          }}
-        >
-          <span>📈 ADXcellence</span>
-          <span style={{ color: scan === ADX_SCAN ? ADX_ACCENT : A.textMuted, fontFamily: MONO, fontSize: 10.5, fontWeight: 500 }}>
-            {adxCounts.all}
-          </span>
-        </button>
-        <button
-          key={VCS_SCAN}
-          type="button"
-          onClick={() => pick(VCS_SCAN)}
-          title={VCS_NOTE}
-          style={{
-            background: vcsPillActive ? `${VCS_ACCENT}20` : "transparent",
-            border: `1px solid ${vcsPillActive ? VCS_ACCENT : A.border}`,
-            color: vcsPillActive ? VCS_ACCENT : A.textDim,
-            borderRadius: 14,
-            padding: "3px 10px",
-            fontSize: 11,
-            fontWeight: vcsPillActive ? 700 : 600,
-            cursor: "pointer",
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 5,
-          }}
-        >
-          <span>🗜 VCS 80+</span>
-          <span style={{ color: vcsPillActive ? VCS_ACCENT : A.textMuted, fontFamily: MONO, fontSize: 10.5, fontWeight: 500 }}>
-            {vcsPillCount}
-          </span>
-        </button>
-        <button
-          key={TML_SCAN}
-          type="button"
-          onClick={() => pick(TML_SCAN)}
-          title={TML_NOTE}
-          style={{
-            background: tmlPillActive ? `${TML_ACCENT}20` : "transparent",
-            border: `1px solid ${tmlPillActive ? TML_ACCENT : A.border}`,
-            color: tmlPillActive ? TML_ACCENT : A.textDim,
-            borderRadius: 14,
-            padding: "3px 10px",
-            fontSize: 11,
-            fontWeight: tmlPillActive ? 700 : 600,
-            cursor: "pointer",
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 5,
-          }}
-        >
-          <span>👑 TML</span>
-          <span style={{ color: tmlPillActive ? TML_ACCENT : A.textMuted, fontFamily: MONO, fontSize: 10.5, fontWeight: 500 }}>
-            {tmlPillCount}
-          </span>
-        </button>
-      </div>
-
-      {/* Row 2: Classic Momentum & Stockbee Scans */}
-      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 5, marginBottom: 8 }}>
-        <span style={{ fontSize: 10, fontWeight: 700, color: A.textMuted, letterSpacing: 0.5, marginRight: 2 }}>SCANS</span>
-        {CLASSIC_SCANS.map(([k, label]) => (
-          <button
-            key={k}
-            type="button"
-            onClick={() => pick(k)}
-            style={{
-              background: scan === k ? "rgba(13,145,99,0.14)" : "transparent",
-              border: `1px solid ${scan === k ? A.green : A.border}`,
-              color: scan === k ? A.green : A.textDim,
-              borderRadius: 14,
-              padding: "3px 10px",
-              fontSize: 11,
-              fontWeight: scan === k ? 700 : 600,
-              cursor: "pointer",
-            }}
-          >
-            {label} <span style={{ color: A.textMuted, fontFamily: MONO, fontSize: 10.5, fontWeight: 400 }}>{counts[k]}</span>
-          </button>
-        ))}
       </div>
 
       {/* Filter & Description Strip */}
