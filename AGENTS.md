@@ -23,13 +23,17 @@ Whenever guiding the user through **any trade idea, entry, add/pyramid, stop adj
    - **🎯 A+ Strike Zone (Full Size Allowed):** **Technology** (`1.51` PF, `+$56.0K`), **Consumer Cyclical** (`1.68` PF, `+$8.5K`), **Communication Services** (`1.50` PF, `+$3.4K`), **Tactical `QQQ` Options**.
    - **⚠️ Healthcare / Biotech (`1.04` PF, `-$1,832` avg loss):** Remind it's historical dead money / high churn — **half size max**, strict `-5%` / `-$1.5K` stop.
    - **🚫 Bleed Sectors (`-$10.7K` combined):** **Basic Materials** (`0.15` PF, `-$5.1K`), **Financial Services** (`0.35` PF, `-$3.2K`), **Consumer Defensive** (`0.28` PF, `-$1.3K`), **Energy / Utilities** (`-$1.1K`) — challenge the trade, default to **SKIP or half-size pilot only**.
-4. **2-Strike Cooldown Check (0-Win Repeat Tickers):**
-   - Flag **`AXTI` (`-$6.5K`), `LITE` (`5x 0W -$5.1K`), `CRSR` (`3x 0W -$4.6K`), `MU` (`4x 0W -$3.8K`), `HIMS` (`2x 0W -$5.7K`)** or any ticker stopped out twice in a row with 0 wins → enforce **30-day cooldown** unless a brand-new multi-week base + fresh TML breakout forms.
-5. **Timing & Anti-Chase Check:**
+4. **Cooldown Checks (10-Day Post-Loss + 2-Strike 0-Win):**
+   - **10-Day Mandatory Washout After ANY Stop-Out:** Quick re-entries `<= 10` days after a loss went **`1W / 7L` (`0.07` PF, `-$10,715`)** vs. patient `>10d` re-entries at **`1.87` PF (`+$29,238`)** (re-entering after a *prior win* is allowed: `2.31` PF, `+$33,872`). Never jump back into a stopped-out ticker within `10` calendar days!
+   - **2-Strike Cooldown (0-Win Repeat Tickers):** Flag **`AXTI` (`-$6.5K`), `LITE` (`5x 0W -$5.1K`), `CRSR` (`3x 0W -$4.6K`), `MU` (`4x 0W -$3.8K`), `HIMS` (`2x 0W -$5.7K`)** or any ticker stopped out twice in a row with 0 wins → enforce **30-day cooldown** unless a brand-new multi-week base + fresh TML breakout forms.
+5. **Stock DNA & Portfolio Concurrency Filter:**
+   - **Institutional Liquid Leaders (`$10B+` Market Cap & `ADR >= 3.5%`):** `$10B+` caps made **`+$87.4K`** (`$50B+` = `2.41` PF) vs. `<$10B` small/mid-caps at **`-$32.7K`** (`0.64` PF). Slow movers (`ADR < 3.5%`) went **`0.55` PF (`-$5,443`)** — flag `<$10B` caps and `<3.5%` ADR stocks so only true A+ exceptions get through.
+   - **Max 5 Concurrent Open Positions (`One-Out Before One-In`):** **`3–5` open positions = `2.00` PF (`+$50,722`, `42.1%` WR)** vs. `6+` open positions = **`-$11,933`** (`10+` open = `0.42` PF / `-$12.4K`). If the user already holds `5` open positions, require cutting/rotating the weakest name before opening #6.
+6. **Timing & Anti-Chase Check:**
    - **No Same-Day Chase (`0d` round trips = `0W / 13L`, `-$13,240`)**: Demand a defined pivot / 30m ORH / tight `VCS >= 80` range — never chase `+4%+` on thin volume (`ZVR < 1.3×`).
-   - **⚠️ Wednesday Caution (`9W / 40L`, `18.4%` WR, `-$29,776`)**: On Wednesdays, remind the user of their Wednesday curse and demand **A+ `VCS >= 80` or `★ Go-To` + volume confirmation (`ZVR >= 1.5×`)** — skip marginal mid-week breakouts. (Best days historically: **Tuesday `+$45.0K`** & **Friday `+$26.0K`**.)
+   - **⚠️ Wednesday Caution (`9W / 40L`, `18.4%` WR, `-$29,776`) & Mid-Month OPEX (`Days 11–20`, `-$13.3K`)**: On Wednesdays (and during CPI/OPEX mid-month chop), demand **A+ `VCS >= 80` or `★ Go-To` + volume confirmation (`ZVR >= 1.5×`)** — skip marginal breakouts. (Best days historically: **Tuesday `+$45.0K`** & **Friday `+$26.0K`**.)
    - **Monthly Pace Cap:** Target **`10–15` high-conviction campaigns/month** (`<20/mo` averaged `+$564/trade` & `42%` WR vs. `>=20/mo` at `+$160/trade` & `32.6%` WR).
-6. **Catalyst / Earnings Runway:** Confirm no binary earnings within `<= 10` days (or peer bellwether earnings) and no FOMC/CPI print overnight without a profit cushion.
+7. **Catalyst / Earnings Runway:** Confirm no binary earnings within `<= 10` days (or peer bellwether earnings) and no FOMC/CPI print overnight without a profit cushion.
 
 ---
 

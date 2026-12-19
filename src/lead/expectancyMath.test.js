@@ -17,6 +17,7 @@ import {
   computeSectorScorecard,
   PERSONAL_RISK_RULES,
   isLeveragedOrInverseEtf,
+  daysSinceLastLoss,
   evaluateQuickRiskGuardrails,
 } from "./expectancyMath.js";
 import { scoreWinnerDna, computeFillForensics } from "./winnerDnaMath.js";
@@ -214,9 +215,43 @@ test("evaluateQuickRiskGuardrails enforces 2026 risk, -5% stop, leveraged ETF, a
     stopPct: 3.4,
     positionUsd: 44000,
     dow: 2,
+    marketCap: 35e9,
+    adrPct: 4.5,
+    openPosCount: 2,
+    inPortfolio: false,
+    lastLossDaysAgo: null,
   });
   assert.equal(clean.flags.length, 0);
   assert.equal(clean.strike.tier, "strike");
+
+  // Phase 2 forensic flags: <$10B cap, slow ADR, 5+ open positions, <=10d post-loss cooldown
+  const p2 = evaluateQuickRiskGuardrails({
+    ticker: "BOX",
+    sector: "Technology",
+    riskUsd: 1500,
+    stopPct: 3.0,
+    positionUsd: 45000,
+    dow: 1,
+    marketCap: 4.5e9,
+    adrPct: 2.6,
+    openPosCount: 6,
+    inPortfolio: false,
+    lastLossDaysAgo: 2,
+  });
+  const p2Ids = p2.flags.map((f) => f.id);
+  assert.ok(p2Ids.includes("cool10d"));
+  assert.ok(p2Ids.includes("smallCap"));
+  assert.ok(p2Ids.includes("slowAdr"));
+  assert.ok(p2Ids.includes("maxOpen"));
+
+  assert.equal(
+    daysSinceLastLoss([{ exitDate: "2026-12-18", cost: 43351, proc: 42858 }], "2026-12-19"),
+    1
+  );
+  assert.equal(
+    daysSinceLastLoss([{ exitDate: "2026-12-18", cost: 40000, proc: 45000 }], "2026-12-19"),
+    null
+  );
 });
 
 test("parseFidelityActivityCsv preserves exact dates, VWAP prices, fills, and distinguishes inverse ETFs from short sales", () => {

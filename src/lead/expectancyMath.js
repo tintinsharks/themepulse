@@ -1134,14 +1134,18 @@ export function computeSectorScorecard(rows, stockMap = {}) {
 // ── 2026 Calibrated Personal Risk & Pre-Trade Guardrails (Z30-271367) ───────
 
 export const PERSONAL_RISK_RULES = {
-  accountSize: 288000,   // Z30-271367 active equity baseline
-  defaultRiskUsd: 1500,  // ~0.52% equity sweet spot (under $2,000 hard cap)
-  maxRiskUsd: 2000,      // Hard $ loss cap (saved +$36.4K in 2026 sim)
-  maxStopPct: 5.0,       // Hard -5.0% stop ceiling (saved +$30.7K in 2026 sim)
-  maxInitPosUsd: 100000, // Hard $100K initial size cap (>$120K avg loss = -$3,349)
-  minCorePosUsd: 35000,  // $15K-$35K B/C chop bled -$50.7K; $70K-$120K = 5.10 PF
-  riskPct: 0.52,         // $1,500 on $288K
-  maxAllocPct: 35.0,     // ~$100K max initial allocation
+  accountSize: 288000,     // Z30-271367 active equity baseline
+  defaultRiskUsd: 1500,    // ~0.52% equity sweet spot (under $2,000 hard cap)
+  maxRiskUsd: 2000,        // Hard $ loss cap (saved +$36.4K in 2026 sim)
+  maxStopPct: 5.0,         // Hard -5.0% stop ceiling (saved +$30.7K in 2026 sim)
+  maxInitPosUsd: 100000,   // Hard $100K initial size cap (>$120K avg loss = -$3,349)
+  minCorePosUsd: 35000,    // $15K-$35K B/C chop bled -$50.7K; $70K-$120K = 5.10 PF
+  minPreferredCapUsd: 10e9,// $10B+ liquid leaders = +$87.4K vs <$10B = -$32.7K
+  minAdrPct: 3.5,          // Slow <3.5% ADR stocks = 0.55 PF / -$5.4K
+  maxConcurrentPos: 5,     // 3-5 open = 2.00 PF (+$50.7K); 6+ open = -$11.9K
+  stopCooldownDays: 10,    // <=10d re-entry after loss = 1W/7L (0.07 PF, -$10.7K)
+  riskPct: 0.52,           // $1,500 on $288K
+  maxAllocPct: 35.0,       // ~$100K max initial allocation
 };
 
 const LEVERAGED_INVERSE_ETFS = new Set([
@@ -1159,9 +1163,27 @@ export function isLeveragedOrInverseEtf(ticker) {
 }
 
 /**
+ * Compute calendar days since the most recent losing campaign on a ticker, or
+ * null if the most recent closed trade was a win (or none exists).
+ */
+export function daysSinceLastLoss(campaigns, todayStr) {
+  if (!Array.isArray(campaigns) || !campaigns.length || !todayStr) return null;
+  const closed = campaigns
+    .filter((c) => c && c.exitDate && /^\d{4}-\d{2}-\d{2}$/.test(c.exitDate))
+    .sort((a, b) => b.exitDate.localeCompare(a.exitDate));
+  if (!closed.length) return null;
+  const latest = closed[0];
+  const pnl = typeof latest.pnl === "number" ? latest.pnl : (Number(latest.proc) - Number(latest.cost));
+  if (!(pnl < 0)) return null;
+  const diffMs = new Date(`${todayStr}T12:00:00Z`) - new Date(`${latest.exitDate}T12:00:00Z`);
+  if (!Number.isFinite(diffMs) || diffMs < 0) return null;
+  return Math.round(diffMs / 86400000);
+}
+
+/**
  * Evaluate right-time 2026 forensic risk/checklist warnings for the Quick Risk
  * Bar & TRADE calculator (stop > 5%, risk > $2K, leveraged ETF, bleed/churn/
- * 2-strike ticker, Wednesday 18.4% WR caution).
+ * 2-strike ticker, 10d post-loss cooldown, <$10B cap, <3.5% ADR, 5+ open pos, Wed).
  */
 export function evaluateQuickRiskGuardrails({
   ticker,
@@ -1171,9 +1193,15 @@ export function evaluateQuickRiskGuardrails({
   stopPct = null,
   positionUsd = null,
   dow = null, // 0=Sun..6=Sat (3 = Wed)
+  marketCap = null,
+  adrPct = null,
+  openPosCount = null,
+  inPortfolio = false,
+  lastLossDaysAgo = null,
 } = {}) {
   const flags = [];
   const sym = rootTickerOf(ticker);
+  const isIndexEtf = INDEX_HEDGE_SET.has(sym);
 
   if (isLeveragedOrInverseEtf(sym)) {
     flags.push({
@@ -1184,6 +1212,19 @@ export function evaluateQuickRiskGuardrails({
     });
   }
 
+  if (
+    Number.isFinite(lastLossDaysAgo) &&
+    lastLossDaysAgo >= 0 &&
+    lastLossDaysAgo <= PERSONAL_RISK_RULES.stopCooldownDays
+  ) {
+    flags.push({
+      id: "cool10d",
+      label: `🚫 10d COOL (${lastLossDaysAgo}d)`,
+      tone: "red",
+      tip: `Stopped out on ${sym} ${lastLossDaysAgo}d ago — quick re-entries <=10d after a loss went 1W/7L (0.07 PF, -$10.7K) vs patient >10d at 1.87 PF (+$29.2K)`,
+    });
+  }
+
   const strike = evaluateSectorStrikeZone({ sector, industry, ticker: sym });
   if (strike && (strike.tier === "bleed" || strike.tier === "dead")) {
     flags.push({
@@ -1191,6 +1232,48 @@ export function evaluateQuickRiskGuardrails({
       label: `${strike.tier === "bleed" ? "🚫" : "⚠"} ${strike.badge}`,
       tone: strike.tier === "bleed" ? "red" : "amber",
       tip: `${strike.headline}: ${strike.detail} — ${strike.guidance}`,
+    });
+  }
+
+  if (
+    !isIndexEtf &&
+    Number.isFinite(marketCap) &&
+    marketCap > 0 &&
+    marketCap < PERSONAL_RISK_RULES.minPreferredCapUsd
+  ) {
+    const capB = (marketCap / 1e9).toFixed(1);
+    flags.push({
+      id: "smallCap",
+      label: `⚠ $${capB}B CAP`,
+      tone: "amber",
+      tip: `Market cap $${capB}B is below your $10B institutional sweet spot ($10B+ made +$87.4K vs <$10B -$32.7K in 2026) — demand A+ setup & tight stop`,
+    });
+  }
+
+  if (
+    !isIndexEtf &&
+    Number.isFinite(adrPct) &&
+    adrPct > 0 &&
+    adrPct < PERSONAL_RISK_RULES.minAdrPct
+  ) {
+    flags.push({
+      id: "slowAdr",
+      label: `⚠ ADR ${adrPct.toFixed(1)}%`,
+      tone: "amber",
+      tip: `Slow mover (<3.5% ADR) went 0.55 PF (-$5,443) in 2026 — hard to hit 3R+ winners vs tight stops`,
+    });
+  }
+
+  if (
+    !inPortfolio &&
+    Number.isFinite(openPosCount) &&
+    openPosCount >= PERSONAL_RISK_RULES.maxConcurrentPos
+  ) {
+    flags.push({
+      id: "maxOpen",
+      label: `⚠ ${openPosCount} OPEN`,
+      tone: openPosCount >= 6 ? "red" : "amber",
+      tip: `Portfolio already has ${openPosCount} open positions (3–5 open = 2.00 PF / +$50.7K vs 6+ open = -$11.9K) — enforce one-out before one-in`,
     });
   }
 

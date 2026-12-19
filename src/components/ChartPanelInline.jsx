@@ -27,7 +27,7 @@ import { extract13fMetrics, format13fShares } from "../lead/inst13fMath.js";
 import { extractOneilProfile, getCachedOneilIndex, resolveGroupScoreOpts } from "../lead/oneilMath.js";
 import { computeAtrFromBars, computeAtrFromStock } from "../lead/atrStrengthMath.js";
 import { TradeStrikeGuardrailBanner } from "../lead/ExecutionGuardrailUI.jsx";
-import { PERSONAL_RISK_RULES, evaluateQuickRiskGuardrails } from "../lead/expectancyMath.js";
+import { PERSONAL_RISK_RULES, daysSinceLastLoss, evaluateQuickRiskGuardrails } from "../lead/expectancyMath.js";
 import { ErrorBoundary } from "./ErrorBoundary.jsx";
 import { DailyChartSVG } from "./DailyChartSVG.jsx";
 import { EarningsBox } from "./EarningsBox.jsx";
@@ -785,88 +785,6 @@ export function ChartPanelInline({
     };
   }, [tf, pivot30, riskEntry, riskDayLow, riskPDL, dailyATR, quickStopMode, quickStopModes, quickRiskUsd, stockInfo.adr20, stockInfo.adr_pct]);
 
-  // Pre-buy risk guardrails (earnings runway, 50d/20d extension, intraday fade)
-  const preBuyGuardrails = useMemo(() => {
-    const px = quickCalc.entryPx ?? liveQuote?.rthPrice ?? liveQuote?.price ?? stockInfo.close ?? null;
-    const adrVal = quickCalc.adrVal ?? stockInfo.adr20 ?? stockInfo.adr_pct ?? null;
-    const sma50Lvl = stockInfo.sma50_lvl;
-    const sma50Pct = (px > 0 && sma50Lvl > 0)
-      ? ((px / sma50Lvl - 1) * 100)
-      : (typeof stockInfo.sma50_pct === "number" && Number.isFinite(stockInfo.sma50_pct) ? stockInfo.sma50_pct : null);
-    const sma20Lvl = stockInfo.sma20_lvl;
-    const sma20Pct = (px > 0 && sma20Lvl > 0)
-      ? ((px / sma20Lvl - 1) * 100)
-      : (typeof stockInfo.sma20_pct === "number" && Number.isFinite(stockInfo.sma20_pct) ? stockInfo.sma20_pct : null);
-    const ext20Adr = (sma20Pct != null && adrVal > 0)
-      ? (sma20Pct / Math.max(adrVal, 1.5))
-      : (typeof stockInfo.dist_20dma_atrx === "number" && Number.isFinite(stockInfo.dist_20dma_atrx) ? stockInfo.dist_20dma_atrx : null);
-    const liveOpen = liveQuote?.open > 0 ? liveQuote.open : null;
-    const fromOpen = (px > 0 && liveOpen > 0) ? ((px / liveOpen - 1) * 100) : null;
-
-    const flags = [];
-    if (erDaysRaw != null && erDaysRaw >= 0 && erDaysRaw <= 10) {
-      const severe = erDaysRaw <= 3;
-      flags.push({
-        id: "er",
-        label: `⚠ ER ${erDaysRaw === 0 ? "TODAY" : `${erDaysRaw}d`}`,
-        tone: severe ? "red" : "amber",
-        tip: `Earnings in ${erDaysRaw === 0 ? "today" : `${erDaysRaw} calendar days`}${erTimingRaw ? ` (${erTimingRaw})` : ""} — binary gap risk`,
-      });
-    }
-    if (sma50Pct != null && sma50Pct < 0) {
-      flags.push({
-        id: "below50",
-        label: `⚠ <50d (${sma50Pct.toFixed(0)}%)`,
-        tone: "red",
-        tip: `Trading ${sma50Pct.toFixed(1)}% below 50-day SMA — wait for 50d reclaim`,
-      });
-    } else if (sma50Pct != null && sma50Pct >= 15) {
-      flags.push({
-        id: "ext50",
-        label: `⚠ 50d +${Math.round(sma50Pct)}%`,
-        tone: sma50Pct >= 25 ? "red" : "amber",
-        tip: `Extended +${sma50Pct.toFixed(1)}% above 50-day SMA — wait for confirmation or pullback rather than chasing first poke`,
-      });
-    }
-    if (ext20Adr != null && ext20Adr > 2.5) {
-      flags.push({
-        id: "ext20",
-        label: `⚠ 20d ${ext20Adr.toFixed(1)}×`,
-        tone: ext20Adr > 3.5 ? "red" : "amber",
-        tip: `Stretched +${ext20Adr.toFixed(1)}× ADR above 20-day SMA (> 2.5× buy zone)`,
-      });
-    }
-    if (fromOpen != null && fromOpen <= -0.5) {
-      flags.push({
-        id: "fade",
-        label: `⚠ Opn ${fromOpen.toFixed(1)}%`,
-        tone: "amber",
-        tip: `Trading ${fromOpen.toFixed(1)}% below today's open — intraday fade, wait for open reclaim`,
-      });
-    }
-    // Merge 2026 forensic personal rules (leveraged ETF ban, bleed/churn/2-strike, >$2K risk, >5% stop, Wed caution)
-    const todayStr = etClock().today;
-    const dow = todayStr ? new Date(`${todayStr}T12:00:00Z`).getUTCDay() : null;
-    const personal = evaluateQuickRiskGuardrails({
-      ticker,
-      sector: stockInfo.sector,
-      industry: stockInfo.industry,
-      riskUsd: quickRiskUsd,
-      stopPct: quickCalc.pos?.riskPct ?? null,
-      positionUsd: quickCalc.pos?.positionUsd ?? null,
-      dow,
-    });
-    for (const pf of personal.flags) flags.push(pf);
-    const cleanTip = [
-      "Pre-buy & 2026 forensic guardrails clear",
-      personal.strike?.tier === "strike" ? `🎯 ${personal.strike.headline}` : null,
-      erDaysRaw != null && erDaysRaw > 10 ? `ER ${erDaysRaw}d` : null,
-      sma50Pct != null ? `50d ${sma50Pct >= 0 ? "+" : ""}${sma50Pct.toFixed(1)}%` : null,
-      ext20Adr != null ? `20d ${ext20Adr >= 0 ? "+" : ""}${ext20Adr.toFixed(1)}× ADR` : null,
-      fromOpen != null ? `Opn ${fromOpen >= 0 ? "+" : ""}${fromOpen.toFixed(1)}%` : null,
-    ].filter(Boolean).join(" · ");
-    return { flags, cleanTip, hasData: px != null, strike: personal.strike };
-  }, [ticker, stockInfo.sector, stockInfo.industry, quickRiskUsd, quickCalc.entryPx, quickCalc.adrVal, quickCalc.pos, liveQuote, stockInfo.close, stockInfo.adr20, stockInfo.adr_pct, stockInfo.sma50_lvl, stockInfo.sma50_pct, stockInfo.sma20_lvl, stockInfo.sma20_pct, stockInfo.dist_20dma_atrx, erDaysRaw, erTimingRaw]);
   const riskScenarios = useMemo(() => {
     if (!riskEntry || !dailyATR) return null;
     const { accountSize, riskPct, maxAllocPct } = tradeSettings;
@@ -1041,6 +959,94 @@ export function ChartPanelInline({
   const inPF = portfolio.includes(ticker);
   const inWL = watchlist.includes(ticker);
   const inFC = focus.includes(ticker);
+  // Pre-buy risk guardrails (earnings runway, 50d/20d extension, intraday fade + 2026 forensic rules)
+  const preBuyGuardrails = useMemo(() => {
+    const px = quickCalc.entryPx ?? liveQuote?.rthPrice ?? liveQuote?.price ?? stockInfo.close ?? null;
+    const adrVal = quickCalc.adrVal ?? stockInfo.adr20 ?? stockInfo.adr_pct ?? null;
+    const sma50Lvl = stockInfo.sma50_lvl;
+    const sma50Pct = (px > 0 && sma50Lvl > 0)
+      ? ((px / sma50Lvl - 1) * 100)
+      : (typeof stockInfo.sma50_pct === "number" && Number.isFinite(stockInfo.sma50_pct) ? stockInfo.sma50_pct : null);
+    const sma20Lvl = stockInfo.sma20_lvl;
+    const sma20Pct = (px > 0 && sma20Lvl > 0)
+      ? ((px / sma20Lvl - 1) * 100)
+      : (typeof stockInfo.sma20_pct === "number" && Number.isFinite(stockInfo.sma20_pct) ? stockInfo.sma20_pct : null);
+    const ext20Adr = (sma20Pct != null && adrVal > 0)
+      ? (sma20Pct / Math.max(adrVal, 1.5))
+      : (typeof stockInfo.dist_20dma_atrx === "number" && Number.isFinite(stockInfo.dist_20dma_atrx) ? stockInfo.dist_20dma_atrx : null);
+    const liveOpen = liveQuote?.open > 0 ? liveQuote.open : null;
+    const fromOpen = (px > 0 && liveOpen > 0) ? ((px / liveOpen - 1) * 100) : null;
+
+    const flags = [];
+    if (erDaysRaw != null && erDaysRaw >= 0 && erDaysRaw <= 10) {
+      const severe = erDaysRaw <= 3;
+      flags.push({
+        id: "er",
+        label: `⚠ ER ${erDaysRaw === 0 ? "TODAY" : `${erDaysRaw}d`}`,
+        tone: severe ? "red" : "amber",
+        tip: `Earnings in ${erDaysRaw === 0 ? "today" : `${erDaysRaw} calendar days`}${erTimingRaw ? ` (${erTimingRaw})` : ""} — binary gap risk`,
+      });
+    }
+    if (sma50Pct != null && sma50Pct < 0) {
+      flags.push({
+        id: "below50",
+        label: `⚠ <50d (${sma50Pct.toFixed(0)}%)`,
+        tone: "red",
+        tip: `Trading ${sma50Pct.toFixed(1)}% below 50-day SMA — wait for 50d reclaim`,
+      });
+    } else if (sma50Pct != null && sma50Pct >= 15) {
+      flags.push({
+        id: "ext50",
+        label: `⚠ 50d +${Math.round(sma50Pct)}%`,
+        tone: sma50Pct >= 25 ? "red" : "amber",
+        tip: `Extended +${sma50Pct.toFixed(1)}% above 50-day SMA — wait for confirmation or pullback rather than chasing first poke`,
+      });
+    }
+    if (ext20Adr != null && ext20Adr > 2.5) {
+      flags.push({
+        id: "ext20",
+        label: `⚠ 20d ${ext20Adr.toFixed(1)}×`,
+        tone: ext20Adr > 3.5 ? "red" : "amber",
+        tip: `Stretched +${ext20Adr.toFixed(1)}× ADR above 20-day SMA (> 2.5× buy zone)`,
+      });
+    }
+    if (fromOpen != null && fromOpen <= -0.5) {
+      flags.push({
+        id: "fade",
+        label: `⚠ Opn ${fromOpen.toFixed(1)}%`,
+        tone: "amber",
+        tip: `Trading ${fromOpen.toFixed(1)}% below today's open — intraday fade, wait for open reclaim`,
+      });
+    }
+    // Merge 2026 forensic personal rules (leveraged ETF ban, 10d cooldown, bleed/churn/2-strike, <$10B cap, <3.5% ADR, 5+ open, >$2K risk, >5% stop, Wed caution)
+    const todayStr = etClock().today;
+    const dow = todayStr ? new Date(`${todayStr}T12:00:00Z`).getUTCDay() : null;
+    const lastLossDaysAgo = daysSinceLastLoss(tickerTrades, todayStr);
+    const personal = evaluateQuickRiskGuardrails({
+      ticker,
+      sector: stockInfo.sector,
+      industry: stockInfo.industry,
+      riskUsd: quickRiskUsd,
+      stopPct: quickCalc.pos?.riskPct ?? null,
+      positionUsd: quickCalc.pos?.positionUsd ?? null,
+      dow,
+      marketCap: stockInfo.market_cap_raw ?? null,
+      adrPct: adrVal,
+      openPosCount: portfolio.length,
+      inPortfolio: inPF,
+      lastLossDaysAgo,
+    });
+    for (const pf of personal.flags) flags.push(pf);
+    const cleanTip = [
+      "Pre-buy & 2026 forensic guardrails clear",
+      personal.strike?.tier === "strike" ? `🎯 ${personal.strike.headline}` : null,
+      erDaysRaw != null && erDaysRaw > 10 ? `ER ${erDaysRaw}d` : null,
+      sma50Pct != null ? `50d ${sma50Pct >= 0 ? "+" : ""}${sma50Pct.toFixed(1)}%` : null,
+      ext20Adr != null ? `20d ${ext20Adr >= 0 ? "+" : ""}${ext20Adr.toFixed(1)}× ADR` : null,
+      fromOpen != null ? `Opn ${fromOpen >= 0 ? "+" : ""}${fromOpen.toFixed(1)}%` : null,
+    ].filter(Boolean).join(" · ");
+    return { flags, cleanTip, hasData: px != null, strike: personal.strike };
+  }, [ticker, stockInfo.sector, stockInfo.industry, stockInfo.market_cap_raw, portfolio.length, inPF, tickerTrades, quickRiskUsd, quickCalc.entryPx, quickCalc.adrVal, quickCalc.pos, liveQuote, stockInfo.close, stockInfo.adr20, stockInfo.adr_pct, stockInfo.sma50_lvl, stockInfo.sma50_pct, stockInfo.sma20_lvl, stockInfo.sma20_pct, stockInfo.dist_20dma_atrx, erDaysRaw, erTimingRaw]);
   const toggleWL = useCallback(() => {
     setWatchlist((prev) =>
       prev.includes(ticker) ? prev.filter((x) => x !== ticker) : [...prev, ticker]
