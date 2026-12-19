@@ -208,6 +208,16 @@ export function calcWilderATR(bars, period = 14) {
   return atr;
 }
 
+const VALID_QUICK_STOP_MODES = new Set(["lod", "pdl", "cap5", "atr05", "atr1", "atr2"]);
+const QUICK_STOP_DEFS = [
+  { id: "lod", label: "LoD", chartLabel: "LoD", color: "#22d3ee", tip: "Low of Day stop (click to toggle dotted line on chart; multi-select supported)" },
+  { id: "pdl", label: "Prev L", chartLabel: "PDL", color: "#fb923c", tip: "Prior Day Low stop (click to toggle dotted line on chart; multi-select supported)" },
+  { id: "cap5", label: "-5%", chartLabel: "-5%", color: "#f59e0b", tip: "2026 Hard -5.0% stop ceiling (click to toggle dotted line on chart; multi-select supported)" },
+  { id: "atr05", label: "0.5×", chartLabel: "0.5×", color: "#f87171", tip: "0.5× ATR stop below entry (click to toggle dotted line on chart; multi-select supported)" },
+  { id: "atr1", label: "1×", chartLabel: "1×", color: "#c084fc", tip: "1× ATR stop below entry (click to toggle dotted line on chart; multi-select supported)" },
+];
+const QUICK_STOP_MAP = Object.fromEntries(QUICK_STOP_DEFS.map((d) => [d.id, d]));
+
 // Risk position-sizing — port of ThinkScript calc_size().
 export function calcRiskSize(stopPrice, entryPrice, accountSize, riskPct, maxAllocPct) {
   const dist = entryPrice - stopPrice;
@@ -358,19 +368,57 @@ export function ChartPanelInline({
       return Number.isFinite(v) && v > 0 ? v : PERSONAL_RISK_RULES.defaultRiskUsd;
     } catch { return PERSONAL_RISK_RULES.defaultRiskUsd; }
   });
+  const [quickStopModes, setQuickStopModes] = useState(() => {
+    try {
+      const savedArr = JSON.parse(localStorage.getItem("tp-quick-stop-modes") || "null");
+      if (Array.isArray(savedArr)) {
+        return savedArr.filter((m) => VALID_QUICK_STOP_MODES.has(m));
+      }
+      const m = localStorage.getItem("tp-quick-stop-mode");
+      return VALID_QUICK_STOP_MODES.has(m) ? [m] : ["lod"];
+    } catch { return ["lod"]; }
+  });
   const [quickStopMode, setQuickStopMode] = useState(() => {
     try {
       const m = localStorage.getItem("tp-quick-stop-mode");
-      return m === "lod" || m === "pdl" || m === "cap5" || m === "atr05" || m === "atr1" || m === "atr2" ? m : "lod";
+      return VALID_QUICK_STOP_MODES.has(m) ? m : "lod";
     } catch { return "lod"; }
   });
-  const [plotQuickStop, setPlotQuickStop] = useState(false);
+  const [plotQuickStop, setPlotQuickStop] = useState(() => {
+    try {
+      const savedArr = JSON.parse(localStorage.getItem("tp-quick-stop-modes") || "null");
+      return Array.isArray(savedArr) && savedArr.length > 0;
+    } catch { return false; }
+  });
+  const toggleQuickStopMode = useCallback((id) => {
+    if (!VALID_QUICK_STOP_MODES.has(id)) return;
+    setQuickStopModes((prev) => {
+      const has = prev.includes(id);
+      if (has) {
+        const next = prev.filter((x) => x !== id);
+        if (next.length > 0) {
+          setQuickStopMode((cur) => (cur === id ? next[next.length - 1] : cur));
+          setPlotQuickStop(true);
+        } else {
+          setPlotQuickStop(false);
+        }
+        return next;
+      }
+      const next = [...prev, id];
+      setQuickStopMode(id);
+      setPlotQuickStop(true);
+      return next;
+    });
+  }, []);
   useEffect(() => {
     try { if (quickRiskUsd > 0) localStorage.setItem("tp-quick-risk-usd", String(quickRiskUsd)); } catch {}
   }, [quickRiskUsd]);
   useEffect(() => {
     try { localStorage.setItem("tp-quick-stop-mode", quickStopMode); } catch {}
   }, [quickStopMode]);
+  useEffect(() => {
+    try { localStorage.setItem("tp-quick-stop-modes", JSON.stringify(quickStopModes)); } catch {}
+  }, [quickStopModes]);
   useEffect(() => {
     const onChartStop = (e) => {
       const detail = e?.detail;
@@ -379,8 +427,9 @@ export function ChartPanelInline({
         setTf(detail.tf);
         try { localStorage.setItem("themepulse-chart-tf", detail.tf); } catch {}
       }
-      if (detail.mode === "lod" || detail.mode === "pdl" || detail.mode === "cap5" || detail.mode === "atr05" || detail.mode === "atr1" || detail.mode === "atr2") {
+      if (VALID_QUICK_STOP_MODES.has(detail.mode)) {
         setQuickStopMode(detail.mode);
+        setQuickStopModes((prev) => (prev.includes(detail.mode) ? prev : [...prev, detail.mode]));
       }
       if (typeof detail.plot === "boolean") {
         setPlotQuickStop(detail.plot);
@@ -684,36 +733,57 @@ export function ChartPanelInline({
       atr1: riskEntry > 0 && effAtr > 0 ? riskEntry - effAtr * 1.0 : null,
       atr2: riskEntry > 0 && effAtr > 0 ? riskEntry - effAtr * 2.0 : null,
     };
+    const sizeForStop = (sp) => {
+      const raw = computeRiskPosition({ entry: entryPx, stop: sp, riskUsd: quickRiskUsd, adrPct: adrVal });
+      if (!raw) return { pos: null, cappedPosUsd: false };
+      if (raw.positionUsd > PERSONAL_RISK_RULES.maxInitPosUsd && entryPx > 0) {
+        const cappedShares = Math.floor(PERSONAL_RISK_RULES.maxInitPosUsd / entryPx);
+        return {
+          pos: {
+            ...raw,
+            shares: cappedShares,
+            positionUsd: Math.round(cappedShares * entryPx),
+            riskUsd: Math.round(cappedShares * raw.riskPerShare),
+          },
+          cappedPosUsd: true,
+        };
+      }
+      return { pos: raw, cappedPosUsd: false };
+    };
+    const primaryMode = quickStopModes.includes(quickStopMode)
+      ? quickStopMode
+      : (quickStopModes[quickStopModes.length - 1] || quickStopMode || "lod");
     const stopPx = use30mPivot
       ? pivot30.pivot.stop
-      : (tf === "30m" ? (riskDayLow ?? pivot30?.openingRange?.orl ?? null) : stopByMode[quickStopMode]);
+      : (tf === "30m" ? (riskDayLow ?? pivot30?.openingRange?.orl ?? null) : stopByMode[primaryMode]);
     const stopLabel = use30mPivot
       ? "30m Pivot"
-      : (tf === "30m" ? "LoD" : ({ lod: "LoD", pdl: "Prev L", cap5: "-5% Cap", atr05: "0.5× ATR", atr1: "1× ATR", atr2: "2× ATR" }[quickStopMode] || "LoD"));
-    const rawPos = computeRiskPosition({ entry: entryPx, stop: stopPx, riskUsd: quickRiskUsd, adrPct: adrVal });
-    let pos = rawPos;
-    let cappedPosUsd = false;
-    if (rawPos && rawPos.positionUsd > PERSONAL_RISK_RULES.maxInitPosUsd && entryPx > 0) {
-      const cappedShares = Math.floor(PERSONAL_RISK_RULES.maxInitPosUsd / entryPx);
-      pos = {
-        ...rawPos,
-        shares: cappedShares,
-        positionUsd: Math.round(cappedShares * entryPx),
-        riskUsd: Math.round(cappedShares * rawPos.riskPerShare),
-      };
-      cappedPosUsd = true;
-    }
+      : (tf === "30m" ? "LoD" : ({ lod: "LoD", pdl: "Prev L", cap5: "-5% Cap", atr05: "0.5× ATR", atr1: "1× ATR", atr2: "2× ATR" }[primaryMode] || "LoD"));
+    const { pos, cappedPosUsd } = sizeForStop(stopPx);
+    const selectedStops = tf === "30m"
+      ? []
+      : quickStopModes
+          .map((id) => {
+            const def = QUICK_STOP_MAP[id];
+            const px = stopByMode[id];
+            if (!def || !(px > 0)) return null;
+            const sized = sizeForStop(px);
+            return { id, def, stopPx: px, pos: sized.pos, cappedPosUsd: sized.cappedPosUsd };
+          })
+          .filter(Boolean);
     return {
       use30mPivot,
       entryPx,
       stopPx,
       stopLabel,
+      primaryMode,
       adrVal,
       pos,
       cappedPosUsd,
+      selectedStops,
       stopAboveEntry: entryPx > 0 && stopPx > 0 && stopPx >= entryPx,
     };
-  }, [tf, pivot30, riskEntry, riskDayLow, riskPDL, dailyATR, quickStopMode, quickRiskUsd, stockInfo.adr20, stockInfo.adr_pct]);
+  }, [tf, pivot30, riskEntry, riskDayLow, riskPDL, dailyATR, quickStopMode, quickStopModes, quickRiskUsd, stockInfo.adr20, stockInfo.adr_pct]);
 
   // Pre-buy risk guardrails (earnings runway, 50d/20d extension, intraday fade)
   const preBuyGuardrails = useMemo(() => {
@@ -1294,11 +1364,18 @@ export function ChartPanelInline({
                 { price: riskScenarios.cap5?.stopPrice,  color: "#f59e0b", label: "-5%",  dashed: true },
                 { price: riskDayLow,                     color: "#9ca3af", label: "LOD",  dashed: false },
                 { price: riskPDL,                        color: "#fb923c", label: "PDL",  dashed: true },
-              ] : plotQuickStop && quickCalc.stopPx > 0 ? [
+              ] : plotQuickStop && tf !== "30m" && quickCalc.selectedStops.length > 0 ? (
+                quickCalc.selectedStops.map((st) => ({
+                  price: st.stopPx,
+                  color: st.def.color,
+                  label: st.def.chartLabel,
+                  dotted: true,
+                }))
+              ) : plotQuickStop && quickCalc.stopPx > 0 ? [
                 {
                   price: quickCalc.stopPx,
                   color: "#f87171",
-                  label: ({ lod: "LoD", pdl: "PDL", atr05: "0.5×", atr1: "1×", atr2: "2×" }[quickStopMode] || "Stop"),
+                  label: quickCalc.stopLabel,
                   dotted: true,
                 },
               ] : []),
@@ -1369,41 +1446,29 @@ export function ChartPanelInline({
           </span>
         ) : (
           <div style={{ display: "inline-flex", alignItems: "center", gap: 3, flexShrink: 0 }}>
-            {[
-              ["lod", "LoD", "Low of Day stop (click to draw/hide dotted line on chart)"],
-              ["pdl", "Prev L", "Prior Day Low stop (click to draw/hide dotted line on chart)"],
-              ["cap5", "-5%", "2026 Hard -5.0% stop ceiling (capping at -5% saved +$30.7K)"],
-              ["atr05", "0.5×", "0.5× ATR stop below entry (click to draw/hide dotted line on chart)"],
-              ["atr1", "1×", "1× ATR stop below entry (click to draw/hide dotted line on chart)"],
-            ].map(([id, lbl, tip]) => {
-              const active = quickStopMode === id;
-              const plotted = active && plotQuickStop;
+            {QUICK_STOP_DEFS.map((def) => {
+              const selected = quickStopModes.includes(def.id);
+              const isPrimary = selected && quickCalc.primaryMode === def.id;
+              const plotted = selected && plotQuickStop;
               return (
                 <button
-                  key={id}
+                  key={def.id}
                   type="button"
-                  onClick={() => {
-                    if (quickStopMode === id) {
-                      setPlotQuickStop((v) => !v);
-                    } else {
-                      setQuickStopMode(id);
-                      setPlotQuickStop(true);
-                    }
-                  }}
-                  title={tip}
+                  onClick={() => toggleQuickStopMode(def.id)}
+                  title={def.tip}
                   style={{
-                    background: plotted ? "rgba(248,113,113,0.18)" : active ? "rgba(56,189,248,0.18)" : "transparent",
-                    border: `1px ${plotted ? "dotted" : "solid"} ${plotted ? "#f87171" : active ? (ARIA.cyan || "#22d3ee") : ARIA.border}`,
-                    color: plotted ? "#f87171" : active ? (ARIA.cyan || "#22d3ee") : ARIA.textMuted,
+                    background: plotted ? `${def.color}24` : selected ? `${def.color}16` : "transparent",
+                    border: `1px ${plotted ? (isPrimary ? "solid" : "dotted") : "solid"} ${selected ? def.color : ARIA.border}`,
+                    color: selected ? def.color : ARIA.textMuted,
                     borderRadius: 4,
                     padding: "1px 5px",
                     fontSize: 10,
                     fontFamily: MONO,
-                    fontWeight: active ? 800 : 600,
+                    fontWeight: selected ? 800 : 600,
                     cursor: "pointer",
                   }}
                 >
-                  {lbl}
+                  {def.label}
                 </button>
               );
             })}
@@ -1490,8 +1555,12 @@ export function ChartPanelInline({
                     <button
                       key={f.id}
                       type="button"
-                      onClick={() => { setQuickStopMode("cap5"); setPlotQuickStop(true); }}
-                      title={`${f.tip} — click to snap stop to -5.0% ceiling`}
+                      onClick={() => {
+                        setQuickStopModes((prev) => (prev.includes("cap5") ? prev : [...prev, "cap5"]));
+                        setQuickStopMode("cap5");
+                        setPlotQuickStop(true);
+                      }}
+                      title={`${f.tip} — click to add & focus -5.0% ceiling stop`}
                       style={{
                         fontSize: 9.5,
                         fontWeight: 800,
@@ -1663,6 +1732,66 @@ export function ChartPanelInline({
           </span>
         </div>
       </div>
+
+      {/* Multi-stop comparison strip (shown whenever 2+ stops are selected simultaneously) */}
+      {tf !== "30m" && quickCalc.selectedStops.length > 1 && (
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 6,
+            padding: "3px 12px",
+            borderBottom: `1px solid ${ARIA.border}`,
+            background: ARIA.bg,
+            flexShrink: 0,
+            overflowX: "auto",
+            whiteSpace: "nowrap",
+            fontFamily: MONO,
+            fontSize: 10,
+            fontVariantNumeric: "tabular-nums",
+          }}
+        >
+          {quickCalc.selectedStops.map((st) => {
+            const isPrimary = quickCalc.primaryMode === st.id;
+            const over5 = st.pos && st.pos.riskPct > PERSONAL_RISK_RULES.maxStopPct;
+            return (
+              <button
+                key={st.id}
+                type="button"
+                onClick={() => { setQuickStopMode(st.id); setPlotQuickStop(true); }}
+                title={`Click to use ${st.def.label} as primary order ticket for Copy Plan`}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
+                  padding: "1px 7px",
+                  borderRadius: 4,
+                  background: isPrimary ? `${st.def.color}20` : "transparent",
+                  border: `1px solid ${isPrimary ? st.def.color : ARIA.border}`,
+                  color: ARIA.textDim,
+                  fontFamily: MONO,
+                  fontSize: 10,
+                  cursor: "pointer",
+                }}
+              >
+                <span style={{ width: 6, height: 6, borderRadius: "50%", background: st.def.color, flexShrink: 0 }} />
+                <strong style={{ color: st.def.color }}>{st.def.label}</strong>
+                {st.pos ? (
+                  <>
+                    <span>{st.pos.shares.toLocaleString()} sh</span>
+                    <span style={{ color: ARIA.textMuted }}>${Math.round(st.pos.positionUsd / 1000)}k{st.cappedPosUsd ? "*" : ""}</span>
+                    <span style={{ color: over5 ? (ARIA.red || "#f87171") : ARIA.text }}>
+                      ${st.pos.stop.toFixed(2)} (-{st.pos.riskPct.toFixed(1)}%)
+                    </span>
+                  </>
+                ) : (
+                  <span style={{ color: ARIA.textMuted }}>${st.stopPx.toFixed(2)}</span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {/* Thin header bar — ticker · industry rank · layer (left), controls & ticker input (right) */}
       <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "5px 12px", borderBottom: `1px solid ${ARIA.border}`, flexShrink: 0, overflowX: "auto", whiteSpace: "nowrap" }}>
