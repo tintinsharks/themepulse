@@ -26,7 +26,7 @@ import { analyze30mPivot } from "../lead/pivot30mMath.js";
 import { extract13fMetrics, format13fShares } from "../lead/inst13fMath.js";
 import { extractOneilProfile, getCachedOneilIndex, resolveGroupScoreOpts } from "../lead/oneilMath.js";
 import { computeAtrFromBars, computeAtrFromStock } from "../lead/atrStrengthMath.js";
-import { SectorStrikePill, TradeStrikeGuardrailBanner } from "../lead/ExecutionGuardrailUI.jsx";
+import { TradeStrikeGuardrailBanner } from "../lead/ExecutionGuardrailUI.jsx";
 import { ErrorBoundary } from "./ErrorBoundary.jsx";
 import { DailyChartSVG } from "./DailyChartSVG.jsx";
 import { EarningsBox } from "./EarningsBox.jsx";
@@ -1675,7 +1675,6 @@ export function ChartPanelInline({
         ) : stockInfo.sector ? (
           <span style={{ fontSize: 10, fontWeight: 600, padding: "1px 7px", borderRadius: 4, background: "rgba(108,213,232,0.12)", border: "1px solid #3a8a9e", color: "#6cd5e8", textTransform: "uppercase", letterSpacing: 0.4, flexShrink: 0 }}>{stockInfo.sector}</span>
         ) : null}
-        <SectorStrikePill A={ARIA} sector={stockInfo.sector} industry={stockInfo.industry} ticker={ticker} />
         <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 4, flexShrink: 0 }}>
           {["30m", "D", "W"].map(tfOpt => (
             <button key={tfOpt} onClick={() => { setTf(tfOpt); try { localStorage.setItem("themepulse-chart-tf", tfOpt); } catch {} }}
@@ -1754,7 +1753,6 @@ export function ChartPanelInline({
 
       {/* Ticker details — unified stats + company description + news on left, quarterly/annual earnings grid on right */}
       <div style={{ padding: "8px 14px", flexShrink: 0 }}>
-      <TradeStrikeGuardrailBanner A={ARIA} sector={stockInfo.sector} industry={stockInfo.industry} ticker={ticker} warningsOnly compact />
       <div style={{ display: "flex", alignItems: "flex-start", gap: 14, flexWrap: "wrap" }}>
         {/* Left column — company header + unified tape/CANSLIM/structure/flow rows + description + news */}
         <div style={{ flex: earningsBox ? "1 1 280px" : "1 1 100%", minWidth: 0 }}>
