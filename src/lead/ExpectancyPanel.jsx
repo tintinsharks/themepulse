@@ -32,6 +32,15 @@ import {
   rootTickerOf,
   simulateCampaigns,
 } from "./expectancyMath.js";
+import {
+  FILL_ENRICHMENT_STORAGE_KEY,
+  MODELBOOK_PINS_STORAGE_KEY,
+  mergeCampaignsWithFills,
+  partitionImportedCsvCampaigns,
+  readStoredJson,
+  writeStoredJson,
+} from "./modelBookMath.js";
+import ModelBookView from "./ModelBookView.jsx";
 
 function fmtDollar(v, showSign = true) {
   const n = Number(v) || 0;
@@ -77,6 +86,10 @@ export default function ExpectancyPanel({
 }) {
   const baseline = useMemo(() => getBaselineCampaigns(), []);
   const [extraTrades, setExtraTrades] = useState(readExtraCampaigns);
+  const [csvFills, setCsvFills] = useState(() => readStoredJson(FILL_ENRICHMENT_STORAGE_KEY, []));
+  const [manualPins, setManualPins] = useState(() => readStoredJson(MODELBOOK_PINS_STORAGE_KEY, {}));
+  const [subTab, setSubTab] = useState("audit"); // "audit" | "modelbook"
+  const [focusBookId, setFocusBookId] = useState(null);
   const [vehicle, setVehicle] = useState("ALL");
   const [dolIdx, setDolIdx] = useState(0);
   const [pctIdx, setPctIdx] = useState(0);
@@ -115,14 +128,35 @@ export default function ExpectancyPanel({
 
   const saveExtras = (next) => {
     setExtraTrades(next);
-    try {
-      localStorage.setItem(EXTRA_TRADES_STORAGE_KEY, JSON.stringify(next));
-    } catch { /* storage blocked */ }
+    writeStoredJson(EXTRA_TRADES_STORAGE_KEY, next, { notify: true });
+  };
+
+  const saveCsvFills = (next) => {
+    setCsvFills(next);
+    writeStoredJson(FILL_ENRICHMENT_STORAGE_KEY, next, { notify: true });
+  };
+
+  const handleSaveManualPin = (campaignId, pin) => {
+    const next = { ...manualPins, [campaignId]: pin };
+    setManualPins(next);
+    writeStoredJson(MODELBOOK_PINS_STORAGE_KEY, next, { notify: true });
+  };
+
+  const handleClearManualPin = (campaignId) => {
+    const next = { ...manualPins };
+    delete next[campaignId];
+    setManualPins(next);
+    writeStoredJson(MODELBOOK_PINS_STORAGE_KEY, next, { notify: true });
+  };
+
+  const openInModelBook = (campaignId) => {
+    setFocusBookId(campaignId);
+    setSubTab("modelbook");
   };
 
   const allCampaigns = useMemo(
-    () => [...baseline, ...extraTrades],
-    [baseline, extraTrades]
+    () => mergeCampaignsWithFills(baseline, extraTrades, csvFills, manualPins).campaigns,
+    [baseline, extraTrades, csvFills, manualPins]
   );
 
   const dolCap = DOL_CAP_STEPS[dolIdx];
@@ -289,22 +323,34 @@ export default function ExpectancyPanel({
       if (!parsed.campaigns.length) {
         setImportMsg({
           ok: false,
-          text: `No new closed round-trips found (${parsed.openCount} open position${parsed.openCount === 1 ? "" : "s"} skipped).`,
+          text: `No closed round-trips found (${parsed.openCount} open position${parsed.openCount === 1 ? "" : "s"} skipped).`,
         });
         return;
       }
-      // Deduplicate against existing cost+proc+month+root
-      const sig = (c) => `${c.m}|${c.t.split("#")[0]}|${c.type}|${Math.round(c.cost)}|${Math.round(c.proc)}`;
-      const seen = new Set(allCampaigns.map(sig));
-      const fresh = parsed.campaigns.filter((c) => !seen.has(sig(c)));
-      if (!fresh.length) {
-        setImportMsg({ ok: true, text: `All ${parsed.campaigns.length} closed campaigns in CSV are already loaded.` });
+      const { enrichedCount, newCampaigns, mergedFillRecords } = partitionImportedCsvCampaigns(
+        allCampaigns,
+        parsed.campaigns,
+        csvFills
+      );
+      if (mergedFillRecords.length !== csvFills.length) {
+        saveCsvFills(mergedFillRecords);
+      }
+      if (newCampaigns.length) {
+        saveExtras([...extraTrades, ...newCampaigns]);
+      }
+      if (!newCampaigns.length && !enrichedCount) {
+        setImportMsg({
+          ok: true,
+          text: `All ${parsed.campaigns.length} closed campaigns in CSV are already loaded & pinned.`,
+        });
         return;
       }
-      saveExtras([...extraTrades, ...fresh]);
+      const parts = [];
+      if (enrichedCount > 0) parts.push(`pinned exact fills onto ${enrichedCount} existing campaign${enrichedCount === 1 ? "" : "s"}`);
+      if (newCampaigns.length > 0) parts.push(`imported ${newCampaigns.length} new campaign${newCampaigns.length === 1 ? "" : "s"}`);
       setImportMsg({
         ok: true,
-        text: `Imported ${fresh.length} new closed campaign${fresh.length === 1 ? "" : "s"} (${parsed.openCount} still open skipped).`,
+        text: `Synced CSV: ${parts.join(" and ")} (${parsed.openCount} open skipped).`,
       });
     };
     reader.readAsText(file);
@@ -398,9 +444,43 @@ export default function ExpectancyPanel({
       >
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-            <span style={{ fontSize: 15, fontWeight: 800, letterSpacing: 0.2 }}>
-              Expectancy &amp; Risk Audit
-            </span>
+            <div
+              style={{
+                display: "inline-flex",
+                gap: 3,
+                padding: 3,
+                borderRadius: 8,
+                border: `1px solid ${A.border}`,
+                background: A.bg,
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => setSubTab("audit")}
+                style={{
+                  ...pillBtn(subTab === "audit"),
+                  border: "none",
+                  padding: "4px 10px",
+                  fontSize: 12,
+                  fontWeight: 700,
+                }}
+              >
+                📊 Expectancy Audit
+              </button>
+              <button
+                type="button"
+                onClick={() => setSubTab("modelbook")}
+                style={{
+                  ...pillBtn(subTab === "modelbook", A.cyan),
+                  border: "none",
+                  padding: "4px 10px",
+                  fontSize: 12,
+                  fontWeight: 700,
+                }}
+              >
+                📖 Model Book ({allCampaigns.length})
+              </button>
+            </div>
             <span
               style={{
                 fontSize: 10.5,
@@ -424,7 +504,7 @@ export default function ExpectancyPanel({
                 background: A.glowGreen || "rgba(52,211,153,0.12)",
               }}
             >
-              {allCampaigns.length} Active Campaigns · Jan–Dec 18, 2026
+              {allCampaigns.length} Campaigns · Jan–Dec 18, 2026
             </span>
           </div>
         </div>
@@ -441,7 +521,7 @@ export default function ExpectancyPanel({
             type="button"
             onClick={() => fileInputRef.current?.click()}
             style={pillBtn(false)}
-            title="Import a Fidelity Accounts_History.csv export to append new closed campaigns"
+            title="Import a Fidelity Accounts_History.csv export to pin fills & append new closed campaigns"
           >
             ↑ Import Fidelity CSV
           </button>
@@ -570,6 +650,20 @@ export default function ExpectancyPanel({
         </form>
       )}
 
+      {subTab === "modelbook" ? (
+        <ModelBookView
+          A={A}
+          campaigns={allCampaigns}
+          stockMap={stockMap}
+          initialCampaignId={focusBookId}
+          onClearInitialCampaign={() => setFocusBookId(null)}
+          onTriggerCsvImport={() => fileInputRef.current?.click()}
+          onSaveManualPin={handleSaveManualPin}
+          onClearManualPin={handleClearManualPin}
+          onOpenSideChart={handleTickerClick}
+        />
+      ) : (
+      <>
       {/* Interactive Filter & What-If Simulator Bar */}
       <div style={{ ...cardStyle, display: "flex", flexDirection: "column", gap: 10 }}>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
@@ -1120,13 +1214,24 @@ export default function ExpectancyPanel({
               return (
                 <div key={d.id}>
                   <div style={{ display: "flex", justifyContent: "space-between", fontFamily: FONT_MONO, marginBottom: 2 }}>
-                    <button
-                      type="button"
-                      onClick={() => handleTickerClick(d.t)}
-                      style={{ background: "transparent", border: "none", padding: 0, color: A.text, cursor: "pointer", fontFamily: FONT_MONO, fontSize: 11.5 }}
-                    >
-                      <strong>{d.t}</strong> <span style={{ color: A.textMuted }}>{d.m}</span>
-                    </button>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                      <button
+                        type="button"
+                        onClick={() => openInModelBook(d.id)}
+                        title={`Review ${d.t} entry/exit chart in Model Book`}
+                        style={{ background: "transparent", border: "none", padding: 0, color: A.text, cursor: "pointer", fontFamily: FONT_MONO, fontSize: 11.5 }}
+                      >
+                        <strong>{d.t}</strong> <span style={{ color: A.textMuted }}>{d.m}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openInModelBook(d.id)}
+                        title="Open in Model Book"
+                        style={{ background: "transparent", border: "none", padding: 0, color: A.cyan, cursor: "pointer", fontSize: 11 }}
+                      >
+                        📖
+                      </button>
+                    </span>
                     <span style={{ color: A.green }}>
                       {fmtDollar(v)} (+{pct.toFixed(1)}%)
                     </span>
@@ -1149,13 +1254,24 @@ export default function ExpectancyPanel({
               return (
                 <div key={d.id}>
                   <div style={{ display: "flex", justifyContent: "space-between", fontFamily: FONT_MONO, marginBottom: 2 }}>
-                    <button
-                      type="button"
-                      onClick={() => handleTickerClick(d.t)}
-                      style={{ background: "transparent", border: "none", padding: 0, color: A.text, cursor: "pointer", fontFamily: FONT_MONO, fontSize: 11.5 }}
-                    >
-                      <strong>{d.t}</strong> <span style={{ color: A.textMuted }}>{d.m}</span>
-                    </button>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                      <button
+                        type="button"
+                        onClick={() => openInModelBook(d.id)}
+                        title={`Review ${d.t} entry/exit chart in Model Book`}
+                        style={{ background: "transparent", border: "none", padding: 0, color: A.text, cursor: "pointer", fontFamily: FONT_MONO, fontSize: 11.5 }}
+                      >
+                        <strong>{d.t}</strong> <span style={{ color: A.textMuted }}>{d.m}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openInModelBook(d.id)}
+                        title="Open in Model Book"
+                        style={{ background: "transparent", border: "none", padding: 0, color: A.cyan, cursor: "pointer", fontSize: 11 }}
+                      >
+                        📖
+                      </button>
+                    </span>
                     <span style={{ color: A.red }}>
                       {fmtDollar(v)} ({pct.toFixed(1)}%)
                     </span>
@@ -1262,27 +1378,32 @@ export default function ExpectancyPanel({
             <thead>
               <tr style={{ borderBottom: `1px solid ${A.border}`, color: A.textMuted, textAlign: "left" }}>
                 <th style={{ padding: "6px 8px" }}>#</th>
-                <th style={{ padding: "6px 8px" }}>Month</th>
+                <th style={{ padding: "6px 8px" }}>Dates</th>
                 <th style={{ padding: "6px 8px" }}>Campaign</th>
                 <th style={{ padding: "6px 8px" }}>Type</th>
                 <th style={{ padding: "6px 8px", textAlign: "right" }}>Capital</th>
                 <th style={{ padding: "6px 8px", textAlign: "right" }}>Actual P&amp;L</th>
                 <th style={{ padding: "6px 8px", textAlign: "right" }}>Return %</th>
                 {simOn && <th style={{ padding: "6px 8px", textAlign: "right" }}>Sim P&amp;L</th>}
-                <th style={{ padding: "6px 4px", textAlign: "right" }} />
+                <th style={{ padding: "6px 6px", textAlign: "right" }}>Study</th>
               </tr>
             </thead>
             <tbody>
               {ledgerRows.map((d) => {
                 const clr = d.pnl >= 0 ? A.green : A.red;
                 const sClr = d.skipped ? A.textMuted : d.spnl >= 0 ? A.green : A.red;
+                const dateCol = d.entryDate && d.exitDate
+                  ? `${d.entryDate.slice(5)}→${d.exitDate.slice(5)}`
+                  : d.exitDate
+                    ? `25→${d.exitDate.slice(5)}`
+                    : d.m;
                 return (
                   <tr
                     key={d.id}
                     style={{ borderBottom: `1px solid ${A.border}` }}
                   >
                     <td style={{ padding: "5px 8px", color: A.textMuted }}>{d.idx}</td>
-                    <td style={{ padding: "5px 8px" }}>{d.m}</td>
+                    <td style={{ padding: "5px 8px", color: A.textDim, whiteSpace: "nowrap" }}>{dateCol}</td>
                     <td style={{ padding: "5px 8px" }}>
                       <button
                         type="button"
@@ -1297,7 +1418,7 @@ export default function ExpectancyPanel({
                           fontSize: 11.5,
                           cursor: "pointer",
                         }}
-                        title={`Open ${rootTickerOf(d.t) || d.t} chart`}
+                        title={`Open ${rootTickerOf(d.t) || d.t} side chart`}
                       >
                         {d.t}
                       </button>
@@ -1313,7 +1434,24 @@ export default function ExpectancyPanel({
                         {d.skipped ? "SKIP" : fmtDollar(d.spnl)}
                       </td>
                     )}
-                    <td style={{ padding: "5px 4px", textAlign: "right" }}>
+                    <td style={{ padding: "5px 6px", textAlign: "right", whiteSpace: "nowrap" }}>
+                      <button
+                        type="button"
+                        onClick={() => openInModelBook(d.id)}
+                        title={`Open ${d.t} entry/exit annotated chart in Model Book`}
+                        style={{
+                          background: "transparent",
+                          border: `1px solid ${A.border}`,
+                          borderRadius: 4,
+                          color: A.cyan,
+                          cursor: "pointer",
+                          fontSize: 10.5,
+                          padding: "1px 5px",
+                          marginRight: d.source !== "base" ? 4 : 0,
+                        }}
+                      >
+                        📖
+                      </button>
                       {d.source !== "base" && (
                         <button
                           type="button"
@@ -1332,6 +1470,8 @@ export default function ExpectancyPanel({
           </table>
         </div>
       </div>
+      </>
+      )}
     </div>
   );
 }

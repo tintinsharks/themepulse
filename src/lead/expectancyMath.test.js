@@ -130,6 +130,16 @@ test("computeMaxDrawdown and buildBenchmarkSeries align SPY/QQQ YTD performance 
   assert.ok(Math.abs(decBench.ytdPct - ((690 / 645 - 1) * 100)) < 0.01);
 });
 
+import {
+  mergeCampaignsWithFills,
+  partitionImportedCsvCampaigns,
+  computeTradeFocusWindow,
+  computeTradeExcursion,
+  hasExactTradePins,
+  chartTickerOf,
+  getCampaignsForTicker,
+} from "./modelBookMath.js";
+
 test("evaluateSectorStrikeZone flags A+ Strike Zone, Healthcare Churn, Bleed Sectors, and 0-win repeat tickers", () => {
   const tech = evaluateSectorStrikeZone({ sector: "Technology", ticker: "SNPS" });
   assert.equal(tech.tier, "strike");
@@ -165,4 +175,133 @@ test("evaluateSectorStrikeZone flags A+ Strike Zone, Healthcare Churn, Bleed Sec
     AA: { sector: "Basic Materials" },
   });
   assert.ok(sc.some((x) => x.sector === "Technology" && x.tier === "strike"));
+});
+
+test("parseFidelityActivityCsv preserves exact dates, VWAP prices, fills, and distinguishes inverse ETFs from short sales", () => {
+  const csv = [
+    "Run Date,Action,Symbol,Description,Type,Price ($),Quantity,Commission ($),Fees ($),Accrued Interest ($),Amount ($),Cash Balance ($),Settlement Date",
+    '12/18/2026,YOU BOUGHT BOX INC CL A (BOX) (Margin),BOX,BOX INC CL A,Margin,46.16,350,"","","","-16156",232575.77,12/21/2026',
+    '12/18/2026,YOU SOLD BOX INC CL A (BOX) (Margin),BOX,BOX INC CL A,Margin,45.12,"-950","",0.89,"",42858.36,248731.77,12/21/2026',
+    '12/17/2026,YOU BOUGHT BOX INC CL A (BOX) (Margin),BOX,BOX INC CL A,Margin,45.33,459,"","","","-20804.18",224850.66,12/18/2026',
+    '12/17/2026,YOU BOUGHT BOX INC CL A (BOX) (Margin),BOX,BOX INC CL A,Margin,45.33,141,"","","","-6390.83",245654.84,12/18/2026',
+    '03/19/2026,YOU BOUGHT PROSHARES TR ULTRAPRO SHORT (SQQQ) (Cash),SQQQ,PROSHARES TR ULTRAPRO SHORT,Cash,77.35,1000,"","","","-77350",212231.52,03/20/2026',
+    '03/19/2026,YOU SOLD PROSHARES TR ULTRAPRO SHORT (SQQQ) (Cash),SQQQ,PROSHARES TR ULTRAPRO SHORT,Cash,76.00,"-1000","","","",76000,289581.52,03/20/2026',
+    '02/05/2026,YOU BOUGHT SHORT COVER DUOLINGO INC (DUOL) (Short),DUOL,DUOLINGO INC,Short,122.10,100,"","","","-12210",211608.37,02/06/2026',
+    '02/04/2026,YOU SOLD SHORT SALE DUOLINGO INC (DUOL) (Short),DUOL,DUOLINGO INC,Short,115.15,"-100","","","",11514.50,166938.04,02/05/2026',
+  ].join("\n");
+
+  const parsed = parseFidelityActivityCsv(csv);
+  assert.equal(parsed.error, null);
+  assert.equal(parsed.campaigns.length, 3);
+
+  const duol = parsed.campaigns.find((c) => c.t === "DUOL");
+  assert.equal(duol.type, "S");
+  assert.equal(duol.entryDate, "2026-02-04");
+  assert.equal(duol.exitDate, "2026-02-05");
+  assert.equal(duol.holdDays, 1);
+  assert.equal(duol.fills[0].side, "SHORT");
+  assert.equal(duol.fills[1].side, "COVER");
+
+  const sqqq = parsed.campaigns.find((c) => c.t === "SQQQ");
+  assert.equal(sqqq.type, "L"); // Inverse ETF bought long, NOT a short sale!
+  assert.equal(sqqq.entryDate, "2026-03-19");
+  assert.equal(sqqq.exitDate, "2026-03-19");
+  assert.equal(sqqq.fills[0].side, "BUY");
+  assert.equal(sqqq.fills[1].side, "SELL");
+
+  const box = parsed.campaigns.find((c) => c.t === "BOX");
+  assert.equal(box.type, "L");
+  assert.equal(box.entryDate, "2026-12-17");
+  assert.equal(box.exitDate, "2026-12-18");
+  assert.equal(box.maxQty, 950);
+  // Same-day 459 + 141 buy split on 12/17 consolidated into 600 sh entry leg
+  assert.equal(box.fills[0].absQty, 600);
+  assert.equal(box.fills[0].side, "BUY");
+  assert.equal(box.fills[1].side, "ADD");
+  assert.equal(box.fills[2].side, "SELL");
+});
+
+test("Model Book baseline hydration pins all 253 verified 2026 campaigns without altering P&L", () => {
+  const base = getBaselineCampaigns();
+  const merged = mergeCampaignsWithFills(base, [], [], {});
+  assert.equal(merged.campaigns.length, 253);
+  assert.equal(merged.totalWithPins, 253);
+  assert.ok(merged.campaigns.every((c) => hasExactTradePins(c)));
+
+  const stats = computeExpectancyStats(simulateCampaigns(merged.campaigns), false);
+  assert.ok(Math.abs(stats.net - 68391.91) < 0.05);
+
+  // Ticker lookup + alias resolution
+  assert.equal(chartTickerOf("NATGAS_ETF"), "LNGX");
+  assert.equal(chartTickerOf("LITE2X_ETF"), "LITX");
+  const sndkTrades = getCampaignsForTicker("SNDK", merged.campaigns);
+  assert.ok(sndkTrades.length >= 5);
+
+  // Re-importing an existing campaign via CSV does not duplicate it
+  const sampleExisting = merged.campaigns.find((c) => c.t === "BOX#2");
+  const part = partitionImportedCsvCampaigns(merged.campaigns, [sampleExisting], []);
+  assert.equal(part.newCampaigns.length, 0);
+});
+
+test("computeTradeFocusWindow and computeTradeExcursion compute MFE, MAE, post-exit, and stop-violation verdicts", () => {
+  const bars = [];
+  // Build 120 daily trading bars from 2026-01-02 onward
+  let d = new Date("2026-01-02T00:00:00Z");
+  for (let i = 0; i < 120; i++) {
+    while (d.getUTCDay() === 0 || d.getUTCDay() === 6) {
+      d = new Date(d.getTime() + 86400000);
+    }
+    const iso = d.toISOString().slice(0, 10);
+    // Uptrend then pullback after bar 60
+    const px = i < 60 ? 100 + i * 0.5 : 130 + (i - 60) * 1.0;
+    bars.push({
+      date: iso,
+      open: px - 0.5,
+      high: i === 55 ? 145 : px + 1.5,
+      low: i === 52 ? 96 : px - 1.5,
+      close: px,
+      volume: 1_000_000,
+    });
+    d = new Date(d.getTime() + 86400000);
+  }
+
+  const winCampaign = {
+    id: "test-win",
+    m: "Mar",
+    t: "TEST",
+    type: "L",
+    cost: 10000,
+    proc: 12500,
+    entryDate: bars[50].date,
+    exitDate: bars[58].date,
+    avgEntryPrice: 125,
+    avgExitPrice: 135,
+    fills: [
+      { date: bars[50].date, side: "BUY", role: "entry", qty: 80, absQty: 80, price: 125, amount: -10000 },
+      { date: bars[58].date, side: "SELL", role: "exit", qty: -80, absQty: 80, price: 135, amount: 12500 },
+    ],
+  };
+
+  const win = computeTradeFocusWindow(bars, winCampaign, { preBars: 40, postBars: 20 });
+  assert.equal(win.mode, "exact");
+  assert.equal(win.entryIdx, 50);
+  assert.equal(win.exitIdx, 58);
+  assert.equal(win.startIdx, 10);
+  assert.equal(win.endIdx, 79);
+
+  const exc = computeTradeExcursion(bars, winCampaign);
+  assert.equal(exc.mode, "exact");
+  assert.equal(exc.tradingDaysHeld, 9);
+  assert.equal(exc.mfePrice, 145);
+  assert.equal(exc.maePrice, 96);
+  assert.ok(exc.mfePct > 15);
+  assert.ok(exc.maePct < -20);
+  assert.ok(exc.postExitBestPct > 0);
+  assert.equal(exc.verdict.label, "Big Leader Winner");
+
+  // Stop violation (>8% loss on equity)
+  const violCampaign = { ...winCampaign, id: "test-viol", cost: 10000, proc: 9000 };
+  const violExc = computeTradeExcursion(bars, violCampaign);
+  assert.equal(violExc.isStopViolation, true);
+  assert.equal(violExc.verdict.tone, "violation");
 });

@@ -11,6 +11,7 @@ import { computeRvolAtTime, detectRvolAtTimeSurge, formatEtTime } from "../lead/
 import { detectChartPatterns } from "../lead/patternMath.js";
 import { analyzeAdxcellenceBars, computeDmiAdx, detectDmiChartSetups } from "../lead/adxcellenceMath.js";
 import { computeVcsSeries, analyzeVcsLatest, VCS_COLORS } from "../lead/vcsMath.js";
+import { findBarIndexByDate, findMonthBarRange, hasExactTradePins } from "../lead/modelBookMath.js";
 
 export { computeVcpSeries };
 
@@ -245,14 +246,17 @@ export function DailyChartSVG({
   showDmi = false,
   stock = null,
   guiraoResistance = null,
+  tradeMarkers = null,
+  focusCampaignId = null,
+  focusWindow = null,
 }) {
   const MAX_BARS = 504; // up to 2 years daily
   const defaultBars = isIntraday ? Math.min(ohlc?.length || 65, 65) : defaultDailyBars;   // 8M (168) or 15M (315) daily, or ~5d 30m
   const minVisible = isIntraday ? 15 : 30;
 
   // Visible window: endIdx is always the right edge (exclusive), visibleCount is how many bars to show
-  const [visibleCount, setVisibleCount] = useState(defaultBars);
-  const [endIdx, setEndIdx] = useState(null);
+  const [visibleCount, setVisibleCount] = useState(() => focusWindow?.visibleCount || defaultBars);
+  const [endIdx, setEndIdx] = useState(() => (focusWindow?.endIdx != null ? focusWindow.endIdx : null));
   const svgRef = React.useRef(null);
   const containerRef = React.useRef(null);
   const dragRef = React.useRef(null);
@@ -312,11 +316,18 @@ export function DailyChartSVG({
     return () => ro.disconnect();
   }, []);
 
-  // Reset view when ticker or timeframe changes (ohlc / defaultBars changes)
+  // Reset view when ticker, timeframe, or trade focusWindow changes
+  const focusKey = focusWindow ? `${focusWindow.endIdx}:${focusWindow.visibleCount}:${focusWindow.nonce || 0}` : "";
   useEffect(() => {
-    setVisibleCount(defaultBars);
-    setEndIdx(null);
-  }, [ohlc, defaultBars]);
+    if (focusWindow && Number.isFinite(focusWindow.visibleCount) && focusWindow.visibleCount > 0) {
+      setVisibleCount(focusWindow.visibleCount);
+      setEndIdx(focusWindow.endIdx != null ? focusWindow.endIdx : null);
+    } else {
+      setVisibleCount(defaultBars);
+      setEndIdx(null);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ohlc, defaultBars, focusKey]);
 
   // Default indicator sub-pane to RVol@T on 30m intraday charts, Vol on D/W
   useEffect(() => {
@@ -1551,6 +1562,367 @@ export function DailyChartSVG({
         }).filter(Boolean)
       : [];
 
+    // ── Model Book Trade Entry / Add / Trim / Exit / Stop-Out Overlays ──
+    const tradeBgElements = [];
+    const tradeFgElements = [];
+    const tradeFillsByVisIdx = {};
+    if (!isIntraday && Array.isArray(tradeMarkers) && tradeMarkers.length > 0) {
+      const fmtPxT = (v) => (v == null || !Number.isFinite(v) ? "" : v >= 1000 ? v.toFixed(0) : v >= 100 ? v.toFixed(1) : v.toFixed(2));
+      const fmtUsdT = (v) => {
+        const abs = Math.abs(Number(v) || 0);
+        const s = abs >= 1000 ? `${(abs / 1000).toFixed(1)}K` : String(Math.round(abs));
+        return `${v >= 0 ? "+" : "-"}$${s}`;
+      };
+      const clampY = (y) => Math.max(pad.t + 10, Math.min(pad.t + priceH - 10, y));
+      const inScale = (px) => px != null && Number.isFinite(px) && px >= pMin * 0.92 && px <= pMax * 1.08;
+      // Draw non-focused campaigns first so the focused campaign sits cleanly on top
+      const orderedCampaigns = [...tradeMarkers].sort((a, b) => {
+        const fa = focusCampaignId && a.id === focusCampaignId ? 1 : 0;
+        const fb = focusCampaignId && b.id === focusCampaignId ? 1 : 0;
+        return fa - fb;
+      });
+      const monthBadgeRow = {};
+      const placedAboveCount = {};
+      const placedBelowCount = {};
+
+      for (const c of orderedCampaigns) {
+        const isFocused = !focusCampaignId || c.id === focusCampaignId;
+        const pnl = c.pnl != null ? c.pnl : (Number(c.proc) || 0) - (Number(c.cost) || 0);
+        const pct = c.pct != null ? c.pct : (c.cost > 0 ? (pnl / c.cost) * 100 : 0);
+        const isWin = pnl > 0;
+        const isStopViol = c.type !== "O" && pct <= -8;
+        const accent = isWin ? "#22c55e" : "#f87171";
+        const keyBase = c.id || `${c.m}_${c.t}`;
+
+        if (hasExactTradePins(c)) {
+          const rawFills = Array.isArray(c.fills) && c.fills.length
+            ? c.fills
+            : [
+                ...(c.entryDate
+                  ? [{ date: c.entryDate, side: c.type === "S" ? "SHORT" : "BUY", role: "entry", qty: c.maxQty || 1, absQty: c.maxQty || 1, price: c.avgEntryPrice }]
+                  : []),
+                ...(c.exitDate
+                  ? [{ date: c.exitDate, side: c.type === "S" ? "COVER" : "SELL", role: "exit", qty: -(c.maxQty || 1), absQty: c.maxQty || 1, price: c.avgExitPrice }]
+                  : []),
+              ];
+
+          const mappedFills = [];
+          for (const f of rawFills) {
+            if (!f?.date) continue;
+            const matchMode = f.role === "entry" || f.role === "add" ? "exactOrNext" : "exactOrPrev";
+            const gIdx = findBarIndexByDate(ohlc, f.date, matchMode);
+            if (gIdx < 0) continue;
+            mappedFills.push({ ...f, gIdx });
+          }
+          if (!mappedFills.length) continue;
+
+          const firstG = Math.min(...mappedFills.map((f) => f.gIdx));
+          const lastG = Math.max(...mappedFills.map((f) => f.gIdx));
+
+          // Shaded hold-window band & reference levels
+          if (lastG >= start && firstG < end) {
+            const vLo = Math.max(0, firstG - start);
+            const vHi = Math.min(bars.length - 1, lastG - start);
+            const x1 = pad.l + vLo * (bw + gap);
+            const x2 = pad.l + vHi * (bw + gap) + bw;
+            tradeBgElements.push(
+              <rect
+                key={`tband_${keyBase}`}
+                x={x1}
+                y={pad.t}
+                width={Math.max(bw, x2 - x1)}
+                height={priceH}
+                fill={accent}
+                opacity={isFocused ? (chLight ? 0.11 : 0.095) : 0.035}
+              />
+            );
+
+            // Focused campaign: Entry horizontal line, -8% stop reference line, and entry->exit trajectory
+            if (isFocused) {
+              const isOpt = c.type === "O";
+              const entryPx = !isOpt && inScale(c.avgEntryPrice)
+                ? c.avgEntryPrice
+                : (firstG >= start && firstG < end ? ohlc[firstG]?.close : null);
+              const exitPx = !isOpt && inScale(c.avgExitPrice)
+                ? c.avgExitPrice
+                : (lastG >= start && lastG < end ? ohlc[lastG]?.close : null);
+
+              if (!isOpt && entryPx != null && inScale(entryPx) && !c.carryoverFromPriorYear) {
+                const yEnt = py(entryPx);
+                const lineEnd = Math.min(chartRight, x2 + 22);
+                tradeBgElements.push(
+                  <line
+                    key={`tent_${keyBase}`}
+                    x1={x1}
+                    y1={yEnt}
+                    x2={lineEnd}
+                    y2={yEnt}
+                    stroke="#38bdf8"
+                    strokeWidth={0.95}
+                    strokeDasharray="4,3"
+                    opacity={0.75}
+                  />
+                );
+                // -8% hard stop discipline reference line (for long/short equities)
+                const stopRef = c.type === "S" ? entryPx * 1.08 : entryPx * 0.92;
+                if (inScale(stopRef)) {
+                  const yStp = py(stopRef);
+                  tradeBgElements.push(
+                    <line
+                      key={`tstp8_${keyBase}`}
+                      x1={x1}
+                      y1={yStp}
+                      x2={lineEnd}
+                      y2={yStp}
+                      stroke="#f87171"
+                      strokeWidth={0.8}
+                      strokeDasharray="2,3"
+                      opacity={0.5}
+                    />,
+                    <text
+                      key={`tstp8t_${keyBase}`}
+                      x={Math.min(chartRight - 2, lineEnd + 2)}
+                      y={yStp + 2.5}
+                      fontSize={6.8}
+                      fontFamily="ui-monospace,monospace"
+                      fontWeight={700}
+                      fill="#f87171"
+                      opacity={0.75}
+                    >
+                      -8%
+                    </text>
+                  );
+                }
+              }
+
+              // Entry -> Exit diagonal connector when both bars are visible and distinct
+              if (
+                firstG >= start &&
+                firstG < end &&
+                lastG >= start &&
+                lastG < end &&
+                lastG > firstG &&
+                entryPx != null &&
+                exitPx != null &&
+                inScale(entryPx) &&
+                inScale(exitPx)
+              ) {
+                const ex1 = pad.l + (firstG - start) * (bw + gap) + bw / 2;
+                const ex2 = pad.l + (lastG - start) * (bw + gap) + bw / 2;
+                tradeBgElements.push(
+                  <line
+                    key={`ttraj_${keyBase}`}
+                    x1={ex1}
+                    y1={py(entryPx)}
+                    x2={ex2}
+                    y2={py(exitPx)}
+                    stroke={accent}
+                    strokeWidth={1.35}
+                    strokeDasharray="3,2"
+                    opacity={0.85}
+                  />
+                );
+              }
+            }
+          }
+
+          // Individual fill arrows & price pills
+          mappedFills.forEach((f, fIdx) => {
+            if (f.gIdx < start || f.gIdx >= end) return;
+            const visIdx = f.gIdx - start;
+            const bar = bars[visIdx];
+            if (!bar) return;
+            const cx = pad.l + visIdx * (bw + gap) + bw / 2;
+            const isOpt = c.type === "O";
+            const isBuyArrow =
+              f.side === "BUY" || f.side === "ADD" || f.side === "COVER" || f.side === "COVER_TRIM";
+            const isEntry = f.role === "entry";
+            const isExit = f.role === "exit";
+            const isAdd = f.role === "add";
+
+            let mColor;
+            if (isEntry) mColor = c.type === "S" ? "#f59e0b" : "#22c55e";
+            else if (isAdd) mColor = "#38bdf8";
+            else if (isExit) mColor = isWin ? "#22c55e" : "#f87171";
+            else mColor = "#fbbf24"; // trim
+
+            // Record for crosshair hover strip
+            const shortTag = isEntry
+              ? (c.type === "S" ? "SHORT" : "BUY")
+              : isAdd
+                ? "ADD"
+                : isExit
+                  ? (isStopViol ? "STOP" : c.type === "S" ? "COVER" : "EXIT")
+                  : "TRIM";
+            const hoverEntry = `${c.t} ${shortTag}${f.absQty ? ` ${f.absQty}` : ""}${f.price != null ? `@$${fmtPxT(f.price)}` : ""}${isExit ? ` (${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%)` : ""}`;
+            (tradeFillsByVisIdx[visIdx] ||= []).push({
+              text: hoverEntry,
+              color: mColor,
+              focused: isFocused,
+            });
+
+            // Dot at exact fill price on candle (equities when fill price matches bar scale)
+            const hasExactDot = !isOpt && f.price != null && inScale(f.price);
+            const dotY = hasExactDot ? py(f.price) : py(bar.close);
+            const strokeBg = CH_ARIA.bg || "#0c0f17";
+
+            // Stack offset if multiple markers share the exact same candle
+            let stackIdx;
+            let arrowY;
+            let pillY;
+            if (isBuyArrow) {
+              stackIdx = placedBelowCount[visIdx] || 0;
+              placedBelowCount[visIdx] = stackIdx + 1;
+              arrowY = Math.min(pad.t + priceH - 15, py(bar.low) + 7 + stackIdx * 14);
+              pillY = Math.min(pad.t + priceH - 6, arrowY + 12);
+            } else {
+              stackIdx = placedAboveCount[visIdx] || 0;
+              placedAboveCount[visIdx] = stackIdx + 1;
+              arrowY = Math.max(pad.t + 16, py(bar.high) - 7 - stackIdx * 14);
+              pillY = Math.max(pad.t + 7, arrowY - 12);
+            }
+
+            const triSize = isFocused ? (isEntry || isExit ? 4.6 : 3.6) : 3.2;
+            const triPts = isBuyArrow
+              ? `${cx},${arrowY - triSize} ${cx - triSize},${arrowY + triSize * 0.85} ${cx + triSize},${arrowY + triSize * 0.85}`
+              : `${cx},${arrowY + triSize} ${cx - triSize},${arrowY - triSize * 0.85} ${cx + triSize},${arrowY - triSize * 0.85}`;
+
+            const pxLabel = f.price != null ? `$${fmtPxT(f.price)}` : "";
+            let pillTxt = "";
+            if (isFocused) {
+              if (isEntry) pillTxt = `${isOpt ? "OPT " : ""}${c.type === "S" ? "SH" : "B"} ${pxLabel}`.trim();
+              else if (isAdd) pillTxt = `+ ${pxLabel}`.trim();
+              else if (isExit) {
+                const exitPrefix = isStopViol ? "✕" : c.type === "S" ? "C" : "S";
+                pillTxt = `${exitPrefix} ${pxLabel} (${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%)`.trim();
+              } else {
+                pillTxt = `T ${pxLabel}`.trim();
+              }
+            } else if (isEntry || isExit) {
+              pillTxt = isEntry ? `${c.t} B` : `${c.t} ${pct >= 0 ? "+" : ""}${pct.toFixed(0)}%`;
+            }
+
+            const pillW = pillTxt ? Math.max(24, pillTxt.length * 4.7 + 8) : 0;
+            const pillH = 12;
+            const pillX = Math.max(pad.l + pillW / 2 + 2, Math.min(chartRight - pillW / 2 - 2, cx));
+            const tip = `${c.t} · ${f.date} · ${f.side}${f.absQty ? ` ${f.absQty} sh` : ""}${pxLabel ? ` @ ${pxLabel}` : ""}${isExit ? ` · Campaign P&L ${fmtUsdT(pnl)} (${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%)` : ""}`;
+
+            tradeFgElements.push(
+              <g key={`tf_${keyBase}_${fIdx}`} opacity={isFocused ? 1 : 0.52}>
+                <title>{tip}</title>
+                {hasExactDot && (
+                  <circle
+                    cx={cx}
+                    cy={clampY(dotY)}
+                    r={isFocused ? 2.7 : 2}
+                    fill={mColor}
+                    stroke={strokeBg}
+                    strokeWidth={0.9}
+                  />
+                )}
+                <polygon
+                  points={triPts}
+                  fill={mColor}
+                  stroke={strokeBg}
+                  strokeWidth={0.9}
+                />
+                {pillTxt && (
+                  <>
+                    <rect
+                      x={pillX - pillW / 2}
+                      y={pillY - pillH / 2}
+                      width={pillW}
+                      height={pillH}
+                      rx={3}
+                      fill={isStopViol && isExit && isFocused ? "#991b1b" : strokeBg}
+                      fillOpacity={0.93}
+                      stroke={mColor}
+                      strokeWidth={isFocused ? 1 : 0.7}
+                    />
+                    <text
+                      x={pillX}
+                      y={pillY + 2.8}
+                      textAnchor="middle"
+                      fontSize={7.2}
+                      fontWeight={800}
+                      fontFamily="ui-monospace,monospace"
+                      fill={isStopViol && isExit && isFocused ? "#ffffff" : mColor}
+                      style={{ userSelect: "none" }}
+                    >
+                      {pillTxt}
+                    </text>
+                  </>
+                )}
+              </g>
+            );
+          });
+        } else {
+          // Fallback: Month-window shading (for manually added campaigns without exact dates)
+          const mRange = findMonthBarRange(ohlc, c.m, 2026);
+          if (!mRange || mRange.last < start || mRange.first >= end) continue;
+          const vLo = Math.max(0, mRange.first - start);
+          const vHi = Math.min(bars.length - 1, mRange.last - start);
+          const x1 = pad.l + vLo * (bw + gap);
+          const x2 = pad.l + vHi * (bw + gap) + bw;
+          const bandW = Math.max(bw, x2 - x1);
+          const rowSlot = monthBadgeRow[c.m] || 0;
+          monthBadgeRow[c.m] = rowSlot + 1;
+          const badgeY = pad.t + 10 + rowSlot * 14;
+          const labelTxt = `${c.m} · ${c.t} ${fmtUsdT(pnl)} (${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%)`;
+          const pillW = Math.min(chartRight - pad.l - 8, labelTxt.length * 4.7 + 10);
+          const pillX = Math.max(pad.l + pillW / 2 + 2, Math.min(chartRight - pillW / 2 - 2, (x1 + x2) / 2));
+
+          tradeBgElements.push(
+            <g key={`tm_${keyBase}`}>
+              <rect
+                x={x1}
+                y={pad.t}
+                width={bandW}
+                height={priceH}
+                fill={accent}
+                opacity={isFocused ? 0.1 : 0.04}
+              />
+              {isFocused && (
+                <>
+                  <line x1={x1} y1={pad.t} x2={x1} y2={pad.t + priceH} stroke={accent} strokeWidth={0.8} strokeDasharray="3,3" opacity={0.55} />
+                  <line x1={x2} y1={pad.t} x2={x2} y2={pad.t + priceH} stroke={accent} strokeWidth={0.8} strokeDasharray="3,3" opacity={0.55} />
+                </>
+              )}
+            </g>
+          );
+          if (isFocused || rowSlot < 2) {
+            tradeFgElements.push(
+              <g key={`tml_${keyBase}`} opacity={isFocused ? 0.96 : 0.55}>
+                <title>{`${labelTxt} — Pin Entry/Exit or import Fidelity CSV for exact arrows`}</title>
+                <rect
+                  x={pillX - pillW / 2}
+                  y={badgeY - 6}
+                  width={pillW}
+                  height={12}
+                  rx={3}
+                  fill={CH_ARIA.bg || "#0c0f17"}
+                  fillOpacity={0.92}
+                  stroke={accent}
+                  strokeWidth={isFocused ? 0.95 : 0.65}
+                />
+                <text
+                  x={pillX}
+                  y={badgeY + 2.8}
+                  textAnchor="middle"
+                  fontSize={7.2}
+                  fontWeight={700}
+                  fontFamily="ui-monospace,monospace"
+                  fill={accent}
+                >
+                  {labelTxt}
+                </text>
+              </g>
+            );
+          }
+        }
+      }
+    }
+
     return {
       W, totalH, sepY, barCount: bars.length, totalBars: total, chartRight,
       rsLinePts, rsDots, rsCross, rsLabelY, rsEnd, rsBandTop, rsBandBot, divTint, rsPosD, rsNegD, rsZeroY,
@@ -1559,6 +1931,7 @@ export function DailyChartSVG({
       candleElements, volElements, erMarkers, yAxisElements, xAxisElements,
       cprElements, pivotBgElements, orElements, pivotElements, guiraoPivotEl,
       vcsBoxBgEl, vcsBoxFgEl,
+      tradeBgElements, tradeFgElements, tradeFillsByVisIdx,
       maEma21hi: isIntraday ? null : maPoints(ema21hi),
       maEma21lo: isIntraday ? null : maPoints(ema21lo),
       maEma21close: isIntraday ? null : maPoints(ema21close),
@@ -1574,7 +1947,7 @@ export function DailyChartSVG({
       rsiOverboughtPathD, rsiOversoldPathD, rvolPane, rvolSlice, vcsPane, vcsSlice,
       dmiSubPane, dmiBottomPane, dmiCandleMarkers,
     };
-  }, [ohlc, precomputed, quarters, visibleCount, endIdx, containerW, containerH, benchMap, owned, CH_ARIA, isIntraday, logScale, pivot30, showCpr, showDmi, rvolAtTime, rvolSurge, volSubTab, showRS, stock, guiraoResistance, patternResult]);
+  }, [ohlc, precomputed, quarters, visibleCount, endIdx, containerW, containerH, benchMap, owned, CH_ARIA, isIntraday, logScale, pivot30, showCpr, showDmi, rvolAtTime, rvolSurge, volSubTab, showRS, stock, guiraoResistance, patternResult, tradeMarkers, focusCampaignId]);
 
   // Wheel zoom — LightweightCharts style: right edge stays pinned,
   // ~3 bars per wheel tick (deltaY normalized to ±1 for trackpad smoothness)
@@ -1614,11 +1987,16 @@ export function DailyChartSVG({
     document.addEventListener("mouseup", onUp);
   }, [endIdx, visibleCount, ohlc]);
 
-  // Double-click to reset view
+  // Double-click to reset view (returns to trade focusWindow if provided)
   const handleDblClick = useCallback(() => {
-    setVisibleCount(defaultBars);
-    setEndIdx(null);
-  }, [defaultBars]);
+    if (focusWindow && Number.isFinite(focusWindow.visibleCount) && focusWindow.visibleCount > 0) {
+      setVisibleCount(focusWindow.visibleCount);
+      setEndIdx(focusWindow.endIdx != null ? focusWindow.endIdx : null);
+    } else {
+      setVisibleCount(defaultBars);
+      setEndIdx(null);
+    }
+  }, [defaultBars, focusWindow]);
 
   if (!chartData) {
     return (
@@ -1988,6 +2366,7 @@ export function DailyChartSVG({
         {chartData.cprElements}
         {chartData.pivotBgElements}
         {chartData.vcsBoxBgEl}
+        {chartData.tradeBgElements}
         <line x1={0} y1={chartData.sepY} x2={chartData.chartRight} y2={chartData.sepY} stroke={CH_ARIA.borderLight} strokeWidth={0.5} />
         <line x1={chartData.chartRight} y1={0} x2={chartData.chartRight} y2={chartData.totalH} stroke={CH_ARIA.borderLight} strokeWidth={0.5} />
         {isIntraday ? (
@@ -2022,6 +2401,7 @@ export function DailyChartSVG({
         {chartData.pivotElements}
         {chartData.guiraoPivotEl}
         {chartData.vcsBoxFgEl}
+        {chartData.tradeFgElements}
         {chartData.lastDot && (
           <circle cx={chartData.lastDot.x} cy={chartData.lastDot.y} r={2.6} fill={chartData.lastDot.color} filter="url(#tpGlow)">
             <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite" />
@@ -2043,8 +2423,13 @@ export function DailyChartSVG({
             : "";
           const vcsPt = !isIntraday && volSubTab === "vcs" ? chartData.vcsSlice?.[hoverI] : null;
           const vcsTxt = vcsPt != null ? `  VCS ${vcsPt.score.toFixed(1)}` : "";
-          const txt = `${tsLabel}   O ${fmtP(b.open)}  H ${fmtP(b.high)}  L ${fmtP(b.low)}  C ${fmtP(b.close)}${chg != null ? `  ${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%` : ""}  V ${fmtV(b.volume)}${rvTxt}${vcsTxt}`;
-          const tw = txt.length * 5.1 + 12;
+          const tradeHits = !isIntraday ? (chartData.tradeFillsByVisIdx?.[hoverI] || null) : null;
+          const tradeHitLead = tradeHits ? (tradeHits.find((h) => h.focused) || tradeHits[0]) : null;
+          const tradeTxt = tradeHits?.length
+            ? `  |  ${tradeHits.map((h) => h.text).join(" · ")}`
+            : "";
+          const txt = `${tsLabel}   O ${fmtP(b.open)}  H ${fmtP(b.high)}  L ${fmtP(b.low)}  C ${fmtP(b.close)}${chg != null ? `  ${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%` : ""}  V ${fmtV(b.volume)}${rvTxt}${vcsTxt}${tradeTxt}`;
+          const tw = Math.min(chartData.chartRight - 8, txt.length * 5.1 + 12);
           const left = cx <= chartData.chartRight / 2;
           const bx = left ? Math.min(cx + 10, chartData.chartRight - tw - 4) : Math.max(4, cx - 10 - tw);
           return (
@@ -2052,9 +2437,9 @@ export function DailyChartSVG({
               <line x1={cx} y1={chartData.padT} x2={cx} y2={chartData.dmiBottomPane ? chartData.dmiBottomPane.bottom : chartData.volTop + chartData.volH} stroke={CH_ARIA.textDim} strokeWidth={0.7} strokeDasharray="3,3" opacity={0.55} />
               <line x1={chartData.padL} y1={cy} x2={chartData.chartRight} y2={cy} stroke={CH_ARIA.textDim} strokeWidth={0.6} strokeDasharray="3,3" opacity={0.4} />
               <circle cx={cx} cy={cy} r={2.6} fill={up ? "#2bb886" : "#f87171"} stroke={CH_ARIA.bg} strokeWidth={0.8} />
-              <rect x={bx} y={chartData.padT + 2} width={tw} height={15} rx={3} fill={CH_ARIA.bg} opacity={0.94} stroke={CH_ARIA.borderLight} strokeWidth={0.6} />
+              <rect x={bx} y={chartData.padT + 2} width={tw} height={15} rx={3} fill={CH_ARIA.bg} opacity={0.94} stroke={tradeHitLead ? tradeHitLead.color : CH_ARIA.borderLight} strokeWidth={tradeHitLead ? 0.9 : 0.6} />
               <text x={bx + 6} y={chartData.padT + 12.5} fontSize={8} fill={CH_ARIA.text} fontFamily="ui-monospace,monospace">
-                {tsLabel}   O {fmtP(b.open)}  H {fmtP(b.high)}  L {fmtP(b.low)}  C <tspan fill={up ? "#2bb886" : "#f87171"} fontWeight="700">{fmtP(b.close)}</tspan>{chg != null ? <tspan fill={up ? "#2bb886" : "#f87171"}>{`  ${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%`}</tspan> : null}  V {fmtV(b.volume)}{rvPt && rvPt.rvolBar != null ? <tspan fill={rvPt.rvolBar >= 2 ? "#22c55e" : "#fb923c"} fontWeight="700">{rvTxt}</tspan> : null}{vcsPt != null ? <tspan fill={vcsPt.color || VCS_COLORS.base} fontWeight="700">{vcsTxt}</tspan> : null}
+                {tsLabel}   O {fmtP(b.open)}  H {fmtP(b.high)}  L {fmtP(b.low)}  C <tspan fill={up ? "#2bb886" : "#f87171"} fontWeight="700">{fmtP(b.close)}</tspan>{chg != null ? <tspan fill={up ? "#2bb886" : "#f87171"}>{`  ${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%`}</tspan> : null}  V {fmtV(b.volume)}{rvPt && rvPt.rvolBar != null ? <tspan fill={rvPt.rvolBar >= 2 ? "#22c55e" : "#fb923c"} fontWeight="700">{rvTxt}</tspan> : null}{vcsPt != null ? <tspan fill={vcsPt.color || VCS_COLORS.base} fontWeight="700">{vcsTxt}</tspan> : null}{tradeTxt ? <tspan fill={tradeHitLead?.color || "#38bdf8"} fontWeight="700">{tradeTxt}</tspan> : null}
               </text>
             </g>
           );

@@ -109,7 +109,7 @@ export function normalizeCampaign(entry, idx = 0, source = "base") {
       source,
     };
   }
-  return {
+  const base = {
     id: entry.id || `${source}-${idx}-${entry.m}-${entry.t}`,
     m: entry.m || "Dec",
     t: String(entry.t || "").trim().toUpperCase(),
@@ -118,6 +118,22 @@ export function normalizeCampaign(entry, idx = 0, source = "base") {
     proc: Number(entry.proc) || 0,
     source: entry.source || source,
   };
+  if (entry.entryDate) base.entryDate = String(entry.entryDate).slice(0, 10);
+  if (entry.exitDate) base.exitDate = String(entry.exitDate).slice(0, 10);
+  if (Number.isFinite(Number(entry.holdDays))) base.holdDays = Number(entry.holdDays);
+  if (Number.isFinite(Number(entry.maxQty)) && Number(entry.maxQty) > 0) base.maxQty = Number(entry.maxQty);
+  if (Number.isFinite(Number(entry.avgEntryPrice)) && Number(entry.avgEntryPrice) > 0) {
+    base.avgEntryPrice = Number(entry.avgEntryPrice);
+  }
+  if (Number.isFinite(Number(entry.avgExitPrice)) && Number(entry.avgExitPrice) >= 0) {
+    base.avgExitPrice = Number(entry.avgExitPrice);
+  }
+  if (Array.isArray(entry.fills) && entry.fills.length) {
+    base.fills = entry.fills;
+  }
+  if (entry.enrichedFromCsv) base.enrichedFromCsv = true;
+  if (entry.manualPin) base.manualPin = true;
+  return base;
 }
 
 export function getBaselineCampaigns() {
@@ -369,6 +385,15 @@ function monthFromRunDate(rawDate) {
   return MONTHS[idx] || "Dec";
 }
 
+function isoFromRunDate(rawDate) {
+  const m = String(rawDate || "").match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+  if (!m) return null;
+  const yr = m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3]);
+  const mo = String(Number(m[1])).padStart(2, "0");
+  const dy = String(Number(m[2])).padStart(2, "0");
+  return `${yr}-${mo}-${dy}`;
+}
+
 function dateSortKey(rawDate) {
   const m = String(rawDate || "").match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
   if (!m) return 0;
@@ -388,6 +413,53 @@ function cleanOptionLabel(sym) {
   return `${m[1]}_${m[2] === "P" ? "PUT" : "CALL"}${m[3]}`;
 }
 
+function calendarDaysBetween(startIso, endIso) {
+  if (!startIso || !endIso) return null;
+  const t0 = Date.parse(`${startIso}T00:00:00Z`);
+  const t1 = Date.parse(`${endIso}T00:00:00Z`);
+  if (!Number.isFinite(t0) || !Number.isFinite(t1)) return null;
+  return Math.max(0, Math.round((t1 - t0) / 86400000));
+}
+
+function consolidateDailyFills(legs) {
+  const out = [];
+  for (const leg of legs) {
+    const prev = out[out.length - 1];
+    const sameSign = prev && Math.sign(prev.qty || 0) === Math.sign(leg.qty || 0);
+    if (prev && prev.date === leg.date && sameSign) {
+      const prevQty = prev.absQty || 0;
+      const curQty = leg.absQty || 0;
+      const totAbs = Math.round((prevQty + curQty) * 10000) / 10000;
+      const totSigned = Math.round((prev.qty + leg.qty) * 10000) / 10000;
+      const totAmt = Number(((prev.amount || 0) + (leg.amount || 0)).toFixed(2));
+      let vwap = prev.price;
+      if (prev.price != null && leg.price != null && totAbs > 0) {
+        vwap = Number(((prev.price * prevQty + leg.price * curQty) / totAbs).toFixed(4));
+      } else if (leg.price != null) {
+        vwap = leg.price;
+      }
+      prev.qty = totSigned;
+      prev.absQty = totAbs;
+      prev.price = vwap;
+      prev.amount = totAmt;
+      // Keep "entry" when entry+add split on same day; promote "trim"+"exit" on same day to "exit"
+      if (leg.role === "exit") {
+        prev.role = "exit";
+        prev.side = leg.side;
+      }
+      prev.splits = (prev.splits || 1) + 1;
+    } else {
+      out.push({ ...leg });
+    }
+  }
+  return out;
+}
+
+function extractFallbackSymbol(action) {
+  const m = String(action || "").match(/\(([A-Z0-9]{4,12})\)\s*\((?:Cash|Margin)\)/i);
+  return m ? m[1].toUpperCase() : "";
+}
+
 export function parseFidelityActivityCsv(csvText, { ignoreSymbols = ["SPAXX", "FDRXX", "GME"] } = {}) {
   const lines = String(csvText || "")
     .replace(/^\uFEFF/, "")
@@ -397,7 +469,7 @@ export function parseFidelityActivityCsv(csvText, { ignoreSymbols = ["SPAXX", "F
 
   const headerIdx = lines.findIndex((l) => /^Run Date\s*,/i.test(l));
   if (headerIdx < 0) {
-    return { campaigns: [], openCount: 0, skippedRows: lines.length, error: "Could not find Fidelity 'Run Date' CSV header." };
+    return { campaigns: [], orphanExits: [], openCount: 0, skippedRows: lines.length, error: "Could not find Fidelity 'Run Date' CSV header." };
   }
 
   const headers = parseCsvLine(lines[headerIdx]).map((h) => h.toLowerCase());
@@ -405,6 +477,7 @@ export function parseFidelityActivityCsv(csvText, { ignoreSymbols = ["SPAXX", "F
   const iDate = col("run date");
   const iAct = col("action");
   const iSym = col("symbol");
+  const iPrice = col("price");
   const iQty = col("quantity");
   const iAmt = col("amount");
 
@@ -424,19 +497,7 @@ export function parseFidelityActivityCsv(csvText, { ignoreSymbols = ["SPAXX", "F
       continue;
     }
     const action = parts[iAct] || "";
-    const sym = (parts[iSym] || "").trim();
-    const qty = Number(String(parts[iQty] || "").replace(/[,$\s]/g, ""));
-    const amt = Number(String(parts[iAmt] || "").replace(/[,$\s]/g, ""));
     const actUp = action.toUpperCase();
-
-    if (!sym || !Number.isFinite(qty) || qty === 0 || !Number.isFinite(amt)) {
-      skippedRows++;
-      continue;
-    }
-    if (ignoreSet.has(sym.toUpperCase())) {
-      skippedRows++;
-      continue;
-    }
     const isTrade =
       actUp.includes("YOU BOUGHT") ||
       actUp.includes("YOU SOLD") ||
@@ -447,64 +508,267 @@ export function parseFidelityActivityCsv(csvText, { ignoreSymbols = ["SPAXX", "F
       continue;
     }
 
-    fills.push({
-      seq: i,
-      dateKey: dateSortKey(rawDate),
-      m: monthFromRunDate(rawDate),
-      sym,
-      action,
-      isOpt: isOptionSymbol(sym, action),
-      qty,
-      amt,
-    });
-  }
+    const sym = (parts[iSym] || "").trim() || extractFallbackSymbol(action);
+    const qty = Number(String(parts[iQty] || "").replace(/[,$\s]/g, ""));
+    const amt = Number(String(parts[iAmt] || "").replace(/[,$\s]/g, ""));
+    const rawPrice = iPrice >= 0 && parts[iPrice] != null
+      ? Number(String(parts[iPrice]).replace(/[,$\s]/g, ""))
+      : NaN;
 
-  // Fidelity exports newest-first; sort oldest-first preserving reverse-file order within same day
-  fills.sort((a, b) => (a.dateKey - b.dateKey) || (b.seq - a.seq));
-
-  const pos = {};
-  const countBySym = {};
-  const campaigns = [];
-
-  for (const f of fills) {
-    const key = f.sym;
-    const cur = pos[key] || { qty: 0, cashOut: 0, cashIn: 0, dir: null, isOpt: f.isOpt };
-
-    // Ignore orphan closing fills with no opening leg in this CSV
-    if (cur.qty === 0 && f.qty < 0 && !f.action.toUpperCase().includes("SHORT")) {
+    if (!sym || !Number.isFinite(qty) || qty === 0 || !Number.isFinite(amt)) {
+      skippedRows++;
+      continue;
+    }
+    if (ignoreSet.has(sym.toUpperCase())) {
       skippedRows++;
       continue;
     }
 
-    if (cur.qty === 0) {
-      cur.dir = f.qty > 0 ? "L" : "S";
-      cur.isOpt = f.isOpt;
+    const isOpt = isOptionSymbol(sym, action);
+    const absQty = Math.abs(qty);
+    let price = Number.isFinite(rawPrice) && rawPrice > 0 ? rawPrice : null;
+    if (price == null && absQty > 0) {
+      if (actUp.includes("EXPIRED") && amt === 0) {
+        price = 0;
+      } else {
+        const inferred = Math.abs(amt) / (isOpt ? absQty * 100 : absQty);
+        price = Number.isFinite(inferred) ? Number(inferred.toFixed(4)) : null;
+      }
     }
-    cur.qty = Math.round((cur.qty + f.qty) * 10000) / 10000;
-    if (f.amt < 0) cur.cashOut += Math.abs(f.amt);
-    else cur.cashIn += f.amt;
 
-    if (cur.qty === 0 && (cur.cashOut > 0 || cur.cashIn > 0)) {
-      const baseLabel = cur.isOpt ? cleanOptionLabel(key) : key.toUpperCase();
-      countBySym[baseLabel] = (countBySym[baseLabel] || 0) + 1;
-      const label = countBySym[baseLabel] > 1 ? `${baseLabel}#${countBySym[baseLabel]}` : baseLabel;
-      campaigns.push({
-        id: `csv-${f.dateKey}-${label}-${campaigns.length}`,
-        m: f.m,
-        t: label,
-        type: cur.isOpt ? "O" : cur.dir,
-        cost: Number(cur.cashOut.toFixed(2)),
-        proc: Number(cur.cashIn.toFixed(2)),
-        source: "csv",
-      });
-      delete pos[key];
+    fills.push({
+      seq: i,
+      dateKey: dateSortKey(rawDate),
+      date: isoFromRunDate(rawDate),
+      m: monthFromRunDate(rawDate),
+      sym,
+      action,
+      isOpt,
+      qty,
+      absQty,
+      price,
+      amt,
+    });
+  }
+
+  // Group fills by (sym, dateKey) so same-day buys & sells are ordered intelligently
+  // based on the running position (Fidelity exports same-day buys before sells even
+  // though dates are newest-first).
+  const byDateSym = new Map();
+  for (const f of fills) {
+    const k = `${f.dateKey}|${f.sym}`;
+    let arr = byDateSym.get(k);
+    if (!arr) {
+      arr = [];
+      byDateSym.set(k, arr);
+    }
+    arr.push(f);
+  }
+  const dayGroups = [...byDateSym.values()].sort(
+    (a, b) => (a[0].dateKey - b[0].dateKey) || (b[0].seq - a[0].seq)
+  );
+
+  const pos = {};
+  const countBySym = {};
+  const campaigns = [];
+  const orphanExitsBySym = {};
+
+  for (const grp of dayGroups) {
+    const key = grp[0].sym;
+    const prevPos = pos[key];
+    const startQty = prevPos ? prevPos.qty : 0;
+
+    // Order same-day fills cleanly:
+    // - If starting flat or short, buys/opening fills go first unless closing a short.
+    // - If starting long, check if sells alone close the existing position cleanly (sell -> buy re-entry),
+    //   otherwise buys precede sells (add -> full close, e.g. BOX +600 -> +350 -> -950).
+    const buys = grp.filter((f) => f.qty > 0).sort((a, b) => b.seq - a.seq);
+    const sells = grp.filter((f) => f.qty < 0).sort((a, b) => b.seq - a.seq);
+    let ordered;
+    if (!buys.length || !sells.length) {
+      ordered = grp.slice().sort((a, b) => b.seq - a.seq);
+    } else if (startQty > 0) {
+      const sellSum = sells.reduce((s, f) => s + Math.abs(f.qty), 0);
+      if (Math.abs(sellSum - startQty) < 0.001 || sellSum < startQty) {
+        ordered = [...sells, ...buys];
+      } else {
+        ordered = [...buys, ...sells];
+      }
+    } else if (startQty < 0) {
+      const buySum = buys.reduce((s, f) => s + f.qty, 0);
+      if (Math.abs(buySum - Math.abs(startQty)) < 0.001) {
+        ordered = [...buys, ...sells];
+      } else {
+        ordered = [...sells, ...buys];
+      }
     } else {
-      pos[key] = cur;
+      const isShortDay = sells.some((f) => {
+        const u = f.action.toUpperCase();
+        return u.includes("SHORT SALE") || u.includes("OPENING TRANSACTION");
+      });
+      ordered = isShortDay ? [...sells, ...buys] : [...buys, ...sells];
+    }
+
+    for (const f of ordered) {
+      const cur = pos[key] || {
+        qty: 0,
+        maxQty: 0,
+        cashOut: 0,
+        cashIn: 0,
+        dir: null,
+        isOpt: f.isOpt,
+        legs: [],
+      };
+      const actUp = f.action.toUpperCase();
+      const isShortOpen = actUp.includes("SHORT SALE") || actUp.includes("OPENING TRANSACTION");
+
+      // Record orphan closing fills (e.g. Jan sells of positions opened in Dec 2025)
+      if (cur.qty === 0 && f.qty < 0 && !isShortOpen) {
+        const baseSym = f.isOpt ? cleanOptionLabel(key) : key.toUpperCase();
+        const oKey = `${f.m}|${baseSym}`;
+        const existing = orphanExitsBySym[oKey] || {
+          m: f.m,
+          t: baseSym,
+          type: f.isOpt ? "O" : "L",
+          proc: 0,
+          qty: 0,
+          exitDate: f.date,
+          legs: [],
+        };
+        existing.proc = Number((existing.proc + Math.max(0, f.amt)).toFixed(2));
+        existing.qty = Math.round((existing.qty + f.absQty) * 10000) / 10000;
+        existing.exitDate = f.date;
+        existing.legs.push({
+          date: f.date,
+          side: actUp.includes("EXPIRED") ? "EXPIRED" : "SELL",
+          role: "exit",
+          qty: f.qty,
+          absQty: f.absQty,
+          price: f.price,
+          amount: Number(f.amt.toFixed(2)),
+        });
+        orphanExitsBySym[oKey] = existing;
+        skippedRows++;
+        continue;
+      }
+
+      const prevQty = cur.qty;
+      if (prevQty === 0) {
+        cur.dir = f.qty > 0 ? "L" : "S";
+        cur.isOpt = f.isOpt;
+      }
+      let nextQty = Math.round((prevQty + f.qty) * 10000) / 10000;
+      // If a regular non-short SELL exceeds tracked long qty, excess shares were carried from prior year;
+      // clamp to 0 so the campaign closes cleanly instead of flipping phantom-short.
+      if (cur.dir === "L" && nextQty < 0 && !isShortOpen) {
+        nextQty = 0;
+      }
+      cur.qty = nextQty;
+      cur.maxQty = Math.max(cur.maxQty, Math.abs(nextQty), Math.abs(f.qty));
+      if (f.amt < 0) cur.cashOut += Math.abs(f.amt);
+      else cur.cashIn += f.amt;
+
+      let role;
+      let side;
+      if (prevQty === 0) {
+        role = "entry";
+        side = f.qty > 0 ? "BUY" : "SHORT";
+      } else if (nextQty === 0) {
+        role = "exit";
+        if (actUp.includes("EXPIRED")) side = "EXPIRED";
+        else if (actUp.includes("ASSIGNED")) side = "ASSIGNED";
+        else side = cur.dir === "L" ? "SELL" : "COVER";
+      } else if (Math.abs(nextQty) > Math.abs(prevQty)) {
+        role = "add";
+        side = cur.dir === "L" ? "ADD" : "SHORT_ADD";
+      } else {
+        role = "trim";
+        side = cur.dir === "L" ? "TRIM" : "COVER_TRIM";
+      }
+
+      cur.legs.push({
+        date: f.date,
+        side,
+        role,
+        qty: f.qty,
+        absQty: f.absQty,
+        price: f.price,
+        amount: Number(f.amt.toFixed(2)),
+      });
+
+      if (cur.qty === 0 && (cur.cashOut > 0 || cur.cashIn > 0)) {
+        const baseLabel = cur.isOpt ? cleanOptionLabel(key) : key.toUpperCase();
+        countBySym[baseLabel] = (countBySym[baseLabel] || 0) + 1;
+        const label = countBySym[baseLabel] > 1 ? `${baseLabel}#${countBySym[baseLabel]}` : baseLabel;
+
+        const cleanLegs = consolidateDailyFills(cur.legs);
+        const entryLegs = cleanLegs.filter((l) => l.role === "entry" || l.role === "add");
+        const exitLegs = cleanLegs.filter((l) => l.role === "trim" || l.role === "exit");
+        const wAvg = (legs) => {
+          let sumPxQty = 0;
+          let sumQty = 0;
+          for (const l of legs) {
+            if (l.price != null && Number.isFinite(l.price) && l.absQty > 0) {
+              sumPxQty += l.price * l.absQty;
+              sumQty += l.absQty;
+            }
+          }
+          return sumQty > 0 ? Number((sumPxQty / sumQty).toFixed(4)) : null;
+        };
+        const entryDate = cleanLegs[0]?.date || null;
+        const exitDate = cleanLegs[cleanLegs.length - 1]?.date || null;
+        const avgEntryPrice = wAvg(entryLegs);
+        const avgExitPrice = wAvg(exitLegs);
+
+        campaigns.push({
+          id: `csv-${f.dateKey}-${label}-${campaigns.length}`,
+          m: f.m,
+          t: label,
+          type: cur.isOpt ? "O" : cur.dir,
+          cost: Number(cur.cashOut.toFixed(2)),
+          proc: Number(cur.cashIn.toFixed(2)),
+          source: "csv",
+          entryDate,
+          exitDate,
+          holdDays: calendarDaysBetween(entryDate, exitDate),
+          maxQty: cur.maxQty,
+          avgEntryPrice,
+          avgExitPrice,
+          fills: cleanLegs,
+        });
+        delete pos[key];
+      } else {
+        pos[key] = cur;
+      }
     }
   }
 
+  const orphanExits = Object.values(orphanExitsBySym).map((o) => {
+    const cleanLegs = consolidateDailyFills(o.legs);
+    let pxSum = 0;
+    let qSum = 0;
+    for (const l of cleanLegs) {
+      if (l.price != null && l.absQty > 0) {
+        pxSum += l.price * l.absQty;
+        qSum += l.absQty;
+      }
+    }
+    return {
+      m: o.m,
+      t: o.t,
+      type: o.type,
+      proc: o.proc,
+      maxQty: o.qty,
+      exitDate: o.exitDate,
+      avgExitPrice: qSum > 0 ? Number((pxSum / qSum).toFixed(4)) : null,
+      fills: cleanLegs,
+      carryoverFromPriorYear: true,
+    };
+  });
+
   return {
     campaigns,
+    orphanExits,
     openCount: Object.keys(pos).length,
     skippedRows,
     error: null,

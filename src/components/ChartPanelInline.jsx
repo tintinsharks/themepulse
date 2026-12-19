@@ -30,6 +30,7 @@ import { TradeStrikeGuardrailBanner } from "../lead/ExecutionGuardrailUI.jsx";
 import { ErrorBoundary } from "./ErrorBoundary.jsx";
 import { DailyChartSVG } from "./DailyChartSVG.jsx";
 import { EarningsBox } from "./EarningsBox.jsx";
+import { getCampaignsForTicker, TRADES_UPDATED_EVENT } from "../lead/modelBookMath.js";
 import WhyScoredPopover from "../lead/WhyScoredPopover.jsx";
 import IndustryRankPopover from "../lead/IndustryRankPopover.jsx";
 
@@ -287,6 +288,27 @@ export function ChartPanelInline({
       return next;
     });
   }, []);
+  const [showTradeMarkers, setShowTradeMarkers] = useState(() => {
+    try { return localStorage.getItem("tp-chart-trade-markers") !== "0"; } catch { return true; }
+  });
+  const toggleTradeMarkers = useCallback(() => {
+    setShowTradeMarkers((prev) => {
+      const next = !prev;
+      try { localStorage.setItem("tp-chart-trade-markers", next ? "1" : "0"); } catch {}
+      return next;
+    });
+  }, []);
+  const [tradeRev, setTradeRev] = useState(0);
+  useEffect(() => {
+    const bump = () => setTradeRev((v) => v + 1);
+    window.addEventListener(TRADES_UPDATED_EVENT, bump);
+    return () => window.removeEventListener(TRADES_UPDATED_EVENT, bump);
+  }, []);
+  const tickerTrades = useMemo(
+    () => (ticker ? getCampaignsForTicker(ticker) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [ticker, tradeRev]
+  );
   useEffect(() => {
     const onChartTf = (e) => {
       const raw = e?.detail;
@@ -1221,6 +1243,7 @@ export function ChartPanelInline({
             pivot30={tf === "30m" ? pivot30 : null}
             showCpr={tf === "30m" && showCpr}
             showDmi={showDmi}
+            tradeMarkers={tf !== "30m" && showTradeMarkers && tickerTrades.length ? tickerTrades : null}
             stopLines={tf === "30m" ? [] : [
               ...(showTrade && riskScenarios ? [
                 { price: riskScenarios.tight?.stopPrice, color: "#ef4444", label: "0.5x", dashed: true },
@@ -1740,6 +1763,28 @@ export function ChartPanelInline({
           >
             DMI
           </button>
+          {tf !== "30m" && tickerTrades.length > 0 && (
+            <button
+              type="button"
+              onClick={toggleTradeMarkers}
+              title={showTradeMarkers
+                ? `Hide your ${tickerTrades.length} 2026 entry/exit trade marker${tickerTrades.length === 1 ? "" : "s"} on this chart`
+                : `Show your ${tickerTrades.length} 2026 entry/exit trade marker${tickerTrades.length === 1 ? "" : "s"} on this chart`}
+              style={{
+                fontSize: 10,
+                fontFamily: MONO,
+                padding: "2px 6px",
+                borderRadius: 4,
+                cursor: "pointer",
+                background: showTradeMarkers ? "rgba(34,197,94,0.16)" : "transparent",
+                border: `1px solid ${showTradeMarkers ? "#22c55e" : ARIA.border}`,
+                color: showTradeMarkers ? "#22c55e" : ARIA.textMuted,
+                fontWeight: 700,
+              }}
+            >
+              📍26({tickerTrades.length})
+            </button>
+          )}
           <button onClick={() => setShowTrade(prev => !prev)}
             style={{ fontSize: 10.5, padding: "2px 7px", borderRadius: 4, cursor: "pointer", background: showTrade ? "#0d9163" : "transparent", border: "1px solid #0d9163", color: showTrade ? "#fff" : "#0d9163", fontWeight: 600 }}>
             TRADE
