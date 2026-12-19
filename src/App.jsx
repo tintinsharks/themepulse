@@ -179,9 +179,9 @@ function AppMain() {
     return localStorage.getItem("themepulse-chart-ticker") || "QQQ";
   });
   const [mainView, setMainView] = useState(() => {
-    const valid = (x) => x === "brief" || x === "ibd" || x === "scanner" || x === "qqq" || x === "options" || x === "earnings";
+    const valid = (x) => x === "brief" || x === "ibd" || x === "scanner" || x === "qqq" || x === "expectancy" || x === "earnings";
     const normalize = (x) =>
-      x === "zanger" || x === "lead" || x === "today" || x === "atlas" || x === "confluence" || x === "rotation"
+      x === "zanger" || x === "lead" || x === "today" || x === "atlas" || x === "confluence" || x === "rotation" || x === "options"
         ? "brief"
         : x === "er" || x === "calendar"
           ? "earnings"
@@ -228,18 +228,6 @@ function AppMain() {
     if (!ticker) return;
     setChartTicker(ticker);
     try { localStorage.setItem("themepulse-chart-ticker", ticker); } catch {}
-  }, []);
-  const handleOpenOptions = useCallback((ticker, outlook) => {
-    if (ticker) {
-      setChartTicker(ticker);
-      try { localStorage.setItem("themepulse-chart-ticker", ticker); } catch {}
-    }
-    if (outlook === "bullish" || outlook === "bearish") {
-      try { localStorage.setItem("tp-options-outlook", outlook); } catch {}
-      try { window.dispatchEvent(new CustomEvent("tp-options-outlook", { detail: outlook })); } catch {}
-    }
-    setMainView("options");
-    try { localStorage.setItem("themepulse-view", "options"); } catch {}
   }, []);
 
   // Listen for ETF pill clicks from the Themes view (or anywhere else
@@ -387,13 +375,13 @@ function AppMain() {
       run: () => switchView("scanner"),
     },
     {
-      id: "view:options",
+      id: "view:expectancy",
       kind: "view",
-      label: "OPTIONS",
-      subtitle: "Directional options playbook, budget sizing & flow",
-      keywords: ["options", "calls", "puts", "chain", "flow", "spread"],
-      active: mainView === "options",
-      run: () => switchView("options"),
+      label: "EXPECTANCY",
+      subtitle: "Fidelity Z30-271367 Expectancy, What-If Loss Cap Simulator & CSV Ledger",
+      keywords: ["expectancy", "win rate", "payoff", "fidelity", "journal", "pnl", "equity curve", "risk"],
+      active: mainView === "expectancy",
+      run: () => switchView("expectancy"),
     },
     {
       id: "view:earnings",
@@ -563,9 +551,9 @@ function AppMain() {
             Trading Dashboard
           </span>
         </div>
-        {/* Lean 4-tab view switcher + More ▾ menu */}
+        {/* Lean top-level view switcher + More ▾ menu */}
         <div style={{ display: "flex", gap: 5, marginLeft: 18, alignItems: "center" }}>
-          {[["brief", "TODAY"], ["scanner", "SCANNER"], ["ibd", "IBD SHEET"]].map(([v, label]) => (
+          {[["brief", "TODAY"], ["scanner", "SCANNER"], ["ibd", "IBD SHEET"], ["expectancy", "EXPECTANCY"]].map(([v, label]) => (
             <button key={v} onClick={() => switchView(v)}
               style={{
                 background: mainView === v ? (ARIA.glowGreen || "rgba(13,145,99,0.14)") : "transparent",
@@ -578,7 +566,6 @@ function AppMain() {
           {(() => {
             const SECONDARY = [
               ["qqq", "QQQ", "Nasdaq-100 internals & ladder"],
-              ["options", "OPTIONS", "Directional options playbook & flow"],
               ["earnings", "EARNINGS", "Weekly BMO/AMC earnings calendar"],
             ];
             const activeSec = SECONDARY.find(([v]) => v === mainView);
@@ -848,7 +835,6 @@ function AppMain() {
             stockMap={stockMap}
             chartTicker={chartTicker}
             onTickerClick={handleTickerClick}
-            onOpenOptions={handleOpenOptions}
             portfolio={portfolio}
             setPortfolio={setPortfolio}
             watchlist={watchlist}

@@ -64,7 +64,7 @@ const ConfluenceAtlasPanel = lazyWithReload(() => import("./lead/ConfluenceAtlas
 const IbdSheetPanel = lazyWithReload(() => import("./lead/IbdSheetView.jsx"));
 const QqqPanel = lazyWithReload(() => import("./lead/QqqPanel.jsx"));
 const ScannerPanel = lazyWithReload(() => import("./lead/Scanner.jsx"));
-const OptionsPanel = lazyWithReload(() => import("./lead/OptionsPanel.jsx"));
+const ExpectancyPanel = lazyWithReload(() => import("./lead/ExpectancyPanel.jsx"));
 const EarningsCalendarPanel = lazyWithReload(() => import("./lead/EarningsCalendarPanel.jsx"));
 const FocusCockpitDrawer = lazyWithReload(() => import("./lead/FocusCockpitDrawer.jsx"));
 
@@ -91,7 +91,6 @@ export default function LeadershipView({
   ARIA: A,
   stockMap: stockMapIn,
   onTickerClick,
-  onOpenOptions,
   chartTicker,
   chartSlot,
   indexQuotes,
@@ -115,6 +114,7 @@ export default function LeadershipView({
   const liveRs = useLiveRS(epsMap);
   const stockMap = liveRs.map;
   const [ibdChartOpen, setIbdChartOpen] = useState(false);
+  const [expectancyChartOpen, setExpectancyChartOpen] = useState(false);
   const [briefSplitActive, setBriefSplitActive] = useState(() => {
     try { return localStorage.getItem("tp-brief-subtab") === "split"; } catch { return false; }
   });
@@ -653,14 +653,16 @@ export default function LeadershipView({
     }
   }, [applySplitPreset]);
 
-  const isBriefPanelShown = !["ibd", "scanner", "options", "earnings", "qqq"].includes(view) && todayMode !== "overview";
+  const isBriefPanelShown = !["ibd", "scanner", "expectancy", "earnings", "qqq"].includes(view) && todayMode !== "overview";
   const showSideChart = Boolean(chartSlot) && (
     cockpitOpen ||
     (view === "ibd"
       ? ibdChartOpen
-      : (isBriefPanelShown && briefSplitActive)
-        ? briefSplitChartOpen
-        : true)
+      : view === "expectancy"
+        ? expectancyChartOpen
+        : (isBriefPanelShown && briefSplitActive)
+          ? briefSplitChartOpen
+          : true)
   );
 
   return (
@@ -913,14 +915,12 @@ export default function LeadershipView({
                 portfolio={portfolio}
                 watchlist={watchlist}
               />
-            ) : view === "options" ? (
-              <OptionsPanel
+            ) : view === "expectancy" ? (
+              <ExpectancyPanel
                 A={A}
-                stockMap={stockMapX}
-                portfolio={portfolio}
-                watchlist={watchlist}
-                chartTicker={chartTicker}
                 onTicker={onTickerClick}
+                chartOpen={expectancyChartOpen}
+                onToggleChart={setExpectancyChartOpen}
               />
             ) : view === "earnings" ? (
               <EarningsCalendarPanel
@@ -944,7 +944,6 @@ export default function LeadershipView({
                 watchlist={watchlist}
                 setWatchlist={setWatchlist}
                 onTicker={onTickerClick}
-                onOpenOptions={onOpenOptions}
                 chartTicker={chartTicker}
               />
             ) : (
