@@ -25,6 +25,7 @@ import {
   computeExpectancyStats,
   computeMaxDrawdown,
   computeMonthlyBreakdown,
+  computeSectorScorecard,
   getBaselineCampaigns,
   normalizeCampaign,
   parseFidelityActivityCsv,
@@ -69,6 +70,7 @@ function readExtraCampaigns() {
 export default function ExpectancyPanel({
   A,
   idxBars,
+  stockMap,
   onTicker,
   chartOpen = false,
   onToggleChart,
@@ -156,6 +158,7 @@ export default function ExpectancyPanel({
   const monthly = useMemo(() => computeMonthlyBreakdown(rows, simOn), [rows, simOn]);
   const buckets = useMemo(() => computeDistributionBuckets(rows, simOn), [rows, simOn]);
   const diag = useMemo(() => computeDiagnostics(rows), [rows]);
+  const sectorScorecard = useMemo(() => computeSectorScorecard(rows, stockMap), [rows, stockMap]);
 
   const { topWinners, worstLosers } = useMemo(() => {
     const key = simOn ? "spnl" : "pnl";
@@ -1166,6 +1169,60 @@ export default function ExpectancyPanel({
           </div>
         </div>
       </div>
+
+      {/* Sector Strike-Zone vs. Bleed Scorecard */}
+      {sectorScorecard.length > 0 && (
+        <div style={cardStyle}>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 8 }}>
+            <span style={{ fontSize: 13, fontWeight: 700 }}>
+              Sector Strike Zone vs. Bleed Guardrail Scorecard
+            </span>
+            <span style={{ fontSize: 10.5, color: A.textMuted, fontFamily: FONT_MONO }}>
+              Active on Chart Header, TRADE Calculator &amp; Focus Cockpit
+            </span>
+          </div>
+          <div style={{ width: "100%", overflowX: "auto" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: FONT_MONO, fontSize: 11.5 }}>
+              <thead>
+                <tr style={{ borderBottom: `1px solid ${A.border}`, color: A.textMuted, textAlign: "left" }}>
+                  <th style={{ padding: "5px 8px" }}>Sector</th>
+                  <th style={{ padding: "5px 8px" }}>Zone</th>
+                  <th style={{ padding: "5px 8px", textAlign: "right" }}>Trades</th>
+                  <th style={{ padding: "5px 8px", textAlign: "right" }}>Win %</th>
+                  <th style={{ padding: "5px 8px", textAlign: "right" }}>PF</th>
+                  <th style={{ padding: "5px 8px", textAlign: "right" }}>Exp / Trade</th>
+                  <th style={{ padding: "5px 8px", textAlign: "right" }}>Net P&amp;L</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sectorScorecard.map((s) => {
+                  const zClr =
+                    s.tier === "strike" ? A.green : s.tier === "bleed" ? A.red : s.tier === "dead" ? A.yellow : A.textMuted;
+                  const zLbl =
+                    s.tier === "strike" ? "🎯 A+ STRIKE" : s.tier === "bleed" ? "🚫 BLEED" : s.tier === "dead" ? "⚠️ HC CHURN" : "• NEUTRAL";
+                  return (
+                    <tr key={s.sector} style={{ borderBottom: `1px solid ${A.border}` }}>
+                      <td style={{ padding: "5px 8px", fontWeight: 600 }}>{s.sector}</td>
+                      <td style={{ padding: "5px 8px", color: zClr, fontWeight: 700 }}>{zLbl}</td>
+                      <td style={{ padding: "5px 8px", textAlign: "right" }}>{s.n}</td>
+                      <td style={{ padding: "5px 8px", textAlign: "right" }}>{s.winRate.toFixed(0)}%</td>
+                      <td style={{ padding: "5px 8px", textAlign: "right", color: s.profitFactor >= 1.3 ? A.green : s.profitFactor < 0.85 ? A.red : A.text }}>
+                        {s.profitFactor.toFixed(2)}
+                      </td>
+                      <td style={{ padding: "5px 8px", textAlign: "right", color: s.expectancy >= 0 ? A.green : A.red }}>
+                        {fmtDollar(s.expectancy)}
+                      </td>
+                      <td style={{ padding: "5px 8px", textAlign: "right", fontWeight: 700, color: s.net >= 0 ? A.green : A.red }}>
+                        {fmtDollar(s.net)}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
       {/* Searchable, Sortable Closed Campaign Ledger */}
       <div style={cardStyle}>

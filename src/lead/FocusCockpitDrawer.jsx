@@ -69,6 +69,7 @@ import {
   ConfirmedOnlyBtn,
   ExecFlagBadge,
   MarketGuardrailBanner,
+  SectorStrikePill,
 } from "./ExecutionGuardrailUI.jsx";
 
 function copyText(text, onDone) {
@@ -530,7 +531,10 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer, ac
                       <SetupGradePill A={A} evalObj={r.gradeEval} onInspect={onInspectGrade} />
                     </td>
                     <td style={tdCompact("left")}>
-                      <ExecFlagBadge A={A} exec={r.exec} />
+                      <div style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+                        <ExecFlagBadge A={A} exec={r.exec} />
+                        <SectorStrikePill A={A} sector={r.s?.sector} industry={r.s?.industry} ticker={r.t} hideNeutral />
+                      </div>
                     </td>
                     <td title={r.px != null ? `Price ${fmtPx(r.px)}` : ""} style={{ ...tdCompact("right"), color: (r.chg ?? 0) >= 0 ? A.green : A.red, fontWeight: 600 }}>
                       {fmtPct(r.chg, 2)}

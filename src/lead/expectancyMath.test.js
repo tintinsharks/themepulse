@@ -12,6 +12,9 @@ import {
   computeMaxDrawdown,
   buildBenchmarkSeries,
   DEFAULT_STARTING_CAPITAL,
+  evaluateSectorStrikeZone,
+  evaluateTickerHistory,
+  computeSectorScorecard,
 } from "./expectancyMath.js";
 
 test("baseline 2026 Jan–Dec 18 expectancy matches verified Z30-271367 audit", () => {
@@ -125,4 +128,41 @@ test("computeMaxDrawdown and buildBenchmarkSeries align SPY/QQQ YTD performance 
   assert.equal(decBench.points.length, decRows.length + 1);
   assert.equal(decBench.points[0].pct, 0);
   assert.ok(Math.abs(decBench.ytdPct - ((690 / 645 - 1) * 100)) < 0.01);
+});
+
+test("evaluateSectorStrikeZone flags A+ Strike Zone, Healthcare Churn, Bleed Sectors, and 0-win repeat tickers", () => {
+  const tech = evaluateSectorStrikeZone({ sector: "Technology", ticker: "SNPS" });
+  assert.equal(tech.tier, "strike");
+  assert.equal(tech.badge, "A+ STRIKE");
+
+  const cyc = evaluateSectorStrikeZone({ sector: "Consumer Cyclical", ticker: "SN" });
+  assert.equal(cyc.tier, "strike");
+  assert.ok(cyc.pf > 1.6);
+
+  const hc = evaluateSectorStrikeZone({ sector: "Healthcare", ticker: "HIMS" });
+  assert.equal(hc.tier, "dead");
+  assert.equal(hc.badge, "2-STRIKE"); // HIMS is also 2x 0-win!
+
+  const mat = evaluateSectorStrikeZone({ sector: "Basic Materials", ticker: "AA" });
+  assert.equal(mat.tier, "bleed");
+  assert.equal(mat.badge, "BLEED");
+
+  // Tech stock that is a 0-win repeat bleeder gets downgraded to 2-STRIKE warning
+  const lite = evaluateSectorStrikeZone({ sector: "Technology", ticker: "LITE" });
+  assert.equal(lite.tier, "dead");
+  assert.equal(lite.badge, "2-STRIKE");
+  assert.equal(lite.tickerHist.wins, 0);
+  assert.equal(lite.tickerHist.n, 5);
+
+  const hist = evaluateTickerHistory("SNDK");
+  assert.equal(hist.n, 5);
+  assert.equal(hist.wins, 3);
+  assert.equal(hist.isZeroWinRepeat, false);
+
+  const sc = computeSectorScorecard(simulateCampaigns(getBaselineCampaigns()), {
+    SNDK: { sector: "Technology" },
+    SN: { sector: "Consumer Cyclical" },
+    AA: { sector: "Basic Materials" },
+  });
+  assert.ok(sc.some((x) => x.sector === "Technology" && x.tier === "strike"));
 });

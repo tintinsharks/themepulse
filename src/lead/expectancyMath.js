@@ -625,3 +625,244 @@ export function buildBenchmarkSeries(bars, rows, {
     ytdDollars: last.dollars,
   };
 }
+
+// ── Sector Strike-Zone vs. Bleed Guardrail (Z30-271367 2026 Audit) ──────────
+
+export const SECTOR_STRIKE_PROFILES = {
+  Technology: {
+    tier: "strike",
+    badge: "A+ STRIKE",
+    n: 126,
+    winRate: 33,
+    pf: 1.51,
+    exp: 444,
+    net: 56005,
+    guidance: "Core A+ edge — full size allowed on clean pivot; press winners.",
+  },
+  "Consumer Cyclical": {
+    tier: "strike",
+    badge: "A+ STRIKE",
+    n: 21,
+    winRate: 43,
+    pf: 1.68,
+    exp: 405,
+    net: 8509,
+    guidance: "Core A+ edge (highest Profit Factor 1.68) — full size on tight setup.",
+  },
+  "Communication Services": {
+    tier: "strike",
+    badge: "A+ STRIKE",
+    n: 8,
+    winRate: 25,
+    pf: 1.50,
+    exp: 420,
+    net: 3359,
+    guidance: "Positive edge (1.50 PF) — standard size on strong RS leaders.",
+  },
+  Industrials: {
+    tier: "neutral",
+    badge: "NEUTRAL",
+    n: 26,
+    winRate: 42,
+    pf: 1.10,
+    exp: 86,
+    net: 2226,
+    guidance: "Marginal edge (1.10 PF) — stick to top TMLs only; enforce hard -5% stop.",
+  },
+  Healthcare: {
+    tier: "dead",
+    badge: "HC CHURN",
+    n: 14,
+    winRate: 43,
+    pf: 1.04,
+    exp: 46,
+    net: 642,
+    avgLoss: 1832,
+    guidance: "Dead money / high churn (1.04 PF, -$1,832 avg loss) — half size max, strict -$2K / -5% stop.",
+  },
+  Utilities: {
+    tier: "bleed",
+    badge: "BLEED",
+    n: 1,
+    winRate: 0,
+    pf: 0.00,
+    exp: -517,
+    net: -517,
+    guidance: "Historical bleed sector — skip unless A+ market-wide theme breakout.",
+  },
+  Energy: {
+    tier: "bleed",
+    badge: "BLEED",
+    n: 7,
+    winRate: 43,
+    pf: 0.72,
+    exp: -90,
+    net: -632,
+    guidance: "Historical bleed sector (0.72 PF) — cut size 50% or skip.",
+  },
+  "Consumer Defensive": {
+    tier: "bleed",
+    badge: "BLEED",
+    n: 4,
+    winRate: 25,
+    pf: 0.28,
+    exp: -337,
+    net: -1349,
+    guidance: "Historical bleed sector (0.28 PF, -$337/tr) — avoid or pilot size only.",
+  },
+  "Financial Services": {
+    tier: "bleed",
+    badge: "BLEED",
+    n: 10,
+    winRate: 30,
+    pf: 0.35,
+    exp: -317,
+    net: -3167,
+    guidance: "Historical bleed sector (0.35 PF, -$3,167 YTD) — cut size 50% or skip.",
+  },
+  "Basic Materials": {
+    tier: "bleed",
+    badge: "BLEED",
+    n: 9,
+    winRate: 33,
+    pf: 0.15,
+    exp: -564,
+    net: -5075,
+    guidance: "Worst bleed sector (0.15 PF, -$5,075 YTD) — avoid unless extreme A+ catalyst; hard -$1.5K cap.",
+  },
+};
+
+const INDEX_HEDGE_SET = new Set(["QQQ", "SPY", "IWM", "TQQQ", "SQQQ", "DIA"]);
+
+function normalizeSectorName(sector, industry) {
+  const s = String(sector || "").trim();
+  const ind = String(industry || "").trim();
+  if (SECTOR_STRIKE_PROFILES[s]) return s;
+  if (/tech|semi|software/i.test(s)) return "Technology";
+  if (/consumer cyclical|discretionary/i.test(s)) return "Consumer Cyclical";
+  if (/communication/i.test(s)) return "Communication Services";
+  if (/industrial/i.test(s)) return "Industrials";
+  if (/health|bio|pharma|med/i.test(s) || /health|bio|pharma|med/i.test(ind)) return "Healthcare";
+  if (/material/i.test(s)) return "Basic Materials";
+  if (/financ/i.test(s)) return "Financial Services";
+  if (/defensive|staple/i.test(s)) return "Consumer Defensive";
+  if (/energy/i.test(s)) return "Energy";
+  if (/utilit/i.test(s)) return "Utilities";
+  return s || null;
+}
+
+/** Look up historical 2026 Z30-271367 campaign track record for an individual ticker. */
+export function evaluateTickerHistory(ticker, campaigns = null) {
+  const sym = rootTickerOf(ticker);
+  if (!sym) return null;
+  const list = campaigns || getBaselineCampaigns();
+  const matched = list.filter((c) => c.type === "L" && rootTickerOf(c.t) === sym);
+  if (!matched.length) return null;
+  const wins = matched.filter((c) => c.proc - c.cost > 0).length;
+  const net = matched.reduce((a, c) => a + (c.proc - c.cost), 0);
+  const isZeroWinRepeat = matched.length >= 2 && wins === 0;
+  return {
+    ticker: sym,
+    n: matched.length,
+    wins,
+    losses: matched.length - wins,
+    net,
+    isZeroWinRepeat,
+  };
+}
+
+/**
+ * Evaluate whether a prospective trade falls in your A+ Strike Zone,
+ * Neutral, Healthcare Churn, or Historical Bleed sector (plus repeat-ticker history).
+ */
+export function evaluateSectorStrikeZone({ sector, industry, ticker } = {}, campaigns = null) {
+  const sym = rootTickerOf(ticker);
+  const tickerHist = evaluateTickerHistory(sym, campaigns);
+
+  if (sym && INDEX_HEDGE_SET.has(sym)) {
+    return {
+      tier: "strike",
+      badge: "A+ HEDGE",
+      sector: "Index / ETF",
+      n: 27,
+      winRate: 33,
+      pf: 1.35,
+      exp: 311,
+      net: 8391,
+      headline: `A+ TACTICAL INDEX (${sym})`,
+      detail: "Index/ETF hedges: 1.35 PF · +$8.4K YTD (defined-risk puts = core edge).",
+      guidance: "Defined-risk index hedges were a top profit center in 2026.",
+      tickerHist,
+    };
+  }
+
+  const norm = normalizeSectorName(sector, industry);
+  const profile = norm ? SECTOR_STRIKE_PROFILES[norm] : null;
+
+  if (!profile) {
+    if (tickerHist?.isZeroWinRepeat) {
+      return {
+        tier: "bleed",
+        badge: "0-WIN REPEAT",
+        sector: norm || "Unknown",
+        headline: `2-STRIKE WARNING · ${sym}`,
+        detail: `${tickerHist.n}x tries · 0W · -$${Math.round(Math.abs(tickerHist.net)).toLocaleString()} YTD on ${sym}`,
+        guidance: "0-win repeat ticker — wait for a brand-new multi-week base before re-entering.",
+        tickerHist,
+      };
+    }
+    return null;
+  }
+
+  const signExp = profile.exp >= 0 ? `+$${profile.exp}` : `-$${Math.abs(profile.exp)}`;
+  const signNet = profile.net >= 0 ? `+$${profile.net.toLocaleString()}` : `-$${Math.abs(profile.net).toLocaleString()}`;
+  const statStr = `${profile.n} trades · ${profile.winRate}% W · ${profile.pf.toFixed(2)} PF · ${signExp}/tr (${signNet} YTD)`;
+
+  const tier = tickerHist?.isZeroWinRepeat && profile.tier === "strike" ? "dead" : profile.tier;
+  const badge = tickerHist?.isZeroWinRepeat ? "2-STRIKE" : profile.badge;
+  const headline =
+    tickerHist?.isZeroWinRepeat
+      ? `2-STRIKE COOLDOWN · ${sym} (${norm})`
+      : profile.tier === "strike"
+        ? `A+ STRIKE ZONE · ${norm}`
+        : profile.tier === "dead"
+          ? `CHURN / DEAD MONEY · ${norm}`
+          : profile.tier === "bleed"
+            ? `BLEED SECTOR WARNING · ${norm}`
+            : `SELECTIVE SECTOR · ${norm}`;
+
+  const histSuffix = tickerHist?.isZeroWinRepeat
+    ? ` | ${sym}: ${tickerHist.n}x · 0W · -$${Math.round(Math.abs(tickerHist.net)).toLocaleString()} YTD`
+    : "";
+
+  return {
+    ...profile,
+    tier,
+    badge,
+    sector: norm,
+    headline,
+    detail: `${statStr}${histSuffix}`,
+    tickerHist,
+  };
+}
+
+/** Dynamic sector scorecard built from any campaign list + live ThemePulse stockMap. */
+export function computeSectorScorecard(rows, stockMap = {}) {
+  const bySec = {};
+  for (const r of rows) {
+    const sym = rootTickerOf(r.t);
+    const info = stockMap?.[sym] || {};
+    const sec = INDEX_HEDGE_SET.has(sym)
+      ? "Index / ETF"
+      : normalizeSectorName(info.sector, info.industry) || "Other / ETF";
+    (bySec[sec] ||= []).push(r);
+  }
+  return Object.entries(bySec)
+    .map(([sector, arr]) => {
+      const st = computeExpectancyStats(arr, false);
+      const prof = SECTOR_STRIKE_PROFILES[sector];
+      const tier = sector === "Index / ETF" ? "strike" : prof?.tier || (st.profitFactor >= 1.3 ? "strike" : st.profitFactor < 0.85 ? "bleed" : "neutral");
+      return { sector, tier, ...st };
+    })
+    .sort((a, b) => b.net - a.net);
+}

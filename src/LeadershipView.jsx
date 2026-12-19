@@ -919,6 +919,7 @@ export default function LeadershipView({
               <ExpectancyPanel
                 A={A}
                 idxBars={idxBars}
+                stockMap={stockMapX}
                 onTicker={onTickerClick}
                 chartOpen={expectancyChartOpen}
                 onToggleChart={setExpectancyChartOpen}
