@@ -40,6 +40,10 @@ import {
   readStoredJson,
   writeStoredJson,
 } from "./modelBookMath.js";
+import {
+  ENTRY_DNA_BENCHMARKS,
+  computeFillForensics,
+} from "./winnerDnaMath.js";
 import ModelBookView from "./ModelBookView.jsx";
 
 function fmtDollar(v, showSign = true) {
@@ -193,6 +197,7 @@ export default function ExpectancyPanel({
   const buckets = useMemo(() => computeDistributionBuckets(rows, simOn), [rows, simOn]);
   const diag = useMemo(() => computeDiagnostics(rows), [rows]);
   const sectorScorecard = useMemo(() => computeSectorScorecard(rows, stockMap), [rows, stockMap]);
+  const forensics = useMemo(() => computeFillForensics(rows), [rows]);
 
   const { topWinners, worstLosers } = useMemo(() => {
     const key = simOn ? "spnl" : "pnl";
@@ -1339,6 +1344,202 @@ export default function ExpectancyPanel({
           </div>
         </div>
       )}
+
+      {/* Fill-Level Execution Forensics (Hold Time, Pyramiding, Exits, DOW & Re-entry Cooldown) */}
+      {forensics.totalFull > 0 && (
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(330px, 1fr))", gap: 12, fontSize: 11.5 }}>
+          <div style={cardStyle}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 8 }}>
+              <span style={{ fontSize: 13, fontWeight: 700 }}>⏱ Hold Duration Edge</span>
+              <span style={{ fontSize: 10.5, color: A.textMuted, fontFamily: FONT_MONO }}>
+                {forensics.totalFull} campaigns w/ exact fill dates
+              </span>
+            </div>
+            <div style={{ width: "100%", overflowX: "auto" }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: FONT_MONO, fontSize: 11 }}>
+                <thead>
+                  <tr style={{ borderBottom: `1px solid ${A.border}`, color: A.textMuted, textAlign: "left" }}>
+                    <th style={{ padding: "4px 6px" }}>Hold</th>
+                    <th style={{ padding: "4px 6px", textAlign: "right" }}>n</th>
+                    <th style={{ padding: "4px 6px", textAlign: "right" }}>WR%</th>
+                    <th style={{ padding: "4px 6px", textAlign: "right" }}>PF</th>
+                    <th style={{ padding: "4px 6px", textAlign: "right" }}>Exp/tr</th>
+                    <th style={{ padding: "4px 6px", textAlign: "right" }}>Net P&amp;L</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {forensics.holdBuckets.map((h) => (
+                    <tr key={h.key} style={{ borderBottom: `1px solid ${A.border}` }}>
+                      <td style={{ padding: "4px 6px", fontWeight: 600 }}>{h.label}</td>
+                      <td style={{ padding: "4px 6px", textAlign: "right" }}>{h.n}</td>
+                      <td style={{ padding: "4px 6px", textAlign: "right", color: h.winRate >= 50 ? A.green : h.winRate <= 15 && h.n >= 5 ? A.red : A.text }}>
+                        {h.n ? `${h.winRate.toFixed(0)}%` : "—"}
+                      </td>
+                      <td style={{ padding: "4px 6px", textAlign: "right", color: h.pf >= 2 ? A.green : h.pf < 0.7 && h.n > 0 ? A.red : A.text }}>
+                        {h.n ? (h.pf >= 90 ? "∞" : h.pf.toFixed(2)) : "—"}
+                      </td>
+                      <td style={{ padding: "4px 6px", textAlign: "right", color: h.exp >= 0 ? A.green : A.red }}>
+                        {h.n ? fmtDollar(h.exp) : "—"}
+                      </td>
+                      <td style={{ padding: "4px 6px", textAlign: "right", fontWeight: 700, color: h.net >= 0 ? A.green : A.red }}>
+                        {h.n ? fmtDollar(h.net) : "—"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div style={{ marginTop: 8, padding: "6px 8px", borderRadius: 6, background: A.bg, border: `1px solid ${A.border}`, fontSize: 10.5, color: A.textDim }}>
+              <strong style={{ color: A.yellow }}>Re-Entry Cooldown (Eq):</strong>{" "}
+              ≤7d after loss: <strong style={{ color: forensics.reentry.fastAfterLoss.net >= 0 ? A.green : A.red }}>{forensics.reentry.fastAfterLoss.wins}/{forensics.reentry.fastAfterLoss.n}W ({fmtDollar(forensics.reentry.fastAfterLoss.net)})</strong>
+              {" · "}&gt;7d cool-off: <strong style={{ color: forensics.reentry.coolAfterLoss.net >= 0 ? A.green : A.red }}>{forensics.reentry.coolAfterLoss.wins}/{forensics.reentry.coolAfterLoss.n}W ({fmtDollar(forensics.reentry.coolAfterLoss.net)})</strong>
+              {" · "}After win: <strong style={{ color: forensics.reentry.afterWin.net >= 0 ? A.green : A.red }}>{forensics.reentry.afterWin.wins}/{forensics.reentry.afterWin.n}W ({fmtDollar(forensics.reentry.afterWin.net)})</strong>
+            </div>
+          </div>
+
+          <div style={cardStyle}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 8 }}>
+              <span style={{ fontSize: 13, fontWeight: 700 }}>📐 Scaling, Exits &amp; Entry Day</span>
+              <span style={{ fontSize: 10.5, color: A.textMuted, fontFamily: FONT_MONO }}>
+                {forensics.totalEqFull} Eq campaigns
+              </span>
+            </div>
+            <div style={{ width: "100%", overflowX: "auto" }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: FONT_MONO, fontSize: 11 }}>
+                <thead>
+                  <tr style={{ borderBottom: `1px solid ${A.border}`, color: A.textMuted, textAlign: "left" }}>
+                    <th style={{ padding: "4px 6px" }}>Execution Style</th>
+                    <th style={{ padding: "4px 6px", textAlign: "right" }}>n</th>
+                    <th style={{ padding: "4px 6px", textAlign: "right" }}>WR%</th>
+                    <th style={{ padding: "4px 6px", textAlign: "right" }}>PF</th>
+                    <th style={{ padding: "4px 6px", textAlign: "right" }}>Net P&amp;L</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[...forensics.scaling, ...forensics.exitStyles].map((row) => (
+                    <tr key={row.key} style={{ borderBottom: `1px solid ${A.border}` }}>
+                      <td style={{ padding: "4px 6px", fontWeight: 600 }}>{row.label}</td>
+                      <td style={{ padding: "4px 6px", textAlign: "right" }}>{row.n}</td>
+                      <td style={{ padding: "4px 6px", textAlign: "right", color: row.winRate >= 50 ? A.green : row.winRate <= 25 && row.n >= 5 ? A.red : A.text }}>
+                        {row.n ? `${row.winRate.toFixed(0)}%` : "—"}
+                      </td>
+                      <td style={{ padding: "4px 6px", textAlign: "right", color: row.pf >= 1.8 ? A.green : row.pf < 0.8 && row.n > 0 ? A.red : A.text }}>
+                        {row.n ? (row.pf >= 90 ? "∞" : row.pf.toFixed(2)) : "—"}
+                      </td>
+                      <td style={{ padding: "4px 6px", textAlign: "right", fontWeight: 700, color: row.net >= 0 ? A.green : A.red }}>
+                        {row.n ? fmtDollar(row.net) : "—"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 5, marginTop: 8 }}>
+              {forensics.dayOfWeek.map((d) => (
+                <div
+                  key={d.day}
+                  style={{
+                    padding: "5px 4px",
+                    borderRadius: 6,
+                    border: `1px solid ${d.net >= 0 ? `${A.green}44` : `${A.red}44`}`,
+                    background: A.bg,
+                    textAlign: "center",
+                    fontFamily: FONT_MONO,
+                  }}
+                >
+                  <div style={{ fontSize: 10, color: A.textMuted }}>{d.day} ({d.n})</div>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: d.net >= 0 ? A.green : A.red }}>
+                    {d.n ? fmtDollar(d.net) : "—"}
+                  </div>
+                  <div style={{ fontSize: 9.5, color: A.textMuted }}>
+                    {d.n ? `${d.pf >= 90 ? "∞" : d.pf.toFixed(2)} PF` : ""}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 2026 Point-in-Time Entry DNA & Sub-Theme Forensics */}
+      <div style={cardStyle}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 8 }}>
+          <span style={{ fontSize: 13, fontWeight: 700 }}>
+            🧬 2026 Point-in-Time Winner DNA &amp; Sub-Theme Edge (212 Eq Long Entries)
+          </span>
+          <span
+            style={{
+              fontSize: 10.5,
+              fontFamily: FONT_MONO,
+              padding: "2px 8px",
+              borderRadius: 999,
+              border: "1px solid rgba(245,158,11,0.55)",
+              background: "rgba(245,158,11,0.12)",
+              color: "#f59e0b",
+              fontWeight: 700,
+            }}
+          >
+            Live Screener: Scanner → 🧬 My 2026 DNA
+          </span>
+        </div>
+        <div style={{ width: "100%", overflowX: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: FONT_MONO, fontSize: 11 }}>
+            <thead>
+              <tr style={{ borderBottom: `1px solid ${A.border}`, color: A.textMuted, textAlign: "left" }}>
+                <th style={{ padding: "5px 8px" }}>Entry-Day OHLC Factor</th>
+                <th style={{ padding: "5px 8px", textAlign: "right" }}>Trades</th>
+                <th style={{ padding: "5px 8px", textAlign: "right" }}>Win %</th>
+                <th style={{ padding: "5px 8px", textAlign: "right" }}>PF</th>
+                <th style={{ padding: "5px 8px", textAlign: "right" }}>Net P&amp;L</th>
+                <th style={{ padding: "5px 8px" }}>Empirical Finding</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ENTRY_DNA_BENCHMARKS.map((b) => {
+                const clr = b.tone === "elite" ? "#f59e0b" : b.tone === "win" ? A.green : A.red;
+                return (
+                  <tr
+                    key={b.factor}
+                    style={{
+                      borderBottom: `1px solid ${A.border}`,
+                      background: b.tone === "elite" ? "rgba(245,158,11,0.08)" : "transparent",
+                    }}
+                  >
+                    <td style={{ padding: "5px 8px", fontWeight: 700, color: b.tone === "elite" ? "#f59e0b" : A.text }}>
+                      {b.factor}
+                    </td>
+                    <td style={{ padding: "5px 8px", textAlign: "right" }}>{b.n}</td>
+                    <td style={{ padding: "5px 8px", textAlign: "right" }}>{b.wr.toFixed(1)}%</td>
+                    <td style={{ padding: "5px 8px", textAlign: "right", fontWeight: 700, color: clr }}>
+                      {b.pf.toFixed(2)}
+                    </td>
+                    <td style={{ padding: "5px 8px", textAlign: "right", fontWeight: 700, color: clr }}>
+                      {fmtDollar(b.net)}
+                    </td>
+                    <td style={{ padding: "5px 8px", fontFamily: FONT_SANS, fontSize: 11, color: A.textDim }}>
+                      {b.note}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 8, marginTop: 10, fontSize: 11 }}>
+          <div style={{ padding: "7px 10px", borderRadius: 7, border: `1px solid ${A.green}44`, background: A.bg }}>
+            <div style={{ fontWeight: 700, color: A.green, marginBottom: 3 }}>✅ Top Winning Sub-Themes (2026)</div>
+            <div style={{ color: A.textDim, lineHeight: 1.45 }}>
+              Memory / Storage (<strong style={{ color: A.green }}>6.06 PF</strong>), HBM Supply Chain (<strong style={{ color: A.green }}>4.60 PF</strong>), Custom Silicon (<strong style={{ color: A.green }}>4.24 PF</strong>), AI Compute (<strong style={{ color: A.green }}>3.05 PF</strong>), AI Connectivity (<strong style={{ color: A.green }}>2.87 PF</strong>), Neoclouds (<strong style={{ color: A.green }}>5.57 PF</strong>), Cyber (<strong style={{ color: A.green }}>2.50 PF</strong>), Consumer Home &amp; Restaurants (<strong style={{ color: A.green }}>6.2–16.9 PF</strong>).
+            </div>
+          </div>
+          <div style={{ padding: "7px 10px", borderRadius: 7, border: `1px solid ${A.red}44`, background: A.bg }}>
+            <div style={{ fontWeight: 700, color: A.red, marginBottom: 3 }}>🚫 Trap Sub-Themes Auto-Filtered in My 2026 DNA</div>
+            <div style={{ color: A.textDim, lineHeight: 1.45 }}>
+              Photonics / Optical (<strong style={{ color: A.red }}>0.05 PF, -$15.1K</strong>), GLP-1 / Obesity (<strong style={{ color: A.red }}>0% WR, -$12.4K</strong>), Power Grid (<strong style={{ color: A.red }}>-$10.9K</strong>), DTC E-Comm (<strong style={{ color: A.red }}>0.01 PF</strong>), Semi Equipment &amp; Test/Pkg (<strong style={{ color: A.red }}>0% WR</strong>), Hydrogen, Robotics &amp; Quantum (<strong style={{ color: A.red }}>0.06 PF</strong>).
+            </div>
+          </div>
+        </div>
+      </div>
 
       {/* Searchable, Sortable Closed Campaign Ledger */}
       <div style={cardStyle}>

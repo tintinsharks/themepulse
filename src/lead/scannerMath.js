@@ -3,8 +3,10 @@
 
 import { isEliteRs, pinReason, rsLeads } from "./math.js";
 import { scoreNextLeader } from "./nextLeadersMath.js";
+import { scoreWinnerDna } from "./winnerDnaMath.js";
 
 export const ELITE_RS_SCANS = [
+  ["mydna", "🧬 My 2026 DNA", "#f59e0b"],
   ["nextlead", "🌱 Next Leaders", "#34d399"],
   ["rs95", "RS 95+ Elite", "#fbbf24"],
   ["bluedot", "RS Blue Dot", "#38bdf8"],
@@ -29,6 +31,7 @@ export const CLASSIC_SCANS = [
 export const ALL_SCANS = [...ELITE_RS_SCANS, ...CLASSIC_SCANS];
 
 export const SCAN_NOTES = {
+  mydna: "Your 2026 Winning DNA (4.38 PF · 48.2% WR · +$127.9K backtest): Stage 2 · within 8% (ideal ≤5%) of 52wH · In-Motion above 21E (1–2.8× ADR) · TML RS ≥ 80 / Blue Dot · +4% Burst or PP/Vol · ADR 3–9.5% · auto-excludes Photonics, Bleed/HC sectors & 2-Strike 0-Win repeat tickers",
   nextlead: "O'Neil + Minervini + David Ryan Next Leaders (score ≥ 46/100): Stage 2 8/8 Trend Template · RS ≥ 75 / Blue Dot · VCP Tightness & VDU · Code 33 / EPS Accel · Pocket Pivots / HVE · within 20% of 52wH & not extended",
   rs95: "Elite RS ≥ 95 (top 5% of market) · above 50d SMA · price ≥ $5 · avg $vol ≥ $20M · excludes buyout-pinned",
   bluedot: "RS Blue Dot (NH Before Price): RS ≥ 90 · RS line at new 52w high (≤5d ago) while price bases 2–15% off 52w high · above 50d SMA · avg $vol ≥ $20M",
@@ -48,7 +51,7 @@ export const SCAN_NOTES = {
 };
 
 /**
- * Evaluate all 14 preset scans (5 Elite RS + 9 classic) for a single stock.
+ * Evaluate all preset scans (Elite RS + classic) for a single stock.
  * Accepts optional live quote `q` and precomputed `zvr` (falling back to s.rel_volume).
  */
 export function evalScanHits(s, q = null, zvr = null) {
@@ -80,6 +83,16 @@ export function evalScanHits(s, q = null, zvr = null) {
   const out = {};
 
   // ── Elite RS Scans ──────────────────────────────────────────────────────
+  // Personal 2026 Winner DNA Screener (calibrated from Z30-271367 entry forensics)
+  const dna = scoreWinnerDna(s, q, effVolRatio);
+  if (dna.qualifies) {
+    out.mydna = true;
+    out.mydnaScore = dna.score;
+    out.mydnaTier = dna.tier;
+    out.mydnaTags = dna.tags;
+    out.mydnaTip = dna.tip;
+  }
+
   // 0. Next Leaders (O'Neil + Minervini + David Ryan composite)
   if (scoreNextLeader({ price: c, avgDollarVol: adv, adr, off52: off, rs }, s).qualifies) {
     out.nextlead = true;

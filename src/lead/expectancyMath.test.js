@@ -16,6 +16,8 @@ import {
   evaluateTickerHistory,
   computeSectorScorecard,
 } from "./expectancyMath.js";
+import { scoreWinnerDna, computeFillForensics } from "./winnerDnaMath.js";
+import { evalScanHits } from "./scannerMath.js";
 
 test("baseline 2026 Jan–Dec 18 expectancy matches verified Z30-271367 audit", () => {
   const base = getBaselineCampaigns();
@@ -331,3 +333,96 @@ test("summarizeCampaignFills and clusterCampaignsByDate separate adjacent campai
   assert.equal(clusters[1].gapDaysFromPrev, 14);
   assert.notEqual(clusters[0].lane, clusters[1].lane);
 });
+
+test("scoreWinnerDna and evalScanHits.mydna surface A+ 2026 winners and filter historical traps", () => {
+  const dnaWinner = {
+    ticker: "SNDK",
+    close: 185,
+    avg_dollar_vol_raw: 420e6,
+    adr20: 6.8,
+    sector: "Technology",
+    themes: [{ theme: "SEMICONDUCTORS", subtheme: "Memory" }],
+    sma50_pct: 18,
+    sma200_pct: 62,
+    ema20_pct: 11.5, // ~1.7x ADR above 21E (sweet spot 1.0-2.8x)
+    off_52w_high: -1.8,
+    rs_rank: 97,
+    return_6m: 145,
+    rs_line_new_high: 1,
+    rsl_hi_ago: 0,
+    pp_count_30d: 3,
+    udv20: 1.7,
+    change_pct: 4.6,
+    rel_volume: 1.8,
+  };
+
+  const res = scoreWinnerDna(dnaWinner, null, 1.8);
+  assert.equal(res.qualifies, true);
+  assert.equal(res.tier, "A+");
+  assert.ok(res.score >= 90, `Expected score >= 90, got ${res.score}`);
+  assert.ok(res.tags.includes("AT 52wH"));
+  assert.ok(res.tags.includes("IN-MOTION"));
+  assert.ok(res.tags.includes("RS-DOT"));
+  assert.ok(res.tags.includes("A+ SUB"));
+
+  const hits = evalScanHits(dnaWinner, null, 1.8);
+  assert.equal(hits.mydna, true);
+  assert.equal(hits.mydnaTier, "A+");
+  assert.equal(hits.mydnaScore, res.score);
+
+  // Rejects deep off 52wH (>8%)
+  const deep = scoreWinnerDna({ ...dnaWinner, off_52w_high: -14.5 }, null, 1.8);
+  assert.equal(deep.qualifies, false);
+
+  // Rejects Trap sub-theme (Photonics / Optical Components)
+  const trap = scoreWinnerDna(
+    { ...dnaWinner, ticker: "COHR", themes: [{ theme: "PHOTONICS", subtheme: "Optical Components" }] },
+    null,
+    1.8
+  );
+  assert.equal(trap.qualifies, false);
+  assert.match(trap.blockedReason, /Trap theme/i);
+
+  // Rejects Bleed / Healthcare churn sector
+  const hc = scoreWinnerDna({ ...dnaWinner, ticker: "BIOT", sector: "Healthcare", themes: [] }, null, 1.8);
+  assert.equal(hc.qualifies, false);
+  assert.match(hc.blockedReason, /Bleed\/churn sector/i);
+
+  // Rejects 2-strike 0-win repeat ticker (LITE: 3x 0W in baseline)
+  const repeat = scoreWinnerDna({ ...dnaWinner, ticker: "LITE", themes: [] }, null, 1.8);
+  assert.equal(repeat.qualifies, false);
+  assert.match(repeat.blockedReason, /2-Strike/i);
+
+  // Rejects extreme ADR (>9.5%) or sleepy ADR (<3.0%)
+  assert.equal(scoreWinnerDna({ ...dnaWinner, adr20: 11.2 }, null, 1.8).qualifies, false);
+  assert.equal(scoreWinnerDna({ ...dnaWinner, adr20: 2.1 }, null, 1.8).qualifies, false);
+});
+
+test("computeFillForensics reproduces verified hold-time, pyramiding, tiered-exit, DOW, and re-entry patterns", () => {
+  const merged = mergeCampaignsWithFills(getBaselineCampaigns(), [], [], {}).campaigns;
+  const f = computeFillForensics(merged);
+
+  assert.ok(f.totalFull >= 240);
+  const d0 = f.holdBuckets.find((b) => b.key === "0d");
+  const d15 = f.holdBuckets.find((b) => b.key === "15-30d");
+  assert.ok(d0 && d0.n >= 10 && d0.winRate === 0 && d0.net < 0);
+  assert.ok(d15 && d15.n >= 15 && d15.winRate >= 75 && d15.net > 30000);
+
+  const patient = f.scaling.find((s) => s.key === "patient");
+  const early = f.scaling.find((s) => s.key === "early");
+  assert.ok(patient && early);
+  assert.ok(patient.net > 50000);
+  assert.ok(patient.pf > early.pf);
+
+  const tiered = f.exitStyles.find((e) => e.key === "tiered");
+  assert.ok(tiered && tiered.net > 100000 && tiered.pf > 2.5);
+
+  const wed = f.dayOfWeek.find((d) => d.day === "Wed");
+  const tue = f.dayOfWeek.find((d) => d.day === "Tue");
+  assert.ok(wed && wed.net < -10000);
+  assert.ok(tue && tue.net > 30000);
+
+  assert.equal(f.reentry.fastAfterLoss.wins, 0);
+  assert.ok(f.reentry.fastAfterLoss.net < 0);
+});
+

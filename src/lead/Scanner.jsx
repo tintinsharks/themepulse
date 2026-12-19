@@ -166,6 +166,7 @@ function normTicker(x) {
 }
 
 function defaultSortFor(k) {
+  if (k === "mydna") return { k: "dnaScore", d: -1 };
   if (k === TML_SCAN) return { k: "rs", d: -1 };
   if (k === VCS_SCAN) return { k: "vcsScore", d: -1 };
   if (k === PIVOT30_SCAN || k === EP_SCAN || k === ONEIL_SCAN || k === CONFLUENCE_SCAN || k === ADX_SCAN) return { k: "score", d: -1 };
@@ -1273,6 +1274,11 @@ function ScannerPanel({
         p8w,
         pp30: s.pp_count_30d ?? null,
         udv: s.udv20 ?? null,
+        dnaScore: h.mydnaScore ?? null,
+        dnaTier: h.mydnaTier ?? null,
+        dnaTags: h.mydnaTags ?? [],
+        dnaTagCount: Array.isArray(h.mydnaTags) ? h.mydnaTags.length : 0,
+        dnaTip: h.mydnaTip ?? "",
         layer: rowLayer,
         layerSt: L?.st,
       });
@@ -2415,25 +2421,93 @@ function ScannerPanel({
   const pct = (v, dg = 1) => (v == null ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(dg)}%`);
   const pc = (v) => (v == null ? A.textMuted : v >= 0 ? A.green : A.red);
 
-  const extra = scan === "s20"
-    ? [["burst", "Burst", "5d burst %", (r) => pct(r.burst)], ["ago", "Ago", "Sessions since burst", (r) => r.ago ?? "—"], ["pb", "PB", "Pullback from burst high", (r) => pct(r.pb)]]
-    : scan === "antic"
-      ? [["ti65", "TI65", "7d ÷ 65d close ratio", (r) => (r.ti65 == null ? "—" : r.ti65.toFixed(2))]]
-      : scan === "hot"
-        ? [["adr5", "Vol 1W", "5d average daily range", (r) => (r.adr5 == null ? "—" : `${r.adr5.toFixed(1)}%`)]]
-        : scan === "bluedot"
-          ? [["rslAgo", "RSL", "Sessions since RS line 52w high", (r) => (r.rslAgo != null ? `${r.rslAgo}d` : "NH")], ["pp30", "PP30", "Pocket pivots in last 30 sessions", (r) => r.pp30 ?? "—"]]
-          : scan === "resil"
-            ? [["p8w", "vs 8w", "% above rising 8-week MA", (r) => pct(r.p8w)], ["pp30", "PP30", "Pocket pivots in last 30 sessions", (r) => r.pp30 ?? "—"]]
-            : scan === "grnred"
-              ? [
-                  ["vsSpyImpulse", "vs SPY", "Live Intraday RS Impulse vs SPY: spread% & ADR-normalized (Chg% − SPY%) ÷ max(ADR, 2)", (r) => <VsSpyCell spread={r.vsSpySpread} impulse={r.vsSpyImpulse} spyChg={spyChg} A={A} />],
-                  ["pp30", "PP30", "Pocket pivots in last 30 sessions", (r) => r.pp30 ?? "—"],
-                  ["udv", "U/D", "20-day up/down volume ratio", (r) => (r.udv != null ? `${r.udv.toFixed(1)}×` : "—")],
-                ]
-              : ELITE_IDS.has(scan)
-                ? [["pp30", "PP30", "Pocket pivots in last 30 sessions", (r) => r.pp30 ?? "—"], ["udv", "U/D", "20-day up/down volume ratio", (r) => (r.udv != null ? `${r.udv.toFixed(1)}×` : "—")]]
-                : [];
+  const extra = scan === "mydna"
+    ? [
+        [
+          "dnaScore",
+          "DNA",
+          "2026 Winning DNA Score (0–100) calibrated to your 4.38 PF / 48.2% WR backtest — hover for breakdown",
+          (r) => {
+            if (r.dnaScore == null) return "—";
+            const col = r.dnaTier === "A+" ? "#f59e0b" : r.dnaTier === "A" ? A.green : A.cyan;
+            return (
+              <span
+                title={r.dnaTip}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 3,
+                  padding: "1px 6px",
+                  borderRadius: 4,
+                  fontFamily: MONO,
+                  fontSize: 10.5,
+                  fontWeight: 700,
+                  color: col,
+                  background: `${col}1c`,
+                  border: `1px solid ${col}66`,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {r.dnaScore} {r.dnaTier}
+              </span>
+            );
+          },
+        ],
+        [
+          "dnaTagCount",
+          "DNA Signals",
+          "Matched 2026 Winner DNA signals (52wH, In-Motion 21E, RS Blue Dot, TML, +4% BO, PP/Vol, Winning Sub-Theme)",
+          (r) => (
+            <span
+              title={r.dnaTip}
+              style={{
+                display: "inline-flex",
+                flexWrap: "nowrap",
+                gap: 3,
+                fontFamily: MONO,
+                fontSize: 9.5,
+                color: A.textDim,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {(r.dnaTags || []).slice(0, 4).map((tg) => (
+                <span
+                  key={tg}
+                  style={{
+                    padding: "1px 4px",
+                    borderRadius: 3,
+                    background: tg === "A+ SUB" || tg === "+4% BO" || tg === "AT 52wH" ? "rgba(245,158,11,0.16)" : A.bg,
+                    border: `1px solid ${tg === "A+ SUB" || tg === "+4% BO" || tg === "AT 52wH" ? "rgba(245,158,11,0.45)" : A.border}`,
+                    color: tg === "A+ SUB" || tg === "+4% BO" || tg === "AT 52wH" ? "#f59e0b" : A.textDim,
+                    fontWeight: 600,
+                  }}
+                >
+                  {tg}
+                </span>
+              ))}
+            </span>
+          ),
+        ],
+      ]
+    : scan === "s20"
+      ? [["burst", "Burst", "5d burst %", (r) => pct(r.burst)], ["ago", "Ago", "Sessions since burst", (r) => r.ago ?? "—"], ["pb", "PB", "Pullback from burst high", (r) => pct(r.pb)]]
+      : scan === "antic"
+        ? [["ti65", "TI65", "7d ÷ 65d close ratio", (r) => (r.ti65 == null ? "—" : r.ti65.toFixed(2))]]
+        : scan === "hot"
+          ? [["adr5", "Vol 1W", "5d average daily range", (r) => (r.adr5 == null ? "—" : `${r.adr5.toFixed(1)}%`)]]
+          : scan === "bluedot"
+            ? [["rslAgo", "RSL", "Sessions since RS line 52w high", (r) => (r.rslAgo != null ? `${r.rslAgo}d` : "NH")], ["pp30", "PP30", "Pocket pivots in last 30 sessions", (r) => r.pp30 ?? "—"]]
+            : scan === "resil"
+              ? [["p8w", "vs 8w", "% above rising 8-week MA", (r) => pct(r.p8w)], ["pp30", "PP30", "Pocket pivots in last 30 sessions", (r) => r.pp30 ?? "—"]]
+              : scan === "grnred"
+                ? [
+                    ["vsSpyImpulse", "vs SPY", "Live Intraday RS Impulse vs SPY: spread% & ADR-normalized (Chg% − SPY%) ÷ max(ADR, 2)", (r) => <VsSpyCell spread={r.vsSpySpread} impulse={r.vsSpyImpulse} spyChg={spyChg} A={A} />],
+                    ["pp30", "PP30", "Pocket pivots in last 30 sessions", (r) => r.pp30 ?? "—"],
+                    ["udv", "U/D", "20-day up/down volume ratio", (r) => (r.udv != null ? `${r.udv.toFixed(1)}×` : "—")],
+                  ]
+                : ELITE_IDS.has(scan)
+                  ? [["pp30", "PP30", "Pocket pivots in last 30 sessions", (r) => r.pp30 ?? "—"], ["udv", "U/D", "20-day up/down volume ratio", (r) => (r.udv != null ? `${r.udv.toFixed(1)}×` : "—")]]
+                  : [];
 
   const onPivotRowClick = (ticker) => {
     onTicker(ticker);
