@@ -45,6 +45,7 @@ import {
   computeFillForensics,
 } from "./winnerDnaMath.js";
 import ModelBookView from "./ModelBookView.jsx";
+import ForensicsLabView from "./ForensicsLabView.jsx";
 
 function fmtDollar(v, showSign = true) {
   const n = Number(v) || 0;
@@ -485,6 +486,19 @@ export default function ExpectancyPanel({
               >
                 📖 Model Book ({allCampaigns.length})
               </button>
+              <button
+                type="button"
+                onClick={() => setSubTab("forensics")}
+                style={{
+                  ...pillBtn(subTab === "forensics", A.yellow || "#f59e0b"),
+                  border: "none",
+                  padding: "4px 10px",
+                  fontSize: 12,
+                  fontWeight: 700,
+                }}
+              >
+                🔬 Forensics Lab
+              </button>
             </div>
             <span
               style={{
@@ -666,6 +680,14 @@ export default function ExpectancyPanel({
           onSaveManualPin={handleSaveManualPin}
           onClearManualPin={handleClearManualPin}
           onOpenSideChart={handleTickerClick}
+        />
+      ) : subTab === "forensics" ? (
+        <ForensicsLabView
+          A={A}
+          campaigns={allCampaigns}
+          stockMap={stockMap}
+          onTicker={handleTickerClick}
+          onOpenModelBook={openInModelBook}
         />
       ) : (
       <>

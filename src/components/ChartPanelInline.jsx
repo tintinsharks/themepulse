@@ -28,6 +28,12 @@ import { extractOneilProfile, getCachedOneilIndex, resolveGroupScoreOpts } from 
 import { computeAtrFromBars, computeAtrFromStock } from "../lead/atrStrengthMath.js";
 import { TradeStrikeGuardrailBanner } from "../lead/ExecutionGuardrailUI.jsx";
 import { PERSONAL_RISK_RULES, daysSinceLastLoss, evaluateQuickRiskGuardrails } from "../lead/expectancyMath.js";
+import {
+  evaluatePreTradeChecklist,
+  readIntentLog,
+  recordTradeIntent,
+  saveIntentLog,
+} from "../lead/tradeIntentMath.js";
 import { ErrorBoundary } from "./ErrorBoundary.jsx";
 import { DailyChartSVG } from "./DailyChartSVG.jsx";
 import { EarningsBox } from "./EarningsBox.jsx";
@@ -862,33 +868,6 @@ export function ChartPanelInline({
     });
   }, [ticker, quickCalc.pos]);
 
-  const handleCopyPlan = useCallback(() => {
-    if (!orderPlanText) return;
-    const flash = () => {
-      setPlanCopied(true);
-      if (planCopyTimerRef.current) clearTimeout(planCopyTimerRef.current);
-      planCopyTimerRef.current = setTimeout(() => setPlanCopied(false), 1600);
-    };
-    const fallback = () => {
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = orderPlanText;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        flash();
-      } catch { /* ignore */ }
-    };
-    if (navigator?.clipboard?.writeText) {
-      navigator.clipboard.writeText(orderPlanText).then(flash).catch(fallback);
-    } else {
-      fallback();
-    }
-  }, [orderPlanText]);
-
   const armPresetAlert = useCallback((kind) => {
     if (!ticker) return;
     if (kind === "pivot") {
@@ -1045,8 +1024,69 @@ export function ChartPanelInline({
       ext20Adr != null ? `20d ${ext20Adr >= 0 ? "+" : ""}${ext20Adr.toFixed(1)}× ADR` : null,
       fromOpen != null ? `Opn ${fromOpen >= 0 ? "+" : ""}${fromOpen.toFixed(1)}%` : null,
     ].filter(Boolean).join(" · ");
-    return { flags, cleanTip, hasData: px != null, strike: personal.strike };
+    const checklist = evaluatePreTradeChecklist({
+      ticker,
+      sector: stockInfo.sector,
+      industry: stockInfo.industry,
+      riskUsd: quickRiskUsd,
+      stopPct: quickCalc.pos?.riskPct ?? null,
+      positionUsd: quickCalc.pos?.positionUsd ?? null,
+      dow,
+      marketCap: stockInfo.market_cap_raw ?? null,
+      adrPct: adrVal,
+      openPosCount: portfolio.length,
+      inPortfolio: inPF,
+      lastLossDaysAgo,
+      preBuyFlags: flags,
+    });
+    return { flags, cleanTip, hasData: px != null, strike: personal.strike, checklist };
   }, [ticker, stockInfo.sector, stockInfo.industry, stockInfo.market_cap_raw, portfolio.length, inPF, tickerTrades, quickRiskUsd, quickCalc.entryPx, quickCalc.adrVal, quickCalc.pos, liveQuote, stockInfo.close, stockInfo.adr20, stockInfo.adr_pct, stockInfo.sma50_lvl, stockInfo.sma50_pct, stockInfo.sma20_lvl, stockInfo.sma20_pct, stockInfo.dist_20dma_atrx, erDaysRaw, erTimingRaw]);
+  const handleCopyPlan = useCallback(() => {
+    if (!orderPlanText) return;
+    // Log copied pre-trade intent + checklist score locally for Clean vs Override audit
+    try {
+      const existing = readIntentLog();
+      const cl = preBuyGuardrails?.checklist;
+      const next = recordTradeIntent(existing, {
+        date: etClock().today,
+        ticker,
+        entry: quickCalc.entryPx,
+        stop: quickCalc.pos?.stop ?? quickCalc.stopPx,
+        stopPct: quickCalc.pos?.riskPct ?? null,
+        shares: quickCalc.pos?.shares ?? 0,
+        positionUsd: quickCalc.pos?.positionUsd ?? 0,
+        riskUsd: quickCalc.pos?.riskUsd ?? quickRiskUsd,
+        stopLabel: quickCalc.stopLabel,
+        checklist: cl,
+        orderText: orderPlanText,
+      });
+      saveIntentLog(next);
+      window.dispatchEvent(new CustomEvent("tp-intent-updated"));
+    } catch { /* ignore storage errors */ }
+    const flash = () => {
+      setPlanCopied(true);
+      if (planCopyTimerRef.current) clearTimeout(planCopyTimerRef.current);
+      planCopyTimerRef.current = setTimeout(() => setPlanCopied(false), 1600);
+    };
+    const fallback = () => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = orderPlanText;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        flash();
+      } catch { /* ignore */ }
+    };
+    if (navigator?.clipboard?.writeText) {
+      navigator.clipboard.writeText(orderPlanText).then(flash).catch(fallback);
+    } else {
+      fallback();
+    }
+  }, [orderPlanText, preBuyGuardrails, ticker, quickCalc, quickRiskUsd]);
   const toggleWL = useCallback(() => {
     setWatchlist((prev) =>
       prev.includes(ticker) ? prev.filter((x) => x !== ticker) : [...prev, ticker]
@@ -1605,27 +1645,44 @@ export function ChartPanelInline({
           </span>
         )}
         <div style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 5, flexShrink: 0, position: "relative" }}>
-          <button
-            type="button"
-            onClick={handleCopyPlan}
-            disabled={!orderPlanText}
-            title={orderPlanText ? `Copy order ticket: ${orderPlanText}` : "Waiting for valid entry & stop to format order ticket"}
-            style={{
-              background: planCopied ? `${ARIA.green}22` : "transparent",
-              border: `1px solid ${planCopied ? ARIA.green : ARIA.borderLight || ARIA.border}`,
-              color: planCopied ? ARIA.green : ARIA.textDim,
-              borderRadius: 4,
-              padding: "1px 6px",
-              fontSize: 10,
-              fontFamily: MONO,
-              fontWeight: 700,
-              cursor: orderPlanText ? "pointer" : "default",
-              opacity: orderPlanText ? 1 : 0.45,
-              whiteSpace: "nowrap",
-            }}
-          >
-            {planCopied ? "✓ Copied" : "Copy Plan"}
-          </button>
+          {(() => {
+            const cl = preBuyGuardrails?.checklist;
+            const clColor = !cl
+              ? (ARIA.borderLight || ARIA.border)
+              : cl.tone === "green"
+                ? ARIA.green
+                : cl.tone === "red"
+                  ? (ARIA.red || "#f87171")
+                  : (ARIA.yellow || "#f59e0b");
+            const clTipLines = cl?.checks
+              ? cl.checks.map((c) => `${c.ok ? "✓" : "✕"} ${c.label}: ${c.detail}`).join("\n")
+              : "";
+            return (
+              <button
+                type="button"
+                onClick={handleCopyPlan}
+                disabled={!orderPlanText}
+                title={orderPlanText
+                  ? `Copy order ticket & log pre-trade intent:\n${orderPlanText}${clTipLines ? `\n\n${clTipLines}` : ""}`
+                  : "Waiting for valid entry & stop to format order ticket"}
+                style={{
+                  background: planCopied ? `${ARIA.green}22` : cl ? `${clColor}16` : "transparent",
+                  border: `1px solid ${planCopied ? ARIA.green : clColor}`,
+                  color: planCopied ? ARIA.green : cl ? clColor : ARIA.textDim,
+                  borderRadius: 4,
+                  padding: "1px 6px",
+                  fontSize: 10,
+                  fontFamily: MONO,
+                  fontWeight: 700,
+                  cursor: orderPlanText ? "pointer" : "default",
+                  opacity: orderPlanText ? 1 : 0.45,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {planCopied ? "✓ Logged & Copied" : cl ? cl.badgeLabel : "Copy Plan"}
+              </button>
+            );
+          })()}
           <span ref={alertMenuRef} style={{ position: "relative", display: "inline-flex" }}>
             <button
               type="button"
