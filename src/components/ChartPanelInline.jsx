@@ -263,15 +263,9 @@ export function ChartPanelInline({
       return next;
     });
   }, []);
-  const [showDmi, setShowDmi] = useState(() => {
-    try { return localStorage.getItem("tp-chart-dmi") === "1"; } catch { return false; }
-  });
+  const [showDmi, setShowDmi] = useState(false);
   const toggleShowDmi = useCallback(() => {
-    setShowDmi((prev) => {
-      const next = !prev;
-      try { localStorage.setItem("tp-chart-dmi", next ? "1" : "0"); } catch {}
-      return next;
-    });
+    setShowDmi((prev) => !prev);
   }, []);
   const [dailyLookback, setDailyLookback] = useState(() => {
     try {
