@@ -23,10 +23,12 @@ import {
   MODELBOOK_NOTES_STORAGE_KEY,
   MODELBOOK_SETUP_TAGS,
   chartTickerOf,
+  clusterCampaignsByDate,
   computeTradeExcursion,
   computeTradeFocusWindow,
   hasExactTradePins,
   readStoredJson,
+  summarizeCampaignFills,
   writeStoredJson,
 } from "./modelBookMath.js";
 
@@ -103,8 +105,8 @@ export default function ModelBookView({
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState("chrono"); // chrono | newest | pnl_desc | pnl_asc | pct_desc | pct_asc | size_desc
 
-  // Chart options
-  const [showAllTickerTrades, setShowAllTickerTrades] = useState(true);
+  // Chart options (default Focus Only so multi-campaign tickers stay crystal clear)
+  const [showAllTickerTrades, setShowAllTickerTrades] = useState(false);
   const [logScale, setLogScale] = useState(true);
   const [showDmi, setShowDmi] = useState(false);
   const [reframeNonce, setReframeNonce] = useState(0);
@@ -294,6 +296,16 @@ export default function ModelBookView({
       (c) => rootTickerOf(c.t) === activeRoot || chartTickerOf(c.t) === chartTicker
     );
   }, [enrichedRows, activeCampaign, activeRoot, chartTicker]);
+
+  const clusteredTickerCampaigns = useMemo(
+    () => clusterCampaignsByDate(sameTickerCampaigns),
+    [sameTickerCampaigns]
+  );
+
+  const activeFillSummary = useMemo(
+    () => (activeCampaign ? summarizeCampaignFills(activeCampaign) : null),
+    [activeCampaign]
+  );
 
   const chartMarkers = useMemo(() => {
     if (!activeCampaign) return [];
@@ -905,10 +917,22 @@ export default function ModelBookView({
                         (Opened Dec 2025 · Exact Jan exit pinned)
                       </span>
                     )}
-                    <span style={{ color: "#22c55e" }}>▲ Entry</span>
-                    <span style={{ color: "#38bdf8" }}>▲ Add</span>
-                    <span style={{ color: "#fbbf24" }}>▼ Trim</span>
-                    <span style={{ color: "#f87171" }}>▼ Exit / ✕ &gt;8%</span>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 3, color: A.textDim }}>
+                      <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 13, height: 13, borderRadius: "50%", background: "#16a34a", color: "#fff", fontSize: 8, fontWeight: 900 }}>B</span>
+                      Entry
+                    </span>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 3, color: A.textDim }}>
+                      <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 13, height: 13, borderRadius: "50%", background: "#0284c7", color: "#fff", fontSize: 9, fontWeight: 900 }}>+</span>
+                      Add
+                    </span>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 3, color: A.textDim }}>
+                      <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 13, height: 13, borderRadius: "50%", background: "#f59e0b", color: "#090d16", fontSize: 8, fontWeight: 900 }}>T</span>
+                      Trim
+                    </span>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 3, color: A.textDim }}>
+                      <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 13, height: 13, borderRadius: "50%", background: "#dc2626", color: "#fff", fontSize: 8, fontWeight: 900 }}>S</span>
+                      Exit / ✕ &gt;8%
+                    </span>
                   </div>
 
                   <div style={{ display: "flex", alignItems: "center", gap: 5, flexWrap: "wrap" }}>
@@ -917,9 +941,9 @@ export default function ModelBookView({
                         type="button"
                         onClick={() => setShowAllTickerTrades((v) => !v)}
                         style={pillBtn(showAllTickerTrades, A.cyan)}
-                        title="Show all 2026 campaigns on this ticker simultaneously, or isolate only the selected campaign"
+                        title="Toggle between isolating this single campaign cleanly vs overlaying all 2026 campaigns on this ticker"
                       >
-                        {showAllTickerTrades ? `All ${activeRoot} (${sameTickerCampaigns.length})` : "Focus Only"}
+                        {showAllTickerTrades ? `All ${activeRoot} (${sameTickerCampaigns.length})` : `Focus Only (+${sameTickerCampaigns.length - 1} other)`}
                       </button>
                     )}
                     <button
@@ -954,6 +978,52 @@ export default function ModelBookView({
                     </button>
                   </div>
                 </div>
+
+                {activeFillSummary && (activeFillSummary.avgEntryPrice != null || activeFillSummary.avgExitPrice != null) && (
+                  <div
+                    style={{
+                      display: "flex",
+                      flexWrap: "wrap",
+                      alignItems: "center",
+                      gap: 8,
+                      padding: "5px 8px",
+                      marginBottom: 6,
+                      borderRadius: 6,
+                      background: A.bg,
+                      border: `1px solid ${A.border}`,
+                      fontSize: 10.5,
+                      fontFamily: FONT_MONO,
+                    }}
+                  >
+                    {activeFillSummary.avgEntryPrice != null && !activeCampaign.carryoverFromPriorYear && (
+                      <span style={{ color: "#38bdf8", fontWeight: 700 }}>
+                        {activeFillSummary.isMultiBuy ? "AVG BUY" : "BUY"} {fmtPx(activeFillSummary.avgEntryPrice)}
+                        <span style={{ color: A.textMuted, fontWeight: 500 }}>
+                          {activeFillSummary.isMultiBuy
+                            ? ` (${activeFillSummary.buyCount} buys: ${fmtShortDate(activeFillSummary.firstBuyDate)}–${fmtShortDate(activeFillSummary.lastBuyDate)})`
+                            : activeFillSummary.firstBuyDate
+                              ? ` (${fmtShortDate(activeFillSummary.firstBuyDate)})`
+                              : ""}
+                        </span>
+                      </span>
+                    )}
+                    {activeFillSummary.avgExitPrice != null && (
+                      <span style={{ color: activeCampaign.pnl > 0 ? A.green : A.red, fontWeight: 700 }}>
+                        {activeFillSummary.isTieredExit ? "AVG SELL" : "SELL"} {fmtPx(activeFillSummary.avgExitPrice)}
+                        <span style={{ color: A.textMuted, fontWeight: 500 }}>
+                          {activeFillSummary.isTieredExit
+                            ? ` (${activeFillSummary.sellCount} exits: ${fmtShortDate(activeFillSummary.firstSellDate)}–${fmtShortDate(activeFillSummary.lastSellDate)})`
+                            : activeFillSummary.lastSellDate
+                              ? ` (${fmtShortDate(activeFillSummary.lastSellDate)})`
+                              : ""}
+                        </span>
+                      </span>
+                    )}
+                    <span style={{ marginLeft: "auto", color: A.textMuted, fontSize: 10 }}>
+                      Hover any dot/candle for exact fill shares &amp; price
+                    </span>
+                  </div>
+                )}
 
                 {pinEditorOpen && (
                   <form
@@ -1115,14 +1185,22 @@ export default function ModelBookView({
                     </div>
                   )}
 
-                  {sameTickerCampaigns.length > 1 && (
+                  {clusteredTickerCampaigns.length > 1 && (
                     <div style={{ paddingTop: 8, borderTop: `1px solid ${A.border}`, display: "flex", flexDirection: "column", gap: 6 }}>
                       <div style={{ fontSize: 11, fontWeight: 700, color: A.textDim }}>
-                        All 2026 Campaigns on {activeRoot} ({sameTickerCampaigns.length})
+                        Date-Clustered Campaigns on {activeRoot} ({clusteredTickerCampaigns.length} separate campaigns)
                       </div>
                       <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
-                        {sameTickerCampaigns.map((sc) => {
+                        {clusteredTickerCampaigns.map((cl) => {
+                          const sc = cl.campaign;
+                          const sm = cl.summary;
                           const isCur = sc.id === activeCampaign.id;
+                          const dSpan = cl.spanStart === cl.spanEnd
+                            ? fmtShortDate(cl.spanStart)
+                            : `${fmtShortDate(cl.spanStart)}–${fmtShortDate(cl.spanEnd)}`;
+                          const legsChip = sm && (sm.buyCount > 1 || sm.sellCount > 1)
+                            ? ` · ${sm.buyCount}B/${sm.sellCount}S`
+                            : "";
                           return (
                             <button
                               key={sc.id}
@@ -1137,13 +1215,14 @@ export default function ModelBookView({
                                 }
                                 setSelectedId(sc.id);
                               }}
+                              title={`Campaign #${cl.clusterNo}${cl.gapDaysFromPrev != null ? ` (${cl.gapDaysFromPrev}d after prior exit)` : ""} · Avg Buy ${fmtPx(sm?.avgEntryPrice)} → Avg Sell ${fmtPx(sm?.avgExitPrice)}`}
                               style={{
                                 ...pillBtn(isCur, sc.pnl > 0 ? A.green : A.red),
                                 fontFamily: FONT_MONO,
                                 fontSize: 10.5,
                               }}
                             >
-                              {sc.t} · {sc.m} · {fmtDollar(sc.pnl)} ({fmtPct(sc.pct)})
+                              {sc.t} · {dSpan}{legsChip} · {fmtDollar(sc.pnl)} ({fmtPct(sc.pct)})
                             </button>
                           );
                         })}

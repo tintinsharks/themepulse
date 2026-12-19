@@ -665,3 +665,108 @@ export function computeTradeExcursion(
 
   return { mode: "none", pnl, pct, isWin, isStopViolation, verdict };
 }
+
+/**
+ * Summarize a campaign's entry/add cluster and trim/exit cluster so charts and
+ * headers can highlight the exact average buy price, average sell price, and
+ * add/trim counts cleanly.
+ */
+export function summarizeCampaignFills(campaign) {
+  if (!campaign) return null;
+  const fills = Array.isArray(campaign.fills) ? campaign.fills : [];
+  const entryFills = fills.filter((f) => f && (f.role === "entry" || f.role === "add"));
+  const exitFills = fills.filter((f) => f && (f.role === "trim" || f.role === "exit"));
+
+  const vwap = (arr) => {
+    let sumPx = 0;
+    let sumQty = 0;
+    for (const f of arr) {
+      const q = Math.abs(Number(f.absQty ?? f.qty) || 0);
+      if (f.price != null && Number.isFinite(Number(f.price)) && q > 0) {
+        sumPx += Number(f.price) * q;
+        sumQty += q;
+      }
+    }
+    return sumQty > 0 ? Number((sumPx / sumQty).toFixed(4)) : null;
+  };
+
+  const entryDates = entryFills.map((f) => f.date).filter(Boolean).sort();
+  const exitDates = exitFills.map((f) => f.date).filter(Boolean).sort();
+
+  const avgEntryPrice = vwap(entryFills) ?? (campaign.avgEntryPrice != null ? Number(campaign.avgEntryPrice) : null);
+  const avgExitPrice = vwap(exitFills) ?? (campaign.avgExitPrice != null ? Number(campaign.avgExitPrice) : null);
+
+  return {
+    buyCount: entryFills.length || (campaign.entryDate ? 1 : 0),
+    addCount: entryFills.filter((f) => f.role === "add").length,
+    sellCount: exitFills.length || (campaign.exitDate ? 1 : 0),
+    trimCount: exitFills.filter((f) => f.role === "trim").length,
+    isMultiBuy: entryFills.length > 1,
+    isTieredExit: exitFills.length > 1,
+    firstBuyDate: entryDates[0] || campaign.entryDate || null,
+    lastBuyDate: entryDates[entryDates.length - 1] || campaign.entryDate || null,
+    firstSellDate: exitDates[0] || campaign.exitDate || null,
+    lastSellDate: exitDates[exitDates.length - 1] || campaign.exitDate || null,
+    avgEntryPrice,
+    avgExitPrice,
+  };
+}
+
+/**
+ * Chronologically cluster a ticker's campaigns by date, computing non-overlapping
+ * top bracket lanes and inter-campaign calendar gaps so adjacent separate campaigns
+ * are unmistakably distinguished from adds/trims inside the same campaign.
+ */
+export function clusterCampaignsByDate(campaigns = []) {
+  if (!Array.isArray(campaigns) || !campaigns.length) return [];
+  const monthIdx = (m) => {
+    const i = MONTHS.indexOf(m);
+    return i >= 0 ? i : 11;
+  };
+  const startOf = (c) => c.entryDate || c.fills?.[0]?.date || c.exitDate || `2026-${String(monthIdx(c.m) + 1).padStart(2, "0")}-01`;
+  const endOf = (c) => c.exitDate || c.fills?.[c.fills.length - 1]?.date || c.entryDate || `2026-${String(monthIdx(c.m) + 1).padStart(2, "0")}-28`;
+
+  const sorted = [...campaigns].sort((a, b) => {
+    const sa = startOf(a);
+    const sb = startOf(b);
+    if (sa !== sb) return sa.localeCompare(sb);
+    return endOf(a).localeCompare(endOf(b));
+  });
+
+  // Assign non-overlapping header lanes (max 3 lanes cycling) based on date proximity
+  const laneEndMs = [];
+  let prevEndMs = null;
+
+  return sorted.map((c, idx) => {
+    const spanStart = startOf(c);
+    const spanEnd = endOf(c);
+    const sMs = Date.parse(`${spanStart}T00:00:00Z`);
+    const eMs = Date.parse(`${spanEnd}T00:00:00Z`);
+    const gapDaysFromPrev =
+      prevEndMs != null && Number.isFinite(sMs)
+        ? Math.round((sMs - prevEndMs) / 86400000)
+        : null;
+    if (Number.isFinite(eMs)) {
+      prevEndMs = prevEndMs != null ? Math.max(prevEndMs, eMs) : eMs;
+    }
+
+    // Need ~18 calendar days buffer between top cluster pills on the same lane
+    const bufferMs = 18 * 86400000;
+    let lane = 0;
+    while (lane < laneEndMs.length && Number.isFinite(sMs) && sMs <= laneEndMs[lane] + bufferMs) {
+      lane++;
+    }
+    laneEndMs[lane] = Number.isFinite(eMs) ? eMs : (Number.isFinite(sMs) ? sMs : 0);
+
+    return {
+      campaign: c,
+      clusterNo: idx + 1,
+      spanStart,
+      spanEnd,
+      gapDaysFromPrev,
+      lane: lane % 3,
+      summary: summarizeCampaignFills(c),
+    };
+  });
+}
+

@@ -138,6 +138,8 @@ import {
   hasExactTradePins,
   chartTickerOf,
   getCampaignsForTicker,
+  summarizeCampaignFills,
+  clusterCampaignsByDate,
 } from "./modelBookMath.js";
 
 test("evaluateSectorStrikeZone flags A+ Strike Zone, Healthcare Churn, Bleed Sectors, and 0-win repeat tickers", () => {
@@ -304,4 +306,28 @@ test("computeTradeFocusWindow and computeTradeExcursion compute MFE, MAE, post-e
   const violExc = computeTradeExcursion(bars, violCampaign);
   assert.equal(violExc.isStopViolation, true);
   assert.equal(violExc.verdict.tone, "violation");
+});
+
+test("summarizeCampaignFills and clusterCampaignsByDate separate adjacent campaigns and compute multi-buy/tiered-exit averages", () => {
+  const merged = mergeCampaignsWithFills(getBaselineCampaigns(), [], [], {}).campaigns;
+  const mrvl2 = merged.find((c) => c.t === "MRVL#2");
+  assert.ok(mrvl2);
+  const sum = summarizeCampaignFills(mrvl2);
+  assert.equal(sum.buyCount, 3);
+  assert.equal(sum.addCount, 2);
+  assert.equal(sum.sellCount, 6);
+  assert.equal(sum.trimCount, 5);
+  assert.equal(sum.isMultiBuy, true);
+  assert.equal(sum.isTieredExit, true);
+  assert.ok(Math.abs(sum.avgEntryPrice - 102.56) < 0.05);
+  assert.ok(Math.abs(sum.avgExitPrice - 145.05) < 0.05);
+
+  const sndkAll = getCampaignsForTicker("SNDK", merged).filter((c) => !c.t.startsWith("TRADR"));
+  const clusters = clusterCampaignsByDate(sndkAll);
+  assert.equal(clusters.length, 5);
+  assert.equal(clusters[0].campaign.t, "SNDK#1");
+  assert.equal(clusters[1].campaign.t, "SNDK#2");
+  // SNDK#1 exited Mar 6, SNDK#2 entered Mar 20 (14d apart -> assigned separate lane so brackets never overlap!)
+  assert.equal(clusters[1].gapDaysFromPrev, 14);
+  assert.notEqual(clusters[0].lane, clusters[1].lane);
 });
