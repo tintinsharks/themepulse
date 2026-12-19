@@ -13,7 +13,7 @@
 
 import { pinReason, rsLeads } from "./math.js";
 import { trendTemplateCount } from "./nextLeadersMath.js";
-import { evaluateTickerHistory, rootTickerOf } from "./expectancyMath.js";
+import { rootTickerOf } from "./expectancyMath.js";
 import { clusterCampaignsByDate, summarizeCampaignFills } from "./modelBookMath.js";
 
 export const WINNER_DNA_MIN_SCORE = 66;
@@ -96,7 +96,7 @@ function extractThemeMeta(s) {
  * Score any stock (0–100) against your empirically backtested 2026 Winner DNA
  * (4.38 PF, 48.2% WR, +$2,284/tr across 56 historical matches).
  */
-export function scoreWinnerDna(s, q = null, zvr = null, { campaigns = null } = {}) {
+export function scoreWinnerDna(s, q = null, zvr = null) {
   if (!s) {
     return { qualifies: false, score: 0, tier: null, tags: [], reasons: [], tip: "", blockedReason: "No stock data" };
   }
@@ -128,41 +128,13 @@ export function scoreWinnerDna(s, q = null, zvr = null, { campaigns = null } = {
     };
   }
 
-  // Exclude historical bleed/churn sectors & trap sub-themes (unless ticker also sits in a core winning sub-theme)
+  // Exclude historical bleed/churn sectors; do NOT exclude any sub-themes or repeat tickers
   const sector = String(s.sector || "").trim();
   const { themes, subthemes } = extractThemeMeta(s);
   const matchedWinSub = [...subthemes].find((st) => WINNING_SUBTHEMES.has(st)) || null;
-  const matchedTrapSub = [...subthemes].find((st) => TRAP_SUBTHEMES.has(st)) || null;
-  const matchedTrapTheme = [...themes].find((t) => TRAP_THEMES.has(t)) || null;
 
   if (BLEED_SECTORS.has(sector)) {
     return { qualifies: false, score: 0, tier: null, tags: [], reasons: [], tip: "", blockedReason: `Bleed/churn sector (${sector})` };
-  }
-  if (!matchedWinSub && (matchedTrapSub || matchedTrapTheme)) {
-    return {
-      qualifies: false,
-      score: 0,
-      tier: null,
-      tags: [],
-      reasons: [],
-      tip: "",
-      blockedReason: `Trap theme (${matchedTrapSub || matchedTrapTheme})`,
-    };
-  }
-
-  // 2-strike 0-win repeat ticker guardrail (e.g. LITE, AXTI, HIMS, CRSR)
-  const tk = rootTickerOf(s.ticker);
-  const hist = tk ? evaluateTickerHistory(tk, campaigns) : null;
-  if (hist?.isZeroWinRepeat) {
-    return {
-      qualifies: false,
-      score: 0,
-      tier: null,
-      tags: [],
-      reasons: [],
-      tip: "",
-      blockedReason: `2-Strike 0-Win repeat (${tk}: ${hist.n}x 0W)`,
-    };
   }
 
   // Stage 2 uptrend gate

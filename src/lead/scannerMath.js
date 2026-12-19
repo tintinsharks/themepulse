@@ -31,7 +31,7 @@ export const CLASSIC_SCANS = [
 export const ALL_SCANS = [...ELITE_RS_SCANS, ...CLASSIC_SCANS];
 
 export const SCAN_NOTES = {
-  mydna: "Your 2026 Winning DNA (4.38 PF · 48.2% WR · +$127.9K backtest): Stage 2 · within 8% (ideal ≤5%) of 52wH · In-Motion above 21E (1–2.8× ADR) · TML RS ≥ 80 / Blue Dot · +4% Burst or PP/Vol · ADR 3–9.5% · auto-excludes Photonics, Bleed/HC sectors & 2-Strike 0-Win repeat tickers",
+  mydna: "Your 2026 Winning DNA (4.38 PF · 48.2% WR · +$127.9K backtest): Stage 2 · within 8% (ideal ≤5%) of 52wH · In-Motion above 21E (1–2.8× ADR) · TML RS ≥ 80 / Blue Dot · +4% Burst or PP/Vol · ADR 3–9.5% · no sub-themes or repeat tickers excluded",
   nextlead: "O'Neil + Minervini + David Ryan Next Leaders (score ≥ 46/100): Stage 2 8/8 Trend Template · RS ≥ 75 / Blue Dot · VCP Tightness & VDU · Code 33 / EPS Accel · Pocket Pivots / HVE · within 20% of 52wH & not extended",
   rs95: "Elite RS ≥ 95 (top 5% of market) · above 50d SMA · price ≥ $5 · avg $vol ≥ $20M · excludes buyout-pinned",
   bluedot: "RS Blue Dot (NH Before Price): RS ≥ 90 · RS line at new 52w high (≤5d ago) while price bases 2–15% off 52w high · above 50d SMA · avg $vol ≥ $20M",

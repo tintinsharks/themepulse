@@ -1533,7 +1533,7 @@ export default function ExpectancyPanel({
             </div>
           </div>
           <div style={{ padding: "7px 10px", borderRadius: 7, border: `1px solid ${A.red}44`, background: A.bg }}>
-            <div style={{ fontWeight: 700, color: A.red, marginBottom: 3 }}>🚫 Trap Sub-Themes Auto-Filtered in My 2026 DNA</div>
+            <div style={{ fontWeight: 700, color: A.red, marginBottom: 3 }}>⚠️ Historical 2026 Trap Sub-Themes (Reference — Not Excluded)</div>
             <div style={{ color: A.textDim, lineHeight: 1.45 }}>
               Photonics / Optical (<strong style={{ color: A.red }}>0.05 PF, -$15.1K</strong>), GLP-1 / Obesity (<strong style={{ color: A.red }}>0% WR, -$12.4K</strong>), Power Grid (<strong style={{ color: A.red }}>-$10.9K</strong>), DTC E-Comm (<strong style={{ color: A.red }}>0.01 PF</strong>), Semi Equipment &amp; Test/Pkg (<strong style={{ color: A.red }}>0% WR</strong>), Hydrogen, Robotics &amp; Quantum (<strong style={{ color: A.red }}>0.06 PF</strong>).
             </div>

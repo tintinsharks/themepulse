@@ -374,24 +374,22 @@ test("scoreWinnerDna and evalScanHits.mydna surface A+ 2026 winners and filter h
   const deep = scoreWinnerDna({ ...dnaWinner, off_52w_high: -14.5 }, null, 1.8);
   assert.equal(deep.qualifies, false);
 
-  // Rejects Trap sub-theme (Photonics / Optical Components)
-  const trap = scoreWinnerDna(
+  // Does NOT exclude any sub-themes (e.g. Photonics / Optical Components still qualifies if technical DNA passes)
+  const photonics = scoreWinnerDna(
     { ...dnaWinner, ticker: "COHR", themes: [{ theme: "PHOTONICS", subtheme: "Optical Components" }] },
     null,
     1.8
   );
-  assert.equal(trap.qualifies, false);
-  assert.match(trap.blockedReason, /Trap theme/i);
+  assert.equal(photonics.qualifies, true);
+
+  // Does NOT exclude 2-strike 0-win repeat tickers (e.g. LITE still qualifies if technical DNA passes)
+  const repeat = scoreWinnerDna({ ...dnaWinner, ticker: "LITE", themes: [] }, null, 1.8);
+  assert.equal(repeat.qualifies, true);
 
   // Rejects Bleed / Healthcare churn sector
   const hc = scoreWinnerDna({ ...dnaWinner, ticker: "BIOT", sector: "Healthcare", themes: [] }, null, 1.8);
   assert.equal(hc.qualifies, false);
   assert.match(hc.blockedReason, /Bleed\/churn sector/i);
-
-  // Rejects 2-strike 0-win repeat ticker (LITE: 3x 0W in baseline)
-  const repeat = scoreWinnerDna({ ...dnaWinner, ticker: "LITE", themes: [] }, null, 1.8);
-  assert.equal(repeat.qualifies, false);
-  assert.match(repeat.blockedReason, /2-Strike/i);
 
   // Rejects extreme ADR (>9.5%) or sleepy ADR (<3.0%)
   assert.equal(scoreWinnerDna({ ...dnaWinner, adr20: 11.2 }, null, 1.8).qualifies, false);
