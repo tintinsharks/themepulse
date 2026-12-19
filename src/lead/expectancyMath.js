@@ -1130,3 +1130,105 @@ export function computeSectorScorecard(rows, stockMap = {}) {
     })
     .sort((a, b) => b.net - a.net);
 }
+
+// ── 2026 Calibrated Personal Risk & Pre-Trade Guardrails (Z30-271367) ───────
+
+export const PERSONAL_RISK_RULES = {
+  accountSize: 288000,   // Z30-271367 active equity baseline
+  defaultRiskUsd: 1500,  // ~0.52% equity sweet spot (under $2,000 hard cap)
+  maxRiskUsd: 2000,      // Hard $ loss cap (saved +$36.4K in 2026 sim)
+  maxStopPct: 5.0,       // Hard -5.0% stop ceiling (saved +$30.7K in 2026 sim)
+  maxInitPosUsd: 100000, // Hard $100K initial size cap (>$120K avg loss = -$3,349)
+  minCorePosUsd: 35000,  // $15K-$35K B/C chop bled -$50.7K; $70K-$120K = 5.10 PF
+  riskPct: 0.52,         // $1,500 on $288K
+  maxAllocPct: 35.0,     // ~$100K max initial allocation
+};
+
+const LEVERAGED_INVERSE_ETFS = new Set([
+  "TQQQ", "SQQQ", "SPXL", "SPXU", "UPRO", "SDS", "SSO", "QLD", "QID",
+  "SOXL", "SOXS", "TNA", "TZA", "UVXY", "SVXY", "VXX", "LABU", "LABD",
+  "FNGU", "FNGD", "BOIL", "KOLD", "NATGAS", "UNHG", "TRADR2X", "LITE2X",
+  "NVDL", "NVDD", "NVDX", "TSLL", "TSLQ", "TSLT", "MSTU", "MSTX", "MSTZ",
+  "CONL", "PLTU", "AMDL", "METU", "GGLL", "MSFU", "AAPU", "BITU", "SBIT",
+]);
+
+export function isLeveragedOrInverseEtf(ticker) {
+  const sym = rootTickerOf(ticker);
+  if (!sym) return false;
+  return LEVERAGED_INVERSE_ETFS.has(sym) || /(?:2X|3X)$/.test(sym);
+}
+
+/**
+ * Evaluate right-time 2026 forensic risk/checklist warnings for the Quick Risk
+ * Bar & TRADE calculator (stop > 5%, risk > $2K, leveraged ETF, bleed/churn/
+ * 2-strike ticker, Wednesday 18.4% WR caution).
+ */
+export function evaluateQuickRiskGuardrails({
+  ticker,
+  sector,
+  industry,
+  riskUsd = 0,
+  stopPct = null,
+  positionUsd = null,
+  dow = null, // 0=Sun..6=Sat (3 = Wed)
+} = {}) {
+  const flags = [];
+  const sym = rootTickerOf(ticker);
+
+  if (isLeveragedOrInverseEtf(sym)) {
+    flags.push({
+      id: "levEtf",
+      label: "🚫 2×/3× ETF",
+      tone: "red",
+      tip: `Leveraged/inverse ETFs went 1W/7L (0.08 PF, -$9,916) in 2026 — use defined-risk QQQ puts for hedges instead`,
+    });
+  }
+
+  const strike = evaluateSectorStrikeZone({ sector, industry, ticker: sym });
+  if (strike && (strike.tier === "bleed" || strike.tier === "dead")) {
+    flags.push({
+      id: "sectorStrike",
+      label: `${strike.tier === "bleed" ? "🚫" : "⚠"} ${strike.badge}`,
+      tone: strike.tier === "bleed" ? "red" : "amber",
+      tip: `${strike.headline}: ${strike.detail} — ${strike.guidance}`,
+    });
+  }
+
+  if (Number.isFinite(riskUsd) && riskUsd > PERSONAL_RISK_RULES.maxRiskUsd) {
+    flags.push({
+      id: "riskCap",
+      label: `⚠ >$${(PERSONAL_RISK_RULES.maxRiskUsd / 1000).toFixed(0)}K RISK`,
+      tone: "red",
+      tip: `Risk $${Math.round(riskUsd).toLocaleString()} exceeds your $${PERSONAL_RISK_RULES.maxRiskUsd.toLocaleString()} hard cap (capping at -$2K saved +$36.4K in 2026)`,
+    });
+  }
+
+  if (Number.isFinite(stopPct) && stopPct > PERSONAL_RISK_RULES.maxStopPct) {
+    flags.push({
+      id: "stopCap",
+      label: `⚠ >${PERSONAL_RISK_RULES.maxStopPct}% STOP`,
+      tone: "red",
+      tip: `Stop (-${stopPct.toFixed(1)}%) breaches your -${PERSONAL_RISK_RULES.maxStopPct}% ceiling (capping at -5% saved +$30.7K in 2026) — snap to -5% or tighter pivot`,
+    });
+  }
+
+  if (Number.isFinite(positionUsd) && positionUsd > PERSONAL_RISK_RULES.maxInitPosUsd) {
+    flags.push({
+      id: "posCap",
+      label: "⚠ >$100K INIT",
+      tone: "amber",
+      tip: `Initial size ($${Math.round(positionUsd).toLocaleString()}) > $100K cap (>$120K entries averaged -$3,349/loss in 2026) — scale above $100K only with open profit`,
+    });
+  }
+
+  if (dow === 3) {
+    flags.push({
+      id: "wedCaution",
+      label: "⚠ WED 18%",
+      tone: "amber",
+      tip: "Wednesday entries went 9W/40L (18.4% WR, -$29.8K) in 2026 — demand A+ VCS≥80 or ★ Go-To trigger only",
+    });
+  }
+
+  return { flags, strike };
+}

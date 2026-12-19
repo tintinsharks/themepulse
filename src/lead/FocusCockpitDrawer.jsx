@@ -164,9 +164,9 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer, ac
   const [riskUsd, setRiskUsd] = useState(() => {
     try {
       const v = Number(localStorage.getItem("tp-quick-risk-usd"));
-      return Number.isFinite(v) && v > 0 ? v : 500;
+      return Number.isFinite(v) && v > 0 ? v : 1500;
     } catch {
-      return 500;
+      return 1500;
     }
   });
 
@@ -251,7 +251,7 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer, ac
       const rs = s.rs_rank ?? null;
       const lod = q?.dayLow ?? q?.low ?? s.day_low ?? null;
       const pos = px > 0 && lod > 0 && lod < px
-        ? computeRiskPosition({ entry: px, stop: lod, riskUsd: riskUsd || 500, adrPct: adr })
+        ? computeRiskPosition({ entry: px, stop: lod, riskUsd: riskUsd || 1500, adrPct: adr })
         : null;
       const plan = pos
         ? formatOrderPlan({

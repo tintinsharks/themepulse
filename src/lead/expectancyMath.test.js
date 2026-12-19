@@ -15,6 +15,9 @@ import {
   evaluateSectorStrikeZone,
   evaluateTickerHistory,
   computeSectorScorecard,
+  PERSONAL_RISK_RULES,
+  isLeveragedOrInverseEtf,
+  evaluateQuickRiskGuardrails,
 } from "./expectancyMath.js";
 import { scoreWinnerDna, computeFillForensics } from "./winnerDnaMath.js";
 import { evalScanHits } from "./scannerMath.js";
@@ -179,6 +182,41 @@ test("evaluateSectorStrikeZone flags A+ Strike Zone, Healthcare Churn, Bleed Sec
     AA: { sector: "Basic Materials" },
   });
   assert.ok(sc.some((x) => x.sector === "Technology" && x.tier === "strike"));
+});
+
+test("evaluateQuickRiskGuardrails enforces 2026 risk, -5% stop, leveraged ETF, and Wed rules", () => {
+  assert.equal(PERSONAL_RISK_RULES.defaultRiskUsd, 1500);
+  assert.equal(PERSONAL_RISK_RULES.maxRiskUsd, 2000);
+  assert.equal(PERSONAL_RISK_RULES.maxStopPct, 5.0);
+  assert.equal(isLeveragedOrInverseEtf("SQQQ"), true);
+  assert.equal(isLeveragedOrInverseEtf("TRADR2X"), true);
+  assert.equal(isLeveragedOrInverseEtf("SN"), false);
+
+  const bad = evaluateQuickRiskGuardrails({
+    ticker: "SQQQ",
+    sector: "Basic Materials",
+    riskUsd: 2500,
+    stopPct: 7.0,
+    positionUsd: 130000,
+    dow: 3,
+  });
+  const ids = bad.flags.map((f) => f.id);
+  assert.ok(ids.includes("levEtf"));
+  assert.ok(ids.includes("riskCap"));
+  assert.ok(ids.includes("stopCap"));
+  assert.ok(ids.includes("posCap"));
+  assert.ok(ids.includes("wedCaution"));
+
+  const clean = evaluateQuickRiskGuardrails({
+    ticker: "SN",
+    sector: "Consumer Cyclical",
+    riskUsd: 1500,
+    stopPct: 3.4,
+    positionUsd: 44000,
+    dow: 2,
+  });
+  assert.equal(clean.flags.length, 0);
+  assert.equal(clean.strike.tier, "strike");
 });
 
 test("parseFidelityActivityCsv preserves exact dates, VWAP prices, fills, and distinguishes inverse ETFs from short sales", () => {

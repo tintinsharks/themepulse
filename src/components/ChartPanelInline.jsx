@@ -27,6 +27,7 @@ import { extract13fMetrics, format13fShares } from "../lead/inst13fMath.js";
 import { extractOneilProfile, getCachedOneilIndex, resolveGroupScoreOpts } from "../lead/oneilMath.js";
 import { computeAtrFromBars, computeAtrFromStock } from "../lead/atrStrengthMath.js";
 import { TradeStrikeGuardrailBanner } from "../lead/ExecutionGuardrailUI.jsx";
+import { PERSONAL_RISK_RULES, evaluateQuickRiskGuardrails } from "../lead/expectancyMath.js";
 import { ErrorBoundary } from "./ErrorBoundary.jsx";
 import { DailyChartSVG } from "./DailyChartSVG.jsx";
 import { EarningsBox } from "./EarningsBox.jsx";
@@ -346,14 +347,21 @@ export function ChartPanelInline({
   const [showTrade, setShowTrade] = useState(false);
   const [quickRiskUsd, setQuickRiskUsd] = useState(() => {
     try {
+      if (!localStorage.getItem("tp-risk-cal-2026v1")) {
+        const prev = Number(localStorage.getItem("tp-quick-risk-usd"));
+        if (!Number.isFinite(prev) || prev <= 0 || prev === 500 || prev === 1000) {
+          localStorage.setItem("tp-quick-risk-usd", String(PERSONAL_RISK_RULES.defaultRiskUsd));
+        }
+        localStorage.setItem("tp-risk-cal-2026v1", "1");
+      }
       const v = Number(localStorage.getItem("tp-quick-risk-usd"));
-      return Number.isFinite(v) && v > 0 ? v : 500;
-    } catch { return 500; }
+      return Number.isFinite(v) && v > 0 ? v : PERSONAL_RISK_RULES.defaultRiskUsd;
+    } catch { return PERSONAL_RISK_RULES.defaultRiskUsd; }
   });
   const [quickStopMode, setQuickStopMode] = useState(() => {
     try {
       const m = localStorage.getItem("tp-quick-stop-mode");
-      return m === "lod" || m === "pdl" || m === "atr05" || m === "atr1" || m === "atr2" ? m : "lod";
+      return m === "lod" || m === "pdl" || m === "cap5" || m === "atr05" || m === "atr1" || m === "atr2" ? m : "lod";
     } catch { return "lod"; }
   });
   const [plotQuickStop, setPlotQuickStop] = useState(false);
@@ -371,7 +379,7 @@ export function ChartPanelInline({
         setTf(detail.tf);
         try { localStorage.setItem("themepulse-chart-tf", detail.tf); } catch {}
       }
-      if (detail.mode === "lod" || detail.mode === "pdl" || detail.mode === "atr05" || detail.mode === "atr1" || detail.mode === "atr2") {
+      if (detail.mode === "lod" || detail.mode === "pdl" || detail.mode === "cap5" || detail.mode === "atr05" || detail.mode === "atr1" || detail.mode === "atr2") {
         setQuickStopMode(detail.mode);
       }
       if (typeof detail.plot === "boolean") {
@@ -382,9 +390,22 @@ export function ChartPanelInline({
     return () => window.removeEventListener("tp-chart-stop", onChartStop);
   }, []);
   const [tradeSettings, setTradeSettings] = useState(() => {
-    try { return JSON.parse(localStorage.getItem("themepulse-risk-settings") || "null") ||
-      { accountSize: 300000, riskPct: 1.0, maxAllocPct: 25.0, atrLen: 14 }; }
-    catch { return { accountSize: 300000, riskPct: 1.0, maxAllocPct: 25.0, atrLen: 14 }; }
+    const calibrated = {
+      accountSize: PERSONAL_RISK_RULES.accountSize,
+      riskPct: PERSONAL_RISK_RULES.riskPct,
+      maxAllocPct: PERSONAL_RISK_RULES.maxAllocPct,
+      atrLen: 14,
+    };
+    try {
+      if (!localStorage.getItem("tp-risk-settings-cal-2026v1")) {
+        const prev = JSON.parse(localStorage.getItem("themepulse-risk-settings") || "null");
+        if (!prev || (prev.accountSize === 300000 && prev.riskPct === 1.0 && prev.maxAllocPct === 25.0)) {
+          localStorage.setItem("themepulse-risk-settings", JSON.stringify(calibrated));
+        }
+        localStorage.setItem("tp-risk-settings-cal-2026v1", "1");
+      }
+      return JSON.parse(localStorage.getItem("themepulse-risk-settings") || "null") || calibrated;
+    } catch { return calibrated; }
   });
   useEffect(() => {
     try { localStorage.setItem("themepulse-risk-settings", JSON.stringify(tradeSettings)); } catch {}
@@ -658,6 +679,7 @@ export function ChartPanelInline({
     const stopByMode = {
       lod: riskDayLow,
       pdl: riskPDL,
+      cap5: riskEntry > 0 ? riskEntry * (1 - PERSONAL_RISK_RULES.maxStopPct / 100) : null,
       atr05: riskEntry > 0 && effAtr > 0 ? riskEntry - effAtr * 0.5 : null,
       atr1: riskEntry > 0 && effAtr > 0 ? riskEntry - effAtr * 1.0 : null,
       atr2: riskEntry > 0 && effAtr > 0 ? riskEntry - effAtr * 2.0 : null,
@@ -667,8 +689,20 @@ export function ChartPanelInline({
       : (tf === "30m" ? (riskDayLow ?? pivot30?.openingRange?.orl ?? null) : stopByMode[quickStopMode]);
     const stopLabel = use30mPivot
       ? "30m Pivot"
-      : (tf === "30m" ? "LoD" : ({ lod: "LoD", pdl: "Prev L", atr05: "0.5× ATR", atr1: "1× ATR", atr2: "2× ATR" }[quickStopMode] || "LoD"));
-    const pos = computeRiskPosition({ entry: entryPx, stop: stopPx, riskUsd: quickRiskUsd, adrPct: adrVal });
+      : (tf === "30m" ? "LoD" : ({ lod: "LoD", pdl: "Prev L", cap5: "-5% Cap", atr05: "0.5× ATR", atr1: "1× ATR", atr2: "2× ATR" }[quickStopMode] || "LoD"));
+    const rawPos = computeRiskPosition({ entry: entryPx, stop: stopPx, riskUsd: quickRiskUsd, adrPct: adrVal });
+    let pos = rawPos;
+    let cappedPosUsd = false;
+    if (rawPos && rawPos.positionUsd > PERSONAL_RISK_RULES.maxInitPosUsd && entryPx > 0) {
+      const cappedShares = Math.floor(PERSONAL_RISK_RULES.maxInitPosUsd / entryPx);
+      pos = {
+        ...rawPos,
+        shares: cappedShares,
+        positionUsd: Math.round(cappedShares * entryPx),
+        riskUsd: Math.round(cappedShares * rawPos.riskPerShare),
+      };
+      cappedPosUsd = true;
+    }
     return {
       use30mPivot,
       entryPx,
@@ -676,6 +710,7 @@ export function ChartPanelInline({
       stopLabel,
       adrVal,
       pos,
+      cappedPosUsd,
       stopAboveEntry: entryPx > 0 && stopPx > 0 && stopPx >= entryPx,
     };
   }, [tf, pivot30, riskEntry, riskDayLow, riskPDL, dailyATR, quickStopMode, quickRiskUsd, stockInfo.adr20, stockInfo.adr_pct]);
@@ -739,22 +774,36 @@ export function ChartPanelInline({
         tip: `Trading ${fromOpen.toFixed(1)}% below today's open — intraday fade, wait for open reclaim`,
       });
     }
+    // Merge 2026 forensic personal rules (leveraged ETF ban, bleed/churn/2-strike, >$2K risk, >5% stop, Wed caution)
+    const todayStr = etClock().today;
+    const dow = todayStr ? new Date(`${todayStr}T12:00:00Z`).getUTCDay() : null;
+    const personal = evaluateQuickRiskGuardrails({
+      ticker,
+      sector: stockInfo.sector,
+      industry: stockInfo.industry,
+      riskUsd: quickRiskUsd,
+      stopPct: quickCalc.pos?.riskPct ?? null,
+      positionUsd: quickCalc.pos?.positionUsd ?? null,
+      dow,
+    });
+    for (const pf of personal.flags) flags.push(pf);
     const cleanTip = [
-      "Pre-buy guardrails clear",
+      "Pre-buy & 2026 forensic guardrails clear",
+      personal.strike?.tier === "strike" ? `🎯 ${personal.strike.headline}` : null,
       erDaysRaw != null && erDaysRaw > 10 ? `ER ${erDaysRaw}d` : null,
       sma50Pct != null ? `50d ${sma50Pct >= 0 ? "+" : ""}${sma50Pct.toFixed(1)}%` : null,
       ext20Adr != null ? `20d ${ext20Adr >= 0 ? "+" : ""}${ext20Adr.toFixed(1)}× ADR` : null,
       fromOpen != null ? `Opn ${fromOpen >= 0 ? "+" : ""}${fromOpen.toFixed(1)}%` : null,
     ].filter(Boolean).join(" · ");
-    return { flags, cleanTip, hasData: px != null };
-  }, [quickCalc.entryPx, quickCalc.adrVal, liveQuote, stockInfo.close, stockInfo.adr20, stockInfo.adr_pct, stockInfo.sma50_lvl, stockInfo.sma50_pct, stockInfo.sma20_lvl, stockInfo.sma20_pct, stockInfo.dist_20dma_atrx, erDaysRaw, erTimingRaw]);
+    return { flags, cleanTip, hasData: px != null, strike: personal.strike };
+  }, [ticker, stockInfo.sector, stockInfo.industry, quickRiskUsd, quickCalc.entryPx, quickCalc.adrVal, quickCalc.pos, liveQuote, stockInfo.close, stockInfo.adr20, stockInfo.adr_pct, stockInfo.sma50_lvl, stockInfo.sma50_pct, stockInfo.sma20_lvl, stockInfo.sma20_pct, stockInfo.dist_20dma_atrx, erDaysRaw, erTimingRaw]);
   const riskScenarios = useMemo(() => {
     if (!riskEntry || !dailyATR) return null;
     const { accountSize, riskPct, maxAllocPct } = tradeSettings;
     return {
       tight: calcRiskSize(riskEntry - dailyATR * 0.5, riskEntry, accountSize, riskPct, maxAllocPct),
       base:  calcRiskSize(riskEntry - dailyATR * 1.0, riskEntry, accountSize, riskPct, maxAllocPct),
-      wide:  calcRiskSize(riskEntry - dailyATR * 2.0, riskEntry, accountSize, riskPct, maxAllocPct),
+      cap5:  calcRiskSize(riskEntry * (1 - PERSONAL_RISK_RULES.maxStopPct / 100), riskEntry, accountSize, riskPct, maxAllocPct),
       lod:   riskDayLow ? calcRiskSize(riskDayLow, riskEntry, accountSize, riskPct, maxAllocPct) : null,
       pdl:   riskPDL    ? calcRiskSize(riskPDL,    riskEntry, accountSize, riskPct, maxAllocPct) : null,
     };
@@ -1242,7 +1291,7 @@ export function ChartPanelInline({
               ...(showTrade && riskScenarios ? [
                 { price: riskScenarios.tight?.stopPrice, color: "#ef4444", label: "0.5x", dashed: true },
                 { price: riskScenarios.base?.stopPrice,  color: "#f97316", label: "1x",   dashed: true },
-                { price: riskScenarios.wide?.stopPrice,  color: "#f59e0b", label: "2x",   dashed: true },
+                { price: riskScenarios.cap5?.stopPrice,  color: "#f59e0b", label: "-5%",  dashed: true },
                 { price: riskDayLow,                     color: "#9ca3af", label: "LOD",  dashed: false },
                 { price: riskPDL,                        color: "#fb923c", label: "PDL",  dashed: true },
               ] : plotQuickStop && quickCalc.stopPx > 0 ? [
@@ -1291,9 +1340,9 @@ export function ChartPanelInline({
             style={{
               width: 58,
               background: ARIA.bg,
-              border: `1px solid ${ARIA.border}`,
+              border: `1px solid ${quickRiskUsd > PERSONAL_RISK_RULES.maxRiskUsd ? (ARIA.red || "#f87171") : ARIA.border}`,
               borderRadius: 4,
-              color: ARIA.text,
+              color: quickRiskUsd > PERSONAL_RISK_RULES.maxRiskUsd ? (ARIA.red || "#f87171") : ARIA.text,
               fontFamily: MONO,
               fontSize: 10.5,
               fontWeight: 700,
@@ -1323,9 +1372,9 @@ export function ChartPanelInline({
             {[
               ["lod", "LoD", "Low of Day stop (click to draw/hide dotted line on chart)"],
               ["pdl", "Prev L", "Prior Day Low stop (click to draw/hide dotted line on chart)"],
+              ["cap5", "-5%", "2026 Hard -5.0% stop ceiling (capping at -5% saved +$30.7K)"],
               ["atr05", "0.5×", "0.5× ATR stop below entry (click to draw/hide dotted line on chart)"],
               ["atr1", "1×", "1× ATR stop below entry (click to draw/hide dotted line on chart)"],
-              ["atr2", "2×", "2× ATR stop below entry (click to draw/hide dotted line on chart)"],
             ].map(([id, lbl, tip]) => {
               const active = quickStopMode === id;
               const plotted = active && plotQuickStop;
@@ -1368,12 +1417,24 @@ export function ChartPanelInline({
             </span>
             <span style={{ color: ARIA.textDim }}>
               <span style={{ color: ARIA.textMuted }}>Pos </span>
-              <strong style={{ color: ARIA.text }}>${quickCalc.pos.positionUsd.toLocaleString()}</strong>
+              <strong style={{ color: quickCalc.cappedPosUsd ? (ARIA.yellow || "#fbbf24") : ARIA.text }}>
+                ${quickCalc.pos.positionUsd.toLocaleString()}
+              </strong>
+              {quickCalc.cappedPosUsd && (
+                <span title="Capped at $100K max initial position (2026 rule: scale past $100K only with open profit)" style={{ color: ARIA.yellow || "#fbbf24", fontSize: 9.5, fontWeight: 700 }}> (cap)</span>
+              )}
             </span>
             <span style={{ color: ARIA.textDim }}>
               <span style={{ color: ARIA.textMuted }}>Stop </span>
               <strong style={{ color: ARIA.red || "#f87171" }}>${quickCalc.pos.stop.toFixed(2)}</strong>
-              <span style={{ color: ARIA.textMuted }}> (-{quickCalc.pos.riskPct.toFixed(1)}%)</span>
+              <span
+                style={{
+                  color: quickCalc.pos.riskPct > PERSONAL_RISK_RULES.maxStopPct ? (ARIA.red || "#f87171") : ARIA.textMuted,
+                  fontWeight: quickCalc.pos.riskPct > PERSONAL_RISK_RULES.maxStopPct ? 800 : 400,
+                }}
+              >
+                {" "}(-{quickCalc.pos.riskPct.toFixed(1)}%)
+              </span>
             </span>
             <span style={{ color: ARIA.textDim }}>
               <span style={{ color: ARIA.textMuted }}>+2R </span>
@@ -1424,6 +1485,29 @@ export function ChartPanelInline({
             ) : (
               preBuyGuardrails.flags.map((f) => {
                 const c = f.tone === "red" ? (ARIA.red || "#f87171") : "#f59e0b";
+                if (f.id === "stopCap" && tf !== "30m") {
+                  return (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => { setQuickStopMode("cap5"); setPlotQuickStop(true); }}
+                      title={`${f.tip} — click to snap stop to -5.0% ceiling`}
+                      style={{
+                        fontSize: 9.5,
+                        fontWeight: 800,
+                        padding: "0.5px 5px",
+                        borderRadius: 4,
+                        background: `${c}1f`,
+                        border: `1px solid ${c}88`,
+                        color: c,
+                        fontFamily: MONO,
+                        cursor: "pointer",
+                      }}
+                    >
+                      {f.label} → -5%
+                    </button>
+                  );
+                }
                 return (
                   <span
                     key={f.id}
@@ -2304,7 +2388,7 @@ export function ChartPanelInline({
         const cols = [
           { key: "tight", label: "0.5× ATR" },
           { key: "base",  label: "1× ATR" },
-          { key: "wide",  label: "2× ATR" },
+          { key: "cap5",  label: "-5% Cap" },
           { key: "lod",   label: "Day Low" },
           { key: "pdl",   label: "Prev Low" },
         ];
