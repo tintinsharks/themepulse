@@ -1,0 +1,518 @@
+{
+  "id": "brief-2026-12-21-intraday-0715",
+  "date": "2026-12-21",
+  "session": "intraday",
+  "label": "Intraday Brief — 2026-12-21 7:15 AM PT (Baseline)",
+  "headline": "QQQ rejects 50D as Cyber gaps fade; Tankers (INSW), TPC (4.1x ZVR), and RBLX lead selective green pockets",
+  "regime": {
+    "status": "NO / CAUTION",
+    "score": 53,
+    "posture": "MINIMAL / REDUCED — Wait for 12:30 PM PT Power Hour (CR >= 75%, ZVR >= 1.3x)",
+    "trapBanner": "LEADER DAMAGE 8 — ACTIVE DISTRIBUTION TRAP; O'Neil Tape WARNING (Turkeys 77%)",
+    "indexes": [
+      {
+        "symbol": "SPY",
+        "price": 729.65,
+        "chgPct": 0.31,
+        "cr": 10
+      },
+      {
+        "symbol": "QQQ",
+        "price": 674.1,
+        "chgPct": -0.39,
+        "cr": 9
+      },
+      {
+        "symbol": "IWM",
+        "price": 266.15,
+        "chgPct": -0.25,
+        "cr": 2
+      }
+    ]
+  },
+  "macroTape": {
+    "vix": {
+      "value": 17.77,
+      "chgPct": 2.19
+    },
+    "us10y": {
+      "value": 5.02
+    },
+    "wti": {
+      "value": 81.79,
+      "chgPct": 1.36
+    },
+    "dxy": {
+      "value": 29.66,
+      "chgPct": -0.38
+    }
+  },
+  "breakouts": [
+    {
+      "ticker": "RBLX",
+      "types": [
+        "SB4%",
+        "QMAG"
+      ],
+      "price": 77.16,
+      "chgPct": 7.39,
+      "zvr": 1.4,
+      "thrust": 1.8,
+      "cr": 96,
+      "rs": 95,
+      "layer": "Gaming",
+      "note": "Jefferies/Wedbush PT raises & 130M DAU Replay; high RS (95), low EPS (6)"
+    },
+    {
+      "ticker": "TATT",
+      "types": [
+        "ZANGER"
+      ],
+      "price": 44.9,
+      "chgPct": 1.22,
+      "zvr": 4,
+      "thrust": 2.3,
+      "cr": 68,
+      "rs": 84,
+      "layer": "Aerospace & Defense",
+      "note": "Dual RS 84 & EPS 88 institutional 4.0x ZVR breakout in newly Leading layer"
+    },
+    {
+      "ticker": "LILA",
+      "types": [
+        "ZANGER",
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 3.9,
+      "zvr": 1.9,
+      "thrust": 1.7,
+      "cr": 96,
+      "rs": 93,
+      "layer": "Carriers",
+      "note": "A+ 82, 96% CR breakout on 1.9x ZVR"
+    },
+    {
+      "ticker": "YSS",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 36.9,
+      "zvr": 5.1,
+      "thrust": 14.6,
+      "cr": 98,
+      "rs": 5,
+      "layer": "Communication Equipment",
+      "note": "Low-RS (5) speculative spike — skip"
+    },
+    {
+      "ticker": "WRD",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 7.3,
+      "zvr": 5.7,
+      "thrust": 5.3,
+      "cr": 88,
+      "rs": 2,
+      "layer": "AV + Self-Driving",
+      "note": "Low-RS/EPS noise spike — skip"
+    },
+    {
+      "ticker": "SMR",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 15.3,
+      "zvr": 1.4,
+      "thrust": 2.2,
+      "cr": 90,
+      "rs": 0,
+      "layer": "Nuclear / SMR",
+      "note": "RS 0 squeeze despite class-action notices — skip"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "SG",
+      "price": 12.78,
+      "chgPct": 3.57,
+      "zvr": 1.41,
+      "cr": 22,
+      "rs": 95,
+      "alerts": [
+        "VOL SURGE"
+      ],
+      "note": "Top PORT gainer on Zacks restaurant call, off $13.33 high"
+    },
+    {
+      "list": "PORT",
+      "ticker": "RPD",
+      "price": 20.21,
+      "chgPct": -0.64,
+      "zvr": 1.62,
+      "cr": 31,
+      "rs": 98,
+      "alerts": [
+        "LATE 4B+",
+        "VOL SURGE"
+      ],
+      "note": "Opened $20.92 and reversed red (-2.53% from open); trail stop $19.33"
+    },
+    {
+      "list": "PORT",
+      "ticker": "GEN",
+      "price": null,
+      "chgPct": 0.13,
+      "zvr": 1.21,
+      "cr": 14,
+      "rs": 83,
+      "alerts": [],
+      "note": "Faded -2.05% from open; hold above $31.17 Fri LoD"
+    },
+    {
+      "list": "PORT",
+      "ticker": "MGNI",
+      "price": null,
+      "chgPct": 0.09,
+      "zvr": 0.86,
+      "cr": 2,
+      "rs": 96,
+      "alerts": [
+        "2Q DECEL"
+      ],
+      "note": "Weak 2% CR near lows; keep tight stop"
+    },
+    {
+      "list": "PORT",
+      "ticker": "PRCH",
+      "price": null,
+      "chgPct": 0.15,
+      "zvr": 0.43,
+      "cr": 4,
+      "rs": 97,
+      "alerts": [
+        "LATE 4B+"
+      ],
+      "note": "Late-stage base, weak 4% CR"
+    },
+    {
+      "list": "PORT/WATCH",
+      "ticker": "SEZL",
+      "price": null,
+      "chgPct": -1.98,
+      "zvr": 1.27,
+      "cr": 8,
+      "rs": 92,
+      "alerts": [
+        "GAP FADE"
+      ],
+      "note": "Fading -3.54% from open; avoid adding"
+    },
+    {
+      "list": "PORT",
+      "ticker": "QQQ",
+      "price": 674.1,
+      "chgPct": -0.39,
+      "zvr": 1.12,
+      "cr": 9,
+      "rs": 57,
+      "alerts": [
+        "RS <70"
+      ],
+      "note": "Rejected at 50d SMA ($678)"
+    },
+    {
+      "list": "FLG",
+      "ticker": "PGNY",
+      "price": 38,
+      "chgPct": 2.32,
+      "zvr": 1.61,
+      "cr": 68,
+      "rs": 92,
+      "alerts": [
+        "VOL SURGE"
+      ],
+      "note": "Pressing $38.40 52wH on 1.61x ZVR"
+    },
+    {
+      "list": "FLG",
+      "ticker": "TENB",
+      "price": 55.19,
+      "chgPct": -3.48,
+      "zvr": 1.15,
+      "cr": 0,
+      "rs": 98,
+      "alerts": [
+        "DOWN >=3%",
+        "GAP FADE"
+      ],
+      "note": "Reversed from $58.59 open on Frost Radar PR; skip falling knife"
+    },
+    {
+      "list": "FLG",
+      "ticker": "ELF",
+      "price": null,
+      "chgPct": -5.64,
+      "zvr": 2.06,
+      "cr": 13,
+      "rs": 87,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN >=3%"
+      ],
+      "note": "Heavy-volume breakdown"
+    },
+    {
+      "list": "FLG",
+      "ticker": "KSS",
+      "price": null,
+      "chgPct": -7.23,
+      "zvr": 1.87,
+      "cr": 3,
+      "rs": 76,
+      "alerts": [
+        "HEAVY SELL",
+        "DOWN >=3%"
+      ],
+      "note": "Heavy-volume breakdown"
+    }
+  ],
+  "layerUpdates": {
+    "summary": "16 Leading | 6 Emerging | 17 Weakening | 5 Breaking Down — Tankers (RS 99, 10/10 green) and Energy lead while Cyber digests opening gaps and Memory + Storage (98->87) loses leadership.",
+    "rows": [
+      {
+        "layer": "Tankers",
+        "theme": "Shipping",
+        "status": "Leading",
+        "rank": 3,
+        "delta1w": 1,
+        "todayPct": 1,
+        "thrust": 0.8,
+        "leaders": [
+          "FRO",
+          "DHT",
+          "INSW",
+          "NAT"
+        ],
+        "note": "10/10 green on firm WTI $81.79"
+      },
+      {
+        "layer": "Platform + Endpoint",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 1,
+        "delta1w": 0,
+        "todayPct": -0.2,
+        "thrust": -0.2,
+        "leaders": [
+          "S",
+          "LAES",
+          "OKTA",
+          "OSPN"
+        ],
+        "note": "Digesting opening gap (5/10 green)"
+      },
+      {
+        "layer": "Threat Operations",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 4,
+        "delta1w": -1,
+        "todayPct": -0.2,
+        "thrust": -0.1,
+        "leaders": [
+          "RPD",
+          "TENB",
+          "OSPN",
+          "QLYS"
+        ],
+        "note": "TENB/RPD gap-fade cooling group"
+      },
+      {
+        "layer": "Midstream + Pipelines",
+        "theme": "Energy",
+        "status": "Emerging (New Leader)",
+        "rank": 17,
+        "delta1w": 22,
+        "todayPct": 0.7,
+        "thrust": 0.4,
+        "leaders": [
+          "KNTK",
+          "LPG",
+          "TRGP",
+          "SUNC"
+        ],
+        "note": "21/24 green, RS jumped 75->91"
+      },
+      {
+        "layer": "Oil Field Equipment",
+        "theme": "Energy",
+        "status": "Emerging",
+        "rank": 18,
+        "delta1w": 53,
+        "todayPct": 1.4,
+        "thrust": 0.3,
+        "leaders": [
+          "FET",
+          "BORR",
+          "SDRL",
+          "SEI"
+        ],
+        "note": "10/12 green (+53 1W surge)"
+      },
+      {
+        "layer": "Memory + Storage",
+        "theme": "AI Infra",
+        "status": "Weakening (Lost Leadership)",
+        "rank": 23,
+        "delta1w": 33,
+        "todayPct": -2.4,
+        "thrust": -3.5,
+        "leaders": [
+          "P",
+          "MU",
+          "WDC",
+          "STX"
+        ],
+        "note": "Dropped 98->87, 1/7 green"
+      },
+      {
+        "layer": "Food + Beverages",
+        "theme": "Consumer",
+        "status": "Breaking Down",
+        "rank": 142,
+        "delta1w": -15,
+        "todayPct": -0.6,
+        "thrust": -0.3,
+        "leaders": [
+          "BRBR",
+          "CHEF",
+          "HLF",
+          "CHA"
+        ],
+        "note": "Broke down 62->56"
+      }
+    ]
+  },
+  "intradayMovers": {
+    "baselineTimePT": "07:15",
+    "carryover": [],
+    "freshThisHour": [
+      {
+        "ticker": "INSW",
+        "price": 105.05,
+        "chgPct": 1.94,
+        "zvr": null,
+        "rs": 94,
+        "status": "Building / Accumulating",
+        "note": "Clean breakout above $103.56 pivot (CR 100%)"
+      },
+      {
+        "ticker": "TPC",
+        "price": 101.05,
+        "chgPct": 1.56,
+        "zvr": 4.1,
+        "rs": 88,
+        "status": "Building / Accumulating",
+        "note": "Hit new 52wH $103.00 on 4.1x ZVR"
+      },
+      {
+        "ticker": "RBLX",
+        "price": 77.16,
+        "chgPct": 7.39,
+        "zvr": 1.4,
+        "rs": 95,
+        "status": "Building / Accumulating",
+        "note": "PT raises & 130M DAU Replay; CR 96%"
+      },
+      {
+        "ticker": "TATT",
+        "price": 44.9,
+        "chgPct": 1.22,
+        "zvr": 4,
+        "rs": 84,
+        "status": "Holding Tight",
+        "note": "Dual RS 84 / EPS 88 breakout in Aerospace & Defense"
+      },
+      {
+        "ticker": "PGNY",
+        "price": 38,
+        "chgPct": 2.32,
+        "zvr": 1.61,
+        "rs": 92,
+        "status": "Building / Accumulating",
+        "note": "Pressing $38.40 52wH"
+      },
+      {
+        "ticker": "SAIL",
+        "price": null,
+        "chgPct": 2.9,
+        "zvr": 1.4,
+        "rs": 95,
+        "status": "Building / Accumulating",
+        "note": "Cyber bright spot near highs (-2.5% off 52wH)"
+      },
+      {
+        "ticker": "RBRK",
+        "price": null,
+        "chgPct": 2.3,
+        "zvr": 1.9,
+        "rs": 96,
+        "status": "Holding Tight",
+        "note": "1.9x ZVR in Cloud + Network Sec"
+      }
+    ],
+    "fadedOrDropped": [
+      {
+        "ticker": "TENB",
+        "price": 55.19,
+        "chgPct": -3.48,
+        "zvr": 1.15,
+        "rs": 98,
+        "status": "Fading / Reversing",
+        "note": "Gap-and-fade from $58.59 open (CR 0%)"
+      },
+      {
+        "ticker": "RPD",
+        "price": 20.21,
+        "chgPct": -0.64,
+        "zvr": 1.62,
+        "rs": 98,
+        "status": "Fading / Reversing",
+        "note": "Reversed from $20.92 open (-2.53% from open)"
+      },
+      {
+        "ticker": "NTSK",
+        "price": null,
+        "chgPct": -3.9,
+        "zvr": 1.7,
+        "rs": 99,
+        "status": "Fading / Reversing",
+        "note": "IT Services leader hit on 1.7x ZVR"
+      }
+    ]
+  },
+  "leadingPulse": {
+    "breakouts": [
+      "INSW ($105.05, +1.94%, CR 100%)",
+      "TPC ($101.05, +1.56%, 4.1x ZVR, new 52wH $103.00)",
+      "PGNY ($38.00, +2.32%, pressing $38.40 52wH)",
+      "UPBD (+1.8%, CR 99%, RS 97)"
+    ],
+    "supportTests": [
+      "TATT ($44.90, 4.0x ZVR)",
+      "PLUS (+0.9%, -1.7% off 52wH)",
+      "NET (+2.6%, 0.7x light vol)"
+    ],
+    "stopAlerts": [
+      "TENB ($55.19, -3.48%, near $54.61 stop)",
+      "ELF (-5.64%, 2.06x ZVR)",
+      "KSS (-7.23%, 1.87x ZVR)"
+    ]
+  }
+}
