@@ -1,21 +1,21 @@
 {
   "date": "2026-12-18",
-  "generated": "2026-12-19 08:04",
-  "total_stocks": 3750,
+  "generated": "2026-12-21 00:39",
+  "total_stocks": 4116,
   "current": {
     "date": "2026-12-18",
-    "up_4pct": 338,
-    "down_4pct": 120,
-    "up_25q": 262,
-    "down_25q": 589,
-    "up_25m": 221,
-    "down_25m": 57,
-    "up_50m": 57,
+    "up_4pct": 363,
+    "down_4pct": 130,
+    "up_25q": 302,
+    "down_25q": 635,
+    "up_25m": 233,
+    "down_25m": 64,
+    "up_50m": 63,
     "down_50m": 5,
-    "up_13_34d": 450,
-    "down_13_34d": 906,
-    "t2108": 38.7,
-    "total_stocks": 3750,
+    "up_13_34d": 489,
+    "down_13_34d": 998,
+    "t2108": 38.8,
+    "total_stocks": 4116,
     "ratio_5d": 0,
     "ratio_10d": 0
   },
@@ -253,34 +253,34 @@
   "history": [
     {
       "date": "2026-12-18",
-      "up_4pct": 338,
-      "down_4pct": 120,
-      "up_25q": 262,
-      "down_25q": 589,
-      "up_25m": 221,
-      "down_25m": 57,
-      "up_50m": 57,
+      "up_4pct": 363,
+      "down_4pct": 130,
+      "up_25q": 302,
+      "down_25q": 635,
+      "up_25m": 233,
+      "down_25m": 64,
+      "up_50m": 63,
       "down_50m": 5,
-      "up_13_34d": 450,
-      "down_13_34d": 906,
-      "t2108": 38.7,
-      "total_stocks": 3750,
-      "ratio_5d": 2.82,
-      "ratio_10d": 2.82
+      "up_13_34d": 489,
+      "down_13_34d": 998,
+      "t2108": 38.8,
+      "total_stocks": 4116,
+      "ratio_5d": 2.79,
+      "ratio_10d": 2.79
     }
   ],
   "theme_breadth": [
     {
       "theme": "ENERGY",
-      "up_4pct": 46,
+      "up_4pct": 48,
       "down_4pct": 3,
-      "net": 43
+      "net": 45
     },
     {
       "theme": "SOFTWARE",
-      "up_4pct": 36,
+      "up_4pct": 39,
       "down_4pct": 3,
-      "net": 33
+      "net": 36
     },
     {
       "theme": "DEFENSE",
@@ -290,18 +290,24 @@
     },
     {
       "theme": "CYBER",
-      "up_4pct": 17,
+      "up_4pct": 20,
       "down_4pct": 0,
-      "net": 17
+      "net": 20
     },
     {
       "theme": "EV",
-      "up_4pct": 15,
+      "up_4pct": 14,
       "down_4pct": 0,
-      "net": 15
+      "net": 14
     },
     {
       "theme": "INDUSTRIAL",
+      "up_4pct": 17,
+      "down_4pct": 4,
+      "net": 13
+    },
+    {
+      "theme": "AI INFRASTRUCTURE",
       "up_4pct": 16,
       "down_4pct": 4,
       "net": 12
@@ -313,22 +319,28 @@
       "net": 11
     },
     {
-      "theme": "AI INFRASTRUCTURE",
-      "up_4pct": 14,
-      "down_4pct": 4,
-      "net": 10
+      "theme": "FINTECH",
+      "up_4pct": 13,
+      "down_4pct": 2,
+      "net": 11
     },
     {
-      "theme": "FINTECH",
-      "up_4pct": 12,
-      "down_4pct": 2,
+      "theme": "CONSUMER",
+      "up_4pct": 13,
+      "down_4pct": 3,
       "net": 10
     },
     {
       "theme": "SPACE",
-      "up_4pct": 9,
+      "up_4pct": 10,
       "down_4pct": 0,
-      "net": 9
+      "net": 10
+    },
+    {
+      "theme": "TRANSPORT & LOGISTICS",
+      "up_4pct": 10,
+      "down_4pct": 0,
+      "net": 10
     },
     {
       "theme": "TELECOM",
@@ -343,21 +355,9 @@
       "net": 8
     },
     {
-      "theme": "CONSUMER",
-      "up_4pct": 10,
-      "down_4pct": 2,
-      "net": 8
-    },
-    {
-      "theme": "TRANSPORT & LOGISTICS",
-      "up_4pct": 8,
-      "down_4pct": 0,
-      "net": 8
-    },
-    {
       "theme": "COMMODITIES",
-      "up_4pct": 8,
-      "down_4pct": 2,
+      "up_4pct": 9,
+      "down_4pct": 3,
       "net": 6
     },
     {
@@ -368,9 +368,15 @@
     },
     {
       "theme": "QUANTUM",
-      "up_4pct": 5,
+      "up_4pct": 6,
       "down_4pct": 0,
-      "net": 5
+      "net": 6
+    },
+    {
+      "theme": "CLOUD",
+      "up_4pct": 4,
+      "down_4pct": 0,
+      "net": 4
     },
     {
       "theme": "RESHORING",
@@ -379,19 +385,7 @@
       "net": 4
     },
     {
-      "theme": "CLOUD",
-      "up_4pct": 3,
-      "down_4pct": 0,
-      "net": 3
-    },
-    {
       "theme": "PHOTONICS",
-      "up_4pct": 2,
-      "down_4pct": 0,
-      "net": 2
-    },
-    {
-      "theme": "POWER GRID",
       "up_4pct": 2,
       "down_4pct": 0,
       "net": 2
@@ -401,6 +395,12 @@
       "up_4pct": 2,
       "down_4pct": 0,
       "net": 2
+    },
+    {
+      "theme": "POWER GRID",
+      "up_4pct": 1,
+      "down_4pct": 0,
+      "net": 1
     },
     {
       "theme": "ROBOTICS",
@@ -435,8 +435,8 @@
     {
       "theme": "HEALTHCARE",
       "up_4pct": 20,
-      "down_4pct": 40,
-      "net": -20
+      "down_4pct": 44,
+      "net": -24
     }
   ],
   "theme_breadth_history": {
