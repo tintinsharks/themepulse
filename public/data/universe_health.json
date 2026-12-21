@@ -1,15 +1,17 @@
 {
- "generated": "2026-12-21T00:39",
- "universe": 2935,
- "in_layer": 2428,
+ "generated": "2026-12-21T21:32",
+ "universe": 2932,
+ "in_layer": 2426,
  "layers": 161,
  "checks": [
   {
    "id": "dead_curated",
    "label": "Curated layer tickers missing from the universe",
-   "count": 0,
-   "items": [],
-   "status": "ok",
+   "count": 1,
+   "items": [
+    "Specialty Chemicals:TROX"
+   ],
+   "status": "warn",
    "note": "acquired / renamed / delisted, or a new listing not yet ingested"
   },
   {
@@ -54,8 +56,8 @@
     "MMED",
     "JCPB",
     "JMUB",
-    "FDXF",
     "FRVO",
+    "FDXF",
     "BSP",
     "MBGL",
     "DFAC",
@@ -85,7 +87,7 @@
   },
   {
    "id": "stale_prices",
-   "label": "Liquid names whose price history is behind 2026-12-18",
+   "label": "Liquid names whose price history is behind 2026-12-21",
    "count": 3,
    "items": [
     "IRDM",
