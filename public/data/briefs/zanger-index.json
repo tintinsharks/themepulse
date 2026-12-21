@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-21-1426.json",
+  "latest": "zanger-2026-12-21-1634.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-21-1634",
+      "file": "zanger-2026-12-21-1634.json",
+      "date": "2026-12-21",
+      "et": "2026-12-21 16:34 ET",
+      "phase": "close",
+      "label": "2026-12-21 16:34 ET · CLOSING BELL WRAP",
+      "subject": "🏁 EOD Best Setups: U, GTLB, STGW · 27 BO (14 NEW) · ⚠️ 8 DMG | SPY +0.6% QQQ +0.2% — 16:34 ET",
+      "breakoutCount": 27,
+      "moverCount": 28,
+      "decision": "CAUTION",
+      "score": 66
+    },
     {
       "id": "zanger-2026-12-21-1426",
       "file": "zanger-2026-12-21-1426.json",
@@ -193,19 +206,6 @@
       "subject": "🎯 Best Setups: NSIT, CHKP, GDYN · 93 BO · ⚠️ 8 DMG | SPY +1.3% QQQ +1.2% — 14:26 ET",
       "breakoutCount": 93,
       "moverCount": 97,
-      "decision": "CAUTION",
-      "score": 67
-    },
-    {
-      "id": "zanger-2026-12-18-1347",
-      "file": "zanger-2026-12-18-1347.json",
-      "date": "2026-12-18",
-      "et": "2026-12-18 13:47 ET",
-      "phase": "midday",
-      "label": "2026-12-18 13:47 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: NSIT, BJRI, CDW · 103 BO (3 NEW) · ⚠️ 8 DMG | SPY +1.3% QQQ +1.3% — 13:47 ET",
-      "breakoutCount": 103,
-      "moverCount": 112,
       "decision": "CAUTION",
       "score": 67
     }
