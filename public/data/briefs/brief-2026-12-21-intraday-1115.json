@@ -1,0 +1,491 @@
+{
+  "id": "brief-2026-12-21-intraday-1115",
+  "date": "2026-12-21",
+  "session": "intraday",
+  "label": "11:15 AM PT Intraday Brief",
+  "headline": "TML breadth holds 76% (9/11 sectors green) as RBRK, CDNA, GTLB & PD build and MTCH joins on 1.9x ZVR; Leader Damage 8 & NSIT 3.6x reversal keep Cockpit CAUTION (62/100)",
+  "regime": {
+    "status": "CAUTION",
+    "score": 62,
+    "exposure": "REDUCED (20-40% max)",
+    "environment": "Chop",
+    "leaderDamageCount": 8,
+    "ftdDate": "2026-12-17",
+    "ftdFailLevel": 686.75,
+    "oneilTape": "WARNING",
+    "powerHourRule": "Wait for 12:30 PM PT Power Hour: CR >= 75%, ZVR >= 1.3x"
+  },
+  "macroTape": {
+    "SPY": {
+      "price": 730.26,
+      "chgPct": 0.39,
+      "cr": 37,
+      "distDays": 6
+    },
+    "QQQ": {
+      "price": 675.86,
+      "chgPct": -0.13,
+      "cr": 34,
+      "distDays": 3
+    },
+    "IWM": {
+      "price": 267.19,
+      "chgPct": 0.14,
+      "cr": 57,
+      "distDays": 7
+    },
+    "VIX": {
+      "price": 17.07,
+      "chgPct": -1.84
+    },
+    "US10Y": {
+      "yieldPct": 5.01
+    },
+    "WTI": {
+      "price": 81.44,
+      "chgPct": 0.93
+    },
+    "DXY": {
+      "price": 29.68,
+      "chgPct": -0.34
+    },
+    "Gold": {
+      "price": 3635,
+      "chgPct": -1.17
+    },
+    "BTC": {
+      "price": 44769,
+      "chgPct": -3.53
+    },
+    "sectorsGreen": "9/11"
+  },
+  "breakouts": [
+    {
+      "ticker": "ASTS",
+      "types": [
+        "SB4%",
+        "9M"
+      ],
+      "price": null,
+      "chgPct": 16.4,
+      "zvr": 5.5,
+      "thrust": 9.4,
+      "cr": 26,
+      "rs": 6,
+      "layer": "Satellites + Connect",
+      "note": "AT&T/Verizon/T-Mobile JV deal; low-RS fade (CR 26%), skip"
+    },
+    {
+      "ticker": "HSAI",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 9.2,
+      "zvr": 2.1,
+      "thrust": 4.4,
+      "cr": 56,
+      "rs": 80,
+      "layer": "Machine Vision + LiDAR",
+      "note": "40.5% off 52wH; mid-range CR 56%"
+    },
+    {
+      "ticker": "U",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 54.78,
+      "chgPct": 9.69,
+      "zvr": 2.2,
+      "thrust": 3.6,
+      "cr": 90,
+      "rs": 92,
+      "layer": "Gaming",
+      "note": "A 76; hit $55.34 high, AI ad-growth momentum"
+    },
+    {
+      "ticker": "RBLX",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 78.03,
+      "chgPct": 8.6,
+      "zvr": 2,
+      "thrust": 3.1,
+      "cr": 77,
+      "rs": 95,
+      "layer": "Gaming",
+      "note": "A 68; digesting off $79.62 high on 130M DAU & PT hikes"
+    },
+    {
+      "ticker": "VST",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 6,
+      "zvr": 1.7,
+      "thrust": 2.5,
+      "cr": 67,
+      "rs": 63,
+      "layer": "Power Generation (IPPs)",
+      "note": "Amazon & X-energy nuclear deal; EPS 92, RS 63"
+    },
+    {
+      "ticker": "MTCH",
+      "types": [
+        "ORH"
+      ],
+      "price": null,
+      "chgPct": 3.2,
+      "zvr": 1.9,
+      "thrust": 2,
+      "cr": 76,
+      "rs": 85,
+      "layer": "Social Media",
+      "note": "Fresh A 68 institutional mover on 1.9x ZVR"
+    },
+    {
+      "ticker": "TPC",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 103.34,
+      "chgPct": 3.86,
+      "zvr": 2.1,
+      "thrust": 1.9,
+      "cr": 78,
+      "rs": 89,
+      "layer": "E&C / Heavy Civil",
+      "note": "5/5 A+ 88; holding near fresh $104.31 52wH"
+    },
+    {
+      "ticker": "GM",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 5.4,
+      "zvr": 1.1,
+      "thrust": 1.8,
+      "cr": 98,
+      "rs": 76,
+      "layer": "EV Makers",
+      "note": "B 57; strong CR 98%, watch ZVR >= 1.3x"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "FLG",
+      "ticker": "GEN",
+      "price": 31.86,
+      "chgPct": 0.88,
+      "zvr": 0.78,
+      "cr": 45,
+      "rs": 84,
+      "alerts": [
+        "GAP FADE +1"
+      ],
+      "note": "Improved from 20% CR; still below 75% Power Hour bar"
+    },
+    {
+      "list": "FLG",
+      "ticker": "FLYW",
+      "price": 22,
+      "chgPct": 0.79,
+      "zvr": 0.66,
+      "cr": 37,
+      "rs": 90,
+      "alerts": [
+        "CR 37%"
+      ],
+      "note": "Light volume; wait for Power Hour confirmation"
+    },
+    {
+      "list": "FLG",
+      "ticker": "SG",
+      "price": 12.39,
+      "chgPct": 0.36,
+      "zvr": 1.1,
+      "cr": 9,
+      "rs": 94,
+      "alerts": [
+        "GAP FADE +2"
+      ],
+      "note": "Full fade from +6.65% morning spike; avoid"
+    },
+    {
+      "list": "FLG",
+      "ticker": "OKTA",
+      "price": 219.97,
+      "chgPct": -0.03,
+      "zvr": 0.92,
+      "cr": 37,
+      "rs": 97,
+      "alerts": [
+        "LATE 4B+",
+        "GAP FADE +1"
+      ],
+      "note": "Stalling; hold off"
+    },
+    {
+      "list": "FLG",
+      "ticker": "AMPL",
+      "price": 18.89,
+      "chgPct": -0.1,
+      "zvr": 0.67,
+      "cr": 45,
+      "rs": 97,
+      "alerts": [
+        "2Q DECEL",
+        "LATE 4B+",
+        "GAP FADE +2"
+      ],
+      "note": "Skip"
+    },
+    {
+      "list": "FLG",
+      "ticker": "BOX",
+      "price": 45.12,
+      "chgPct": -0.18,
+      "zvr": 0.99,
+      "cr": 13,
+      "rs": 94,
+      "alerts": [
+        "GAP FADE +1"
+      ],
+      "note": "Weak CR 13%; no entry"
+    },
+    {
+      "list": "FLG",
+      "ticker": "APPN",
+      "price": 54.11,
+      "chgPct": -1.05,
+      "zvr": 0.84,
+      "cr": 9,
+      "rs": 96,
+      "alerts": [
+        "CR 9%"
+      ],
+      "note": "Closing on lows; stay sidelined"
+    },
+    {
+      "list": "FLG",
+      "ticker": "PRCH",
+      "price": 23.38,
+      "chgPct": -1.97,
+      "zvr": 0.53,
+      "cr": 3,
+      "rs": 97,
+      "alerts": [
+        "CR 3% +1",
+        "LATE 4B+"
+      ],
+      "note": "Distribution pressure; stay sidelined"
+    },
+    {
+      "list": "FLG",
+      "ticker": "GME",
+      "price": 20.55,
+      "chgPct": -3.6,
+      "zvr": 0.55,
+      "cr": 11,
+      "rs": 17,
+      "alerts": [
+        "ER",
+        "BELOW 10W VOL",
+        "RS 17 <70",
+        "DOWN >=3%"
+      ],
+      "note": "Broken technicals; avoid/exit"
+    }
+  ],
+  "layerUpdates": {
+    "summary": "Stage 4 Bear Regime (Stage 2 23% vs Stage 4 62%, NH/NL 37%, Adv/Dec 53%) with 9/11 sectors green; Cyber & Tankers hold #1 RS while Oil Field Equipment and Memory + Storage rush in.",
+    "rows": [
+      {
+        "layer": "Platform + Endpoint",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 100,
+        "delta1w": 0,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "S",
+          "LAES",
+          "PANW"
+        ],
+        "note": "Holding #1 leadership"
+      },
+      {
+        "layer": "Cloud + Network Sec",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": 0,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "RDWR",
+          "ZS",
+          "NET"
+        ],
+        "note": "NET pressing $394.08 52wH"
+      },
+      {
+        "layer": "Threat Operations",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 98,
+        "delta1w": -1,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "RPD",
+          "TENB",
+          "OSPN"
+        ],
+        "note": "Top-tier RS despite TENB pullback"
+      },
+      {
+        "layer": "Tankers",
+        "theme": "Energy / Shipping",
+        "status": "Leading",
+        "rank": 97,
+        "delta1w": -1,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "TRMD",
+          "FRO",
+          "INSW"
+        ],
+        "note": "Holding top-5 RS leadership"
+      },
+      {
+        "layer": "Oil Field Equipment",
+        "theme": "Energy",
+        "status": "Emerging",
+        "rank": 84,
+        "delta1w": 50,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "FET",
+          "BORR",
+          "SEI"
+        ],
+        "note": "Rushing in sharply (34->84) with WTI +0.93%"
+      },
+      {
+        "layer": "Memory + Storage",
+        "theme": "Semiconductors",
+        "status": "Emerging",
+        "rank": 93,
+        "delta1w": 39,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "MU",
+          "P",
+          "SNDK"
+        ],
+        "note": "Rushing in (54->93) despite Semis theme -2.27%"
+      },
+      {
+        "layer": "Packaging",
+        "theme": "Industrials",
+        "status": "Breaking Down",
+        "rank": 26,
+        "delta1w": -36,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [],
+        "note": "Steepest money outflow (62->26)"
+      },
+      {
+        "layer": "Homebuilders",
+        "theme": "Consumer / Housing",
+        "status": "Breaking Down",
+        "rank": 9,
+        "delta1w": -27,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [],
+        "note": "Money leaving (36->9) with 10Y at 5.01%"
+      }
+    ]
+  },
+  "intradayMovers": {
+    "building": [
+      "RBRK",
+      "CDNA",
+      "GTLB",
+      "PD",
+      "BB",
+      "NET",
+      "PGNY"
+    ],
+    "holdingTight": [
+      "U",
+      "SAIL",
+      "TPC",
+      "RELY",
+      "FTNT",
+      "RBLX"
+    ],
+    "freshThisHour": [
+      "MTCH",
+      "VST"
+    ],
+    "fadedOrDamage": [
+      "MGNI",
+      "INSW",
+      "SG",
+      "NSIT",
+      "MBX",
+      "NAVN",
+      "PVLA",
+      "LAES",
+      "SEZL",
+      "ETON",
+      "RGR",
+      "CHTR",
+      "QLYS"
+    ]
+  },
+  "leadingPulse": {
+    "tmlGreen": "39/51 (76%)",
+    "nonHealthGreen": "25/32 (78%)",
+    "highBetaTmlGreen": "6/13 (46%)",
+    "dualLeaders": [
+      "BB",
+      "CDNA",
+      "RELY",
+      "UNFI",
+      "GEN",
+      "MGNI"
+    ],
+    "damageAlerts": [
+      "MBX",
+      "NAVN",
+      "PVLA",
+      "LAES",
+      "SEZL",
+      "ETON",
+      "RGR",
+      "CHTR",
+      "NSIT",
+      "GME",
+      "SG"
+    ],
+    "tradingViewWatchlist": "U,RBLX,RBRK,TPC,CDNA,RELY,BB,GTLB,PD,SAIL,NET,FTNT,MTCH,PGNY,UNFI"
+  }
+}
