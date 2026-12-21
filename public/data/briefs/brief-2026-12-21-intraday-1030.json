@@ -1,0 +1,368 @@
+{
+  "id": "brief-2026-12-21-intraday-1030",
+  "date": "2026-12-21",
+  "session": "intraday",
+  "label": "10:30 AM PT Intraday Brief",
+  "headline": "Breadth stabilizes (9/11 sectors green, TML 76%) as U, RBLX, TPC, BB, RELY, SAIL & NET build; GTLB emerges as #1 Go-To Leader while Leader Damage 8 keeps Cockpit NO (56/100)",
+  "regime": {
+    "tapeStatus": "CAUTION",
+    "tapeScore": 62,
+    "tapeExposure": "REDUCED",
+    "cockpitStatus": "NO",
+    "cockpitScore": 56,
+    "cockpitExposure": "MINIMAL",
+    "environment": "Chop",
+    "leaderDamageCount": 8,
+    "ftdDate": "2026-12-17",
+    "ftdFailLevel": 686.75,
+    "oneilTape": "WARNING",
+    "powerHourRule": "Wait for 12:30 PM PT Power Hour: CR >= 75%, ZVR >= 1.3x"
+  },
+  "macroTape": {
+    "SPY": {
+      "price": 730.51,
+      "chgPct": 0.43,
+      "cr": 41,
+      "distDays": 6
+    },
+    "QQQ": {
+      "price": 675.92,
+      "chgPct": -0.12,
+      "cr": 37,
+      "distDays": 3
+    },
+    "IWM": {
+      "price": 267.17,
+      "chgPct": 0.13,
+      "cr": 52,
+      "distDays": 7
+    },
+    "VIX": {
+      "price": 17.35,
+      "chgPct": -0.23
+    },
+    "US10Y": {
+      "yieldPct": 5.02
+    },
+    "WTI": {
+      "price": 81.36,
+      "chgPct": 0.83
+    },
+    "DXY": {
+      "price": 29.68,
+      "chgPct": -0.31
+    },
+    "Gold": {
+      "price": 3632,
+      "chgPct": -1.24
+    },
+    "BTC": {
+      "price": 44802,
+      "chgPct": -3.45
+    },
+    "sectorsGreen": "9/11"
+  },
+  "breakouts": [
+    {
+      "ticker": "U",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 54.83,
+      "chgPct": 9.77,
+      "zvr": 2.2,
+      "thrust": 3.7,
+      "cr": 96,
+      "rs": 92,
+      "eps": 17,
+      "layer": "Internet / Gaming",
+      "note": "Hit $55.14 high; IBD #3 A+ 71"
+    },
+    {
+      "ticker": "RBLX",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 79.04,
+      "chgPct": 10.01,
+      "zvr": 2.1,
+      "thrust": 3.7,
+      "cr": 92,
+      "rs": 95,
+      "eps": 6,
+      "layer": "Internet / Gaming",
+      "note": "Hit $79.62 high on 130M DAU & PT hikes"
+    },
+    {
+      "ticker": "TPC",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 103.68,
+      "chgPct": 4.2,
+      "zvr": 2.1,
+      "thrust": 2.2,
+      "cr": 87,
+      "rs": 89,
+      "eps": 71,
+      "layer": "Infrastructure",
+      "note": "Fresh $104.31 52wH; A 84"
+    },
+    {
+      "ticker": "RBRK",
+      "types": [
+        "+4% BO",
+        "DNA 85 A+"
+      ],
+      "price": 137.88,
+      "chgPct": 5.05,
+      "zvr": 2.1,
+      "thrust": 1.5,
+      "cr": 83,
+      "rs": 96,
+      "eps": 6,
+      "layer": "Cloud + Network Sec",
+      "note": "Holding breakout gains; A+ 80"
+    },
+    {
+      "ticker": "PD",
+      "types": [
+        "IBD #2 Go-To"
+      ],
+      "price": 16.75,
+      "chgPct": 2.7,
+      "zvr": 1.3,
+      "thrust": 0.7,
+      "cr": 84,
+      "rs": 93,
+      "eps": 40,
+      "layer": "DevOps + Observability",
+      "note": "A+ 74 volume-confirmed push"
+    },
+    {
+      "ticker": "GTLB",
+      "types": [
+        "IBD #1 Go-To",
+        "VCP"
+      ],
+      "price": 53.49,
+      "chgPct": 4,
+      "zvr": 1,
+      "thrust": 0.6,
+      "cr": 96,
+      "rs": 94,
+      "eps": 6,
+      "layer": "DevOps + Observability",
+      "note": "Fresh #1 Go-To A+ 77; watch ZVR >= 1.3x"
+    },
+    {
+      "ticker": "EAT",
+      "types": [
+        "Intraday Mover"
+      ],
+      "price": null,
+      "chgPct": 2.6,
+      "zvr": 1.1,
+      "thrust": 0.6,
+      "cr": 55,
+      "rs": 88,
+      "eps": 73,
+      "layer": "Consumer / Dining",
+      "note": "Mid-range CR 55%"
+    },
+    {
+      "ticker": "UNFI",
+      "types": [
+        "IBD #5 Go-To",
+        "Dual 89/81",
+        "ER"
+      ],
+      "price": 55.51,
+      "chgPct": 1.3,
+      "zvr": 1.4,
+      "thrust": null,
+      "cr": 79,
+      "rs": 89,
+      "eps": 81,
+      "layer": "Consumer Staples",
+      "note": "A+ 64 Dual leader; note ER flag"
+    },
+    {
+      "ticker": "CHKP",
+      "types": [
+        "IBD #4 Go-To"
+      ],
+      "price": 178.4,
+      "chgPct": 1.2,
+      "zvr": 1,
+      "thrust": null,
+      "cr": 75,
+      "rs": null,
+      "eps": null,
+      "layer": "Cloud + Network Sec",
+      "note": "A+ 65 tight action awaiting volume"
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "ticker": "FLYW",
+      "chgPct": 0.91,
+      "zvr": 0.63,
+      "cr": 43,
+      "alert": "CR 43%, light vol",
+      "action": "Wait for Power Hour confirmation"
+    },
+    {
+      "ticker": "SG",
+      "price": 12.45,
+      "chgPct": 0.85,
+      "zvr": 1.16,
+      "cr": 14,
+      "alert": "GAP FADE +2",
+      "action": "Avoid chasing; faded from +6.65%"
+    },
+    {
+      "ticker": "OKTA",
+      "chgPct": 0.16,
+      "zvr": 0.98,
+      "cr": 41,
+      "alert": "LATE 4B+, GAP FADE +1",
+      "action": "Hold off"
+    },
+    {
+      "ticker": "GEN",
+      "chgPct": 0.14,
+      "cr": 20,
+      "alert": "GAP FADE +1",
+      "action": "No entry"
+    },
+    {
+      "ticker": "AMPL",
+      "chgPct": -0.19,
+      "cr": 41,
+      "alert": "2Q DECEL, LATE 4B+, GAP FADE +2",
+      "action": "Skip"
+    },
+    {
+      "ticker": "BOX",
+      "chgPct": -0.44,
+      "cr": 3,
+      "alert": "GAP FADE +1",
+      "action": "No entry"
+    },
+    {
+      "ticker": "APPN",
+      "chgPct": -1.01,
+      "cr": 12,
+      "alert": "Weak CR",
+      "action": "Stay sidelined"
+    },
+    {
+      "ticker": "PRCH",
+      "chgPct": -1.69,
+      "cr": 10,
+      "alert": "LATE 4B+",
+      "action": "Stay sidelined"
+    },
+    {
+      "ticker": "GME",
+      "chgPct": -3.24,
+      "cr": 19,
+      "alert": "ER, BELOW 10W VOL, RS 18",
+      "action": "Avoid / broken"
+    }
+  ],
+  "layerUpdates": {
+    "breadthSummary": "Stage 4 Bear Regime (Stage 2 23% vs Stage 4 62%, NH/NL 40%, Adv/Dec 53%); sectors rebounded to 9/11 green.",
+    "rushingIn": [
+      "Oil Field Equipment (34->84)",
+      "Memory + Storage (54->94)",
+      "Analog (28->71)",
+      "Compute Hardware (66->95)",
+      "Networking (33->65)"
+    ],
+    "leading": [
+      "Platform + Endpoint (RS 100)",
+      "Cloud + Network Sec (RS 99)",
+      "Threat Ops (RS 99)",
+      "Tankers (RS 98)",
+      "Autonomous + AI Defense (RS 98)",
+      "DevOps (RS 94)",
+      "CDN + Edge Cloud (RS 93)"
+    ],
+    "leaving": [
+      "Home + Furnishings (49->18)",
+      "Construction Materials (46->15)",
+      "Packaging (62->24)",
+      "Homebuilders (36->9)",
+      "Rare Earths (RS 0)",
+      "Crypto/SMR/Uranium (RS 1-4)"
+    ]
+  },
+  "intradayMovers": {
+    "building": [
+      "U",
+      "RBLX",
+      "TPC",
+      "BB",
+      "RELY",
+      "SAIL",
+      "NET",
+      "FTNT"
+    ],
+    "holdingTight": [
+      "RBRK",
+      "CDNA",
+      "MGNI",
+      "PGNY",
+      "TATT",
+      "INSW"
+    ],
+    "freshThisHour": [
+      "GTLB",
+      "PD",
+      "UNFI",
+      "CHKP",
+      "EAT"
+    ],
+    "fadedOrDamage": [
+      "SG",
+      "MBX",
+      "NAVN",
+      "PVLA",
+      "ETON",
+      "SEZL",
+      "TENB",
+      "QLYS"
+    ]
+  },
+  "leadingPulse": {
+    "tmlGreen": "39/51 (76%)",
+    "nonHealthGreen": "24/31 (77%)",
+    "highBetaTmlGreen": "6/13 (46%)",
+    "dualLeaders": [
+      "BB",
+      "RELY",
+      "CDNA",
+      "MGNI",
+      "TATT",
+      "UNFI"
+    ],
+    "damageAlerts": [
+      "MBX",
+      "PVLA",
+      "NAVN",
+      "ETON",
+      "SEZL",
+      "GME",
+      "QLYS",
+      "TENB",
+      "SG"
+    ],
+    "tradingViewWatchlist": "U,RBLX,TPC,RBRK,RELY,BB,GTLB,SAIL,NET,FTNT,CDNA,MGNI,PGNY,PD,INSW"
+  }
+}
