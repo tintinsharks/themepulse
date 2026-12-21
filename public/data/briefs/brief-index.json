@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-21-intraday-1030.json",
+  "latest": "brief-2026-12-21-intraday-1115.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-21-intraday-1115",
+      "date": "2026-12-21",
+      "session": "intraday",
+      "label": "11:15 AM PT Intraday Brief",
+      "file": "brief-2026-12-21-intraday-1115.json",
+      "regime": "Market Update"
+    },
     {
       "id": "brief-2026-12-21-intraday-1030",
       "date": "2026-12-21",
@@ -712,14 +720,6 @@
       "label": "Intraday Brief — Thu, Dec 3, 2026 (12:08 PM PT / 3:08 PM ET — Power Hour Entry)",
       "file": "brief-2026-12-03-intraday-1208.json",
       "regime": "Confirmed Uptrend — Power-Hour Entry Above 200d SMAs With AI Memory/Networking & Quantum Leaders Re-Accelerating (75%–85% Target Equity Exposure: 24 Leading vs. 8 Breaking Down Layers)"
-    },
-    {
-      "id": "brief-2026-12-03-intraday-1118",
-      "date": "2026-12-03",
-      "session": "intraday",
-      "label": "Intraday Brief — Thu, Dec 3, 2026 (11:18 AM PT / 2:18 PM ET)",
-      "file": "brief-2026-12-03-intraday-1118.json",
-      "regime": "Confirmed Uptrend — Mid-Afternoon Index Digestion Above 200d SMAs Testing Relative Strength (75%–85% Target Equity Exposure: 24 Leading vs. 8 Breaking Down Layers)"
     }
   ]
 }
