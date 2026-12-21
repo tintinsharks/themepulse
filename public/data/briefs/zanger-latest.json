@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-21-1651",
-  "generatedAt": "2026-12-21T21:51:13.360Z",
+  "id": "zanger-2026-12-21-1700",
+  "generatedAt": "2026-12-21T22:01:06.966Z",
   "stamp": {
     "date": "2026-12-21",
-    "hhmm": "1651",
-    "pretty": "2026-12-21 16:51 ET",
-    "hours": 16,
-    "minutes": 51,
+    "hhmm": "1700",
+    "pretty": "2026-12-21 17:00 ET",
+    "hours": 17,
+    "minutes": 0,
     "day": 1
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#a78bfa"
   },
   "pipelineDate": "2026-12-21",
-  "subject": "🏁 EOD Best Setups: U, GTLB, STGW · 27 BO · ⚠️ 8 DMG | SPY +0.6% QQQ +0.2% — 16:51 ET",
+  "subject": "🏁 EOD Best Setups: U, GTLB, STGW · 27 BO · ⚠️ 8 DMG | SPY +0.6% QQQ +0.2% — 17:00 ET",
   "breakoutCount": 27,
   "moverCount": 28,
   "market": {
@@ -67,45 +67,45 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 731.71,
-        "change": 0.23,
-        "changePct": 0.03
+        "price": 731.5547,
+        "change": 0.07,
+        "changePct": 0.01
       },
       {
         "name": "Nasdaq 100",
-        "price": 677.72,
-        "change": -0.27,
-        "changePct": -0.04
+        "price": 677.55,
+        "change": -0.44,
+        "changePct": -0.06
       },
       {
         "name": "Russell 2000",
-        "price": 267.85,
-        "change": 0.25,
-        "changePct": 0.09
+        "price": 267.6619,
+        "change": 0.06,
+        "changePct": 0.02
       },
       {
         "name": "Dow",
-        "price": 497.5716,
-        "change": 0.27,
+        "price": 497.5342,
+        "change": 0.23,
         "changePct": 0.05
       },
       {
         "name": "Crude Oil",
-        "price": 81.83,
-        "change": 1.14,
-        "changePct": 1.41281
+        "price": 81.79,
+        "change": 1.1,
+        "changePct": 1.36324
       },
       {
         "name": "Gold",
-        "price": 3633.5,
-        "change": -44.4,
-        "changePct": -1.20721
+        "price": 3635,
+        "change": -42.9,
+        "changePct": -1.16643
       },
       {
         "name": "BTC/USD",
-        "price": 44853.43,
-        "change": -1552.11,
-        "changePct": -3.34467
+        "price": 44896.64,
+        "change": -1508.9,
+        "changePct": -3.25155
       }
     ],
     "vix": {
@@ -134,7 +134,7 @@
         {
           "ticker": "XLI",
           "name": "Industrials",
-          "change": 0.8251
+          "change": 0.79487
         }
       ],
       "laggards": [
@@ -520,7 +520,7 @@
         "tier": "lead",
         "price": 69.86,
         "chg": -11.47998,
-        "volume": 2062934,
+        "volume": 2068351,
         "is9M": false,
         "dollarMove": -9.06,
         "fromOpen": -11.09697123950114,
@@ -548,7 +548,7 @@
         "inCoreBase": true,
         "reclaim50": false,
         "below50": false,
-        "score": 30,
+        "score": 30.1,
         "alphaPts": -4,
         "guiraoResistance": 85.84,
         "pivotGapPct": -18.62,
@@ -580,11 +580,11 @@
         "tier": null,
         "price": 2.95,
         "chg": -9.5092,
-        "volume": 43969112,
+        "volume": 44332126,
         "is9M": true,
         "dollarMove": -0.31,
         "fromOpen": -12.462908011869434,
-        "zvr": 0.69,
+        "zvr": 0.7,
         "cr": 2,
         "rs": 97,
         "eps": 6,
@@ -608,7 +608,7 @@
         "inCoreBase": true,
         "reclaim50": false,
         "below50": false,
-        "score": 48.1,
+        "score": 48.2,
         "alphaPts": 2,
         "guiraoResistance": 4.65,
         "pivotGapPct": -36.56,
@@ -640,7 +640,7 @@
         "tier": "lead",
         "price": 31.79,
         "chg": -6.60987,
-        "volume": 9615281,
+        "volume": 9618558,
         "is9M": true,
         "dollarMove": -2.25,
         "fromOpen": -4.877318970676248,
@@ -700,7 +700,7 @@
         "tier": "lead",
         "price": 150.15,
         "chg": -6.41945,
-        "volume": 616719,
+        "volume": 617834,
         "is9M": false,
         "dollarMove": -10.3,
         "fromOpen": -8.153902618057241,
@@ -765,7 +765,7 @@
         "tier": "lead",
         "price": 171.95,
         "chg": -5.77566,
-        "volume": 268683,
+        "volume": 268688,
         "is9M": false,
         "dollarMove": -10.54,
         "fromOpen": -6.038251366120228,
@@ -830,11 +830,11 @@
         "tier": null,
         "price": 174.92,
         "chg": -4.88826,
-        "volume": 3132575,
+        "volume": 3218928,
         "is9M": false,
         "dollarMove": -8.99,
         "fromOpen": -5.711128480176808,
-        "zvr": 0.9,
+        "zvr": 0.93,
         "cr": 1,
         "rs": 90,
         "eps": 49,
@@ -858,7 +858,7 @@
         "inCoreBase": true,
         "reclaim50": false,
         "below50": false,
-        "score": 35.4,
+        "score": 35.6,
         "alphaPts": 0,
         "guiraoResistance": 186.62,
         "pivotGapPct": -6.27,
@@ -895,7 +895,7 @@
         "tier": "lead",
         "price": 70.53,
         "chg": -4.71494,
-        "volume": 640920,
+        "volume": 641648,
         "is9M": false,
         "dollarMove": -3.49,
         "fromOpen": -5.137861466038995,
@@ -960,7 +960,7 @@
         "tier": "lead",
         "price": 66.6,
         "chg": -4.28284,
-        "volume": 2445850,
+        "volume": 2447324,
         "is9M": false,
         "dollarMove": -2.98,
         "fromOpen": -4.22778257118207,
@@ -1612,7 +1612,7 @@
         "chg": 0.61171,
         "fromOpen": -0.400222732651212,
         "thrust": 0.1,
-        "zvr": 0.65,
+        "zvr": 0.66,
         "cr": 63,
         "rs": 96,
         "eps": 12,
@@ -1663,7 +1663,7 @@
         "chg": 4.1541,
         "fromOpen": 3.9451688398528972,
         "thrust": 0.7,
-        "zvr": 0.76,
+        "zvr": 0.77,
         "cr": 99,
         "rs": 84,
         "eps": 38,
@@ -1924,7 +1924,7 @@
         "chg": 0.15633,
         "fromOpen": -1.4914881933003943,
         "thrust": 0,
-        "zvr": 0.63,
+        "zvr": 0.64,
         "cr": 41,
         "rs": 96,
         "eps": 88,
@@ -2049,7 +2049,7 @@
             "grade": "C",
             "aPlusScore": 23,
             "chg": -3.81471,
-            "zvr": 1.03,
+            "zvr": 1.04,
             "rs": 96,
             "isBreakout": false
           }
@@ -2168,7 +2168,7 @@
         "aPlusACount": 3,
         "pctGreen": 80,
         "avgChg": 1.05,
-        "avgZvr": 0.94,
+        "avgZvr": 0.96,
         "avgRs": 89,
         "avgScore": 47,
         "breakoutCount": 0,
@@ -2401,7 +2401,7 @@
             "grade": "B",
             "aPlusScore": 63,
             "chg": 0.61171,
-            "zvr": 0.65,
+            "zvr": 0.66,
             "rs": 96,
             "isBreakout": false
           },
@@ -2437,7 +2437,7 @@
             "grade": "B",
             "aPlusScore": 57,
             "chg": 0.15633,
-            "zvr": 0.63,
+            "zvr": 0.64,
             "rs": 96,
             "isBreakout": false
           }
@@ -2451,7 +2451,7 @@
         "aPlusACount": 0,
         "pctGreen": 100,
         "avgChg": 2.45,
-        "avgZvr": 0.75,
+        "avgZvr": 0.77,
         "avgRs": 76,
         "avgScore": 47,
         "breakoutCount": 0,
@@ -2495,7 +2495,7 @@
             "grade": "B",
             "aPlusScore": 62,
             "chg": 4.1541,
-            "zvr": 0.76,
+            "zvr": 0.77,
             "rs": 84,
             "isBreakout": false
           },
@@ -2504,7 +2504,7 @@
             "grade": "C",
             "aPlusScore": 31,
             "chg": 0.75045,
-            "zvr": 0.74,
+            "zvr": 0.76,
             "rs": 67,
             "isBreakout": false
           }
@@ -3075,7 +3075,7 @@
           "price": 123.55,
           "chg": 3.07859,
           "fromOpen": 1.3286311818256236,
-          "zvr": 1.15,
+          "zvr": 1.16,
           "cr": 88,
           "rs": 94,
           "eps": 12,
@@ -3311,7 +3311,7 @@
           "price": 22.67,
           "chg": -0.83115,
           "fromOpen": -1.2200435729847414,
-          "zvr": 0.61,
+          "zvr": 0.76,
           "cr": 44,
           "rs": 97,
           "eps": 96,
@@ -3345,7 +3345,7 @@
           "price": 286.19,
           "chg": 0.61171,
           "fromOpen": -0.400222732651212,
-          "zvr": 0.65,
+          "zvr": 0.66,
           "cr": 63,
           "rs": 96,
           "eps": 12,
@@ -3378,7 +3378,7 @@
           "price": 224.23,
           "chg": 0.15633,
           "fromOpen": -1.4914881933003943,
-          "zvr": 0.63,
+          "zvr": 0.64,
           "cr": 41,
           "rs": 96,
           "eps": 88,
@@ -3928,7 +3928,7 @@
         "chg": 0.61171,
         "fromOpen": -0.400222732651212,
         "thrust": 0.1,
-        "zvr": 0.65,
+        "zvr": 0.66,
         "cr": 63,
         "rs": 96,
         "eps": 12,
@@ -3999,7 +3999,7 @@
         "chg": 0.15633,
         "fromOpen": -1.4914881933003943,
         "thrust": 0,
-        "zvr": 0.63,
+        "zvr": 0.64,
         "cr": 41,
         "rs": 96,
         "eps": 88,
@@ -4114,188 +4114,18 @@
         "url": "https://www.businesswire.com/news/home/20261208316772/en/"
       }
     ],
-    "TGLS": [
+    "PD": [
       {
-        "title": "Tecnoglass Announces Fourth Quarter 2026 Dividend",
+        "title": "PagerDuty to Host Product Session",
         "source": "",
-        "date": "Dec-10-26 07:00AM",
-        "url": "/news/432161/tecnoglass-announces-fourth-quarter-2026-dividend"
-      }
-    ],
-    "RBLX": [
-      {
-        "title": "What's Behind the Holiday Boost for Roblox Stock",
-        "source": "",
-        "date": "Today 04:21PM",
-        "url": "https://www.barrons.com/articles/roblox-stock-price-ratings-videogames-55246f84?mod=bar_FV"
+        "date": "Dec-18-26 08:00AM",
+        "url": "/news/435178/pagerduty-to-host-product-session"
       },
       {
-        "title": "RBLX Stock Jumps: Oppenheimer Lifts Target On Strongest Holiday Engagement Since 2019",
+        "title": "PagerDuty Survey: IT Decision Makers Identify Rushed Patches, Aging Systems and AI As Spark for 2026 Technology Outages Firestorm",
         "source": "",
-        "date": "02:43PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/rblx-stock-jumps-oppenheimer-lifts-194311029.html"
-      },
-      {
-        "title": "Rare Earths Americas' Homer-A Grew 193% Since September: NYSE Content Update",
-        "source": "",
-        "date": "Dec-16-26 08:55AM",
-        "url": "/news/434238/rare-earths-americas-homer-a-grew-193-since-september-nyse-content-update"
-      }
-    ],
-    "BJRI": [
-      {
-        "title": "BJ's Restaurants Opens in Plainfield, Illinois",
-        "source": "",
-        "date": "Dec-15-26 04:30PM",
-        "url": "/news/433925/bjs-restaurants-opens-in-plainfield-illinois"
-      },
-      {
-        "title": "Jack in the Box appoints BJs vet as CFO",
-        "source": "",
-        "date": "Dec-11-26 10:02AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/jack-box-appoints-bj-vet-150200161.html"
-      },
-      {
-        "title": "Jack in the Box Names Tom Houdek CFO",
-        "source": "",
-        "date": "08:06AM",
-        "url": "https://finance.yahoo.com/small-business/articles/jack-box-names-tom-houdek-130611974.html"
-      }
-    ],
-    "TPC": [
-      {
-        "title": "Tutor Perini, IBD's Stock Of The Day, Rebounds From Slump And Nears Breakout",
-        "source": "",
-        "date": "Dec-15-26 12:44PM",
-        "url": "https://www.investors.com/research/ibd-stock-of-the-day/tutor-perini-stock-of-the-day-ibd-ai-sp-500-buy-point?mod=IBD_FV"
-      }
-    ],
-    "STGW": [
-      {
-        "title": "Stagwell Establishes AI-Agent Advertising as a Core Media Channel With New Mobian Integration",
-        "source": "",
-        "date": "Today 10:30AM",
-        "url": "/news/435688/stagwell-establishes-ai-agent-advertising-as-a-core-media-channel-with-new-mobian-integration"
-      },
-      {
-        "title": "Stagwell Media Names Michael Pecci EVP, Client Experience",
-        "source": "",
-        "date": "08:00AM",
-        "url": "/news/435516/stagwell-media-names-michael-pecci-evp-client-experience"
-      },
-      {
-        "title": "What New Balance, Old Navy and The North Face Got Right in 2026",
-        "source": "",
-        "date": "Dec-18-26 01:30PM",
-        "url": "https://finance.yahoo.com/media-advertising/articles/balance-old-navy-north-face-183000477.html"
-      }
-    ],
-    "CHKP": [
-      {
-        "title": "As AI creates a cybersecurity nightmare for companies, these stocks could make a fortune: BofA",
-        "source": "",
-        "date": "Today 02:20PM",
-        "url": "https://finance.yahoo.com/markets/stocks/article/as-ai-creates-a-cybersecurity-nightmare-for-companies-these-stocks-could-make-a-fortune-bofa-192003447.html"
-      },
-      {
-        "title": "Why Microsoft CEO's 'Permanent Tax' Alarm Is Great News for Cybersecurity Stocks",
-        "source": "",
-        "date": "09:56AM",
-        "url": "https://www.barrons.com/articles/microsoft-ai-cybersecurity-stocks-nadella-e7cefc61?mod=bar_FV"
-      },
-      {
-        "title": "Why cybersecurity stocks are a 'contra-AI trade' built to win in almost any scenario, according to BofA",
-        "source": "",
-        "date": "Dec-18-26 05:01PM",
-        "url": "https://www.marketwatch.com/story/why-cybersecurity-stocks-are-a-contra-ai-trade-built-to-win-in-almost-any-scenario-according-to-bofa-3e4ebaee?mod=mw_FV"
-      }
-    ],
-    "ZS": [
-      {
-        "title": "Stock Market Today: Dow, S&P and Nasdaq set to advance for a fourth day; cybersecurity stocks climb as OpenAI AI agents go rogue; Anthropic joins key index: live updates",
-        "source": "",
-        "date": "Today 03:49AM",
-        "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-cybersecurity-stocks-openai-ai-agents-rogue?mod=mw_FV"
-      },
-      {
-        "title": "Stocks look set to extend gains amid more compelling valuations",
-        "source": "",
-        "date": "03:48AM",
-        "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-cybersecurity-stocks-openai-ai-agents-rogue/card/stocks-look-set-to-extend-gains-amid-more-compelling-valuations-EHVspArtdoEr93OZdU53?mod=mw_FV"
-      },
-      {
-        "title": "US Stock Indices End Week Higher Amid Rebound In AI Trade ANT, BB, MSFT, NKE In Focus",
-        "source": "",
-        "date": "Dec-18-26 08:02PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-indices-end-week-010235220.html"
-      }
-    ],
-    "GTLB": [
-      {
-        "title": "GitLab 19.7 Helps Teams Reduce Risk as Agents Work Across Every Step of Software Delivery",
-        "source": "",
-        "date": "Dec-17-26 04:30PM",
-        "url": "https://www.businesswire.com/news/home/20261217299777/en/"
-      },
-      {
-        "title": "Q&A with Joe Montana about his venture capital business",
-        "source": "",
-        "date": "Dec-11-26 05:27PM",
-        "url": "https://finance.yahoo.com/small-business/articles/q-joe-montana-venture-capital-222750141.html"
-      },
-      {
-        "title": "GitLab Appoints Erin Brewer to Board of Directors",
-        "source": "",
-        "date": "Dec-09-26 09:05AM",
-        "url": "https://www.businesswire.com/news/home/20261209975373/en/Erin"
-      }
-    ],
-    "U": [
-      {
-        "title": "Dow Jones Credit Card Giant Visa, GE Aerospace In Or Near Buy Zones",
-        "source": "",
-        "date": "Dec-15-26 12:12PM",
-        "url": "https://www.investors.com/stock-lists/stocks-near-a-buy-zone/dow-jones-visa-stock-v-new-buy-point?mod=IBD_FV"
-      },
-      {
-        "title": "The next stock-market winners are already revealing themselves. Here's where to look.",
-        "source": "",
-        "date": "Dec-12-26 08:30AM",
-        "url": "https://www.marketwatch.com/story/the-next-stock-market-winners-are-already-revealing-themselves-heres-where-to-look-4246d8f4?mod=mw_FV"
-      },
-      {
-        "title": "HIMS Stock Drops 13% This Week On Price Target Cuts: JPMorgan Says It Favors Internet Companies With Strong Fundamental Execution",
-        "source": "",
-        "date": "Dec-11-26 05:11PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/hims-stock-drops-13-week-221105240.html"
-      }
-    ],
-    "IMAX": [
-      {
-        "title": "IMAX Shatters Multiple Records on its Way to Second Best Weekend in Company History with $88 Million at the Global Box Office",
-        "source": "",
-        "date": "Today 08:30AM",
-        "url": "/news/435609/imax-shatters-multiple-records-on-its-way-to-second-best-weekend-in-company-history-with-88-million-at-the-global-box-office"
-      },
-      {
-        "title": "Disney Beats Doubters With Record-Smashing Debut for 'Avengers: Doomsday'",
-        "source": "",
-        "date": "Dec-20-26 03:12PM",
-        "url": "https://www.barrons.com/articles/disney-record-debut-avengers-doomsday-8180ebf9?mod=bar_FV"
-      },
-      {
-        "title": "'Dunesday' Showdown Reveals What's at Stake for Disney and Skydance",
-        "source": "",
-        "date": "Dec-17-26 02:48PM",
-        "url": "https://www.barrons.com/articles/dunesday-movies-disney-skydance-competition-stakes-001b1aa6?mod=bar_FV"
-      }
-    ],
-    "PACS": [
-      {
-        "title": "Exclusive: PACS Group CEO on sustaining growth, rebuilding trust and scaling up",
-        "source": "",
-        "date": "Dec-08-26 10:44AM",
-        "url": "https://finance.yahoo.com/healthcare/articles/exclusive-pacs-group-ceo-sustaining-154413060.html"
+        "date": "Dec-14-26 08:00AM",
+        "url": "/news/433109/pagerduty-survey-it-decision-makers-identify-rushed-patches-aging-systems-and-ai-as-spark-for-2026-technology-outages-firestorm"
       }
     ],
     "HPQ": [
@@ -4318,18 +4148,188 @@
         "url": "https://www.wsj.com/business/retail/the-neighborhood-supermarket-is-missing-your-once-frequent-trips-d489e5d2?mod=wsj_FV"
       }
     ],
-    "PD": [
+    "TGLS": [
       {
-        "title": "PagerDuty to Host Product Session",
+        "title": "Tecnoglass Announces Fourth Quarter 2026 Dividend",
         "source": "",
-        "date": "Dec-18-26 08:00AM",
-        "url": "/news/435178/pagerduty-to-host-product-session"
+        "date": "Dec-10-26 07:00AM",
+        "url": "/news/432161/tecnoglass-announces-fourth-quarter-2026-dividend"
+      }
+    ],
+    "TPC": [
+      {
+        "title": "Tutor Perini, IBD's Stock Of The Day, Rebounds From Slump And Nears Breakout",
+        "source": "",
+        "date": "Dec-15-26 12:44PM",
+        "url": "https://www.investors.com/research/ibd-stock-of-the-day/tutor-perini-stock-of-the-day-ibd-ai-sp-500-buy-point?mod=IBD_FV"
+      }
+    ],
+    "U": [
+      {
+        "title": "Dow Jones Credit Card Giant Visa, GE Aerospace In Or Near Buy Zones",
+        "source": "",
+        "date": "Dec-15-26 12:12PM",
+        "url": "https://www.investors.com/stock-lists/stocks-near-a-buy-zone/dow-jones-visa-stock-v-new-buy-point?mod=IBD_FV"
       },
       {
-        "title": "PagerDuty Survey: IT Decision Makers Identify Rushed Patches, Aging Systems and AI As Spark for 2026 Technology Outages Firestorm",
+        "title": "The next stock-market winners are already revealing themselves. Here's where to look.",
         "source": "",
-        "date": "Dec-14-26 08:00AM",
-        "url": "/news/433109/pagerduty-survey-it-decision-makers-identify-rushed-patches-aging-systems-and-ai-as-spark-for-2026-technology-outages-firestorm"
+        "date": "Dec-12-26 08:30AM",
+        "url": "https://www.marketwatch.com/story/the-next-stock-market-winners-are-already-revealing-themselves-heres-where-to-look-4246d8f4?mod=mw_FV"
+      },
+      {
+        "title": "HIMS Stock Drops 13% This Week On Price Target Cuts: JPMorgan Says It Favors Internet Companies With Strong Fundamental Execution",
+        "source": "",
+        "date": "Dec-11-26 05:11PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/hims-stock-drops-13-week-221105240.html"
+      }
+    ],
+    "RBLX": [
+      {
+        "title": "What's Behind the Holiday Boost for Roblox Stock",
+        "source": "",
+        "date": "Today 04:21PM",
+        "url": "https://www.barrons.com/articles/roblox-stock-price-ratings-videogames-55246f84?mod=bar_FV"
+      },
+      {
+        "title": "RBLX Stock Jumps: Oppenheimer Lifts Target On Strongest Holiday Engagement Since 2019",
+        "source": "",
+        "date": "02:43PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/rblx-stock-jumps-oppenheimer-lifts-194311029.html"
+      },
+      {
+        "title": "Rare Earths Americas' Homer-A Grew 193% Since September: NYSE Content Update",
+        "source": "",
+        "date": "Dec-16-26 08:55AM",
+        "url": "/news/434238/rare-earths-americas-homer-a-grew-193-since-september-nyse-content-update"
+      }
+    ],
+    "ZS": [
+      {
+        "title": "Stock Market Today: Dow, S&P and Nasdaq set to advance for a fourth day; cybersecurity stocks climb as OpenAI AI agents go rogue; Anthropic joins key index: live updates",
+        "source": "",
+        "date": "Today 03:49AM",
+        "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-cybersecurity-stocks-openai-ai-agents-rogue?mod=mw_FV"
+      },
+      {
+        "title": "Stocks look set to extend gains amid more compelling valuations",
+        "source": "",
+        "date": "03:48AM",
+        "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-cybersecurity-stocks-openai-ai-agents-rogue/card/stocks-look-set-to-extend-gains-amid-more-compelling-valuations-EHVspArtdoEr93OZdU53?mod=mw_FV"
+      },
+      {
+        "title": "US Stock Indices End Week Higher Amid Rebound In AI Trade ANT, BB, MSFT, NKE In Focus",
+        "source": "",
+        "date": "Dec-18-26 08:02PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-indices-end-week-010235220.html"
+      }
+    ],
+    "BJRI": [
+      {
+        "title": "BJ's Restaurants Opens in Plainfield, Illinois",
+        "source": "",
+        "date": "Dec-15-26 04:30PM",
+        "url": "/news/433925/bjs-restaurants-opens-in-plainfield-illinois"
+      },
+      {
+        "title": "Jack in the Box appoints BJs vet as CFO",
+        "source": "",
+        "date": "Dec-11-26 10:02AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/jack-box-appoints-bj-vet-150200161.html"
+      },
+      {
+        "title": "Jack in the Box Names Tom Houdek CFO",
+        "source": "",
+        "date": "08:06AM",
+        "url": "https://finance.yahoo.com/small-business/articles/jack-box-names-tom-houdek-130611974.html"
+      }
+    ],
+    "PACS": [
+      {
+        "title": "Exclusive: PACS Group CEO on sustaining growth, rebuilding trust and scaling up",
+        "source": "",
+        "date": "Dec-08-26 10:44AM",
+        "url": "https://finance.yahoo.com/healthcare/articles/exclusive-pacs-group-ceo-sustaining-154413060.html"
+      }
+    ],
+    "STGW": [
+      {
+        "title": "Stagwell Establishes AI-Agent Advertising as a Core Media Channel With New Mobian Integration",
+        "source": "",
+        "date": "Today 10:30AM",
+        "url": "/news/435688/stagwell-establishes-ai-agent-advertising-as-a-core-media-channel-with-new-mobian-integration"
+      },
+      {
+        "title": "Stagwell Media Names Michael Pecci EVP, Client Experience",
+        "source": "",
+        "date": "08:00AM",
+        "url": "/news/435516/stagwell-media-names-michael-pecci-evp-client-experience"
+      },
+      {
+        "title": "What New Balance, Old Navy and The North Face Got Right in 2026",
+        "source": "",
+        "date": "Dec-18-26 01:30PM",
+        "url": "https://finance.yahoo.com/media-advertising/articles/balance-old-navy-north-face-183000477.html"
+      }
+    ],
+    "GTLB": [
+      {
+        "title": "GitLab 19.7 Helps Teams Reduce Risk as Agents Work Across Every Step of Software Delivery",
+        "source": "",
+        "date": "Dec-17-26 04:30PM",
+        "url": "https://www.businesswire.com/news/home/20261217299777/en/"
+      },
+      {
+        "title": "Q&A with Joe Montana about his venture capital business",
+        "source": "",
+        "date": "Dec-11-26 05:27PM",
+        "url": "https://finance.yahoo.com/small-business/articles/q-joe-montana-venture-capital-222750141.html"
+      },
+      {
+        "title": "GitLab Appoints Erin Brewer to Board of Directors",
+        "source": "",
+        "date": "Dec-09-26 09:05AM",
+        "url": "https://www.businesswire.com/news/home/20261209975373/en/Erin"
+      }
+    ],
+    "IMAX": [
+      {
+        "title": "IMAX Shatters Multiple Records on its Way to Second Best Weekend in Company History with $88 Million at the Global Box Office",
+        "source": "",
+        "date": "Today 08:30AM",
+        "url": "/news/435609/imax-shatters-multiple-records-on-its-way-to-second-best-weekend-in-company-history-with-88-million-at-the-global-box-office"
+      },
+      {
+        "title": "Disney Beats Doubters With Record-Smashing Debut for 'Avengers: Doomsday'",
+        "source": "",
+        "date": "Dec-20-26 03:12PM",
+        "url": "https://www.barrons.com/articles/disney-record-debut-avengers-doomsday-8180ebf9?mod=bar_FV"
+      },
+      {
+        "title": "'Dunesday' Showdown Reveals What's at Stake for Disney and Skydance",
+        "source": "",
+        "date": "Dec-17-26 02:48PM",
+        "url": "https://www.barrons.com/articles/dunesday-movies-disney-skydance-competition-stakes-001b1aa6?mod=bar_FV"
+      }
+    ],
+    "CHKP": [
+      {
+        "title": "As AI creates a cybersecurity nightmare for companies, these stocks could make a fortune: BofA",
+        "source": "",
+        "date": "Today 02:20PM",
+        "url": "https://finance.yahoo.com/markets/stocks/article/as-ai-creates-a-cybersecurity-nightmare-for-companies-these-stocks-could-make-a-fortune-bofa-192003447.html"
+      },
+      {
+        "title": "Why Microsoft CEO's 'Permanent Tax' Alarm Is Great News for Cybersecurity Stocks",
+        "source": "",
+        "date": "09:56AM",
+        "url": "https://www.barrons.com/articles/microsoft-ai-cybersecurity-stocks-nadella-e7cefc61?mod=bar_FV"
+      },
+      {
+        "title": "Why cybersecurity stocks are a 'contra-AI trade' built to win in almost any scenario, according to BofA",
+        "source": "",
+        "date": "Dec-18-26 05:01PM",
+        "url": "https://www.marketwatch.com/story/why-cybersecurity-stocks-are-a-contra-ai-trade-built-to-win-in-almost-any-scenario-according-to-bofa-3e4ebaee?mod=mw_FV"
       }
     ]
   },
@@ -4582,7 +4582,7 @@
       "tier": "lead",
       "price": 139.4,
       "chg": 6.20952,
-      "volume": 5301589,
+      "volume": 5304031,
       "is9M": false,
       "dollarMove": 8.15,
       "fromOpen": 4.029850746268671,
@@ -4653,7 +4653,7 @@
       "tier": null,
       "price": 86.32,
       "chg": 4.13801,
-      "volume": 735651,
+      "volume": 737366,
       "is9M": false,
       "dollarMove": 3.43,
       "fromOpen": 3.4267912772585563,
@@ -4685,7 +4685,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 68.1,
+      "score": 68.2,
       "alphaPts": 4,
       "guiraoResistance": 86.84,
       "pivotGapPct": -0.6,
@@ -4719,7 +4719,7 @@
       "tier": "lead",
       "price": 54.13,
       "chg": 8.39007,
-      "volume": 17796844,
+      "volume": 17800437,
       "is9M": true,
       "dollarMove": 4.19,
       "fromOpen": 5.106796116504864,
@@ -4785,7 +4785,7 @@
       "tier": null,
       "price": 26.72,
       "chg": 9.37372,
-      "volume": 1593570,
+      "volume": 1593945,
       "is9M": false,
       "dollarMove": 2.29,
       "fromOpen": 7.438681141938064,
@@ -4917,7 +4917,7 @@
       "tier": "lead",
       "price": 51.76,
       "chg": 2.90258,
-      "volume": 888702,
+      "volume": 888718,
       "is9M": false,
       "dollarMove": 1.46,
       "fromOpen": 2.474757473767575,
@@ -4982,7 +4982,7 @@
       "tier": null,
       "price": 49.94,
       "chg": 4.47699,
-      "volume": 1554173,
+      "volume": 1554656,
       "is9M": false,
       "dollarMove": 2.14,
       "fromOpen": 5.136842105263151,
@@ -5047,7 +5047,7 @@
       "tier": "emerg",
       "price": 9.04,
       "chg": 7.61905,
-      "volume": 6063045,
+      "volume": 6063823,
       "is9M": false,
       "dollarMove": 0.64,
       "fromOpen": 6.792675723567632,
@@ -5112,7 +5112,7 @@
       "tier": "lead",
       "price": 20.88,
       "chg": 5.34813,
-      "volume": 3053644,
+      "volume": 3054243,
       "is9M": false,
       "dollarMove": 1.06,
       "fromOpen": 3.622828784119103,
@@ -5182,7 +5182,7 @@
       "tier": null,
       "price": 206.54,
       "chg": 5.58225,
-      "volume": 678987,
+      "volume": 679009,
       "is9M": false,
       "dollarMove": 10.92,
       "fromOpen": 4.318399919187832,
@@ -5322,11 +5322,11 @@
       "tier": null,
       "price": 217.56,
       "chg": 5.48364,
-      "volume": 395971,
+      "volume": 409829,
       "is9M": false,
       "dollarMove": 11.31,
       "fromOpen": 1.9493908153702,
-      "zvr": 1.48,
+      "zvr": 1.53,
       "cr": 98,
       "rs": 76,
       "eps": 71,
@@ -5353,7 +5353,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 55.7,
+      "score": 56.1,
       "alphaPts": 2,
       "guiraoResistance": 221.17,
       "pivotGapPct": -1.63,
@@ -5387,7 +5387,7 @@
       "tier": null,
       "price": 33.21,
       "chg": 4.07396,
-      "volume": 3800067,
+      "volume": 3800081,
       "is9M": false,
       "dollarMove": 1.3,
       "fromOpen": 4.912336123835104,
@@ -5452,7 +5452,7 @@
       "tier": "lead",
       "price": 36.32,
       "chg": 2.88952,
-      "volume": 1897463,
+      "volume": 1898761,
       "is9M": false,
       "dollarMove": 1.02,
       "fromOpen": 3.4757834757834782,
@@ -5516,7 +5516,7 @@
       "tier": "lead",
       "price": 53.65,
       "chg": 4.29627,
-      "volume": 3944233,
+      "volume": 3947345,
       "is9M": false,
       "dollarMove": 2.21,
       "fromOpen": 2.9157874544408102,
@@ -5580,7 +5580,7 @@
       "tier": "lead",
       "price": 11.07,
       "chg": 4.63138,
-      "volume": 1871956,
+      "volume": 1873957,
       "is9M": false,
       "dollarMove": 0.49,
       "fromOpen": 3.0726256983240274,
@@ -5644,7 +5644,7 @@
       "tier": null,
       "price": 8.56,
       "chg": 4.39024,
-      "volume": 2323428,
+      "volume": 2323838,
       "is9M": false,
       "dollarMove": 0.36,
       "fromOpen": 3.8834951456310662,
@@ -5708,7 +5708,7 @@
       "tier": null,
       "price": 39.33,
       "chg": 5.75424,
-      "volume": 2276665,
+      "volume": 2276717,
       "is9M": false,
       "dollarMove": 2.14,
       "fromOpen": 4.991991457554712,
@@ -5777,7 +5777,7 @@
       "tier": "lead",
       "price": 13.39,
       "chg": 5.2673,
-      "volume": 20278415,
+      "volume": 20305205,
       "is9M": true,
       "dollarMove": 0.67,
       "fromOpen": 3.0000000000000027,
@@ -5846,7 +5846,7 @@
       "tier": null,
       "price": 315.02,
       "chg": 3.56027,
-      "volume": 271832,
+      "volume": 271833,
       "is9M": false,
       "dollarMove": 10.83,
       "fromOpen": 3.353018372703409,
@@ -5915,7 +5915,7 @@
       "tier": null,
       "price": 41.21,
       "chg": 3.43876,
-      "volume": 1411112,
+      "volume": 1411584,
       "is9M": false,
       "dollarMove": 1.37,
       "fromOpen": 3.829680020156223,
@@ -5945,7 +5945,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 55.6,
+      "score": 55.7,
       "alphaPts": 2,
       "guiraoResistance": 41.22,
       "pivotGapPct": -0.02,
@@ -6053,7 +6053,7 @@
       "tier": null,
       "price": 339.62,
       "chg": 8.09383,
-      "volume": 960190,
+      "volume": 960746,
       "is9M": false,
       "dollarMove": 25.43,
       "fromOpen": 7.474683544303806,
@@ -6122,7 +6122,7 @@
       "tier": null,
       "price": 34.96,
       "chg": 4.45175,
-      "volume": 816611,
+      "volume": 816621,
       "is9M": false,
       "dollarMove": 1.49,
       "fromOpen": 1.8648018648018683,
@@ -6191,11 +6191,11 @@
       "tier": null,
       "price": 83.99,
       "chg": 5.14522,
-      "volume": 1325081,
+      "volume": 1362739,
       "is9M": false,
       "dollarMove": 4.11,
       "fromOpen": 5.066299724793599,
-      "zvr": 1.1,
+      "zvr": 1.13,
       "cr": 90,
       "rs": 71,
       "eps": 34,
@@ -6221,7 +6221,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 43.8,
+      "score": 44.1,
       "alphaPts": 4,
       "guiraoResistance": 84.62,
       "pivotGapPct": -0.74,
