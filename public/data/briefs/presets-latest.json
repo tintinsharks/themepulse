@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-21T00:41:09.107Z",
-  "et": "2026-12-20 19:41 ET",
-  "date": "2026-12-20",
-  "phase": "midday",
+  "generatedAt": "2026-12-21T14:16:58.272Z",
+  "et": "2026-12-21 09:16 ET",
+  "date": "2026-12-21",
+  "phase": "premarket",
   "mode": "Live Intraday (846 quotes from https://themepulse.vercel.app)",
   "pipelineDate": "2026-12-21",
   "links": {
@@ -44,7 +44,7 @@
           "tags": [
             "8W"
           ],
-          "topHeadline": null
+          "topHeadline": "Appian Celebrates 2026 EMEA Innovation Award Winners"
         },
         {
           "ticker": "SG",
@@ -70,7 +70,7 @@
             "8W",
             "PP3"
           ],
-          "topHeadline": null
+          "topHeadline": "Sweetgreen stock rises on Meta Muse AI ordering integration"
         },
         {
           "ticker": "CHYM",
@@ -94,7 +94,7 @@
           "tags": [
             "8W"
           ],
-          "topHeadline": null
+          "topHeadline": "Chime Appoints Adam Meister Chief Financial Officer"
         },
         {
           "ticker": "PCOR",
@@ -418,7 +418,7 @@
             "PP3",
             "BO"
           ],
-          "topHeadline": "Dollar General's Next CEO Gets a Clean Slate. Citi Says Buy."
+          "topHeadline": null
         },
         {
           "ticker": "CVLT",
@@ -483,7 +483,7 @@
           "tags": [
             "2DT"
           ],
-          "topHeadline": null
+          "topHeadline": "Travel Stocks Are Cashing In on the Gift of Experiences"
         },
         {
           "ticker": "GEO",
@@ -507,7 +507,7 @@
           "tags": [
             "2DT"
           ],
-          "topHeadline": null
+          "topHeadline": "Sky Harbour Completes $40M Hangar Campus at Bradley Airport: NYSE Content Update"
         },
         {
           "ticker": "BIP",
@@ -588,285 +588,5 @@
       ]
     }
   },
-  "goTo": {
-    "totalMatched": 60,
-    "gradeCounts": {
-      "A+": 16,
-      "A": 13,
-      "B": 16,
-      "C": 15
-    },
-    "url": "https://themepulse.vercel.app/?view=brief&preset=goto",
-    "quickCopy": "RPD,TENB,GEN,QLYS,COKE,TPC,CHKP,AVPT,TXN,GDYN",
-    "topClusters": [
-      {
-        "theme": "Software",
-        "count": 21,
-        "aPlusACount": 9,
-        "avgChg": 2.22,
-        "why": "Concentrated in Application Software (7) & IT Services (4) · Leading rotation (rank 94) · 9 breakouts, avg +2.2%, 1.9× vol, 6 w/ multi-day PP accumulation · News drivers: AI / cloud / security demand."
-      },
-      {
-        "theme": "Cyber",
-        "count": 10,
-        "aPlusACount": 9,
-        "avgChg": 5.69,
-        "why": "Concentrated in Platform + Endpoint (5) & Threat Operations (3) · Leading rotation (rank 100) · 5 breakouts, avg +5.7%, 2.2× vol, 7 w/ multi-day PP accumulation · News drivers: AI / cloud / security demand."
-      },
-      {
-        "theme": "Consumer",
-        "count": 14,
-        "aPlusACount": 5,
-        "avgChg": 1.84,
-        "why": "Concentrated in Restaurants + QSR (4) & Food + Beverages (3) · 4 breakouts, avg +1.8%, 1.8× vol, 9 w/ multi-day PP accumulation."
-      },
-      {
-        "theme": "Infra Build",
-        "count": 4,
-        "aPlusACount": 2,
-        "avgChg": 3.37,
-        "why": "Concentrated in E&C / Heavy Civil (2) & Construction Materials (1) · 2 breakouts, avg +3.4%, 2.5× vol, 4 w/ multi-day PP accumulation · News drivers: AI / cloud / security demand, contract / product catalysts."
-      },
-      {
-        "theme": "Internet",
-        "count": 3,
-        "aPlusACount": 2,
-        "avgChg": 1.91,
-        "why": "Concentrated in Gaming (1) & Sports Betting (1) · Leading rotation (rank 89) · 1 breakout, avg +1.9%, 1.2× vol, 2/3 EMA-stacked."
-      }
-    ],
-    "topPicks": [
-      {
-        "ticker": "RPD",
-        "grade": "A+",
-        "aPlusScore": 100,
-        "thrust": 4.4,
-        "rs": 98,
-        "eps": 27,
-        "chg": 7.39176,
-        "fromOpen": 5.22503879979308,
-        "zvr": 5.01,
-        "cr": 64,
-        "adr": 8.4,
-        "off52": -2.9,
-        "theme": "Cyber",
-        "layer": "Threat Operations",
-        "breakoutTypes": [
-          "SB4%",
-          "SB$"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "topHeadline": "Rapid7 Collaborates With NVIDIA to Bring AI Security Testing Capability to Metasploit"
-      },
-      {
-        "ticker": "TENB",
-        "grade": "A+",
-        "aPlusScore": 100,
-        "thrust": 3.5,
-        "rs": 98,
-        "eps": 73,
-        "chg": 7.82576,
-        "fromOpen": 3.963636363636369,
-        "zvr": 2.79,
-        "cr": 62,
-        "adr": 6.3,
-        "off52": -2.6,
-        "theme": "Cyber",
-        "layer": "Threat Operations",
-        "breakoutTypes": [
-          "SB4%",
-          "SB$"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "topHeadline": "Tenable Brings AI Model Independence to Exposure Management"
-      },
-      {
-        "ticker": "GEN",
-        "grade": "A+",
-        "aPlusScore": 95,
-        "thrust": 2.9,
-        "rs": 83,
-        "eps": 89,
-        "chg": 3.72771,
-        "fromOpen": 2.646351242983158,
-        "zvr": 2.88,
-        "cr": 70,
-        "adr": 3.7,
-        "off52": -3.2,
-        "theme": "Cyber",
-        "layer": "Platform + Endpoint",
-        "breakoutTypes": [
-          "ZANGER"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "topHeadline": "Norton VPN Eliminates the Need to Switch Locations with Industry-first Automatic Content Anywhere Feature"
-      },
-      {
-        "ticker": "QLYS",
-        "grade": "A+",
-        "aPlusScore": 95,
-        "thrust": 2.2,
-        "rs": 96,
-        "eps": 60,
-        "chg": 6.4969,
-        "fromOpen": 4.4159791576204865,
-        "zvr": 2.17,
-        "cr": 65,
-        "adr": 6.5,
-        "off52": -6.1,
-        "theme": "Cyber",
-        "layer": "Threat Operations",
-        "breakoutTypes": [
-          "SB4%",
-          "SB$",
-          "QMAG"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "topHeadline": "Online Threats, Strong Sales Send Qualys Shares Higher"
-      },
-      {
-        "ticker": "COKE",
-        "grade": "A+",
-        "aPlusScore": 92,
-        "thrust": 5.2,
-        "rs": 87,
-        "eps": 65,
-        "chg": 4.92879,
-        "fromOpen": 4.0803048610465575,
-        "zvr": 3.81,
-        "cr": 89,
-        "adr": 3.6,
-        "off52": -0.6,
-        "theme": "Consumer",
-        "layer": "Food + Beverages",
-        "breakoutTypes": [
-          "SB4%",
-          "SB$"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "topHeadline": null
-      },
-      {
-        "ticker": "TPC",
-        "grade": "A+",
-        "aPlusScore": 91,
-        "thrust": 5.2,
-        "rs": 87,
-        "eps": 71,
-        "chg": 5.62633,
-        "fromOpen": 7.579197751108224,
-        "zvr": 3.9,
-        "cr": 92,
-        "adr": 4.2,
-        "off52": -2.7,
-        "theme": "Infra Build",
-        "layer": "E&C / Heavy Civil",
-        "breakoutTypes": [
-          "SB4%",
-          "SB$"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "topHeadline": "Tutor Perini, IBD's Stock Of The Day, Rebounds From Slump And Nears Breakout"
-      },
-      {
-        "ticker": "CHKP",
-        "grade": "A+",
-        "aPlusScore": 90,
-        "thrust": 2.3,
-        "rs": 88,
-        "eps": 51,
-        "chg": 5.58318,
-        "fromOpen": 3.7802508390743617,
-        "zvr": 1.62,
-        "cr": 88,
-        "adr": 3.9,
-        "off52": -9.8,
-        "theme": "Cyber",
-        "layer": "Cloud + Network Sec",
-        "breakoutTypes": [
-          "SB4%",
-          "SB$",
-          "QMAG"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "topHeadline": null
-      },
-      {
-        "ticker": "AVPT",
-        "grade": "A+",
-        "aPlusScore": 86,
-        "thrust": 2.3,
-        "rs": 95,
-        "eps": 90,
-        "chg": 4.49621,
-        "fromOpen": 3.487124463519309,
-        "zvr": 2.03,
-        "cr": 89,
-        "adr": 4,
-        "off52": -0.5,
-        "theme": "Software",
-        "layer": "Infrastructure Software",
-        "breakoutTypes": [
-          "ZANGER",
-          "SB4%",
-          "QMAG"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "topHeadline": "Agentic AI Adoption: AvePoint CRO Taylor Davenport and Chief Strategy & Customer Officer Ali Rohani, Live at NYSE"
-      },
-      {
-        "ticker": "TXN",
-        "grade": "A+",
-        "aPlusScore": 85,
-        "thrust": 2.9,
-        "rs": 84,
-        "eps": 53,
-        "chg": 3.10094,
-        "fromOpen": 4.691754520700964,
-        "zvr": 4.28,
-        "cr": 98,
-        "adr": 4.6,
-        "off52": -10.2,
-        "theme": "Semiconductors",
-        "layer": "Analog",
-        "breakoutTypes": [
-          "SB$"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "topHeadline": null
-      },
-      {
-        "ticker": "GDYN",
-        "grade": "A+",
-        "aPlusScore": 85,
-        "thrust": 2.1,
-        "rs": 98,
-        "eps": 43,
-        "chg": 5.05391,
-        "fromOpen": 3.108465608465605,
-        "zvr": 1.79,
-        "cr": 76,
-        "adr": 4.3,
-        "off52": -1.1,
-        "theme": "Software",
-        "layer": "IT Services",
-        "breakoutTypes": [
-          "SB4%",
-          "QMAG"
-        ],
-        "isBreakout": true,
-        "qualifiesZanger": true,
-        "topHeadline": "Grid Dynamics to Host Analyst & Investor Day on March 24, 2027"
-      }
-    ]
-  }
+  "goTo": null
 }

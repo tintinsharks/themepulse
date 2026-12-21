@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-20-1941.json",
+  "latest": "zanger-2026-12-21-0916.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-21-0916",
+      "file": "zanger-2026-12-21-0916.json",
+      "date": "2026-12-21",
+      "et": "2026-12-21 09:16 ET",
+      "phase": "premarket",
+      "label": "2026-12-21 09:16 ET · PRE-MARKET BRIEF",
+      "subject": "☀️ Pre-Market Brief: 153 BO | S&P +0.5% NQ +0.2% — 09:16 ET",
+      "breakoutCount": 153,
+      "moverCount": 171,
+      "decision": "CAUTION",
+      "score": 65
+    },
     {
       "id": "zanger-2026-12-20-1941",
       "file": "zanger-2026-12-20-1941.json",
@@ -195,19 +208,6 @@
       "moverCount": 151,
       "decision": "NO",
       "score": 59
-    },
-    {
-      "id": "zanger-2026-12-18-1036",
-      "file": "zanger-2026-12-18-1036.json",
-      "date": "2026-12-18",
-      "et": "2026-12-18 10:36 ET",
-      "phase": "open",
-      "label": "2026-12-18 10:36 ET · OPENING RANGE SCAN",
-      "subject": "🔔 Open Best Setups: QLYS, NSIT, CRWD · 105 BO (72 NEW) · ⚠️ 8 DMG | SPY +0.7% QQQ +0.3% — 10:36 ET",
-      "breakoutCount": 105,
-      "moverCount": 134,
-      "decision": "NO",
-      "score": 57
     }
   ]
 }
