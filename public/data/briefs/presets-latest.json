@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-21T21:34:56.967Z",
-  "et": "2026-12-21 16:34 ET",
+  "generatedAt": "2026-12-21T21:51:13.360Z",
+  "et": "2026-12-21 16:51 ET",
   "date": "2026-12-21",
   "phase": "close",
   "mode": "Live Intraday (859 quotes from https://themepulse.vercel.app)",
@@ -669,18 +669,18 @@
         "why": "Concentrated in Food + Beverages (3) & Restaurants + QSR (3) · avg +1.1%, 4 w/ multi-day PP accumulation."
       },
       {
-        "theme": "Cyber",
-        "count": 8,
-        "aPlusACount": 0,
-        "avgChg": -0.15,
-        "why": "Concentrated in Platform + Endpoint (4) & Threat Operations (3) · Leading rotation (rank 100) · avg -0.1%, 5 w/ multi-day PP accumulation · News drivers: AI / cloud / security demand."
-      },
-      {
         "theme": "Infra Build",
         "count": 3,
         "aPlusACount": 0,
         "avgChg": 1.53,
         "why": "Concentrated in E&C / Heavy Civil (2) & Construction Materials (1) · avg +1.5%, 3 w/ multi-day PP accumulation · News drivers: capital return / buybacks."
+      },
+      {
+        "theme": "Cyber",
+        "count": 8,
+        "aPlusACount": 0,
+        "avgChg": -0.15,
+        "why": "Concentrated in Platform + Endpoint (4) & Threat Operations (3) · Leading rotation (rank 100) · avg -0.1%, 5 w/ multi-day PP accumulation · News drivers: AI / cloud / security demand."
       }
     ],
     "topPicks": [
