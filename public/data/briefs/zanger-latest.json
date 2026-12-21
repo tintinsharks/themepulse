@@ -1,17 +1,17 @@
 {
-  "id": "zanger-2026-12-19-0308",
-  "generatedAt": "2026-12-19T08:08:58.357Z",
+  "id": "zanger-2026-12-20-1941",
+  "generatedAt": "2026-12-21T00:41:09.107Z",
   "stamp": {
-    "date": "2026-12-19",
-    "hhmm": "0308",
-    "pretty": "2026-12-19 03:08 ET",
-    "hours": 3,
-    "minutes": 8,
-    "day": 6
+    "date": "2026-12-20",
+    "hhmm": "1941",
+    "pretty": "2026-12-20 19:41 ET",
+    "hours": 19,
+    "minutes": 41,
+    "day": 0
   },
   "clock": {
     "rth": false,
-    "today": "2026-12-19",
+    "today": "2026-12-20",
     "session": "2026-12-18"
   },
   "mode": "Live Intraday (846 quotes from https://themepulse.vercel.app)",
@@ -21,8 +21,8 @@
     "subtitle": "Fresh breakouts, volume flow & tape health check",
     "accent": "#4ade80"
   },
-  "pipelineDate": "2026-12-19",
-  "subject": "🎯 Best Setups: CHKP, AVPT, GDYN · 153 BO · ⚠️ 8 DMG | SPY +1.5% QQQ +1.6% — 03:08 ET",
+  "pipelineDate": "2026-12-21",
+  "subject": "🎯 Best Setups: CHKP, AVPT, GDYN · 153 BO · ⚠️ 8 DMG | SPY +1.5% QQQ +1.6% — 19:41 ET",
   "breakoutCount": 153,
   "moverCount": 171,
   "market": {
@@ -91,9 +91,9 @@
       },
       {
         "name": "Crude Oil",
-        "price": 80.69,
-        "change": -0.22,
-        "changePct": -0.27191
+        "price": 81.07,
+        "change": 0.38,
+        "changePct": 0.47094
       },
       {
         "name": "Gold",
@@ -103,9 +103,9 @@
       },
       {
         "name": "BTC/USD",
-        "price": 47274.13,
-        "change": 1571.4,
-        "changePct": 3.43831
+        "price": 46131.01,
+        "change": -907.056,
+        "changePct": -1.92834
       }
     ],
     "vix": {
@@ -158,22 +158,22 @@
     "breadth": {
       "pctAbove50": 48,
       "pctAbove200": 50,
-      "up4": 338,
-      "down4": 120,
-      "t2108": 38.7,
+      "up4": 363,
+      "down4": 130,
+      "t2108": 38.8,
       "ratio5d": 0,
       "liveAdv": 634,
       "liveDec": 202,
       "livePctAdv": 76
     },
     "fomc": {
-      "value": "38d away",
+      "value": "36d away",
       "label": "Clear"
     },
     "commentary": [
       "Market Quality 68/100 (CAUTION · REDUCED size · Chop). Mixed/selective tape — stick to A+ leaders and reduced sizing.",
       "Index action: SPY +1.48% (CR 92%) · QQQ +1.57% (CR 100%) · IWM +0.71% (CR 68%) · DIA +1.28% (CR 71%). QQQ leading vs IWM lagging. Buyers are in control near session highs.",
-      "Breadth & rotation: 76% of liquid leaders green intraday (634↑ / 202↓); 11/11 sectors positive (leaders: XLC +2.6%, XLE +2.3%; laggards: XLV +0.1%, XLRE +0.2%); 48% of stocks >50MA; Stockbee 4% movers 338↑ vs 120↓ (T2108 38.7%).",
+      "Breadth & rotation: 76% of liquid leaders green intraday (634↑ / 202↓); 11/11 sectors positive (leaders: XLC +2.6%, XLE +2.3%; laggards: XLV +0.1%, XLRE +0.2%); 48% of stocks >50MA; Stockbee 4% movers 363↑ vs 130↓ (T2108 38.8%).",
       "Tape & risk: VIX 17.39 (-14.7%) — normal volatility · 10Y yield 4.98% (+0.2%) · ⚠️ 8 RS 90+ leaders hit hard on volume."
     ]
   },
@@ -292,56 +292,7 @@
     ]
   },
   "portfolioEarnings": [],
-  "epMovers": [
-    {
-      "ticker": "JUNS",
-      "company": "Jupiter Neurosciences, Inc. Common Stock",
-      "chg": 220.68,
-      "volume": 22333272,
-      "category": "DOG",
-      "headline": "Jupiter Neurosciences Closes Vibes Therapeutics Acquisition - StockTitan [12/18/2026 1:00 PM]"
-    },
-    {
-      "ticker": "OMSW",
-      "company": "Ohmyswift Limited Class A Ordinary Shares",
-      "chg": 100.65,
-      "volume": 142412706,
-      "category": "DOG",
-      "headline": "symbol__ Stock Quote Price and Forecast - CNN [12/17/2026 12:11 PM]"
-    },
-    {
-      "ticker": "BDRX",
-      "company": "Biodexa Pharmaceuticals plc American Depositary Shs",
-      "chg": 75.21,
-      "volume": 11698765,
-      "category": "DOG",
-      "headline": "Biodexa Pharmaceuticals Plc (BDRX) Stock Price, News, Quote & History - Yahoo! Finance Canada [12/17/2026 11:31 PM] 12 Health Care Stocks Moving In Friday's Pre-Market Session - Benzinga [12/18/2026 12:05 PM]"
-    },
-    {
-      "ticker": "TKLF",
-      "company": "Tokyo Lifestyle Co., Ltd. American Depositary Shares",
-      "chg": 70.34,
-      "volume": 40288035,
-      "category": "DOG",
-      "headline": "Tokyo Lifestyle GAAP EPS of $0.12, revenue of $309.6M [12/18/2026 6:17 AM]"
-    },
-    {
-      "ticker": "CNEY",
-      "company": "CN Energy Group Inc. Class A Ordinary Shares",
-      "chg": 43.53,
-      "volume": 3685325,
-      "category": "DOG",
-      "headline": "CN Energy Stock Hits 52-Week High — What's Going On? - Benzinga [12/18/2026 2:11 PM]"
-    },
-    {
-      "ticker": "CGTL",
-      "company": "Creative Global Technology Holdings Limited Class A Ordinary Shares",
-      "chg": 29.45,
-      "volume": 7274094,
-      "category": "DOG",
-      "headline": "12 Information Technology Stocks Moving In Friday's Pre-Market Session - Benzinga [12/18/2026 12:05 PM]"
-    }
-  ],
+  "epMovers": [],
   "themeFlow": {
     "hottest": [
       {
@@ -455,7 +406,7 @@
         "tier": "lead",
         "price": 121.08,
         "chg": -9.91071,
-        "volume": 2100249,
+        "volume": 2101521,
         "is9M": false,
         "dollarMove": -13.32,
         "fromOpen": -8.119593261496439,
@@ -465,7 +416,7 @@
         "eps": 12,
         "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
         "epsAccel": false,
-        "earningsDays": 51,
+        "earningsDays": 49,
         "earningsDisplay": "~2/9/2027",
         "adr": 6.9,
         "off52": -17.3,
@@ -515,7 +466,7 @@
         "tier": "lead",
         "price": 31.19,
         "chg": -7.50297,
-        "volume": 3530299,
+        "volume": 3530947,
         "is9M": false,
         "dollarMove": -2.53,
         "fromOpen": -4.879536444037813,
@@ -525,7 +476,7 @@
         "eps": 45,
         "epsTip": "EPS Rating 45 — last qtr +41% · prior qtr +43% · 3-yr median -62%/yr (incl. −20 for 2 down yr)",
         "epsAccel": false,
-        "earningsDays": 37,
+        "earningsDays": 35,
         "earningsDisplay": "~1/26/2027",
         "adr": 5.1,
         "off52": -8.4,
@@ -580,7 +531,7 @@
         "tier": null,
         "price": 52.14,
         "chg": -7.17465,
-        "volume": 2623040,
+        "volume": 2623867,
         "is9M": false,
         "dollarMove": -4.03,
         "fromOpen": -6.876227897838905,
@@ -590,7 +541,7 @@
         "eps": 2,
         "epsTip": "EPS Rating 2 — last qtr -100% · prior qtr -100% · 3-yr median -130%/yr (incl. −30 for 3 down yr)",
         "epsAccel": false,
-        "earningsDays": 44,
+        "earningsDays": 42,
         "earningsDisplay": "~2/2/2027",
         "adr": 4,
         "off52": -28.2,
@@ -645,18 +596,18 @@
         "tier": null,
         "price": 806.37,
         "chg": -6.21533,
-        "volume": 69795882,
+        "volume": 70194601,
         "is9M": true,
         "dollarMove": -53.44,
         "fromOpen": 1.071670301571781,
-        "zvr": 1.69,
+        "zvr": 1.7,
         "cr": 87,
         "rs": 95,
         "eps": 98,
         "epsTip": "EPS Rating 98 — last qtr +200% · prior qtr +200% · 3-yr median +90%/yr (incl. −10 for 1 down yr)",
         "epsAccel": false,
-        "earningsDays": -3,
-        "earningsDisplay": "12/17/2026",
+        "earningsDays": -1,
+        "earningsDisplay": "~12/21/2026",
         "adr": 7.4,
         "off52": -35.7,
         "sma20Pct": 12.7,
@@ -673,7 +624,7 @@
         "inCoreBase": true,
         "reclaim50": false,
         "below50": false,
-        "score": 78,
+        "score": 78.1,
         "alphaPts": 6,
         "guiraoResistance": 877,
         "pivotGapPct": -8.05,
@@ -715,7 +666,7 @@
         "eps": 6,
         "epsTip": "EPS Rating 6 — last qtr -100% · prior qtr -100% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
         "epsAccel": false,
-        "earningsDays": 44,
+        "earningsDays": 42,
         "earningsDisplay": "~2/2/2027",
         "adr": 6.4,
         "off52": -30.6,
@@ -780,7 +731,7 @@
         "eps": 6,
         "epsTip": "EPS Rating 6 — last qtr -100% · prior qtr -100% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
         "epsAccel": false,
-        "earningsDays": 50,
+        "earningsDays": 48,
         "earningsDisplay": "~2/8/2027",
         "adr": 8.1,
         "off52": -10.6,
@@ -835,7 +786,7 @@
         "tier": "lead",
         "price": 106.34,
         "chg": -3.78212,
-        "volume": 1901554,
+        "volume": 1901568,
         "is9M": false,
         "dollarMove": -4.18,
         "fromOpen": -2.4493165764608804,
@@ -845,7 +796,7 @@
         "eps": 12,
         "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
         "epsAccel": false,
-        "earningsDays": 42,
+        "earningsDays": 40,
         "earningsDisplay": "~1/31/2027",
         "adr": 4.9,
         "off52": -4.3,
@@ -900,7 +851,7 @@
         "tier": "lead",
         "price": 44,
         "chg": -3.65667,
-        "volume": 1299154,
+        "volume": 1299157,
         "is9M": false,
         "dollarMove": -1.67,
         "fromOpen": -2.6548672566371723,
@@ -910,7 +861,7 @@
         "eps": 6,
         "epsTip": "EPS Rating 6 — last qtr -100% · prior qtr -100% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
         "epsAccel": false,
-        "earningsDays": 44,
+        "earningsDays": 42,
         "earningsDisplay": "~2/2/2027",
         "adr": 5.6,
         "off52": -11.9,
@@ -1021,7 +972,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": 48,
+        "earningsDays": 46,
         "earningsDisplay": "~2/6/2027",
         "topHeadline": "Rapid7 Collaborates With NVIDIA to Bring AI Security Testing Capability to Metasploit",
         "topHeadlineSource": null,
@@ -1075,7 +1026,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": 42,
+        "earningsDays": 40,
         "earningsDisplay": "~1/31/2027",
         "topHeadline": "Tenable Brings AI Model Independence to Exposure Management",
         "topHeadlineSource": null,
@@ -1128,7 +1079,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 45,
+        "earningsDays": 43,
         "earningsDisplay": "~2/3/2027",
         "topHeadline": "Norton VPN Eliminates the Need to Switch Locations with Industry-first Automatic Content Anywhere Feature",
         "topHeadlineSource": null,
@@ -1183,7 +1134,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": 42,
+        "earningsDays": 40,
         "earningsDisplay": "~1/31/2027",
         "topHeadline": "Online Threats, Strong Sales Send Qualys Shares Higher",
         "topHeadlineSource": null,
@@ -1237,7 +1188,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 43,
+        "earningsDays": 41,
         "earningsDisplay": "~2/1/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1278,7 +1229,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 43,
+        "earningsDays": 41,
         "earningsDisplay": "~2/1/2027",
         "topHeadline": "Tutor Perini, IBD's Stock Of The Day, Rebounds From Slump And Nears Breakout",
         "topHeadlineSource": null,
@@ -1333,7 +1284,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 37,
+        "earningsDays": 35,
         "earningsDisplay": "~1/26/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1355,7 +1306,7 @@
         "chg": 4.49621,
         "fromOpen": 3.487124463519309,
         "thrust": 2.3,
-        "zvr": 2.02,
+        "zvr": 2.03,
         "cr": 89,
         "rs": 95,
         "eps": 90,
@@ -1375,7 +1326,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 44,
+        "earningsDays": 42,
         "earningsDisplay": "~2/2/2027",
         "topHeadline": "Agentic AI Adoption: AvePoint CRO Taylor Davenport and Chief Strategy & Customer Officer Ali Rohani, Live at NYSE",
         "topHeadlineSource": null,
@@ -1404,7 +1355,7 @@
         "chg": 3.10094,
         "fromOpen": 4.691754520700964,
         "thrust": 2.9,
-        "zvr": 4.26,
+        "zvr": 4.28,
         "cr": 98,
         "rs": 84,
         "eps": 53,
@@ -1422,7 +1373,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 31,
+        "earningsDays": 29,
         "earningsDisplay": "~1/20/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1463,7 +1414,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 37,
+        "earningsDays": 35,
         "earningsDisplay": "~1/26/2027",
         "topHeadline": "Grid Dynamics to Host Analyst & Investor Day on March 24, 2027",
         "topHeadlineSource": null,
@@ -1492,7 +1443,7 @@
         "chg": 5.82331,
         "fromOpen": 3.247475871557759,
         "thrust": 2.3,
-        "zvr": 2.48,
+        "zvr": 2.5,
         "cr": 52,
         "rs": 94,
         "eps": 67,
@@ -1508,7 +1459,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": 64,
+        "earningsDays": 62,
         "earningsDisplay": "~2/22/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1548,7 +1499,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 65,
+        "earningsDays": 63,
         "earningsDisplay": "~2/23/2027",
         "topHeadline": "Dollar General's Next CEO Gets a Clean Slate. Citi Says Buy.",
         "topHeadlineSource": null,
@@ -1599,7 +1550,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": 64,
+        "earningsDays": 62,
         "earningsDisplay": "~2/22/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1641,7 +1592,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 42,
+        "earningsDays": 40,
         "earningsDisplay": "~1/31/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1683,7 +1634,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 36,
+        "earningsDays": 34,
         "earningsDisplay": "~1/25/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1724,7 +1675,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 37,
+        "earningsDays": 35,
         "earningsDisplay": "~1/26/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1762,7 +1713,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": 72,
+        "earningsDays": 70,
         "earningsDisplay": "~3/2/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1777,15 +1728,15 @@
         "layerStatus": "lead",
         "tier": "lead",
         "grade": "A",
-        "aPlusScore": 79,
+        "aPlusScore": 78,
         "gradeTone": "cyan",
-        "aPlusTip": "A (79/100) · Tape 27/50 (Thr +7, CR +12, Grn +8) · Struct 42/50 (RS +14, EMA/Fresh +14, PP/BO +6, Software×18 +8) · Group +2 (Layer RS 94 (+4), #80/124 (-2)) · Alpha +8 (PEAD +6, UDV +2)",
+        "aPlusTip": "A (78/100) · Tape 26/50 (Thr +7, CR +11, Grn +8) · Struct 42/50 (RS +14, EMA/Fresh +14, PP/BO +6, Software×18 +8) · Group +2 (Layer RS 94 (+4), #80/124 (-2)) · Alpha +8 (PEAD +6, UDV +2)",
         "price": 51.44,
         "chg": 3.75151,
         "fromOpen": 4.087414002428158,
         "thrust": 0.8,
         "zvr": 1.34,
-        "cr": 90,
+        "cr": 88,
         "rs": 93,
         "eps": 6,
         "adr": 6.3,
@@ -1802,7 +1753,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": 70,
+        "earningsDays": 68,
         "earningsDisplay": "~2/28/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1843,23 +1794,23 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 44,
+        "earningsDays": 42,
         "earningsDisplay": "~2/2/2027",
-        "topHeadline": "Fluor stock gains after winning Azerbaijan refinery contract",
+        "topHeadline": "Global energy construction is beginning to boom from Middle East rebuild to AI powerjust not the way it was envisioned",
         "topHeadlineSource": null,
-        "topHeadlineUrl": "https://finance.yahoo.com/markets/stocks/articles/fluor-stock-gains-winning-azerbaijan-225735121.html",
+        "topHeadlineUrl": "https://finance.yahoo.com/energy/articles/global-energy-construction-beginning-boom-081300030.html",
         "headlines": [
+          {
+            "title": "Global energy construction is beginning to boom from Middle East rebuild to AI powerjust not the way it was envisioned",
+            "source": "",
+            "date": "Today 03:13AM",
+            "url": "https://finance.yahoo.com/energy/articles/global-energy-construction-beginning-boom-081300030.html"
+          },
           {
             "title": "Fluor stock gains after winning Azerbaijan refinery contract",
             "source": "",
             "date": "Dec-16-26 05:57PM",
             "url": "https://finance.yahoo.com/markets/stocks/articles/fluor-stock-gains-winning-azerbaijan-225735121.html"
-          },
-          {
-            "title": "Fluor Awarded Project Management Consulting Contract for Integrated Refinery and Petrochemical Project in Azerbaijan",
-            "source": "",
-            "date": "04:02PM",
-            "url": "/news/434399/fluor-awarded-project-management-consulting-contract-for-integrated-refinery-and-petrochemical-project-in-azerbaijan"
           }
         ]
       },
@@ -1894,7 +1845,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": -11,
+        "earningsDays": -13,
         "earningsDisplay": "~12/9/2026",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1962,7 +1913,7 @@
             "grade": "A+",
             "aPlusScore": 86,
             "chg": 4.49621,
-            "zvr": 2.02,
+            "zvr": 2.03,
             "rs": 95,
             "isBreakout": true
           },
@@ -1996,7 +1947,7 @@
           {
             "ticker": "GTLB",
             "grade": "A",
-            "aPlusScore": 79,
+            "aPlusScore": 78,
             "chg": 3.75151,
             "zvr": 1.34,
             "rs": 93,
@@ -2241,6 +2192,7 @@
           }
         ],
         "driverTags": [
+          "AI / cloud / security demand",
           "contract / product catalysts"
         ],
         "catalysts": [
@@ -2260,13 +2212,13 @@
           },
           {
             "ticker": "FLR",
-            "title": "Fluor stock gains after winning Azerbaijan refinery contract",
+            "title": "Global energy construction is beginning to boom from Middle East rebuild to AI powerjust not the way it was envisioned",
             "source": "",
-            "date": "Dec-16-26 05:57PM",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/fluor-stock-gains-winning-azerbaijan-225735121.html"
+            "date": "Today 03:13AM",
+            "url": "https://finance.yahoo.com/energy/articles/global-energy-construction-beginning-boom-081300030.html"
           }
         ],
-        "why": "Concentrated in E&C / Heavy Civil (2) & Construction Materials (1) · 2 breakouts, avg +3.4%, 2.5× vol, 4 w/ multi-day PP accumulation · News drivers: contract / product catalysts.",
+        "why": "Concentrated in E&C / Heavy Civil (2) & Construction Materials (1) · 2 breakouts, avg +3.4%, 2.5× vol, 4 w/ multi-day PP accumulation · News drivers: AI / cloud / security demand, contract / product catalysts.",
         "aiWhy": null,
         "topTickers": [
           {
@@ -2413,7 +2365,7 @@
             "grade": "A+",
             "aPlusScore": 85,
             "chg": 3.10094,
-            "zvr": 4.26,
+            "zvr": 4.28,
             "rs": 84,
             "isBreakout": true
           },
@@ -2492,7 +2444,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": true,
-          "earningsDays": 44,
+          "earningsDays": 42,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2524,7 +2476,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 44,
+          "earningsDays": 42,
           "is2dt": true,
           "is8w": true,
           "tags": [
@@ -2558,7 +2510,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 44,
+          "earningsDays": 42,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2590,7 +2542,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 38,
+          "earningsDays": 36,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2623,7 +2575,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 43,
+          "earningsDays": 41,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2656,7 +2608,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 37,
+          "earningsDays": 35,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2688,7 +2640,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 42,
+          "earningsDays": 40,
           "is2dt": false,
           "is8w": false,
           "tags": [
@@ -2720,7 +2672,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 42,
+          "earningsDays": 40,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2767,7 +2719,7 @@
           "isBreakout": true,
           "qualifiesZanger": true,
           "inAdr5Liq": true,
-          "earningsDays": 48,
+          "earningsDays": 46,
           "is2dt": false,
           "is8w": false,
           "tags": [
@@ -2804,7 +2756,7 @@
           "isBreakout": true,
           "qualifiesZanger": true,
           "inAdr5Liq": true,
-          "earningsDays": 42,
+          "earningsDays": 40,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2842,7 +2794,7 @@
           "isBreakout": true,
           "qualifiesZanger": true,
           "inAdr5Liq": true,
-          "earningsDays": 44,
+          "earningsDays": 42,
           "is2dt": false,
           "is8w": false,
           "tags": [
@@ -2863,7 +2815,7 @@
           "price": 19.29,
           "chg": 4.49621,
           "fromOpen": 3.487124463519309,
-          "zvr": 2.02,
+          "zvr": 2.03,
           "cr": 89,
           "rs": 95,
           "eps": 90,
@@ -2879,7 +2831,7 @@
           "isBreakout": true,
           "qualifiesZanger": true,
           "inAdr5Liq": false,
-          "earningsDays": 44,
+          "earningsDays": 42,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2912,7 +2864,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": true,
-          "earningsDays": 64,
+          "earningsDays": 62,
           "is2dt": false,
           "is8w": false,
           "tags": [
@@ -2932,7 +2884,7 @@
           "price": 255.14,
           "chg": 5.82331,
           "fromOpen": 3.247475871557759,
-          "zvr": 2.48,
+          "zvr": 2.5,
           "cr": 52,
           "rs": 94,
           "eps": 67,
@@ -2944,7 +2896,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": true,
-          "earningsDays": 64,
+          "earningsDays": 62,
           "is2dt": false,
           "is8w": false,
           "tags": [],
@@ -2976,7 +2928,7 @@
           "isBreakout": true,
           "qualifiesZanger": true,
           "inAdr5Liq": false,
-          "earningsDays": 65,
+          "earningsDays": 63,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -3014,7 +2966,7 @@
           "isBreakout": true,
           "qualifiesZanger": true,
           "inAdr5Liq": false,
-          "earningsDays": 36,
+          "earningsDays": 34,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -3059,7 +3011,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 44,
+          "earningsDays": 42,
           "is2dt": true,
           "is8w": false,
           "tags": [
@@ -3091,7 +3043,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 44,
+          "earningsDays": 42,
           "is2dt": true,
           "is8w": false,
           "tags": [
@@ -3123,7 +3075,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 37,
+          "earningsDays": 35,
           "is2dt": true,
           "is8w": false,
           "tags": [
@@ -3156,7 +3108,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 44,
+          "earningsDays": 42,
           "is2dt": true,
           "is8w": false,
           "tags": [
@@ -3189,7 +3141,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 7,
+          "earningsDays": 5,
           "is2dt": true,
           "is8w": true,
           "tags": [
@@ -3252,7 +3204,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 37,
+        "earningsDays": 35,
         "earningsDisplay": "~1/26/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -3295,7 +3247,7 @@
         "chg": 4.49621,
         "fromOpen": 3.487124463519309,
         "thrust": 2.3,
-        "zvr": 2.02,
+        "zvr": 2.03,
         "cr": 89,
         "rs": 95,
         "eps": 90,
@@ -3315,7 +3267,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 44,
+        "earningsDays": 42,
         "earningsDisplay": "~2/2/2027",
         "topHeadline": "Agentic AI Adoption: AvePoint CRO Taylor Davenport and Chief Strategy & Customer Officer Ali Rohani, Live at NYSE",
         "topHeadlineSource": null,
@@ -3385,7 +3337,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 37,
+        "earningsDays": 35,
         "earningsDisplay": "~1/26/2027",
         "topHeadline": "Grid Dynamics to Host Analyst & Investor Day on March 24, 2027",
         "topHeadlineSource": null,
@@ -3455,7 +3407,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 36,
+        "earningsDays": 34,
         "earningsDisplay": "~1/25/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -3492,15 +3444,15 @@
         "layerStatus": "lead",
         "tier": "lead",
         "grade": "A",
-        "aPlusScore": 79,
+        "aPlusScore": 78,
         "gradeTone": "cyan",
-        "aPlusTip": "A (79/100) · Tape 27/50 (Thr +7, CR +12, Grn +8) · Struct 42/50 (RS +14, EMA/Fresh +14, PP/BO +6, Software×18 +8) · Group +2 (Layer RS 94 (+4), #80/124 (-2)) · Alpha +8 (PEAD +6, UDV +2)",
+        "aPlusTip": "A (78/100) · Tape 26/50 (Thr +7, CR +11, Grn +8) · Struct 42/50 (RS +14, EMA/Fresh +14, PP/BO +6, Software×18 +8) · Group +2 (Layer RS 94 (+4), #80/124 (-2)) · Alpha +8 (PEAD +6, UDV +2)",
         "price": 51.44,
         "chg": 3.75151,
         "fromOpen": 4.087414002428158,
         "thrust": 0.8,
         "zvr": 1.34,
-        "cr": 90,
+        "cr": 88,
         "rs": 93,
         "eps": 6,
         "adr": 6.3,
@@ -3517,7 +3469,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": 70,
+        "earningsDays": 68,
         "earningsDisplay": "~2/28/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -3571,7 +3523,7 @@
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": false,
-        "earningsDays": 42,
+        "earningsDays": 40,
         "is2dt": false,
         "is8w": false,
         "tags": [
@@ -3621,7 +3573,7 @@
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": false,
-        "earningsDays": 37,
+        "earningsDays": 35,
         "is2dt": false,
         "is8w": true,
         "tags": [
@@ -3671,7 +3623,7 @@
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": false,
-        "earningsDays": 44,
+        "earningsDays": 42,
         "is2dt": true,
         "is8w": false,
         "tags": [
@@ -3721,7 +3673,7 @@
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": false,
-        "earningsDays": 38,
+        "earningsDays": 36,
         "is2dt": false,
         "is8w": true,
         "tags": [
@@ -3754,7 +3706,91 @@
     "fourOfFiveCount": 0
   },
   "headlines": {
+    "BCO": [
+      {
+        "title": "Brink's Agrees to Sell NoteMachine/TestLink UK to Hyosung",
+        "source": "",
+        "date": "Dec-18-26 07:00AM",
+        "url": "/news/435128/brinks-agrees-to-sell-notemachinetestlink-uk-to-hyosung"
+      },
+      {
+        "title": "Boeing shares down as 777X engine seal fix fails testing",
+        "source": "",
+        "date": "Dec-14-26 11:00AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/boeing-shares-down-777x-engine-160000923.html"
+      }
+    ],
+    "AVPT": [
+      {
+        "title": "Agentic AI Adoption: AvePoint CRO Taylor Davenport and Chief Strategy & Customer Officer Ali Rohani, Live at NYSE",
+        "source": "",
+        "date": "Dec-15-26 12:34PM",
+        "url": "/news/433832/agentic-ai-adoption-avepoint-cro-taylor-davenport-and-chief-strategy-customer-officer-ali-rohani-live-at-nyse"
+      }
+    ],
+    "NTSK": [
+      {
+        "title": "Netskope Announces Skylight Agent Action Control for Endpoint to Control AI Agents Running Locally on Devices",
+        "source": "",
+        "date": "Dec-09-26 09:00AM",
+        "url": "/news/431768/netskope-announces-skylight-agent-action-control-for-endpoint-to-control-ai-agents-running-locally-on-devices"
+      },
+      {
+        "title": "Mighty Capital Expands Senior Leadership Team as Firm Reaches Institutional Inflection Point",
+        "source": "",
+        "date": "Dec-08-26 09:48AM",
+        "url": "/news/431273/mighty-capital-expands-senior-leadership-team-as-firm-reaches-institutional-inflection-point"
+      }
+    ],
+    "TENB": [
+      {
+        "title": "Tenable Brings AI Model Independence to Exposure Management",
+        "source": "",
+        "date": "Dec-17-26 09:00AM",
+        "url": "/news/434774/tenable-brings-ai-model-independence-to-exposure-management"
+      },
+      {
+        "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
+        "source": "",
+        "date": "Dec-10-26 07:00AM",
+        "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
+      }
+    ],
+    "TPC": [
+      {
+        "title": "Tutor Perini, IBD's Stock Of The Day, Rebounds From Slump And Nears Breakout",
+        "source": "",
+        "date": "Dec-15-26 12:44PM",
+        "url": "https://www.investors.com/research/ibd-stock-of-the-day/tutor-perini-stock-of-the-day-ibd-ai-sp-500-buy-point?mod=IBD_FV"
+      },
+      {
+        "title": "Lunda Construction Awarded $48.5 Million Bridge and Highway Construction Package for the I-494: Airport to Highway 169 Project 2",
+        "source": "",
+        "date": "Dec-07-26 11:51AM",
+        "url": "/news/430787/lunda-construction-awarded-485-million-bridge-and-highway-construction-package-for-the-i-494-airport-to-highway-169-project-2"
+      }
+    ],
+    "ATEN": [
+      {
+        "title": "A10 Networks stock drops after $100M share offering announcement",
+        "source": "",
+        "date": "Dec-09-26 09:52AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/a10-networks-stock-drops-100m-145214892.html"
+      },
+      {
+        "title": "A10 Networks Announces Pricing of $100.0 Million Offering of Common Stock",
+        "source": "",
+        "date": "06:38AM",
+        "url": "/news/431597/a10-networks-announces-pricing-of-1000-million-offering-of-common-stock"
+      }
+    ],
     "PLTR": [
+      {
+        "title": "Stock Market Week Ahead: Challenges To A New Uptrend",
+        "source": "",
+        "date": "Dec-19-26 01:24PM",
+        "url": "https://www.investors.com/research/investing-action-plan/stock-market-week-ahead-challenges-to-a-new-uptrend?mod=IBD_FV"
+      },
       {
         "title": "How Palantir went from CIA-backed startup to S&P 500 AI stock",
         "source": "",
@@ -3766,12 +3802,20 @@
         "source": "",
         "date": "Dec-17-26 01:15PM",
         "url": "https://finance.yahoo.com/technology/ai/articles/citi-names-preferred-software-picks-181530414.html"
+      }
+    ],
+    "NSIT": [
+      {
+        "title": "Lands End Growth Initiatives Gain Traction; Focus Shifts to Margin Recovery  Quarterly Report",
+        "source": "",
+        "date": "Dec-09-26 02:41PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/lands-end-growth-initiatives-gain-194149242.html"
       },
       {
-        "title": "Why Is UBS Bullish on SpaceX Stock After a 35% Drop?",
+        "title": "Lands End Growth Initiatives Gain Traction; Focus Shifts to Margin Recovery  Downloadable Report",
         "source": "",
-        "date": "06:07AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/why-ubs-bullish-spacex-stock-110700472.html"
+        "date": "Dec-07-26 09:34AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/lands-end-growth-initiatives-gain-143405123.html"
       }
     ],
     "RPD": [
@@ -3794,160 +3838,6 @@
         "url": "/news/432356/rapid7-predicts-ai-accountability-and-exposure-intelligence-will-shape-cybersecurity-in-2027"
       }
     ],
-    "NSIT": [
-      {
-        "title": "Lands End Growth Initiatives Gain Traction; Focus Shifts to Margin Recovery  Quarterly Report",
-        "source": "",
-        "date": "Dec-09-26 02:41PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/lands-end-growth-initiatives-gain-194149242.html"
-      },
-      {
-        "title": "Lands End Growth Initiatives Gain Traction; Focus Shifts to Margin Recovery  Downloadable Report",
-        "source": "",
-        "date": "Dec-07-26 09:34AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/lands-end-growth-initiatives-gain-143405123.html"
-      }
-    ],
-    "ATEN": [
-      {
-        "title": "A10 Networks stock drops after $100M share offering announcement",
-        "source": "",
-        "date": "Dec-09-26 09:52AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/a10-networks-stock-drops-100m-145214892.html"
-      },
-      {
-        "title": "A10 Networks Announces Pricing of $100.0 Million Offering of Common Stock",
-        "source": "",
-        "date": "06:38AM",
-        "url": "/news/431597/a10-networks-announces-pricing-of-1000-million-offering-of-common-stock"
-      }
-    ],
-    "CSCO": [
-      {
-        "title": "Dow up 700 points on gains for shares of Cisco, 3M",
-        "source": "",
-        "date": "Dec-18-26 12:48PM",
-        "url": "https://www.marketwatch.com/data-news/dow-up-700-points-on-gains-for-shares-of-cisco-3m-532d7aa5-f8d17da1268b?mod=mw_FV"
-      },
-      {
-        "title": "Dow up nearly 850 points on gains for shares of Cisco, IBM",
-        "source": "",
-        "date": "11:47AM",
-        "url": "https://www.marketwatch.com/data-news/dow-up-nearly-850-points-on-gains-for-shares-of-cisco-ibm-61bfb40c-caef929326b9?mod=mw_FV"
-      },
-      {
-        "title": "IBM, Cisco share gains lead Dow's nearly 550-point rally",
-        "source": "",
-        "date": "10:46AM",
-        "url": "https://www.marketwatch.com/data-news/ibm-cisco-share-gains-lead-dow-s-nearly-550-point-rally-758b2d7f-1922db1d5261?mod=mw_FV"
-      }
-    ],
-    "AVPT": [
-      {
-        "title": "Agentic AI Adoption: AvePoint CRO Taylor Davenport and Chief Strategy & Customer Officer Ali Rohani, Live at NYSE",
-        "source": "",
-        "date": "Dec-15-26 12:34PM",
-        "url": "/news/433832/agentic-ai-adoption-avepoint-cro-taylor-davenport-and-chief-strategy-customer-officer-ali-rohani-live-at-nyse"
-      }
-    ],
-    "INSW": [
-      {
-        "title": "Buy the Dip in These Shipping Stocks Following Their Massive Dividends: ECO, INSW",
-        "source": "",
-        "date": "Dec-14-26 04:30PM",
-        "url": "/news/433439/buy-the-dip-in-these-shipping-stocks-following-their-massive-dividends-eco-insw"
-      },
-      {
-        "title": "Five Oil Stocks to Watch as the 2027 Glut Forecasts Pile Up",
-        "source": "",
-        "date": "Dec-10-26 06:00PM",
-        "url": "https://finance.yahoo.com/energy/articles/five-oil-stocks-watch-2027-230000872.html"
-      }
-    ],
-    "BCO": [
-      {
-        "title": "Brink's Agrees to Sell NoteMachine/TestLink UK to Hyosung",
-        "source": "",
-        "date": "Dec-18-26 07:00AM",
-        "url": "/news/435128/brinks-agrees-to-sell-notemachinetestlink-uk-to-hyosung"
-      },
-      {
-        "title": "Boeing shares down as 777X engine seal fix fails testing",
-        "source": "",
-        "date": "Dec-14-26 11:00AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/boeing-shares-down-777x-engine-160000923.html"
-      }
-    ],
-    "GEN": [
-      {
-        "title": "Norton VPN Eliminates the Need to Switch Locations with Industry-first Automatic Content Anywhere Feature",
-        "source": "",
-        "date": "Dec-10-26 09:00AM",
-        "url": "/news/432344/norton-vpn-eliminates-the-need-to-switch-locations-with-industry-first-automatic-content-anywhere-feature"
-      },
-      {
-        "title": "Gen Reveals Predictions for 2027 as AI Rewrites the Rules of Cybercrime",
-        "source": "",
-        "date": "Dec-09-26 09:00AM",
-        "url": "/news/431755/gen-reveals-predictions-for-2027-as-ai-rewrites-the-rules-of-cybercrime"
-      }
-    ],
-    "TENB": [
-      {
-        "title": "Tenable Brings AI Model Independence to Exposure Management",
-        "source": "",
-        "date": "Dec-17-26 09:00AM",
-        "url": "/news/434774/tenable-brings-ai-model-independence-to-exposure-management"
-      },
-      {
-        "title": "Verition Urges Varonis Board to Reassess $49.75 Proofpoint Acquisition",
-        "source": "",
-        "date": "Dec-10-26 07:00AM",
-        "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
-      }
-    ],
-    "GDYN": [
-      {
-        "title": "Grid Dynamics to Host Analyst & Investor Day on March 24, 2027",
-        "source": "",
-        "date": "Dec-09-26 09:15AM",
-        "url": "/news/431803/grid-dynamics-to-host-analyst-investor-day-on-march-24-2027"
-      }
-    ],
-    "FLR": [
-      {
-        "title": "Fluor stock gains after winning Azerbaijan refinery contract",
-        "source": "",
-        "date": "Dec-16-26 05:57PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/fluor-stock-gains-winning-azerbaijan-225735121.html"
-      },
-      {
-        "title": "Fluor Awarded Project Management Consulting Contract for Integrated Refinery and Petrochemical Project in Azerbaijan",
-        "source": "",
-        "date": "04:02PM",
-        "url": "/news/434399/fluor-awarded-project-management-consulting-contract-for-integrated-refinery-and-petrochemical-project-in-azerbaijan"
-      },
-      {
-        "title": "Fluor secures engineering and procurement contract for carbon capture project in Saskatchewan, Canada",
-        "source": "",
-        "date": "Dec-14-26 06:21AM",
-        "url": "https://finance.yahoo.com/energy/articles/fluor-secures-engineering-procurement-contract-112125180.html"
-      }
-    ],
-    "TPC": [
-      {
-        "title": "Tutor Perini, IBD's Stock Of The Day, Rebounds From Slump And Nears Breakout",
-        "source": "",
-        "date": "Dec-15-26 12:44PM",
-        "url": "https://www.investors.com/research/ibd-stock-of-the-day/tutor-perini-stock-of-the-day-ibd-ai-sp-500-buy-point?mod=IBD_FV"
-      },
-      {
-        "title": "Lunda Construction Awarded $48.5 Million Bridge and Highway Construction Package for the I-494: Airport to Highway 169 Project 2",
-        "source": "",
-        "date": "Dec-07-26 11:51AM",
-        "url": "/news/430787/lunda-construction-awarded-485-million-bridge-and-highway-construction-package-for-the-i-494-airport-to-highway-169-project-2"
-      }
-    ],
     "DLTR": [
       {
         "title": "Dollar General's Next CEO Gets a Clean Slate. Citi Says Buy.",
@@ -3968,6 +3858,48 @@
         "url": "/news/431935/is-costco-stock-a-buy-ahead-of-q1-earnings"
       }
     ],
+    "GEN": [
+      {
+        "title": "Norton VPN Eliminates the Need to Switch Locations with Industry-first Automatic Content Anywhere Feature",
+        "source": "",
+        "date": "Dec-10-26 09:00AM",
+        "url": "/news/432344/norton-vpn-eliminates-the-need-to-switch-locations-with-industry-first-automatic-content-anywhere-feature"
+      },
+      {
+        "title": "Gen Reveals Predictions for 2027 as AI Rewrites the Rules of Cybercrime",
+        "source": "",
+        "date": "Dec-09-26 09:00AM",
+        "url": "/news/431755/gen-reveals-predictions-for-2027-as-ai-rewrites-the-rules-of-cybercrime"
+      }
+    ],
+    "FLR": [
+      {
+        "title": "Global energy construction is beginning to boom from Middle East rebuild to AI powerjust not the way it was envisioned",
+        "source": "",
+        "date": "Today 03:13AM",
+        "url": "https://finance.yahoo.com/energy/articles/global-energy-construction-beginning-boom-081300030.html"
+      },
+      {
+        "title": "Fluor stock gains after winning Azerbaijan refinery contract",
+        "source": "",
+        "date": "Dec-16-26 05:57PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/fluor-stock-gains-winning-azerbaijan-225735121.html"
+      },
+      {
+        "title": "Fluor Awarded Project Management Consulting Contract for Integrated Refinery and Petrochemical Project in Azerbaijan",
+        "source": "",
+        "date": "04:02PM",
+        "url": "/news/434399/fluor-awarded-project-management-consulting-contract-for-integrated-refinery-and-petrochemical-project-in-azerbaijan"
+      }
+    ],
+    "GDYN": [
+      {
+        "title": "Grid Dynamics to Host Analyst & Investor Day on March 24, 2027",
+        "source": "",
+        "date": "Dec-09-26 09:15AM",
+        "url": "/news/431803/grid-dynamics-to-host-analyst-investor-day-on-march-24-2027"
+      }
+    ],
     "QLYS": [
       {
         "title": "Online Threats, Strong Sales Send Qualys Shares Higher",
@@ -3980,6 +3912,26 @@
         "source": "",
         "date": "Dec-10-26 07:00AM",
         "url": "/news/432152/verition-urges-varonis-board-to-reassess-4975-proofpoint-acquisition"
+      }
+    ],
+    "CSCO": [
+      {
+        "title": "A 160-year-old paradox behind the AI boom may be breaking: Chart of the Day",
+        "source": "",
+        "date": "Today 09:00AM",
+        "url": "https://finance.yahoo.com/markets/article/a-160-year-old-paradox-behind-the-ai-boom-may-be-breaking-chart-of-the-day-140000184.html"
+      },
+      {
+        "title": "Dow up 700 points on gains for shares of Cisco, 3M",
+        "source": "",
+        "date": "Dec-18-26 12:48PM",
+        "url": "https://www.marketwatch.com/data-news/dow-up-700-points-on-gains-for-shares-of-cisco-3m-532d7aa5-f8d17da1268b?mod=mw_FV"
+      },
+      {
+        "title": "Dow up nearly 850 points on gains for shares of Cisco, IBM",
+        "source": "",
+        "date": "11:47AM",
+        "url": "https://www.marketwatch.com/data-news/dow-up-nearly-850-points-on-gains-for-shares-of-cisco-ibm-61bfb40c-caef929326b9?mod=mw_FV"
       }
     ]
   },
@@ -4221,17 +4173,17 @@
       "tier": "lead",
       "price": 204.26,
       "chg": 4.85626,
-      "volume": 42080734,
+      "volume": 42233994,
       "is9M": true,
       "dollarMove": 9.46,
       "fromOpen": 4.334056953134979,
-      "zvr": 2.52,
+      "zvr": 2.53,
       "cr": 83,
       "rs": 93,
       "eps": 99,
       "epsTip": "EPS Rating 99 — last qtr +200% · prior qtr +200% · 3-yr median +110%/yr",
       "epsAccel": false,
-      "earningsDays": 41,
+      "earningsDays": 39,
       "earningsDisplay": "~1/30/2027",
       "adr": 4.7,
       "off52": -4.1,
@@ -4277,6 +4229,73 @@
       "isNewMover": false
     },
     {
+      "ticker": "RELY",
+      "company": "Remitly Global, Inc.",
+      "theme": "Software",
+      "themeId": "software",
+      "layer": "Infrastructure Software",
+      "layerStatus": "lag",
+      "layerRank": 65,
+      "layerFlags": [],
+      "tier": "lead",
+      "price": 26.685,
+      "chg": 4.25864,
+      "volume": 8170987,
+      "is9M": false,
+      "dollarMove": 1.09,
+      "fromOpen": 4.1569086651053855,
+      "zvr": 2.11,
+      "cr": 97,
+      "rs": 94,
+      "eps": 91,
+      "epsTip": "EPS Rating 91 — last qtr +200% · prior qtr +200% · 3-yr median -100%/yr",
+      "epsAccel": false,
+      "earningsDays": 41,
+      "earningsDisplay": "~2/1/2027",
+      "adr": 4.8,
+      "off52": -4.7,
+      "sma20Pct": 12.9,
+      "ext20Adr": 2.67,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 3,
+      "avgDollarVol": 90508794,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 83.6,
+      "alphaPts": 13,
+      "guiraoResistance": 26.72,
+      "pivotGapPct": -0.13,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": true,
+      "overheadResistance": false,
+      "peadDoubleBeat": true,
+      "lastEpsSurprisePct": 104.5,
+      "lastRevenueSurprisePct": 0.41,
+      "positiveSurpriseStreak": 4,
+      "instNetChangePct": null,
+      "udv20": 1.82,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
       "ticker": "ATEN",
       "company": "A10 Networks, Inc.",
       "theme": "Software",
@@ -4298,7 +4317,7 @@
       "eps": 37,
       "epsTip": "EPS Rating 37 — last qtr -20% · prior qtr +31% · 3-yr median -33%/yr (incl. −20 for 2 down yr)",
       "epsAccel": false,
-      "earningsDays": 44,
+      "earningsDays": 42,
       "earningsDisplay": "~2/2/2027",
       "adr": 6.2,
       "off52": -1.2,
@@ -4355,7 +4374,7 @@
       "tier": "lead",
       "price": 173.86,
       "chg": 4.60261,
-      "volume": 1218344,
+      "volume": 1218368,
       "is9M": false,
       "dollarMove": 7.65,
       "fromOpen": 4.307655387569009,
@@ -4365,7 +4384,7 @@
       "eps": 86,
       "epsTip": "EPS Rating 86 — last qtr +74% · prior qtr +200% · 3-yr median -29%/yr (incl. −20 for 2 down yr)",
       "epsAccel": false,
-      "earningsDays": 44,
+      "earningsDays": 42,
       "earningsDisplay": "~2/2/2027",
       "adr": 5.9,
       "off52": -4.5,
@@ -4432,7 +4451,7 @@
       "eps": 23,
       "epsTip": "EPS Rating 23 — last qtr +21% · prior qtr -32% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
       "epsAccel": false,
-      "earningsDays": 37,
+      "earningsDays": 35,
       "earningsDisplay": "~1/26/2027",
       "adr": 4.1,
       "off52": 0,
@@ -4494,17 +4513,17 @@
       "tier": "lead",
       "price": 130.97,
       "chg": 4.59192,
-      "volume": 80802919,
+      "volume": 83990870,
       "is9M": true,
       "dollarMove": 5.75,
       "fromOpen": 4.2091024824952195,
-      "zvr": 2.68,
+      "zvr": 2.79,
       "cr": 80,
       "rs": 93,
       "eps": 68,
       "epsTip": "EPS Rating 68 — last qtr +53% · prior qtr +35% · 3-yr median -10%/yr (incl. −10 for 1 down yr) · accelerating",
       "epsAccel": true,
-      "earningsDays": 71,
+      "earningsDays": 69,
       "earningsDisplay": "~3/1/2027",
       "adr": 4.1,
       "off52": -1,
@@ -4527,7 +4546,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 76.3,
+      "score": 77.2,
       "alphaPts": 4,
       "guiraoResistance": 132.32,
       "pivotGapPct": -1.02,
@@ -4571,7 +4590,7 @@
       "eps": 45,
       "epsTip": "EPS Rating 45 — last qtr +4% · prior qtr -35% · 3-yr median +19%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 43,
+      "earningsDays": 41,
       "earningsDisplay": "~2/1/2027",
       "adr": 3.1,
       "off52": -5.7,
@@ -4617,6 +4636,73 @@
       "isNewMover": false
     },
     {
+      "ticker": "NTSK",
+      "company": "Netskope, Inc. Class A Common Stock",
+      "theme": "Software",
+      "themeId": "software",
+      "layer": "IT Services",
+      "layerStatus": "weak",
+      "layerRank": 71,
+      "layerFlags": [],
+      "tier": "lead",
+      "price": 39.29,
+      "chg": 9.01776,
+      "volume": 26267308,
+      "is9M": true,
+      "dollarMove": 3.25,
+      "fromOpen": 5.57570871960229,
+      "zvr": 2,
+      "cr": 76,
+      "rs": 99,
+      "eps": 6,
+      "epsTip": "EPS Rating 6 — last qtr -100% · prior qtr -100% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
+      "epsAccel": false,
+      "earningsDays": 69,
+      "earningsDisplay": "~3/1/2027",
+      "adr": 8.3,
+      "off52": -3.6,
+      "sma20Pct": 22.6,
+      "ext20Adr": 2.73,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 6,
+      "avgDollarVol": 356059347,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "ZANGER",
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 68.6,
+      "alphaPts": 8,
+      "guiraoResistance": 40.75,
+      "pivotGapPct": -3.58,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": false,
+      "peadDoubleBeat": true,
+      "lastEpsSurprisePct": 69.71,
+      "lastRevenueSurprisePct": 2.25,
+      "positiveSurpriseStreak": 5,
+      "instNetChangePct": null,
+      "udv20": 1.68,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": true,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
       "ticker": "P",
       "company": "Everpure, Inc.",
       "theme": "AI Infra",
@@ -4643,7 +4729,7 @@
       "eps": 86,
       "epsTip": "EPS Rating 86 — last qtr +77% · prior qtr +57% · 3-yr median +55%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 58,
+      "earningsDays": 56,
       "earningsDisplay": "~2/16/2027",
       "adr": 6.4,
       "off52": -15.1,
@@ -4709,7 +4795,7 @@
       "eps": 95,
       "epsTip": "EPS Rating 95 — last qtr +200% · prior qtr +200% · 3-yr median -45%/yr (incl. −20 for 2 down yr)",
       "epsAccel": false,
-      "earningsDays": 48,
+      "earningsDays": 46,
       "earningsDisplay": "~2/6/2027",
       "adr": 3.8,
       "off52": -18.4,
@@ -4765,7 +4851,7 @@
       "tier": "lead",
       "price": 240.47,
       "chg": 6.4969,
-      "volume": 1762654,
+      "volume": 1762794,
       "is9M": false,
       "dollarMove": 14.67,
       "fromOpen": 4.4159791576204865,
@@ -4775,7 +4861,7 @@
       "eps": 60,
       "epsTip": "EPS Rating 60 — last qtr +15% · prior qtr +9% · 3-yr median +16%/yr",
       "epsAccel": false,
-      "earningsDays": 42,
+      "earningsDays": 40,
       "earningsDisplay": "~1/31/2027",
       "adr": 6.5,
       "off52": -6.1,
@@ -4841,7 +4927,7 @@
       "eps": 6,
       "epsTip": "EPS Rating 6 — last qtr -100% · prior qtr -100% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
       "epsAccel": false,
-      "earningsDays": 69,
+      "earningsDays": 67,
       "earningsDisplay": "~2/27/2027",
       "adr": 7.6,
       "off52": -6.2,
@@ -4886,72 +4972,6 @@
       "isNewMover": false
     },
     {
-      "ticker": "RELY",
-      "company": "Remitly Global, Inc.",
-      "theme": "Software",
-      "themeId": "software",
-      "layer": "Infrastructure Software",
-      "layerStatus": "lag",
-      "layerRank": 65,
-      "layerFlags": [],
-      "tier": "lead",
-      "price": 26.685,
-      "chg": 4.25864,
-      "volume": 7653802,
-      "is9M": false,
-      "dollarMove": 1.09,
-      "fromOpen": 4.1569086651053855,
-      "zvr": 1.97,
-      "cr": 97,
-      "rs": 94,
-      "eps": 91,
-      "epsTip": "EPS Rating 91 — last qtr +200% · prior qtr +200% · 3-yr median -100%/yr",
-      "epsAccel": false,
-      "earningsDays": 43,
-      "earningsDisplay": "~2/1/2027",
-      "adr": 4.8,
-      "off52": -4.7,
-      "sma20Pct": 12.9,
-      "ext20Adr": 2.67,
-      "isFresh": false,
-      "emaStack": true,
-      "ppCount": 3,
-      "avgDollarVol": 90508794,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%",
-        "SB$",
-        "QMAG"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 82.4,
-      "alphaPts": 13,
-      "guiraoResistance": 26.72,
-      "pivotGapPct": -0.13,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": true,
-      "overheadResistance": false,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 104.5,
-      "lastRevenueSurprisePct": 0.41,
-      "positiveSurpriseStreak": 4,
-      "instNetChangePct": null,
-      "udv20": 1.82,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "isNew": false,
-      "isNewMover": false
-    },
-    {
       "ticker": "APP",
       "company": "AppLovin Corporation",
       "theme": "Internet",
@@ -4963,17 +4983,17 @@
       "tier": null,
       "price": 491.71,
       "chg": 9.24947,
-      "volume": 13204846,
+      "volume": 13341128,
       "is9M": true,
       "dollarMove": 41.63,
       "fromOpen": 8.785398230088482,
-      "zvr": 2.2,
+      "zvr": 2.22,
       "cr": 91,
       "rs": 84,
       "eps": 93,
       "epsTip": "EPS Rating 93 — last qtr +56% · prior qtr +110% · 3-yr median +110%/yr",
       "epsAccel": false,
-      "earningsDays": 43,
+      "earningsDays": 41,
       "earningsDisplay": "~2/1/2027",
       "adr": 6.7,
       "off52": -33.4,
@@ -4995,7 +5015,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 81.7,
+      "score": 81.9,
       "alphaPts": 2,
       "guiraoResistance": 496.56,
       "pivotGapPct": -0.98,
@@ -5029,7 +5049,7 @@
       "tier": null,
       "price": 103.64,
       "chg": 5.72274,
-      "volume": 1000031,
+      "volume": 1000034,
       "is9M": false,
       "dollarMove": 5.61,
       "fromOpen": 4.776828590203697,
@@ -5039,7 +5059,7 @@
       "eps": 38,
       "epsTip": "EPS Rating 38 — last qtr -8% · prior qtr +3% · 3-yr median -23%/yr (incl. −20 for 2 down yr)",
       "epsAccel": false,
-      "earningsDays": 42,
+      "earningsDays": 40,
       "earningsDisplay": "~1/31/2027",
       "adr": 3.8,
       "off52": -2.5,
@@ -5105,7 +5125,7 @@
       "eps": 60,
       "epsTip": "EPS Rating 60 — last qtr -24% · prior qtr +11% · 3-yr median +48%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 31,
+      "earningsDays": 29,
       "earningsDisplay": "~1/20/2027",
       "adr": 3.9,
       "off52": -4.9,
@@ -5176,8 +5196,8 @@
       "eps": 85,
       "epsTip": "EPS Rating 85 — last qtr -9% · prior qtr +200% · 3-yr median +40%/yr",
       "epsAccel": false,
-      "earningsDays": -2,
-      "earningsDisplay": "12/18/2026",
+      "earningsDays": 1,
+      "earningsDisplay": "~12/23/2026",
       "adr": 3.4,
       "off52": -8.2,
       "sma20Pct": 8.3,
@@ -5232,17 +5252,17 @@
       "tier": null,
       "price": 119.17,
       "chg": 6.00427,
-      "volume": 8428744,
+      "volume": 8609540,
       "is9M": false,
       "dollarMove": 6.75,
       "fromOpen": 5.590997696260858,
-      "zvr": 1.31,
+      "zvr": 1.34,
       "cr": 94,
       "rs": 87,
       "eps": 32,
       "epsTip": "EPS Rating 32 — last qtr -24% · prior qtr -12% · 3-yr median -27%/yr (incl. −20 for 2 down yr)",
       "epsAccel": false,
-      "earningsDays": 45,
+      "earningsDays": 43,
       "earningsDisplay": "~2/3/2027",
       "adr": 4.9,
       "off52": -28,
@@ -5264,7 +5284,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 74.8,
+      "score": 75.1,
       "alphaPts": 8,
       "guiraoResistance": 119.59,
       "pivotGapPct": -0.35,
@@ -5298,7 +5318,7 @@
       "tier": null,
       "price": 176.25,
       "chg": 5.58318,
-      "volume": 2446265,
+      "volume": 2446822,
       "is9M": false,
       "dollarMove": 9.32,
       "fromOpen": 3.7802508390743617,
@@ -5308,7 +5328,7 @@
       "eps": 51,
       "epsTip": "EPS Rating 51 — last qtr 0% · prior qtr +3% · 3-yr median +13%/yr",
       "epsAccel": false,
-      "earningsDays": 37,
+      "earningsDays": 35,
       "earningsDisplay": "~1/26/2027",
       "adr": 3.9,
       "off52": -9.8,
@@ -5369,17 +5389,17 @@
       "tier": null,
       "price": 409.15,
       "chg": 5.02336,
-      "volume": 2466789,
+      "volume": 2469218,
       "is9M": false,
       "dollarMove": 19.57,
       "fromOpen": 4.982936905036817,
-      "zvr": 2.9,
+      "zvr": 2.91,
       "cr": 91,
       "rs": 83,
       "eps": 25,
       "epsTip": "EPS Rating 25 — last qtr -100% · prior qtr +147% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 43,
+      "earningsDays": 41,
       "earningsDisplay": "~2/1/2027",
       "adr": 4.1,
       "off52": -9,
@@ -5435,17 +5455,17 @@
       "tier": "lead",
       "price": 67.7,
       "chg": 16.24313,
-      "volume": 6433518,
+      "volume": 6486545,
       "is9M": false,
       "dollarMove": 9.46,
       "fromOpen": 15.904810820065073,
-      "zvr": 1.56,
+      "zvr": 1.57,
       "cr": 94,
       "rs": 97,
       "eps": 17,
       "epsTip": "EPS Rating 17 — last qtr -100% · prior qtr -100% · 3-yr median -100%/yr",
       "epsAccel": false,
-      "earningsDays": 49,
+      "earningsDays": 47,
       "earningsDisplay": "~2/7/2027",
       "adr": 12.4,
       "off52": -22,
@@ -5467,7 +5487,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 72,
+      "score": 72.1,
       "alphaPts": 2,
       "guiraoResistance": 68.31,
       "pivotGapPct": -0.89,
@@ -5490,72 +5510,6 @@
       "isNewMover": false
     },
     {
-      "ticker": "NTSK",
-      "company": "Netskope, Inc. Class A Common Stock",
-      "theme": "Software",
-      "themeId": "software",
-      "layer": "IT Services",
-      "layerStatus": "weak",
-      "layerRank": 71,
-      "layerFlags": [],
-      "tier": "lead",
-      "price": 39.29,
-      "chg": 9.01776,
-      "volume": 25796993,
-      "is9M": true,
-      "dollarMove": 3.25,
-      "fromOpen": 5.57570871960229,
-      "zvr": 1.97,
-      "cr": 76,
-      "rs": 99,
-      "eps": 6,
-      "epsTip": "EPS Rating 6 — last qtr -100% · prior qtr -100% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
-      "epsAccel": false,
-      "earningsDays": 71,
-      "earningsDisplay": "~3/1/2027",
-      "adr": 8.3,
-      "off52": -3.6,
-      "sma20Pct": 22.6,
-      "ext20Adr": 2.73,
-      "isFresh": false,
-      "emaStack": true,
-      "ppCount": 6,
-      "avgDollarVol": 356059347,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%",
-        "SB$",
-        "QMAG"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 68.3,
-      "alphaPts": 8,
-      "guiraoResistance": 40.75,
-      "pivotGapPct": -3.58,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": false,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 69.71,
-      "lastRevenueSurprisePct": 2.25,
-      "positiveSurpriseStreak": 5,
-      "instNetChangePct": null,
-      "udv20": 1.68,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": true,
-      "isNew": false,
-      "isNewMover": false
-    },
-    {
       "ticker": "AVPT",
       "company": "AvePoint, Inc.",
       "theme": "Software",
@@ -5567,17 +5521,17 @@
       "tier": "lead",
       "price": 19.29,
       "chg": 4.49621,
-      "volume": 4649661,
+      "volume": 4667370,
       "is9M": false,
       "dollarMove": 0.83,
       "fromOpen": 3.487124463519309,
-      "zvr": 2.02,
+      "zvr": 2.03,
       "cr": 89,
       "rs": 95,
       "eps": 90,
       "epsTip": "EPS Rating 90 — last qtr +200% · prior qtr +200% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 44,
+      "earningsDays": 42,
       "earningsDisplay": "~2/2/2027",
       "adr": 4,
       "off52": -0.5,
@@ -5599,7 +5553,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 68.2,
+      "score": 68.3,
       "alphaPts": -2,
       "guiraoResistance": 19.39,
       "pivotGapPct": -0.52,
@@ -5643,7 +5597,7 @@
       "eps": 83,
       "epsTip": "EPS Rating 83 — last qtr +94% · prior qtr +200% · 3-yr median -67%/yr (incl. −30 for 3 down yr)",
       "epsAccel": false,
-      "earningsDays": 34,
+      "earningsDays": 32,
       "earningsDisplay": "~1/23/2027",
       "adr": 3.6,
       "off52": -7.3,
@@ -5699,7 +5653,7 @@
       "tier": "lead",
       "price": 179.37,
       "chg": 3.86219,
-      "volume": 1492782,
+      "volume": 1492822,
       "is9M": false,
       "dollarMove": 6.67,
       "fromOpen": 2.6496509099233068,
@@ -5709,7 +5663,7 @@
       "eps": 30,
       "epsTip": "EPS Rating 30 — last qtr -4% · prior qtr -51% · 3-yr median -27%/yr (incl. −20 for 2 down yr)",
       "epsAccel": false,
-      "earningsDays": 36,
+      "earningsDays": 34,
       "earningsDisplay": "~1/25/2027",
       "adr": 4.6,
       "off52": -2.5,
@@ -5765,7 +5719,7 @@
       "tier": null,
       "price": 13.88,
       "chg": 12.75386,
-      "volume": 5661940,
+      "volume": 5664932,
       "is9M": false,
       "dollarMove": 1.57,
       "fromOpen": 14.144736842105265,
@@ -5775,7 +5729,7 @@
       "eps": 18,
       "epsTip": "EPS Rating 18 — last qtr -100% · prior qtr -41% · 3-yr median -100%/yr",
       "epsAccel": false,
-      "earningsDays": 44,
+      "earningsDays": 42,
       "earningsDisplay": "~2/2/2027",
       "adr": 7.2,
       "off52": -20.2,
@@ -5831,7 +5785,7 @@
       "tier": "lead",
       "price": 26.67,
       "chg": 4.50627,
-      "volume": 2318937,
+      "volume": 2319052,
       "is9M": false,
       "dollarMove": 1.15,
       "fromOpen": 4.834905660377364,
@@ -5841,7 +5795,7 @@
       "eps": 94,
       "epsTip": "EPS Rating 94 — last qtr +109% · prior qtr +53% · 3-yr median +120%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 37,
+      "earningsDays": 35,
       "earningsDisplay": "~1/26/2027",
       "adr": 4,
       "off52": -8.5,
@@ -5863,7 +5817,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 63.2,
+      "score": 63.3,
       "alphaPts": 0,
       "guiraoResistance": 26.77,
       "pivotGapPct": -0.37,
