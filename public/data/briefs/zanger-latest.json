@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-21-1700",
-  "generatedAt": "2026-12-21T22:01:06.966Z",
+  "id": "zanger-2026-12-21-1744",
+  "generatedAt": "2026-12-21T22:44:41.120Z",
   "stamp": {
     "date": "2026-12-21",
-    "hhmm": "1700",
-    "pretty": "2026-12-21 17:00 ET",
+    "hhmm": "1744",
+    "pretty": "2026-12-21 17:44 ET",
     "hours": 17,
-    "minutes": 0,
+    "minutes": 44,
     "day": 1
   },
   "clock": {
@@ -16,13 +16,13 @@
   },
   "mode": "Live Intraday (859 quotes from https://themepulse.vercel.app)",
   "phase": {
-    "id": "close",
-    "label": "CLOSING BELL WRAP",
-    "subtitle": "End-of-day breakout hold check & tomorrow's focus list",
-    "accent": "#a78bfa"
+    "id": "midday",
+    "label": "INTRADAY UPDATE",
+    "subtitle": "Fresh breakouts, volume flow & tape health check",
+    "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-21",
-  "subject": "🏁 EOD Best Setups: U, GTLB, STGW · 27 BO · ⚠️ 8 DMG | SPY +0.6% QQQ +0.2% — 17:00 ET",
+  "subject": "🎯 Best Setups: U, GTLB, STGW · 27 BO · ⚠️ 8 DMG | SPY +0.6% QQQ +0.2% — 17:44 ET",
   "breakoutCount": 27,
   "moverCount": 28,
   "market": {
@@ -67,45 +67,45 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 731.5547,
-        "change": 0.07,
-        "changePct": 0.01
+        "price": 731.4451,
+        "change": -0.03,
+        "changePct": 0
       },
       {
         "name": "Nasdaq 100",
-        "price": 677.55,
-        "change": -0.44,
-        "changePct": -0.06
+        "price": 677.0393,
+        "change": -0.95,
+        "changePct": -0.14
       },
       {
         "name": "Russell 2000",
-        "price": 267.6619,
-        "change": 0.06,
-        "changePct": 0.02
+        "price": 267.7857,
+        "change": 0.19,
+        "changePct": 0.07
       },
       {
         "name": "Dow",
-        "price": 497.5342,
-        "change": 0.23,
-        "changePct": 0.05
+        "price": 497.48,
+        "change": 0.18,
+        "changePct": 0.04
       },
       {
         "name": "Crude Oil",
-        "price": 81.79,
-        "change": 1.1,
-        "changePct": 1.36324
+        "price": 81.81,
+        "change": 1.12,
+        "changePct": 1.38803
       },
       {
         "name": "Gold",
-        "price": 3635,
-        "change": -42.9,
-        "changePct": -1.16643
+        "price": 3634.7,
+        "change": -43.2,
+        "changePct": -1.17458
       },
       {
         "name": "BTC/USD",
-        "price": 44896.64,
-        "change": -1508.9,
-        "changePct": -3.25155
+        "price": 45087.02,
+        "change": -1318.52,
+        "changePct": -2.8413
       }
     ],
     "vix": {
@@ -4100,6 +4100,26 @@
     "fourOfFiveCount": 1
   },
   "headlines": {
+    "STGW": [
+      {
+        "title": "Stagwell Establishes AI-Agent Advertising as a Core Media Channel With New Mobian Integration",
+        "source": "",
+        "date": "Today 10:30AM",
+        "url": "/news/435688/stagwell-establishes-ai-agent-advertising-as-a-core-media-channel-with-new-mobian-integration"
+      },
+      {
+        "title": "Stagwell Media Names Michael Pecci EVP, Client Experience",
+        "source": "",
+        "date": "08:00AM",
+        "url": "/news/435516/stagwell-media-names-michael-pecci-evp-client-experience"
+      },
+      {
+        "title": "What New Balance, Old Navy and The North Face Got Right in 2026",
+        "source": "",
+        "date": "Dec-18-26 01:30PM",
+        "url": "https://finance.yahoo.com/media-advertising/articles/balance-old-navy-north-face-183000477.html"
+      }
+    ],
     "RBRK": [
       {
         "title": "Cybersecurity stocks could see another huge year in 2027 - and these three are favored picks",
@@ -4112,6 +4132,142 @@
         "source": "",
         "date": "Dec-08-26 04:05PM",
         "url": "https://www.businesswire.com/news/home/20261208316772/en/"
+      }
+    ],
+    "TPC": [
+      {
+        "title": "Tutor Perini, IBD's Stock Of The Day, Rebounds From Slump And Nears Breakout",
+        "source": "",
+        "date": "Dec-15-26 12:44PM",
+        "url": "https://www.investors.com/research/ibd-stock-of-the-day/tutor-perini-stock-of-the-day-ibd-ai-sp-500-buy-point?mod=IBD_FV"
+      }
+    ],
+    "U": [
+      {
+        "title": "Dow Jones Credit Card Giant Visa, GE Aerospace In Or Near Buy Zones",
+        "source": "",
+        "date": "Dec-15-26 12:12PM",
+        "url": "https://www.investors.com/stock-lists/stocks-near-a-buy-zone/dow-jones-visa-stock-v-new-buy-point?mod=IBD_FV"
+      },
+      {
+        "title": "The next stock-market winners are already revealing themselves. Here's where to look.",
+        "source": "",
+        "date": "Dec-12-26 08:30AM",
+        "url": "https://www.marketwatch.com/story/the-next-stock-market-winners-are-already-revealing-themselves-heres-where-to-look-4246d8f4?mod=mw_FV"
+      },
+      {
+        "title": "HIMS Stock Drops 13% This Week On Price Target Cuts: JPMorgan Says It Favors Internet Companies With Strong Fundamental Execution",
+        "source": "",
+        "date": "Dec-11-26 05:11PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/hims-stock-drops-13-week-221105240.html"
+      }
+    ],
+    "GTLB": [
+      {
+        "title": "GitLab 19.7 Helps Teams Reduce Risk as Agents Work Across Every Step of Software Delivery",
+        "source": "",
+        "date": "Dec-17-26 04:30PM",
+        "url": "https://www.businesswire.com/news/home/20261217299777/en/"
+      },
+      {
+        "title": "Q&A with Joe Montana about his venture capital business",
+        "source": "",
+        "date": "Dec-11-26 05:27PM",
+        "url": "https://finance.yahoo.com/small-business/articles/q-joe-montana-venture-capital-222750141.html"
+      },
+      {
+        "title": "GitLab Appoints Erin Brewer to Board of Directors",
+        "source": "",
+        "date": "Dec-09-26 09:05AM",
+        "url": "https://www.businesswire.com/news/home/20261209975373/en/Erin"
+      }
+    ],
+    "PACS": [
+      {
+        "title": "Exclusive: PACS Group CEO on sustaining growth, rebuilding trust and scaling up",
+        "source": "",
+        "date": "Dec-08-26 10:44AM",
+        "url": "https://finance.yahoo.com/healthcare/articles/exclusive-pacs-group-ceo-sustaining-154413060.html"
+      }
+    ],
+    "IMAX": [
+      {
+        "title": "IMAX Shatters Multiple Records on its Way to Second Best Weekend in Company History with $88 Million at the Global Box Office",
+        "source": "",
+        "date": "Today 08:30AM",
+        "url": "/news/435609/imax-shatters-multiple-records-on-its-way-to-second-best-weekend-in-company-history-with-88-million-at-the-global-box-office"
+      },
+      {
+        "title": "Disney Beats Doubters With Record-Smashing Debut for 'Avengers: Doomsday'",
+        "source": "",
+        "date": "Dec-20-26 03:12PM",
+        "url": "https://www.barrons.com/articles/disney-record-debut-avengers-doomsday-8180ebf9?mod=bar_FV"
+      },
+      {
+        "title": "'Dunesday' Showdown Reveals What's at Stake for Disney and Skydance",
+        "source": "",
+        "date": "Dec-17-26 02:48PM",
+        "url": "https://www.barrons.com/articles/dunesday-movies-disney-skydance-competition-stakes-001b1aa6?mod=bar_FV"
+      }
+    ],
+    "RBLX": [
+      {
+        "title": "What's Behind the Holiday Boost for Roblox Stock",
+        "source": "",
+        "date": "Today 04:21PM",
+        "url": "https://www.barrons.com/articles/roblox-stock-price-ratings-videogames-55246f84?mod=bar_FV"
+      },
+      {
+        "title": "RBLX Stock Jumps: Oppenheimer Lifts Target On Strongest Holiday Engagement Since 2019",
+        "source": "",
+        "date": "02:43PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/rblx-stock-jumps-oppenheimer-lifts-194311029.html"
+      },
+      {
+        "title": "Rare Earths Americas' Homer-A Grew 193% Since September: NYSE Content Update",
+        "source": "",
+        "date": "Dec-16-26 08:55AM",
+        "url": "/news/434238/rare-earths-americas-homer-a-grew-193-since-september-nyse-content-update"
+      }
+    ],
+    "BJRI": [
+      {
+        "title": "BJ's Restaurants Opens in Plainfield, Illinois",
+        "source": "",
+        "date": "Dec-15-26 04:30PM",
+        "url": "/news/433925/bjs-restaurants-opens-in-plainfield-illinois"
+      },
+      {
+        "title": "Jack in the Box appoints BJs vet as CFO",
+        "source": "",
+        "date": "Dec-11-26 10:02AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/jack-box-appoints-bj-vet-150200161.html"
+      },
+      {
+        "title": "Jack in the Box Names Tom Houdek CFO",
+        "source": "",
+        "date": "08:06AM",
+        "url": "https://finance.yahoo.com/small-business/articles/jack-box-names-tom-houdek-130611974.html"
+      }
+    ],
+    "ZS": [
+      {
+        "title": "Stock Market Today: Dow, S&P and Nasdaq set to advance for a fourth day; cybersecurity stocks climb as OpenAI AI agents go rogue; Anthropic joins key index: live updates",
+        "source": "",
+        "date": "Today 03:49AM",
+        "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-cybersecurity-stocks-openai-ai-agents-rogue?mod=mw_FV"
+      },
+      {
+        "title": "Stocks look set to extend gains amid more compelling valuations",
+        "source": "",
+        "date": "03:48AM",
+        "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-cybersecurity-stocks-openai-ai-agents-rogue/card/stocks-look-set-to-extend-gains-amid-more-compelling-valuations-EHVspArtdoEr93OZdU53?mod=mw_FV"
+      },
+      {
+        "title": "US Stock Indices End Week Higher Amid Rebound In AI Trade ANT, BB, MSFT, NKE In Focus",
+        "source": "",
+        "date": "Dec-18-26 08:02PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-indices-end-week-010235220.html"
       }
     ],
     "PD": [
@@ -4154,162 +4310,6 @@
         "source": "",
         "date": "Dec-10-26 07:00AM",
         "url": "/news/432161/tecnoglass-announces-fourth-quarter-2026-dividend"
-      }
-    ],
-    "TPC": [
-      {
-        "title": "Tutor Perini, IBD's Stock Of The Day, Rebounds From Slump And Nears Breakout",
-        "source": "",
-        "date": "Dec-15-26 12:44PM",
-        "url": "https://www.investors.com/research/ibd-stock-of-the-day/tutor-perini-stock-of-the-day-ibd-ai-sp-500-buy-point?mod=IBD_FV"
-      }
-    ],
-    "U": [
-      {
-        "title": "Dow Jones Credit Card Giant Visa, GE Aerospace In Or Near Buy Zones",
-        "source": "",
-        "date": "Dec-15-26 12:12PM",
-        "url": "https://www.investors.com/stock-lists/stocks-near-a-buy-zone/dow-jones-visa-stock-v-new-buy-point?mod=IBD_FV"
-      },
-      {
-        "title": "The next stock-market winners are already revealing themselves. Here's where to look.",
-        "source": "",
-        "date": "Dec-12-26 08:30AM",
-        "url": "https://www.marketwatch.com/story/the-next-stock-market-winners-are-already-revealing-themselves-heres-where-to-look-4246d8f4?mod=mw_FV"
-      },
-      {
-        "title": "HIMS Stock Drops 13% This Week On Price Target Cuts: JPMorgan Says It Favors Internet Companies With Strong Fundamental Execution",
-        "source": "",
-        "date": "Dec-11-26 05:11PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/hims-stock-drops-13-week-221105240.html"
-      }
-    ],
-    "RBLX": [
-      {
-        "title": "What's Behind the Holiday Boost for Roblox Stock",
-        "source": "",
-        "date": "Today 04:21PM",
-        "url": "https://www.barrons.com/articles/roblox-stock-price-ratings-videogames-55246f84?mod=bar_FV"
-      },
-      {
-        "title": "RBLX Stock Jumps: Oppenheimer Lifts Target On Strongest Holiday Engagement Since 2019",
-        "source": "",
-        "date": "02:43PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/rblx-stock-jumps-oppenheimer-lifts-194311029.html"
-      },
-      {
-        "title": "Rare Earths Americas' Homer-A Grew 193% Since September: NYSE Content Update",
-        "source": "",
-        "date": "Dec-16-26 08:55AM",
-        "url": "/news/434238/rare-earths-americas-homer-a-grew-193-since-september-nyse-content-update"
-      }
-    ],
-    "ZS": [
-      {
-        "title": "Stock Market Today: Dow, S&P and Nasdaq set to advance for a fourth day; cybersecurity stocks climb as OpenAI AI agents go rogue; Anthropic joins key index: live updates",
-        "source": "",
-        "date": "Today 03:49AM",
-        "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-cybersecurity-stocks-openai-ai-agents-rogue?mod=mw_FV"
-      },
-      {
-        "title": "Stocks look set to extend gains amid more compelling valuations",
-        "source": "",
-        "date": "03:48AM",
-        "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-cybersecurity-stocks-openai-ai-agents-rogue/card/stocks-look-set-to-extend-gains-amid-more-compelling-valuations-EHVspArtdoEr93OZdU53?mod=mw_FV"
-      },
-      {
-        "title": "US Stock Indices End Week Higher Amid Rebound In AI Trade ANT, BB, MSFT, NKE In Focus",
-        "source": "",
-        "date": "Dec-18-26 08:02PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-indices-end-week-010235220.html"
-      }
-    ],
-    "BJRI": [
-      {
-        "title": "BJ's Restaurants Opens in Plainfield, Illinois",
-        "source": "",
-        "date": "Dec-15-26 04:30PM",
-        "url": "/news/433925/bjs-restaurants-opens-in-plainfield-illinois"
-      },
-      {
-        "title": "Jack in the Box appoints BJs vet as CFO",
-        "source": "",
-        "date": "Dec-11-26 10:02AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/jack-box-appoints-bj-vet-150200161.html"
-      },
-      {
-        "title": "Jack in the Box Names Tom Houdek CFO",
-        "source": "",
-        "date": "08:06AM",
-        "url": "https://finance.yahoo.com/small-business/articles/jack-box-names-tom-houdek-130611974.html"
-      }
-    ],
-    "PACS": [
-      {
-        "title": "Exclusive: PACS Group CEO on sustaining growth, rebuilding trust and scaling up",
-        "source": "",
-        "date": "Dec-08-26 10:44AM",
-        "url": "https://finance.yahoo.com/healthcare/articles/exclusive-pacs-group-ceo-sustaining-154413060.html"
-      }
-    ],
-    "STGW": [
-      {
-        "title": "Stagwell Establishes AI-Agent Advertising as a Core Media Channel With New Mobian Integration",
-        "source": "",
-        "date": "Today 10:30AM",
-        "url": "/news/435688/stagwell-establishes-ai-agent-advertising-as-a-core-media-channel-with-new-mobian-integration"
-      },
-      {
-        "title": "Stagwell Media Names Michael Pecci EVP, Client Experience",
-        "source": "",
-        "date": "08:00AM",
-        "url": "/news/435516/stagwell-media-names-michael-pecci-evp-client-experience"
-      },
-      {
-        "title": "What New Balance, Old Navy and The North Face Got Right in 2026",
-        "source": "",
-        "date": "Dec-18-26 01:30PM",
-        "url": "https://finance.yahoo.com/media-advertising/articles/balance-old-navy-north-face-183000477.html"
-      }
-    ],
-    "GTLB": [
-      {
-        "title": "GitLab 19.7 Helps Teams Reduce Risk as Agents Work Across Every Step of Software Delivery",
-        "source": "",
-        "date": "Dec-17-26 04:30PM",
-        "url": "https://www.businesswire.com/news/home/20261217299777/en/"
-      },
-      {
-        "title": "Q&A with Joe Montana about his venture capital business",
-        "source": "",
-        "date": "Dec-11-26 05:27PM",
-        "url": "https://finance.yahoo.com/small-business/articles/q-joe-montana-venture-capital-222750141.html"
-      },
-      {
-        "title": "GitLab Appoints Erin Brewer to Board of Directors",
-        "source": "",
-        "date": "Dec-09-26 09:05AM",
-        "url": "https://www.businesswire.com/news/home/20261209975373/en/Erin"
-      }
-    ],
-    "IMAX": [
-      {
-        "title": "IMAX Shatters Multiple Records on its Way to Second Best Weekend in Company History with $88 Million at the Global Box Office",
-        "source": "",
-        "date": "Today 08:30AM",
-        "url": "/news/435609/imax-shatters-multiple-records-on-its-way-to-second-best-weekend-in-company-history-with-88-million-at-the-global-box-office"
-      },
-      {
-        "title": "Disney Beats Doubters With Record-Smashing Debut for 'Avengers: Doomsday'",
-        "source": "",
-        "date": "Dec-20-26 03:12PM",
-        "url": "https://www.barrons.com/articles/disney-record-debut-avengers-doomsday-8180ebf9?mod=bar_FV"
-      },
-      {
-        "title": "'Dunesday' Showdown Reveals What's at Stake for Disney and Skydance",
-        "source": "",
-        "date": "Dec-17-26 02:48PM",
-        "url": "https://www.barrons.com/articles/dunesday-movies-disney-skydance-competition-stakes-001b1aa6?mod=bar_FV"
       }
     ],
     "CHKP": [
