@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-21-0916.json",
+  "latest": "zanger-2026-12-21-1016.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-21-1016",
+      "file": "zanger-2026-12-21-1016.json",
+      "date": "2026-12-21",
+      "et": "2026-12-21 10:16 ET",
+      "phase": "open",
+      "label": "2026-12-21 10:16 ET · OPENING RANGE SCAN",
+      "subject": "🔔 Open Best Setups: PD, GCT, UPBD · 10 BO (5 NEW) · ⚠️ 8 DMG | SPY +0.4% QQQ -0.4% — 10:16 ET",
+      "breakoutCount": 10,
+      "moverCount": 13,
+      "decision": "NO",
+      "score": 59
+    },
     {
       "id": "zanger-2026-12-21-0916",
       "file": "zanger-2026-12-21-0916.json",
@@ -193,19 +206,6 @@
       "subject": "🎯 Best Setups: NSIT, QLYS, BJRI · 123 BO (8 NEW) · ⚠️ 8 DMG | SPY +1.6% QQQ +1.3% — 12:21 ET",
       "breakoutCount": 123,
       "moverCount": 134,
-      "decision": "NO",
-      "score": 59
-    },
-    {
-      "id": "zanger-2026-12-18-1131",
-      "file": "zanger-2026-12-18-1131.json",
-      "date": "2026-12-18",
-      "et": "2026-12-18 11:31 ET",
-      "phase": "midday",
-      "label": "2026-12-18 11:31 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: QLYS, NSIT, CRWD · 134 BO (39 NEW) · ⚠️ 8 DMG | SPY +1.3% QQQ +1.0% — 11:31 ET",
-      "breakoutCount": 134,
-      "moverCount": 151,
       "decision": "NO",
       "score": 59
     }
