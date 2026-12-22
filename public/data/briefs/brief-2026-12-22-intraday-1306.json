@@ -1,0 +1,613 @@
+{
+  "id": "brief-2026-12-22-intraday-1306",
+  "type": "intraday",
+  "date": "2026-12-22",
+  "timestamp": "2026-12-22T13:06:00-08:00",
+  "scanNumber": 7,
+  "regime": {
+    "gate": "NO",
+    "score": 57,
+    "exposure": "MINIMAL",
+    "label": "Chop",
+    "oneilTape": "WARNING",
+    "uptrendIndexes": "0/6",
+    "leaderDamageCount": 8,
+    "breakoutHoldRateToday": "29% (8/28)",
+    "breakoutSquatRateToday": "68% (19/28)",
+    "rolling5dHoldRate": "64% (35/55)",
+    "indexes": {
+      "SPY": {
+        "price": 728.61,
+        "chgPct": -0.39,
+        "cr": 92,
+        "distDays": 5,
+        "vs21e": "+0.9%",
+        "vs50d": "-1.6%",
+        "vs200d": "-1.1%"
+      },
+      "QQQ": {
+        "price": 669.05,
+        "chgPct": -1.26,
+        "cr": 84,
+        "distDays": 2,
+        "vs21e": "+1.7%",
+        "vs50d": "-0.9%",
+        "vs200d": "-2.7%"
+      },
+      "IWM": {
+        "price": 265.58,
+        "chgPct": -0.75,
+        "cr": 34,
+        "distDays": 6,
+        "vs21e": "-0.8%",
+        "vs50d": "-2.6%"
+      },
+      "RSP": {
+        "price": 214.53,
+        "chgPct": -0.12,
+        "cr": 62,
+        "distDays": 6,
+        "status": "CORRECTION"
+      },
+      "DIA": {
+        "price": 497.14,
+        "chgPct": -0.05,
+        "cr": 61,
+        "distDays": 6
+      },
+      "MDY": {
+        "price": 649.29,
+        "chgPct": -0.36,
+        "cr": 65,
+        "distDays": 4
+      }
+    }
+  },
+  "macroTape": {
+    "vix": {
+      "value": 17.39,
+      "chgPct": 2.29
+    },
+    "us10y": {
+      "value": 5.01
+    },
+    "wti": {
+      "value": 84.56,
+      "chgPct": 3.54
+    },
+    "dxyUup": {
+      "value": 29.68,
+      "chgPct": -0.03
+    },
+    "gold": {
+      "value": 3616,
+      "chgPct": -0.56
+    },
+    "silver": {
+      "value": 41.6,
+      "chgPct": -1.66
+    },
+    "btc": {
+      "value": 47239,
+      "chgPct": 5.01
+    }
+  },
+  "breakouts": [
+    {
+      "ticker": "MP",
+      "types": [
+        "SB4%",
+        "ZANGER"
+      ],
+      "price": 40.84,
+      "chgPct": 13.98,
+      "zvr": 4.5,
+      "thrust": 8.6,
+      "cr": 67,
+      "rs": 41,
+      "layer": "Battery Materials",
+      "note": "C 49; -46.8% off 52wH; China rare-earth retaliation bid, low RS/EPS."
+    },
+    {
+      "ticker": "KOS",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 14.2,
+      "zvr": 1.5,
+      "thrust": 3.2,
+      "cr": 88,
+      "rs": 63,
+      "layer": "E&P",
+      "note": "C 45; -49.4% off 52wH; WTI +3.54% bounce in Breaking Down layer."
+    },
+    {
+      "ticker": "TREX",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 6.2,
+      "zvr": 1.1,
+      "thrust": 1.8,
+      "cr": 98,
+      "rs": 80,
+      "layer": "Construction",
+      "note": "B 61; fresh closing standout, CR 98% on 1.1x ZVR."
+    },
+    {
+      "ticker": "AMR",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 5.5,
+      "zvr": 0.8,
+      "thrust": 1,
+      "cr": 87,
+      "rs": 34,
+      "layer": "Coal",
+      "note": "C 27; high CR bounce on light volume, weak RS/EPS."
+    },
+    {
+      "ticker": "UUUU",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 4.6,
+      "zvr": 1.8,
+      "thrust": 1,
+      "cr": 43,
+      "rs": 6,
+      "layer": "Uranium",
+      "note": "C 19; faded to CR 43% despite 1.8x ZVR; skip."
+    },
+    {
+      "ticker": "VIST",
+      "types": [
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 3.3,
+      "zvr": 1.1,
+      "thrust": 0.9,
+      "cr": 58,
+      "rs": 36,
+      "layer": "E&P Intl",
+      "note": "C 24; crude-driven bounce inside surging Weakening layer."
+    },
+    {
+      "ticker": "DHT",
+      "types": [
+        "SB4%"
+      ],
+      "price": 23.48,
+      "chgPct": 4.63,
+      "zvr": 0.7,
+      "thrust": 0.8,
+      "cr": 93,
+      "rs": 95,
+      "layer": "Tankers",
+      "note": "A+ 85 (4/5); #1 Top Stock, RS 95/EPS 97, strong CR 93% close on 0.7x ZVR."
+    },
+    {
+      "ticker": "UPBD",
+      "types": [
+        "SB4%"
+      ],
+      "price": 31.65,
+      "chgPct": 5.18,
+      "zvr": 0.7,
+      "thrust": 0.7,
+      "cr": 97,
+      "rs": 97,
+      "layer": "App Software",
+      "note": "A 74 (4/5); -7.0% off 52wH, CR 97% close, watch for volume expansion."
+    },
+    {
+      "ticker": "VG",
+      "types": [
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 3.5,
+      "zvr": 0.8,
+      "thrust": 0.7,
+      "cr": 71,
+      "rs": 81,
+      "layer": "Midstream + Pipelines",
+      "note": "B 56; fresh dual RS 81/EPS 91 breakout in Emerging layer."
+    },
+    {
+      "ticker": "CNR",
+      "types": [
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 3.4,
+      "zvr": 0.7,
+      "thrust": 0.6,
+      "cr": 94,
+      "rs": 33,
+      "layer": "Coal",
+      "note": "C 30; fresh CR 94% close but low RS 33 and light volume."
+    },
+    {
+      "ticker": "ECO",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 4.2,
+      "zvr": 0.6,
+      "thrust": 0.6,
+      "cr": 92,
+      "rs": 98,
+      "layer": "Containers + Mixed",
+      "note": "A 74 (4/5); dual RS 98/EPS 97, CR 92% close in 8/8 surging layer."
+    },
+    {
+      "ticker": "LPG",
+      "types": [
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 2.6,
+      "zvr": 1,
+      "thrust": 0.6,
+      "cr": 84,
+      "rs": 90,
+      "layer": "Midstream + Pipelines",
+      "note": "A 66; fresh dual RS 90/EPS 98 on 1.0x volume, CR 84%."
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "WATCH",
+      "ticker": "OKTA",
+      "price": 225.95,
+      "chgPct": 0.77,
+      "zvr": 0.66,
+      "cr": 92,
+      "rs": 96,
+      "alerts": [
+        "LATE 4B+",
+        "WAIT VOL"
+      ],
+      "note": "Upgraded to A+ 81 on late surge (-1.98% to +0.72% TP, CR 92%)."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "APPN",
+      "price": 56.92,
+      "chgPct": 4.33,
+      "zvr": 0.65,
+      "cr": 85,
+      "rs": 96,
+      "alerts": [
+        "THIN VOL +1",
+        "2Q DECEL",
+        "LATE 4B+"
+      ],
+      "note": "A 66; held gains well (CR 85%), wait for volume confirmation."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "SG",
+      "price": 12.64,
+      "chgPct": 2.93,
+      "zvr": 0.68,
+      "cr": 78,
+      "rs": 93,
+      "alerts": [
+        "THIN VOL +2"
+      ],
+      "note": "B 50; steady green close off morning dip."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "BOX",
+      "price": 45.91,
+      "chgPct": 1.46,
+      "zvr": 0.49,
+      "cr": 60,
+      "rs": 93,
+      "alerts": [],
+      "note": "B 58; quiet green close above LoD $45.41."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "GEN",
+      "price": null,
+      "chgPct": 0.71,
+      "zvr": 0.46,
+      "cr": 45,
+      "rs": 86,
+      "alerts": [],
+      "note": "B 56; modest green close, mid-range CR 45%."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "AMPL",
+      "price": null,
+      "chgPct": 0.08,
+      "zvr": 0.37,
+      "cr": 60,
+      "rs": 97,
+      "alerts": [],
+      "note": "C 49; flipped green at close on light 0.37x ZVR."
+    },
+    {
+      "list": "FLG",
+      "ticker": "GME",
+      "price": null,
+      "chgPct": 1.07,
+      "zvr": 0.32,
+      "cr": 62,
+      "rs": 11,
+      "alerts": [
+        "ER",
+        "RS <70"
+      ],
+      "note": "C 5; skip due to ER flag and RS 11."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "FLYW",
+      "price": 21.97,
+      "chgPct": -1.7,
+      "zvr": 0.58,
+      "cr": 30,
+      "rs": 89,
+      "alerts": [
+        "STOP WATCH"
+      ],
+      "note": "C 14; bounced off LoD $21.73 but weak CR 30%."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "PRCH",
+      "price": null,
+      "chgPct": -1.86,
+      "zvr": 0.48,
+      "cr": 39,
+      "rs": 97,
+      "alerts": [
+        "STOP WATCH"
+      ],
+      "note": "C 19; bounced off LoD $22.96 but still weak CR 39%."
+    }
+  ],
+  "layerUpdates": {
+    "summary": "16 Leading vs 8 Breaking Down (4 Emerging, 13 Weakening, 52 Surging Live); Tankers (+3.4%, 10/10) and Energy led on WTI +3.54% while Memory + Storage (-3.3%, 0/7) lagged on China chip-curb news.",
+    "rows": [
+      {
+        "layer": "Tankers",
+        "theme": "Energy / Maritime",
+        "status": "Leading",
+        "rank": 1,
+        "delta1w": null,
+        "todayPct": 3.4,
+        "thrust": null,
+        "leaders": [
+          "DHT",
+          "INSW",
+          "FRO"
+        ],
+        "note": "Score 98, 10/10 green."
+      },
+      {
+        "layer": "Dry Bulk",
+        "theme": "Maritime",
+        "status": "Leading",
+        "rank": 2,
+        "delta1w": null,
+        "todayPct": 1.1,
+        "thrust": null,
+        "leaders": [],
+        "note": "Score 96, 4/4 green."
+      },
+      {
+        "layer": "Refining",
+        "theme": "Energy",
+        "status": "Leading",
+        "rank": 3,
+        "delta1w": null,
+        "todayPct": 1.1,
+        "thrust": null,
+        "leaders": [],
+        "note": "Score 92, 9/13 green."
+      },
+      {
+        "layer": "Memory + Storage",
+        "theme": "Semis / Tech",
+        "status": "Leading",
+        "rank": 4,
+        "delta1w": null,
+        "todayPct": -3.3,
+        "thrust": -6.3,
+        "leaders": [],
+        "note": "Score 90, 0/7 green; hit by China chip export curbs."
+      },
+      {
+        "layer": "Vertical SaaS",
+        "theme": "Software",
+        "status": "Leading",
+        "rank": 5,
+        "delta1w": null,
+        "todayPct": 0.7,
+        "thrust": null,
+        "leaders": [
+          "APPN"
+        ],
+        "note": "Score 89, 10/14 green."
+      },
+      {
+        "layer": "Midstream + Pipelines",
+        "theme": "Energy",
+        "status": "Emerging",
+        "rank": null,
+        "delta1w": null,
+        "todayPct": 0.8,
+        "thrust": null,
+        "leaders": [
+          "VG",
+          "LPG"
+        ],
+        "note": "Score 86, 21/24 green."
+      },
+      {
+        "layer": "Social Media",
+        "theme": "Internet",
+        "status": "Emerging",
+        "rank": null,
+        "delta1w": null,
+        "todayPct": 1,
+        "thrust": null,
+        "leaders": [],
+        "note": "Score 84, 4/5 green."
+      },
+      {
+        "layer": "Oil Majors",
+        "theme": "Energy",
+        "status": "Weakening",
+        "rank": null,
+        "delta1w": null,
+        "todayPct": 1.9,
+        "thrust": 3.6,
+        "leaders": [],
+        "note": "Surging live: 12/12 green."
+      },
+      {
+        "layer": "Containers + Mixed",
+        "theme": "Maritime",
+        "status": "Weakening",
+        "rank": null,
+        "delta1w": null,
+        "todayPct": 1.3,
+        "thrust": null,
+        "leaders": [
+          "ECO"
+        ],
+        "note": "Surging live: 8/8 green."
+      },
+      {
+        "layer": "E&P",
+        "theme": "Energy",
+        "status": "Breaking Down",
+        "rank": null,
+        "delta1w": null,
+        "todayPct": 1.8,
+        "thrust": null,
+        "leaders": [
+          "KOS"
+        ],
+        "note": "Score 40; oversold bounce with crude."
+      }
+    ]
+  },
+  "intradayMovers": {
+    "carryoverStrong": [
+      "DHT",
+      "INSW",
+      "FRO",
+      "ECO",
+      "UPBD",
+      "KBR",
+      "SLDE",
+      "PAYC",
+      "OKTA",
+      "APPN"
+    ],
+    "freshThisHour": [
+      "TREX",
+      "LPG",
+      "VG",
+      "CNR"
+    ],
+    "fadedOrDamaged": [
+      "LAES",
+      "TWST",
+      "CDNA",
+      "SN",
+      "KOD",
+      "QNT",
+      "TXG",
+      "XNCR",
+      "SAIL",
+      "NET",
+      "RKLB"
+    ]
+  },
+  "leadingPulse": {
+    "status": "MIXED / SELECTIVE",
+    "tmlGreen": "21/46 (46%)",
+    "tmlNonHealthGreen": "13/31 (42%)",
+    "tmlCr65Plus": "41%",
+    "topGainers": [
+      "FTNT",
+      "OKTA",
+      "RBRK",
+      "BAH"
+    ],
+    "flatRecoveries": [
+      "PANW",
+      "S",
+      "PLTR"
+    ],
+    "stopWatch": [
+      "SAIL",
+      "NET",
+      "ZS"
+    ],
+    "topStocks": [
+      "DHT",
+      "INSW",
+      "AMC",
+      "ECO",
+      "UPBD",
+      "EXPO",
+      "GEO",
+      "FTNT",
+      "FRO",
+      "GCT"
+    ]
+  },
+  "extendedMovers": [
+    "MP",
+    "KOS"
+  ],
+  "breakdowns": [
+    "LAES",
+    "TWST",
+    "CDNA",
+    "SN",
+    "KOD",
+    "QNT",
+    "TXG",
+    "XNCR"
+  ],
+  "radar": [
+    {
+      "topic": "China Chip Export Curbs",
+      "impact": "Memory + Storage (-3.3%, 0/7) and XLK (-2.3%)",
+      "url": "https://247wallst.com/investing/2026/12/22/sandisk-drops-7-as-congress-sends-china-chip-curbs-to-trump-and-memory-stocks-sell-off-its-still-up-187-this-year/"
+    },
+    {
+      "topic": "KBR S&P SmallCap 600 Add & Trinzic Spin-Off",
+      "impact": "KBR $37.88 (+5.87%)",
+      "url": "https://www.gurufocus.com/news/9267946/kbr-joins-sp-smallcap-600-ahead-of-spinoff"
+    }
+  ],
+  "skipTraps": [
+    "MP",
+    "KOS",
+    "UUUU",
+    "AMR",
+    "GME",
+    "SAIL"
+  ],
+  "watchlist": "DHT,INSW,FRO,ECO,UPBD,OKTA,FTNT,KBR,SLDE,LPG,VG,APPN"
+}
