@@ -1,17 +1,15 @@
 {
- "generated": "2026-12-21T21:32",
- "universe": 2932,
- "in_layer": 2426,
+ "generated": "2026-12-22T08:51",
+ "universe": 2934,
+ "in_layer": 2428,
  "layers": 161,
  "checks": [
   {
    "id": "dead_curated",
    "label": "Curated layer tickers missing from the universe",
-   "count": 1,
-   "items": [
-    "Specialty Chemicals:TROX"
-   ],
-   "status": "warn",
+   "count": 0,
+   "items": [],
+   "status": "ok",
    "note": "acquired / renamed / delisted, or a new listing not yet ingested"
   },
   {
