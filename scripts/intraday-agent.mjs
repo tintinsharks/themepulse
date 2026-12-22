@@ -1,15 +1,20 @@
 #!/usr/bin/env node
-// ThemePulse — Stateful 15-Minute Intraday Analyst Runner
+// ThemePulse — Stateful 15-Minute Intraday Analyst Runner (All 7 Desk Modules)
 //
-// Runs live intraday ThemePulse scan + 30m pivots + VCS + My 2026 DNA,
-// compares against EVERY prior 15-minute checkpoint from today (and yesterday's close),
-// persists the rolling JSON/Markdown journal under reports/intraday-journal/,
-// and prints a cumulative delta desk briefing to stdout.
+// Runs live intraday ThemePulse scan + 30m pivots + VCS + My 2026 DNA +
+// live ThemePulse portfolio sync (/api/userdata), compares against EVERY prior
+// 15-minute checkpoint from today (and yesterday's close), persists the rolling
+// JSON/Markdown journal under reports/intraday-journal/, and prints a cumulative
+// desk briefing (or 4:05 PM ET Closing-Bell Wrap with --eod) to stdout.
 //
 // Usage:
-//   node scripts/intraday-agent.mjs --require-live     # RTH only (09:30–16:05 ET, Mon–Fri, non-holidays)
-//   node scripts/intraday-agent.mjs --force            # run outside RTH (e.g., EOD wrap or test)
-//   node scripts/intraday-agent.mjs --note "Thesis..." # append a timestamped qualitative desk note for today
+//   node scripts/intraday-agent.mjs --require-live           # RTH only (09:30–16:05 ET, Mon–Fri, non-holidays)
+//   node scripts/intraday-agent.mjs --require-live --eod     # 4:05 PM ET Closing-Bell Wrap & Tomorrow Game Plan
+//   node scripts/intraday-agent.mjs --force                  # run outside RTH (e.g., after-hours test)
+//   node scripts/intraday-agent.mjs --note "Thesis..."       # append qualitative desk note for today
+//   node scripts/intraday-agent.mjs --add-pos S 34.05 32.50 1000 2026-12-18
+//   node scripts/intraday-agent.mjs --close-pos S
+//   node scripts/intraday-agent.mjs --positions
 
 import fs from "node:fs";
 import path from "node:path";
@@ -24,6 +29,7 @@ import { zvrFor } from "../src/lead/math.js";
 import {
   buildIntradaySnapshot,
   computeIntradayProgression,
+  formatClosingWrapMarkdown,
   formatCumulativeAgentMarkdown,
   getEtClock,
   isRegularMarketHours,
@@ -32,7 +38,9 @@ import {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
+const BASE_URL = (process.env.TP_BASE_URL || "https://themepulse.vercel.app").replace(/\/$/, "");
 const JOURNAL_DIR = path.join(ROOT, "reports", "intraday-journal");
+const POSITIONS_PATH = path.join(JOURNAL_DIR, "positions.json");
 
 function readJsonSafe(filePath, fallback) {
   try {
@@ -73,6 +81,88 @@ function appendDeskNote(noteText, now = new Date()) {
   console.log(`LOGGED_DESK_NOTE (${et.date} ${et.hhmm} ET): ${noteText}`);
 }
 
+function loadLocalPositions() {
+  const raw = readJsonSafe(POSITIONS_PATH, []);
+  return Array.isArray(raw) ? raw : [];
+}
+
+function saveLocalPositions(list) {
+  fs.mkdirSync(JOURNAL_DIR, { recursive: true });
+  fs.writeFileSync(POSITIONS_PATH, JSON.stringify(list, null, 2), "utf8");
+}
+
+function handlePositionCli(args, now) {
+  const et = getEtClock(now);
+  const addIdx = args.indexOf("--add-pos");
+  if (addIdx >= 0) {
+    const ticker = String(args[addIdx + 1] || "").trim().toUpperCase();
+    const avgEntry = Number(args[addIdx + 2]);
+    const stop = Number(args[addIdx + 3]);
+    const shares = args[addIdx + 4] ? Number(args[addIdx + 4]) : null;
+    const entryDate = args[addIdx + 5] || et.date;
+    if (!ticker || !Number.isFinite(avgEntry) || avgEntry <= 0) {
+      console.error("Usage: --add-pos <TICKER> <AVG_ENTRY> [STOP] [SHARES] [YYYY-MM-DD]");
+      process.exit(1);
+    }
+    const list = loadLocalPositions().filter((p) => p.ticker !== ticker);
+    list.push({
+      ticker,
+      avgEntry,
+      stop: Number.isFinite(stop) && stop > 0 ? stop : null,
+      shares: Number.isFinite(shares) && shares > 0 ? shares : null,
+      entryDate,
+    });
+    saveLocalPositions(list);
+    console.log(`SAVED_POSITION: ${JSON.stringify(list[list.length - 1])}`);
+    return true;
+  }
+
+  const closeIdx = args.indexOf("--close-pos");
+  if (closeIdx >= 0) {
+    const ticker = String(args[closeIdx + 1] || "").trim().toUpperCase();
+    const list = loadLocalPositions().filter((p) => p.ticker !== ticker);
+    saveLocalPositions(list);
+    console.log(`CLOSED_POSITION: ${ticker} (${list.length} remaining in positions.json)`);
+    return true;
+  }
+
+  if (args.includes("--positions")) {
+    console.log(JSON.stringify(loadLocalPositions(), null, 2));
+    return true;
+  }
+  return false;
+}
+
+async function fetchRemotePortfolio(token) {
+  if (!token) return [];
+  try {
+    const resp = await fetch(`${BASE_URL}/api/userdata`, {
+      headers: { Authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!resp.ok) return [];
+    const data = await resp.json().catch(() => null);
+    return Array.isArray(data?.portfolio) ? data.portfolio : [];
+  } catch {
+    return [];
+  }
+}
+
+function mergeOpenPositions(localList, remotePortfolio) {
+  const byTk = new Map();
+  for (const r of remotePortfolio || []) {
+    const tk = String(typeof r === "string" ? r : r?.ticker || "").trim().toUpperCase();
+    if (!tk) continue;
+    byTk.set(tk, typeof r === "object" && r ? { ...r, ticker: tk } : { ticker: tk });
+  }
+  for (const l of localList || []) {
+    const tk = String(l?.ticker || "").trim().toUpperCase();
+    if (!tk) continue;
+    byTk.set(tk, { ...(byTk.get(tk) || {}), ...l, ticker: tk });
+  }
+  return [...byTk.values()];
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const now = new Date();
@@ -88,21 +178,49 @@ async function main() {
     return;
   }
 
+  if (handlePositionCli(args, now)) return;
+
   const offline = args.includes("--offline");
   const force = args.includes("--force");
+  const eod = args.includes("--eod");
   const noWrite = args.includes("--no-write");
   const requireLive = args.includes("--require-live");
 
   const rth = isRegularMarketHours(now, { isHolidayFn: isUsMarketHoliday });
-  if (!force && !offline && !rth.open) {
-    console.log(`SKIPPED_OUTSIDE_RTH: ${rth.reason}`);
-    return;
+  if (!force && !offline) {
+    if (eod) {
+      // Allow EOD wrap on weekdays (non-holidays) from 15:55–18:00 ET
+      const et = rth.et;
+      if (et.weekday === "Sat" || et.weekday === "Sun" || isUsMarketHoliday(et.date)) {
+        console.log(`SKIPPED_OUTSIDE_RTH: Weekend/Holiday (${et.pretty})`);
+        return;
+      }
+      if (et.mins < 15 * 60 + 55 || et.mins > 18 * 60) {
+        console.log(`SKIPPED_OUTSIDE_RTH: EOD wrap window is 15:55–18:00 ET (now ${et.pretty})`);
+        return;
+      }
+    } else if (!rth.open) {
+      console.log(`SKIPPED_OUTSIDE_RTH: ${rth.reason}`);
+      return;
+    }
   }
 
   const res = await runZangerScan({ offline, write: false });
   if (requireLive && !res.hasLiveQuotes) {
     console.error(`intraday-agent: live quotes required but unavailable (${res.mode}).`);
     process.exit(2);
+  }
+
+  // Load existing session passes early so we carry forward earlier-called tickers for Breakout Scorecard
+  const etNow = getEtClock(now);
+  const journalPath = path.join(JOURNAL_DIR, `${etNow.date}.json`);
+  const existingJournal = readJsonSafe(journalPath, { date: etNow.date, passes: [] });
+  const priorPasses = (existingJournal.passes || []).filter((p) => p.etTime !== etNow.hhmm);
+  const priorTickerSet = new Set();
+  for (const pass of priorPasses) {
+    for (const t of pass.trackedTickers || []) {
+      if (t?.ticker) priorTickerSet.add(t.ticker);
+    }
   }
 
   // Build freshest live price & ZVR maps for 30m pivots and daily VCS
@@ -134,36 +252,48 @@ async function main() {
   }
 
   const pivotCandidates = select30mPivotCandidates(res, now);
-  const [{ orhSet, pivotByTicker }, vcsByTicker] = !offline && res._token
+  const [{ orhSet, pivotByTicker }, vcsByTicker, remotePortfolio] = !offline && res._token
     ? await Promise.all([
         fetch30mPivots(pivotCandidates, res._token, { priceByTicker, stockMap: res.stockMap || {} }),
         fetchDailyVcsMap(pivotCandidates, res._token, { priceByTicker, zvrByTicker }),
+        fetchRemotePortfolio(res._token),
       ])
-    : [{ orhSet: new Set(), pivotByTicker: new Map() }, new Map()];
+    : [{ orhSet: new Set(), pivotByTicker: new Map() }, new Map(), []];
 
-  const snapshot = buildIntradaySnapshot({ res, orhSet, pivotByTicker, vcsByTicker, now });
-  const journalPath = path.join(JOURNAL_DIR, `${snapshot.date}.json`);
+  const openPositions = mergeOpenPositions(loadLocalPositions(), remotePortfolio);
+
+  const snapshot = buildIntradaySnapshot({
+    res,
+    orhSet,
+    pivotByTicker,
+    vcsByTicker,
+    extraTickers: [...priorTickerSet],
+    now,
+  });
+
   const mdPath = path.join(JOURNAL_DIR, `${snapshot.date}.md`);
+  const eodPath = path.join(JOURNAL_DIR, `${snapshot.date}-eod.md`);
   const notesPath = path.join(JOURNAL_DIR, `${snapshot.date}-notes.json`);
 
-  const existingJournal = readJsonSafe(journalPath, { date: snapshot.date, passes: [] });
-  const priorPasses = (existingJournal.passes || []).filter((p) => p.etTime !== snapshot.etTime);
   const prevDayClose = findPriorTradingDayClose(snapshot.date);
   const deskNotes = readJsonSafe(notesPath, []);
 
-  const progression = computeIntradayProgression(priorPasses, snapshot, prevDayClose);
-  const updatedJournal = upsertSessionSnapshot(existingJournal, snapshot);
-  const md = formatCumulativeAgentMarkdown({
-    current: snapshot,
-    progression,
-    history: priorPasses,
-    deskNotes,
+  const progression = computeIntradayProgression(priorPasses, snapshot, prevDayClose, {
+    openPositions,
+    liveQuotes: res.liveQuotes || new Map(),
+    stockMap: res.stockMap || {},
+    pivotByTicker,
+    now,
   });
+  const updatedJournal = upsertSessionSnapshot(existingJournal, snapshot);
+  const md = eod
+    ? formatClosingWrapMarkdown({ current: snapshot, progression, history: priorPasses, deskNotes })
+    : formatCumulativeAgentMarkdown({ current: snapshot, progression, history: priorPasses, deskNotes });
 
   if (!noWrite) {
     fs.mkdirSync(JOURNAL_DIR, { recursive: true });
     fs.writeFileSync(journalPath, JSON.stringify(updatedJournal, null, 2), "utf8");
-    fs.writeFileSync(mdPath, md, "utf8");
+    fs.writeFileSync(eod ? eodPath : mdPath, md, "utf8");
     fs.writeFileSync(path.join(JOURNAL_DIR, "latest.json"), JSON.stringify({ snapshot, progression }, null, 2), "utf8");
     fs.writeFileSync(path.join(JOURNAL_DIR, "latest.md"), md, "utf8");
   }

@@ -11,6 +11,7 @@
     "test": "node --test",
     "scan:zanger": "node scripts/zanger-scan.mjs",
     "intraday:agent": "node scripts/intraday-agent.mjs --require-live",
+    "intraday:eod": "node scripts/intraday-agent.mjs --require-live --eod",
     "sync:sheet": "node scripts/sync-sheet-setups.mjs",
     "scan:confluence": "node scripts/confluence-scan.mjs",
     "scan:atr": "node scripts/atr-alpha-scan.mjs",
