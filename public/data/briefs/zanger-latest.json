@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-22-1616",
-  "generatedAt": "2026-12-22T21:16:47.373Z",
+  "id": "zanger-2026-12-22-1821",
+  "generatedAt": "2026-12-22T23:21:59.387Z",
   "stamp": {
     "date": "2026-12-22",
-    "hhmm": "1616",
-    "pretty": "2026-12-22 16:16 ET",
-    "hours": 16,
-    "minutes": 16,
+    "hhmm": "1821",
+    "pretty": "2026-12-22 18:21 ET",
+    "hours": 18,
+    "minutes": 21,
     "day": 2
   },
   "clock": {
@@ -16,13 +16,13 @@
   },
   "mode": "Live Intraday (794 quotes from https://themepulse.vercel.app)",
   "phase": {
-    "id": "close",
-    "label": "CLOSING BELL WRAP",
-    "subtitle": "End-of-day breakout hold check & tomorrow's focus list",
-    "accent": "#a78bfa"
+    "id": "midday",
+    "label": "INTRADAY UPDATE",
+    "subtitle": "Fresh breakouts, volume flow & tape health check",
+    "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-22",
-  "subject": "🏁 EOD Best Setups: DHT, OKTA, ECO · 6 BO (1 NEW) · ⚠️ 8 DMG | SPY -0.4% QQQ -1.3% — 16:16 ET",
+  "subject": "🎯 Best Setups: DHT, OKTA, ECO · 6 BO · ⚠️ 8 DMG | SPY -0.4% QQQ -1.3% — 18:21 ET",
   "breakoutCount": 6,
   "moverCount": 6,
   "market": {
@@ -34,8 +34,8 @@
       {
         "ticker": "SPY",
         "name": "S&P 500",
-        "price": 728.67,
-        "change": -0.38415,
+        "price": 728.7,
+        "change": -0.38005,
         "cr": 92,
         "maStatus": "Below 50 & 200"
       },
@@ -50,67 +50,67 @@
       {
         "ticker": "IWM",
         "name": "Russell 2000",
-        "price": 265.62,
-        "change": -0.7362,
-        "cr": 34,
+        "price": 265.58,
+        "change": -0.75115,
+        "cr": 33,
         "maStatus": "Below 50 & 200"
       },
       {
         "ticker": "DIA",
         "name": "Dow 30",
-        "price": 497.14,
-        "change": -0.04825284,
-        "cr": 61,
+        "price": 497.12,
+        "change": -0.05227392,
+        "cr": 60,
         "maStatus": "Below 50 & 200"
       }
     ],
     "futures": [
       {
         "name": "S&P 500",
-        "price": 728.7,
-        "change": 0.03,
-        "changePct": 0
+        "price": 729.5689,
+        "change": 0.87,
+        "changePct": 0.12
       },
       {
         "name": "Nasdaq 100",
-        "price": 669.69,
-        "change": 0.5,
-        "changePct": 0.07
+        "price": 670.8635,
+        "change": 1.67,
+        "changePct": 0.25
       },
       {
         "name": "Russell 2000",
-        "price": 265.76999,
-        "change": 0.15,
-        "changePct": 0.06
+        "price": 266,
+        "change": 0.42,
+        "changePct": 0.16
       },
       {
         "name": "Dow",
-        "price": 497.12,
-        "change": -0.02,
-        "changePct": 0
+        "price": 497.5352,
+        "change": 0.42,
+        "changePct": 0.08
       },
       {
         "name": "Crude Oil",
-        "price": 84.5,
-        "change": 2.83,
-        "changePct": 3.46516
+        "price": 84.28,
+        "change": -0.24,
+        "changePct": -0.28396
       },
       {
         "name": "Gold",
-        "price": 3615.7,
-        "change": -20.2,
-        "changePct": -0.55557
+        "price": 3619.6,
+        "change": 3.8,
+        "changePct": 0.10509
       },
       {
         "name": "BTC/USD",
-        "price": 47255.4,
-        "change": 2271.685,
-        "changePct": 5.05002
+        "price": 48413.35,
+        "change": 3429.635,
+        "changePct": 7.62417
       }
     ],
     "vix": {
-      "price": 17.24,
-      "change": 1.41,
+      "price": 17.35,
+      "change": 2.06,
       "label": "Normal"
     },
     "tnx": {
@@ -129,7 +129,7 @@
         {
           "ticker": "XLC",
           "name": "Communication",
-          "change": 0.88089
+          "change": 0.87221
         },
         {
           "ticker": "XLP",
@@ -162,8 +162,8 @@
       "down4": 30,
       "t2108": 39.3,
       "ratio5d": 0,
-      "liveAdv": 359,
-      "liveDec": 426,
+      "liveAdv": 360,
+      "liveDec": 425,
       "livePctAdv": 46
     },
     "fomc": {
@@ -172,14 +172,14 @@
     },
     "commentary": [
       "Market Quality 57/100 (NO · MINIMAL size · Chop). Defensive tape — capital preservation mode; avoid forcing breakouts.",
-      "Index action: SPY -0.38% (CR 92%) · QQQ -1.30% (CR 84%) · IWM -0.74% (CR 34%) · DIA -0.05% (CR 61%). DIA leading vs QQQ lagging.",
-      "Breadth & rotation: 46% of liquid leaders green intraday (359↑ / 426↓); 9/11 sectors positive (leaders: XLE +1.5%, XLC +0.9%; laggards: XLK -2.3%, XLI -0.2%); 45% of stocks >50MA; Stockbee 4% movers 43↑ vs 30↓ (T2108 39.3%).",
-      "Tape & risk: VIX 17.24 (+1.4%) — normal volatility · 10Y yield 5.01% (+0.0%) · Breakout hold rate 6/41 (15%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 6 breakouts firing against a weak tape — demand top RS/CR and tight risk."
+      "Index action: SPY -0.38% (CR 92%) · QQQ -1.30% (CR 84%) · IWM -0.75% (CR 33%) · DIA -0.05% (CR 60%). DIA leading vs QQQ lagging.",
+      "Breadth & rotation: 46% of liquid leaders green intraday (360↑ / 425↓); 9/11 sectors positive (leaders: XLE +1.5%, XLC +0.9%; laggards: XLK -2.3%, XLI -0.2%); 45% of stocks >50MA; Stockbee 4% movers 43↑ vs 30↓ (T2108 39.3%).",
+      "Tape & risk: VIX 17.35 (+2.1%) — normal volatility · 10Y yield 5.01% (+0.0%) · Breakout hold rate 6/41 (15%) · ⚠️ 8 RS 90+ leaders hit hard on volume · 6 breakouts firing against a weak tape — demand top RS/CR and tight risk."
     ]
   },
   "delta": {
     "hasPriorState": true,
-    "newBreakoutCount": 1,
+    "newBreakoutCount": 0,
     "fadedCount": 12,
     "fadedBreakouts": [
       {
@@ -258,7 +258,7 @@
         "ticker": "VSEC",
         "theme": "Defense",
         "prevChg": 5.58225,
-        "chg": -4.40593,
+        "chg": -4.3914,
         "cr": 12,
         "reason": "dropped from breakout"
       },
@@ -295,7 +295,7 @@
         "list": "PORT",
         "theme": "Consumer",
         "chg": -6.94664,
-        "zvr": 1.58,
+        "zvr": 1.59,
         "cr": 25,
         "rs": 95,
         "tags": [
@@ -531,7 +531,7 @@
         "tier": null,
         "price": 2.62,
         "chg": -11.18644,
-        "volume": 37203081,
+        "volume": 37401624,
         "is9M": true,
         "dollarMove": -0.33,
         "fromOpen": -7.092198581560272,
@@ -591,7 +591,7 @@
         "tier": null,
         "price": 126.08,
         "chg": -9.31454,
-        "volume": 1669046,
+        "volume": 1674902,
         "is9M": false,
         "dollarMove": -12.95,
         "fromOpen": -6.897060995421644,
@@ -619,7 +619,7 @@
         "inCoreBase": true,
         "reclaim50": false,
         "below50": false,
-        "score": 50.7,
+        "score": 50.8,
         "alphaPts": 4,
         "guiraoResistance": 151.5,
         "pivotGapPct": -16.78,
@@ -651,7 +651,7 @@
         "tier": "lead",
         "price": 86.16,
         "chg": -7.24014,
-        "volume": 1410392,
+        "volume": 1411008,
         "is9M": false,
         "dollarMove": -6.73,
         "fromOpen": -6.307090039147456,
@@ -711,11 +711,11 @@
         "tier": "lead",
         "price": 235.76,
         "chg": -6.94664,
-        "volume": 3014500,
+        "volume": 3038085,
         "is9M": false,
         "dollarMove": -17.6,
         "fromOpen": -6.142760460209407,
-        "zvr": 1.58,
+        "zvr": 1.59,
         "cr": 25,
         "rs": 95,
         "eps": 63,
@@ -739,7 +739,7 @@
         "inCoreBase": true,
         "reclaim50": false,
         "below50": false,
-        "score": 56.3,
+        "score": 56.4,
         "alphaPts": 8,
         "guiraoResistance": 269.33,
         "pivotGapPct": -12.46,
@@ -776,7 +776,7 @@
         "tier": "lead",
         "price": 110.21,
         "chg": -6.04433,
-        "volume": 1222220,
+        "volume": 1224835,
         "is9M": false,
         "dollarMove": -7.09,
         "fromOpen": -6.044330775788575,
@@ -836,7 +836,7 @@
         "tier": "lead",
         "price": 62.96,
         "chg": -6.02985,
-        "volume": 3444250,
+        "volume": 3446179,
         "is9M": false,
         "dollarMove": -4.04,
         "fromOpen": -4.024390243902431,
@@ -896,11 +896,11 @@
         "tier": null,
         "price": 69.07,
         "chg": -5.50007,
-        "volume": 1843422,
+        "volume": 2034095,
         "is9M": false,
         "dollarMove": -4.02,
         "fromOpen": -3.2362006164191714,
-        "zvr": 0.68,
+        "zvr": 0.75,
         "cr": 21,
         "rs": 98,
         "eps": 12,
@@ -924,7 +924,7 @@
         "inCoreBase": true,
         "reclaim50": false,
         "below50": false,
-        "score": 39.7,
+        "score": 40.3,
         "alphaPts": 6,
         "guiraoResistance": 77.66,
         "pivotGapPct": -11.06,
@@ -961,7 +961,7 @@
         "tier": "lead",
         "price": 36.04,
         "chg": -5.30741,
-        "volume": 1788652,
+        "volume": 1789299,
         "is9M": false,
         "dollarMove": -2.02,
         "fromOpen": -4.250797024442088,
@@ -1096,17 +1096,17 @@
         "aPlusScore": 77,
         "gradeTone": "cyan",
         "aPlusTip": "A (77/100) · Tape 21/50 (Thr +1, CR +12, Grn +8) · Struct 39/50 (RS +15, EMA/Fresh +14, PP/BO +6, Cyber×2 +4) · Group +7 (Layer RS 100 (+4), Ind RS 80 (+3)) · Fund EPS 88 +2 · Alpha +8 (PEAD +6, UDV +2)",
-        "price": 225.84,
-        "chg": 0.71801,
-        "fromOpen": 1.5833033465275426,
+        "price": 225.95,
+        "chg": 0.76707,
+        "fromOpen": 1.6327815761065123,
         "thrust": 0.1,
-        "zvr": 0.67,
-        "cr": 92,
+        "zvr": 0.68,
+        "cr": 93,
         "rs": 96,
         "eps": 88,
         "adr": 7,
         "off52": -7.8,
-        "sma20Pct": 6.7,
+        "sma20Pct": 6.8,
         "isFresh": true,
         "emaStack": true,
         "ppCount": 3,
@@ -1253,7 +1253,7 @@
         "chg": 3.68272,
         "fromOpen": 4.571428571428582,
         "thrust": 0.3,
-        "zvr": 0.66,
+        "zvr": 0.67,
         "cr": 89,
         "rs": 96,
         "eps": 12,
@@ -1387,7 +1387,7 @@
         "chg": 0.93371,
         "fromOpen": 1.6455101081335188,
         "thrust": 0.2,
-        "zvr": 1.04,
+        "zvr": 1.1,
         "cr": 83,
         "rs": 84,
         "eps": 90,
@@ -1593,7 +1593,7 @@
         "chg": 2.51127,
         "fromOpen": 1.387127132861421,
         "thrust": 0.6,
-        "zvr": 0.77,
+        "zvr": 0.9,
         "cr": 83,
         "rs": 92,
         "eps": 70,
@@ -1624,14 +1624,14 @@
         "layerStatus": "weak",
         "tier": null,
         "grade": "B",
-        "aPlusScore": 58,
+        "aPlusScore": 59,
         "gradeTone": "amber",
-        "aPlusTip": "B (58/100) · Tape 22/50 (Thr +4, CR +10, Grn +8) · Struct 26/50 (RS +13, EMA/Fresh +6, PP/BO +2, Software×12 +5) · Group +4 (Ind RS 70 (+1), #1/47 (+3)) · Fund EPS 91 +2 · Alpha +4 (PEAD +4)",
+        "aPlusTip": "B (59/100) · Tape 23/50 (Thr +5, CR +10, Grn +8) · Struct 26/50 (RS +13, EMA/Fresh +6, PP/BO +2, Software×12 +5) · Group +4 (Ind RS 70 (+1), #1/47 (+3)) · Fund EPS 91 +2 · Alpha +4 (PEAD +4)",
         "price": 14.89,
         "chg": 2.19629,
         "fromOpen": 0.7442489851150258,
-        "thrust": 0.4,
-        "zvr": 0.74,
+        "thrust": 0.5,
+        "zvr": 0.97,
         "cr": 83,
         "rs": 89,
         "eps": 91,
@@ -1707,7 +1707,7 @@
         "chg": 2.21936,
         "fromOpen": 1.9243104554201418,
         "thrust": 0.7,
-        "zvr": 1.4,
+        "zvr": 1.41,
         "cr": 48,
         "rs": 86,
         "eps": 38,
@@ -1742,44 +1742,6 @@
             "url": "/news/435613/novatech-named-hp-commercial-channel-partner-of-the-year-2026"
           }
         ]
-      },
-      {
-        "ticker": "RSKD",
-        "company": "Riskified Ltd.",
-        "theme": "Software",
-        "layer": "Application Software",
-        "layerStatus": "lag",
-        "tier": "lead",
-        "grade": "B",
-        "aPlusScore": 53,
-        "gradeTone": "amber",
-        "aPlusTip": "B (53/100) · Tape 19/50 (Thr +6, CR +5, Grn +8) · Struct 34/50 (RS +15, EMA/Fresh +14, PP/BO +0, Software×12 +5) · Group -1 (Ind RS 71 (+1), #63/124 (-2)) · Fund 2Q EPS Decel -3 · Alpha +4 (Overhead -4, PEAD +6, UDV +2)",
-        "price": 10.92,
-        "chg": 2.63158,
-        "fromOpen": 2.824858757062154,
-        "thrust": 0.6,
-        "zvr": 1.05,
-        "cr": 57,
-        "rs": 97,
-        "eps": 16,
-        "adr": 4.8,
-        "off52": -2.3,
-        "sma20Pct": 4.9,
-        "isFresh": true,
-        "emaStack": true,
-        "ppCount": 0,
-        "avgDollarVol": 23294445,
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "inAdr5Liq": false,
-        "rsl": false,
-        "earningsDays": 47,
-        "earningsDisplay": "~2/8/2027",
-        "topHeadline": null,
-        "topHeadlineSource": null,
-        "topHeadlineUrl": null,
-        "headlines": []
       },
       {
         "ticker": "IBTA",
@@ -1858,6 +1820,44 @@
         "headlines": []
       },
       {
+        "ticker": "RSKD",
+        "company": "Riskified Ltd.",
+        "theme": "Software",
+        "layer": "Application Software",
+        "layerStatus": "lag",
+        "tier": "lead",
+        "grade": "B",
+        "aPlusScore": 52,
+        "gradeTone": "amber",
+        "aPlusTip": "B (52/100) · Tape 18/50 (Thr +6, CR +4, Grn +8) · Struct 34/50 (RS +15, EMA/Fresh +14, PP/BO +0, Software×12 +5) · Group -1 (Ind RS 71 (+1), #63/124 (-2)) · Fund 2Q EPS Decel -3 · Alpha +4 (Overhead -4, PEAD +6, UDV +2)",
+        "price": 10.92,
+        "chg": 2.63158,
+        "fromOpen": 2.824858757062154,
+        "thrust": 0.6,
+        "zvr": 1.06,
+        "cr": 55,
+        "rs": 97,
+        "eps": 16,
+        "adr": 4.8,
+        "off52": -2.3,
+        "sma20Pct": 4.9,
+        "isFresh": true,
+        "emaStack": true,
+        "ppCount": 0,
+        "avgDollarVol": 23294445,
+        "breakoutTypes": [],
+        "isBreakout": false,
+        "qualifiesZanger": false,
+        "inAdr5Liq": false,
+        "rsl": false,
+        "earningsDays": 47,
+        "earningsDisplay": "~2/8/2027",
+        "topHeadline": null,
+        "topHeadlineSource": null,
+        "topHeadlineUrl": null,
+        "headlines": []
+      },
+      {
         "ticker": "ANF",
         "company": "Abercrombie & Fitch Co.",
         "theme": "Consumer",
@@ -1865,14 +1865,14 @@
         "layerStatus": "lag",
         "tier": "lead",
         "grade": "B",
-        "aPlusScore": 51,
+        "aPlusScore": 52,
         "gradeTone": "amber",
-        "aPlusTip": "B (51/100) · Tape 15/50 (Thr +1, CR +6, Grn +8) · Struct 34/50 (RS +15, EMA/Fresh +14, PP/BO +2, Consumer×3 +3) · Group -6 (Layer RS 21 (-2), Ind RS 12 (-2), Wash-Over -2) · Alpha +8 (PEAD +6, UDV +2)",
+        "aPlusTip": "B (52/100) · Tape 16/50 (Thr +2, CR +6, Grn +8) · Struct 34/50 (RS +15, EMA/Fresh +14, PP/BO +2, Consumer×3 +3) · Group -6 (Layer RS 21 (-2), Ind RS 12 (-2), Wash-Over -2) · Alpha +8 (PEAD +6, UDV +2)",
         "price": 181.54,
         "chg": 1.12522,
         "fromOpen": 0.39263396560305086,
-        "thrust": 0.1,
-        "zvr": 0.63,
+        "thrust": 0.2,
+        "zvr": 1.05,
         "cr": 65,
         "rs": 96,
         "eps": 75,
@@ -1906,7 +1906,7 @@
         "aPlusACount": 4,
         "pctGreen": 52,
         "avgChg": 0.29,
-        "avgZvr": 0.66,
+        "avgZvr": 0.69,
         "avgRs": 93,
         "avgScore": 41,
         "breakoutCount": 0,
@@ -1990,7 +1990,7 @@
             "grade": "A",
             "aPlusScore": 67,
             "chg": 0.93371,
-            "zvr": 1.04,
+            "zvr": 1.1,
             "rs": 84,
             "isBreakout": false
           },
@@ -2086,8 +2086,8 @@
         "aCount": 1,
         "aPlusACount": 1,
         "pctGreen": 22,
-        "avgChg": -1.31,
-        "avgZvr": 0.56,
+        "avgChg": -1.3,
+        "avgZvr": 0.57,
         "avgRs": 94,
         "avgScore": 33,
         "breakoutCount": 0,
@@ -2143,8 +2143,8 @@
             "ticker": "OKTA",
             "grade": "A",
             "aPlusScore": 77,
-            "chg": 0.71801,
-            "zvr": 0.67,
+            "chg": 0.76707,
+            "zvr": 0.68,
             "rs": 96,
             "isBreakout": false
           },
@@ -2170,8 +2170,8 @@
             "ticker": "NET",
             "grade": "C",
             "aPlusScore": 23,
-            "chg": -2.45729,
-            "zvr": 0.32,
+            "chg": -2.36432,
+            "zvr": 0.36,
             "rs": 96,
             "isBreakout": false
           },
@@ -2180,7 +2180,7 @@
             "grade": "C",
             "aPlusScore": 23,
             "chg": -0.73944,
-            "zvr": 0.76,
+            "zvr": 0.79,
             "rs": 95,
             "isBreakout": false
           }
@@ -2194,7 +2194,7 @@
         "aPlusACount": 1,
         "pctGreen": 33,
         "avgChg": -0.96,
-        "avgZvr": 0.68,
+        "avgZvr": 0.75,
         "avgRs": 89,
         "avgScore": 33,
         "breakoutCount": 0,
@@ -2249,7 +2249,7 @@
             "grade": "A",
             "aPlusScore": 73,
             "chg": 3.68272,
-            "zvr": 0.66,
+            "zvr": 0.67,
             "rs": 96,
             "isBreakout": false
           },
@@ -2258,7 +2258,7 @@
             "grade": "C",
             "aPlusScore": 49,
             "chg": 0.43913,
-            "zvr": 0.55,
+            "zvr": 0.69,
             "rs": 94,
             "isBreakout": false
           },
@@ -2285,7 +2285,7 @@
             "grade": "C",
             "aPlusScore": 17,
             "chg": -4.85867,
-            "zvr": 0.85,
+            "zvr": 1.11,
             "rs": 92,
             "isBreakout": false
           }
@@ -2299,7 +2299,7 @@
         "aPlusACount": 0,
         "pctGreen": 50,
         "avgChg": 1.63,
-        "avgZvr": 0.77,
+        "avgZvr": 0.78,
         "avgRs": 81,
         "avgScore": 36,
         "breakoutCount": 1,
@@ -2349,7 +2349,7 @@
             "grade": "C",
             "aPlusScore": 48,
             "chg": 3.49279,
-            "zvr": 0.67,
+            "zvr": 0.68,
             "rs": 79,
             "isBreakout": false
           },
@@ -2367,7 +2367,7 @@
             "grade": "C",
             "aPlusScore": 12,
             "chg": -2.01807,
-            "zvr": 0.57,
+            "zvr": 0.58,
             "rs": 75,
             "isBreakout": false
           }
@@ -2381,7 +2381,7 @@
         "aPlusACount": 0,
         "pctGreen": 50,
         "avgChg": 0.12,
-        "avgZvr": 0.93,
+        "avgZvr": 0.97,
         "avgRs": 76,
         "avgScore": 33,
         "breakoutCount": 0,
@@ -2434,7 +2434,7 @@
             "grade": "B",
             "aPlusScore": 54,
             "chg": 2.21936,
-            "zvr": 1.4,
+            "zvr": 1.41,
             "rs": 86,
             "isBreakout": false
           },
@@ -2443,7 +2443,7 @@
             "grade": "C",
             "aPlusScore": 12,
             "chg": -1.97318,
-            "zvr": 0.47,
+            "zvr": 0.53,
             "rs": 65,
             "isBreakout": false
           }
@@ -2457,7 +2457,7 @@
         "aPlusACount": 0,
         "pctGreen": 33,
         "avgChg": -0.45,
-        "avgZvr": 0.83,
+        "avgZvr": 0.88,
         "avgRs": 88,
         "avgScore": 29,
         "breakoutCount": 0,
@@ -2506,9 +2506,9 @@
           {
             "ticker": "ANF",
             "grade": "B",
-            "aPlusScore": 51,
+            "aPlusScore": 52,
             "chg": 1.12522,
-            "zvr": 0.63,
+            "zvr": 1.05,
             "rs": 96,
             "isBreakout": false
           },
@@ -2658,7 +2658,7 @@
           "price": 235.76,
           "chg": -6.94664,
           "fromOpen": -6.142760460209407,
-          "zvr": 1.58,
+          "zvr": 1.59,
           "cr": 25,
           "rs": 95,
           "eps": 63,
@@ -2721,7 +2721,7 @@
           "chg": 1.45856,
           "fromOpen": 1.1010790574763174,
           "zvr": 0.63,
-          "cr": 59,
+          "cr": 56,
           "rs": 93,
           "eps": 95,
           "epsAccel": false,
@@ -2754,7 +2754,7 @@
           "price": 12.64,
           "chg": 2.9316,
           "fromOpen": 3.0154849225753955,
-          "zvr": 0.78,
+          "zvr": 0.84,
           "cr": 79,
           "rs": 93,
           "eps": 29,
@@ -2788,7 +2788,7 @@
           "price": 33.27,
           "chg": 0.09025271,
           "fromOpen": 0.37713078895760255,
-          "zvr": 0.59,
+          "zvr": 0.63,
           "cr": 59,
           "rs": 93,
           "eps": 35,
@@ -2849,12 +2849,12 @@
           "layer": "Vertical SaaS",
           "tier": "lead",
           "grade": "B",
-          "aPlusScore": 62,
-          "thrust": 0.2,
+          "aPlusScore": 63,
+          "thrust": 0.3,
           "price": 75.37,
           "chg": 1.08637,
           "fromOpen": 1.1406333870102037,
-          "zvr": 0.56,
+          "zvr": 0.81,
           "cr": 99,
           "rs": 91,
           "eps": 43,
@@ -2926,11 +2926,11 @@
           "grade": "A+",
           "aPlusScore": 81,
           "thrust": 0.1,
-          "price": 225.84,
-          "chg": 0.71801,
-          "fromOpen": 1.5833033465275426,
-          "zvr": 0.67,
-          "cr": 92,
+          "price": 225.95,
+          "chg": 0.76707,
+          "fromOpen": 1.6327815761065123,
+          "zvr": 0.68,
+          "cr": 93,
           "rs": 96,
           "eps": 88,
           "epsAccel": false,
@@ -2993,7 +2993,7 @@
           "price": 3.66,
           "chg": 3.68272,
           "fromOpen": 4.571428571428582,
-          "zvr": 0.66,
+          "zvr": 0.67,
           "cr": 89,
           "rs": 96,
           "eps": 12,
@@ -3057,7 +3057,7 @@
           "chg": 0.17683,
           "fromOpen": 0.41358936484490183,
           "zvr": 0.72,
-          "cr": 94,
+          "cr": 95,
           "rs": 92,
           "eps": 71,
           "epsAccel": false,
@@ -3193,11 +3193,11 @@
           "grade": "A+",
           "aPlusScore": 81,
           "thrust": 0.1,
-          "price": 225.84,
-          "chg": 0.71801,
-          "fromOpen": 1.5833033465275426,
-          "zvr": 0.67,
-          "cr": 92,
+          "price": 225.95,
+          "chg": 0.76707,
+          "fromOpen": 1.6327815761065123,
+          "zvr": 0.68,
+          "cr": 93,
           "rs": 96,
           "eps": 88,
           "epsAccel": false,
@@ -3230,7 +3230,7 @@
           "price": 3.66,
           "chg": 3.68272,
           "fromOpen": 4.571428571428582,
-          "zvr": 0.66,
+          "zvr": 0.67,
           "cr": 89,
           "rs": 96,
           "eps": 12,
@@ -3329,7 +3329,7 @@
           "price": 22.61,
           "chg": -0.26467,
           "fromOpen": -0.48415492957746276,
-          "zvr": 0.61,
+          "zvr": 0.62,
           "cr": 31,
           "rs": 96,
           "eps": 96,
@@ -3396,7 +3396,7 @@
           "price": 123.51,
           "chg": 0.43913,
           "fromOpen": 1.1340839303991768,
-          "zvr": 0.55,
+          "zvr": 0.69,
           "cr": 96,
           "rs": 94,
           "eps": 20,
@@ -3513,12 +3513,12 @@
         "aPlusScore": 81,
         "gradeTone": "cyan",
         "aPlusTip": "A (77/100) · Tape 21/50 (Thr +1, CR +12, Grn +8) · Struct 39/50 (RS +15, EMA/Fresh +14, PP/BO +6, Cyber×2 +4) · Group +7 (Layer RS 100 (+4), Ind RS 80 (+3)) · Fund EPS 88 +2 · Alpha +8 (PEAD +6, UDV +2)",
-        "price": 225.84,
-        "chg": 0.71801,
-        "fromOpen": 1.5833033465275426,
+        "price": 225.95,
+        "chg": 0.76707,
+        "fromOpen": 1.6327815761065123,
         "thrust": 0.1,
-        "zvr": 0.67,
-        "cr": 92,
+        "zvr": 0.68,
+        "cr": 93,
         "rs": 96,
         "eps": 88,
         "adr": 7,
@@ -3560,7 +3560,7 @@
           "8W",
           "PP3"
         ],
-        "stopPx": 210.03,
+        "stopPx": 210.13,
         "vsSpy": 1.1,
         "layerRs": 100,
         "roc2": 0,
@@ -3956,12 +3956,12 @@
         "layer": "Vertical SaaS",
         "tier": "lead",
         "grade": "B",
-        "aPlusScore": 62,
-        "thrust": 0.2,
+        "aPlusScore": 63,
+        "thrust": 0.3,
         "price": 75.37,
         "chg": 1.08637,
         "fromOpen": 1.1406333870102037,
-        "zvr": 0.56,
+        "zvr": 0.81,
         "cr": 99,
         "rs": 91,
         "eps": 43,
@@ -4007,26 +4007,32 @@
     "fourOfFiveCount": 5
   },
   "headlines": {
-    "TRMD": [
+    "BAND": [
       {
-        "title": "TORM plc: Financial Calendar 2027",
+        "title": "Our Twilio Stock Pick Keeps Rising-and Is Now in the S&P 500. Hold It.",
         "source": "",
-        "date": "Dec-21-26 02:29AM",
-        "url": "/news/435402/torm-plc-financial-calendar-2027"
-      },
-      {
-        "title": "TORM plc capital increase in connection with exercise of Restricted Share Units as part of TORM's incentive program",
-        "source": "",
-        "date": "Dec-16-26 03:58AM",
-        "url": "/news/434008/torm-plc-capital-increase-in-connection-with-exercise-of-restricted-share-units-as-part-of-torms-incentive-program"
+        "date": "Dec-09-26 01:17AM",
+        "url": "https://www.barrons.com/articles/our-twilio-stock-pick-keeps-rising-hold-3b332515?mod=bar_FV"
       }
     ],
-    "UI": [
+    "KBR": [
       {
-        "title": "Top Stock Reports for Pfizer, The TJX Companies & UBS",
+        "title": "SS&C, Miami International, KBR rise on S&P MidCap 400 and SmallCap 600 changes",
         "source": "",
-        "date": "Dec-10-26 03:08PM",
-        "url": "/news/432596/top-stock-reports-for-pfizer-the-tjx-companies-ubs"
+        "date": "Dec-16-26 06:38PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/ss-c-miami-international-kbr-233846442.html"
+      },
+      {
+        "title": "SS&C Technologies Holdings Set to Join S&P MidCap 400; KBR and Miami International Holdings to Join S&P SmallCap 600",
+        "source": "",
+        "date": "06:30PM",
+        "url": "/news/434488/ssc-technologies-holdings-set-to-join-sp-midcap-400-kbr-and-miami-international-holdings-to-join-sp-smallcap-600"
+      },
+      {
+        "title": "KBR Board of Directors Approves Spin-Off of Trinzic",
+        "source": "",
+        "date": "04:15PM",
+        "url": "/news/434438/kbr-board-of-directors-approves-spin-off-of-trinzic"
       }
     ],
     "NAT": [
@@ -4041,6 +4047,40 @@
         "source": "",
         "date": "Dec-16-26 05:18AM",
         "url": "/news/434016/nordic-american-tankers-ltd-nyse-nat-sale-of-suezmax-tanker-2010-in-excess-of-usd-100-mill-net-to-us"
+      }
+    ],
+    "UPBD": [
+      {
+        "title": "Why Is Upbound Group Stock Rising Today?",
+        "source": "",
+        "date": "Dec-18-26 08:22AM",
+        "url": "/news/435190/why-is-upbound-group-stock-rising-today"
+      },
+      {
+        "title": "Upbound Group, Inc. Declares Quarterly Cash Dividend of $0.39 for the First Quarter of 2027",
+        "source": "",
+        "date": "Dec-10-26 08:00AM",
+        "url": "https://www.businesswire.com/news/home/20261210417227/en/"
+      }
+    ],
+    "CHKP": [
+      {
+        "title": "Cybersecurity is turning into the next big AI trade after an 'unprecedented' wave of attacks",
+        "source": "",
+        "date": "Today 11:40AM",
+        "url": "https://www.marketwatch.com/story/cybersecurity-is-turning-into-the-next-big-ai-trade-after-an-unprecedented-wave-of-attacks-529e807c?mod=mw_FV"
+      },
+      {
+        "title": "As AI creates a cybersecurity nightmare for companies, these stocks could make a fortune: BofA",
+        "source": "",
+        "date": "Dec-21-26 02:20PM",
+        "url": "https://finance.yahoo.com/markets/stocks/article/as-ai-creates-a-cybersecurity-nightmare-for-companies-these-stocks-could-make-a-fortune-bofa-192003447.html"
+      },
+      {
+        "title": "Why Microsoft CEO's 'Permanent Tax' Alarm Is Great News for Cybersecurity Stocks",
+        "source": "",
+        "date": "09:56AM",
+        "url": "https://www.barrons.com/articles/microsoft-ai-cybersecurity-stocks-nadella-e7cefc61?mod=bar_FV"
       }
     ],
     "VSNT": [
@@ -4061,6 +4101,26 @@
         "source": "",
         "date": "09:27AM",
         "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-22-2026/card/billionaire-len-blavatnik-is-buying-a-major-stake-in-versant-jxD2TKfwdXSjD0atqX20?mod=wsj_FV"
+      }
+    ],
+    "VAC": [
+      {
+        "title": "Travel Stocks Are Cashing In on the Gift of Experiences",
+        "source": "",
+        "date": "Dec-10-26 02:06PM",
+        "url": "https://www.barrons.com/articles/travel-stocks-holiday-spending-experiences-a229d1cb?mod=bar_FV"
+      },
+      {
+        "title": "Marriott Vacations Worldwide Corporation Announces Increased Quarterly Cash Dividend",
+        "source": "",
+        "date": "Dec-09-26 05:32PM",
+        "url": "/news/432013/marriott-vacations-worldwide-corporation-announces-increased-quarterly-cash-dividend"
+      },
+      {
+        "title": "Marriott Vacations Stock Has Doubled This Year With a New Way to Sell Timeshares",
+        "source": "",
+        "date": "03:03PM",
+        "url": "https://www.barrons.com/articles/marriott-vacations-stock-timeshare-growth-14581c37?mod=bar_FV"
       }
     ],
     "OKTA": [
@@ -4103,46 +4163,12 @@
         "url": "https://finance.yahoo.com/markets/stocks/articles/7-tanker-stocks-watch-2027-113818251.html"
       }
     ],
-    "UPBD": [
+    "DHT": [
       {
-        "title": "Why Is Upbound Group Stock Rising Today?",
+        "title": "7 Tanker Stocks to Watch in 2027",
         "source": "",
-        "date": "Dec-18-26 08:22AM",
-        "url": "/news/435190/why-is-upbound-group-stock-rising-today"
-      },
-      {
-        "title": "Upbound Group, Inc. Declares Quarterly Cash Dividend of $0.39 for the First Quarter of 2027",
-        "source": "",
-        "date": "Dec-10-26 08:00AM",
-        "url": "https://www.businesswire.com/news/home/20261210417227/en/"
-      }
-    ],
-    "GCT": [
-      {
-        "title": "GigaCloud Technology Inc Wins Three Awards in Furniture Today's 2026 Reader Rankings",
-        "source": "",
-        "date": "Dec-10-26 08:12AM",
-        "url": "/news/432267/gigacloud-technology-inc-wins-three-awards-in-furniture-todays-2026-reader-rankings"
-      }
-    ],
-    "KBR": [
-      {
-        "title": "SS&C, Miami International, KBR rise on S&P MidCap 400 and SmallCap 600 changes",
-        "source": "",
-        "date": "Dec-16-26 06:38PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/ss-c-miami-international-kbr-233846442.html"
-      },
-      {
-        "title": "SS&C Technologies Holdings Set to Join S&P MidCap 400; KBR and Miami International Holdings to Join S&P SmallCap 600",
-        "source": "",
-        "date": "06:30PM",
-        "url": "/news/434488/ssc-technologies-holdings-set-to-join-sp-midcap-400-kbr-and-miami-international-holdings-to-join-sp-smallcap-600"
-      },
-      {
-        "title": "KBR Board of Directors Approves Spin-Off of Trinzic",
-        "source": "",
-        "date": "04:15PM",
-        "url": "/news/434438/kbr-board-of-directors-approves-spin-off-of-trinzic"
+        "date": "Dec-19-26 06:38AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/7-tanker-stocks-watch-2027-113818251.html"
       }
     ],
     "AMC": [
@@ -4165,32 +4191,12 @@
         "url": "/news/435515/amc-entertainment-generates-the-highest-four-day-weekend-revenue-in-its-106-year-history-driven-by-avengers-doomsday-and-dune-part-three"
       }
     ],
-    "DHT": [
+    "UI": [
       {
-        "title": "7 Tanker Stocks to Watch in 2027",
+        "title": "Top Stock Reports for Pfizer, The TJX Companies & UBS",
         "source": "",
-        "date": "Dec-19-26 06:38AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/7-tanker-stocks-watch-2027-113818251.html"
-      }
-    ],
-    "APH": [
-      {
-        "title": "Why GE Vernova's Dividend Hike Was Strategically Brilliant",
-        "source": "",
-        "date": "Dec-17-26 03:25PM",
-        "url": "https://www.barrons.com/articles/ge-vernova-stock-dividend-hike-energy-d94fb811?mod=bar_FV"
-      },
-      {
-        "title": "Generac Holdings Inc. stock outperforms competitors on strong trading day",
-        "source": "",
-        "date": "Dec-16-26 04:30PM",
-        "url": "https://www.marketwatch.com/data-news/generac-holdings-inc-stock-outperforms-competitors-on-strong-trading-day-43393b94-0ffcefc39b11?mod=mw_FV"
-      },
-      {
-        "title": "Which AI data center stocks are best positioned to outperform into 2027?",
-        "source": "",
-        "date": "Dec-11-26 09:18AM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/ai-data-center-stocks-best-141852478.html"
+        "date": "Dec-10-26 03:08PM",
+        "url": "/news/432596/top-stock-reports-for-pfizer-the-tjx-companies-ubs"
       }
     ],
     "HPQ": [
@@ -4213,32 +4219,12 @@
         "url": "https://www.wsj.com/business/retail/the-neighborhood-supermarket-is-missing-your-once-frequent-trips-d489e5d2?mod=wsj_FV"
       }
     ],
-    "VAC": [
+    "GCT": [
       {
-        "title": "Travel Stocks Are Cashing In on the Gift of Experiences",
+        "title": "GigaCloud Technology Inc Wins Three Awards in Furniture Today's 2026 Reader Rankings",
         "source": "",
-        "date": "Dec-10-26 02:06PM",
-        "url": "https://www.barrons.com/articles/travel-stocks-holiday-spending-experiences-a229d1cb?mod=bar_FV"
-      },
-      {
-        "title": "Marriott Vacations Worldwide Corporation Announces Increased Quarterly Cash Dividend",
-        "source": "",
-        "date": "Dec-09-26 05:32PM",
-        "url": "/news/432013/marriott-vacations-worldwide-corporation-announces-increased-quarterly-cash-dividend"
-      },
-      {
-        "title": "Marriott Vacations Stock Has Doubled This Year With a New Way to Sell Timeshares",
-        "source": "",
-        "date": "03:03PM",
-        "url": "https://www.barrons.com/articles/marriott-vacations-stock-timeshare-growth-14581c37?mod=bar_FV"
-      }
-    ],
-    "BAND": [
-      {
-        "title": "Our Twilio Stock Pick Keeps Rising-and Is Now in the S&P 500. Hold It.",
-        "source": "",
-        "date": "Dec-09-26 01:17AM",
-        "url": "https://www.barrons.com/articles/our-twilio-stock-pick-keeps-rising-hold-3b332515?mod=bar_FV"
+        "date": "Dec-10-26 08:12AM",
+        "url": "/news/432267/gigacloud-technology-inc-wins-three-awards-in-furniture-todays-2026-reader-rankings"
       }
     ],
     "ENR": [
@@ -4249,24 +4235,38 @@
         "url": "/news/435755/energizer-holdings-inc-remembers-robert-v-vitale"
       }
     ],
-    "CHKP": [
+    "APH": [
       {
-        "title": "Cybersecurity is turning into the next big AI trade after an 'unprecedented' wave of attacks",
+        "title": "Why GE Vernova's Dividend Hike Was Strategically Brilliant",
         "source": "",
-        "date": "Today 11:40AM",
-        "url": "https://www.marketwatch.com/story/cybersecurity-is-turning-into-the-next-big-ai-trade-after-an-unprecedented-wave-of-attacks-529e807c?mod=mw_FV"
+        "date": "Dec-17-26 03:25PM",
+        "url": "https://www.barrons.com/articles/ge-vernova-stock-dividend-hike-energy-d94fb811?mod=bar_FV"
       },
       {
-        "title": "As AI creates a cybersecurity nightmare for companies, these stocks could make a fortune: BofA",
+        "title": "Generac Holdings Inc. stock outperforms competitors on strong trading day",
         "source": "",
-        "date": "Dec-21-26 02:20PM",
-        "url": "https://finance.yahoo.com/markets/stocks/article/as-ai-creates-a-cybersecurity-nightmare-for-companies-these-stocks-could-make-a-fortune-bofa-192003447.html"
+        "date": "Dec-16-26 04:30PM",
+        "url": "https://www.marketwatch.com/data-news/generac-holdings-inc-stock-outperforms-competitors-on-strong-trading-day-43393b94-0ffcefc39b11?mod=mw_FV"
       },
       {
-        "title": "Why Microsoft CEO's 'Permanent Tax' Alarm Is Great News for Cybersecurity Stocks",
+        "title": "Which AI data center stocks are best positioned to outperform into 2027?",
         "source": "",
-        "date": "09:56AM",
-        "url": "https://www.barrons.com/articles/microsoft-ai-cybersecurity-stocks-nadella-e7cefc61?mod=bar_FV"
+        "date": "Dec-11-26 09:18AM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/ai-data-center-stocks-best-141852478.html"
+      }
+    ],
+    "TRMD": [
+      {
+        "title": "TORM plc: Financial Calendar 2027",
+        "source": "",
+        "date": "Dec-21-26 02:29AM",
+        "url": "/news/435402/torm-plc-financial-calendar-2027"
+      },
+      {
+        "title": "TORM plc capital increase in connection with exercise of Restricted Share Units as part of TORM's incentive program",
+        "source": "",
+        "date": "Dec-16-26 03:58AM",
+        "url": "/news/434008/torm-plc-capital-increase-in-connection-with-exercise-of-restricted-share-units-as-part-of-torms-incentive-program"
       }
     ]
   },
@@ -4460,79 +4460,6 @@
   "emergingLayers": [],
   "zangerMovers": [
     {
-      "ticker": "UI",
-      "company": "Ubiquiti Inc.",
-      "theme": "Telecom",
-      "themeId": "telecom",
-      "layer": "Comm Equipment",
-      "layerStatus": "emerg",
-      "layerRank": 87,
-      "layerFlags": [
-        [
-          "spiky",
-          "Only 5 of the last 20 sessions at 80+ — a fresh spike, not established"
-        ],
-        [
-          "unconfirmed",
-          "Rank rising without volume/participation confirmation (only accumulation days)"
-        ]
-      ],
-      "tier": "lead",
-      "price": 835.42,
-      "chg": 3.29257,
-      "volume": 106956,
-      "is9M": false,
-      "dollarMove": 26.63,
-      "fromOpen": 4.863996384952363,
-      "zvr": 1.29,
-      "cr": 92,
-      "rs": 94,
-      "eps": 65,
-      "epsTip": "EPS Rating 65 — last qtr +7% · prior qtr +30% · 3-yr median +25%/yr (incl. −10 for 1 down yr)",
-      "epsAccel": false,
-      "earningsDays": 56,
-      "earningsDisplay": "~2/17/2027",
-      "adr": 4.2,
-      "off52": -24.1,
-      "sma20Pct": 14,
-      "ext20Adr": 3.35,
-      "isFresh": false,
-      "emaStack": true,
-      "ppCount": 2,
-      "avgDollarVol": 71114519,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB$"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 58.5,
-      "alphaPts": 8,
-      "guiraoResistance": 823.33,
-      "pivotGapPct": 1.47,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": false,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 25.18,
-      "lastRevenueSurprisePct": 4.99,
-      "positiveSurpriseStreak": 2,
-      "instNetChangePct": 1.148,
-      "udv20": 2.64,
-      "insiderClusterBuy": false,
-      "shortFloat": 11.42,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
       "ticker": "VSNT",
       "company": "Versant Media Group, Inc. Class A",
       "theme": "Internet",
@@ -4544,7 +4471,7 @@
       "tier": null,
       "price": 41.52,
       "chg": 5.56827,
-      "volume": 3796620,
+      "volume": 3796772,
       "is9M": false,
       "dollarMove": 2.19,
       "fromOpen": 3.6445332001997066,
@@ -4614,7 +4541,7 @@
       "tier": null,
       "price": 47.33,
       "chg": 11.91771,
-      "volume": 893735,
+      "volume": 893746,
       "is9M": false,
       "dollarMove": 5.04,
       "fromOpen": 14.82290150412422,
@@ -4679,7 +4606,7 @@
       "tier": "lead",
       "price": 38.09,
       "chg": 2.6408,
-      "volume": 1476158,
+      "volume": 1476233,
       "is9M": false,
       "dollarMove": 0.98,
       "fromOpen": 1.2224289131012478,
@@ -4743,7 +4670,7 @@
       "tier": "lead",
       "price": 7.39,
       "chg": 7.56914,
-      "volume": 7952936,
+      "volume": 7953471,
       "is9M": false,
       "dollarMove": 0.52,
       "fromOpen": 7.101449275362315,
@@ -4807,11 +4734,11 @@
       "tier": null,
       "price": 37.88,
       "chg": 5.884,
-      "volume": 3760565,
+      "volume": 3782956,
       "is9M": false,
       "dollarMove": 2.11,
       "fromOpen": 4.496551724137943,
-      "zvr": 1.05,
+      "zvr": 1.06,
       "cr": 85,
       "rs": 77,
       "eps": 59,
@@ -4837,7 +4764,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 58.7,
+      "score": 58.8,
       "alphaPts": 0,
       "guiraoResistance": 39.43,
       "pivotGapPct": -3.93,
@@ -4853,6 +4780,79 @@
       "udv20": 1.14,
       "insiderClusterBuy": false,
       "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "UI",
+      "company": "Ubiquiti Inc.",
+      "theme": "Telecom",
+      "themeId": "telecom",
+      "layer": "Comm Equipment",
+      "layerStatus": "emerg",
+      "layerRank": 87,
+      "layerFlags": [
+        [
+          "spiky",
+          "Only 5 of the last 20 sessions at 80+ — a fresh spike, not established"
+        ],
+        [
+          "unconfirmed",
+          "Rank rising without volume/participation confirmation (only accumulation days)"
+        ]
+      ],
+      "tier": "lead",
+      "price": 835.42,
+      "chg": 3.29257,
+      "volume": 107537,
+      "is9M": false,
+      "dollarMove": 26.63,
+      "fromOpen": 4.863996384952363,
+      "zvr": 1.29,
+      "cr": 92,
+      "rs": 94,
+      "eps": 65,
+      "epsTip": "EPS Rating 65 — last qtr +7% · prior qtr +30% · 3-yr median +25%/yr (incl. −10 for 1 down yr)",
+      "epsAccel": false,
+      "earningsDays": 56,
+      "earningsDisplay": "~2/17/2027",
+      "adr": 4.2,
+      "off52": -24.1,
+      "sma20Pct": 14,
+      "ext20Adr": 3.35,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 2,
+      "avgDollarVol": 71114519,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB$"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 58.5,
+      "alphaPts": 8,
+      "guiraoResistance": 823.33,
+      "pivotGapPct": 1.47,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": false,
+      "peadDoubleBeat": true,
+      "lastEpsSurprisePct": 25.18,
+      "lastRevenueSurprisePct": 4.99,
+      "positiveSurpriseStreak": 2,
+      "instNetChangePct": 1.148,
+      "udv20": 2.64,
+      "insiderClusterBuy": false,
+      "shortFloat": 11.42,
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
