@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-22-0936.json",
+  "latest": "zanger-2026-12-22-1016.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-22-1016",
+      "file": "zanger-2026-12-22-1016.json",
+      "date": "2026-12-22",
+      "et": "2026-12-22 10:16 ET",
+      "phase": "open",
+      "label": "2026-12-22 10:16 ET · OPENING RANGE SCAN",
+      "subject": "🔔 Open Best Setups: RGR, RSKD, DHT · 3 BO (3 NEW) · ⚠️ 8 DMG | SPY -0.5% QQQ -1.5% — 10:16 ET",
+      "breakoutCount": 3,
+      "moverCount": 4,
+      "decision": "CAUTION",
+      "score": 61
+    },
     {
       "id": "zanger-2026-12-22-0936",
       "file": "zanger-2026-12-22-0936.json",
@@ -191,19 +204,6 @@
       "phase": "midday",
       "label": "2026-12-18 18:52 ET · INTRADAY UPDATE",
       "subject": "🎯 Best Setups: GDYN, CHKP, GTLB · 143 BO · ⚠️ 8 DMG | SPY +1.5% QQQ +1.6% — 18:52 ET",
-      "breakoutCount": 143,
-      "moverCount": 160,
-      "decision": "CAUTION",
-      "score": 68
-    },
-    {
-      "id": "zanger-2026-12-18-1821",
-      "file": "zanger-2026-12-18-1821.json",
-      "date": "2026-12-18",
-      "et": "2026-12-18 18:21 ET",
-      "phase": "midday",
-      "label": "2026-12-18 18:21 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: GDYN, CHKP, GTLB · 143 BO · ⚠️ 8 DMG | SPY +1.5% QQQ +1.6% — 18:21 ET",
       "breakoutCount": 143,
       "moverCount": 160,
       "decision": "CAUTION",
