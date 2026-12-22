@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-22-1601.json",
+  "latest": "zanger-2026-12-22-1616.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-22-1616",
+      "file": "zanger-2026-12-22-1616.json",
+      "date": "2026-12-22",
+      "et": "2026-12-22 16:16 ET",
+      "phase": "close",
+      "label": "2026-12-22 16:16 ET · CLOSING BELL WRAP",
+      "subject": "🏁 EOD Best Setups: DHT, OKTA, ECO · 6 BO (1 NEW) · ⚠️ 8 DMG | SPY -0.4% QQQ -1.3% — 16:16 ET",
+      "breakoutCount": 6,
+      "moverCount": 6,
+      "decision": "NO",
+      "score": 57
+    },
     {
       "id": "zanger-2026-12-22-1601",
       "file": "zanger-2026-12-22-1601.json",
@@ -191,19 +204,6 @@
       "phase": "close",
       "label": "2026-12-21 16:51 ET · CLOSING BELL WRAP",
       "subject": "🏁 EOD Best Setups: U, GTLB, STGW · 27 BO · ⚠️ 8 DMG | SPY +0.6% QQQ +0.2% — 16:51 ET",
-      "breakoutCount": 27,
-      "moverCount": 28,
-      "decision": "CAUTION",
-      "score": 66
-    },
-    {
-      "id": "zanger-2026-12-21-1634",
-      "file": "zanger-2026-12-21-1634.json",
-      "date": "2026-12-21",
-      "et": "2026-12-21 16:34 ET",
-      "phase": "close",
-      "label": "2026-12-21 16:34 ET · CLOSING BELL WRAP",
-      "subject": "🏁 EOD Best Setups: U, GTLB, STGW · 27 BO (14 NEW) · ⚠️ 8 DMG | SPY +0.6% QQQ +0.2% — 16:34 ET",
       "breakoutCount": 27,
       "moverCount": 28,
       "decision": "CAUTION",
