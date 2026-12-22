@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-22-intraday-1018.json",
+  "latest": "brief-2026-12-22-intraday-1110.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-22-intraday-1110",
+      "date": "2026-12-22",
+      "session": "intraday",
+      "label": "Intraday Scan #5 — 11:10 AM PT",
+      "file": "brief-2026-12-22-intraday-1110.json",
+      "regime": "DEFENSIVE / FREEZE NEW BUYS — Wait for 12:30 PM PT Power Hour (CR >= 75%, ZVR >= 1.3x)"
+    },
     {
       "id": "brief-2026-12-22-intraday-1018",
       "date": "2026-12-22",
@@ -711,14 +719,6 @@
       "session": "intraday",
       "label": "Intraday Brief — Fri, Dec 4, 2026 (9:12 AM PT / 12:12 PM ET — Scan #3)",
       "file": "brief-2026-12-04-intraday-0912.json",
-      "regime": "Market Update"
-    },
-    {
-      "id": "brief-2026-12-04-intraday-0822",
-      "date": "2026-12-04",
-      "session": "intraday",
-      "label": "Intraday Brief — Fri, Dec 4, 2026 (8:22 AM PT / 11:22 AM ET — Scan #2)",
-      "file": "brief-2026-12-04-intraday-0822.json",
       "regime": "Market Update"
     }
   ]
