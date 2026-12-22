@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-21T22:44:41.120Z",
-  "et": "2026-12-21 17:44 ET",
-  "date": "2026-12-21",
+  "generatedAt": "2026-12-22T08:52:49.731Z",
+  "et": "2026-12-22 03:52 ET",
+  "date": "2026-12-22",
   "phase": "midday",
-  "mode": "Live Intraday (859 quotes from https://themepulse.vercel.app)",
-  "pipelineDate": "2026-12-21",
+  "mode": "Live Intraday (850 quotes from https://themepulse.vercel.app)",
+  "pipelineDate": "2026-12-22",
   "links": {
     "pullback": "https://themepulse.vercel.app/?view=brief&preset=pullback",
     "early": "https://themepulse.vercel.app/?view=brief&preset=early",
@@ -158,7 +158,7 @@
           "sma20Pct": -2.54,
           "zvr": 0.59,
           "cr": 64,
-          "adr": 3.5,
+          "adr": 3.6,
           "off52": -8.8,
           "theme": "Fintech",
           "layer": "Payments",
@@ -228,7 +228,7 @@
       "title": "Early (Coiled Wake-Ups)",
       "subtitle": ">50d · RS ≥ 85 · ADR ≥ 3.5% · Fresh + EMA + ≤15% 52wH · no chases",
       "url": "https://themepulse.vercel.app/?view=brief&preset=early",
-      "totalMatched": 17,
+      "totalMatched": 18,
       "quickCopy": "GTLB,PD,GCT,BJRI,XMTR,HLF,UNFI,WEN",
       "picks": [
         {
@@ -428,7 +428,7 @@
       "title": "Tight Bases (2-Day Tight Coils)",
       "subtitle": ">50d · 2DT · RS ≥ 80 · ADR ≥ 3.5% · Fresh + EMA + ≤15% 52wH",
       "url": "https://themepulse.vercel.app/?view=brief&preset=tight",
-      "totalMatched": 22,
+      "totalMatched": 23,
       "quickCopy": "ATEX,AMPL,SN,FIGS,ZS,OKTA,ZETA,VSTS",
       "picks": [
         {
@@ -611,15 +611,15 @@
         {
           "ticker": "VSTS",
           "grade": "B",
-          "aPlusScore": 55,
+          "aPlusScore": 56,
           "thrust": 0,
           "rs": 95,
-          "eps": 80,
+          "eps": 81,
           "chg": 0.05945303,
           "fromOpen": -0.6493506493506662,
           "sma20Pct": 5.6,
           "zvr": 1.26,
-          "cr": 58,
+          "cr": 61,
           "adr": 4.6,
           "off52": -3.1,
           "theme": "Industrials",
@@ -637,11 +637,11 @@
     }
   },
   "goTo": {
-    "totalMatched": 54,
+    "totalMatched": 55,
     "gradeCounts": {
       "A+": 2,
       "A": 7,
-      "B": 14,
+      "B": 15,
       "C": 31
     },
     "url": "https://themepulse.vercel.app/?view=brief&preset=goto",
@@ -663,10 +663,10 @@
       },
       {
         "theme": "Consumer",
-        "count": 10,
+        "count": 11,
         "aPlusACount": 3,
-        "avgChg": 1.05,
-        "why": "Concentrated in Food + Beverages (3) & Restaurants + QSR (3) · avg +1.1%, 4 w/ multi-day PP accumulation."
+        "avgChg": 1.02,
+        "why": "Concentrated in Restaurants + QSR (4) & Food + Beverages (3) · avg +1.0%, 4 w/ multi-day PP accumulation."
       },
       {
         "theme": "Infra Build",
@@ -705,7 +705,7 @@
         ],
         "isBreakout": true,
         "qualifiesZanger": true,
-        "topHeadline": "IMAX Shatters Multiple Records on its Way to Second Best Weekend in Company History with $88 Million at the Global Box Office"
+        "topHeadline": "IMAX, AMC Stocks Head Into Year-End On A High After Dune, Avengers Drive Record Weekend  CEO Says IMAX Has Leveled Up"
       },
       {
         "ticker": "U",
