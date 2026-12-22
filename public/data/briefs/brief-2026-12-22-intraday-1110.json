@@ -1,0 +1,537 @@
+{
+  "id": "brief-2026-12-22-intraday-1110",
+  "date": "2026-12-22",
+  "session": "intraday",
+  "label": "Intraday Scan #5 — 11:10 AM PT",
+  "headline": "Afternoon Index Rebound Lifts SPY/QQQ CR & Cools VIX to 17.14, But 75% Breakout Squatting Keeps Leader Damage 8 Trap Active",
+  "regime": {
+    "gate": "CAUTION · 60/100 · REDUCED (Chop) / O'NEIL TAPE: WARNING",
+    "posture": "DEFENSIVE / FREEZE NEW BUYS — Wait for 12:30 PM PT Power Hour (CR >= 75%, ZVR >= 1.3x)",
+    "leaderDamage": 8,
+    "breakoutHoldRate": "3/36 (8%) tape / 7/28 (25% held, 75% squatted)",
+    "rs90Churn": "81/219",
+    "turkeys": "68% (26/38)",
+    "liquidLeadersGreen": "42% (358/843)",
+    "indexes": [
+      {
+        "symbol": "SPY",
+        "price": 728.13,
+        "chgPct": -0.46,
+        "cr": 75,
+        "distDays": 5,
+        "vs21e": "+0.9%",
+        "vs50d": "-1.6%"
+      },
+      {
+        "symbol": "QQQ",
+        "price": 668.2,
+        "chgPct": -1.44,
+        "cr": 69,
+        "distDays": 2,
+        "vs50d": "-1.0%",
+        "flip": "LOST 50D"
+      },
+      {
+        "symbol": "IWM",
+        "price": 265.77,
+        "chgPct": -0.68,
+        "cr": 43,
+        "distDays": 6
+      },
+      {
+        "symbol": "RSP",
+        "price": 214.42,
+        "chgPct": -0.29,
+        "cr": 36,
+        "distDays": 6,
+        "flip": "LOST 21E"
+      }
+    ]
+  },
+  "macroTape": {
+    "vix": {
+      "value": 17.14,
+      "chgPct": 0.82
+    },
+    "us10y": {
+      "value": 5
+    },
+    "wti": {
+      "value": 83.89,
+      "chgPct": 2.72
+    },
+    "dxyUup": {
+      "value": 29.68,
+      "chgPct": -0.02
+    }
+  },
+  "breakouts": [
+    {
+      "ticker": "COUR",
+      "grade": "C 36",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 9,
+      "zvr": 0.9,
+      "thrust": 1.8,
+      "cr": 100,
+      "rs": 23,
+      "eps": 16,
+      "layer": "Education",
+      "note": "Low-RS bounce on sub-1x ZVR; skip trap."
+    },
+    {
+      "ticker": "UUUU",
+      "grade": "C 24",
+      "types": [
+        "SB4%",
+        "VOL SURGE"
+      ],
+      "price": null,
+      "chgPct": 5.4,
+      "opnPct": 4.9,
+      "zvr": 2,
+      "thrust": 1.4,
+      "cr": 50,
+      "rs": 4,
+      "eps": 6,
+      "layer": "Uranium",
+      "note": "Critical-minerals spillover; RS 4 low-quality spike, avoid."
+    },
+    {
+      "ticker": "DHT",
+      "grade": "A+ 82",
+      "types": [
+        "SB4%",
+        "BO"
+      ],
+      "price": 23.35,
+      "chgPct": 4.01,
+      "opnPct": 3.4,
+      "zvr": 1.2,
+      "thrust": 1.2,
+      "cr": 79,
+      "rs": 95,
+      "eps": 97,
+      "layer": "Tankers",
+      "note": "#1 Top Stock (A+ 89); slight digest off $23.55 HoD, Tankers 10/10 green."
+    },
+    {
+      "ticker": "FLO",
+      "grade": "C 21",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 5.1,
+      "zvr": 1.6,
+      "thrust": 1.2,
+      "cr": 56,
+      "rs": 15,
+      "eps": 24,
+      "layer": "Packaged Foods",
+      "note": "Hestia Capital activist letter pop; Breaking Down group, skip."
+    },
+    {
+      "ticker": "RSKD",
+      "grade": "B 59",
+      "types": [
+        "ZANGER",
+        "VOL SURGE"
+      ],
+      "price": 10.91,
+      "chgPct": 2.54,
+      "opnPct": 2.7,
+      "zvr": 2.3,
+      "thrust": 1.2,
+      "cr": 56,
+      "rs": 97,
+      "eps": 16,
+      "layer": "App Software",
+      "note": "Holding tight (-2.4% off $11.18 52wH) on sustained 2.3x ZVR."
+    },
+    {
+      "ticker": "VIST",
+      "grade": "C 22",
+      "types": [
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 3.1,
+      "opnPct": 1.7,
+      "zvr": 1.2,
+      "thrust": 1,
+      "cr": 52,
+      "rs": 33,
+      "eps": 73,
+      "layer": "E&P Intl",
+      "note": "Faded from +4.2% (CR 89%->52%) as crude cooled; low RS 33."
+    },
+    {
+      "ticker": "GDDY",
+      "grade": "C 49",
+      "types": [
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 2.9,
+      "opnPct": 1.5,
+      "zvr": 1.3,
+      "thrust": 0.9,
+      "cr": 66,
+      "rs": 67,
+      "eps": 46,
+      "layer": "Infra Software",
+      "note": "Eased from +3.6% (CR 91%->66%); RS 67 below leader threshold."
+    },
+    {
+      "ticker": "APPN",
+      "grade": "B 60",
+      "types": [
+        "SB4%"
+      ],
+      "price": 57.1,
+      "chgPct": 4.65,
+      "opnPct": 3.5,
+      "zvr": 0.8,
+      "thrust": 0.8,
+      "cr": 93,
+      "rs": 97,
+      "eps": 16,
+      "layer": "Infra Software",
+      "note": "Holding near HoD ($57.25); #5 Top Stock (A 65), thin vol."
+    },
+    {
+      "ticker": "ECO",
+      "grade": "B 64",
+      "types": [
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 3.7,
+      "opnPct": 3.3,
+      "zvr": 0.8,
+      "thrust": 0.7,
+      "cr": 81,
+      "rs": 97,
+      "eps": 97,
+      "layer": "Containers+Mixed",
+      "note": "Dual-97 shipping leader (#4 Top Stock A 66) holding tight."
+    },
+    {
+      "ticker": "AMR",
+      "grade": "C 26",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 4.4,
+      "opnPct": 5.5,
+      "zvr": 0.6,
+      "thrust": 0.6,
+      "cr": 94,
+      "rs": 27,
+      "eps": 2,
+      "layer": "Coal",
+      "note": "Fresh Top-12 entrant; low RS 27 + light 0.6x vol, pass."
+    },
+    {
+      "ticker": "HPQ",
+      "grade": "C 31",
+      "types": [
+        "SQUATTING",
+        "VOL SURGE"
+      ],
+      "price": null,
+      "chgPct": 1.9,
+      "opnPct": 1.6,
+      "zvr": 1.6,
+      "thrust": 0.6,
+      "cr": 39,
+      "rs": 86,
+      "eps": 38,
+      "layer": "Compute Hardware",
+      "note": "Fresh Top-12 entrant on 1.6x ZVR, but squatting (CR 39%); skip."
+    },
+    {
+      "ticker": "NIO",
+      "grade": "C 10",
+      "types": [
+        "SQUATTING"
+      ],
+      "price": null,
+      "chgPct": 3,
+      "zvr": 1.1,
+      "thrust": 0.6,
+      "cr": 25,
+      "rs": 7,
+      "eps": 12,
+      "layer": "EV Makers",
+      "note": "Re-entered Top-12; squatting (CR 25%, RS 7), hard skip."
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "FOCUS",
+      "ticker": "APPN",
+      "price": 57.1,
+      "chgPct": 4.3,
+      "zvr": 0.85,
+      "cr": 88,
+      "rs": 97,
+      "alerts": [
+        "THIN VOL +1"
+      ],
+      "note": "Holding near HoD; trail vs $54.42-$55.10, await Power Hour vol."
+    },
+    {
+      "list": "FOCUS",
+      "ticker": "SG",
+      "price": 12.6,
+      "chgPct": 2.57,
+      "zvr": 0.83,
+      "cr": 92,
+      "rs": 95,
+      "alerts": [
+        "THIN VOL +2"
+      ],
+      "note": "Holding tight at highs (CR 92%); trail vs $12.09 LoD."
+    },
+    {
+      "list": "FOCUS",
+      "ticker": "OKTA",
+      "price": 225.25,
+      "chgPct": 0.45,
+      "zvr": 0.81,
+      "cr": 85,
+      "rs": 96,
+      "alerts": [
+        "LATE 4B+",
+        "WAIT VOL"
+      ],
+      "note": "Cleanest 5-hour reversal (#2 Top Stock A 77); wait for vol."
+    },
+    {
+      "list": "FOCUS",
+      "ticker": "BOX",
+      "price": 45.74,
+      "chgPct": 1.02,
+      "zvr": 0.73,
+      "cr": 34,
+      "rs": 93,
+      "alerts": [
+        "CR 34%"
+      ],
+      "note": "Fading into lower range (CR 47%->34%); guard $45.41 LoD."
+    },
+    {
+      "list": "FOCUS",
+      "ticker": "GEN",
+      "price": null,
+      "chgPct": 0.54,
+      "zvr": 0.59,
+      "cr": 25,
+      "rs": 85,
+      "alerts": [
+        "CR 25%"
+      ],
+      "note": "CR rolled over 60%->25%; protect $32.35 LoD, no adds."
+    },
+    {
+      "list": "FOCUS",
+      "ticker": "GME",
+      "price": null,
+      "chgPct": 0.17,
+      "zvr": 0.57,
+      "cr": 22,
+      "rs": 15,
+      "alerts": [
+        "ER",
+        "RS 15 <70"
+      ],
+      "note": "Choppy low-RS name with ER flag; avoid."
+    },
+    {
+      "list": "FOCUS",
+      "ticker": "AMPL",
+      "price": null,
+      "chgPct": -0.49,
+      "zvr": 0.54,
+      "cr": 36,
+      "rs": 97,
+      "alerts": [
+        "2Q DECEL",
+        "LATE 4B+"
+      ],
+      "note": "Slipped back red (CR 36%); tight stop at $19.14 LoD."
+    },
+    {
+      "list": "FOCUS",
+      "ticker": "PRCH",
+      "price": null,
+      "chgPct": -1.9,
+      "zvr": 0.53,
+      "cr": 14,
+      "rs": 97,
+      "alerts": [
+        "LATE 4B+",
+        "CR 14%"
+      ],
+      "note": "Rolling to fresh afternoon lows near $23.14 LoD; trim/stop alert."
+    },
+    {
+      "list": "FOCUS",
+      "ticker": "FLYW",
+      "price": 21.87,
+      "chgPct": -2.26,
+      "zvr": 0.46,
+      "cr": 3,
+      "rs": 90,
+      "alerts": [
+        "CR 3%",
+        "ACTIVE STOP ALERT"
+      ],
+      "note": "Pinned at $21.82 LoD (CR 3%) despite index bounce; honor stop."
+    }
+  ],
+  "layerUpdates": {
+    "summary": "13 Leading | 6 Emerging | 14 Weakening (-2) | 7 Breaking Down (+1) (43 Surging Live); Staples+Personal Care (69->57) newly broke down while Tankers (10/10, +2.9%), Oil Majors (12/12, +1.8%), and Midstream (22/24, +1.2%) lead.",
+    "rows": [
+      {
+        "layer": "Tankers",
+        "theme": "Shipping",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": "up",
+        "todayPct": 2.9,
+        "leaders": [
+          "DHT",
+          "INSW",
+          "TRMD"
+        ],
+        "note": "10/10 green; #1 live leadership group."
+      },
+      {
+        "layer": "Platform + Endpoint",
+        "theme": "Cybersecurity",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": "down",
+        "todayPct": -0.1,
+        "leaders": [
+          "OKTA",
+          "PANW",
+          "S"
+        ],
+        "note": "Cyber leaders rebounding into green."
+      },
+      {
+        "layer": "Midstream + Pipelines",
+        "theme": "Energy",
+        "status": "Emerging",
+        "rank": 86,
+        "delta1w": "up",
+        "todayPct": 1.2,
+        "leaders": [
+          "TRGP"
+        ],
+        "note": "22/24 green on steady energy bid."
+      },
+      {
+        "layer": "Social Media",
+        "theme": "Internet",
+        "status": "Emerging",
+        "rank": 74,
+        "delta1w": "up",
+        "todayPct": 1.1,
+        "leaders": [],
+        "note": "+23 rank jump; biggest theme gainer."
+      },
+      {
+        "layer": "Memory + Storage",
+        "theme": "Semis",
+        "status": "Weakening",
+        "rank": 74,
+        "delta1w": "down",
+        "todayPct": -3.6,
+        "leaders": [],
+        "note": "0/7 green (-21 rank) on China export curbs."
+      },
+      {
+        "layer": "Staples + Personal Care",
+        "theme": "Consumer Defensive",
+        "status": "Breaking Down",
+        "rank": 57,
+        "delta1w": "down",
+        "todayPct": -0.4,
+        "leaders": [],
+        "note": "Newly broke down (69->57)."
+      }
+    ]
+  },
+  "intradayMovers": {
+    "building": [
+      "OKTA",
+      "MP",
+      "UUUU"
+    ],
+    "holdingTight": [
+      "APPN",
+      "SG",
+      "DHT",
+      "ECO",
+      "INSW",
+      "TRMD",
+      "RSKD",
+      "RGR"
+    ],
+    "freshThisHour": [
+      "AMR",
+      "HPQ",
+      "NIO",
+      "ANF"
+    ],
+    "fadingOrDropped": [
+      "BAND",
+      "RGR",
+      "GDDY",
+      "VIST",
+      "BOX",
+      "GEN",
+      "FLYW",
+      "PRCH"
+    ]
+  },
+  "leadingPulse": {
+    "tmlStatus": "19/46 green (41%; Non-Health jumped 27%->38% [11/29])",
+    "outperformers": [
+      "THC (+1.7%)",
+      "MRNA (+1.4%)",
+      "FTNT (+0.4%)",
+      "PANW (+0.3%)",
+      "OKTA (+0.3%)",
+      "S (+0.2%)"
+    ],
+    "stopAlerts": [
+      "SAIL (-3.5%, ER, CR 24%)",
+      "NET (-2.8%, CR 26%)",
+      "FROG (-2.8%, CR 34%)",
+      "FLYW (-2.3%, CR 3%)"
+    ],
+    "nextLeadersTop": [
+      "DHT (A+ 89)",
+      "OKTA (A 77)",
+      "INSW (A 70)",
+      "ECO (A 66)",
+      "APPN (A 65)",
+      "CBOE (A 65)",
+      "EXPO (B 61)",
+      "ANF (B 61)",
+      "RGR (B 60)",
+      "CMBT (B 60)"
+    ]
+  },
+  "watchlist": "DHT,OKTA,INSW,ECO,APPN,SG,TRMD,RSKD,ANF,RGR,CMBT,CBOE"
+}
