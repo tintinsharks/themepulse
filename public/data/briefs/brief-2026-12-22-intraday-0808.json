@@ -1,0 +1,666 @@
+{
+  "id": "brief-2026-12-22-intraday-0808",
+  "date": "2026-12-22",
+  "session": "intraday",
+  "label": "Intraday Brief — Tue Dec 22, 2026 · 8:08 AM PT (Scan #2)",
+  "headline": "CAUTION 62/100 (Leader Damage 8): Dec Consumer Confidence plunges to 92.2 yet 9/11 sectors turn green as $84.64 WTI fuels Tankers (+2.9%) & Midstream (+1.7%); DHT, TRGP, VG, RGR, APPN & BOX build.",
+  "regime": {
+    "gate": "CAUTION",
+    "score": 62,
+    "exposure": "20-40% (REDUCED — pilot buys only; wait for 12:30 PM PT Power Hour)",
+    "healthBanner": "RED LIGHT — Defensive (Protect Cash)",
+    "trapBanner": "LEADER DAMAGE 8 — ACTIVE DISTRIBUTION TRAP",
+    "leadingLayers": 16,
+    "breakingDownLayers": 6,
+    "breakoutHoldRate": "3/32 (9%)",
+    "indexes": [
+      {
+        "symbol": "SPY",
+        "price": 727.54,
+        "chgPct": -0.54,
+        "cr": 40,
+        "distDays": 5
+      },
+      {
+        "symbol": "QQQ",
+        "price": 666.32,
+        "chgPct": -1.72,
+        "cr": 16,
+        "distDays": 2
+      },
+      {
+        "symbol": "IWM",
+        "price": 266.01,
+        "chgPct": -0.59,
+        "cr": 21,
+        "distDays": 6
+      }
+    ]
+  },
+  "macroTape": [
+    {
+      "metric": "VIX",
+      "value": "17.57",
+      "chg": "+3.35%"
+    },
+    {
+      "metric": "US 10Y",
+      "value": "5.02%",
+      "chg": "flat"
+    },
+    {
+      "metric": "WTI Crude",
+      "value": "$84.64",
+      "chg": "+3.64%"
+    },
+    {
+      "metric": "CB Consumer Confidence",
+      "value": "92.2",
+      "chg": "-10.2 pts vs 102.4 rev. Nov"
+    }
+  ],
+  "breakouts": [
+    {
+      "ticker": "MP",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 39.88,
+      "chgPct": 11.3,
+      "zvr": 7.1,
+      "thrust": 12.2,
+      "cr": 62,
+      "rs": 16,
+      "layer": "Battery Materials",
+      "note": "Fading off $41.69 high (CR 89%->62%); China rare-earth spike, RS 16 fade risk."
+    },
+    {
+      "ticker": "COUR",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 9,
+      "zvr": 0.9,
+      "thrust": 1.8,
+      "cr": 100,
+      "rs": 24,
+      "layer": "Education",
+      "note": "Low-RS bounce (RS 24); skip trap."
+    },
+    {
+      "ticker": "UUUU",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 4.6,
+      "zvr": 2.3,
+      "thrust": 1.4,
+      "cr": 43,
+      "rs": 4,
+      "layer": "Uranium",
+      "note": "CR faded 96%->43% on 2.3x vol; low-RS sympathy spike."
+    },
+    {
+      "ticker": "RSKD",
+      "types": [
+        "ORH"
+      ],
+      "price": 10.91,
+      "chgPct": 2.54,
+      "zvr": 2.5,
+      "thrust": 1.3,
+      "cr": 57,
+      "rs": 97,
+      "layer": "Application Software",
+      "note": "Tagged new 52wH ($11.18) on 2.5x ZVR; consolidating gains."
+    },
+    {
+      "ticker": "FLO",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 5.1,
+      "zvr": 1.6,
+      "thrust": 1.2,
+      "cr": 56,
+      "rs": 16,
+      "layer": "Packaged Foods",
+      "note": "Low-RS defensive bounce; skip."
+    },
+    {
+      "ticker": "VIST",
+      "types": [
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 4.5,
+      "zvr": 0.9,
+      "thrust": 1.1,
+      "cr": 98,
+      "rs": 36,
+      "layer": "E&P International",
+      "note": "Oil-driven move (CR 98%), sub-70 RS."
+    },
+    {
+      "ticker": "DHT",
+      "types": [
+        "ORH"
+      ],
+      "price": 23.29,
+      "chgPct": 3.74,
+      "zvr": 0.9,
+      "thrust": 1,
+      "cr": 99,
+      "rs": 95,
+      "layer": "Tankers",
+      "note": "Grade A+ 85; #1 institutional leader building (+2.81%->+3.74%, CR 99%, RS 95/EPS 97)."
+    },
+    {
+      "ticker": "GDDY",
+      "types": [
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 2.5,
+      "zvr": 1.6,
+      "thrust": 1,
+      "cr": 61,
+      "rs": 66,
+      "layer": "Infrastructure Software",
+      "note": "Fresh 1.6x vol entrant, RS 66 borderline."
+    },
+    {
+      "ticker": "SM",
+      "types": [
+        "SB$"
+      ],
+      "price": null,
+      "chgPct": 3.4,
+      "zvr": 1,
+      "thrust": 1,
+      "cr": 68,
+      "rs": 83,
+      "layer": "E&P",
+      "note": "Fresh crude mover in 27/27 green E&P."
+    },
+    {
+      "ticker": "RGR",
+      "types": [
+        "SB$"
+      ],
+      "price": 52.37,
+      "chgPct": 1.62,
+      "zvr": 1.4,
+      "thrust": 0.9,
+      "cr": 89,
+      "rs": 91,
+      "layer": "Weapons + Munitions",
+      "note": "Grade A 67; fresh high-RS breakout (-5.7% off 52wH, 1.4x ZVR, CR 89%)."
+    },
+    {
+      "ticker": "VG",
+      "types": [
+        "SB4%"
+      ],
+      "price": 11.62,
+      "chgPct": 4.03,
+      "zvr": 0.8,
+      "thrust": 0.8,
+      "cr": 90,
+      "rs": 84,
+      "layer": "Midstream + Pipelines",
+      "note": "Fresh dual-80+ entrant (RS 84/EPS 91) in 24/24 green Midstream."
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "FOCUS",
+      "ticker": "APPN",
+      "price": 56.14,
+      "chgPct": 2.9,
+      "zvr": 0.63,
+      "cr": 74,
+      "rs": 96,
+      "alerts": [
+        "THIN VOL"
+      ],
+      "note": "Building (+2.53%->+2.90%); LoD $55.10."
+    },
+    {
+      "list": "FOCUS",
+      "ticker": "BOX",
+      "price": 46.03,
+      "chgPct": 1.72,
+      "zvr": 0.86,
+      "cr": 72,
+      "rs": 93,
+      "alerts": [],
+      "note": "Dual 90+ building (+1.39%->+1.72%); LoD $45.41."
+    },
+    {
+      "list": "FOCUS",
+      "ticker": "GEN",
+      "price": null,
+      "chgPct": 1.15,
+      "zvr": 0.56,
+      "cr": 93,
+      "rs": 86,
+      "alerts": [
+        "WAIT VOL"
+      ],
+      "note": "CR surged 30%->93% (Grade A 67); LoD $32.35."
+    },
+    {
+      "list": "FOCUS",
+      "ticker": "GME",
+      "price": null,
+      "chgPct": 0.01,
+      "zvr": 0.41,
+      "cr": 12,
+      "rs": 14,
+      "alerts": [
+        "ER",
+        "BELOW 10W VOL",
+        "RS <70"
+      ],
+      "note": "Dead money near lows; avoid."
+    },
+    {
+      "list": "FOCUS",
+      "ticker": "SG",
+      "price": null,
+      "chgPct": -0.07,
+      "zvr": 0.8,
+      "cr": 41,
+      "rs": 94,
+      "alerts": [
+        "CR 41% +2"
+      ],
+      "note": "Faded from +0.57% (CR 75%->41%); LoD $12.09."
+    },
+    {
+      "list": "FOCUS",
+      "ticker": "PRCH",
+      "price": null,
+      "chgPct": -0.58,
+      "zvr": 0.55,
+      "cr": 77,
+      "rs": 97,
+      "alerts": [
+        "LATE 4B+",
+        "VOL DRY"
+      ],
+      "note": "Recovered off $23.14 LoD (CR 54%->77%)."
+    },
+    {
+      "list": "FOCUS",
+      "ticker": "AMPL",
+      "price": null,
+      "chgPct": -0.83,
+      "zvr": 0.41,
+      "cr": 20,
+      "rs": 97,
+      "alerts": [
+        "2Q DECEL",
+        "LATE 4B+"
+      ],
+      "note": "Drifting lower; LoD $19.14."
+    },
+    {
+      "list": "FOCUS",
+      "ticker": "FLYW",
+      "price": null,
+      "chgPct": -1.21,
+      "zvr": 0.43,
+      "cr": 0,
+      "rs": 91,
+      "alerts": [
+        "CR 0%"
+      ],
+      "note": "Sitting on session lows ($22.08); tighten stop."
+    },
+    {
+      "list": "FOCUS",
+      "ticker": "OKTA",
+      "price": null,
+      "chgPct": -1.74,
+      "zvr": 0.66,
+      "cr": 47,
+      "rs": 96,
+      "alerts": [
+        "LATE 4B+"
+      ],
+      "note": "Stabilizing off $218.34 LoD; no adds."
+    }
+  ],
+  "layerUpdates": {
+    "summary": "16 Leading | 6 Emerging (+1) | 14 Weakening (+2) | 6 Breaking Down (-1) — Tankers (+2.9%, 10/10), Oil Majors (+2.5%, 12/12), and Midstream (+1.7%, 24/24) accelerate on $84.64 WTI while Threat Ops (RS 100) retakes #1.",
+    "rows": [
+      {
+        "layer": "Tankers",
+        "theme": "Shipping",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": 9,
+        "todayPct": 2.9,
+        "thrust": 2,
+        "leaders": [
+          "FRO",
+          "INSW",
+          "DHT",
+          "NAT"
+        ],
+        "note": "10/10 green; accelerating from +1.9% at 7 AM."
+      },
+      {
+        "layer": "Threat Operations",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 100,
+        "delta1w": 1,
+        "todayPct": -0.5,
+        "thrust": -0.5,
+        "leaders": [
+          "RPD",
+          "OSPN",
+          "TENB",
+          "QLYS"
+        ],
+        "note": "Retook #1 RS rank overall."
+      },
+      {
+        "layer": "Cloud + Network Sec",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": 3,
+        "todayPct": -0.6,
+        "thrust": -0.4,
+        "leaders": [
+          "RDWR",
+          "RBRK",
+          "ZS",
+          "NET"
+        ],
+        "note": "Rebounding off opening lows."
+      },
+      {
+        "layer": "Compute Hardware",
+        "theme": "AI Infra",
+        "status": "Leading",
+        "rank": 97,
+        "delta1w": 30,
+        "todayPct": -0.2,
+        "thrust": -0.1,
+        "leaders": [
+          "CRCT",
+          "QNT",
+          "NTAP",
+          "CRSR"
+        ],
+        "note": "Top inflow leader (+30 1W)."
+      },
+      {
+        "layer": "Midstream + Pipelines",
+        "theme": "Energy",
+        "status": "Emerging",
+        "rank": 87,
+        "delta1w": 15,
+        "todayPct": 1.7,
+        "thrust": 1.2,
+        "leaders": [
+          "KNTK",
+          "LPG",
+          "TRGP",
+          "VG"
+        ],
+        "note": "24/24 green surge."
+      },
+      {
+        "layer": "Oil Field Equipment",
+        "theme": "Energy",
+        "status": "Emerging",
+        "rank": 84,
+        "delta1w": 52,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "FET",
+          "BORR",
+          "SEI"
+        ],
+        "note": "Top Rushing In Now inflow (+52 1W)."
+      },
+      {
+        "layer": "Oil Majors",
+        "theme": "Energy",
+        "status": "Weakening",
+        "rank": 79,
+        "delta1w": 18,
+        "todayPct": 2.5,
+        "thrust": 1.9,
+        "leaders": [
+          "WBI",
+          "COP",
+          "SHEL",
+          "CVX"
+        ],
+        "note": "12/12 green live surge."
+      },
+      {
+        "layer": "E&P International",
+        "theme": "Energy",
+        "status": "Weakening",
+        "rank": 76,
+        "delta1w": 20,
+        "todayPct": 2.5,
+        "thrust": 1.7,
+        "leaders": [
+          "SU",
+          "EQNR",
+          "EC",
+          "VE"
+        ],
+        "note": "10/10 green live surge."
+      }
+    ]
+  },
+  "intradayMovers": {
+    "baselineScan": false,
+    "carryover": [
+      {
+        "ticker": "DHT",
+        "progression": "7 AM +2.81% (0.9x) -> 8 AM +3.74% (0.9x, CR 99%)",
+        "status": "Building",
+        "rs": 95,
+        "eps": 97
+      },
+      {
+        "ticker": "TRMD",
+        "progression": "7 AM +2.69% (1.4x) -> 8 AM +2.88%",
+        "status": "Building",
+        "rs": 93,
+        "eps": 90
+      },
+      {
+        "ticker": "TRGP",
+        "progression": "7 AM +1.7% (0.7x) -> 8 AM +2.17% (1.1x)",
+        "status": "Building",
+        "rs": 89,
+        "eps": 85
+      },
+      {
+        "ticker": "APPN",
+        "progression": "7 AM +2.53% (0.71x) -> 8 AM +2.90% (0.63x, CR 74%)",
+        "status": "Building",
+        "rs": 96,
+        "eps": 16
+      },
+      {
+        "ticker": "BOX",
+        "progression": "7 AM +1.39% (0.85x) -> 8 AM +1.72% (0.86x, CR 72%)",
+        "status": "Building",
+        "rs": 93,
+        "eps": 95
+      },
+      {
+        "ticker": "GEN",
+        "progression": "7 AM +0.55% (CR 30%) -> 8 AM +1.15% (CR 93%)",
+        "status": "Building",
+        "rs": 86,
+        "eps": 89
+      },
+      {
+        "ticker": "RSKD",
+        "progression": "7 AM +3.67% (1.5x) -> 8 AM +2.54% (2.5x, hit $11.18 52wH)",
+        "status": "Holding Tight",
+        "rs": 97,
+        "eps": 16
+      },
+      {
+        "ticker": "MP",
+        "progression": "7 AM +13.17% (6.6x, CR 89%) -> 8 AM +11.30% (7.1x, CR 62%)",
+        "status": "Fading",
+        "rs": 16,
+        "eps": 6
+      }
+    ],
+    "freshThisHour": [
+      {
+        "ticker": "RGR",
+        "price": 52.37,
+        "chgPct": 1.62,
+        "zvr": 1.4,
+        "cr": 89,
+        "rs": 91,
+        "eps": 30,
+        "status": "Building",
+        "note": "Grade A 67; fresh high-RS breakout near 52wH."
+      },
+      {
+        "ticker": "VG",
+        "price": 11.62,
+        "chgPct": 4.03,
+        "zvr": 0.8,
+        "cr": 90,
+        "rs": 84,
+        "eps": 91,
+        "status": "Building",
+        "note": "Fresh dual-80+ Midstream/LNG mover (24/24 green)."
+      },
+      {
+        "ticker": "SM",
+        "price": null,
+        "chgPct": 3.4,
+        "zvr": 1,
+        "cr": 68,
+        "rs": 83,
+        "eps": 57,
+        "status": "Building",
+        "note": "Fresh E&P crude mover."
+      },
+      {
+        "ticker": "GDDY",
+        "price": null,
+        "chgPct": 2.5,
+        "zvr": 1.6,
+        "cr": 61,
+        "rs": 66,
+        "eps": 46,
+        "status": "Building",
+        "note": "Fresh 1.6x vol software mover, RS 66."
+      }
+    ],
+    "fadedOrDropped": [
+      {
+        "ticker": "CECO",
+        "note": "Dropped off top-12 thrust after 7.7x vol squat."
+      },
+      {
+        "ticker": "WING",
+        "note": "Dropped off top-12 thrust after 6.5x vol squat (CR 9%)."
+      },
+      {
+        "ticker": "HPQ",
+        "note": "Dropped off top-12 thrust after 2.6x vol squat."
+      }
+    ]
+  },
+  "leadingPulse": [
+    {
+      "ticker": "DHT",
+      "price": 23.29,
+      "chgPct": 3.74,
+      "zvr": 1,
+      "rs": 95,
+      "eps": 97,
+      "signal": "Breaking Out",
+      "note": "A+ 84 Next Leader; Tankers 10/10 green."
+    },
+    {
+      "ticker": "TRGP",
+      "price": 315.22,
+      "chgPct": 2.17,
+      "zvr": 1.1,
+      "rs": 89,
+      "eps": 85,
+      "signal": "Pivot Test",
+      "note": "Pressing $316.71 52wH in 24/24 green Midstream."
+    },
+    {
+      "ticker": "INSW",
+      "price": 106.33,
+      "chgPct": 2.27,
+      "zvr": 0.8,
+      "rs": 96,
+      "eps": 95,
+      "signal": "Breaking Out",
+      "note": "Dual 95+ Tankers leader."
+    },
+    {
+      "ticker": "S",
+      "price": null,
+      "chgPct": -0.3,
+      "zvr": null,
+      "rs": 98,
+      "eps": null,
+      "signal": "Rebounding",
+      "note": "Recovered from -2.0% at 7 AM (CR 79%)."
+    },
+    {
+      "ticker": "PANW",
+      "price": null,
+      "chgPct": -0.2,
+      "zvr": null,
+      "rs": 97,
+      "eps": null,
+      "signal": "Rebounding",
+      "note": "Recovered from -1.1% at 7 AM (CR 73%)."
+    },
+    {
+      "ticker": "NET",
+      "price": 386.5,
+      "chgPct": -2.89,
+      "zvr": null,
+      "rs": 95,
+      "eps": null,
+      "signal": "Support Test",
+      "note": "Sitting right on $386 10d EMA; watch $383.66 LoD."
+    },
+    {
+      "ticker": "SAIL",
+      "price": null,
+      "chgPct": -3.1,
+      "zvr": null,
+      "rs": 96,
+      "eps": null,
+      "signal": "Weakness",
+      "note": "Lagging cyber peers (CR 16%)."
+    }
+  ],
+  "watchlist": "DHT,TRMD,INSW,ECO,TRGP,VG,RGR,RSKD,APPN,BOX,GEN,GTLB"
+}
