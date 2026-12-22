@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-22T08:51",
- "universe": 2934,
- "in_layer": 2428,
+ "generated": "2026-12-22T19:55",
+ "universe": 2930,
+ "in_layer": 2424,
  "layers": 161,
  "checks": [
   {
@@ -15,8 +15,10 @@
   {
    "id": "orphans_strong",
    "label": "Liquid (\u2265$25M/day), RS \u2265 75, in no layer",
-   "count": 0,
-   "items": [],
+   "count": 1,
+   "items": [
+    "METAM"
+   ],
    "status": "ok",
    "note": ""
   },
@@ -31,8 +33,9 @@
   {
    "id": "unplaced_liquid",
    "label": "Liquid (\u2265$10M/day) names in no layer",
-   "count": 3,
+   "count": 4,
    "items": [
+    "METAM",
     "JMUB",
     "GLPI",
     "LAC"
@@ -43,19 +46,20 @@
   {
    "id": "untagged",
    "label": "Liquid (\u2265$25M/day) non-REITs with no theme tag",
-   "count": 15,
+   "count": 16,
    "items": [
     "SKHY",
     "CBRS",
     "HONA",
+    "METAM",
     "VYLR",
     "SUNB",
     "QNT",
     "MMED",
     "JCPB",
     "JMUB",
-    "FRVO",
     "FDXF",
+    "FRVO",
     "BSP",
     "MBGL",
     "DFAC",
@@ -67,9 +71,8 @@
   {
    "id": "young_unranked",
    "label": "Listings 2\u201312 months old with no RS rank",
-   "count": 2,
+   "count": 1,
    "items": [
-    "EMAT(2026-01-06)",
     "AACI(2026-03-27)"
    ],
    "status": "warn",
@@ -78,17 +81,22 @@
   {
    "id": "blank_industry",
    "label": "Liquid names FMP gives no industry (need a curated pin)",
-   "count": 0,
-   "items": [],
-   "status": "ok",
+   "count": 1,
+   "items": [
+    "METAM"
+   ],
+   "status": "warn",
    "note": ""
   },
   {
    "id": "stale_prices",
-   "label": "Liquid names whose price history is behind 2026-12-21",
-   "count": 3,
+   "label": "Liquid names whose price history is behind 2026-12-22",
+   "count": 6,
    "items": [
+    "CDNL",
+    "CSIQ",
     "IRDM",
+    "KDK",
     "MKTX",
     "TE"
    ],
