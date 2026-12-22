@@ -661,6 +661,7 @@ export function evaluateOpenPositions(
     const zvr = r2(q?.zvr ?? (s.rel_volume > 0 ? s.rel_volume : null));
     const pv = pivotByTicker instanceof Map ? pivotByTicker.get(tk) : pivotByTicker?.[tk];
 
+    const isOption = item.kind === "option" || Boolean(item.contract);
     const avgEntry = typeof item.avgEntry === "number" && item.avgEntry > 0 ? item.avgEntry : null;
     const stop = typeof item.stop === "number" && item.stop > 0 ? item.stop : null;
     const shares = typeof item.shares === "number" && item.shares > 0 ? item.shares : null;
@@ -668,48 +669,59 @@ export function evaluateOpenPositions(
       ? Math.max(0, Math.round((todayMs - Date.parse(`${String(item.entryDate).slice(0, 10)}T00:00:00Z`)) / 86400000))
       : null;
 
-    const pnlPct = avgEntry && px ? r2(((px - avgEntry) / avgEntry) * 100) : null;
-    const pnlDollars = avgEntry && shares && px ? Math.round((px - avgEntry) * shares) : null;
-    const distToStopPct = stop && px ? r2(((px - stop) / px) * 100) : null;
+    const pnlPct = !isOption && avgEntry && px ? r2(((px - avgEntry) / avgEntry) * 100) : null;
+    const pnlDollars = !isOption && avgEntry && shares && px ? Math.round((px - avgEntry) * shares) : null;
+    const distToStopPct = !isOption && stop && px ? r2(((px - stop) / px) * 100) : null;
 
     const flags = [];
     let severity = "ok";
 
-    if (stop && px && px <= stop) {
-      flags.push(`🚨 STOP BREACHED ($${stop.toFixed(2)}) — CUT IMMEDIATELY`);
-      severity = "danger";
-    } else if (pnlPct != null && pnlPct <= -4.5) {
-      flags.push(`🚨 NEAR -5% HARD CEILING (${fmtPct(pnlPct)})`);
-      severity = "danger";
-    } else if (pnlDollars != null && pnlDollars <= -1500) {
-      flags.push(`🚨 RISK CAP HIT (${fmtUsd(pnlDollars)} vs -$1.5K/-$2K max)`);
-      severity = "danger";
-    } else if (distToStopPct != null && distToStopPct <= 1.2) {
-      flags.push(`⚠️ WITHIN ${distToStopPct.toFixed(1)}% OF STOP ($${stop.toFixed(2)})`);
-      severity = "warn";
-    }
+    if (isOption) {
+      if (item.contract) flags.push(item.contract);
+      if (item.note) flags.push(item.note);
+      if (item.expiry && item.expiry <= "2026-12-26") {
+        flags.push(`⏰ EXP ${item.expiry} (Thu 1:00 PM ET early close)`);
+        severity = "warn";
+      }
+    } else {
+      if (stop && px && px <= stop) {
+        flags.push(`🚨 STOP BREACHED ($${stop.toFixed(2)}) — CUT IMMEDIATELY`);
+        severity = "danger";
+      } else if (pnlPct != null && pnlPct <= -4.5) {
+        flags.push(`🚨 NEAR -5% HARD CEILING (${fmtPct(pnlPct)})`);
+        severity = "danger";
+      } else if (pnlDollars != null && pnlDollars <= -1500) {
+        flags.push(`🚨 RISK CAP HIT (${fmtUsd(pnlDollars)} vs -$1.5K/-$2K max)`);
+        severity = "danger";
+      } else if (distToStopPct != null && distToStopPct <= 1.2) {
+        flags.push(`⚠️ WITHIN ${distToStopPct.toFixed(1)}% OF STOP ($${stop.toFixed(2)})`);
+        severity = "warn";
+      }
 
-    if (chg != null && chg <= -3.5 && (cr == null || cr <= 30)) {
-      flags.push(`⚠️ HEAVY SELLING (${fmtPct(chg)}, CR ${cr ?? "—"}%)`);
-      if (severity === "ok") severity = "warn";
-    }
+      if (chg != null && chg <= -3.5 && (cr == null || cr <= 30)) {
+        flags.push(`⚠️ HEAVY SELLING (${fmtPct(chg)}, CR ${cr ?? "—"}%)`);
+        if (severity === "ok") severity = "warn";
+      }
 
-    if (redLight && cr != null && cr < 25) {
-      flags.push(`⚠️ RED-LIGHT SQUAT (CR ${cr}% — Cut/Trim Before Close)`);
-      if (severity === "ok") severity = "warn";
-    }
+      if (redLight && cr != null && cr < 25) {
+        flags.push(`⚠️ RED-LIGHT SQUAT (CR ${cr}% — Cut/Trim Before Close)`);
+        if (severity === "ok") severity = "warn";
+      }
 
-    const canPyramid =
-      (daysHeld != null && daysHeld >= 2 && (pnlPct == null || pnlPct >= 1.5)) ||
-      (pnlPct != null && pnlPct >= 3.0);
-    if (canPyramid && (cr == null || cr >= 70) && (pv?.state === "TRIGGERED" || pv?.state === "ARMED" || (chg != null && chg >= 2.0))) {
-      flags.push(`✅ PATIENT PYRAMID READY (Cushion ${pnlPct != null ? fmtPct(pnlPct) : "active"}${pv?.entry ? ` · 30m $${pv.entry}` : ""})`);
-    } else if (daysHeld != null && daysHeld <= 1 && (pnlPct == null || pnlPct < 3.0)) {
-      flags.push("🚫 NO PREMATURE ADD (Wait ≥2d or +3% cushion)");
+      const canPyramid =
+        (daysHeld != null && daysHeld >= 2 && (pnlPct == null || pnlPct >= 1.5)) ||
+        (pnlPct != null && pnlPct >= 3.0);
+      if (canPyramid && (cr == null || cr >= 70) && (pv?.state === "TRIGGERED" || pv?.state === "ARMED" || (chg != null && chg >= 2.0))) {
+        flags.push(`✅ PATIENT PYRAMID READY (Cushion ${pnlPct != null ? fmtPct(pnlPct) : "active"}${pv?.entry ? ` · 30m $${pv.entry}` : ""})`);
+      } else if (daysHeld != null && daysHeld <= 1 && (pnlPct == null || pnlPct < 3.0)) {
+        flags.push("🚫 NO PREMATURE ADD (Wait ≥2d or +3% cushion)");
+      }
     }
 
     rows.push({
       ticker: tk,
+      isOption,
+      contract: item.contract || null,
       px,
       chg,
       cr,
@@ -727,11 +739,13 @@ export function evaluateOpenPositions(
   }
 
   const sevRank = { danger: 3, warn: 2, ok: 1 };
-  rows.sort((a, b) => (sevRank[b.severity] - sevRank[a.severity]) || (a.chg ?? 0) - (b.chg ?? 0));
+  rows.sort((a, b) => (a.isOption === b.isOption ? 0 : a.isOption ? 1 : -1) || (sevRank[b.severity] - sevRank[a.severity]) || (a.chg ?? 0) - (b.chg ?? 0));
+  const equityCount = rows.filter((r) => !r.isOption).length;
 
   return {
     count: rows.length,
-    overConcurrencyLimit: rows.length >= 5,
+    equityCount,
+    overConcurrencyLimit: equityCount >= 5,
     hasDanger: rows.some((r) => r.severity === "danger"),
     hasWarn: rows.some((r) => r.severity === "warn"),
     rows,
@@ -1173,13 +1187,18 @@ export function formatCumulativeAgentMarkdown({
   // #6 Open-Positions Watchdog
   const pw = p.positionWatchdog;
   if (pw && pw.count > 0) {
+    const eqLbl = pw.equityCount != null ? `${pw.equityCount}/5 eq` : `${pw.count} tracked`;
     lines.push(
-      `## 3. Open-Positions Watchdog (${pw.count} tracked${pw.overConcurrencyLimit ? " · ⚠️ MAX 5 CONCURRENCY — ONE-OUT BEFORE ONE-IN" : ""})`
+      `## 3. Open-Positions Watchdog (${eqLbl} · ${pw.count} total${pw.overConcurrencyLimit ? " · ⚠️ MAX 5 CONCURRENCY — ONE-OUT BEFORE ONE-IN" : ""})`
     );
     lines.push("| Ticker | Px | Day% | CR% | Entry / P&L | Stop (Dist) | Coaching Action |");
     lines.push("|--------|---:|-----:|----:|-------------|-------------|-----------------|");
     for (const r of pw.rows.slice(0, 12)) {
-      const entryCell = r.avgEntry ? `$${r.avgEntry.toFixed(2)} (${fmtPct(r.pnlPct)}${r.pnlDollars != null ? ` ${fmtUsd(r.pnlDollars)}` : ""})` : "Portfolio (no basis)";
+      const entryCell = r.isOption
+        ? (r.contract || "Option")
+        : r.avgEntry
+          ? `$${r.avgEntry.toFixed(2)} (${fmtPct(r.pnlPct)}${r.pnlDollars != null ? ` ${fmtUsd(r.pnlDollars)}` : ""})`
+          : "Portfolio (no basis)";
       const stopCell = r.stop ? `$${r.stop.toFixed(2)} (${r.distToStopPct != null ? `${r.distToStopPct.toFixed(1)}%` : "—"})` : "—";
       lines.push(
         `| **${r.ticker}** | ${r.px != null ? `$${r.px.toFixed(2)}` : "—"} | ${fmtPct(r.chg)} | ${r.cr ?? "—"}% | ${entryCell} | ${stopCell} | ${r.flags.length ? r.flags.join(" · ") : "Holding clean"} |`

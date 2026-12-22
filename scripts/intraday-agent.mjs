@@ -149,16 +149,18 @@ async function fetchRemotePortfolio(token) {
 }
 
 function mergeOpenPositions(localList, remotePortfolio) {
+  // When user has explicitly saved live brokerage positions in positions.json,
+  // treat that as the authoritative live book so stale watchlist/portfolio tickers don't pollute alerts.
+  if (Array.isArray(localList) && localList.length > 0) {
+    return localList
+      .filter((l) => l && l.ticker)
+      .map((l) => ({ ...l, ticker: String(l.ticker).trim().toUpperCase() }));
+  }
   const byTk = new Map();
   for (const r of remotePortfolio || []) {
     const tk = String(typeof r === "string" ? r : r?.ticker || "").trim().toUpperCase();
     if (!tk) continue;
     byTk.set(tk, typeof r === "object" && r ? { ...r, ticker: tk } : { ticker: tk });
-  }
-  for (const l of localList || []) {
-    const tk = String(l?.ticker || "").trim().toUpperCase();
-    if (!tk) continue;
-    byTk.set(tk, { ...(byTk.get(tk) || {}), ...l, ticker: tk });
   }
   return [...byTk.values()];
 }
