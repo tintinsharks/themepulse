@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-23-0926.json",
+  "latest": "zanger-2026-12-23-1439.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-23-1439",
+      "file": "zanger-2026-12-23-1439.json",
+      "date": "2026-12-23",
+      "et": "2026-12-23 14:39 ET",
+      "phase": "midday",
+      "label": "2026-12-23 14:39 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: ANF, BH, OKTA · 7 BO (7 NEW) · ⚠️ 8 DMG | SPY +0.6% QQQ +0.8% — 14:39 ET",
+      "breakoutCount": 7,
+      "moverCount": 8,
+      "decision": "CAUTION",
+      "score": 76
+    },
     {
       "id": "zanger-2026-12-23-0926",
       "file": "zanger-2026-12-23-0926.json",
@@ -195,19 +208,6 @@
       "moverCount": 4,
       "decision": "CAUTION",
       "score": 61
-    },
-    {
-      "id": "zanger-2026-12-22-0936",
-      "file": "zanger-2026-12-22-0936.json",
-      "date": "2026-12-22",
-      "et": "2026-12-22 09:36 ET",
-      "phase": "open",
-      "label": "2026-12-22 09:36 ET · OPENING RANGE SCAN",
-      "subject": "🔔 Open Best Setups: STGW, HPQ, GCT · 3 BO (2 NEW) · ⚠️ 8 DMG | SPY -0.5% QQQ -1.3% — 09:36 ET",
-      "breakoutCount": 3,
-      "moverCount": 6,
-      "decision": "CAUTION",
-      "score": 60
     }
   ]
 }
