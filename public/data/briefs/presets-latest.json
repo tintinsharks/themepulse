@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-22T23:21:59.387Z",
-  "et": "2026-12-22 18:21 ET",
+  "generatedAt": "2026-12-23T00:42:40.293Z",
+  "et": "2026-12-22 19:42 ET",
   "date": "2026-12-22",
   "phase": "midday",
-  "mode": "Live Intraday (794 quotes from https://themepulse.vercel.app)",
-  "pipelineDate": "2026-12-22",
+  "mode": "Live Intraday (849 quotes from https://themepulse.vercel.app)",
+  "pipelineDate": "2026-12-23",
   "links": {
     "pullback": "https://themepulse.vercel.app/?view=brief&preset=pullback",
     "early": "https://themepulse.vercel.app/?view=brief&preset=early",
@@ -230,7 +230,7 @@
       "subtitle": ">50d · RS ≥ 85 · ADR ≥ 3.5% · Fresh + EMA + ≤15% 52wH · no chases",
       "url": "https://themepulse.vercel.app/?view=brief&preset=early",
       "totalMatched": 24,
-      "quickCopy": "DHT,OKTA,ECO,AMC,UPBD,GEO,GCT,APPN",
+      "quickCopy": "DHT,OKTA,ECO,AMC,UPBD,GEO,APPN,GCT",
       "picks": [
         {
           "ticker": "DHT",
@@ -374,6 +374,28 @@
           "topHeadline": null
         },
         {
+          "ticker": "APPN",
+          "grade": "A",
+          "aPlusScore": 70,
+          "thrust": 0.6,
+          "rs": 96,
+          "eps": 16,
+          "chg": 4.32551,
+          "fromOpen": 3.265602322206096,
+          "sma20Pct": 2.63,
+          "zvr": 0.73,
+          "cr": 85,
+          "adr": 5.2,
+          "off52": -3.1,
+          "theme": "Software",
+          "layer": "Infrastructure Software",
+          "breakoutTypes": [],
+          "isBreakout": false,
+          "qualifiesZanger": false,
+          "tags": [],
+          "topHeadline": "Bahia Metals Corp. (CSE:BMT) Appoints Jürgen Uhlmann to Board of Directors"
+        },
+        {
           "ticker": "GCT",
           "grade": "A",
           "aPlusScore": 68,
@@ -396,28 +418,6 @@
             "2DT",
             "PP3"
           ],
-          "topHeadline": "GigaCloud Technology Inc Wins Three Awards in Furniture Today's 2026 Reader Rankings"
-        },
-        {
-          "ticker": "APPN",
-          "grade": "A",
-          "aPlusScore": 67,
-          "thrust": 0.6,
-          "rs": 96,
-          "eps": 16,
-          "chg": 4.32551,
-          "fromOpen": 3.265602322206096,
-          "sma20Pct": 2.63,
-          "zvr": 0.73,
-          "cr": 85,
-          "adr": 5.2,
-          "off52": -3.1,
-          "theme": "Software",
-          "layer": "Infrastructure Software",
-          "breakoutTypes": [],
-          "isBreakout": false,
-          "qualifiesZanger": false,
-          "tags": [],
           "topHeadline": null
         }
       ]
@@ -531,7 +531,7 @@
             "2DT",
             "PP3"
           ],
-          "topHeadline": "GigaCloud Technology Inc Wins Three Awards in Furniture Today's 2026 Reader Rankings"
+          "topHeadline": null
         },
         {
           "ticker": "NAVN",
@@ -646,7 +646,7 @@
       "C": 37
     },
     "url": "https://themepulse.vercel.app/?view=brief&preset=goto",
-    "quickCopy": "DHT,OKTA,UPBD,ECO,AMC,GCT,APPN,IOT,TREX,NAVN",
+    "quickCopy": "DHT,OKTA,UPBD,ECO,AMC,APPN,GCT,IOT,TREX,NAVN",
     "topClusters": [
       {
         "theme": "Software",
@@ -786,6 +786,26 @@
         "topHeadline": "IMAX, AMC Stocks Head Into Year-End On A High After Dune, Avengers Drive Record Weekend  CEO Says IMAX Has Leveled Up"
       },
       {
+        "ticker": "APPN",
+        "grade": "A",
+        "aPlusScore": 70,
+        "thrust": 0.6,
+        "rs": 96,
+        "eps": 16,
+        "chg": 4.32551,
+        "fromOpen": 3.265602322206096,
+        "zvr": 0.73,
+        "cr": 85,
+        "adr": 5.2,
+        "off52": -3.1,
+        "theme": "Software",
+        "layer": "Infrastructure Software",
+        "breakoutTypes": [],
+        "isBreakout": false,
+        "qualifiesZanger": false,
+        "topHeadline": "Bahia Metals Corp. (CSE:BMT) Appoints Jürgen Uhlmann to Board of Directors"
+      },
+      {
         "ticker": "GCT",
         "grade": "A",
         "aPlusScore": 68,
@@ -798,26 +818,6 @@
         "cr": 73,
         "adr": 5.6,
         "off52": -5.6,
-        "theme": "Software",
-        "layer": "Infrastructure Software",
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "topHeadline": "GigaCloud Technology Inc Wins Three Awards in Furniture Today's 2026 Reader Rankings"
-      },
-      {
-        "ticker": "APPN",
-        "grade": "A",
-        "aPlusScore": 67,
-        "thrust": 0.6,
-        "rs": 96,
-        "eps": 16,
-        "chg": 4.32551,
-        "fromOpen": 3.265602322206096,
-        "zvr": 0.73,
-        "cr": 85,
-        "adr": 5.2,
-        "off52": -3.1,
         "theme": "Software",
         "layer": "Infrastructure Software",
         "breakoutTypes": [],
