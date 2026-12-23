@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-23T00:42:40.293Z",
-  "et": "2026-12-22 19:42 ET",
-  "date": "2026-12-22",
+  "generatedAt": "2026-12-23T08:55:24.326Z",
+  "et": "2026-12-23 03:55 ET",
+  "date": "2026-12-23",
   "phase": "midday",
-  "mode": "Live Intraday (849 quotes from https://themepulse.vercel.app)",
+  "mode": "Live Intraday (848 quotes from https://themepulse.vercel.app)",
   "pipelineDate": "2026-12-23",
   "links": {
     "pullback": "https://themepulse.vercel.app/?view=brief&preset=pullback",
@@ -25,7 +25,7 @@
         {
           "ticker": "IBTA",
           "grade": "B",
-          "aPlusScore": 53,
+          "aPlusScore": 52,
           "thrust": 0.2,
           "rs": 96,
           "eps": 31,
@@ -198,7 +198,7 @@
         {
           "ticker": "PCOR",
           "grade": "B",
-          "aPlusScore": 63,
+          "aPlusScore": 62,
           "thrust": 0.3,
           "rs": 91,
           "eps": 43,
@@ -229,7 +229,7 @@
       "title": "Early (Coiled Wake-Ups)",
       "subtitle": ">50d · RS ≥ 85 · ADR ≥ 3.5% · Fresh + EMA + ≤15% 52wH · no chases",
       "url": "https://themepulse.vercel.app/?view=brief&preset=early",
-      "totalMatched": 24,
+      "totalMatched": 23,
       "quickCopy": "DHT,OKTA,ECO,AMC,UPBD,GEO,APPN,GCT",
       "picks": [
         {
@@ -278,7 +278,7 @@
             "8W",
             "PP3"
           ],
-          "topHeadline": "As AI creates a cybersecurity nightmare for companies, these stocks could make a fortune: BofA"
+          "topHeadline": "Jim Cramer Weighs In On 2027 AI Trade: Why Micron Beats SanDisk And Neoclouds Remain Risky"
         },
         {
           "ticker": "ECO",
@@ -330,7 +330,7 @@
         {
           "ticker": "UPBD",
           "grade": "A",
-          "aPlusScore": 74,
+          "aPlusScore": 73,
           "thrust": 0.7,
           "rs": 97,
           "eps": 45,
@@ -434,7 +434,7 @@
         {
           "ticker": "AMPL",
           "grade": "C",
-          "aPlusScore": 49,
+          "aPlusScore": 48,
           "thrust": 0,
           "rs": 97,
           "eps": 16,
@@ -481,7 +481,7 @@
             "8W",
             "PP3"
           ],
-          "topHeadline": "As AI creates a cybersecurity nightmare for companies, these stocks could make a fortune: BofA"
+          "topHeadline": "Jim Cramer Weighs In On 2027 AI Trade: Why Micron Beats SanDisk And Neoclouds Remain Risky"
         },
         {
           "ticker": "AMC",
@@ -536,7 +536,7 @@
         {
           "ticker": "NAVN",
           "grade": "B",
-          "aPlusScore": 61,
+          "aPlusScore": 60,
           "thrust": 0.1,
           "rs": 96,
           "eps": 12,
@@ -587,7 +587,7 @@
         {
           "ticker": "VSTS",
           "grade": "C",
-          "aPlusScore": 21,
+          "aPlusScore": 22,
           "thrust": 0,
           "rs": 95,
           "eps": 81,
@@ -646,7 +646,7 @@
       "C": 37
     },
     "url": "https://themepulse.vercel.app/?view=brief&preset=goto",
-    "quickCopy": "DHT,OKTA,UPBD,ECO,AMC,APPN,GCT,IOT,TREX,NAVN",
+    "quickCopy": "DHT,OKTA,ECO,UPBD,AMC,APPN,GCT,IOT,TREX,NAVN",
     "topClusters": [
       {
         "theme": "Software",
@@ -723,27 +723,7 @@
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
-        "topHeadline": "As AI creates a cybersecurity nightmare for companies, these stocks could make a fortune: BofA"
-      },
-      {
-        "ticker": "UPBD",
-        "grade": "A",
-        "aPlusScore": 74,
-        "thrust": 0.7,
-        "rs": 97,
-        "eps": 45,
-        "chg": 5.18445,
-        "fromOpen": 5.044805841354139,
-        "zvr": 0.67,
-        "cr": 97,
-        "adr": 5.2,
-        "off52": -7,
-        "theme": "Software",
-        "layer": "Application Software",
-        "breakoutTypes": [],
-        "isBreakout": false,
-        "qualifiesZanger": false,
-        "topHeadline": "Why Is Upbound Group Stock Rising Today?"
+        "topHeadline": "Jim Cramer Weighs In On 2027 AI Trade: Why Micron Beats SanDisk And Neoclouds Remain Risky"
       },
       {
         "ticker": "ECO",
@@ -764,6 +744,26 @@
         "isBreakout": false,
         "qualifiesZanger": false,
         "topHeadline": "Oils 2026 Rally Left Nuclear, Renewable Stocks Behind In 2026  BDCO, CNEY, ECO Are Among The Standouts"
+      },
+      {
+        "ticker": "UPBD",
+        "grade": "A",
+        "aPlusScore": 73,
+        "thrust": 0.7,
+        "rs": 97,
+        "eps": 45,
+        "chg": 5.18445,
+        "fromOpen": 5.044805841354139,
+        "zvr": 0.67,
+        "cr": 97,
+        "adr": 5.2,
+        "off52": -7,
+        "theme": "Software",
+        "layer": "Application Software",
+        "breakoutTypes": [],
+        "isBreakout": false,
+        "qualifiesZanger": false,
+        "topHeadline": "Why Is Upbound Group Stock Rising Today?"
       },
       {
         "ticker": "AMC",
@@ -871,7 +871,7 @@
       {
         "ticker": "NAVN",
         "grade": "B",
-        "aPlusScore": 61,
+        "aPlusScore": 60,
         "thrust": 0.1,
         "rs": 96,
         "eps": 12,
