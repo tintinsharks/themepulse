@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-23T08:52",
- "universe": 2931,
- "in_layer": 2424,
+ "generated": "2026-12-23T19:36",
+ "universe": 2932,
+ "in_layer": 2423,
  "layers": 161,
  "checks": [
   {
@@ -55,8 +55,8 @@
     "VYLR",
     "SUNB",
     "QNT",
-    "MMED",
     "JCPB",
+    "MMED",
     "JMUB",
     "FDXF",
     "FRVO",
@@ -90,11 +90,12 @@
   },
   {
    "id": "stale_prices",
-   "label": "Liquid names whose price history is behind 2026-12-22",
-   "count": 6,
+   "label": "Liquid names whose price history is behind 2026-12-23",
+   "count": 7,
    "items": [
     "CDNL",
     "CSIQ",
+    "HTZ",
     "IRDM",
     "KDK",
     "MKTX",

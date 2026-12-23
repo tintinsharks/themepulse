@@ -215,7 +215,7 @@
   "entered": "2026-12-04",
   "px": 466.61,
   "layer": "Platform + Endpoint",
-  "peak": 493.26,
+  "peak": 495.74,
   "last_seen": "2026-12-23",
   "ondeck": true
  },
@@ -223,7 +223,7 @@
   "entered": "2026-12-08",
   "px": 32.22,
   "layer": "Platform + Endpoint",
-  "peak": 34.15,
+  "peak": 34.26,
   "last_seen": "2026-12-23",
   "ondeck": true
  },
@@ -332,5 +332,21 @@
   "peak": 207.04,
   "last_seen": "2026-12-23",
   "ondeck": false
+ },
+ "CACI": {
+  "entered": "2026-12-23",
+  "px": 722.6,
+  "layer": "Autonomous + AI Defense",
+  "peak": 722.6,
+  "last_seen": "2026-12-23",
+  "ondeck": true
+ },
+ "NAT": {
+  "entered": "2026-12-23",
+  "px": 7.5,
+  "layer": "Tankers",
+  "peak": 7.5,
+  "last_seen": "2026-12-23",
+  "ondeck": true
  }
 }
