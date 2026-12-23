@@ -1,0 +1,915 @@
+{
+  "id": "brief-2026-12-23-am",
+  "date": "2026-12-23",
+  "session": "am",
+  "label": "Premarket Brief — Wed, Dec 23, 2026 (6:20 AM PT / 9:20 AM ET)",
+  "headline": "Sticky 3.4% Core PCE pins 10Y at 5.03%, WTI slides -3.2% on Iran stand-down, while FTNT & TREX hold relative strength under RED LIGHT chop.",
+  "regime": {
+    "status": "CAUTION · 63/100 · REDUCED · Chop",
+    "health": "RED LIGHT — Defensive (Protect Cash)",
+    "exposure": "20-40% max (pilot-only; wait for 12:30 PM PT Power Hour, CR >= 75%, ZVR >= 1.3x)",
+    "uptrendCount": "0 of 6 major indexes in uptrend",
+    "ftd": "SPY 2026-12-17 (+3.3%, fails <$686.75) | QQQ 2026-12-16 (+1.98%)",
+    "oneilTape": "WARNING — Def RS 55 vs Gro 58 (-3), Turkeys 64% (25/39), RS90+ Churn 57/218, Leader Damage 8",
+    "breadth": "156 NH vs 185 NL | >20d 61% | 10/20 EMA rising 46.7% | >50d 48.7% (QQQ >50d 39.6%)",
+    "weinsteinStages": "Stage 1: 53 (2%) | Stage 2: 658 (23%) | Stage 3: 432 (15%) | Stage 4: 1,760 (61% Bear Regime)",
+    "indexes": [
+      {
+        "ticker": "SPY",
+        "close": 728.7,
+        "chgPct": -0.38,
+        "pmPrice": 728.78,
+        "pmChgPct": 0.01,
+        "cr": 92,
+        "distDays": 5,
+        "vs21e": "+0.9%",
+        "vs50d": "-1.5%",
+        "status": "DOWNTREND (faded from $730.14 post-PCE)"
+      },
+      {
+        "ticker": "QQQ",
+        "close": 669.19,
+        "chgPct": -1.3,
+        "pmPrice": 668.13,
+        "pmChgPct": -0.16,
+        "cr": 84,
+        "distDays": 3,
+        "vs21e": "+1.7%",
+        "vs50d": "-0.9%",
+        "status": "DOWNTREND (lost 50D Tue; chip-bill overhang)"
+      },
+      {
+        "ticker": "IWM",
+        "close": 265.58,
+        "chgPct": -0.75,
+        "pmPrice": 265.84,
+        "pmChgPct": 0.1,
+        "cr": 33,
+        "distDays": 6,
+        "vs21e": "-0.8%",
+        "vs50d": "-2.6%",
+        "status": "DOWNTREND (below 21E/50D/200D)"
+      },
+      {
+        "ticker": "DIA",
+        "close": 497.12,
+        "chgPct": -0.05,
+        "pmPrice": null,
+        "pmChgPct": 0.15,
+        "cr": null,
+        "distDays": 6,
+        "vs21e": null,
+        "vs50d": null,
+        "status": "DOWNTREND (Dow fut +0.15%)"
+      },
+      {
+        "ticker": "RSP",
+        "close": 214.52,
+        "chgPct": -0.13,
+        "pmPrice": null,
+        "pmChgPct": null,
+        "cr": null,
+        "distDays": 6,
+        "vs21e": "Lost 21E",
+        "vs50d": null,
+        "status": "CORRECTION"
+      }
+    ]
+  },
+  "macroTape": {
+    "vix": {
+      "value": "17.29",
+      "chg": "-0.35% (TP 17.38 +0.2%)",
+      "impact": "Contained volatility but elevated enough to punish failed breakouts"
+    },
+    "us10y": {
+      "value": "5.03%",
+      "chg": "+0.26% (2Y 4.86%, 30Y 5.42%)",
+      "impact": "Pinned above 5.0% after sticky 3.4% YoY Core PCE; pressures long-duration software, REITs, and homebuilders (KBH)"
+    },
+    "wti": {
+      "value": "$81.64",
+      "chg": "-3.20% (Brent -5.77%)",
+      "impact": "Sharp unwind after Trump ruled out Iran strikes + API +2.48M bbl build; triggers premarket pullbacks in Tankers/Oil (DHT, INSW, ECO, FRO, LPG)"
+    },
+    "dxy": {
+      "value": "106.34",
+      "chg": "+0.21% (UUP $29.68 -0.03%)",
+      "impact": "Firm dollar keeps pressure on gold ($3,596 -0.32%), silver ($40.99 -0.86%), and BTC ($46,886 -2.27%)"
+    },
+    "pcePrint": "8:30 AM ET Nov Core PCE +0.2% MoM / 3.4% YoY (vs 3.3% est); Headline +0.1% MoM / 3.8% YoY (vs 3.7% est); Spending +0.4%, Income +0.3%."
+  },
+  "breakouts": [
+    {
+      "ticker": "MP",
+      "types": [
+        "ZANGER",
+        "VOL SURGE"
+      ],
+      "price": 40.84,
+      "chgPct": 14,
+      "zvr": 4.7,
+      "thrust": 9,
+      "cr": 67,
+      "rs": 41,
+      "eps": 6,
+      "layer": "Battery Materials",
+      "note": "PM $43.80 (+7.25%, 2.38M vol) on China rare-earth export curb report; SKIP TRAP (RS 41, EPS 6, Stage 4 spike)."
+    },
+    {
+      "ticker": "KOS",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 15.5,
+      "zvr": 1.5,
+      "thrust": 3.5,
+      "cr": 89,
+      "rs": 63,
+      "eps": 39,
+      "layer": "E&P",
+      "note": "High-thrust oil bounce vulnerable to WTI -3.2% unwind; RS 63 <70 disqualifies."
+    },
+    {
+      "ticker": "TREX",
+      "types": [
+        "SB4%",
+        "VOL SURGE"
+      ],
+      "price": 51.57,
+      "chgPct": 6.2,
+      "zvr": 1.3,
+      "thrust": 2.2,
+      "cr": 98,
+      "rs": 80,
+      "eps": 41,
+      "layer": "Construction",
+      "note": "Grade A (67) clean 98% CR breakout; PM $52.88 (+2.54%, touched $54.00). Watch 10:00 AM ET New Home Sales."
+    },
+    {
+      "ticker": "AMR",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 5.3,
+      "zvr": 1,
+      "thrust": 1.1,
+      "cr": 88,
+      "rs": 34,
+      "eps": 2,
+      "layer": "Coal",
+      "note": "Oversold coal bounce; RS 34 / EPS 2 fail CAN SLIM quality gate."
+    },
+    {
+      "ticker": "UUUU",
+      "types": [
+        "SB4%",
+        "VOL SURGE"
+      ],
+      "price": null,
+      "chgPct": 4.6,
+      "zvr": 1.8,
+      "thrust": 1.1,
+      "cr": 43,
+      "rs": 6,
+      "eps": 6,
+      "layer": "Uranium",
+      "note": "Heavy fade (CR 43%) in Stage 4 downtrend (RS 6 / EPS 6); skip."
+    },
+    {
+      "ticker": "LPG",
+      "types": [
+        "ZANGER",
+        "VOL SURGE"
+      ],
+      "price": 49.37,
+      "chgPct": 2.7,
+      "zvr": 1.6,
+      "thrust": 1,
+      "cr": 86,
+      "rs": 90,
+      "eps": 98,
+      "layer": "Midstream + Pipelines",
+      "note": "Grade A (73), RS 90/EPS 98; PM $48.64 (-1.48%) on crude dip—test of pivot/10D support."
+    },
+    {
+      "ticker": "VIST",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 3.3,
+      "zvr": 1.1,
+      "thrust": 1,
+      "cr": 57,
+      "rs": 36,
+      "eps": 73,
+      "layer": "E&P Intl",
+      "note": "Mid-range close (CR 57%) + RS 36; energy headline risk."
+    },
+    {
+      "ticker": "DHT",
+      "types": [
+        "SB4%",
+        "4/5"
+      ],
+      "price": 23.47,
+      "chgPct": 4.6,
+      "zvr": 0.8,
+      "thrust": 0.9,
+      "cr": 94,
+      "rs": 95,
+      "eps": 97,
+      "layer": "Tankers",
+      "note": "Top-ranked A+ (87-89), RS 95/EPS 97; PM $23.09 (-1.62%) testing Tue breakout on WTI -3.2%."
+    },
+    {
+      "ticker": "VG",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 3.5,
+      "zvr": 1.1,
+      "thrust": 0.9,
+      "cr": 71,
+      "rs": 81,
+      "eps": 91,
+      "layer": "Midstream",
+      "note": "Grade B (56), EPS 91 rising; monitor how midstream absorbs oil drop."
+    },
+    {
+      "ticker": "CNR",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 3.3,
+      "zvr": 0.9,
+      "thrust": 0.7,
+      "cr": 93,
+      "rs": 33,
+      "eps": 83,
+      "layer": "Coal",
+      "note": "Low RS (33) despite EPS 83; ignore."
+    },
+    {
+      "ticker": "ECO",
+      "types": [
+        "SB4%",
+        "4/5"
+      ],
+      "price": 87.66,
+      "chgPct": 4.2,
+      "zvr": 0.6,
+      "thrust": 0.7,
+      "cr": 92,
+      "rs": 98,
+      "eps": 97,
+      "layer": "Containers + Mixed",
+      "note": "Grade A (75-77), RS 98/EPS 97; PM $85.76 (-2.17%) on tanker/oil pullback—watch 10D/21E."
+    },
+    {
+      "ticker": "HPQ",
+      "types": [
+        "VOL SURGE"
+      ],
+      "price": null,
+      "chgPct": 2.2,
+      "zvr": 1.4,
+      "thrust": 0.7,
+      "cr": 48,
+      "rs": 86,
+      "eps": 38,
+      "layer": "Compute Hardware",
+      "note": "Squatted intraday (CR 48%) despite 1.4x ZVR; wait for tight reclaim."
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "FLG",
+      "ticker": "OKTA",
+      "price": 220.02,
+      "chgPct": 0.77,
+      "zvr": 0.68,
+      "cr": 93,
+      "rs": 96,
+      "alerts": [
+        "LATE 4B+",
+        "WAIT VOL"
+      ],
+      "note": "A+ (81) cyber leader holding LoD $218.34; late-stage 4B+ requires >=1.3x ZVR confirmation before adding."
+    },
+    {
+      "list": "FLG",
+      "ticker": "APPN",
+      "price": 56.78,
+      "chgPct": 4.33,
+      "zvr": 0.73,
+      "cr": 85,
+      "rs": 96,
+      "alerts": [
+        "LATE 4B+",
+        "THIN VOL"
+      ],
+      "note": "A (70) strong CR 85% in Infra Software rotation, but thin volume + EPS 16 + late stage—keep pilot-sized."
+    },
+    {
+      "list": "FLG",
+      "ticker": "BOX",
+      "price": 46.08,
+      "chgPct": 1.46,
+      "zvr": 0.63,
+      "cr": 56,
+      "rs": 93,
+      "alerts": [
+        "WAIT VOL"
+      ],
+      "note": "B (58), RS 93/EPS 95; mid-range close (CR 56%), defend LoD $45.41."
+    },
+    {
+      "list": "FLG",
+      "ticker": "GEN",
+      "price": 32.56,
+      "chgPct": 0.71,
+      "zvr": 0.5,
+      "cr": 45,
+      "rs": 86,
+      "alerts": [
+        "SQUATTING"
+      ],
+      "note": "B (56) light volume squat (CR 45%); defend LoD $32.33."
+    },
+    {
+      "list": "FLG",
+      "ticker": "SG",
+      "price": 12.44,
+      "chgPct": 2.93,
+      "zvr": 0.84,
+      "cr": 79,
+      "rs": 93,
+      "alerts": [
+        "THIN VOL"
+      ],
+      "note": "B (51) decent CR 79% off LoD $12.09, but low EPS 29 and thin volume."
+    },
+    {
+      "list": "FLG",
+      "ticker": "AMPL",
+      "price": 19.16,
+      "chgPct": 0.08,
+      "zvr": 0.59,
+      "cr": 60,
+      "rs": 97,
+      "alerts": [
+        "2Q DECEL",
+        "LATE 4B+"
+      ],
+      "note": "C (48) decelerating fundamentals + late stage; avoid fresh entries."
+    },
+    {
+      "list": "FLG",
+      "ticker": "PRCH",
+      "price": 22.96,
+      "chgPct": -1.86,
+      "zvr": 0.48,
+      "cr": 39,
+      "rs": 97,
+      "alerts": [
+        "LATE 4B+"
+      ],
+      "note": "C (19) slipping to LoD $22.96 with weak CR 39%; tighten stop / trim."
+    },
+    {
+      "list": "FLG",
+      "ticker": "FLYW",
+      "price": 21.73,
+      "chgPct": -1.7,
+      "zvr": 0.78,
+      "cr": 30,
+      "rs": 89,
+      "alerts": [
+        "SQUATTING"
+      ],
+      "note": "C (15) weak close (CR 30%) at LoD $21.73; high risk of breakdown."
+    },
+    {
+      "list": "FLG",
+      "ticker": "GME",
+      "price": 20.47,
+      "chgPct": 1.1,
+      "zvr": 0.43,
+      "cr": 63,
+      "rs": 11,
+      "alerts": [
+        "RS 11 <70"
+      ],
+      "note": "C (5) fails RS >= 70 gate; remove from active momentum focus."
+    }
+  ],
+  "layerUpdates": {
+    "summary": "Prior-close breadth held 16 Leading | 4 Emerging | 13 Weakening | 8 Breaking Down (61% of 2,903 stocks in Stage 4 Bear); Cybersecurity holds #1 RS (99-100) while Oil Equipment/Services rushed in Tuesday—now facing a live WTI -3.2% stress test.",
+    "rows": [
+      {
+        "layer": "Platform + Endpoint",
+        "theme": "Cybersecurity",
+        "status": "Leading",
+        "rank": 1,
+        "delta1w": "Holding #1",
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "PANW",
+          "S",
+          "FTNT"
+        ],
+        "note": "RS 100 #1 leadership; FTNT testing $197.40 52wH premarket, insulated from WTI drop."
+      },
+      {
+        "layer": "Cloud + Network Sec",
+        "theme": "Cybersecurity",
+        "status": "Leading",
+        "rank": 2,
+        "delta1w": "Holding #1",
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "RDWR",
+          "NET",
+          "RBRK"
+        ],
+        "note": "RS 99 sustained institutional bid."
+      },
+      {
+        "layer": "Threat Ops",
+        "theme": "Cybersecurity",
+        "status": "Leading",
+        "rank": 3,
+        "delta1w": "Holding #1",
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "RPD",
+          "TENB",
+          "OSPN"
+        ],
+        "note": "RS 99 confirming broad cyber group confirmation."
+      },
+      {
+        "layer": "Tankers",
+        "theme": "Energy / Shipping",
+        "status": "Leading",
+        "rank": 4,
+        "delta1w": "Holding #1",
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "DHT",
+          "INSW",
+          "FRO",
+          "NAT"
+        ],
+        "note": "RS 98 top-graded group, but PM -1.3% to -2.8% on WTI -3.2% Iran stand-down; watch support."
+      },
+      {
+        "layer": "Autonomous + AI Defense",
+        "theme": "Defense",
+        "status": "Leading",
+        "rank": 5,
+        "delta1w": "Holding #1",
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "BAH",
+          "PLTR",
+          "CACI"
+        ],
+        "note": "RS 98 resilient defensive growth."
+      },
+      {
+        "layer": "Oil Field Equipment",
+        "theme": "Energy",
+        "status": "Emerging",
+        "rank": null,
+        "delta1w": "32->90 (+58)",
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "FET",
+          "BORR",
+          "EFXT"
+        ],
+        "note": "Biggest 1-week rush-in; live test today as WTI drops -3.2%."
+      },
+      {
+        "layer": "E&P Intl",
+        "theme": "Energy",
+        "status": "Emerging",
+        "rank": null,
+        "delta1w": "51->71 (+20)",
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "SU",
+          "EQNR",
+          "E"
+        ],
+        "note": "Rushing in, watch for opening gap-down absorption."
+      },
+      {
+        "layer": "Oil Services",
+        "theme": "Energy",
+        "status": "Emerging",
+        "rank": null,
+        "delta1w": "28->52 (+24)",
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "LB",
+          "PTEN",
+          "FLOC"
+        ],
+        "note": "Secondary energy rotation; avoid chasing until crude stabilizes."
+      },
+      {
+        "layer": "Analog",
+        "theme": "Semiconductors",
+        "status": "Emerging",
+        "rank": null,
+        "delta1w": "34->74 (+40)",
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "MPWR",
+          "TXN",
+          "SYNA"
+        ],
+        "note": "Rushing in, though chip-bill headlines keep semis choppy (NVDA -0.42% PM)."
+      },
+      {
+        "layer": "Infra Software",
+        "theme": "Software",
+        "status": "Emerging",
+        "rank": null,
+        "delta1w": "49->66 (+17)",
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "BB",
+          "ATEN",
+          "APPN"
+        ],
+        "note": "Selective software rotation alongside Cyber."
+      },
+      {
+        "layer": "Airlines",
+        "theme": "Travel",
+        "status": "Breaking Down",
+        "rank": null,
+        "delta1w": "55->23 (-32)",
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [],
+        "note": "Steepest money outflow; avoid."
+      },
+      {
+        "layer": "Water",
+        "theme": "Utilities / Infra",
+        "status": "Weakening",
+        "rank": null,
+        "delta1w": "88->64 (-24)",
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [],
+        "note": "Defensive rotation fading."
+      },
+      {
+        "layer": "Equity REITs",
+        "theme": "Real Estate",
+        "status": "Weakening",
+        "rank": null,
+        "delta1w": "79->57 (-22)",
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [],
+        "note": "Pressured by 10Y pinned at 5.03%."
+      },
+      {
+        "layer": "Renewables",
+        "theme": "Clean Energy",
+        "status": "Weakening",
+        "rank": null,
+        "delta1w": "75->54 (-21)",
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [],
+        "note": "Rate-sensitive outflow."
+      },
+      {
+        "layer": "Education",
+        "theme": "Consumer Services",
+        "status": "Breaking Down",
+        "rank": null,
+        "delta1w": "50->30 (-20)",
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [],
+        "note": "Sustained distribution."
+      }
+    ]
+  },
+  "focusSetups": [
+    {
+      "ticker": "FTNT",
+      "grade": "A",
+      "score": 69,
+      "theme": "Platform + Endpoint (RS 100 #1)",
+      "baseStage": "Stage 2 · Near 52wH (-0.3%) · RS NH",
+      "price": 196.73,
+      "pmPrice": 196.99,
+      "pmChgPct": 0.13,
+      "pivot": 197.4,
+      "buyZone": "197.40 - 207.27",
+      "support": "10D/21E ~$191-$193 | 50D ~$185",
+      "stop": 183.58,
+      "rs": 97,
+      "eps": 76,
+      "siPct": "2.04%",
+      "dtc": "2.18d",
+      "groupConfirm": "Platform + Endpoint (RS 100) & Cloud/Threat Sec (RS 99) hold #1 leadership (PANW, S, OKTA).",
+      "note": "Cleanest non-energy breakout today; touched $199.00 PM right above $197.40 52wH pivot. Next ER est Feb 4. Wait for Power Hour / ZVR >= 1.3x."
+    },
+    {
+      "ticker": "TREX",
+      "grade": "A",
+      "score": 67,
+      "theme": "Construction",
+      "baseStage": "Stage 2 Breakout · 98% CR",
+      "price": 51.57,
+      "pmPrice": 52.88,
+      "pmChgPct": 2.54,
+      "pivot": 51.6,
+      "buyZone": "51.60 - 54.18",
+      "support": "10D/21E ~$49-$50",
+      "stop": 47.99,
+      "rs": 80,
+      "eps": 41,
+      "siPct": "N/A",
+      "dtc": "N/A",
+      "groupConfirm": "Outperforming housing peers despite KBH Q4 miss (-2.5% PM); watch 10:00 AM ET New Home Sales reaction.",
+      "note": "Strongest PM follow-through among Grade A breakouts (+2.54%, touched $54.00) after Tue +6.2% on 1.3x ZVR. Do not chase above $54.18."
+    },
+    {
+      "ticker": "DHT",
+      "grade": "A+",
+      "score": 89,
+      "theme": "Tankers (RS 98)",
+      "baseStage": "Stage 2 Pullback / Reclaim (-12.7% 52wH)",
+      "price": 23.47,
+      "pmPrice": 23.09,
+      "pmChgPct": -1.62,
+      "pivot": 23.5,
+      "buyZone": "23.50 - 24.68",
+      "support": "10D/21E ~$22.50-$22.80",
+      "stop": 21.86,
+      "rs": 95,
+      "eps": 97,
+      "siPct": "12.94%",
+      "dtc": "3.42d",
+      "groupConfirm": "Tankers RS 98 (#4) with INSW, ECO, FRO, CMBT, but entire complex is -1.3% to -2.8% PM on WTI -3.2%.",
+      "note": "Top-scored ThemePulse name (A+ 89, 4/5). Let morning WTI shakeout settle; only act if it reclaims $23.50 with CR >= 75%."
+    },
+    {
+      "ticker": "INSW",
+      "grade": "A+",
+      "score": 82,
+      "theme": "Tankers (RS 98)",
+      "baseStage": "Stage 2 Pullback (-15.1% 52wH)",
+      "price": 107.33,
+      "pmPrice": 105.9,
+      "pmChgPct": -1.33,
+      "pivot": 107.5,
+      "buyZone": "107.50 - 112.88",
+      "support": "10D/21E ~$103-$105",
+      "stop": 99.98,
+      "rs": 95,
+      "eps": 95,
+      "siPct": "6.83%",
+      "dtc": "6.40d",
+      "groupConfirm": "Tankers RS 98 peer to DHT/FRO; high 6.4 DTC short fuel if oil stabilizes after 10:30 AM EIA.",
+      "note": "Holding up slightly better than FRO/ECO premarket (-1.33%). Wait for 10:30 AM ET EIA crude print before committing."
+    },
+    {
+      "ticker": "LPG",
+      "grade": "A",
+      "score": 73,
+      "theme": "Midstream + Pipelines",
+      "baseStage": "Stage 2 Breakout (1.6x ZVR, 86% CR)",
+      "price": 49.37,
+      "pmPrice": 48.64,
+      "pmChgPct": -1.48,
+      "pivot": 49.4,
+      "buyZone": "49.40 - 51.87",
+      "support": "10D/21E ~$47.50-$48.20",
+      "stop": 45.94,
+      "rs": 90,
+      "eps": 98,
+      "siPct": "5.06%",
+      "dtc": "3.80d",
+      "groupConfirm": "Midstream/LPG shipping paired with VG (+3.5% Tue); less direct crude beta than E&P.",
+      "note": "Elite EPS 98 / RS 90 with real 1.6x ZVR breakout Tue. PM pullback to $48.64 offers clean test of breakout support."
+    },
+    {
+      "ticker": "ECO",
+      "grade": "A",
+      "score": 77,
+      "theme": "Containers + Mixed / Tankers",
+      "baseStage": "Stage 2 (4/5, 92% CR)",
+      "price": 87.66,
+      "pmPrice": 85.76,
+      "pmChgPct": -2.17,
+      "pivot": 88,
+      "buyZone": "88.00 - 92.40",
+      "support": "10D/21E ~$84-$85",
+      "stop": 81.84,
+      "rs": 98,
+      "eps": 97,
+      "siPct": "3.69%",
+      "dtc": "2.10d",
+      "groupConfirm": "Highest RS (98) in shipping alongside DHT/INSW; watch 10:30 AM EIA.",
+      "note": "Light Tue volume (0.6x ZVR) + -2.17% PM dip makes this a patience setup—only buy on red-to-green reversal above $88."
+    },
+    {
+      "ticker": "UPBD",
+      "grade": "A",
+      "score": 73,
+      "theme": "Consumer / Specialty",
+      "baseStage": "Stage 2 (RS 97)",
+      "price": 31.65,
+      "pmPrice": 31.22,
+      "pmChgPct": -1.36,
+      "pivot": 31.8,
+      "buyZone": "31.80 - 33.39",
+      "support": "10D/21E ~$30.50-$31.00",
+      "stop": 29.57,
+      "rs": 97,
+      "eps": 45,
+      "siPct": "14.20%",
+      "dtc": "5.89d",
+      "groupConfirm": "Standalone RS 97 consumer strength with heavy 14.2% short interest.",
+      "note": "Non-energy high-RS alternative; minor -1.36% PM dip—watch for tight hold above $31 and volume expansion."
+    }
+  ],
+  "extendedMovers": [
+    {
+      "ticker": "CRML",
+      "pmChgPct": 15.5,
+      "catalyst": "Reuters report China weighing rare-earth export curbs/ban in response to US chip bill."
+    },
+    {
+      "ticker": "ALOY",
+      "pmChgPct": 9.5,
+      "catalyst": "China rare-earth retaliation bid."
+    },
+    {
+      "ticker": "USAR",
+      "pmChgPct": 8.7,
+      "catalyst": "China rare-earth retaliation bid."
+    },
+    {
+      "ticker": "MP",
+      "pmChgPct": 7.25,
+      "catalyst": "PM $43.80 (2.38M vol) following Tue +14.0% on China rare-earth curb headlines; extended headline spike in RS 41 stock."
+    },
+    {
+      "ticker": "CMPS",
+      "pmChgPct": 4.3,
+      "catalyst": "PM $11.65 (810K vol) after FDA accepted COMP360 NDA for treatment-resistant depression (Priority Review, PDUFA Jul 4, 2027, no AdCom)."
+    },
+    {
+      "ticker": "TREX",
+      "pmChgPct": 2.54,
+      "catalyst": "PM $52.88 (touched $54.00) continuing Tue +6.2% (1.3x ZVR, 98% CR) breakout."
+    },
+    {
+      "ticker": "SPCX",
+      "pmChgPct": 1.7,
+      "catalyst": "Report it may buy ~$250B of NVDA chips in 2027."
+    }
+  ],
+  "breakdowns": [
+    {
+      "ticker": "LAES",
+      "chgPct": -11.19,
+      "zvr": 0.6,
+      "note": "Active Leader Damage #1"
+    },
+    {
+      "ticker": "TWST",
+      "chgPct": -9.31,
+      "zvr": 0.5,
+      "note": "Active Leader Damage #2"
+    },
+    {
+      "ticker": "CDNA",
+      "chgPct": -7.24,
+      "zvr": 0.6,
+      "note": "Active Leader Damage #3"
+    },
+    {
+      "ticker": "SN",
+      "chgPct": -6.95,
+      "zvr": 1.6,
+      "note": "Active Leader Damage #4 — heavy 1.6x institutional distribution"
+    },
+    {
+      "ticker": "KOD",
+      "chgPct": -6.04,
+      "zvr": 0.7,
+      "note": "Active Leader Damage #5"
+    },
+    {
+      "ticker": "QNT",
+      "chgPct": -6.03,
+      "zvr": 1,
+      "note": "Active Leader Damage #6"
+    },
+    {
+      "ticker": "TXG",
+      "chgPct": -5.5,
+      "zvr": 0.8,
+      "note": "Active Leader Damage #7"
+    },
+    {
+      "ticker": "XNCR",
+      "chgPct": -5.31,
+      "zvr": 1.3,
+      "note": "Active Leader Damage #8 — 1.3x volume selloff"
+    },
+    {
+      "ticker": "KBH",
+      "chgPct": -2.48,
+      "zvr": null,
+      "note": "PM $37.78 after Q4 FY26 EPS ($1.07) & rev ($1.54B) miss, net orders -24% YoY"
+    },
+    {
+      "ticker": "FRO",
+      "chgPct": -2.76,
+      "zvr": null,
+      "note": "PM $49.06 leading tanker pullback on WTI -3.2%"
+    }
+  ],
+  "radar": [
+    {
+      "date": "2026-12-23",
+      "time": "10:00 AM ET",
+      "event": "Nov New Home Sales (est -5.9%) — direct read-through for TREX / KBH"
+    },
+    {
+      "date": "2026-12-23",
+      "time": "10:30 AM ET",
+      "event": "EIA Weekly Crude Oil Inventories (follows API +2.48M build) — key trigger for DHT/INSW/ECO/FRO/LPG"
+    },
+    {
+      "date": "2026-12-23",
+      "time": "12:00 PM ET",
+      "event": "EIA Natural Gas Storage; 11:30 AM 2Y FRN & 1:00 PM 5Y TIPS auctions"
+    },
+    {
+      "date": "2026-12-23",
+      "time": "AMC",
+      "event": "Earnings: CBRL (±2.0% implied, RS 94), VYLR"
+    },
+    {
+      "date": "2026-12-24",
+      "time": "1:00 PM ET",
+      "event": "Christmas Eve — NYSE & Nasdaq EARLY CLOSE at 1:00 PM ET (expect thin holiday liquidity)"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "All Day",
+      "event": "Christmas Day — US Markets CLOSED (TP calendar lists GPGI/SEI/RELX/HDB/AMX/UL/B as Dec 25 placeholders)"
+    }
+  ],
+  "skipTraps": [
+    {
+      "ticker": "MP / CRML / ALOY / USAR",
+      "reason": "Geopolitical headline gap-ups (China rare-earth curb talk) in Stage 4 / low-RS laggards (MP RS 41, EPS 6); high fade risk in RED LIGHT chop."
+    },
+    {
+      "ticker": "KOS / AMR / UUUU / VIST / CNR",
+      "reason": "Top ThemePulse thrust prints yesterday, but all fail RS >= 70 (RS 6-63) and face WTI -3.2% energy unwind."
+    },
+    {
+      "ticker": "OKTA / APPN / AMPL / PRCH",
+      "reason": "Flagged LATE 4B+ (late-stage bases) on thin volume (0.48x-0.73x ZVR); do not chase without >=1.3x ZVR."
+    },
+    {
+      "ticker": "KBH / NVDA",
+      "reason": "KBH Q4 miss & -24% orders; NVDA (-0.42% PM) weighed down by Trump WSJ chip-bill uncertainty and QQQ below 50D."
+    }
+  ],
+  "tradingViewWatchlist": "FTNT,TREX,DHT,INSW,LPG,ECO,UPBD,OKTA,EXPO,UI,GEO,FRO,CBOE,IOT,CMBT"
+}
