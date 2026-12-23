@@ -1,6 +1,14 @@
 {
-  "latest": "brief-2026-12-22-pm.json",
+  "latest": "brief-2026-12-23-am.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-23-am",
+      "date": "2026-12-23",
+      "session": "am",
+      "label": "Premarket Brief — Wed, Dec 23, 2026 (6:20 AM PT / 9:20 AM ET)",
+      "file": "brief-2026-12-23-am.json",
+      "regime": "Market Update"
+    },
     {
       "id": "brief-2026-12-22-pm",
       "date": "2026-12-22",
@@ -711,14 +719,6 @@
       "session": "intraday",
       "label": "Intraday Brief — Fri, Dec 4, 2026 (1:11 PM PT / 4:11 PM ET — Scan #7 Closing Bell)",
       "file": "brief-2026-12-04-intraday-1311.json",
-      "regime": "Market Update"
-    },
-    {
-      "id": "brief-2026-12-04-intraday-1229",
-      "date": "2026-12-04",
-      "session": "intraday",
-      "label": "Intraday Brief — Fri, Dec 4, 2026 (12:29 PM PT / 3:29 PM ET — Scan #6 Power Hour)",
-      "file": "brief-2026-12-04-intraday-1229.json",
       "regime": "Market Update"
     }
   ]
