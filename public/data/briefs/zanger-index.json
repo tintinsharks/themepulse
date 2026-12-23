@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-23-1454.json",
+  "latest": "zanger-2026-12-23-1553.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-23-1553",
+      "file": "zanger-2026-12-23-1553.json",
+      "date": "2026-12-23",
+      "et": "2026-12-23 15:53 ET",
+      "phase": "close",
+      "label": "2026-12-23 15:53 ET · CLOSING BELL WRAP",
+      "subject": "🏁 EOD Best Setups: CHKP, BH, DHT · 9 BO (3 NEW) · ⚠️ 8 DMG | SPY +0.7% QQQ +1.1% — 15:53 ET",
+      "breakoutCount": 9,
+      "moverCount": 10,
+      "decision": "CAUTION",
+      "score": 77
+    },
     {
       "id": "zanger-2026-12-23-1454",
       "file": "zanger-2026-12-23-1454.json",
@@ -195,19 +208,6 @@
       "moverCount": 4,
       "decision": "CAUTION",
       "score": 60
-    },
-    {
-      "id": "zanger-2026-12-22-1236",
-      "file": "zanger-2026-12-22-1236.json",
-      "date": "2026-12-22",
-      "et": "2026-12-22 12:36 ET",
-      "phase": "midday",
-      "label": "2026-12-22 12:36 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: DHT, CHKP, GEN · 4 BO (1 NEW) · ⚠️ 8 DMG | SPY -0.9% QQQ -2.1% — 12:36 ET",
-      "breakoutCount": 4,
-      "moverCount": 5,
-      "decision": "NO",
-      "score": 55
     }
   ]
 }
