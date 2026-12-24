@@ -169,7 +169,7 @@
   "entered": "2026-12-09",
   "px": 43.21,
   "layer": "Cloud + Network Sec",
-  "peak": 48.13,
+  "peak": 48.29,
   "last_seen": "2026-12-24",
   "ondeck": true
  },
@@ -193,8 +193,8 @@
   "entered": "2026-12-02",
   "px": 17.19,
   "layer": "Threat Operations",
-  "peak": 20.63,
-  "last_seen": "2026-12-23",
+  "peak": 21.83,
+  "last_seen": "2026-12-24",
   "ondeck": true
  },
  "LAES": {
@@ -219,7 +219,7 @@
   "entered": "2026-12-04",
   "px": 466.61,
   "layer": "Platform + Endpoint",
-  "peak": 496.6,
+  "peak": 500.95,
   "last_seen": "2026-12-24",
   "ondeck": true
  },
@@ -227,7 +227,7 @@
   "entered": "2026-12-08",
   "px": 32.22,
   "layer": "Platform + Endpoint",
-  "peak": 34.32,
+  "peak": 34.56,
   "last_seen": "2026-12-24",
   "ondeck": true
  },
@@ -245,7 +245,7 @@
   "entered": "2026-12-08",
   "px": 50.43,
   "layer": "Tankers",
-  "peak": 51.58,
+  "peak": 51.63,
   "last_seen": "2026-12-24",
   "ondeck": false
  },
@@ -355,8 +355,32 @@
   "entered": "2026-12-23",
   "px": 7.5,
   "layer": "Tankers",
-  "peak": 7.5,
-  "last_seen": "2026-12-23",
+  "peak": 7.66,
+  "last_seen": "2026-12-24",
   "ondeck": true
+ },
+ "RBRK": {
+  "entered": "2026-12-24",
+  "px": 142.93,
+  "layer": "Cloud + Network Sec",
+  "peak": 142.93,
+  "last_seen": "2026-12-24",
+  "ondeck": true
+ },
+ "CRCT": {
+  "entered": "2026-12-24",
+  "px": 10.6,
+  "layer": "Compute Hardware",
+  "peak": 10.6,
+  "last_seen": "2026-12-24",
+  "ondeck": true
+ },
+ "NTAP": {
+  "entered": "2026-12-24",
+  "px": 206.18,
+  "layer": "Compute Hardware",
+  "peak": 206.18,
+  "last_seen": "2026-12-24",
+  "ondeck": false
  }
 }
