@@ -231,12 +231,19 @@ export function evaluateMarketGuardrail(brief = null, breadth = null) {
   const leaderDamageCount = damagedList.length;
   const damagedTickers = damagedList.slice(0, 5).map((d) => d.ticker).filter(Boolean);
 
+  const holdRatePct = isFiniteNum(brief?.delta?.holdRate?.pct) ? brief.delta.holdRate.pct : null;
+  const holdRateTotal = isFiniteNum(brief?.delta?.holdRate?.totalToday) ? brief.delta.holdRate.totalToday : 0;
+  const isSquatTape = holdRateTotal >= 5 && holdRatePct != null && holdRatePct < 45;
+
   const isRedLight = Boolean(
-    decision === "NO" || (score != null && score < 55) || belowMajorMas
+    decision === "NO" ||
+      (score != null && score < 55) ||
+      isSquatTape ||
+      (decision == null && score == null && belowMajorMas)
   );
   const isDistributionTrap = leaderDamageCount >= 8;
   const isCaution =
-    !isRedLight && (decision === "CAUTION" || (score != null && score < 70));
+    !isRedLight && (decision === "CAUTION" || (score != null && score < 70) || belowMajorMas);
 
   let severity = "green";
   if (isDistributionTrap) severity = "trap";
@@ -251,6 +258,7 @@ export function evaluateMarketGuardrail(brief = null, breadth = null) {
     regime || null,
     positionSize ? `Size: ${positionSize}` : null,
     vix != null ? `VIX ${vix.toFixed(1)}` : null,
+    holdRateTotal >= 3 && holdRatePct != null ? `Hold ${holdRatePct}%` : null,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -262,8 +270,8 @@ export function evaluateMarketGuardrail(brief = null, breadth = null) {
     headline = `🔴 RED LIGHT — READ-ONLY UNTIL 12:30 PM PT POWER HOUR`;
     detail = `${gateBits ? `${gateBits} · ` : ""}No morning entries or analyst-upgrade gaps · Demand CR ≥ 75% & ZVR ≥ 1.3×`;
   } else if (severity === "caution") {
-    headline = `🟡 CAUTION TAPE — SELECTIVE SIZE ONLY`;
-    detail = `${gateBits ? `${gateBits} · ` : ""}Demand ZVR ≥ 1.3× & CR ≥ 75% · Avoid thin-vol pops`;
+    headline = `🟡 CAUTION PILOT MODE — HALF-SIZE ON A+ 30M ORH ONLY`;
+    detail = `${gateBits ? `${gateBits} · ` : ""}Half-size early pilots OK (ZVR ≥ 1.5×, CR ≥ 70%); skip morning gaps (Opn% ≥ +2%) · Add Power Hour`;
   }
 
   return {

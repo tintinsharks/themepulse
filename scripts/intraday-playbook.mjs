@@ -48,7 +48,7 @@ const fmtNum = (v, d = 1, suf = "") =>
 const fmtSigned = (v, d = 1) =>
   typeof v === "number" && Number.isFinite(v) ? `${v > 0 ? "+" : ""}${Number.isInteger(v) && d === 0 ? v : v.toFixed(d)}` : "—";
 
-function getPtClock(now = new Date()) {
+export function getPtClock(now = new Date()) {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/Los_Angeles",
     year: "numeric",
@@ -69,7 +69,7 @@ function getPtClock(now = new Date()) {
   return { date, weekday: g("weekday"), hour, min, mins, hhmm, pretty };
 }
 
-function getPlaybookPhase(pt) {
+export function getPlaybookPhase(pt) {
   if (pt.mins < 8 * 60) {
     return {
       id: "open-thrust",
@@ -378,7 +378,11 @@ export function buildMarkdown({
   pivotByTicker = new Map(),
   vcsByTicker = new Map(),
   now = new Date(),
+  variant = "playbook",
+  brokerState = null,
+  halfDay = false,
 }) {
+  const isCombined = variant === "combined";
   const lines = [];
   const dashMeta = loadDashboardMeta();
   const spyChg = typeof res.spyChg === "number" && Number.isFinite(res.spyChg) ? res.spyChg : null;
@@ -457,10 +461,15 @@ export function buildMarkdown({
     (lm?.l?.theme && lm?.l?.name ? `${lm.l.theme}|${lm.l.name}` : null) ||
     (row?.theme && row?.layer ? `${row.theme}|${row.layer}` : null);
 
-  lines.push(`# ThemePulse Intraday Playbook — ${phase.title}`);
+  const headingPrefix = isCombined ? "ThemePulse Combined Intraday Scan" : "ThemePulse Intraday Playbook";
+  lines.push(`# ${headingPrefix} — ${phase.title}`);
   lines.push(
     `_${pt.pretty} · ET: ${res.stamp?.pretty || ""} · Mode: **${res.mode}** · Pipeline: ${res.pipelineDate || staleness.pipelineDate || "—"} (${res.pipelineSource || "local"})_`
   );
+  if (halfDay) {
+    lines.push("");
+    lines.push("> ⏰ **NYSE Half-Day Early Close** — Regular session closes at **1:00 PM ET / 10:00 AM PT** today.");
+  }
   if (staleness.stale) {
     lines.push("");
     lines.push(`> ⚠️ **${staleness.label}** — refresh pipeline before sizing entries.`);
@@ -469,46 +478,199 @@ export function buildMarkdown({
   lines.push(`> **Phase Focus**: ${phase.focus}`);
   lines.push("");
 
-  // 1. Tape & Risk Guardrail
-  lines.push("## 1. Market Tape & Risk Guardrail");
+  // 1. Tape & Risk Guardrail (plus Platform Overview in combined mode)
+  lines.push(isCombined ? "## 1. Platform Overview, Market Tape & Risk Guardrails" : "## 1. Market Tape & Risk Guardrail");
   const idxs = res.market?.indices || [];
-  if (idxs.length) {
-    const idxStr = idxs
-      .map((i) => `**${i.ticker}** ${fmtPct(i.change)} (CR ${i.cr != null ? `${i.cr}%` : "—"}${i.maStatus ? ` · ${i.maStatus}` : ""})`)
-      .join(" · ");
-    lines.push(`- **Indices**: ${idxStr}`);
-  }
   const mq = res.market;
+  const futures = Array.isArray(mq?.futures) ? mq.futures : [];
+  if (isCombined && futures.length) {
+    lines.push(
+      `- **Futures & Macro**: ${futures
+        .map((f) => `${f.name} ${f.changePct != null ? fmtPct(f.changePct, 2) : "—"}`)
+        .join(" · ")}`
+    );
+  }
+  if (idxs.length) {
+    if (isCombined) {
+      lines.push("");
+      lines.push("| Index | Price | Chg% | CR% | MA Posture |");
+      lines.push("|-------|------:|-----:|----:|------------|");
+      for (const i of idxs) {
+        lines.push(
+          `| **${i.ticker}** (${i.name}) | ${i.price != null ? i.price.toFixed(2) : "—"} | ${i.change != null ? fmtPct(i.change, 2) : "—"} | ${i.cr != null ? `${i.cr}%` : "—"} | ${i.maStatus || "—"} |`
+        );
+      }
+      lines.push("");
+    } else {
+      const idxStr = idxs
+        .map((i) => `**${i.ticker}** ${fmtPct(i.change)} (CR ${i.cr != null ? `${i.cr}%` : "—"}${i.maStatus ? ` · ${i.maStatus}` : ""})`)
+        .join(" · ");
+      lines.push(`- **Indices**: ${idxStr}`);
+    }
+  }
   const mm = mq?.monitor || (mq?.decision || mq?.score != null ? mq : null);
   const belowMajorMas = idxs.length > 0 && idxs.filter((i) => /below/i.test(i.maStatus || "")).length >= 2;
+  const decisionUpper = mm?.decision ? String(mm.decision).toUpperCase() : null;
+  const scoreNum = typeof mm?.score === "number" ? mm.score : null;
+  const holdRate = res.delta?.holdRate || null;
+  const isSquatTape = (holdRate?.totalToday ?? 0) >= 5 && typeof holdRate?.pct === "number" && holdRate.pct < 45;
   const isRedLight = Boolean(
-    (mm?.decision && String(mm.decision).toUpperCase() === "NO") ||
-    (typeof mm?.score === "number" && mm.score < 55) ||
-    belowMajorMas
+    decisionUpper === "NO" ||
+    (scoreNum != null && scoreNum < 55) ||
+    isSquatTape ||
+    (decisionUpper == null && scoreNum == null && belowMajorMas)
   );
+  const isCautionPilot = !isRedLight && (decisionUpper === "CAUTION" || (scoreNum != null && scoreNum < 70) || belowMajorMas);
   if (mm) {
     const vixStr = mq?.vix?.price != null ? ` · **VIX** ${mq.vix.price.toFixed(2)} (${fmtPct(mq.vix.change)})` : "";
     const tnxStr = mq?.tnx?.price != null ? ` · **10Y** ${mq.tnx.price.toFixed(2)}%` : "";
-    const gateTag = isRedLight ? " 🔴 **RED LIGHT — WAIT FOR POWER HOUR (`CR ≥ 75%`, `ZVR ≥ 1.3×`) / NO MORNING CHASING**" : "";
+    const gateTag = isRedLight
+      ? " 🔴 **RED LIGHT — WAIT FOR POWER HOUR (`CR ≥ 75%`, `ZVR ≥ 1.3×`) / NO MORNING CHASING**"
+      : isCautionPilot
+        ? " 🟡 **CAUTION PILOT MODE — Half-size A+ 30m ORH OK (`ZVR ≥ 1.5×`, `CR ≥ 70%`); skip morning gaps (`Opn% ≥ +2%`)**"
+        : "";
     lines.push(
       `- **Market Gate**: **${mm.decision || "—"}** (${mm.score ?? "—"}/100 · ${mm.regime || "—"} · Size: ${mm.positionSize || "—"})${vixStr}${tnxStr} · **Breakouts**: ${res.breakoutCount ?? 0} · **All Movers**: ${res.moverCount ?? 0}${gateTag}`
     );
   } else if (isRedLight) {
     lines.push(`- **Market Gate**: 🔴 **RED LIGHT (Major Indexes Below 50d/200d)** — WAIT FOR POWER HOUR (\`CR ≥ 75%\`, \`ZVR ≥ 1.3×\`) / NO MORNING CHASING`);
   }
+  if (isCombined && Array.isArray(mq?.commentary) && mq.commentary.length) {
+    for (const c of mq.commentary) {
+      if (/^(Market Quality |Index action: )/.test(c)) continue;
+      lines.push(`- **Platform Breadth**: ${c}`);
+    }
+  }
   const damaged = res.leaderDamage?.damagedLeaders || [];
   if (damaged.length) {
     const alarm = damaged.length >= 8 ? " 🚨 **ELEVATED DISTRIBUTION — TIGHTEN STOPS / AVOID CHASING**" : "";
+    const shownDamaged = isCombined ? damaged : damaged.slice(0, 6);
     lines.push(
-      `- **Leader Damage (${damaged.length})**${alarm}: ${damaged
-        .slice(0, 6)
-        .map((d) => `**${d.ticker}** ${fmtPct(d.chg)} (ZVR ${fmtNum(d.zvr, 1, "x")}, CR ${d.cr ?? "—"}%)`)
+      `- **Leader Damage (${damaged.length})**${alarm}: ${shownDamaged
+        .map((d) => `**${d.ticker}** ${fmtPct(d.chg)} (ZVR ${fmtNum(d.zvr, 1, "x")}, CR ${d.cr ?? "—"}%${isCombined ? `, RS ${d.rs}` : ""})`)
         .join(", ")}`
     );
   } else {
     lines.push("- **Leader Damage**: **0** (clean tape — no institutional distribution)");
   }
+  if (isCombined && brokerState) {
+    lines.push("");
+    lines.push(`### Broker-Verified Positions & Cooldown Guardrail (${brokerState.account || "Z30-271367"})`);
+    if (!brokerState.synced) {
+      lines.push(
+        "- **Active Positions**: _Not synced yet — paste your current broker positions (or report entries/exits) to populate `reports/active-positions.json`. ThemePulse web portfolio/watchlist is ignored._"
+      );
+    } else {
+      const capTag = brokerState.atCap
+        ? `🛑 **AT ${brokerState.maxPos}-POSITION CAP — ONE-OUT BEFORE ONE-IN**`
+        : `✅ **${brokerState.slotsRemaining} of ${brokerState.maxPos} slots open**`;
+      lines.push(
+        `- **Open Positions**: **${brokerState.openCount} / ${brokerState.maxPos}** (${capTag})${brokerState.asOf ? ` · _Synced ${brokerState.asOf}_` : ""}`
+      );
+      if (brokerState.rows?.length) {
+        lines.push("");
+        lines.push("| Ticker | Sh | Avg Cost | Live Px | Day% | Unrl P&L | Stop (Dist) | Flags |");
+        lines.push("|--------|---:|---------:|--------:|-----:|---------:|-------------|-------|");
+        for (const r of brokerState.rows) {
+          const pxStr = r.livePrice != null ? `$${r.livePrice.toFixed(2)}` : "—";
+          const avgStr = r.avgCost != null ? `$${r.avgCost.toFixed(2)}` : "—";
+          const pnlStr =
+            r.pnlPct != null
+              ? `${fmtPct(r.pnlPct)}${r.pnlUsd != null ? ` (${r.pnlUsd >= 0 ? "+" : "-"}$${Math.abs(Math.round(r.pnlUsd)).toLocaleString("en-US")})` : ""}`
+              : "—";
+          const stopStr =
+            r.stop != null
+              ? `$${r.stop.toFixed(2)}${r.distToStopPct != null ? ` (${r.distToStopPct >= 0 ? "-" : "+"}${Math.abs(r.distToStopPct).toFixed(1)}%)` : ""}`
+              : "—";
+          const flagStr = r.alerts?.length ? r.alerts.join(" · ") : "OK";
+          lines.push(
+            `| **${r.ticker}** | ${r.shares ?? "—"} | ${avgStr} | ${pxStr} | ${r.dayChg != null ? fmtPct(r.dayChg) : "—"} | ${pnlStr} | ${stopStr} | ${flagStr} |`
+          );
+        }
+      }
+    }
+    if (brokerState.washoutCooldowns?.length) {
+      lines.push(
+        `- **🚫 10-Day Post-Loss Washout Cooldown**: ${brokerState.washoutCooldowns
+          .map((c) => `**${c.ticker}** (stopped ${c.exitDate}, ${c.daysRemaining}d left)`)
+          .join(" · ")}`
+      );
+    }
+    if (brokerState.twoStrikeCooldown?.length) {
+      lines.push(
+        `- **🚫 2-Strike 0-Win Cooldown (30d)**: ${brokerState.twoStrikeCooldown.map((t) => `\`${t}\``).join(", ")}`
+      );
+    }
+  } else if (isCombined && res.portfolioAlerts?.alerts?.length) {
+    lines.push(
+      `- **Portfolio Alerts**: ${res.portfolioAlerts.alerts
+        .slice(0, 8)
+        .map((a) => {
+          const tagStr = Array.isArray(a.tags) ? a.tags.map((t) => t.label).filter(Boolean).join(", ") : "";
+          return `**${a.ticker}** (${a.list}${tagStr ? `, ${tagStr}` : ""}${a.chg != null ? `, ${fmtPct(a.chg)}` : ""})`;
+        })
+        .join(" · ")}`
+    );
+  }
+  if (isCombined && !brokerState && res.portfolioEarnings?.length) {
+    lines.push(
+      `- **Upcoming Earnings (Next 10d)**: ${res.portfolioEarnings
+        .slice(0, 8)
+        .map((e) => `**[${e.list}] ${e.ticker}** ${e.days === 0 ? "Today" : `in ${e.days}d`}${e.timing ? ` (${e.timing})` : ""}`)
+        .join(" · ")}`
+    );
+  }
   lines.push("");
+
+  // 1A. 🔥 Zanger Breakouts, Volume Movers & EP Gap-and-Go (Combined mode)
+  const zangerMovers = res.zangerMovers || [];
+  const epMovers = res.epMovers || [];
+  if (isCombined) {
+    lines.push("## 1A. 🔥 Zanger Breakouts, Intraday Volume Movers & EP Gap-and-Go");
+    if (!zangerMovers.length) {
+      lines.push("_No stocks currently pass Zanger, Stockbee 4%/$, Qullamaggie breakout, or ZVR ≥ 1.5× volume surge criteria._");
+    } else {
+      lines.push("| Signal | Ticker | Theme · Layer | ADR | Chg% | ZVR | CR% | RS | EPS | Off 52wH | Score |");
+      lines.push("|--------|--------|---------------|----:|-----:|----:|----:|---:|----:|---------:|------:|");
+      for (const m of zangerMovers.slice(0, 20)) {
+        const newTag = m.isNew ? "🆕 " : "";
+        const sig = `${newTag}${m.breakoutTypes?.length ? `🔥 ${m.breakoutTypes.join("+")}` : m.rsl ? "🔵 RSL" : "⚡ VOL"}`;
+        const tierBadge = m.tier === "lead" ? " ⭐" : m.tier === "emerg" ? " 🌱" : "";
+        const erTag = m.earningsDays != null && m.earningsDays >= 0 && m.earningsDays <= 5 ? ` ⚠️ER${m.earningsDays}d` : "";
+        const epsStr = m.eps != null ? `${m.eps}${m.epsAccel ? "▲" : ""}` : "—";
+        lines.push(
+          `| ${sig} | **${m.ticker}**${tierBadge}${erTag} | ${m.theme} · ${m.layer} | ${m.adr != null ? `${m.adr.toFixed(1)}%` : "—"} | ${fmtPct(m.chg)} | **${m.zvr != null ? `${m.zvr.toFixed(2)}×` : "—"}** | ${m.cr != null ? `${m.cr}%` : "—"} | ${m.rs ?? "—"} | ${epsStr} | ${fmtPct(m.off52)} | ${m.score != null ? m.score.toFixed(1) : "—"} |`
+        );
+      }
+      if (res.delta?.fadedBreakouts?.length) {
+        lines.push("");
+        lines.push(
+          `- **Faded / Squatted since prior scan**: ${res.delta.fadedBreakouts
+            .map((f) => `**${f.ticker}** (${fmtPct(f.chg)}, ${f.reason})`)
+            .join(" · ")}`
+        );
+      }
+      lines.push("");
+      lines.push("### Catalyst Check (Top Zanger Movers)");
+      for (const m of zangerMovers.slice(0, 8)) {
+        const hlMap = res.headlines || {};
+        const liveH = hlMap instanceof Map ? hlMap.get(m.ticker) : hlMap[m.ticker];
+        const items = liveH?.length ? liveH.map((h) => `${h.title}${h.source ? ` _(${h.source})_` : ""}`) : m.pipelineNews;
+        lines.push(
+          `- **${m.ticker}** (${m.theme} · ${m.layer}, ${fmtPct(m.chg)}, ZVR ${m.zvr != null ? `${m.zvr.toFixed(2)}×` : "—"}, RS ${m.rs ?? "—"}): ${items?.length ? items.join(" | ") : "_No live headline returned — run catalyst check_"}`
+        );
+      }
+    }
+    if (epMovers.length) {
+      lines.push("");
+      lines.push("### EP / Gap-and-Go Movers");
+      for (const e of epMovers.slice(0, 8)) {
+        const volStr = e.volume >= 1e6 ? `${(e.volume / 1e6).toFixed(1)}M` : e.volume >= 1e3 ? `${Math.round(e.volume / 1e3)}K` : String(e.volume || "—");
+        lines.push(`- **[${e.category}] ${e.ticker}** ${fmtPct(e.chg)} (vol ${volStr})${e.headline ? ` — ${e.headline}` : ""}`);
+      }
+    }
+    lines.push("");
+  }
 
   // 1B. 👑 True Market Leaders (TML) Live Pulse
   if (tmlPulse.breadth.total > 0) {
@@ -764,7 +926,7 @@ export function buildMarkdown({
     lines.push("");
   }
 
-  // 2. 🔥 Surging Live Layers (True Leadership vs. Downtrend Relief Bounces)
+  // 2. 🔥 Surging Live Layers + (Combined: Leading Themes, Money Flow & Core Focus List)
   const surgingAll = res.liveLayerHeat?.surging || [];
   const surgingNonHealth = surgingAll.filter((r) => !isHealthLayer(r));
   const { leadership: surgingLeadersAll, reliefBounces: surgingReliefAll } = partitionSurgingLayers(surgingNonHealth);
@@ -772,7 +934,61 @@ export function buildMarkdown({
   const surgingRelief = surgingReliefAll.slice(0, 6);
   const surgingHealth = surgingAll.filter((r) => isHealthLayer(r)).slice(0, 4);
 
-  lines.push(`## 2. 🔥 Surging Live Layers (${surgingAll.length} surging · ${surgingLeadersAll.length} Leadership · ${surgingReliefAll.length} Relief Bounce)`);
+  if (isCombined) {
+    lines.push(`## 2. Leading Themes, Leading Stocks & Surging Live Layers`);
+    const tf = res.themeFlow;
+    if (tf?.hottest?.length) {
+      lines.push("### Today's Intraday Theme Money Flow");
+      lines.push("| Theme | Avg Chg% | % Green | BOs | Top Mover |");
+      lines.push("|-------|---------:|--------:|----:|-----------|");
+      for (const t of tf.hottest) {
+        lines.push(`| ${t.theme} | ${fmtPct(t.avgChg, 2)} | ${t.pctGreen}% (${t.count}) | ${t.breakouts || "—"} | ${t.topMover ? `${t.topMover.ticker} ${fmtPct(t.topMover.chg, 1)}` : "—"} |`);
+      }
+      for (const t of tf.coldest || []) {
+        lines.push(`| ❄️ ${t.theme} | ${fmtPct(t.avgChg, 2)} | ${t.pctGreen}% (${t.count}) | ${t.breakouts || "—"} | ${t.topMover ? `${t.topMover.ticker} ${fmtPct(t.topMover.chg, 1)}` : "—"} |`);
+      }
+      lines.push("");
+    }
+    const leadLayers = layers.filter((l) => l.st === "lead").sort((a, b) => b.now - a.now);
+    const emergLayers = layers
+      .filter((l) => l.st === "emerg" && (l.conf?.passed?.length ?? 0) >= 2)
+      .sort((a, b) => b.now - a.now);
+    const combinedLayers = [...leadLayers, ...emergLayers].slice(0, 15);
+    if (combinedLayers.length) {
+      lines.push(`### Multi-Week Leading & Emerging Themes (${leadLayers.length} leading · ${emergLayers.length} emerging)`);
+      lines.push("| Theme | Layer | Status | Rank | 1W Δ | 1M Δ | Held (20d) | >50d | RS≥80 | Flags |");
+      lines.push("|-------|-------|--------|-----:|-----:|-----:|-----------:|-----:|------:|-------|");
+      for (const l of combinedLayers) {
+        const st = l.st === "lead" ? "🟢 Leading" : "🔵 Emerging";
+        const fl = (l.flags || []).map(([k]) => k).join(", ") || "—";
+        const w1d = l.now - (l.w1 ?? l.now);
+        const m1d = l.now - (l.m1 ?? l.now);
+        lines.push(
+          `| ${l.theme} | ${l.name} | ${st} | ${l.now} | ${w1d >= 0 ? "+" : ""}${w1d} | ${m1d >= 0 ? "+" : ""}${m1d} | ${l.held ? `${l.held.held}/${l.held.of}` : "—"} | ${l.stats?.a50 ?? "—"}% | ${l.stats?.rs80 ?? "—"}% | ${fl} |`
+        );
+      }
+      lines.push("");
+    }
+    const themeLeaders = (res.themeLeaders || []).filter((m) => !quarantinedPins.has(m.ticker)).slice(0, 15);
+    if (themeLeaders.length) {
+      lines.push("### Top Leading Stocks in Leading Themes (Core Focus List)");
+      lines.push("| Ticker | Theme · Layer | ADR | Chg% | ZVR | RS | EPS | Off 52wH | Notes |");
+      lines.push("|--------|---------------|----:|-----:|----:|---:|----:|---------:|-------|");
+      for (const m of themeLeaders) {
+        const epsStr = m.eps != null ? `${m.eps}${m.epsAccel ? "▲" : ""}` : "—";
+        const notes = [m.isBreakout && "Breakout", !m.isBreakout && m.qualifiesZanger && "ZVR Surge", m.rsl && "RS Line New High"].filter(Boolean).join(", ") || "—";
+        lines.push(
+          `| **${m.ticker}** ⭐ | ${m.theme} · ${m.layer} | ${m.adr != null ? `${m.adr.toFixed(1)}%` : "—"} | ${fmtPct(m.chg)} | ${m.zvr != null ? `${m.zvr.toFixed(2)}×` : "—"} | ${m.rs ?? "—"} | ${epsStr} | ${fmtPct(m.off52)} | ${notes} |`
+        );
+      }
+      lines.push("");
+    }
+  } else {
+    lines.push(`## 2. 🔥 Surging Live Layers (${surgingAll.length} surging · ${surgingLeadersAll.length} Leadership · ${surgingReliefAll.length} Relief Bounce)`);
+  }
+  if (isCombined) {
+    lines.push(`### 🔥 Surging Live Layers (${surgingAll.length} surging · ${surgingLeadersAll.length} Leadership · ${surgingReliefAll.length} Relief Bounce)`);
+  }
   if (surgingLeaders.length) {
     lines.push("### 🔥 True Leadership Surging (`Lyr RS ≥ 50` or `ROC² ≥ +5`)");
     lines.push("| Theme · Layer | Med% | vsSPY | Breadth | Vol× | BO | Lyr RS | ROC² | Top Live Movers |");
@@ -881,6 +1097,12 @@ export function buildMarkdown({
         .map((c) => `**${c.theme}** (${c.count} names, ${c.aPlusACount} A+/A, avg ${fmtPct(c.avgChg)})`)
         .join(" · ")}`
     );
+    if (isCombined) {
+      for (const c of goTo.themeClusters.slice(0, 4)) {
+        const topStr = (c.topTickers || []).slice(0, 5).map((t) => `${t.ticker} (${t.grade} ${t.aPlusScore})`).join(", ");
+        lines.push(`  - **${c.theme}**: ${c.aiWhy || c.why}${topStr ? ` — Leaders: ${topStr}` : ""}`);
+      }
+    }
     lines.push("");
   }
 
@@ -925,33 +1147,31 @@ export function buildMarkdown({
     }
   }
 
-  return lines.join("\n");
-}
-
-async function main() {
-  const args = process.argv.slice(2);
-  const offline = args.includes("--offline");
-  const force = args.includes("--force");
-  const noWrite = args.includes("--no-write");
-  const requireLive = args.includes("--require-live");
-  const now = new Date();
-  const pt = getPtClock(now);
-
-  if (!force && !offline) {
-    if (pt.weekday === "Sat" || pt.weekday === "Sun" || isUsMarketHoliday(pt.date)) {
-      console.log(`ThemePulse Playbook skipped (${pt.pretty}: weekend/US market holiday). Use --force to override.`);
-      return;
+  if (isCombined) {
+    const qcParts = [];
+    const boTickers = zangerMovers.filter((m) => m.isBreakout).map((m) => m.ticker);
+    const allMoverTickers = zangerMovers.map((m) => m.ticker);
+    const coreThemeTickers = (res.themeLeaders || []).filter((m) => !quarantinedPins.has(m.ticker)).slice(0, 15).map((m) => m.ticker);
+    if (tier1QuickCopy) qcParts.push(`- **Tier-1 + Coiled**: \`${tier1QuickCopy}\``);
+    if (boTickers.length) qcParts.push(`- **Zanger Breakouts**: \`${boTickers.join(",")}\``);
+    if (allMoverTickers.length) qcParts.push(`- **All Zanger Movers**: \`${allMoverTickers.slice(0, 15).join(",")}\``);
+    if (coreThemeTickers.length) qcParts.push(`- **Core Theme Leaders**: \`${coreThemeTickers.join(",")}\``);
+    if (tmlPulse.nonHealth.length) qcParts.push(`- **TMLs**: \`${tmlPulse.nonHealth.slice(0, 12).map((r) => r.ticker).join(",")}\``);
+    if (crossLeaders.nonHealth.length) qcParts.push(`- **Cross-Scanner**: \`${crossLeaders.nonHealth.slice(0, 8).map((r) => r.ticker).join(",")}\``);
+    if (ps.tightBases?.picks?.length) qcParts.push(`- **Tight Bases (2DT)**: \`${ps.tightBases.picks.filter((p) => !quarantinedPins.has(p.ticker)).slice(0, 10).map((p) => p.ticker).join(",")}\``);
+    if (ps.early?.picks?.length) qcParts.push(`- **Early Wakeups**: \`${ps.early.picks.filter((p) => !quarantinedPins.has(p.ticker)).slice(0, 10).map((p) => p.ticker).join(",")}\``);
+    if (ps.pullback?.picks?.length) qcParts.push(`- **Pullback (50d/8w)**: \`${ps.pullback.picks.filter((p) => !quarantinedPins.has(p.ticker)).slice(0, 10).map((p) => p.ticker).join(",")}\``);
+    if (qcParts.length) {
+      lines.push("## 6. Quick Copy (TradingView)");
+      lines.push(...qcParts);
+      lines.push("");
     }
   }
 
-  const phase = getPlaybookPhase(pt);
-  const res = await runZangerScan({ offline, write: false });
-  if (requireLive && !res.hasLiveQuotes) {
-    console.error(`intraday-playbook: live quotes required but unavailable (${res.mode}). Re-run with network access.`);
-    process.exit(2);
-  }
+  return lines.join("\n");
+}
 
-  // Build freshest live price & ZVR maps for 30m pivot and daily VCS analysis across all TML & queue candidates
+export async function collectLivePivotAndVcs(res, { offline = false, now = new Date() } = {}) {
   const priceByTicker = new Map();
   const zvrByTicker = new Map();
   for (const [tk, s] of Object.entries(res.stockMap || {})) {
@@ -978,7 +1198,6 @@ async function main() {
     }
   }
 
-  // Fetch 30m pivots & daily VCS in parallel whenever live & authenticated (including power-hour / after-close --force runs)
   const pivotCandidates = select30mPivotCandidates(res, now);
   const [{ orhSet, pivotByTicker }, vcsByTicker] = !offline && res._token
     ? await Promise.all([
@@ -993,13 +1212,52 @@ async function main() {
       ])
     : [{ orhSet: new Set(), pivotByTicker: new Map() }, new Map()];
 
-  const md = buildMarkdown({ pt, phase, res, orhSet, pivotByTicker, vcsByTicker, now });
+  return { orhSet, pivotByTicker, vcsByTicker };
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const offline = args.includes("--offline");
+  const force = args.includes("--force");
+  const noWrite = args.includes("--no-write");
+  const requireLive = args.includes("--require-live");
+  const combined = args.includes("--combined");
+  const now = new Date();
+  const pt = getPtClock(now);
+
+  if (!force && !offline) {
+    if (pt.weekday === "Sat" || pt.weekday === "Sun" || isUsMarketHoliday(pt.date)) {
+      console.log(`ThemePulse Playbook skipped (${pt.pretty}: weekend/US market holiday). Use --force to override.`);
+      return;
+    }
+  }
+
+  const phase = getPlaybookPhase(pt);
+  const res = await runZangerScan({ offline, write: false });
+  if (requireLive && !res.hasLiveQuotes) {
+    console.error(`intraday-playbook: live quotes required but unavailable (${res.mode}). Re-run with network access.`);
+    process.exit(2);
+  }
+
+  const { orhSet, pivotByTicker, vcsByTicker } = await collectLivePivotAndVcs(res, { offline, now });
+
+  const md = buildMarkdown({
+    pt,
+    phase,
+    res,
+    orhSet,
+    pivotByTicker,
+    vcsByTicker,
+    now,
+    variant: combined ? "combined" : "playbook",
+  });
   if (!noWrite) {
     const reportsDir = path.join(ROOT, "reports");
     fs.mkdirSync(reportsDir, { recursive: true });
-    const outPath = path.join(reportsDir, `playbook-${pt.date}-${pt.hhmm}-PT.md`);
+    const prefix = combined ? "combined" : "playbook";
+    const outPath = path.join(reportsDir, `${prefix}-${pt.date}-${pt.hhmm}-PT.md`);
     fs.writeFileSync(outPath, md, "utf8");
-    fs.writeFileSync(path.join(reportsDir, "playbook-latest.md"), md, "utf8");
+    fs.writeFileSync(path.join(reportsDir, `${prefix}-latest.md`), md, "utf8");
   }
 
   process.stdout.write(`${md}\n`);

@@ -3,6 +3,7 @@
 
 import { closingRange, scoreAPlusSetup, stockThrust } from "../src/lead/math.js";
 import { computeIntradayRsImpulse } from "../src/lead/patternMath.js";
+import { evaluateMarketGuardrail } from "../src/lead/executionGuardrails.js";
 
 export const INDEX_META = [
   ["SPY", "S&P 500"],
@@ -1624,6 +1625,10 @@ export function buildMarkdown({
       lines.push("");
     }
     for (const c of market.commentary || []) lines.push(`- ${c}`);
+    const guardrail = evaluateMarketGuardrail({ market, leaderDamage, delta });
+    if (guardrail?.headline) {
+      lines.push(`- **Execution Gate**: ${guardrail.headline} — ${guardrail.detail}`);
+    }
     lines.push("");
   }
 
@@ -1652,9 +1657,10 @@ export function buildMarkdown({
       const sig = `${newTag}${m.breakoutTypes?.length ? `🔥 ${m.breakoutTypes.join("+")}` : m.rsl ? "🔵 RSL" : "⚡ VOL"}`;
       const tierBadge = m.tier === "lead" ? " ⭐" : m.tier === "emerg" ? " 🌱" : "";
       const erTag = m.earningsDays != null && m.earningsDays >= 0 && m.earningsDays <= 5 ? ` ⚠️ER${m.earningsDays}d` : "";
+      const coachTag = m.coachFlags?.length ? ` ${m.coachFlags.join(" ")}` : m.isAPlusDna ? " 🎯" : "";
       const epsStr = m.eps != null ? `${m.eps}${m.epsAccel ? "▲" : ""}` : "—";
       lines.push(
-        `| ${sig} | **${m.ticker}**${tierBadge}${erTag} | ${m.theme} · ${m.layer} | ${m.adr != null ? m.adr.toFixed(1) + "%" : "—"} | ${fmtPct(m.chg)} | **${m.zvr != null ? m.zvr.toFixed(2) + "x" : "—"}** | ${m.cr != null ? m.cr + "%" : "—"} | ${m.rs} | ${epsStr} | ${fmtPct(m.off52)} | ${m.score.toFixed(1)} |`
+        `| ${sig} | **${m.ticker}**${tierBadge}${erTag}${coachTag} | ${m.theme} · ${m.layer} | ${m.adr != null ? m.adr.toFixed(1) + "%" : "—"} | ${fmtPct(m.chg)} | **${m.zvr != null ? m.zvr.toFixed(2) + "x" : "—"}** | ${m.cr != null ? m.cr + "%" : "—"} | ${m.rs} | ${epsStr} | ${fmtPct(m.off52)} | ${m.score.toFixed(1)} |`
       );
     }
   }

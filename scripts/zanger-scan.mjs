@@ -48,6 +48,7 @@ import {
   DEFAULT_GOTO_PRESET,
 } from "../src/lead/gotoAnalysis.js";
 import { evalScanHits } from "../src/lead/scannerMath.js";
+import { evaluateSectorStrikeZone, PERSONAL_RISK_RULES } from "../src/lead/expectancyMath.js";
 import {
   INDEX_META,
   getBriefingPhase,
@@ -273,7 +274,26 @@ export function isMarketScanWindow(now = new Date()) {
   return { open: false, reason: "outside_market_hours", et: s.pretty, date: s.date };
 }
 
-export async function runZangerScan({ offline = false, write = true, now = new Date(), stateFile = null } = {}) {
+function annotateCoachMetadata(s, full) {
+  const strike = evaluateSectorStrikeZone({ sector: s.sector, industry: s.industry, ticker: s.ticker });
+  const coachFlags = [];
+  if (strike?.tier === "bleed") coachFlags.push("⚠️Bleed");
+  else if (strike?.tier === "dead") coachFlags.push("⚠️HC");
+  if (strike?.tickerHist?.isZeroWinRepeat) coachFlags.push("⚠️2-Strike");
+  if (s.market_cap_raw != null && s.market_cap_raw < PERSONAL_RISK_RULES.minPreferredCapUsd) coachFlags.push("⚠️<$10B");
+  if (full.adr != null && full.adr < PERSONAL_RISK_RULES.minAdrPct) coachFlags.push("⚠️SlowADR");
+  full.strikeTier = strike?.tier || null;
+  full.coachFlags = coachFlags;
+  full.isAPlusDna = Boolean(
+    strike?.tier === "strike" &&
+    !strike?.tickerHist?.isZeroWinRepeat &&
+    (s.market_cap_raw == null || s.market_cap_raw >= PERSONAL_RISK_RULES.minPreferredCapUsd) &&
+    (full.adr == null || full.adr >= PERSONAL_RISK_RULES.minAdrPct)
+  );
+  return full;
+}
+
+export async function runZangerScan({ offline = false, write = true, now = new Date(), stateFile = null, extraTickers = [] } = {}) {
   loadEnvLocal();
   const bundle = await loadPipelineBundle({ root: ROOT, baseUrl: BASE_URL, offline });
   const { dash, rot, hist, chain, lb, profiles, monitor, pipelineSource, pipelineDate } = bundle;
@@ -383,7 +403,13 @@ export async function runZangerScan({ offline = false, write = true, now = new D
   if (!offline) {
     token = await getToken();
     if (token) {
-      const quoteList = [...poolSet, ...INDEX_META.map(([t]) => t)];
+      const quoteList = [
+        ...new Set([
+          ...poolSet,
+          ...INDEX_META.map(([t]) => t),
+          ...(Array.isArray(extraTickers) ? extraTickers.map((t) => String(t || "").toUpperCase().trim()).filter(Boolean) : []),
+        ]),
+      ];
       [liveQuotes, mq] = await Promise.all([
         fetchLiveQuotes(quoteList, token),
         fetchMarketQuality(token),
@@ -409,6 +435,7 @@ export async function runZangerScan({ offline = false, write = true, now = new D
     const full = scoreZangerCandidate({ s, q, layer, tier, profiles, now, unfiltered: true });
     if (full) {
       full.inAdr5Liq = Boolean(evalScanHits(s, q, full.zvr)?.adr5liq);
+      annotateCoachMetadata(s, full);
       allUnfilteredScored.push(full);
       if (full.inCoreBase) {
         scored.push(full);

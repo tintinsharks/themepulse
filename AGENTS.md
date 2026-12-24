@@ -14,9 +14,10 @@ Whenever guiding the user through **any trade idea, entry, add/pyramid, stop adj
 ---
 
 ## 2. Pre-Entry Checklist (Run BEFORE Every New Buy)
-1. **Market Gate & Tape Check:**
+1. **Market Gate & Tape Check (Two-Tier Pilot & Hold-Rate Rule):**
    - **🚨 `Leader Damage >= 8`** (even if `SPY`/`QQQ` are green) → **FREEZE NEW BUYS**, active distribution trap.
-   - **🔴 RED LIGHT** (Market Gate `NO` / `<55`, or `>=2` indexes below 50d/200d) → **NO NEW ENTRIES BEFORE POWER HOUR (`12:30 PM PT / 3:30 PM ET`, `CR >= 75%`, `ZVR >= 1.3×`)**, including morning upgrade gaps on A+ leaders.
+   - **🔴 RED LIGHT (`Market Gate NO` / `<55`, OR live Breakout `Hold Rate < 45%` squat tape):** → **NO NEW ENTRIES BEFORE POWER HOUR (`12:30 PM PT / 3:30 PM ET`, `CR >= 75%`, `ZVR >= 1.3×`)**, including morning upgrade gaps (`Opn% >= +2%`).
+   - **🟡 CAUTION / RECOVERY PILOT (`Market Quality 55–69`, even if `>=2` indexes sit below `50d/200d`):** → **Half-Size Pilots Allowed (`$25K–$40K`, risk `<= $750–$1,000`, stop `<= -3.5%` / LoD)** after the first 30–60 min (`7:00–10:30 AM PT`) ONLY on **A+ / `★ Go-To` (`RS >= 90`)** names in an **A+ Strike Zone** (`Technology`, `Consumer Cyclical`, `Communication Services`) + **Top-10 Leading Layer** triggering a tight **`30m ORH` / pivot** with **`ZVR >= 1.5×`** and **`CR >= 70%`** (skip morning gap-ups `Opn% >= +2%`). Add the 2nd half only into **Power Hour** (`CR >= 75%`) using open profit cushion.
 2. **Vehicle Ban — NO 2×/3× Leveraged or Inverse ETFs:**
    - Immediately flag and discourage **`TQQQ`, `SQQQ`, `TRADR2X`, `LITE2X`, `UNHG`, `NATGAS`, `SOXL`, `SOXS`, `NVDL`, `TSLL`, etc.** *(2026: `1W/7L`, `0.08` PF, `-$9,916` burned)*. For hedges/shorts, steer to **defined-risk `QQQ` puts** *(2026: `9.21` PF, `+$20,578`)*.
 3. **Sector Strike Zone vs. Bleed Check:**
@@ -29,9 +30,10 @@ Whenever guiding the user through **any trade idea, entry, add/pyramid, stop adj
 5. **Stock DNA & Portfolio Concurrency Filter:**
    - **Institutional Liquid Leaders (`$10B+` Market Cap & `ADR >= 3.5%`):** `$10B+` caps made **`+$87.4K`** (`$50B+` = `2.41` PF) vs. `<$10B` small/mid-caps at **`-$32.7K`** (`0.64` PF). Slow movers (`ADR < 3.5%`) went **`0.55` PF (`-$5,443`)** — flag `<$10B` caps and `<3.5%` ADR stocks so only true A+ exceptions get through.
    - **Max 5 Concurrent Open Positions (`One-Out Before One-In`):** **`3–5` open positions = `2.00` PF (`+$50,722`, `42.1%` WR)** vs. `6+` open positions = **`-$11,933`** (`10+` open = `0.42` PF / `-$12.4K`). If the user already holds `5` open positions, require cutting/rotating the weakest name before opening #6.
+   - **Source of Truth for Active Positions (`reports/active-positions.json`):** ThemePulse's web portfolio/watchlist is **not** reliable — ignore it. Always read [active-positions.json](file:///Users/nprabhak/Claude%20Theme/themepulse/reports/active-positions.json) for broker-verified open positions, stops, and 10-day post-loss stop-outs. Whenever the user pastes current positions from their broker or reports a new entry/exit, immediately update `reports/active-positions.json` (`synced: true`, `asOf`, `positions`, and append losses to `recentStopOuts`).
 6. **Timing & Anti-Chase Check:**
    - **No Same-Day Chase (`0d` round trips = `0W / 13L`, `-$13,240`)**: Demand a defined pivot / 30m ORH / tight `VCS >= 80` range — never chase `+4%+` on thin volume (`ZVR < 1.3×`).
-   - **⚠️ Wednesday Caution (`9W / 40L`, `18.4%` WR, `-$29,776`) & Mid-Month OPEX (`Days 11–20`, `-$13.3K`)**: On Wednesdays (and during CPI/OPEX mid-month chop), demand **A+ `VCS >= 80` or `★ Go-To` + volume confirmation (`ZVR >= 1.5×`)** — skip marginal breakouts. (Best days historically: **Tuesday `+$45.0K`** & **Friday `+$26.0K`**.)
+   - **⚠️ Wednesday Caution (`9W / 40L`, `18.4%` WR, `-$29,776`) & Mid-Month OPEX (`Days 11–20`, `-$13.3K`)**: On Wednesdays (and during CPI/OPEX mid-month chop), treat morning triggers as **half-size pilots max** (`$25K–$40K`) and demand **A+ Strike Zone `$10B+` / `ADR >= 3.5%` + `VCS >= 80` or `★ Go-To` with `ZVR >= 1.5×`** — skip marginal breakouts. (Best days historically: **Tuesday `+$45.0K`** & **Friday `+$26.0K`**.)
    - **Monthly Pace Cap:** Target **`10–15` high-conviction campaigns/month** (`<20/mo` averaged `+$564/trade` & `42%` WR vs. `>=20/mo` at `+$160/trade` & `32.6%` WR).
 7. **Catalyst / Earnings Runway:** Confirm no binary earnings within `<= 10` days (or peer bellwether earnings) and no FOMC/CPI print overnight without a profit cushion.
 

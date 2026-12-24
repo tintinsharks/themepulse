@@ -76,10 +76,25 @@ test("evaluateMarketGuardrail distinguishes Distribution Trap (LD >= 8), RED LIG
   assert.match(red.headline, /RED LIGHT/);
 
   const caution = evaluateMarketGuardrail({
-    market: { decision: "CAUTION", score: 62, regime: "Rally Attempt", positionSize: "HALF" },
+    market: {
+      decision: "CAUTION",
+      score: 62,
+      regime: "Rally Attempt",
+      positionSize: "HALF",
+      indices: [{ ticker: "SPY", maStatus: "Below 50 & 200" }, { ticker: "QQQ", maStatus: "Below 50 & 200" }],
+    },
     leaderDamage: { damagedLeaders: [] },
   });
   assert.equal(caution.severity, "caution");
+  assert.equal(caution.isRedLight, false);
+
+  const squatRed = evaluateMarketGuardrail({
+    market: { decision: "CAUTION", score: 62, regime: "Rally Attempt" },
+    delta: { holdRate: { holding: 2, totalToday: 6, pct: 33 } },
+    leaderDamage: { damagedLeaders: [] },
+  });
+  assert.equal(squatRed.severity, "red");
+  assert.equal(squatRed.isRedLight, true);
 
   const green = evaluateMarketGuardrail({
     market: {
