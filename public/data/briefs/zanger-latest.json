@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-24-1437",
-  "generatedAt": "2026-12-24T19:37:48.433Z",
+  "id": "zanger-2026-12-24-1440",
+  "generatedAt": "2026-12-24T19:40:18.427Z",
   "stamp": {
     "date": "2026-12-24",
-    "hhmm": "1437",
-    "pretty": "2026-12-24 14:37 ET",
+    "hhmm": "1440",
+    "pretty": "2026-12-24 14:40 ET",
     "hours": 14,
-    "minutes": 37,
+    "minutes": 40,
     "day": 4
   },
   "clock": {
@@ -14,7 +14,7 @@
     "today": "2026-12-24",
     "session": "2026-12-24"
   },
-  "mode": "Live Intraday (875 quotes from https://themepulse.vercel.app)",
+  "mode": "Live Intraday (823 quotes from https://themepulse.vercel.app)",
   "phase": {
     "id": "midday",
     "label": "INTRADAY UPDATE",
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-24",
-  "subject": "🎯 Best Setups: VAC, PD, TENB · 8 BO (8 NEW) | SPY +0.8% QQQ +0.5% — 14:37 ET",
+  "subject": "🎯 Best Setups: VAC, PD, TENB · 8 BO | SPY +0.8% QQQ +0.5% — 14:40 ET",
   "breakoutCount": 8,
   "moverCount": 10,
   "market": {
@@ -34,16 +34,16 @@
       {
         "ticker": "SPY",
         "name": "S&P 500",
-        "price": 740.2,
-        "change": 0.78427,
+        "price": 740.23,
+        "change": 0.78836,
         "cr": 94,
         "maStatus": "Above all MAs"
       },
       {
         "ticker": "QQQ",
         "name": "Nasdaq 100",
-        "price": 680.88,
-        "change": 0.53451,
+        "price": 680.84,
+        "change": 0.5286,
         "cr": 47,
         "maStatus": ">21/>50"
       },
@@ -58,24 +58,24 @@
       {
         "ticker": "DIA",
         "name": "Dow 30",
-        "price": 504.57,
-        "change": 0.8797,
-        "cr": 93,
+        "price": 504.53,
+        "change": 0.8717,
+        "cr": 92,
         "maStatus": "Below 50 & 200"
       }
     ],
     "futures": [
       {
         "name": "S&P 500",
-        "price": 740.2,
-        "change": 5.76,
-        "changePct": 0.78427
+        "price": 740.23,
+        "change": 5.79,
+        "changePct": 0.78836
       },
       {
         "name": "Nasdaq 100",
-        "price": 680.88,
-        "change": 3.62002,
-        "changePct": 0.53451
+        "price": 680.84,
+        "change": 3.58002,
+        "changePct": 0.5286
       },
       {
         "name": "Russell 2000",
@@ -85,9 +85,9 @@
       },
       {
         "name": "Dow",
-        "price": 504.57,
-        "change": 4.4,
-        "changePct": 0.8797
+        "price": 504.53,
+        "change": 4.36,
+        "changePct": 0.8717
       },
       {
         "name": "Crude Oil",
@@ -103,9 +103,9 @@
       },
       {
         "name": "BTC/USD",
-        "price": 48443.41,
-        "change": 1442.94,
-        "changePct": 3.07005
+        "price": 48347.96,
+        "change": 1347.49,
+        "changePct": 2.86697
       }
     ],
     "vix": {
@@ -141,12 +141,12 @@
         {
           "ticker": "XLK",
           "name": "Technology",
-          "change": 0.31773
+          "change": 0.44961
         },
         {
           "ticker": "XLY",
           "name": "Cons Disc",
-          "change": 0.48146
+          "change": 0.52369
         },
         {
           "ticker": "XLI",
@@ -162,9 +162,9 @@
       "down4": 59,
       "t2108": 42.8,
       "ratio5d": 0,
-      "liveAdv": 644,
-      "liveDec": 219,
-      "livePctAdv": 75
+      "liveAdv": 600,
+      "liveDec": 212,
+      "livePctAdv": 74
     },
     "fomc": {
       "value": "33d away",
@@ -172,14 +172,14 @@
     },
     "commentary": [
       "Market Quality 84/100 (YES · FULL size · Uptrend). Constructive tape — favors active swing exposure with normal sizing.",
-      "Index action: SPY +0.78% (CR 94%) · QQQ +0.53% (CR 47%) · IWM +0.52% (CR 66%) · DIA +0.88% (CR 93%). Buyers are in control near session highs.",
-      "Breadth & rotation: 75% of liquid leaders green intraday (644↑ / 219↓); 11/11 sectors positive (leaders: XLRE +1.1%, XLC +1.1%; laggards: XLK +0.3%, XLY +0.5%); 55% of stocks >50MA; Stockbee 4% movers 109↑ vs 59↓ (T2108 42.8%).",
+      "Index action: SPY +0.79% (CR 94%) · QQQ +0.53% (CR 47%) · IWM +0.52% (CR 66%) · DIA +0.87% (CR 92%). Buyers are in control near session highs.",
+      "Breadth & rotation: 74% of liquid leaders green intraday (600↑ / 212↓); 11/11 sectors positive (leaders: XLRE +1.1%, XLC +1.1%; laggards: XLK +0.4%, XLY +0.5%); 55% of stocks >50MA; Stockbee 4% movers 109↑ vs 59↓ (T2108 42.8%).",
       "Tape & risk: VIX 14.82 (-5.5%) — low volatility · 10Y yield 5.03% (0.0%) · Breakout hold rate 7/16 (44%) · ⚠️ 3 RS 90+ leaders hit hard on volume · 8 breakouts confirming healthy risk-on participation."
     ]
   },
   "delta": {
     "hasPriorState": true,
-    "newBreakoutCount": 8,
+    "newBreakoutCount": 0,
     "fadedCount": 8,
     "fadedBreakouts": [
       {
@@ -263,7 +263,7 @@
         "list": "PORT",
         "theme": "Cyber",
         "chg": 13.75717,
-        "zvr": 1.66,
+        "zvr": 1.65,
         "cr": 98,
         "rs": 98,
         "tags": [
@@ -279,7 +279,7 @@
         "list": "PORT",
         "theme": "Internet",
         "chg": 5.61905,
-        "zvr": 1.07,
+        "zvr": 1.06,
         "cr": 86,
         "rs": 96,
         "tags": [
@@ -520,7 +520,7 @@
         "is9M": false,
         "dollarMove": -1.24,
         "fromOpen": -3.765082134031117,
-        "zvr": 1.27,
+        "zvr": 1.26,
         "cr": 15,
         "rs": 92,
         "eps": 71,
@@ -544,7 +544,7 @@
         "inCoreBase": true,
         "reclaim50": false,
         "below50": false,
-        "score": 48.3,
+        "score": 48.2,
         "alphaPts": 2,
         "guiraoResistance": 35.18,
         "pivotGapPct": -5.91,
@@ -685,7 +685,7 @@
         "chg": 2.17786,
         "fromOpen": 2.550091074681249,
         "thrust": 0.4,
-        "zvr": 0.97,
+        "zvr": 0.96,
         "cr": 98,
         "rs": 92,
         "eps": 40,
@@ -736,7 +736,7 @@
         "chg": 3.7878,
         "fromOpen": 3.5132275132275126,
         "thrust": 0.6,
-        "zvr": 1.05,
+        "zvr": 1.04,
         "cr": 71,
         "rs": 97,
         "eps": 12,
@@ -838,7 +838,7 @@
         "chg": 2.48542,
         "fromOpen": 1.8758578618270683,
         "thrust": 0.5,
-        "zvr": 0.89,
+        "zvr": 0.87,
         "cr": 92,
         "rs": 88,
         "eps": 86,
@@ -889,7 +889,7 @@
         "chg": 3.7174,
         "fromOpen": 3.5964230171073197,
         "thrust": 0.5,
-        "zvr": 0.69,
+        "zvr": 0.68,
         "cr": 85,
         "rs": 93,
         "eps": 16,
@@ -940,7 +940,7 @@
         "chg": 1.63057,
         "fromOpen": 1.2693577050012728,
         "thrust": 0.4,
-        "zvr": 0.93,
+        "zvr": 0.92,
         "cr": 69,
         "rs": 88,
         "eps": 53,
@@ -978,7 +978,7 @@
         "chg": 0.85648,
         "fromOpen": 0.04626514131897963,
         "thrust": 0.1,
-        "zvr": 0.56,
+        "zvr": 0.55,
         "cr": 42,
         "rs": 96,
         "eps": 60,
@@ -1023,7 +1023,7 @@
         "chg": 1.33831,
         "fromOpen": 1.4273166447079433,
         "thrust": 0.3,
-        "zvr": 1.12,
+        "zvr": 1.11,
         "cr": 75,
         "rs": 97,
         "eps": 96,
@@ -1061,7 +1061,7 @@
         "chg": 2.30667,
         "fromOpen": 2.306671091934942,
         "thrust": 0.2,
-        "zvr": 0.5,
+        "zvr": 0.49,
         "cr": 64,
         "rs": 96,
         "eps": 45,
@@ -1106,7 +1106,7 @@
         "chg": 1.05068,
         "fromOpen": 1.0194624652456241,
         "thrust": 0.1,
-        "zvr": 0.57,
+        "zvr": 0.56,
         "cr": 71,
         "rs": 96,
         "eps": 12,
@@ -1182,7 +1182,7 @@
         "chg": 2.55102,
         "fromOpen": 2.018028260516491,
         "thrust": 1.2,
-        "zvr": 1.7,
+        "zvr": 1.68,
         "cr": 71,
         "rs": 94,
         "eps": 20,
@@ -1268,7 +1268,7 @@
         "chg": 1.49951,
         "fromOpen": 1.3936899862825758,
         "thrust": 0.6,
-        "zvr": 1.7,
+        "zvr": 1.68,
         "cr": 65,
         "rs": 92,
         "eps": 30,
@@ -1344,7 +1344,7 @@
         "chg": 1.50098,
         "fromOpen": 1.6114982578397052,
         "thrust": 0.2,
-        "zvr": 0.65,
+        "zvr": 0.64,
         "cr": 81,
         "rs": 97,
         "eps": 25,
@@ -1382,7 +1382,7 @@
         "chg": 1.7718,
         "fromOpen": 0.6144534115920752,
         "thrust": 0.3,
-        "zvr": 0.89,
+        "zvr": 0.88,
         "cr": 70,
         "rs": 88,
         "eps": 73,
@@ -1496,7 +1496,7 @@
         "chg": 1.89121,
         "fromOpen": 1.017857142857137,
         "thrust": 0.7,
-        "zvr": 1.66,
+        "zvr": 1.65,
         "cr": 49,
         "rs": 96,
         "eps": 31,
@@ -1530,7 +1530,7 @@
         "aPlusACount": 3,
         "pctGreen": 100,
         "avgChg": 2.43,
-        "avgZvr": 0.96,
+        "avgZvr": 0.95,
         "avgRs": 90,
         "avgScore": 64,
         "breakoutCount": 1,
@@ -1585,7 +1585,7 @@
             "grade": "A",
             "aPlusScore": 72,
             "chg": 3.7878,
-            "zvr": 1.05,
+            "zvr": 1.04,
             "rs": 97,
             "isBreakout": false
           },
@@ -1594,7 +1594,7 @@
             "grade": "A",
             "aPlusScore": 67,
             "chg": 3.7174,
-            "zvr": 0.69,
+            "zvr": 0.68,
             "rs": 93,
             "isBreakout": false
           },
@@ -1603,7 +1603,7 @@
             "grade": "A",
             "aPlusScore": 66,
             "chg": 1.63057,
-            "zvr": 0.93,
+            "zvr": 0.92,
             "rs": 88,
             "isBreakout": false
           },
@@ -1612,7 +1612,7 @@
             "grade": "B",
             "aPlusScore": 60,
             "chg": 2.55102,
-            "zvr": 1.7,
+            "zvr": 1.68,
             "rs": 94,
             "isBreakout": true
           },
@@ -1635,7 +1635,7 @@
         "aPlusACount": 1,
         "pctGreen": 77,
         "avgChg": 0.98,
-        "avgZvr": 0.73,
+        "avgZvr": 0.72,
         "avgRs": 90,
         "avgScore": 44,
         "breakoutCount": 0,
@@ -1692,7 +1692,7 @@
             "grade": "A",
             "aPlusScore": 74,
             "chg": 2.17786,
-            "zvr": 0.97,
+            "zvr": 0.96,
             "rs": 92,
             "isBreakout": false
           },
@@ -1701,7 +1701,7 @@
             "grade": "B",
             "aPlusScore": 61,
             "chg": 2.30667,
-            "zvr": 0.5,
+            "zvr": 0.49,
             "rs": 96,
             "isBreakout": false
           },
@@ -1710,7 +1710,7 @@
             "grade": "B",
             "aPlusScore": 61,
             "chg": 1.05068,
-            "zvr": 0.57,
+            "zvr": 0.56,
             "rs": 96,
             "isBreakout": false
           },
@@ -1728,7 +1728,7 @@
             "grade": "B",
             "aPlusScore": 59,
             "chg": 1.49951,
-            "zvr": 1.7,
+            "zvr": 1.68,
             "rs": 92,
             "isBreakout": false
           }
@@ -1742,7 +1742,7 @@
         "aPlusACount": 1,
         "pctGreen": 88,
         "avgChg": 0.77,
-        "avgZvr": 0.61,
+        "avgZvr": 0.6,
         "avgRs": 95,
         "avgScore": 42,
         "breakoutCount": 0,
@@ -1808,7 +1808,7 @@
             "grade": "B",
             "aPlusScore": 63,
             "chg": 0.85648,
-            "zvr": 0.56,
+            "zvr": 0.55,
             "rs": 96,
             "isBreakout": false
           },
@@ -1817,7 +1817,7 @@
             "grade": "C",
             "aPlusScore": 40,
             "chg": 0.98028,
-            "zvr": 0.62,
+            "zvr": 0.61,
             "rs": 95,
             "isBreakout": false
           },
@@ -1826,7 +1826,7 @@
             "grade": "C",
             "aPlusScore": 38,
             "chg": 0.9366,
-            "zvr": 0.6,
+            "zvr": 0.59,
             "rs": 96,
             "isBreakout": false
           },
@@ -1835,7 +1835,7 @@
             "grade": "C",
             "aPlusScore": 38,
             "chg": 0.75895,
-            "zvr": 0.58,
+            "zvr": 0.57,
             "rs": 96,
             "isBreakout": false
           }
@@ -1849,7 +1849,7 @@
         "aPlusACount": 1,
         "pctGreen": 60,
         "avgChg": 0.33,
-        "avgZvr": 0.94,
+        "avgZvr": 0.93,
         "avgRs": 91,
         "avgScore": 35,
         "breakoutCount": 0,
@@ -1897,7 +1897,7 @@
             "grade": "A",
             "aPlusScore": 68,
             "chg": 2.48542,
-            "zvr": 0.89,
+            "zvr": 0.87,
             "rs": 88,
             "isBreakout": false
           },
@@ -1906,7 +1906,7 @@
             "grade": "B",
             "aPlusScore": 62,
             "chg": 1.33831,
-            "zvr": 1.12,
+            "zvr": 1.11,
             "rs": 97,
             "isBreakout": false
           },
@@ -1915,7 +1915,7 @@
             "grade": "B",
             "aPlusScore": 57,
             "chg": 1.7718,
-            "zvr": 0.89,
+            "zvr": 0.88,
             "rs": 88,
             "isBreakout": false
           },
@@ -1924,7 +1924,7 @@
             "grade": "C",
             "aPlusScore": 34,
             "chg": 0.44776,
-            "zvr": 0.49,
+            "zvr": 0.48,
             "rs": 87,
             "isBreakout": false
           },
@@ -1933,7 +1933,7 @@
             "grade": "C",
             "aPlusScore": 30,
             "chg": 0.468,
-            "zvr": 0.89,
+            "zvr": 0.88,
             "rs": 96,
             "isBreakout": false
           }
@@ -1947,7 +1947,7 @@
         "aPlusACount": 0,
         "pctGreen": 67,
         "avgChg": 0.48,
-        "avgZvr": 0.89,
+        "avgZvr": 0.88,
         "avgRs": 86,
         "avgScore": 27,
         "breakoutCount": 0,
@@ -1980,7 +1980,7 @@
             "grade": "C",
             "aPlusScore": 45,
             "chg": 1.53763,
-            "zvr": 0.84,
+            "zvr": 0.83,
             "rs": 87,
             "isBreakout": false
           },
@@ -1989,7 +1989,7 @@
             "grade": "C",
             "aPlusScore": 28,
             "chg": 0.53911,
-            "zvr": 0.97,
+            "zvr": 0.96,
             "rs": 90,
             "isBreakout": false
           },
@@ -2130,7 +2130,7 @@
           "price": 19.17,
           "chg": 1.37493,
           "fromOpen": 1.001053740779767,
-          "zvr": 0.51,
+          "zvr": 0.5,
           "cr": 64,
           "rs": 97,
           "eps": 16,
@@ -2162,7 +2162,7 @@
           "price": 56.57,
           "chg": 1.89121,
           "fromOpen": 1.017857142857137,
-          "zvr": 1.66,
+          "zvr": 1.65,
           "cr": 49,
           "rs": 96,
           "eps": 31,
@@ -2194,7 +2194,7 @@
           "price": 245.805,
           "chg": 0.468,
           "fromOpen": 0.05087919244546324,
-          "zvr": 0.89,
+          "zvr": 0.88,
           "cr": 20,
           "rs": 96,
           "eps": 63,
@@ -2227,7 +2227,7 @@
           "price": 65.32,
           "chg": -2.36173,
           "fromOpen": -3.898778873032227,
-          "zvr": 0.66,
+          "zvr": 0.65,
           "cr": 3,
           "rs": 95,
           "eps": 75,
@@ -2260,7 +2260,7 @@
           "price": 41.885,
           "chg": -0.10733,
           "fromOpen": -1.0512638790455942,
-          "zvr": 0.45,
+          "zvr": 0.44,
           "cr": 22,
           "rs": 95,
           "eps": 16,
@@ -2326,7 +2326,7 @@
           "price": 12.335,
           "chg": -1.63477,
           "fromOpen": -2.1031746031745957,
-          "zvr": 0.86,
+          "zvr": 0.85,
           "cr": 48,
           "rs": 93,
           "eps": 29,
@@ -2370,7 +2370,7 @@
           "price": 16.89,
           "chg": 2.17786,
           "fromOpen": 2.550091074681249,
-          "zvr": 0.97,
+          "zvr": 0.96,
           "cr": 98,
           "rs": 92,
           "eps": 40,
@@ -2402,7 +2402,7 @@
           "price": 3.9128,
           "chg": 3.7878,
           "fromOpen": 3.5132275132275126,
-          "zvr": 1.05,
+          "zvr": 1.04,
           "cr": 71,
           "rs": 97,
           "eps": 12,
@@ -2466,7 +2466,7 @@
           "price": 66.8,
           "chg": 2.48542,
           "fromOpen": 1.8758578618270683,
-          "zvr": 0.89,
+          "zvr": 0.87,
           "cr": 92,
           "rs": 88,
           "eps": 86,
@@ -2498,7 +2498,7 @@
           "price": 16.75,
           "chg": 0.6006,
           "fromOpen": 0.9644364074743894,
-          "zvr": 0.75,
+          "zvr": 0.74,
           "cr": 64,
           "rs": 95,
           "eps": 81,
@@ -2530,7 +2530,7 @@
           "price": 53.29,
           "chg": 3.7174,
           "fromOpen": 3.5964230171073197,
-          "zvr": 0.69,
+          "zvr": 0.68,
           "cr": 85,
           "rs": 93,
           "eps": 16,
@@ -2595,7 +2595,7 @@
           "price": 39.89,
           "chg": 1.63057,
           "fromOpen": 1.2693577050012728,
-          "zvr": 0.93,
+          "zvr": 0.92,
           "cr": 69,
           "rs": 88,
           "eps": 53,
@@ -2671,7 +2671,7 @@
           "price": 289.42,
           "chg": 0.75895,
           "fromOpen": 0.18172692500737497,
-          "zvr": 0.58,
+          "zvr": 0.57,
           "cr": 21,
           "rs": 96,
           "eps": 12,
@@ -2736,7 +2736,7 @@
           "price": 245.805,
           "chg": 0.468,
           "fromOpen": 0.05087919244546324,
-          "zvr": 0.89,
+          "zvr": 0.88,
           "cr": 20,
           "rs": 96,
           "eps": 63,
@@ -2802,7 +2802,7 @@
           "price": 259.59,
           "chg": 0.98028,
           "fromOpen": 0.23166917641606055,
-          "zvr": 0.62,
+          "zvr": 0.61,
           "cr": 33,
           "rs": 95,
           "eps": 67,
@@ -2868,7 +2868,7 @@
           "price": 53.01,
           "chg": 0.47384,
           "fromOpen": 0.24583963691375832,
-          "zvr": 0.83,
+          "zvr": 0.82,
           "cr": 32,
           "rs": 94,
           "eps": 6,
@@ -2922,7 +2922,7 @@
         "chg": 2.55102,
         "fromOpen": 2.018028260516491,
         "thrust": 1.2,
-        "zvr": 1.7,
+        "zvr": 1.68,
         "cr": 71,
         "rs": 94,
         "eps": 20,
@@ -2991,7 +2991,7 @@
         "chg": 2.17786,
         "fromOpen": 2.550091074681249,
         "thrust": 0.4,
-        "zvr": 0.97,
+        "zvr": 0.96,
         "cr": 98,
         "rs": 92,
         "eps": 40,
@@ -3133,7 +3133,7 @@
         "chg": 2.48542,
         "fromOpen": 1.8758578618270683,
         "thrust": 0.5,
-        "zvr": 0.89,
+        "zvr": 0.87,
         "cr": 92,
         "rs": 88,
         "eps": 86,
@@ -3204,7 +3204,7 @@
         "chg": 3.7174,
         "fromOpen": 3.5964230171073197,
         "thrust": 0.5,
-        "zvr": 0.69,
+        "zvr": 0.68,
         "cr": 85,
         "rs": 93,
         "eps": 16,
@@ -3277,7 +3277,7 @@
         "chg": 1.89121,
         "fromOpen": 1.017857142857137,
         "thrust": 0.7,
-        "zvr": 1.66,
+        "zvr": 1.65,
         "cr": 49,
         "rs": 96,
         "eps": 31,
@@ -3332,7 +3332,7 @@
         "price": 19.17,
         "chg": 1.37493,
         "fromOpen": 1.001053740779767,
-        "zvr": 0.51,
+        "zvr": 0.5,
         "cr": 64,
         "rs": 97,
         "eps": 16,
@@ -3493,26 +3493,20 @@
     "fourOfFiveCount": 4
   },
   "headlines": {
-    "RPD": [
-      {
-        "title": "Rapid7 Collaborates With NVIDIA to Bring AI Security Testing Capability to Metasploit",
-        "source": "",
-        "date": "Dec-16-26 09:00AM",
-        "url": "/news/434258/rapid7-collaborates-with-nvidia-to-bring-ai-security-testing-capability-to-metasploit"
-      },
-      {
-        "title": "FRC publishes first report on UK corporate reporting and audit health",
-        "source": "",
-        "date": "Dec-15-26 08:23AM",
-        "url": "https://finance.yahoo.com/economy/policy/articles/frc-publishes-first-report-uk-132300324.html"
-      }
-    ],
     "MGNI": [
       {
         "title": "Theres Advertising Gold in Time It Takes Deciding What to Watch: Magnites Leon Siotis",
         "source": "",
         "date": "Dec-23-26 08:16AM",
         "url": "https://finance.yahoo.com/media-advertising/articles/advertising-gold-time-takes-deciding-131653652.html"
+      }
+    ],
+    "SMPL": [
+      {
+        "title": "Simply Good Foods to Report First Quarter Fiscal Year 2027 Financial Results on Thursday, January 7, 2027",
+        "source": "",
+        "date": "Dec-17-26 07:00AM",
+        "url": "/news/434585/simply-good-foods-to-report-first-quarter-fiscal-year-2027-financial-results-on-thursday-january-7-2027"
       }
     ],
     "PD": [
@@ -3529,32 +3523,12 @@
         "url": "/news/433109/pagerduty-survey-it-decision-makers-identify-rushed-patches-aging-systems-and-ai-as-spark-for-2026-technology-outages-firestorm"
       }
     ],
-    "TENB": [
+    "UPBD": [
       {
-        "title": "Tenable Demonstrates the Power of Anthropic's Claude Opus 5.6 to Prioritize Critical Cyber Attack Paths",
+        "title": "Why Is Upbound Group Stock Rising Today?",
         "source": "",
-        "date": "Dec-21-26 05:19PM",
-        "url": "/news/435774/tenable-demonstrates-the-power-of-anthropics-claude-opus-56-to-prioritize-critical-cyber-attack-paths"
-      },
-      {
-        "title": "Tenable Named a Visionary Leader in Frost Radar for Exposure Assessment & Prioritization, 2026",
-        "source": "",
-        "date": "09:00AM",
-        "url": "/news/435636/tenable-named-a-visionary-leader-in-frost-radar-for-exposure-assessment-prioritization-2026"
-      },
-      {
-        "title": "Tenable Brings AI Model Independence to Exposure Management",
-        "source": "",
-        "date": "Dec-17-26 09:00AM",
-        "url": "/news/434774/tenable-brings-ai-model-independence-to-exposure-management"
-      }
-    ],
-    "VAC": [
-      {
-        "title": "Mizuho reiterated best idea status for this leisure stock",
-        "source": "",
-        "date": "Today 11:57AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/mizuho-reiterated-best-idea-status-165720470.html"
+        "date": "Dec-18-26 08:22AM",
+        "url": "/news/435190/why-is-upbound-group-stock-rising-today"
       }
     ],
     "GNRC": [
@@ -3577,14 +3551,6 @@
         "url": "https://finance.yahoo.com/economy/policy/articles/european-central-bank-endorses-cash-183005511.html"
       }
     ],
-    "NXST": [
-      {
-        "title": "FCC Relaxes Local Broadcast Ownership Rules, Potentially Spurring More Deals",
-        "source": "",
-        "date": "Dec-17-26 05:30PM",
-        "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-17-2026/card/fcc-relaxes-local-broadcast-ownership-rules-potentially-spurring-more-deals-zMJ5eiWBSNeyNJI1XW5Y?mod=wsj_FV"
-      }
-    ],
     "FOX": [
       {
         "title": "Citis Top US Interactive Media & Entertainment Stock Picks",
@@ -3605,12 +3571,26 @@
         "url": "https://finance.yahoo.com/media-advertising/articles/goldman-restarts-fox-buy-roku-171753553.html"
       }
     ],
-    "UPBD": [
+    "RPD": [
       {
-        "title": "Why Is Upbound Group Stock Rising Today?",
+        "title": "Rapid7 Collaborates With NVIDIA to Bring AI Security Testing Capability to Metasploit",
         "source": "",
-        "date": "Dec-18-26 08:22AM",
-        "url": "/news/435190/why-is-upbound-group-stock-rising-today"
+        "date": "Dec-16-26 09:00AM",
+        "url": "/news/434258/rapid7-collaborates-with-nvidia-to-bring-ai-security-testing-capability-to-metasploit"
+      },
+      {
+        "title": "FRC publishes first report on UK corporate reporting and audit health",
+        "source": "",
+        "date": "Dec-15-26 08:23AM",
+        "url": "https://finance.yahoo.com/economy/policy/articles/frc-publishes-first-report-uk-132300324.html"
+      }
+    ],
+    "NXST": [
+      {
+        "title": "FCC Relaxes Local Broadcast Ownership Rules, Potentially Spurring More Deals",
+        "source": "",
+        "date": "Dec-17-26 05:30PM",
+        "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-17-2026/card/fcc-relaxes-local-broadcast-ownership-rules-potentially-spurring-more-deals-zMJ5eiWBSNeyNJI1XW5Y?mod=wsj_FV"
       }
     ],
     "AMC": [
@@ -3633,24 +3613,24 @@
         "url": "/news/435615/amc-entertainment-reports-record-four-day-weekend-revenue-following-avengers-doomsday-and-dune-part-three-releases"
       }
     ],
-    "U": [
+    "TENB": [
       {
-        "title": "Citis Top US Interactive Media & Entertainment Stock Picks",
+        "title": "Tenable Demonstrates the Power of Anthropic's Claude Opus 5.6 to Prioritize Critical Cyber Attack Paths",
         "source": "",
-        "date": "Today 07:19AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/citi-top-us-interactive-media-121926701.html"
+        "date": "Dec-21-26 05:19PM",
+        "url": "/news/435774/tenable-demonstrates-the-power-of-anthropics-claude-opus-56-to-prioritize-critical-cyber-attack-paths"
       },
       {
-        "title": "Dow Jones Credit Card Giant Visa, GE Aerospace In Or Near Buy Zones",
+        "title": "Tenable Named a Visionary Leader in Frost Radar for Exposure Assessment & Prioritization, 2026",
         "source": "",
-        "date": "Dec-15-26 12:12PM",
-        "url": "https://www.investors.com/stock-lists/stocks-near-a-buy-zone/dow-jones-visa-stock-v-new-buy-point?mod=IBD_FV"
+        "date": "09:00AM",
+        "url": "/news/435636/tenable-named-a-visionary-leader-in-frost-radar-for-exposure-assessment-prioritization-2026"
       },
       {
-        "title": "The next stock-market winners are already revealing themselves. Here's where to look.",
+        "title": "Tenable Brings AI Model Independence to Exposure Management",
         "source": "",
-        "date": "Dec-12-26 08:30AM",
-        "url": "https://www.marketwatch.com/story/the-next-stock-market-winners-are-already-revealing-themselves-heres-where-to-look-4246d8f4?mod=mw_FV"
+        "date": "Dec-17-26 09:00AM",
+        "url": "/news/434774/tenable-brings-ai-model-independence-to-exposure-management"
       }
     ],
     "BJRI": [
@@ -3673,12 +3653,12 @@
         "url": "https://finance.yahoo.com/small-business/articles/jack-box-names-tom-houdek-130611974.html"
       }
     ],
-    "SMPL": [
+    "VAC": [
       {
-        "title": "Simply Good Foods to Report First Quarter Fiscal Year 2027 Financial Results on Thursday, January 7, 2027",
+        "title": "Mizuho reiterated best idea status for this leisure stock",
         "source": "",
-        "date": "Dec-17-26 07:00AM",
-        "url": "/news/434585/simply-good-foods-to-report-first-quarter-fiscal-year-2027-financial-results-on-thursday-january-7-2027"
+        "date": "Today 11:57AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/mizuho-reiterated-best-idea-status-165720470.html"
       }
     ],
     "QLYS": [
@@ -3687,6 +3667,26 @@
         "source": "",
         "date": "Dec-11-26 07:32AM",
         "url": "https://finance.yahoo.com/markets/stocks/articles/online-threats-strong-sales-send-123247054.html"
+      }
+    ],
+    "U": [
+      {
+        "title": "Citis Top US Interactive Media & Entertainment Stock Picks",
+        "source": "",
+        "date": "Today 07:19AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/citi-top-us-interactive-media-121926701.html"
+      },
+      {
+        "title": "Dow Jones Credit Card Giant Visa, GE Aerospace In Or Near Buy Zones",
+        "source": "",
+        "date": "Dec-15-26 12:12PM",
+        "url": "https://www.investors.com/stock-lists/stocks-near-a-buy-zone/dow-jones-visa-stock-v-new-buy-point?mod=IBD_FV"
+      },
+      {
+        "title": "The next stock-market winners are already revealing themselves. Here's where to look.",
+        "source": "",
+        "date": "Dec-12-26 08:30AM",
+        "url": "https://www.marketwatch.com/story/the-next-stock-market-winners-are-already-revealing-themselves-heres-where-to-look-4246d8f4?mod=mw_FV"
       }
     ]
   },
@@ -3912,7 +3912,7 @@
       "is9M": false,
       "dollarMove": 2.64,
       "fromOpen": 11.264016309887847,
-      "zvr": 1.66,
+      "zvr": 1.65,
       "cr": 98,
       "rs": 98,
       "eps": 27,
@@ -3940,7 +3940,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 90.5,
+      "score": 90.4,
       "alphaPts": 13,
       "guiraoResistance": 21.88,
       "pivotGapPct": -0.23,
@@ -3959,8 +3959,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": true,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "GNRC",
@@ -3978,7 +3978,7 @@
       "is9M": false,
       "dollarMove": 15.35,
       "fromOpen": 4.101909173557283,
-      "zvr": 2.08,
+      "zvr": 2.06,
       "cr": 89,
       "rs": 89,
       "eps": 69,
@@ -4006,7 +4006,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 60.6,
+      "score": 60.3,
       "alphaPts": -2,
       "guiraoResistance": 241.9,
       "pivotGapPct": -0.59,
@@ -4025,8 +4025,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "VAC",
@@ -4044,7 +4044,7 @@
       "is9M": false,
       "dollarMove": 3.13,
       "fromOpen": 2.018028260516491,
-      "zvr": 1.7,
+      "zvr": 1.68,
       "cr": 71,
       "rs": 94,
       "eps": 20,
@@ -4071,7 +4071,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 50.4,
+      "score": 50.2,
       "alphaPts": -4,
       "guiraoResistance": 128.47,
       "pivotGapPct": -2.21,
@@ -4090,8 +4090,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "MGNI",
@@ -4109,7 +4109,7 @@
       "is9M": false,
       "dollarMove": 1.77,
       "fromOpen": 4.327375352775165,
-      "zvr": 1.07,
+      "zvr": 1.06,
       "cr": 86,
       "rs": 96,
       "eps": 94,
@@ -4135,7 +4135,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 72.9,
+      "score": 72.8,
       "alphaPts": 2,
       "guiraoResistance": 33.9,
       "pivotGapPct": -1.86,
@@ -4154,8 +4154,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "FOX",
@@ -4199,7 +4199,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 71.8,
+      "score": 71.7,
       "alphaPts": 6,
       "guiraoResistance": 66.22,
       "pivotGapPct": -0.08,
@@ -4218,8 +4218,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "NXST",
@@ -4237,7 +4237,7 @@
       "is9M": false,
       "dollarMove": 3.93,
       "fromOpen": 0.7266419764661913,
-      "zvr": 1.46,
+      "zvr": 1.44,
       "cr": 71,
       "rs": 85,
       "eps": 38,
@@ -4263,7 +4263,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 61,
+      "score": 60.9,
       "alphaPts": 0,
       "guiraoResistance": 230.87,
       "pivotGapPct": -6.93,
@@ -4282,8 +4282,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "ZLAB",
@@ -4306,7 +4306,7 @@
       "is9M": false,
       "dollarMove": 0.84,
       "fromOpen": 2.712776972458064,
-      "zvr": 1.73,
+      "zvr": 1.71,
       "cr": 67,
       "rs": 87,
       "eps": 16,
@@ -4332,7 +4332,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 54.5,
+      "score": 54.4,
       "alphaPts": 8,
       "guiraoResistance": 26.75,
       "pivotGapPct": -7.29,
@@ -4351,8 +4351,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "SMPL",
@@ -4370,7 +4370,7 @@
       "is9M": false,
       "dollarMove": 0.57,
       "fromOpen": 4.337722695584811,
-      "zvr": 1.27,
+      "zvr": 1.25,
       "cr": 85,
       "rs": 72,
       "eps": 20,
@@ -4396,7 +4396,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 43.6,
+      "score": 43.5,
       "alphaPts": 4,
       "guiraoResistance": 13.59,
       "pivotGapPct": -0.88,
@@ -4415,8 +4415,8 @@
       "frameworkScore": null,
       "pipelineNews": [],
       "inAdr5Liq": false,
-      "isNew": true,
-      "isNewMover": true
+      "isNew": false,
+      "isNewMover": false
     },
     {
       "ticker": "SHC",
@@ -4434,7 +4434,7 @@
       "is9M": false,
       "dollarMove": 0.39,
       "fromOpen": 1.5245623941276154,
-      "zvr": 1.57,
+      "zvr": 1.56,
       "cr": 78,
       "rs": 65,
       "eps": 98,
@@ -4458,7 +4458,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 78.2,
+      "score": 78.1,
       "alphaPts": 13,
       "guiraoResistance": 18.06,
       "pivotGapPct": -0.44,
@@ -4478,7 +4478,7 @@
       "pipelineNews": [],
       "inAdr5Liq": false,
       "isNew": false,
-      "isNewMover": true
+      "isNewMover": false
     },
     {
       "ticker": "EXPO",
@@ -4496,7 +4496,7 @@
       "is9M": false,
       "dollarMove": 1.32,
       "fromOpen": 1.6262789445341985,
-      "zvr": 1.69,
+      "zvr": 1.68,
       "cr": 72,
       "rs": 92,
       "eps": 45,
@@ -4520,7 +4520,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 58.3,
+      "score": 58.1,
       "alphaPts": 4,
       "guiraoResistance": 95.25,
       "pivotGapPct": -0.93,
@@ -4540,7 +4540,7 @@
       "pipelineNews": [],
       "inAdr5Liq": false,
       "isNew": false,
-      "isNewMover": true
+      "isNewMover": false
     }
   ]
 }
