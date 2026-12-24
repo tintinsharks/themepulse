@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-23T19:36",
- "universe": 2932,
- "in_layer": 2423,
+ "generated": "2026-12-24T08:43",
+ "universe": 2936,
+ "in_layer": 2431,
  "layers": 161,
  "checks": [
   {
@@ -91,10 +91,8 @@
   {
    "id": "stale_prices",
    "label": "Liquid names whose price history is behind 2026-12-23",
-   "count": 7,
+   "count": 5,
    "items": [
-    "CDNL",
-    "CSIQ",
     "HTZ",
     "IRDM",
     "KDK",

@@ -1,20 +1,18 @@
 {
  "OSPN": {
-  "entered": "2026-11-24",
-  "px": 22.91,
+  "entered": "2026-12-24",
+  "px": 26.27,
   "layer": "Threat Operations",
-  "peak": 25.3,
-  "last_seen": "2026-12-11",
-  "ondeck": false,
-  "exited": "2026-12-17",
-  "exit_px": 24.72
+  "peak": 26.27,
+  "last_seen": "2026-12-24",
+  "ondeck": true
  },
  "TENB": {
   "entered": "2026-11-24",
   "px": 45.81,
   "layer": "Threat Operations",
   "peak": 57.54,
-  "last_seen": "2026-12-23",
+  "last_seen": "2026-12-24",
   "ondeck": false
  },
  "CDNA": {
@@ -23,7 +21,9 @@
   "layer": "Diagnostics",
   "peak": 89.52,
   "last_seen": "2026-12-18",
-  "ondeck": true
+  "ondeck": true,
+  "exited": "2026-12-24",
+  "exit_px": 82.67
  },
  "TWST": {
   "entered": "2026-12-03",
@@ -31,7 +31,9 @@
   "layer": "Diagnostics",
   "peak": 122.3,
   "last_seen": "2026-12-18",
-  "ondeck": false
+  "ondeck": false,
+  "exited": "2026-12-24",
+  "exit_px": 124.91
  },
  "MRNA": {
   "entered": "2026-11-24",
@@ -39,7 +41,9 @@
   "layer": "Oncology",
   "peak": 268.83,
   "last_seen": "2026-12-18",
-  "ondeck": false
+  "ondeck": false,
+  "exited": "2026-12-24",
+  "exit_px": 252.12
  },
  "TGTX": {
   "entered": "2026-11-24",
@@ -166,7 +170,7 @@
   "px": 43.21,
   "layer": "Cloud + Network Sec",
   "peak": 48.13,
-  "last_seen": "2026-12-23",
+  "last_seen": "2026-12-24",
   "ondeck": true
  },
  "ZS": {
@@ -182,7 +186,7 @@
   "px": 397.68,
   "layer": "Cloud + Network Sec",
   "peak": 397.68,
-  "last_seen": "2026-12-23",
+  "last_seen": "2026-12-24",
   "ondeck": true
  },
  "RPD": {
@@ -215,16 +219,16 @@
   "entered": "2026-12-04",
   "px": 466.61,
   "layer": "Platform + Endpoint",
-  "peak": 495.74,
-  "last_seen": "2026-12-23",
+  "peak": 496.6,
+  "last_seen": "2026-12-24",
   "ondeck": true
  },
  "S": {
   "entered": "2026-12-08",
   "px": 32.22,
   "layer": "Platform + Endpoint",
-  "peak": 34.26,
-  "last_seen": "2026-12-23",
+  "peak": 34.32,
+  "last_seen": "2026-12-24",
   "ondeck": true
  },
  "DHT": {
@@ -242,15 +246,15 @@
   "px": 50.43,
   "layer": "Tankers",
   "peak": 51.58,
-  "last_seen": "2026-12-23",
+  "last_seen": "2026-12-24",
   "ondeck": false
  },
  "INSW": {
   "entered": "2026-12-19",
   "px": 103.05,
   "layer": "Tankers",
-  "peak": 107.22,
-  "last_seen": "2026-12-23",
+  "peak": 108.83,
+  "last_seen": "2026-12-24",
   "ondeck": true
  },
  "REGN": {
@@ -259,7 +263,9 @@
   "layer": "Oncology",
   "peak": 1047.16,
   "last_seen": "2026-12-18",
-  "ondeck": true
+  "ondeck": true,
+  "exited": "2026-12-24",
+  "exit_px": 1043.34
  },
  "RVMD": {
   "entered": "2026-12-12",
@@ -307,7 +313,9 @@
   "layer": "Memory + Storage",
   "peak": 859.81,
   "last_seen": "2026-12-18",
-  "ondeck": true
+  "ondeck": true,
+  "exited": "2026-12-24",
+  "exit_px": 771.03
  },
  "SNDK": {
   "entered": "2026-12-17",
@@ -315,22 +323,24 @@
   "layer": "Memory + Storage",
   "peak": 97.61,
   "last_seen": "2026-12-18",
-  "ondeck": false
+  "ondeck": false,
+  "exited": "2026-12-24",
+  "exit_px": 87.31
  },
  "BAH": {
   "entered": "2026-12-18",
   "px": 106.95,
   "layer": "Autonomous + AI Defense",
   "peak": 107.76,
-  "last_seen": "2026-12-23",
+  "last_seen": "2026-12-24",
   "ondeck": true
  },
  "PLTR": {
   "entered": "2026-12-18",
   "px": 203.4,
   "layer": "Autonomous + AI Defense",
-  "peak": 207.04,
-  "last_seen": "2026-12-23",
+  "peak": 207.83,
+  "last_seen": "2026-12-24",
   "ondeck": false
  },
  "CACI": {
