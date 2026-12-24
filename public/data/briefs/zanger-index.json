@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-24-1456.json",
+  "latest": "zanger-2026-12-24-1550.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-24-1550",
+      "file": "zanger-2026-12-24-1550.json",
+      "date": "2026-12-24",
+      "et": "2026-12-24 15:50 ET",
+      "phase": "close",
+      "label": "2026-12-24 15:50 ET · CLOSING BELL WRAP",
+      "subject": "🏁 EOD Best Setups: TENB, U, BJRI · 3 BO | SPY +0.8% QQQ +0.5% — 15:50 ET",
+      "breakoutCount": 3,
+      "moverCount": 3,
+      "decision": "YES",
+      "score": 85
+    },
     {
       "id": "zanger-2026-12-24-1456",
       "file": "zanger-2026-12-24-1456.json",
@@ -193,19 +206,6 @@
       "subject": "🏁 EOD Best Setups: DHT, INSW, OKTA · 4 BO · ⚠️ 8 DMG | SPY -0.4% QQQ -1.3% — 16:01 ET",
       "breakoutCount": 4,
       "moverCount": 4,
-      "decision": "NO",
-      "score": 57
-    },
-    {
-      "id": "zanger-2026-12-22-1536",
-      "file": "zanger-2026-12-22-1536.json",
-      "date": "2026-12-22",
-      "et": "2026-12-22 15:36 ET",
-      "phase": "midday",
-      "label": "2026-12-22 15:36 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: DHT, ECO, OKTA · 8 BO · ⚠️ 8 DMG | SPY -0.5% QQQ -1.5% — 15:36 ET",
-      "breakoutCount": 8,
-      "moverCount": 9,
       "decision": "NO",
       "score": 57
     }
