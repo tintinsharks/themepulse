@@ -132,8 +132,12 @@ export function loadBrokerLedger(filePath) {
     synced: false,
     asOf: null,
     account: "Z30-271367",
+    accountTotal: null,
+    cash: null,
+    cashPct: null,
     maxConcurrentPositions: DEFAULT_MAX_CONCURRENT_POS,
     positions: [],
+    options: [],
     recentStopOuts: [],
     twoStrikeCooldown: [...DEFAULT_TWO_STRIKE_COOLDOWN],
   };
@@ -150,6 +154,24 @@ export function loadBrokerLedger(filePath) {
             stop: typeof p.stop === "number" && Number.isFinite(p.stop) ? p.stop : null,
             entryDate: p.entryDate || null,
             notes: p.notes || "",
+          }))
+      : [];
+    const options = Array.isArray(raw?.options)
+      ? raw.options
+          .filter((o) => o && (o.underlying || o.ticker))
+          .map((o) => ({
+            underlying: String(o.underlying || o.ticker).toUpperCase().trim(),
+            contract: o.contract || `${String(o.underlying || o.ticker).toUpperCase()} ${o.expiry || ""} ${o.strike ?? ""} ${o.type || ""}`.trim(),
+            type: String(o.type || "").toUpperCase() || null,
+            strike: typeof o.strike === "number" && Number.isFinite(o.strike) ? o.strike : null,
+            expiry: o.expiry ? String(o.expiry).slice(0, 10) : null,
+            contracts: typeof o.contracts === "number" && Number.isFinite(o.contracts) ? o.contracts : null,
+            avgCost: typeof o.avgCost === "number" && Number.isFinite(o.avgCost) ? o.avgCost : null,
+            costBasis: typeof o.costBasis === "number" && Number.isFinite(o.costBasis) ? o.costBasis : null,
+            lastPrice: typeof o.lastPrice === "number" && Number.isFinite(o.lastPrice) ? o.lastPrice : null,
+            currentValue: typeof o.currentValue === "number" && Number.isFinite(o.currentValue) ? o.currentValue : null,
+            totalPnl: typeof o.totalPnl === "number" && Number.isFinite(o.totalPnl) ? o.totalPnl : null,
+            totalPnlPct: typeof o.totalPnlPct === "number" && Number.isFinite(o.totalPnlPct) ? o.totalPnlPct : null,
           }))
       : [];
     const recentStopOuts = Array.isArray(raw?.recentStopOuts)
@@ -173,11 +195,15 @@ export function loadBrokerLedger(filePath) {
       synced: Boolean(raw?.synced ?? raw?.asOf != null),
       asOf: raw?.asOf || null,
       account: raw?.account || "Z30-271367",
+      accountTotal: typeof raw?.accountTotal === "number" && Number.isFinite(raw.accountTotal) ? raw.accountTotal : null,
+      cash: typeof raw?.cash === "number" && Number.isFinite(raw.cash) ? raw.cash : null,
+      cashPct: typeof raw?.cashPct === "number" && Number.isFinite(raw.cashPct) ? raw.cashPct : null,
       maxConcurrentPositions:
         typeof raw?.maxConcurrentPositions === "number" && raw.maxConcurrentPositions > 0
           ? raw.maxConcurrentPositions
           : DEFAULT_MAX_CONCURRENT_POS,
       positions,
+      options,
       recentStopOuts,
       twoStrikeCooldown,
     };
@@ -245,6 +271,41 @@ export function evaluateBrokerPositions(ledger, { liveQuotes = new Map(), stockM
     };
   });
 
+  const optionRows = (safe.options || []).map((o) => {
+    const q = getQuote(o.underlying);
+    const s = stockMap?.[o.underlying] || {};
+    const underlyingPx = q?.rthPrice ?? q?.price ?? s.px_live ?? s.close ?? s.price ?? null;
+    const underlyingChg = q?.change ?? s.change_pct ?? null;
+    const dte = o.expiry ? daysBetweenDates(todayEt, o.expiry) : null;
+    const earningsDays = typeof s.earnings_days === "number" && Number.isFinite(s.earnings_days) ? s.earnings_days : null;
+    let moneynessPct = null;
+    if (underlyingPx != null && o.strike > 0) {
+      moneynessPct =
+        o.type === "PUT"
+          ? ((o.strike - underlyingPx) / underlyingPx) * 100
+          : ((underlyingPx - o.strike) / o.strike) * 100;
+    }
+    const alerts = [];
+    if (dte != null && dte < 0) alerts.push("⌛ EXPIRED");
+    else if (dte === 0) alerts.push("⏰ EXPIRES TODAY (0 DTE)");
+    else if (dte != null && dte <= 7) alerts.push(`⚠️ ${dte} DTE`);
+    if (earningsDays != null && dte != null && earningsDays >= 0 && earningsDays <= dte) {
+      alerts.push(`📅 ER in ${earningsDays}d`);
+    }
+    if (underlyingChg != null && ((o.type === "CALL" && underlyingChg <= -3.0) || (o.type === "PUT" && underlyingChg >= 3.0))) {
+      alerts.push("🔻 ADVERSE MOVE");
+    }
+    return {
+      ...o,
+      underlyingPx,
+      underlyingChg,
+      dte,
+      moneynessPct,
+      earningsDays,
+      alerts,
+    };
+  });
+
   const washoutCooldowns = (safe.recentStopOuts || [])
     .map((s) => {
       const daysAgo = daysBetweenDates(s.exitDate, todayEt);
@@ -265,14 +326,18 @@ export function evaluateBrokerPositions(ledger, { liveQuotes = new Map(), stockM
     synced: safe.synced,
     asOf: safe.asOf,
     account: safe.account || "Z30-271367",
+    accountTotal: safe.accountTotal ?? null,
+    cash: safe.cash ?? null,
+    cashPct: safe.cashPct ?? null,
     openCount,
     maxPos,
     atCap: openCount >= maxPos,
     slotsRemaining: Math.max(0, maxPos - openCount),
     rows,
+    optionRows,
     washoutCooldowns,
     twoStrikeCooldown: safe.twoStrikeCooldown || [],
-    hasAlert: rows.some((r) => r.alerts.length > 0),
+    hasAlert: rows.some((r) => r.alerts.length > 0) || optionRows.some((o) => o.alerts.length > 0),
   };
 }
 
@@ -318,7 +383,12 @@ async function main() {
   const resolvedStateFile = argStateFile || (!noWrite ? path.join(reportsDir, ".combined-state.json") : null);
   const resolvedPositionsFile = argPositionsFile || path.join(reportsDir, "active-positions.json");
   const brokerLedger = loadBrokerLedger(resolvedPositionsFile);
-  const brokerTickers = brokerLedger.positions.map((p) => p.ticker);
+  const brokerTickers = [
+    ...new Set([
+      ...brokerLedger.positions.map((p) => p.ticker),
+      ...brokerLedger.options.map((o) => o.underlying),
+    ]),
+  ];
 
   const phase = getPlaybookPhase(pt);
   const res = await runZangerScan({

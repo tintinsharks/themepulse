@@ -563,9 +563,13 @@ export function buildMarkdown({
     } else {
       const capTag = brokerState.atCap
         ? `🛑 **AT ${brokerState.maxPos}-POSITION CAP — ONE-OUT BEFORE ONE-IN**`
-        : `✅ **${brokerState.slotsRemaining} of ${brokerState.maxPos} slots open**`;
+        : `✅ **${brokerState.slotsRemaining} of ${brokerState.maxPos} equity slots open**`;
+      const cashStr =
+        brokerState.cash != null
+          ? ` · Cash: **$${Math.round(brokerState.cash).toLocaleString("en-US")}**${brokerState.cashPct != null ? ` (${brokerState.cashPct.toFixed(1)}%)` : ""}`
+          : "";
       lines.push(
-        `- **Open Positions**: **${brokerState.openCount} / ${brokerState.maxPos}** (${capTag})${brokerState.asOf ? ` · _Synced ${brokerState.asOf}_` : ""}`
+        `- **Open Equity Positions**: **${brokerState.openCount} / ${brokerState.maxPos}** (${capTag})${cashStr}${brokerState.asOf ? ` · _Synced ${brokerState.asOf}_` : ""}`
       );
       if (brokerState.rows?.length) {
         lines.push("");
@@ -585,6 +589,35 @@ export function buildMarkdown({
           const flagStr = r.alerts?.length ? r.alerts.join(" · ") : "OK";
           lines.push(
             `| **${r.ticker}** | ${r.shares ?? "—"} | ${avgStr} | ${pxStr} | ${r.dayChg != null ? fmtPct(r.dayChg) : "—"} | ${pnlStr} | ${stopStr} | ${flagStr} |`
+          );
+        }
+      }
+      if (brokerState.optionRows?.length) {
+        const optVal = brokerState.optionRows.reduce((acc, o) => acc + (o.currentValue ?? 0), 0);
+        lines.push("");
+        lines.push(
+          `- **Open Options (${brokerState.optionRows.length} contracts · Mkt Val $${Math.round(optVal).toLocaleString("en-US")})**:`
+        );
+        lines.push("");
+        lines.push("| Contract | Cts | Underlying Live | Moneyness | DTE | Mkt Val | Total P&L | Flags |");
+        lines.push("|----------|----:|-----------------|----------:|----:|--------:|-----------|-------|");
+        for (const o of brokerState.optionRows) {
+          const uStr =
+            o.underlyingPx != null
+              ? `$${o.underlyingPx.toFixed(2)} (${o.underlyingChg != null ? fmtPct(o.underlyingChg) : "—"})`
+              : "—";
+          const mStr =
+            o.moneynessPct != null
+              ? `${o.moneynessPct >= 0 ? "+" : ""}${o.moneynessPct.toFixed(1)}% ${o.moneynessPct >= 0 ? "ITM" : "OTM"}`
+              : "—";
+          const valStr = o.currentValue != null ? `$${o.currentValue.toFixed(0)}` : "—";
+          const pnlStr =
+            o.totalPnl != null
+              ? `${o.totalPnl >= 0 ? "+" : "-"}$${Math.abs(Math.round(o.totalPnl)).toLocaleString("en-US")}${o.totalPnlPct != null ? ` (${o.totalPnlPct.toFixed(0)}%)` : ""}`
+              : "—";
+          const flagStr = o.alerts?.length ? o.alerts.join(" · ") : "OK";
+          lines.push(
+            `| **${o.contract}** | ${o.contracts ?? "—"} | ${uStr} | ${mStr} | ${o.dte != null ? `${o.dte}d` : "—"} | ${valStr} | ${pnlStr} | ${flagStr} |`
           );
         }
       }

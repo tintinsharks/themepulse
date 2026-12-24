@@ -183,12 +183,46 @@ test("buildMarkdown with variant=combined renders broker-verified positions (ign
       synced: true,
       asOf: "2026-12-24",
       account: "Z30-271367",
+      cash: 274592.26,
+      cashPct: 99.64,
       maxConcurrentPositions: 5,
       positions: [{ ticker: "OKTA", shares: 130, avgCost: 230.0, stop: 218.5, entryDate: "2026-12-23" }],
+      options: [
+        {
+          underlying: "APPN",
+          contract: "APPN Jan-15-2027 55 Call",
+          type: "CALL",
+          strike: 55,
+          expiry: "2027-01-15",
+          contracts: 2,
+          currentValue: 720,
+          totalPnl: -371.33,
+          totalPnlPct: -34.03,
+        },
+        {
+          underlying: "QQQ",
+          contract: "QQQ Dec-24-2026 665 Put",
+          type: "PUT",
+          strike: 665,
+          expiry: "2026-12-24",
+          contracts: 2,
+          currentValue: 12,
+          totalPnl: -5931.33,
+          totalPnlPct: -99.8,
+        },
+      ],
       recentStopOuts: [{ ticker: "SEZL", exitDate: "2026-12-22", pnl: -1200, reason: "stop" }],
       twoStrikeCooldown: ["AXTI", "LITE", "CRSR", "MU", "HIMS"],
     },
-    { liveQuotes: new Map([["OKTA", { price: 235.0, change: 2.1, dayHigh: 236.0, dayLow: 229.0 }]]), stockMap: {}, now }
+    {
+      liveQuotes: new Map([
+        ["OKTA", { price: 235.0, change: 2.1, dayHigh: 236.0, dayLow: 229.0 }],
+        ["APPN", { price: 56.96, change: 0.1 }],
+        ["QQQ", { price: 677.26, change: 1.21 }],
+      ]),
+      stockMap: {},
+      now,
+    }
   );
 
   const md = buildMarkdown({
@@ -205,7 +239,10 @@ test("buildMarkdown with variant=combined renders broker-verified positions (ign
   assert.match(md, /NYSE Half-Day Early Close/);
   assert.match(md, /Broker-Verified Positions & Cooldown Guardrail \(Z30-271367\)/);
   assert.match(md, /\*\*1 \/ 5\*\*/);
+  assert.match(md, /Cash: \*\*\$274,592\*\*/);
   assert.match(md, /\*\*OKTA\*\*/);
+  assert.match(md, /APPN Jan-15-2027 55 Call.*\+3\.6% ITM/);
+  assert.match(md, /QQQ Dec-24-2026 665 Put.*EXPIRES TODAY \(0 DTE\)/);
   assert.match(md, /10-Day Post-Loss Washout Cooldown.*\*\*SEZL\*\*/);
   assert.match(md, /2-Strike 0-Win Cooldown.*`AXTI`/);
   assert.doesNotMatch(md, /STALE_WEB/);
