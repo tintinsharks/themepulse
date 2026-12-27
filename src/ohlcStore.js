@@ -156,6 +156,20 @@ export function createOhlcStore({
 } = {}) {
   const cache = createLruCache(maxEntries, { now });
   const inflight = new Map(); // `${interval}:${TICKER}` -> { promise, controller, abortableWaiters, pinned }
+  const listeners = new Set();
+
+  function notify(tk, ival, bars) {
+    if (!listeners.size) return;
+    for (const fn of listeners) {
+      try { fn(tk, ival, bars); } catch { /* isolate listener errors */ }
+    }
+  }
+
+  function subscribe(fn) {
+    if (typeof fn !== "function") return () => {};
+    listeners.add(fn);
+    return () => { listeners.delete(fn); };
+  }
 
   function ttlFor(interval) {
     return INTRADAY_INTERVALS.has(interval) ? intradayTtlMs : defaultTtlMs;
@@ -178,6 +192,7 @@ export function createOhlcStore({
     if (!tk || !Array.isArray(bars)) return;
     const ival = normalizeInterval(interval);
     cache.set(`${ival}:${tk}`, bars, ttlMs !== undefined ? ttlMs : ttlFor(ival));
+    notify(tk, ival, bars);
   }
 
   async function fetchSingle(ticker, interval = "1d", { signal, force = false, ttlMs } = {}) {
@@ -215,6 +230,7 @@ export function createOhlcStore({
         if (!data || !Array.isArray(data.ohlc)) return null;
         const bars = filterValidBars(data.ohlc);
         cache.set(key, bars, effTtl);
+        notify(tk, ival, bars);
         return bars;
       } catch (err) {
         if (err?.name === "AbortError") throw err;
@@ -337,6 +353,7 @@ export function createOhlcStore({
                 if (items && Array.isArray(items[tk])) {
                   const bars = filterValidBars(items[tk]);
                   cache.set(`${ival}:${tk}`, bars, effTtl);
+                  notify(tk, ival, bars);
                   patch[tk] = bars;
                   result[tk] = bars;
                 } else {
@@ -399,6 +416,7 @@ export function createOhlcStore({
     cacheKey,
     getCached,
     setCached,
+    subscribe,
     fetchSingle,
     fetchBatch,
     clear: () => {

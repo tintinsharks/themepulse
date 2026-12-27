@@ -1275,23 +1275,60 @@ export default function ZangerBriefSection({
     };
   }, [pivot30ScanKey, bars30Tick]);
 
+  // Build the active daily-OHLC hydration pool (up to 96 visible movers + active chartTicker),
+  // completely independent of 30m pivot toggles so Intraday Movers Factor Score always uses
+  // real 65-day OHLC bars (matching the under-the-chart Leader Dossier 1-for-1).
+  const dailyOhlcKey = useMemo(() => {
+    const raw = liveComputed ? liveComputed.allScored : [...(snap?.zangerMovers || []), ...(snap?.onDeckRsl || [])];
+    const pool = raw.filter((r) => {
+      if (!r?.ticker) return false;
+      if (baseFilter === "core" && !(r.inCoreBase ?? true)) return false;
+      if (baseFilter === "adr5liq" && !r.inAdr5Liq) return false;
+      if (catTab === "bo" && !r.isBreakout) return false;
+      if (catTab === "zanger" && !r.qualifiesZanger) return false;
+      if (catTab === "leaders" && !(r.tier === "lead" && r.layerStatus === "lead")) return false;
+      if (instOnly && !tmlInstSet.has(r.ticker) && (stockMap?.[r.ticker]?.market_cap_raw ?? 0) < 10e9) return false;
+      if (noHealth && isHealthcareItem({
+        theme: r.theme || tickerLayer?.[r.ticker]?.theme,
+        themeId: tickerLayer?.[r.ticker]?.themeId,
+        layer: r.layer || tickerLayer?.[r.ticker]?.name,
+        sector: stockMap?.[r.ticker]?.sector,
+        industry: stockMap?.[r.ticker]?.industry,
+      })) return false;
+      if (themeFilter && r.theme !== themeFilter) return false;
+      if (layerFilter && tickerLayer?.[r.ticker]?.key !== layerFilter) return false;
+      return true;
+    });
+    const seen = new Set();
+    const out = [];
+    const push = (tk) => {
+      if (!tk || seen.has(tk) || out.length >= 96) return;
+      seen.add(tk);
+      out.push(tk);
+    };
+    if (chartTicker) push(chartTicker);
+    // Prioritize highest-RS leaders and highest-ZVR movers so the top displayed rows hydrate first
+    const byRs = pool.slice().sort((a, b) => (b.rs ?? 0) - (a.rs ?? 0) || (b.zvr ?? 0) - (a.zvr ?? 0));
+    for (const r of byRs.slice(0, 64)) push(r.ticker);
+    const byZvr = pool.slice().sort((a, b) => (b.zvr ?? 0) - (a.zvr ?? 0) || (b.rs ?? 0) - (a.rs ?? 0));
+    for (const r of byZvr.slice(0, 48)) push(r.ticker);
+    return out.join(",");
+  }, [liveComputed, snap, baseFilter, catTab, instOnly, tmlInstSet, stockMap, noHealth, tickerLayer, themeFilter, layerFilter, chartTicker]);
+
+  // Listen to shared ohlcStore so any 1d bars fetched by ChartPanelInline (or another tab)
+  // immediately sync into bars1dMap without waiting or re-fetching.
+  useEffect(() => {
+    return ohlcStore.subscribe((tk, ival, bars) => {
+      if (ival !== "1d" || !Array.isArray(bars) || bars.length < 10) return;
+      setBars1dMap((prev) => (prev[tk] === bars ? prev : { ...prev, [tk]: bars }));
+    });
+  }, []);
+
   // Hydrate daily (1d) OHLC bars via shared ohlcStore so Intraday Movers Factor Score
   // matches the under-the-chart Dossier Factor Score 1-for-1 (real Kaufman KER + 10/20/50 EMAs).
   useEffect(() => {
-    const tickers = [];
-    const seen = new Set();
-    if (chartTicker && !seen.has(chartTicker)) {
-      seen.add(chartTicker);
-      tickers.push(chartTicker);
-    }
-    if (pivot30ScanKey) {
-      for (const tk of pivot30ScanKey.split(",")) {
-        if (tk && !seen.has(tk)) {
-          seen.add(tk);
-          tickers.push(tk);
-        }
-      }
-    }
+    if (!dailyOhlcKey) return undefined;
+    const tickers = dailyOhlcKey.split(",").filter(Boolean);
     if (!tickers.length) return undefined;
     let alive = true;
     const cachedHit = {};
@@ -1323,7 +1360,7 @@ export default function ZangerBriefSection({
       ohlcStore
         .fetchBatch(missing, "1d", {
           chunkSize: 24,
-          concurrency: 2,
+          concurrency: 3,
           signal: ac.signal,
           onChunk: (batch) => {
             if (!alive || ac.signal.aborted || !batch) return;
@@ -1339,14 +1376,14 @@ export default function ZangerBriefSection({
         .catch(() => {
           // ignore aborted or transient network errors
         });
-    }, 240);
+    }, 150);
 
     return () => {
       alive = false;
       clearTimeout(timerId);
       ac.abort();
     };
-  }, [pivot30ScanKey, chartTicker]);
+  }, [dailyOhlcKey]);
 
   const pivot30ByTicker = useMemo(() => {
     const map = new Map();

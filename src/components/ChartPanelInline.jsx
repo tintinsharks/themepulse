@@ -671,31 +671,36 @@ export function ChartPanelInline({
     const L = tickerLayer?.[ticker] || null;
     const mcapB = stockInfo.market_cap_raw ? stockInfo.market_cap_raw / 1e9 : null;
     const advM = stockInfo.avg_dollar_vol_raw ? stockInfo.avg_dollar_vol_raw / 1e6 : null;
-    const liveChg = liveQuote?.change ?? stockInfo.chg_live ?? stockInfo.change_pct ?? null;
+    const sc = setupEval?.scored || null;
+    const liveChg = sc?.chg ?? liveQuote?.change ?? stockInfo.chg_live ?? stockInfo.change_pct ?? null;
+    const qHigh = liveQuote?.high ?? liveQuote?.dayHigh ?? null;
+    const qLow = liveQuote?.low ?? liveQuote?.dayLow ?? null;
     const liveCr =
-      liveQuote?.dayHigh > liveQuote?.dayLow && livePx != null
-        ? Math.round(((livePx - liveQuote.dayLow) / (liveQuote.dayHigh - liveQuote.dayLow)) * 100)
-        : (stockInfo.closing_range ?? stockInfo.cr_pct ?? null);
-    const effZvr = zvr ?? (stockInfo.rel_volume > 0 ? stockInfo.rel_volume : null);
+      sc?.cr != null
+        ? sc.cr
+        : qHigh > qLow && livePx != null
+          ? Math.round(((livePx - qLow) / (qHigh - qLow)) * 100)
+          : (stockInfo.closing_range ?? stockInfo.cr_pct ?? null);
+    const effZvr = sc?.zvr ?? zvr ?? (stockInfo.rel_volume > 0 ? stockInfo.rel_volume : null);
     const singleRanked = rankLiquidLeaders(
       [
         {
           t: ticker,
           stock: stockInfo,
-          px: livePx,
+          px: sc?.price ?? livePx,
           chg: liveChg,
           zvr: effZvr,
           cr: liveCr,
-          adr: stockInfo.adr20 ?? stockInfo.adr_pct ?? null,
-          rs: stockInfo.rs_rank ?? null,
+          adr: sc?.adr ?? stockInfo.adr20 ?? stockInfo.adr_pct ?? null,
+          rs: sc?.rs ?? stockInfo.rs_rank ?? null,
           r3m: stockInfo.return_3m ?? null,
-          off52: stockInfo.off_52w_high ?? stockInfo.pct_from_high ?? null,
-          isFresh: Boolean(setupEval?.scored?.isFresh),
-          ppCount: stockInfo.pp_count_30d ?? null,
+          off52: sc?.off52 ?? stockInfo.off_52w_high ?? stockInfo.pct_from_high ?? null,
+          isFresh: Boolean(sc?.isFresh),
+          ppCount: sc?.ppCount ?? stockInfo.pp_count_30d ?? null,
           mcapB,
           advM,
           layerObj: L,
-          layerRs: L?.now ?? null,
+          layerRs: sc?.layerRank ?? L?.now ?? null,
           layerSt: L?.st ?? null,
           roc2: L?.roc2 ?? null,
         },
