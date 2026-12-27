@@ -722,13 +722,6 @@ export default function ZangerBriefSection({
       return next;
     });
   };
-  const [moverSort, setMoverSort] = useState({ k: "factorScore", d: -1, chain: [] });
-  const [blendCols, setBlendCols] = useState([]);
-  const [pinnedOrder, setPinnedOrder] = useState(null);
-  const sortFilterSig = `${moverSort.k}|${moverSort.d}|${(moverSort.chain || []).map((c) => `${c.k}:${c.d}`).join(",")}|${blendCols.join(",")}|${catTab}|${baseFilter}|${boFilter || ""}|${instOnly ? 1 : 0}|${noHealth ? 1 : 0}|${themeFilter || ""}|${layerFilter || ""}|${onlyNear52w ? 1 : 0}|${onlyFresh ? 1 : 0}|${onlyEmaStack ? 1 : 0}|${onlyEarly ? 1 : 0}|${onlyPullback ? 1 : 0}|${only2dt ? 1 : 0}|${only8w ? 1 : 0}|${onlyLockIn ? 1 : 0}|${onlyOrh ? 1 : 0}|${only30m ? 1 : 0}|${onlyConfluence ? 1 : 0}|${minZvr}|${minRs}|${minAdr ?? ""}|${minDollarVol}`;
-  useEffect(() => {
-    setPinnedOrder(null);
-  }, [sortFilterSig]);
   const DEFAULT_BLEND_COLS = ["zvr", "cr", "rs", "factorScore"];
   const BLEND_COL_LABELS = {
     zvr: "ZVR",
@@ -746,6 +739,29 @@ export default function ZangerBriefSection({
     eps: "EPS",
     off52: "52wH",
   };
+  const [moverSort, setMoverSort] = useState({ k: "factorScore", d: -1, chain: [] });
+  const [blendCols, setBlendCols] = useState(() => {
+    try {
+      const saved = localStorage.getItem("tp-movers-blend-cols-v1");
+      if (saved != null) {
+        const arr = JSON.parse(saved);
+        if (Array.isArray(arr)) {
+          return arr.filter((k) => typeof k === "string" && Object.prototype.hasOwnProperty.call(BLEND_COL_LABELS, k));
+        }
+      }
+    } catch { /* ignore */ }
+    return DEFAULT_BLEND_COLS;
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem("tp-movers-blend-cols-v1", JSON.stringify(blendCols));
+    } catch { /* ignore */ }
+  }, [blendCols]);
+  const [pinnedOrder, setPinnedOrder] = useState(null);
+  const sortFilterSig = `${moverSort.k}|${moverSort.d}|${(moverSort.chain || []).map((c) => `${c.k}:${c.d}`).join(",")}|${blendCols.join(",")}|${catTab}|${baseFilter}|${boFilter || ""}|${instOnly ? 1 : 0}|${noHealth ? 1 : 0}|${themeFilter || ""}|${layerFilter || ""}|${onlyNear52w ? 1 : 0}|${onlyFresh ? 1 : 0}|${onlyEmaStack ? 1 : 0}|${onlyEarly ? 1 : 0}|${onlyPullback ? 1 : 0}|${only2dt ? 1 : 0}|${only8w ? 1 : 0}|${onlyLockIn ? 1 : 0}|${onlyOrh ? 1 : 0}|${only30m ? 1 : 0}|${onlyConfluence ? 1 : 0}|${minZvr}|${minRs}|${minAdr ?? ""}|${minDollarVol}`;
+  useEffect(() => {
+    setPinnedOrder(null);
+  }, [sortFilterSig]);
   const toggleBlendMode = () => {
     setBlendCols((prev) => (prev.length > 0 ? [] : DEFAULT_BLEND_COLS));
   };
@@ -1312,8 +1328,8 @@ export default function ZangerBriefSection({
       out.push(tk);
     };
     if (chartTicker) push(chartTicker);
-    // 1. Prioritize top 72 by preliminary Factor Score so 100% of rows #1-#60 on screen
-    //    always hydrate real daily OHLC bars (zero proxy-vs-chart drift when clicking rows).
+    // 1. Prioritize top 72 by preliminary Blend (ZVR + CR + RS + Score) so 100% of rows #1-#60
+    //    on the default Blend view hydrate real daily OHLC bars immediately.
     const prelimRanked = rankLiquidLeaders(
       pool.map((r) => {
         const s = stockMap?.[r.ticker] || {};
@@ -1339,12 +1355,20 @@ export default function ZangerBriefSection({
         };
       })
     );
-    for (const r of prelimRanked.rows.slice(0, 72)) push(r.t);
-    // 2. Also hydrate top ZVR movers and top RS leaders for Blend / ZVR / RS sorting
+    const prelimScoreByTk = new Map(prelimRanked.rows.map((rr) => [rr.t, rr.factorScore?.finalScore ?? 0]));
+    const prelimBlendMap = computeRankBlendScores(
+      pool,
+      ["zvr", "cr", "rs", "factorScore"],
+      (r, k) => (k === "factorScore" ? (prelimScoreByTk.get(r.ticker) ?? 0) : r[k])
+    );
+    const byPrelimBlend = pool
+      .slice()
+      .sort((a, b) => (prelimBlendMap.get(b) ?? -1) - (prelimBlendMap.get(a) ?? -1));
+    for (const r of byPrelimBlend.slice(0, 72)) push(r.ticker);
+    // 2. Also hydrate top pure Score, ZVR, and RS rows
+    for (const r of prelimRanked.rows.slice(0, 48)) push(r.t);
     const byZvr = pool.slice().sort((a, b) => (b.zvr ?? 0) - (a.zvr ?? 0) || (b.rs ?? 0) - (a.rs ?? 0));
-    for (const r of byZvr.slice(0, 48)) push(r.ticker);
-    const byRs = pool.slice().sort((a, b) => (b.rs ?? 0) - (a.rs ?? 0) || (b.zvr ?? 0) - (a.zvr ?? 0));
-    for (const r of byRs.slice(0, 48)) push(r.ticker);
+    for (const r of byZvr.slice(0, 36)) push(r.ticker);
     return out.join(",");
   }, [liveComputed, snap, baseFilter, catTab, instOnly, tmlInstSet, stockMap, noHealth, tickerLayer, themeFilter, layerFilter, chartTicker]);
 
