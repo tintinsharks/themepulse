@@ -452,7 +452,7 @@ export default function ZangerBriefSection({
     });
   };
   const [fullMetrics, setFullMetrics] = useState(() => {
-    try { return localStorage.getItem("tp-movers-full-metrics") === "1"; } catch { return false; }
+    try { return localStorage.getItem("tp-movers-full-metrics-v2") === "1"; } catch { return false; }
   });
   const [rankModal, setRankModal] = useState(null);
   const openThemeRankModal = (m, tl, tab = "peers") => {
@@ -469,7 +469,7 @@ export default function ZangerBriefSection({
   const toggleFullMetrics = () => {
     setFullMetrics((v) => {
       const next = !v;
-      try { localStorage.setItem("tp-movers-full-metrics", next ? "1" : "0"); } catch { /* ignore */ }
+      try { localStorage.setItem("tp-movers-full-metrics-v2", next ? "1" : "0"); } catch { /* ignore */ }
       return next;
     });
   };
