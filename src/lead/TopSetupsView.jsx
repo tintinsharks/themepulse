@@ -1,0 +1,744 @@
+// ThemePulse Unified "🏆 Top Setups" Cross-Scanner View:
+// Calm, IronmanSec-inspired high-signal table fusing Leaders, Entry Setups,
+// and Momentum scanners with AGENTS.md $10B+ Institutional DNA gating.
+
+import { useMemo, useState } from "react";
+import {
+  CopyTickersBtn,
+  FlagButton,
+  LayerLink,
+  MONO,
+  td,
+  th,
+} from "./core.jsx";
+import { EmaStackPill, FactorScoreBar } from "./LeaderDossierCard.jsx";
+
+const TRIGGER_TONES = {
+  green: "#4ade80",
+  amber: "#fbbf24",
+  cyan: "#38bdf8",
+  red: "#f87171",
+  muted: "#94a3b8",
+};
+
+function fmtPx(v) {
+  return v != null && Number.isFinite(v) ? `$${v.toFixed(2)}` : "—";
+}
+
+function fmtChg(v) {
+  if (v == null || !Number.isFinite(v)) return "—";
+  return `${v > 0 ? "+" : ""}${v.toFixed(1)}%`;
+}
+
+function effColor(score, A) {
+  if (score == null || !Number.isFinite(score)) return A.textMuted;
+  if (score >= 65) return A.green || "#4ade80";
+  if (score >= 45) return A.cyan || "#38bdf8";
+  return A.textMuted || "#94a3b8";
+}
+
+function TogglePill({ active, onClick, label, title, accent, A }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      title={title}
+      style={{
+        background: active ? `${accent}1e` : "transparent",
+        border: `1px solid ${active ? accent : A.border}`,
+        color: active ? accent : A.textDim,
+        borderRadius: 6,
+        padding: "3px 8px",
+        fontSize: 10.5,
+        fontFamily: MONO,
+        fontWeight: active ? 700 : 600,
+        cursor: "pointer",
+        whiteSpace: "nowrap",
+        lineHeight: "15px",
+      }}
+    >
+      {label}
+    </button>
+  );
+}
+
+function WatchStar({ t, active, onToggle, A }) {
+  if (!onToggle) return null;
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation();
+        onToggle(t);
+      }}
+      title={active ? `Remove ${t} from Watchlist` : `Add ${t} to Watchlist`}
+      aria-label={active ? `Remove ${t} from Watchlist` : `Add ${t} to Watchlist`}
+      style={{
+        background: "none",
+        border: "none",
+        padding: 0,
+        margin: 0,
+        cursor: "pointer",
+        fontSize: 12,
+        lineHeight: 1,
+        color: active ? "#fbbf24" : A.textMuted,
+        opacity: active ? 1 : 0.42,
+      }}
+    >
+      {active ? "★" : "☆"}
+    </button>
+  );
+}
+
+export function TopSetupsView({
+  A = {},
+  data = null,
+  loading = false,
+  hydratedCount = 0,
+  totalCount = 0,
+  chartTicker = null,
+  onRowClick,
+  onLayer,
+  wlSet = null,
+  onToggleWatch,
+}) {
+  const [scope, setScope] = useState("dna"); // "dna" | "all"
+  const [themeFilter, setThemeFilter] = useState("");
+  const [movingOnly, setMovingOnly] = useState(false);
+  const [sortBy, setSortBy] = useState("confluence"); // "confluence" | "live"
+  const [volOkOnly, setVolOkOnly] = useState(false);
+  const [leadingEmaOnly, setLeadingEmaOnly] = useState(false);
+  const [showAll, setShowAll] = useState(false);
+
+  const allRows = useMemo(() => (Array.isArray(data?.allRows) ? data.allRows : []), [data]);
+  const dnaRows = useMemo(() => (Array.isArray(data?.dnaRows) ? data.dnaRows : []), [data]);
+  const counts = data?.counts || {
+    total: allRows.length,
+    dna: dnaRows.length,
+    volConfirmed: 0,
+    leadingEma: 0,
+    movingToday: 0,
+    dnaMovingToday: 0,
+  };
+
+  const baseRows = scope === "dna" ? dnaRows : allRows;
+
+  const movingCount = useMemo(
+    () => baseRows.reduce((acc, r) => acc + (r.isLiveMover ? 1 : 0), 0),
+    [baseRows],
+  );
+
+  // Theme dropdown options derived from current scope (fallback to data.themes)
+  const themeOptions = useMemo(() => {
+    const seen = new Set();
+    const out = [];
+    const src = baseRows.length > 0 ? baseRows : allRows;
+    for (const r of src) {
+      if (r.theme && !seen.has(r.theme)) {
+        seen.add(r.theme);
+        out.push(r.theme);
+      }
+    }
+    if (out.length === 0 && Array.isArray(data?.themes)) {
+      for (const item of data.themes) {
+        const name = typeof item === "string" ? item : item?.theme;
+        if (name && !seen.has(name)) {
+          seen.add(name);
+          out.push(name);
+        }
+      }
+    }
+    return out;
+  }, [baseRows, allRows, data]);
+
+  const activeTheme = themeFilter && themeOptions.includes(themeFilter) ? themeFilter : "";
+
+  const filteredRows = useMemo(() => {
+    const rows = baseRows.filter((r) => {
+      if (activeTheme && r.theme !== activeTheme) return false;
+      if (movingOnly && !r.isLiveMover) return false;
+      if (volOkOnly && !r.volConfirmed) return false;
+      if (leadingEmaOnly && r.emaStack?.tier !== "Leading") return false;
+      return true;
+    });
+    if (sortBy === "live") {
+      return [...rows].sort(
+        (a, b) =>
+          (b.moverScore ?? 0) - (a.moverScore ?? 0) ||
+          Number(Boolean(b.isBreakout)) - Number(Boolean(a.isBreakout)) ||
+          (b.zvr ?? -1) - (a.zvr ?? -1) ||
+          (b.chg ?? -999) - (a.chg ?? -999) ||
+          a.t.localeCompare(b.t),
+      );
+    }
+    return rows;
+  }, [baseRows, activeTheme, movingOnly, volOkOnly, leadingEmaOnly, sortBy]);
+
+  const visibleRows = useMemo(
+    () => (showAll ? filteredRows : filteredRows.slice(0, 15)),
+    [filteredRows, showAll],
+  );
+
+  const visibleTickers = useMemo(() => visibleRows.map((r) => r.t), [visibleRows]);
+
+  const border = A.border || "rgba(148,163,184,0.2)";
+  const bgCard = A.bgCard || "#0f172a";
+  const bgHover = A.bgHover || "rgba(148,163,184,0.08)";
+  const text = A.text || "#f8fafc";
+  const textDim = A.textDim || "#cbd5e1";
+  const textMuted = A.textMuted || "#94a3b8";
+  const green = A.green || "#4ade80";
+  const red = A.red || "#f87171";
+  const cyan = A.cyan || "#38bdf8";
+  const orange = A.orange || "#fb923c";
+
+  const cellStyle = (align = "left", extra = {}) => ({
+    ...td(A, align),
+    padding: "7px 8px",
+    fontSize: 11.5,
+    verticalAlign: "middle",
+    borderBottom: `1px solid ${border}`,
+    ...extra,
+  });
+
+  const headStyle = (align = "left", extra = {}) => ({
+    ...th(A, align),
+    padding: "7px 8px",
+    fontSize: 10,
+    letterSpacing: 0.45,
+    whiteSpace: "nowrap",
+    ...extra,
+  });
+
+  const hasActiveFilters = Boolean(activeTheme || movingOnly || volOkOnly || leadingEmaOnly);
+
+  return (
+    <div>
+      {/* Single Slim Top Toolbar */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: "6px 10px",
+          padding: "7px 10px",
+          marginBottom: 8,
+          borderRadius: 8,
+          background: bgHover,
+          border: `1px solid ${border}`,
+        }}
+      >
+        {/* Left: Segmented Scope Switch + Theme Dropdown + Compact Toggle Pills */}
+        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 6 }}>
+          {/* Segmented Scope Switch */}
+          <div
+            role="tablist"
+            aria-label="Top Setups Scope"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              background: bgCard,
+              border: `1px solid ${border}`,
+              borderRadius: 7,
+              padding: 2,
+              gap: 2,
+            }}
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={scope === "dna"}
+              onClick={() => setScope("dna")}
+              title="Strict AGENTS.md Institutional DNA: $10B+ MCap · ADR ≥ 3.5% · A+ Strike Sector · No ER ≤ 10d · No 2-Strike Ban · No ROC² Rollover · Non-Lagging EMA"
+              style={{
+                background: scope === "dna" ? `${green}1f` : "transparent",
+                border: `1px solid ${scope === "dna" ? `${green}66` : "transparent"}`,
+                color: scope === "dna" ? green : textDim,
+                borderRadius: 5,
+                padding: "3px 9px",
+                fontSize: 11,
+                fontFamily: MONO,
+                fontWeight: scope === "dna" ? 800 : 600,
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+              }}
+            >
+              🎯 $10B+ Edge ({counts.dna})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={scope === "all"}
+              onClick={() => setScope("all")}
+              title="All operating equities appearing in 2+ scanners (or APEX Confluence / A+ My 2026 DNA)"
+              style={{
+                background: scope === "all" ? `${cyan}1f` : "transparent",
+                border: `1px solid ${scope === "all" ? `${cyan}66` : "transparent"}`,
+                color: scope === "all" ? cyan : textDim,
+                borderRadius: 5,
+                padding: "3px 9px",
+                fontSize: 11,
+                fontFamily: MONO,
+                fontWeight: scope === "all" ? 800 : 600,
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+              }}
+            >
+              All Multi-Scan ({counts.total})
+            </button>
+          </div>
+
+          {/* Theme Dropdown */}
+          <select
+            aria-label="Filter by theme"
+            value={activeTheme}
+            onChange={(e) => setThemeFilter(e.target.value)}
+            style={{
+              background: bgCard,
+              color: activeTheme ? text : textDim,
+              border: `1px solid ${activeTheme ? cyan : border}`,
+              borderRadius: 6,
+              padding: "3.5px 8px",
+              fontSize: 11,
+              fontFamily: MONO,
+              cursor: "pointer",
+              maxWidth: 190,
+            }}
+          >
+            <option value="">All Themes</option>
+            {themeOptions.map((thName) => (
+              <option key={thName} value={thName}>
+                {thName}
+              </option>
+            ))}
+          </select>
+
+          {/* Live Movers Toggle + Compact Sort Switch */}
+          <TogglePill
+            active={movingOnly}
+            onClick={() => {
+              setMovingOnly((prev) => {
+                const next = !prev;
+                setSortBy(next ? "live" : "confluence");
+                return next;
+              });
+            }}
+            label={`🔥 Moving Today (${movingCount})`}
+            title="Live intraday movers: Zanger / Stockbee 4% / Stockbee $ / Qullamaggie breakouts or ZVR ≥ 1.3× green surges (RS ≥ 80)"
+            accent={orange}
+            A={A}
+          />
+          <div
+            role="group"
+            aria-label="Sort Top Setups"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              background: bgCard,
+              border: `1px solid ${border}`,
+              borderRadius: 6,
+              padding: 1.5,
+              gap: 1.5,
+            }}
+          >
+            <button
+              type="button"
+              aria-pressed={sortBy === "confluence"}
+              onClick={() => setSortBy("confluence")}
+              title="Sort by multi-scanner Confluence & 4-factor Rank Score"
+              style={{
+                background: sortBy === "confluence" ? `${cyan}1e` : "transparent",
+                border: `1px solid ${sortBy === "confluence" ? `${cyan}55` : "transparent"}`,
+                color: sortBy === "confluence" ? cyan : textDim,
+                borderRadius: 4.5,
+                padding: "2px 7px",
+                fontSize: 10.5,
+                fontFamily: MONO,
+                fontWeight: sortBy === "confluence" ? 700 : 600,
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+                lineHeight: "14px",
+              }}
+            >
+              Confluence
+            </button>
+            <button
+              type="button"
+              aria-pressed={sortBy === "live"}
+              onClick={() => setSortBy("live")}
+              title="Sort by Live Action moverScore (breakouts, ZVR surge, Chg%, factor score & DNA)"
+              style={{
+                background: sortBy === "live" ? `${orange}22` : "transparent",
+                border: `1px solid ${sortBy === "live" ? `${orange}66` : "transparent"}`,
+                color: sortBy === "live" ? orange : textDim,
+                borderRadius: 4.5,
+                padding: "2px 7px",
+                fontSize: 10.5,
+                fontFamily: MONO,
+                fontWeight: sortBy === "live" ? 700 : 600,
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+                lineHeight: "14px",
+              }}
+            >
+              🔥 Live Action
+            </button>
+          </div>
+
+          {/* Compact Toggle Pills */}
+          <TogglePill
+            active={volOkOnly}
+            onClick={() => setVolOkOnly((v) => !v)}
+            label={volOkOnly ? "✓ Vol OK" : "Vol OK"}
+            title="Volume confirmed only: ZVR ≥ 1.3× and Closing Range ≥ 75%"
+            accent={green}
+            A={A}
+          />
+          <TogglePill
+            active={leadingEmaOnly}
+            onClick={() => setLeadingEmaOnly((v) => !v)}
+            label={leadingEmaOnly ? "✓ Leading EMA" : "Leading EMA"}
+            title="Show only Leading EMA stacks (EMA 10 > 20 > 50)"
+            accent="#a78bfa"
+            A={A}
+          />
+          <TogglePill
+            active={showAll}
+            onClick={() => setShowAll((v) => !v)}
+            label={showAll ? `All (${filteredRows.length})` : `Top 15 / ${filteredRows.length}`}
+            title={showAll ? "Showing all matching rows — click for Top 15" : "Showing Top 15 — click to expand all"}
+            accent={cyan}
+            A={A}
+          />
+        </div>
+
+        {/* Right: Subtle Hydration Status + Copy Tickers */}
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          {loading && (
+            <span
+              title="Streaming daily OHLC bars for exact Kaufman Efficiency and 24-state EMA stack"
+              style={{
+                fontSize: 10,
+                fontFamily: MONO,
+                color: textMuted,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {totalCount > 0 ? `OHLC ${hydratedCount}/${totalCount}` : "Hydrating OHLC…"}
+            </span>
+          )}
+          <CopyTickersBtn
+            tickers={visibleTickers}
+            A={A}
+            label="Copy TV"
+            title={`Copy ${visibleTickers.length} visible tickers for TradingView`}
+          />
+        </div>
+      </div>
+
+      {/* Clean 9-Column Table */}
+      {visibleRows.length === 0 ? (
+        <div
+          style={{
+            padding: "28px 16px",
+            textAlign: "center",
+            color: textMuted,
+            fontSize: 12,
+            borderRadius: 8,
+            border: `1px dashed ${border}`,
+          }}
+        >
+          {hasActiveFilters
+            ? "No setups match the active filters."
+            : scope === "dna" && counts.total > 0
+              ? `No names currently pass all $10B+ Edge guardrails (${counts.total} in All Multi-Scan).`
+              : "No multi-scan setups detected in the current universe."}
+        </div>
+      ) : (
+        <div style={{ overflowX: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse" }}>
+            <thead>
+              <tr>
+                <th style={headStyle("right", { width: 34 })}>#</th>
+                <th style={headStyle("left", { minWidth: 138 })}>Ticker</th>
+                <th style={headStyle("center", { width: 78 })} title="Total scan hits · Modes hit out of 3 (Leaders, Entry Setups, Momentum)">
+                  Scans
+                </th>
+                <th style={headStyle("left", { minWidth: 138 })} title="4-Factor Quant + Theme Composite Score (Momo+RS, Efficiency, Liquidity, Theme)">
+                  Score
+                </th>
+                <th style={headStyle("left", { minWidth: 148 })} title="Ordered 10 / 20 / 50 EMA alignment and tier">
+                  EMA
+                </th>
+                <th style={headStyle("right", { width: 48 })} title="Kaufman Trend Efficiency smoothness (0–100)">
+                  Eff
+                </th>
+                <th style={headStyle("right", { minWidth: 108 })}>Px · Chg%</th>
+                <th style={headStyle("right", { minWidth: 96 })} title="Zanger Volume Ratio · Closing Range % (green when ZVR ≥ 1.3× & CR ≥ 75%)">
+                  ZVR · CR%
+                </th>
+                <th style={headStyle("left", { minWidth: 170 })}>Trigger · Theme</th>
+              </tr>
+            </thead>
+            <tbody>
+              {visibleRows.map((r, idx) => {
+                const isSelected = chartTicker === r.t;
+                const isWatched = Boolean(wlSet?.has?.(r.t));
+                const chgColor =
+                  r.chg == null || !Number.isFinite(r.chg)
+                    ? textMuted
+                    : r.chg >= 0
+                      ? green
+                      : red;
+                const effScore = r.efficiency?.score ?? null;
+                const trig = r.primaryTrigger;
+                const trigColor = trig ? (TRIGGER_TONES[trig.tone] || textMuted) : null;
+
+                const scanTip = [
+                  `${r.scanCount} scan${r.scanCount === 1 ? "" : "s"} across ${r.modesHit}/3 modes`,
+                  r.scans?.length ? r.scans.join(" · ") : "",
+                  !r.dnaPass && r.dnaBlockers?.length
+                    ? `DNA blockers: ${r.dnaBlockers.join(", ")}`
+                    : "",
+                ]
+                  .filter(Boolean)
+                  .join("\n");
+
+                const scanTone =
+                  r.modesHit === 3 ? green : r.modesHit === 2 ? cyan : textDim;
+
+                return (
+                  <tr
+                    key={r.t}
+                    data-nav={r.t}
+                    className={isSelected ? "tp-click-row tp-row-active" : "tp-click-row"}
+                    onClick={() => onRowClick?.(r.t)}
+                    style={{
+                      cursor: onRowClick ? "pointer" : "default",
+                      background: isSelected ? bgHover : "transparent",
+                      boxShadow: isSelected ? `inset 2px 0 0 ${green}` : "none",
+                      opacity: scope === "all" && !r.dnaPass ? 0.78 : 1,
+                    }}
+                  >
+                    {/* 1. Rank */}
+                    <td
+                      style={cellStyle("right", {
+                        fontFamily: MONO,
+                        fontSize: 11,
+                        fontWeight: 700,
+                        color: textMuted,
+                      })}
+                      title={`${sortBy === "live" ? `Mover Score ${r.moverScore ?? 0} · ` : ""}Rank Score ${r.rankScore}${!r.dnaPass && r.dnaBlockers?.length ? ` · DNA blockers: ${r.dnaBlockers.join(", ")}` : ""}`}
+                    >
+                      {idx + 1}
+                    </td>
+
+                    {/* 2. Ticker + Subtle Breakout Dot + Muted Company + Watch Star */}
+                    <td style={cellStyle("left")}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                        <FlagButton t={r.t} A={A} />
+                        <span
+                          style={{
+                            fontFamily: MONO,
+                            fontSize: 12.5,
+                            fontWeight: 800,
+                            color: text,
+                            letterSpacing: "-0.01em",
+                          }}
+                        >
+                          {r.t}
+                        </span>
+                        {r.isBreakout && (
+                          <span
+                            title={`Live breakout: ${r.breakoutTypes?.length ? r.breakoutTypes.join(" + ") : "Breakout"}`}
+                            aria-label="Live breakout"
+                            style={{
+                              fontSize: 10,
+                              lineHeight: 1,
+                              flexShrink: 0,
+                            }}
+                          >
+                            🔥
+                          </span>
+                        )}
+                        <WatchStar
+                          t={r.t}
+                          active={isWatched}
+                          onToggle={onToggleWatch}
+                          A={A}
+                        />
+                      </div>
+                      {r.company && (
+                        <div
+                          title={r.company}
+                          style={{
+                            fontSize: 10,
+                            color: textMuted,
+                            maxWidth: 148,
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            whiteSpace: "nowrap",
+                            marginTop: 1,
+                            lineHeight: 1.25,
+                          }}
+                        >
+                          {r.company}
+                        </div>
+                      )}
+                    </td>
+
+                    {/* 3. Scans (7 · 3/3 pill with full hover list) */}
+                    <td style={cellStyle("center")}>
+                      <span
+                        title={scanTip}
+                        style={{
+                          display: "inline-block",
+                          fontFamily: MONO,
+                          fontSize: 10.5,
+                          fontWeight: 800,
+                          color: scanTone,
+                          background: `${scanTone}18`,
+                          border: `1px solid ${scanTone}44`,
+                          borderRadius: 5,
+                          padding: "1.5px 6px",
+                          whiteSpace: "nowrap",
+                          lineHeight: "14px",
+                        }}
+                      >
+                        {r.scanCount} · {r.modesHit}/3
+                      </span>
+                    </td>
+
+                    {/* 4. Score */}
+                    <td style={cellStyle("left")}>
+                      <FactorScoreBar factorScore={r.factorScore} A={A} compact />
+                    </td>
+
+                    {/* 5. EMA */}
+                    <td style={cellStyle("left")}>
+                      <EmaStackPill emaStack={r.emaStack} A={A} />
+                    </td>
+
+                    {/* 6. Efficiency */}
+                    <td
+                      style={cellStyle("right", {
+                        fontFamily: MONO,
+                        fontSize: 11.5,
+                        fontWeight: 700,
+                        color: effColor(effScore, A),
+                      })}
+                      title={
+                        r.efficiency
+                          ? `Trend Efficiency ${r.efficiency.score}/100 (${r.efficiency.tier} · ${r.efficiency.source})`
+                          : undefined
+                      }
+                    >
+                      {effScore != null ? effScore : "—"}
+                    </td>
+
+                    {/* 7. Px · Chg% */}
+                    <td
+                      style={cellStyle("right", {
+                        fontFamily: MONO,
+                        whiteSpace: "nowrap",
+                      })}
+                    >
+                      <span style={{ color: text, fontWeight: 600 }}>{fmtPx(r.px)}</span>
+                      <span style={{ color: textMuted, margin: "0 4px" }}>·</span>
+                      <span
+                        style={{
+                          color: chgColor,
+                          fontWeight: 700,
+                          display: "inline-block",
+                          minWidth: 46,
+                          textAlign: "right",
+                        }}
+                      >
+                        {fmtChg(r.chg)}
+                      </span>
+                    </td>
+
+                    {/* 8. ZVR · CR% */}
+                    <td
+                      style={cellStyle("right", {
+                        fontFamily: MONO,
+                        whiteSpace: "nowrap",
+                        color: r.volConfirmed ? green : textDim,
+                        fontWeight: r.volConfirmed ? 700 : 500,
+                      })}
+                      title={
+                        r.volConfirmed
+                          ? "Volume confirmed (ZVR ≥ 1.3× & CR ≥ 75%)"
+                          : "ZVR · Closing Range %"
+                      }
+                    >
+                      {r.zvr != null ? `${r.zvr.toFixed(1)}×` : "—"}
+                      <span style={{ color: textMuted, margin: "0 4px", fontWeight: 400 }}>·</span>
+                      {r.cr != null ? `${Math.round(r.cr)}%` : "—"}
+                    </td>
+
+                    {/* 9. Trigger · Theme */}
+                    <td style={cellStyle("left")}>
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 6,
+                          flexWrap: "nowrap",
+                          minWidth: 0,
+                        }}
+                      >
+                        {trig ? (
+                          <span
+                            title={trig.tip}
+                            style={{
+                              display: "inline-block",
+                              fontFamily: MONO,
+                              fontSize: 9.5,
+                              fontWeight: 800,
+                              color: trigColor,
+                              background: `${trigColor}1c`,
+                              border: `1px solid ${trigColor}55`,
+                              borderRadius: 4,
+                              padding: "1px 5.5px",
+                              whiteSpace: "nowrap",
+                              lineHeight: "14px",
+                              flexShrink: 0,
+                            }}
+                          >
+                            {trig.label}
+                          </span>
+                        ) : (
+                          <span style={{ color: textMuted, fontFamily: MONO, fontSize: 10.5 }}>—</span>
+                        )}
+                        <span
+                          style={{
+                            fontSize: 11,
+                            color: textMuted,
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            whiteSpace: "nowrap",
+                            maxWidth: 150,
+                          }}
+                        >
+                          {r.layer ? (
+                            <LayerLink r={r} A={A} onLayer={onLayer} />
+                          ) : (
+                            r.theme || "—"
+                          )}
+                        </span>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default TopSetupsView;

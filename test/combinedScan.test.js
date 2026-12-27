@@ -1,12 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { buildMarkdown } from "../scripts/intraday-playbook.mjs";
+import { buildMarkdown, evaluateScanExecutionGate } from "../scripts/intraday-playbook.mjs";
 import {
   isCombinedMarketWindow,
   isUsMarketHalfDay,
   evaluateBrokerPositions,
 } from "../scripts/combined-scan.mjs";
+import { classifyPtWindow, evaluateSignal, summarize } from "../scripts/backtest-power-hour.mjs";
 
 test("isUsMarketHalfDay detects NYSE 1:00 PM ET early-close days and excludes full holidays/weekends", () => {
   // Thu 2026-12-24 Christmas Eve -> half-day
@@ -237,7 +238,9 @@ test("buildMarkdown with variant=combined renders broker-verified positions (ign
 
   assert.match(md, /# ThemePulse Combined Intraday Scan/);
   assert.match(md, /NYSE Half-Day Early Close/);
+  assert.match(md, /EXECUTION GATE: CAUTION PILOT ONLY/);
   assert.match(md, /Broker-Verified Positions & Cooldown Guardrail \(Z30-271367\)/);
+  assert.match(md, /\| Ticker \| Sh \| Avg Cost \| Live Px \| Day% \| CR% \| Unrl P&L \| Stop \(Dist\) \| Flags \|/);
   assert.match(md, /\*\*1 \/ 5\*\*/);
   assert.match(md, /Cash: \*\*\$274,592\*\*/);
   assert.match(md, /\*\*OKTA\*\*/);
@@ -247,4 +250,78 @@ test("buildMarkdown with variant=combined renders broker-verified positions (ign
   assert.match(md, /2-Strike 0-Win Cooldown.*`AXTI`/);
   assert.doesNotMatch(md, /STALE_WEB/);
   assert.doesNotMatch(md, /undefined/);
+});
+
+test("evaluateScanExecutionGate and evaluateBrokerPositions flag RED LIGHT squat tape and EOD squats even on green days", () => {
+  const gate = evaluateScanExecutionGate(
+    {
+      market: { monitor: { decision: "CAUTION", score: 77 }, indices: [] },
+      leaderDamage: { damagedLeaders: [] },
+      delta: { holdRate: { holding: 6, totalToday: 108, pct: 6 } },
+    },
+    { halfDay: true }
+  );
+  assert.equal(gate.posture, "RED_LIGHT");
+  assert.equal(gate.isRedLight, true);
+  assert.match(gate.banner, /EXECUTION GATE: RED LIGHT/);
+  assert.match(gate.banner, /NO thin-vol/);
+  assert.match(gate.banner, /Tier-1 Best Setups with `ZVR ≥ 1\.3×` & `CR ≥ 75%`/);
+  assert.match(gate.banner, /Hold Rate 6% < 45%/);
+  assert.match(gate.banner, /9:30 AM PT \/ 12:30 PM ET \(Half-Day\)/);
+  assert.match(gate.banner, /9:45 AM PT/);
+
+  // Half-day 12:45 ET (9:45 PT) -> inside final 30m EOD window; SN is +0.5% green on day but CR 21% (<25%)
+  const eodNow = new Date("2026-12-24T12:45:00-05:00");
+  const ledger = {
+    synced: true,
+    asOf: "2026-12-24",
+    account: "Z30-271367",
+    maxConcurrentPositions: 5,
+    positions: [{ ticker: "SN", shares: 97, avgCost: 249.21, stop: 241.53, entryDate: "2026-12-24" }],
+  };
+  const liveQuotes = new Map([["SN", { price: 245.84, change: 0.5, dayHigh: 251.0, dayLow: 244.5 }]]);
+  const stEod = evaluateBrokerPositions(ledger, { liveQuotes, now: eodNow, isRedLight: true, halfDay: true });
+  assert.equal(stEod.rows[0].cr, 21);
+  assert.equal(stEod.rows[0].daysHeld, 0);
+  assert.match(stEod.rows[0].alerts.join(" "), /CUT EOD SQUAT \(CR 21% < 25%\)/);
+
+  // Earlier in session (10:30 ET) -> softer RED-LIGHT SQUAT warning instead of CUT EOD SQUAT
+  const midNow = new Date("2026-12-24T10:30:00-05:00");
+  const stMid = evaluateBrokerPositions(ledger, { liveQuotes, now: midNow, isRedLight: true, halfDay: true });
+  assert.match(stMid.rows[0].alerts.join(" "), /RED-LIGHT SQUAT \(CR 21% < 25%\)/);
+});
+
+test("backtest-power-hour classifies half-day vs regular windows and evaluates -5% stops & EOD squat cuts", () => {
+  // Regular day windows
+  assert.equal(classifyPtWindow(730, "2026-12-23"), "morning");
+  assert.equal(classifyPtWindow(1030, "2026-12-23"), "midday");
+  assert.equal(classifyPtWindow(1230, "2026-12-23"), "power");
+  // Half-day windows (Christmas Eve 2026-12-24)
+  assert.equal(classifyPtWindow(730, "2026-12-24"), "morning");
+  assert.equal(classifyPtWindow(900, "2026-12-24"), "midday");
+  assert.equal(classifyPtWindow(945, "2026-12-24"), "power");
+
+  // Morning entry that squats Day 0 (CR 10%, -1% drift) then hits -5% stop on Day +1
+  const ohlcMap = new Map([
+    [
+      "TEST",
+      [
+        { date: "2026-12-10", open: 98, high: 100, low: 97, close: 99 },
+        { date: "2026-12-11", open: 100, high: 105, low: 98, close: 98.7 }, // CR = 0.7/7 = 10%
+        { date: "2026-12-14", open: 98, high: 98.5, low: 93, close: 94 }, // hits -5% stop ($95)
+      ],
+    ],
+  ]);
+  const res = evaluateSignal(
+    { ticker: "TEST", date: "2026-12-11", window: "morning", px: 100, zvr: 1.5, cr: 80 },
+    ohlcMap
+  );
+  assert.equal(res.stoppedOut, true);
+  assert.equal(res.stoppedRet5d, -5.0);
+  assert.equal(res.didEodSquatCut, true);
+  assert.ok(Math.abs(res.eodSquatCutRet - -1.3) < 0.05);
+  const sum = summarize([res], "Test");
+  assert.equal(sum.nFwd, 1);
+  assert.equal(sum.stopHitPct, 100);
+  assert.ok(sum.squatCutPnlUsd > sum.simPnlUsd);
 });

@@ -18,6 +18,15 @@ import {
 } from "./playbookLeadersMath.js";
 
 const TML_ACCENT = "#fbbf24";
+const TML_EXPANDED_KEY = "tp-tml-brief-expanded";
+
+function readInitialCollapsed() {
+  try {
+    return localStorage.getItem(TML_EXPANDED_KEY) !== "1";
+  } catch {
+    return true;
+  }
+}
 
 function verdictMeta(verdict, A) {
   if (verdict === "BROAD LEADER STRENGTH") {
@@ -99,9 +108,18 @@ export default function TmlBriefCard({
   onOpenScannerTml,
 }) {
   const [bucket, setBucket] = useState("nonHealth"); // "nonHealth" | "health"
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(readInitialCollapsed);
   const fetchedProfiles = useRvolProfiles();
   const effProfiles = profiles || fetchedProfiles;
+
+  const setExpanded = (expanded) => {
+    setCollapsed(!expanded);
+    try {
+      localStorage.setItem(TML_EXPANDED_KEY, expanded ? "1" : "0");
+    } catch {
+      /* ignore storage errors */
+    }
+  };
 
   // Lightweight pre-pass of Institutional TML candidates ($10B+ MCap, $100M+ ADV, RS 90+) for live quotes
   const candidateTickers = useMemo(() => {
@@ -236,6 +254,138 @@ export default function TmlBriefCard({
     }
   };
 
+  if (collapsed) {
+    return (
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: "6px 12px",
+          padding: "6px 12px",
+          marginBottom: 8,
+          borderRadius: 8,
+          background: A.bgCard,
+          border: `1px solid ${br.total > 0 ? (vStyle.border || A.border) : A.border}`,
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "4px 8px",
+            minWidth: 0,
+            fontFamily: MONO,
+            fontSize: 10.5,
+            fontVariantNumeric: "tabular-nums",
+            color: A.textDim,
+          }}
+        >
+          <span
+            style={{
+              fontSize: 10.5,
+              fontWeight: 800,
+              letterSpacing: 0.4,
+              color: TML_ACCENT,
+              whiteSpace: "nowrap",
+            }}
+          >
+            👑 TML PULSE
+          </span>
+          <span
+            title="Broad Leader Strength: ≥65% green & ≥50% CR ≥65% · Mixed/Selective: 45–64% green · Leader Distribution: <45% green"
+            style={{
+              display: "inline-block",
+              padding: "1px 6px",
+              borderRadius: 4,
+              fontSize: 9.5,
+              fontWeight: 800,
+              letterSpacing: 0.3,
+              fontFamily: MONO,
+              color: br.total > 0 ? vStyle.color : A.textMuted,
+              background: br.total > 0 ? vStyle.bg : "transparent",
+              border: `1px solid ${br.total > 0 ? vStyle.border : A.border}`,
+              whiteSpace: "nowrap",
+            }}
+          >
+            {br.total > 0 ? br.verdict : "NO TMLs"}
+          </span>
+          <span style={{ whiteSpace: "nowrap" }}>
+            Green{" "}
+            <strong style={{ color: pctTone(br.pctGreen, A) }}>
+              {br.green}/{br.total} ({br.pctGreen}%)
+            </strong>
+          </span>
+          <span style={{ color: A.textMuted }} aria-hidden="true">·</span>
+          <span style={{ whiteSpace: "nowrap" }}>
+            CR ≥65%:{" "}
+            <strong style={{ color: br.pctCr65 >= 50 ? A.green : br.pctCr65 >= 35 ? TML_ACCENT : A.red }}>
+              {br.pctCr65}%
+            </strong>
+          </span>
+          <span style={{ color: A.textMuted }} aria-hidden="true">·</span>
+          <span style={{ whiteSpace: "nowrap" }}>
+            Med vsSPY:{" "}
+            <strong style={{ color: chgColor(br.medianVsSpy) }}>
+              {fmtSignedPct(br.medianVsSpy, 1)}
+            </strong>
+          </span>
+          <span style={{ color: A.textMuted }} aria-hidden="true">·</span>
+          <span style={{ whiteSpace: "nowrap" }}>
+            Non-Health:{" "}
+            <strong style={{ color: pctTone(nhBr.pctGreen, A) }}>
+              {nhBr.green}/{nhBr.total} ({nhBr.pctGreen}%)
+            </strong>
+          </span>
+        </div>
+
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
+          <button
+            type="button"
+            onClick={() => setExpanded(true)}
+            aria-expanded={false}
+            title="Expand True Market Leaders (TML) Live Pulse"
+            style={{
+              background: "transparent",
+              border: `1px solid ${A.border}`,
+              color: A.textDim,
+              borderRadius: 6,
+              padding: "2.5px 8px",
+              fontSize: 10,
+              fontWeight: 700,
+              fontFamily: MONO,
+              cursor: "pointer",
+              whiteSpace: "nowrap",
+            }}
+          >
+            Expand ▾
+          </button>
+          <button
+            type="button"
+            onClick={handleOpenScannerTml}
+            title="Open the full True Market Leaders (👑 TML) Scanner tab"
+            style={{
+              background: `${TML_ACCENT}18`,
+              border: `1px solid ${TML_ACCENT}66`,
+              color: TML_ACCENT,
+              borderRadius: 6,
+              padding: "2.5px 8px",
+              fontSize: 10,
+              fontWeight: 700,
+              fontFamily: MONO,
+              cursor: "pointer",
+              whiteSpace: "nowrap",
+            }}
+          >
+            Open TML →
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <Card
       A={A}
@@ -247,8 +397,8 @@ export default function TmlBriefCard({
         <span style={{ display: "inline-flex", alignItems: "center", gap: 7, flexWrap: "wrap" }}>
           <button
             type="button"
-            onClick={() => setCollapsed((v) => !v)}
-            aria-expanded={!collapsed}
+            onClick={() => setExpanded(false)}
+            aria-expanded={true}
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -263,7 +413,7 @@ export default function TmlBriefCard({
             }}
           >
             <span style={{ fontFamily: MONO, fontSize: 11, color: A.textMuted }}>
-              {collapsed ? "▸" : "▾"}
+              ▾
             </span>
             <span>👑 True Market Leaders (TML) Live Pulse</span>
           </button>
@@ -310,6 +460,26 @@ export default function TmlBriefCard({
           />
           <button
             type="button"
+            onClick={() => setExpanded(false)}
+            aria-expanded={true}
+            title="Collapse True Market Leaders (TML) Live Pulse to compact 1-line ribbon"
+            style={{
+              background: "transparent",
+              border: `1px solid ${A.border}`,
+              color: A.textDim,
+              borderRadius: 6,
+              padding: "3px 9px",
+              fontSize: 10.5,
+              fontWeight: 700,
+              fontFamily: MONO,
+              cursor: "pointer",
+              whiteSpace: "nowrap",
+            }}
+          >
+            Collapse ▴
+          </button>
+          <button
+            type="button"
             onClick={handleOpenScannerTml}
             title="Open the full True Market Leaders (👑 TML) Scanner tab"
             style={{
@@ -337,7 +507,7 @@ export default function TmlBriefCard({
           borderRadius: 7,
           background: A.bgHover || "rgba(148,163,184,0.06)",
           border: `1px solid ${A.border}`,
-          marginBottom: collapsed ? 0 : 9,
+          marginBottom: 9,
         }}
       >
         <div
@@ -426,8 +596,6 @@ export default function TmlBriefCard({
         </div>
       </div>
 
-      {!collapsed && (
-        <>
           {/* Compact Bucket Toggle */}
           <div
             style={{
@@ -695,8 +863,6 @@ export default function TmlBriefCard({
               })}
             </div>
           )}
-        </>
-      )}
     </Card>
   );
 }

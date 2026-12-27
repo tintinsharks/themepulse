@@ -15,6 +15,7 @@ import {
   extRows,
   indexStats,
   isHealthcareItem,
+  isOperatingEquity,
   pinReason,
   scoreAPlusSetup,
   scoreZangerCandidate,
@@ -420,6 +421,20 @@ export default function ZangerBriefSection({
   }, []);
   const [epsOnly, setEpsOnly] = useState(() => loadGotoPreset().epsOnly);
   const [cleanOnly, setCleanOnly] = useState(() => loadGotoPreset().cleanOnly);
+  const [instOnly, setInstOnly] = useState(() => {
+    try {
+      return localStorage.getItem("tp-zanger-inst10b") === "1";
+    } catch {
+      return false;
+    }
+  });
+  const toggleInstOnly = () => {
+    setInstOnly((prev) => {
+      const next = !prev;
+      try { localStorage.setItem("tp-zanger-inst10b", next ? "1" : "0"); } catch { /* ignore */ }
+      return next;
+    });
+  };
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [fullMetrics, setFullMetrics] = useState(() => {
     try { return localStorage.getItem("tp-movers-full-metrics") === "1"; } catch { return false; }
@@ -972,6 +987,47 @@ export default function ZangerBriefSection({
     return new Set(uni.bluedot.map((r) => r.t));
   }, [stockMap, layers, tickerLayer]);
 
+  // Institutional True Market Leaders ($10B+ MCap · $100M+ ADV · RS 90+ · >50d SMA · ≤15% off 52wH)
+  const tmlInstSet = useMemo(() => {
+    const out = new Set();
+    const hasLive = Boolean(liveOn && quotes && quotes.size > 0);
+    for (const [key, s] of Object.entries(stockMap || {})) {
+      if (!s || !isOperatingEquity(s) || pinReason(s)) continue;
+      const ticker = s.ticker || key;
+      if (!ticker) continue;
+      if ((s.market_cap_raw ?? 0) < 10e9) continue;
+      if ((s.avg_dollar_vol_raw ?? 0) < 100e6) continue;
+      if ((s.rs_rank ?? 0) < 90) continue;
+      const q = hasLive ? (quotes.get(ticker) || null) : null;
+      const px = q?.rthPrice ?? q?.price ?? s.px_live ?? s.close ?? s.price ?? null;
+      const sma50Lvl =
+        typeof s.sma50_lvl === "number" && Number.isFinite(s.sma50_lvl) && s.sma50_lvl > 0
+          ? s.sma50_lvl
+          : (typeof s.close === "number" && s.close > 0 && typeof s.sma50_pct === "number" && Number.isFinite(s.sma50_pct)
+            ? s.close / (1 + s.sma50_pct / 100)
+            : null);
+      const sma50Pct =
+        sma50Lvl && typeof px === "number" && px > 0
+          ? ((px / sma50Lvl) - 1) * 100
+          : (typeof s.sma50_pct === "number" && Number.isFinite(s.sma50_pct) ? s.sma50_pct : null);
+      const above50 = sma50Pct != null ? sma50Pct > 0 : Boolean(s.above_50ma);
+      if (!above50) continue;
+      const hi52 = Math.max(
+        typeof s.hi52_lvl === "number" && Number.isFinite(s.hi52_lvl) ? s.hi52_lvl : 0,
+        typeof q?.yearHigh === "number" && Number.isFinite(q.yearHigh) ? q.yearHigh : 0
+      ) || null;
+      const off52 =
+        hi52 && typeof px === "number" && px > 0
+          ? ((px / hi52) - 1) * 100
+          : (typeof s.off_52w_high === "number" && Number.isFinite(s.off_52w_high)
+            ? s.off_52w_high
+            : (typeof s.pct_from_high === "number" && Number.isFinite(s.pct_from_high) ? s.pct_from_high : null));
+      if (off52 == null || off52 < -15) continue;
+      out.add(ticker);
+    }
+    return out;
+  }, [stockMap, liveOn, quotes]);
+
   // On-demand 30m OHLC scan: only fetches 30m bars when ORH, 30m, RVol↑, RVol↓, or Lock-In (Today's Best) is active
   // (up to 120 filtered stocks — 100% of the Go-To / Today's Best pool — with zero background fetch overhead).
   const pivot30Scan = useMemo(() => {
@@ -1019,6 +1075,7 @@ export default function ZangerBriefSection({
       })) return false;
       if (epsOnly && (r.eps ?? 0) < 50) return false;
       if (cleanOnly && ((r.layerFlags?.length ? r.layerFlags : tickerLayer?.[r.ticker]?.flags) || []).some(([k]) => k === "distrib" || k === "exiting")) return false;
+      if (instOnly && !tmlInstSet.has(r.ticker) && (stockMap?.[r.ticker]?.market_cap_raw ?? 0) < 10e9) return false;
       if (excludedThemes.size > 0 && r.theme && excludedThemes.has(r.theme)) return false;
       if (themeFilter && r.theme !== themeFilter) return false;
       return true;
@@ -1108,6 +1165,8 @@ export default function ZangerBriefSection({
     noHealth,
     epsOnly,
     cleanOnly,
+    instOnly,
+    tmlInstSet,
     excludedThemes,
     themeFilter,
     liveComputed,
@@ -1585,6 +1644,11 @@ export default function ZangerBriefSection({
   const isRowEmaStack = (r) => Boolean(r?.emaStack ?? stockMap?.[r?.ticker]?.ema_stack);
   const getRowPpCount = (r) => r?.ppCount ?? stockMap?.[r?.ticker]?.pp_count_30d ?? 0;
   const getRowAvgDollarVol = (r) => r?.avgDollarVol ?? stockMap?.[r?.ticker]?.avg_dollar_vol_raw ?? 0;
+  const isRowInst10b = (r) => {
+    const t = r?.ticker;
+    if (!t) return false;
+    return tmlInstSet.has(t) || (stockMap?.[t]?.market_cap_raw ?? 0) >= 10e9;
+  };
 
   const tabBaseRows = allPool.filter((r) => {
     if (catTab === "bo" && !r.isBreakout) return false;
@@ -1635,6 +1699,7 @@ export default function ZangerBriefSection({
     })) return false;
     if (epsOnly && (r.eps ?? 0) < 50) return false;
     if (cleanOnly && ((r.layerFlags?.length ? r.layerFlags : tickerLayer?.[r.ticker]?.flags) || []).some(([k]) => k === "distrib" || k === "exiting")) return false;
+    if (instOnly && !isRowInst10b(r)) return false;
     return true;
   };
   const syncFilteredNoTheme = tabBaseRows.filter(passesSyncFilters);
@@ -1785,6 +1850,7 @@ export default function ZangerBriefSection({
           sector: stockMap?.[r.ticker]?.sector,
           industry: stockMap?.[r.ticker]?.industry,
         })) return false;
+        if (instOnly && !isRowInst10b(r)) return false;
         return true;
       })
     : filteredNoTheme.filter((r) => {
@@ -1792,6 +1858,7 @@ export default function ZangerBriefSection({
         if (themeFilter && r.theme !== themeFilter) return false;
         return true;
       });
+  const countInst10b = filteredRows.filter(isRowInst10b).length;
 
   // Actionable-now A+ Setup Score (0–100): 50% live tape (ADR-Thrust + CR + green) + 50% structure (RS + EMA/Fresh + PP/BO + hot theme cluster)
   const themeClusterCounts = new Map();
@@ -3066,6 +3133,14 @@ export default function ZangerBriefSection({
             <div style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 6 }}>
               <button
                 type="button"
+                onClick={toggleInstOnly}
+                title="Filter Intraday Movers to Institutional $10B+ Market Cap & True Market Leaders (2026 audit: $10B+ = +$87.4K vs <$10B = -$32.7K)"
+                style={{ ...chipStyle(instOnly, "#fbbf24"), fontFamily: MONO, fontSize: 10.5 }}
+              >
+                👑 $10B+ / TML ({countInst10b})
+              </button>
+              <button
+                type="button"
                 onClick={() => setMinDollarVol((v) => (v > 0 ? 0 : 20e6))}
                 title="Institutional liquidity filter: avg daily $ volume ≥ $20M (pick $50M+ or $100M+ inside Filters)"
                 style={{ ...chipStyle(minDollarVol > 0, "#38bdf8"), fontFamily: MONO, fontSize: 10.5 }}
@@ -3477,6 +3552,15 @@ export default function ZangerBriefSection({
                       <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
                         <FlagButton t={m.ticker} A={A} />
                         <Tk t={m.ticker} />
+                        {tmlInstSet.has(m.ticker) && (
+                          <span
+                            title="Institutional True Market Leader ($10B+ · $100M+ ADV · RS 90+ · >50d)"
+                            aria-label="Institutional True Market Leader"
+                            style={{ fontSize: 10, lineHeight: 1, marginLeft: 1 }}
+                          >
+                            👑
+                          </span>
+                        )}
                         {m.isBreakout ? (
                           <span
                             title={`🔥 Breakout (${(m.breakoutTypes || []).join(", ")})`}

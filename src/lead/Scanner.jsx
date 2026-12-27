@@ -90,6 +90,12 @@ import {
   detectIntradayBuyoutPin,
   formatEarningsTag,
 } from "./playbookLeadersMath.js";
+import {
+  buildEmaBreadthSeries,
+  rankLiquidLeaders,
+} from "./liquidLeaderMath.js";
+import { buildTopSetups } from "./topSetupsMath.js";
+import TopSetupsView from "./TopSetupsView.jsx";
 import TmlScannerView from "./TmlScannerView.jsx";
 
 // ── Scanner: Elite RS + 30m Pivot + EP/BGU + preset momentum & Stockbee scans
@@ -149,6 +155,11 @@ const VCS_NOTE =
 const VALID_VCS_UNIVERSES = new Set(["both", "tml", "elite", "user"]);
 const VALID_VCS_MODES = new Set(["all60", "crit80", "boready"]);
 
+const TOP_SETUPS_SCAN = "topsetups";
+const TOP_SETUPS_ACCENT = "#4ade80";
+const TOP_SETUPS_NOTE =
+  "Unified Cross-Scanner Top Setups — synthesizes all 16 scans into 1 calm ranking filtered by your $10B+ · ADR ≥ 3.5% · A+ Strike Zone · Leading EMA · ER > 10d edge";
+
 const TML_SCAN = "tml";
 const TML_ACCENT = "#fbbf24";
 const TML_NOTE =
@@ -161,8 +172,8 @@ const SCAN_GROUPS = [
     id: "leaders",
     label: "👑 Leaders",
     accent: "#fbbf24",
-    tip: "Core leader discovery: My 2026 DNA, True Market Leaders, Theme Confluence, ATR Alpha / RS Blue Dot, Next Leaders & O'Neil CAN SLIM",
-    scans: ["mydna", TML_SCAN, CONFLUENCE_SCAN, ATR_SCAN, "nextlead", ONEIL_SCAN],
+    tip: "Core leader discovery: Unified Top Setups, True Market Leaders, My 2026 DNA, Theme Confluence, ATR Alpha / RS Blue Dot, Next Leaders & O'Neil CAN SLIM",
+    scans: [TOP_SETUPS_SCAN, TML_SCAN, "mydna", CONFLUENCE_SCAN, ATR_SCAN, "nextlead", ONEIL_SCAN],
   },
   {
     id: "setups",
@@ -201,7 +212,7 @@ function resolveInitialScan(raw) {
   if (ACTIVE_GROUP_SCANS.has(raw)) return raw;
   const mapped = RETIRED_SCAN_MAP[raw];
   if (mapped && ACTIVE_GROUP_SCANS.has(mapped)) return mapped;
-  return "mydna";
+  return TOP_SETUPS_SCAN;
 }
 
 const ELITE_IDS = new Set(ELITE_RS_SCANS.map(([k]) => k));
@@ -212,8 +223,9 @@ function normTicker(x) {
 }
 
 function defaultSortFor(k) {
+  if (k === TOP_SETUPS_SCAN) return { k: "rankScore", d: -1 };
   if (k === "mydna") return { k: "dnaScore", d: -1 };
-  if (k === TML_SCAN) return { k: "rs", d: -1 };
+  if (k === TML_SCAN) return { k: "finalScore", d: -1 };
   if (k === VCS_SCAN) return { k: "vcsScore", d: -1 };
   if (k === PIVOT30_SCAN || k === EP_SCAN || k === ONEIL_SCAN || k === CONFLUENCE_SCAN || k === ADX_SCAN) return { k: "score", d: -1 };
   if (k === ATR_SCAN) return { k: "rs", d: -1 };
@@ -579,7 +591,10 @@ function ScannerPanel({
   const [tmlGreenOnly, setTmlGreenOnly] = useState(false);
   const [tmlCr65Only, setTmlCr65Only] = useState(false);
   const [tmlHideEr3d, setTmlHideEr3d] = useState(false);
+  const [tmlLeadingEmaOnly, setTmlLeadingEmaOnly] = useState(false);
   const [tmlTheme, setTmlTheme] = useState(null);
+  const [tmlOhlcMap, setTmlOhlcMap] = useState(() => new Map());
+  const [tmlOhlcLoading, setTmlOhlcLoading] = useState(false);
   const pickTmlScope = (k) => {
     setTmlScope(k);
     setTmlTheme(null);
@@ -1199,8 +1214,45 @@ function ScannerPanel({
     return out;
   }, [stockMap, passesFilters]);
 
+  const tmlHydrateKey = useMemo(
+    () => (tmlLiveCandidates.length ? ["QQQ", ...tmlLiveCandidates.slice(0, 72)].join(",") : ""),
+    [tmlLiveCandidates]
+  );
+
+  // Stream daily OHLC bars for TML leaders + QQQ when TML or Top Setups tab is active
+  // (powers exact Kaufman Trend Efficiency, 24-state EMA stack & EMA Breadth vs QQQ chart).
+  useEffect(() => {
+    if ((scan !== TML_SCAN && scan !== TOP_SETUPS_SCAN) || !tmlHydrateKey) return undefined;
+    const list = tmlHydrateKey.split(",").filter(Boolean);
+    if (!list.length) return undefined;
+    let alive = true;
+    const ctrl = new AbortController();
+    setTmlOhlcLoading(true);
+    ohlcStore
+      .fetchBatch(list, "1d", {
+        chunkSize: 24,
+        concurrency: 2,
+        signal: ctrl.signal,
+        onChunk: (chunkMap) => {
+          if (!alive || !chunkMap?.size) return;
+          setTmlOhlcMap((prev) => {
+            const next = new Map(prev);
+            for (const [k, v] of chunkMap.entries()) next.set(k, v);
+            return next;
+          });
+        },
+      })
+      .finally(() => {
+        if (alive) setTmlOhlcLoading(false);
+      });
+    return () => {
+      alive = false;
+      ctrl.abort();
+    };
+  }, [scan, tmlHydrateKey]);
+
   const live = useMemo(() => {
-    if (scan === TML_SCAN) return tmlLiveCandidates;
+    if (scan === TML_SCAN || scan === TOP_SETUPS_SCAN) return tmlLiveCandidates;
     if (scan === PIVOT30_SCAN) return pivotCandidates;
     if (scan === VCS_SCAN) return vcsCandidates;
     if (scan === EP_SCAN) return epCandidates;
@@ -1253,7 +1305,7 @@ function ScannerPanel({
   }, [pre, quotes, stockMap, profiles, passesFilters]);
 
   const rawRows = useMemo(() => {
-    if (scan === TML_SCAN || scan === PIVOT30_SCAN || scan === VCS_SCAN || scan === EP_SCAN || scan === INST13F_SCAN || scan === ONEIL_SCAN || scan === CONFLUENCE_SCAN || scan === ATR_SCAN || scan === ADX_SCAN) return [];
+    if (scan === TOP_SETUPS_SCAN || scan === TML_SCAN || scan === PIVOT30_SCAN || scan === VCS_SCAN || scan === EP_SCAN || scan === INST13F_SCAN || scan === ONEIL_SCAN || scan === CONFLUENCE_SCAN || scan === ATR_SCAN || scan === ADX_SCAN) return [];
     const out = [];
     Object.values(stockMap || {}).forEach((s) => {
       if (!passesFilters(s)) return;
@@ -2065,6 +2117,7 @@ function ScannerPanel({
         layer: r.layer,
         layerKey: r.layerKey,
         layerSt: r.layerSt,
+        layerRs: r.layerRs ?? (L?.now != null ? Math.round(L.now) : null),
         roc2: r.roc2,
         isHealth: r.isHealth,
         pivot: r.pivot,
@@ -2208,6 +2261,7 @@ function ScannerPanel({
         layer,
         layerKey,
         layerSt,
+        layerRs: L?.now != null ? Math.round(L.now) : null,
         roc2,
         isHealth,
         pivot,
@@ -2221,15 +2275,28 @@ function ScannerPanel({
       });
     }
 
-    const allRows = [...instRows, ...midRows];
+    const enrichWithFactors = (list) => {
+      if (!list.length) return list;
+      const ranked = rankLiquidLeaders(list, { ohlcByTicker: tmlOhlcMap });
+      return ranked.rows.map((r) => ({
+        ...r,
+        finalScore: r.factorScore?.finalScore ?? null,
+        effScore: r.efficiency?.score ?? null,
+        emaRank24: r.emaStack?.emaRank24 ?? null,
+      }));
+    };
+
+    const rankedInst = enrichWithFactors(instRows);
+    const rankedMid = enrichWithFactors(midRows);
+    const rankedAll = enrichWithFactors([...instRows, ...midRows]);
     return {
-      instRows,
-      midRows,
-      allRows,
+      instRows: rankedInst,
+      midRows: rankedMid,
+      allRows: rankedAll,
       counts: {
-        inst: instRows.length,
-        mid: midRows.length,
-        all: allRows.length,
+        inst: rankedInst.length,
+        mid: rankedMid.length,
+        all: rankedAll.length,
       },
     };
   }, [
@@ -2241,12 +2308,22 @@ function ScannerPanel({
     profiles,
     pivotBars,
     vcsBars,
+    tmlOhlcMap,
     spyChg,
     passesFilters,
     effectiveTiers,
     pfSet,
     wlSet,
   ]);
+
+  const tmlBreadthSeries = useMemo(() => {
+    if (scan !== TML_SCAN || !tmlOhlcMap.size) return null;
+    const leadersMap = new Map();
+    for (const [tk, bars] of tmlOhlcMap.entries()) {
+      if (tk !== "QQQ") leadersMap.set(tk, bars);
+    }
+    return buildEmaBreadthSeries(leadersMap, tmlOhlcMap.get("QQQ") || [], { maxDays: 250 });
+  }, [scan, tmlOhlcMap]);
 
   const {
     tmlDisplayRows,
@@ -2279,6 +2356,7 @@ function ScannerPanel({
       if (tmlGreenOnly && !(r.chg != null && r.chg > 0)) return false;
       if (tmlCr65Only && !(r.cr != null && r.cr >= 65)) return false;
       if (tmlHideEr3d && r.ownErDays != null && r.ownErDays >= 0 && r.ownErDays <= 3) return false;
+      if (tmlLeadingEmaOnly && r.emaStack?.tier !== "Leading") return false;
       return true;
     });
 
@@ -2331,14 +2409,126 @@ function ScannerPanel({
     tmlGreenOnly,
     tmlCr65Only,
     tmlHideEr3d,
+    tmlLeadingEmaOnly,
     tmlTheme,
     sort,
   ]);
 
+  const topSetupsData = useMemo(() => {
+    const tmlSet = new Set(tmlData.allRows.map((r) => r.t));
+    const atrSet = new Set([
+      ...(atrPre.bluedot || []).map((r) => r.t),
+      ...(atrPre.alphas || []).map((r) => r.t),
+      ...(atrPre.power || []).map((r) => r.t),
+    ]);
+    const oneilSets = {
+      canslim: new Set((oneilPre.canslim?.rows || []).map((r) => r.t)),
+      groups: new Set((oneilPre.groups?.rows || []).map((r) => r.t)),
+      bases: new Set((oneilPre.bases?.rows || []).map((r) => r.t)),
+      supply: new Set((oneilPre.supply?.rows || []).map((r) => r.t)),
+      volrise: new Set((oneilPre.volrise?.rows || []).map((r) => r.t)),
+      ipo: new Set((oneilPre.ipo?.rows || []).map((r) => r.t)),
+    };
+    const adxMap = new Map();
+    for (const r of adxPre.all || []) {
+      if (r?.t && (r.score >= 50 || r.mode === "adxpress" || r.mode === "adxtender")) {
+        adxMap.set(r.t, r);
+      }
+    }
+    const pivotMap = new Map();
+    for (const [tk, bars] of Object.entries(pivotBars || {})) {
+      if (!Array.isArray(bars) || bars.length < 4) continue;
+      const s = stockMap?.[tk];
+      const q = quotes.get(tk);
+      const pv = analyze30mPivot(bars, { livePrice: q?.rthPrice ?? q?.price ?? s?.close });
+      if (pv?.ok) {
+        pivotMap.set(tk, {
+          state: pv.pivot?.state ?? null,
+          orStatus: pv.openingRange?.status ?? null,
+          entry: pv.pivot?.entry ?? null,
+          stop: pv.pivot?.stop ?? null,
+          riskPct: pv.pivot?.riskPct ?? null,
+        });
+      }
+    }
+    const epSet = new Set([
+      ...(epLiveRows || []).map((r) => r.t),
+      ...(epPegRows || []).map((r) => r.t),
+    ]);
+    const vcsMap = new Map();
+    for (const [tk, bars] of Object.entries(vcsBars || {})) {
+      if (!Array.isArray(bars) || bars.length < 15) continue;
+      const s = stockMap?.[tk];
+      const q = quotes.get(tk);
+      const v = analyzeVcsLatest(bars, {
+        livePrice: q?.rthPrice ?? q?.price ?? s?.close,
+        liveZvr: s ? (zvrFor(s, q, profiles) ?? (s.rel_volume > 0 ? s.rel_volume : null)) : null,
+      });
+      if (v?.ok && (v.score >= 60 || v.range?.breakingOut)) vcsMap.set(tk, v);
+    }
+
+    const raw = buildTopSetups({
+      stockMap,
+      quotes,
+      tickerLayer,
+      layers: layers || [],
+      profiles,
+      pre,
+      tmlSet,
+      confluenceRows: confluencePre.rows || [],
+      atrSet,
+      oneilSets,
+      adxMap,
+      pivotMap,
+      epSet,
+      vcsMap,
+      ohlcByTicker: tmlOhlcMap,
+      spyChg: typeof spyChg === "number" && Number.isFinite(spyChg) ? spyChg : null,
+    });
+
+    if (!normQuery && !layerFilter) return raw;
+    const filterFn = (r) => matchesSearchAndLayer(r.t, `${r.theme} ${r.layer}`);
+    const allRows = raw.allRows.filter(filterFn);
+    const dnaRows = raw.dnaRows.filter(filterFn);
+    return {
+      ...raw,
+      allRows,
+      dnaRows,
+      counts: {
+        ...raw.counts,
+        total: allRows.length,
+        dna: dnaRows.length,
+      },
+    };
+  }, [
+    tmlData.allRows,
+    atrPre,
+    oneilPre,
+    adxPre.all,
+    pivotBars,
+    epLiveRows,
+    epPegRows,
+    vcsBars,
+    stockMap,
+    quotes,
+    tickerLayer,
+    layers,
+    profiles,
+    pre,
+    confluencePre.rows,
+    tmlOhlcMap,
+    spyChg,
+    normQuery,
+    layerFilter,
+    matchesSearchAndLayer,
+  ]);
+
   const copyTickers = useMemo(
     () => (
-      scan === TML_SCAN
-        ? tmlDisplayRows
+      scan === TOP_SETUPS_SCAN
+        ? (topSetupsData?.dnaRows?.length ? topSetupsData.dnaRows : topSetupsData?.allRows || [])
+        : scan === TML_SCAN
+          ? tmlDisplayRows
         : scan === PIVOT30_SCAN
           ? pivotDisplayRows
           : scan === VCS_SCAN
@@ -2357,7 +2547,7 @@ function ScannerPanel({
                         ? adxDisplayRows
                         : rows
     ).map((r) => r.t),
-    [scan, tmlDisplayRows, pivotDisplayRows, vcsDisplayRows, epDisplayRows, instDisplayRows, oneilDisplayRows, confluenceDisplayRows, atrDisplayRows, adxDisplayRows, rows]
+    [scan, topSetupsData, tmlDisplayRows, pivotDisplayRows, vcsDisplayRows, epDisplayRows, instDisplayRows, oneilDisplayRows, confluenceDisplayRows, atrDisplayRows, adxDisplayRows, rows]
   );
 
   const exportCsv = useCallback(() => {
@@ -2618,6 +2808,12 @@ function ScannerPanel({
   const activeGroup = SCAN_GROUPS.find((g) => g.id === activeGroupId) || SCAN_GROUPS[0];
 
   const scanMeta = {
+    [TOP_SETUPS_SCAN]: {
+      label: "🏆 Top Setups",
+      accent: TOP_SETUPS_ACCENT,
+      count: topSetupsData?.counts?.dna ?? 0,
+      tip: TOP_SETUPS_NOTE,
+    },
     mydna: { label: "🧬 My 2026 DNA", accent: "#f59e0b", count: counts.mydna, tip: SCAN_NOTES.mydna },
     [TML_SCAN]: { label: "👑 TML", accent: TML_ACCENT, count: tmlPillCount, tip: TML_NOTE },
     [CONFLUENCE_SCAN]: {
@@ -2830,7 +3026,9 @@ function ScannerPanel({
                           ? VCS_NOTE
                           : scan === TML_SCAN
                             ? TML_NOTE
-                            : SCAN_NOTES[scan]}
+                            : scan === TOP_SETUPS_SCAN
+                              ? TOP_SETUPS_NOTE
+                              : SCAN_NOTES[scan]}
           {" "}· <span style={{ color: "#fbbf24" }}>●</span> Elite RS (≥95)
           {" "}· <span style={{ color: A.blue || "#3b82f6" }}>●</span> RS line new 52w high before price
         </div>
@@ -2957,7 +3155,7 @@ function ScannerPanel({
           >
             ⚑ Hide Flagged{flaggedSet.size > 0 ? ` (${flaggedSet.size})` : ""}
           </button>
-          {scan !== TML_SCAN && scan !== PIVOT30_SCAN && scan !== VCS_SCAN && scan !== EP_SCAN && scan !== INST13F_SCAN && scan !== ONEIL_SCAN && scan !== CONFLUENCE_SCAN && scan !== ATR_SCAN && scan !== ADX_SCAN && (
+          {scan !== TOP_SETUPS_SCAN && scan !== TML_SCAN && scan !== PIVOT30_SCAN && scan !== VCS_SCAN && scan !== EP_SCAN && scan !== INST13F_SCAN && scan !== ONEIL_SCAN && scan !== CONFLUENCE_SCAN && scan !== ATR_SCAN && scan !== ADX_SCAN && (
             <ConfirmedOnlyBtn
               A={A}
               active={confirmedOnly}
@@ -3895,6 +4093,19 @@ function ScannerPanel({
           wlSet={wlSet}
           onToggleWatch={toggleWatchlist}
         />
+      ) : scan === TOP_SETUPS_SCAN ? (
+        <TopSetupsView
+          A={A}
+          data={topSetupsData}
+          loading={tmlOhlcLoading}
+          hydratedCount={Math.max(0, tmlOhlcMap.size - (tmlOhlcMap.has("QQQ") ? 1 : 0))}
+          totalCount={Math.min(72, tmlLiveCandidates.length)}
+          chartTicker={chartTicker}
+          onRowClick={onTmlRowClick}
+          onLayer={onLayer}
+          wlSet={wlSet}
+          onToggleWatch={toggleWatchlist}
+        />
       ) : scan === TML_SCAN ? (
         <TmlScannerView
           A={A}
@@ -3909,6 +4120,12 @@ function ScannerPanel({
           onToggleCr65Only={() => setTmlCr65Only((v) => !v)}
           hideEr3d={tmlHideEr3d}
           onToggleHideEr3d={() => setTmlHideEr3d((v) => !v)}
+          leadingEmaOnly={tmlLeadingEmaOnly}
+          onToggleLeadingEmaOnly={() => setTmlLeadingEmaOnly((v) => !v)}
+          emaBreadthSeries={tmlBreadthSeries}
+          emaHydrating={tmlOhlcLoading}
+          emaHydratedCount={Math.max(0, tmlOhlcMap.size - (tmlOhlcMap.has("QQQ") ? 1 : 0))}
+          emaTotalCount={Math.min(72, tmlLiveCandidates.length)}
           themeClusters={tmlThemeClusters}
           totalClusterRows={tmlPreThemeCount}
           activeTheme={tmlTheme}

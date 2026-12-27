@@ -677,17 +677,17 @@ function BriefPanel(props) {
   const liveJumpSections = useMemo(() => (
     subtab === "split"
       ? [
-          { id: "sec-tml", scrollId: "sec-tml", label: "👑 TML" },
+          { id: "sec-breakouts", scrollId: "sec-breakouts", label: "🔥 Movers" },
           { id: "sec-breadth", scrollId: "sec-breadth", label: "Tape" },
-          { id: "sec-breakouts", scrollId: "sec-breakouts", label: "Breakouts" },
+          { id: "sec-tml", scrollId: "sec-tml", label: "👑 TML" },
           { id: "sec-followthrough", scrollId: "sec-followthrough", label: "Follow-Through" },
           { id: "sec-desk", scrollId: "sec-desk", label: "Desk Notes" },
           { id: "sec-rotation", scrollId: "sec-rotation", label: "Rotation" },
         ]
       : [
-          { id: "sec-tml", scrollId: "sec-tml", label: "👑 TML" },
+          { id: "sec-breakouts", scrollId: "sec-breakouts", label: "🔥 Movers" },
           { id: "sec-breadth", scrollId: "sec-breadth", label: "Tape" },
-          { id: "sec-breakouts", scrollId: "sec-breakouts", label: "Breakouts" },
+          { id: "sec-tml", scrollId: "sec-tml", label: "👑 TML" },
           { id: "sec-followthrough", scrollId: "sec-followthrough", label: "Follow-Through" },
           { id: "sec-desk", scrollId: "sec-desk", label: "Desk Notes" },
         ]
@@ -702,7 +702,7 @@ function BriefPanel(props) {
     const updateActive = () => {
       raf = 0;
       const threshold = 116;
-      let current = "sec-tml";
+      let current = "sec-breakouts";
       for (const domId of scrollTargets) {
         const el = document.getElementById(domId);
         if (!el) continue;
@@ -1004,10 +1004,10 @@ function BriefPanel(props) {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          gap: 10,
+          gap: 6,
           flexWrap: "wrap",
-          padding: "6px 10px",
-          marginBottom: 10,
+          padding: "4px 8px",
+          marginBottom: 6,
           background: A.bgCardGlass || A.bgCard,
           backdropFilter: "blur(10px)",
           WebkitBackdropFilter: "blur(10px)",
@@ -1053,8 +1053,8 @@ function BriefPanel(props) {
                   border: `1px solid ${active ? t.accent : A.border}`,
                   color: active ? t.accent : A.textDim,
                   borderRadius: 6,
-                  padding: "4px 10px",
-                  fontSize: 11.5,
+                  padding: "2.5px 8px",
+                  fontSize: 11,
                   fontWeight: active ? 700 : 600,
                   cursor: "pointer",
                   whiteSpace: "nowrap",

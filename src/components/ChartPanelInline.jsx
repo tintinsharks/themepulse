@@ -40,6 +40,13 @@ import { EarningsBox } from "./EarningsBox.jsx";
 import { getCampaignsForTicker, TRADES_UPDATED_EVENT } from "../lead/modelBookMath.js";
 import WhyScoredPopover from "../lead/WhyScoredPopover.jsx";
 import IndustryRankPopover from "../lead/IndustryRankPopover.jsx";
+import {
+  buildLeaderDossier,
+  classifyEmaStack,
+  computeTrendEfficiency,
+  rankLiquidLeaders,
+} from "../lead/liquidLeaderMath.js";
+import LeaderDossierCard from "../lead/LeaderDossierCard.jsx";
 
 const MONO = "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace";
 
@@ -356,7 +363,30 @@ export function ChartPanelInline({
   const [quarters, setQuarters] = useState([]);
   const [annuals, setAnnuals] = useState([]);
   const [news, setNews] = useState([]);
-  const [newsOpen, setNewsOpen] = useState(true);
+  const [detailTab, setDetailTab] = useState(() => {
+    try {
+      const saved = localStorage.getItem("tp-chart-detail-tab");
+      return saved === "fundamentals" || saved === "erhist" || saved === "dossier" ? saved : "dossier";
+    } catch {
+      return "dossier";
+    }
+  });
+  const [detailsOpen, setDetailsOpen] = useState(() => {
+    try { return localStorage.getItem("tp-chart-details-open") !== "0"; } catch { return true; }
+  });
+  const selectDetailTab = useCallback((next) => {
+    setDetailTab(next);
+    setDetailsOpen(true);
+    try { localStorage.setItem("tp-chart-detail-tab", next); } catch {}
+    try { localStorage.setItem("tp-chart-details-open", "1"); } catch {}
+  }, []);
+  const toggleDetailsOpen = useCallback(() => {
+    setDetailsOpen((prev) => {
+      const next = !prev;
+      try { localStorage.setItem("tp-chart-details-open", next ? "1" : "0"); } catch {}
+      return next;
+    });
+  }, []);
   const [description, setDescription] = useState("");
   const [liveEarningsDate, setLiveEarningsDate] = useState(null);
   const [ohlcState, setOhlcState] = useState({ bars: [], interval: "1d" });
@@ -625,6 +655,54 @@ export function ChartPanelInline({
 
   const setupGrade = setupEval?.ap || null;
   const grade = setupGrade?.grade || stockInfo.grade || "";
+
+  const leaderDossier = useMemo(() => {
+    if (!ticker || !stockInfo?.ticker) return null;
+    const dailyBars = tf === "D" && Array.isArray(ohlcBars) && ohlcBars.length >= 10 ? ohlcBars : null;
+    const livePx = liveQuote?.rthPrice ?? liveQuote?.price ?? stockInfo.close ?? stockInfo.price ?? null;
+    const eff = computeTrendEfficiency(dailyBars, stockInfo);
+    const ema = classifyEmaStack(dailyBars, stockInfo, livePx);
+    const L = tickerLayer?.[ticker] || null;
+    const mcapB = stockInfo.market_cap_raw ? stockInfo.market_cap_raw / 1e9 : null;
+    const advM = stockInfo.avg_dollar_vol_raw ? stockInfo.avg_dollar_vol_raw / 1e6 : null;
+    const singleRanked = rankLiquidLeaders(
+      [
+        {
+          t: ticker,
+          s: stockInfo,
+          px: livePx,
+          rs: stockInfo.rs_rank ?? null,
+          r3m: stockInfo.return_3m ?? null,
+          off52: stockInfo.off_52w_high ?? stockInfo.pct_from_high ?? null,
+          mcapB,
+          advM,
+          layerRs: L?.now ?? null,
+          layerSt: L?.st ?? null,
+          roc2: L?.roc2 ?? null,
+        },
+      ],
+      { ohlcByTicker: dailyBars ? new Map([[ticker, dailyBars]]) : null }
+    );
+    const fs = singleRanked.rows[0]?.factorScore || null;
+    const mergedNews =
+      news?.length > 0
+        ? news.map((a) => ({
+            title: a.headline || a.title,
+            source: a.source,
+            date: a.date,
+            url: a.url,
+          }))
+        : (stockInfo._newsPipe || []);
+    return buildLeaderDossier({
+      stock: stockInfo,
+      tickerLayer: L,
+      layers: rsRotation?.layers || [],
+      news: mergedNews,
+      efficiency: eff,
+      emaStack: ema,
+      factorScore: fs,
+    });
+  }, [ticker, stockInfo, tf, ohlcBars, liveQuote, tickerLayer, rsRotation, news]);
   const gradeScore = setupGrade?.score ?? null;
   const gradeColor = setupGrade
     ? (setupGrade.grade === "A+" ? ARIA.green : setupGrade.grade === "A" ? (ARIA.cyan || ARIA.blue) : setupGrade.grade === "B" ? "#fbbf24" : ARIA.textMuted)
@@ -803,8 +881,7 @@ export function ChartPanelInline({
     };
   }, [riskEntry, dailyATR, riskDayLow, riskPDL, tradeSettings]);
 
-  // Prior earnings responses — lazy-loaded from /api/earnings when opened
-  const [erHistOpen, setErHistOpen] = useState(() => { try { return localStorage.getItem("tp-erhist-open") === "1"; } catch { return false; } });
+  // Prior earnings responses — loaded from /api/earnings for chart ER markers, EarningsBox & Earnings History tab
   const [erHist, setErHist] = useState(null);
   useEffect(() => {
     if (!ticker) return;
@@ -1109,29 +1186,6 @@ export function ChartPanelInline({
       onTickerChange(t);
       setTickerInput("");
     }
-  };
-
-  const agoLabel = (dateStr) => {
-    if (!dateStr) return "";
-    let d = new Date(dateStr);
-    if (isNaN(d.getTime())) {
-      // Finviz formats: "May-01-26", "Apr-30-26 08:30AM", "Today", "08:30AM"
-      const m = dateStr.match(/^([A-Z][a-z]{2})-(\d{2})-(\d{2})/);
-      if (m) {
-        const yr = parseInt(m[3]) + 2000;
-        d = new Date(`${m[1]} ${m[2]}, ${yr}`);
-      } else if (/today/i.test(dateStr) || /^\d{1,2}:\d{2}/.test(dateStr)) {
-        return "today";
-      } else {
-        return "";
-      }
-    }
-    if (isNaN(d.getTime())) return "";
-    const ms = Date.now() - d.getTime();
-    const h = Math.floor(ms / 3600000);
-    if (h < 1) return `${Math.max(1, Math.floor(ms / 60000))}m`;
-    if (h < 24) return `${h}h`;
-    return `${Math.floor(h / 24)}d`;
   };
 
   // Quarterly & annual fundamentals grid (shown alongside company description + news)
@@ -2066,510 +2120,7 @@ export function ChartPanelInline({
         </div>
       </div>
 
-      {/* Ticker details — unified stats + company description + news on left, quarterly/annual earnings grid on right */}
-      <div style={{ padding: "8px 14px", flexShrink: 0 }}>
-      <div style={{ display: "flex", alignItems: "flex-start", gap: 14, flexWrap: "wrap" }}>
-        {/* Left column — company header + unified tape/CANSLIM/structure/flow rows + description + news */}
-        <div style={{ flex: earningsBox ? "1 1 280px" : "1 1 100%", minWidth: 0 }}>
-          {(() => {
-            const oneilIx = getCachedOneilIndex(stockMap);
-            const op = extractOneilProfile(stockInfo, oneilIx, liveQuote);
-            const inst = extract13fMetrics(stockInfo);
-
-            const csColor = (l) => (l === "A+" || l === "A") ? ARIA.green : l === "B" ? ARIA.blue : l === "C" ? ARIA.yellow : l === "D" ? "#f59e0b" : l === "F" ? ARIA.red : ARIA.textMuted;
-            const pctColor = (v) => v == null ? ARIA.textMuted : v >= 80 ? ARIA.green : v >= 50 ? ARIA.blue : v >= 30 ? ARIA.yellow : ARIA.textDim;
-            const rsRank = rsScoreMap.get(ticker) ?? stockInfo?.rs_rank ?? null;
-            const rsColor = rsRank == null ? ARIA.textMuted : rsRank >= 90 ? ARIA.green : rsRank >= 70 ? ARIA.blue : rsRank >= 50 ? ARIA.yellow : ARIA.textDim;
-            const ext = stockInfo?.dist_20dma_atrx ?? null;
-            const extColor = ext == null ? ARIA.textMuted : Math.abs(ext) <= 2 ? ARIA.green : ARIA.textDim;
-            const baseW = stockInfo?.base_weeks ?? null;
-            const basePos = stockInfo?.base_pos_pct ?? null;
-            const baseColor = !baseW ? ARIA.textMuted : (baseW >= 6 && (basePos == null || basePos >= 50)) ? ARIA.green : baseW >= 3 ? ARIA.blue : ARIA.textDim;
-            const stageClr = !op?.stage ? ARIA.textMuted : op.stage === "1B" ? ARIA.green : op.stage === "2B" ? (ARIA.cyan || "#38bdf8") : op.stage === "3B" ? "#fbbf24" : ARIA.red;
-
-            const emaItems = [
-              ["10E", emaExt?.ema10, 2.0, 3.5],
-              ["21E", emaExt?.ema21, 2.0, 3.5],
-              ["50E", emaExt?.ema50, 3.5, 5.0],
-            ];
-            const hasEmaExt = emaItems.some(([, v]) => v?.atrX != null);
-
-            const projMult = projectedVol && avg30Vol ? projectedVol / avg30Vol : null;
-            const projColor = projMult == null ? ARIA.textMuted : projMult >= 2 ? ARIA.purple : projMult >= 1.3 ? ARIA.green : projMult < 0.7 ? ARIA.textMuted : ARIA.textDim;
-            const volDiffers = projectedVol && liveVol && Math.abs(projectedVol - liveVol) / Math.max(liveVol, 1) > 0.04;
-
-            const netColor = inst?.netPct == null ? ARIA.textMuted : inst.netPct > 0 ? ARIA.green : inst.netPct < 0 ? ARIA.red : ARIA.textDim;
-            const strongNet = inst?.netPct != null && Math.abs(inst.netPct) >= 5;
-            const tip13f = inst ? [
-              inst.netPct != null ? `13F ${inst.quarter || ""} Net % Change: ${inst.netPct > 0 ? "+" : ""}${inst.netPct.toFixed(2)}%` : null,
-              inst.netShares != null ? `Net Shares: ${format13fShares(inst.netShares)}` : null,
-              inst.top10Pct != null ? `Top-10 Concentration: ${inst.top10Pct.toFixed(1)}%` : null,
-              inst.transPct != null ? `Inst Trans: ${inst.transPct > 0 ? "+" : ""}${inst.transPct.toFixed(1)}%` : null,
-              inst.filingDate ? `Latest Filing: ${inst.filingDate}` : null,
-            ].filter(Boolean).join(" · ") : "";
-            const hasFlowPart = Boolean(inst && (inst.netPct != null || inst.holders != null || inst.ownPct != null || inst.udv20 != null || inst.pp30 > 0));
-            const hasStabPart = Boolean(op && op.stabRank != null);
-            const isRecentIpo = stockInfo.ipo_date && (op?.isNewAmerica || (Date.now() - new Date(stockInfo.ipo_date).getTime()) < 157788000000);
-
-            const rowStyle = {
-              display: "flex",
-              alignItems: "center",
-              flexWrap: "wrap",
-              gap: "3px 10px",
-              fontSize: 10,
-              fontFamily: MONO,
-              lineHeight: 1.45,
-              marginBottom: 4,
-            };
-            const sep = <span style={{ color: ARIA.border }}>·</span>;
-            const stat = (label, node, title) => (
-              <span title={title} style={{ display: "inline-flex", alignItems: "baseline", gap: 3, whiteSpace: "nowrap" }}>
-                <span style={{ color: ARIA.textMuted }}>{label}</span>{node}
-              </span>
-            );
-
-            return (
-              <>
-                {/* Company Name + Grade + RS + 52W + Leadership Tier + Action Badges */}
-                <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 5 }}>
-                  <span style={{ fontSize: 12, color: ARIA.text, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                    {stockInfo.company || ticker}
-                  </span>
-                  {grade && (
-                    setupEval?.scored ? (
-                      <button
-                        type="button"
-                        onClick={() => setWhyOpen(true)}
-                        aria-label={`Inspect why ${ticker} scored ${grade} ${gradeScore ?? ""}`}
-                        title={gradeTip}
-                        style={{ fontSize: 10, fontFamily: MONO, fontWeight: 800, padding: "0.5px 6px", borderRadius: 3, background: gradeColor + "22", border: `1px solid ${gradeColor}66`, color: gradeColor, cursor: "pointer", lineHeight: "15px" }}
-                      >
-                        {grade}{gradeScore != null ? ` ${gradeScore}` : ""}
-                      </button>
-                    ) : (
-                      <span title={gradeTip} style={{ fontSize: 10, fontFamily: MONO, fontWeight: 800, padding: "0.5px 5px", borderRadius: 3, background: gradeColor + "22", border: `1px solid ${gradeColor}55`, color: gradeColor }}>
-                        {grade}{gradeScore != null ? ` ${gradeScore}` : ""}
-                      </span>
-                    )
-                  )}
-                  <span style={{ fontSize: 10, fontFamily: MONO, display: "inline-flex", alignItems: "baseline", gap: 3, whiteSpace: "nowrap" }} title="Relative Strength rank (0–99)">
-                    <span style={{ color: ARIA.textMuted }}>RS</span>
-                    <span style={{ color: rsColor, fontWeight: 700 }}>{rsRank != null ? rsRank : "—"}</span>
-                  </span>
-                  {fromHi != null && (
-                    <span style={{ fontSize: 10, fontFamily: MONO, display: "inline-flex", alignItems: "baseline", gap: 3, whiteSpace: "nowrap" }} title="% off 52-week high">
-                      <span style={{ color: ARIA.textMuted }}>52W</span>
-                      <span style={{ color: fromHi >= -20 ? ARIA.green : ARIA.textDim, fontWeight: fromHi >= -20 ? 700 : 400 }}>
-                        {fromHi > 0 ? "+" : ""}{fromHi.toFixed(1)}%
-                      </span>
-                    </span>
-                  )}
-                  {atrStrength?.horizons && (() => {
-                    const h1 = atrStrength.horizons["1m"];
-                    const h3 = atrStrength.horizons["3m"];
-                    const h6 = atrStrength.horizons["6m"];
-                    const h12 = atrStrength.horizons["12m"];
-                    const primary = h3?.atrAboveLow ?? h12?.atrAboveLow ?? null;
-                    if (primary == null) return null;
-                    const pCol = primary >= 6 ? ARIA.green : primary >= 3 ? ARIA.cyan : primary < 1.5 ? ARIA.red : ARIA.textDim;
-                    const tip = [
-                      `Volatility-Normalized Strength (Wilder ATR14 $${atrStrength.atr?.toFixed(2) ?? "—"} · ${atrStrength.atrPct?.toFixed(1) ?? "—"}%)`,
-                      h1 ? `1M Low $${h1.low}: +${h1.atrAboveLow.toFixed(2)} ATR (${h1.atrBelowHigh != null ? `-${h1.atrBelowHigh.toFixed(1)}↓Hi` : "—"})` : null,
-                      h3 ? `3M Low $${h3.low}: +${h3.atrAboveLow.toFixed(2)} ATR (${h3.atrBelowHigh != null ? `-${h3.atrBelowHigh.toFixed(1)}↓Hi` : "—"})` : null,
-                      h6 ? `6M Low $${h6.low}: +${h6.atrAboveLow.toFixed(2)} ATR (${h6.atrBelowHigh != null ? `-${h6.atrBelowHigh.toFixed(1)}↓Hi` : "—"})` : null,
-                      h12 ? `12M Low $${h12.low}: +${h12.atrAboveLow.toFixed(2)} ATR (${h12.atrBelowHigh != null ? `-${h12.atrBelowHigh.toFixed(1)}↓Hi` : "—"})` : null,
-                    ].filter(Boolean).join("\n");
-                    return (
-                      <span
-                        title={tip}
-                        style={{
-                          fontSize: 9.5,
-                          fontFamily: MONO,
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: 4,
-                          padding: "0.5px 5px",
-                          borderRadius: 4,
-                          background: `${pCol}16`,
-                          border: `1px solid ${pCol}44`,
-                          color: pCol,
-                          whiteSpace: "nowrap",
-                        }}
-                      >
-                        <span style={{ color: ARIA.textMuted, fontWeight: 700 }}>ATR↑</span>
-                        {h1 && <span>1M <strong>{h1.atrAboveLow.toFixed(1)}</strong></span>}
-                        {h3 && <span>3M <strong>{h3.atrAboveLow.toFixed(1)}</strong></span>}
-                        {h6 && <span>6M <strong>{h6.atrAboveLow.toFixed(1)}</strong></span>}
-                        {h12 && <span>12M <strong>{h12.atrAboveLow.toFixed(1)}</strong></span>}
-                      </span>
-                    );
-                  })()}
-                  <TierMark t={ticker} label />
-                  {has9M && <span style={badgeStyle("#f59e0b")} title="Unusual institutional volume">9M</span>}
-                  {!!stockInfo.two_day_tight && <span style={badgeStyle("#f472b6")} title="2-Days-Tight — last two closes within 1% + narrowing range, above the 50sma. Breakout candidate.">T2</span>}
-                  {!!stockInfo.de_ready && <span style={badgeStyle("#fb923c")} title={`Delayed Entry ready (2-7d post-gap, tight + narrowing, holding 4-EMA). Entry = break of ${stockInfo.de_trigger ?? "recent highs"}${stockInfo.de_hold ? ` · gap ${stockInfo.de_hold} (${stockInfo.de_hold_score}/5)` : ""}${stockInfo._epq ? ` · EP quality ${stockInfo._epq}` : ""}${stockInfo._newsPipe ? `\nCatalyst: ${stockInfo._newsPipe[0]}` : ""}`}>DE{stockInfo.de_trigger ? ` ${stockInfo.de_trigger}` : ""}{stockInfo.de_hold === "HELD" ? " ✓" : ""}</span>}
-                </div>
-
-                {/* Line 1: ADR% + Live Tape & Volume */}
-                {(adr != null || liveQuote) && (
-                  <div style={rowStyle}>
-                    <span title="20-day Average Daily Range %" style={{ whiteSpace: "nowrap" }}>
-                      <span style={{ color: ARIA.textMuted }}>ADR </span>
-                      <span style={{ color: adr != null && adr >= 4 ? ARIA.cyan : ARIA.textDim, fontWeight: adr != null && adr >= 4 ? 700 : 400 }}>
-                        {adr != null ? `${adr.toFixed(1)}%` : "\u2014"}
-                      </span>
-                    </span>
-                    {liveQuote && (
-                      <>
-                        {[
-                          ["Day", chgPct, "Change vs yesterday's close"],
-                          ["Open", fromOpenPct, "Change since today's open"],
-                        ].map(([lbl, v, tip]) => (
-                          <span key={lbl} title={tip} style={{ whiteSpace: "nowrap" }}>
-                            <span style={{ color: ARIA.textMuted }}>{lbl} </span>
-                            <span style={{ color: v == null ? ARIA.textMuted : v >= 0 ? ARIA.green : ARIA.red, fontWeight: 700 }}>
-                              {v == null ? "\u2014" : `${v >= 0 ? "+" : ""}${v.toFixed(2)}%`}
-                            </span>
-                          </span>
-                        ))}
-                        <span title="ZVR — today's volume ÷ a normal day's volume by this time (1.00× = normal pace)" style={{ whiteSpace: "nowrap" }}>
-                          <span style={{ color: ARIA.textMuted }}>ZVR </span>
-                          <span style={{ color: zvr == null ? ARIA.textMuted : zvr >= 2 ? ARIA.purple : zvr >= 1.3 ? ARIA.green : zvr < 0.7 ? ARIA.textMuted : ARIA.textDim, fontWeight: 700 }}>
-                            {zvr == null ? "\u2014" : `${zvr.toFixed(2)}×`}
-                          </span>
-                        </span>
-                        {(liveVol > 0 || avg30Vol > 0) && (
-                          <>
-                            {sep}
-                            <span title={`Today ${fmtVolShort(liveVol)} · Projected ${fmtVolShort(projectedVol)} · 30d Avg ${fmtVolShort(avg30Vol)}${projMult != null ? ` (${projMult.toFixed(2)}× 30d avg)` : ""}`} style={{ whiteSpace: "nowrap" }}>
-                              <span style={{ color: ARIA.textMuted }}>Vol </span>
-                              <span style={{ color: ARIA.text, fontWeight: 700 }}>{fmtVolShort(liveVol)}</span>
-                              {volDiffers && <span style={{ color: ARIA.textMuted }}> → </span>}
-                              {volDiffers && <span style={{ color: projColor, fontWeight: 700 }}>{fmtVolShort(projectedVol)}</span>}
-                              {projMult != null && (
-                                <span style={{ color: projColor, fontWeight: 700 }}> ({projMult.toFixed(1)}×)</span>
-                              )}
-                            </span>
-                          </>
-                        )}
-                      </>
-                    )}
-                  </div>
-                )}
-
-                {/* Line 2: ER Date, CAN SLIM, EPS & Rev */}
-                <div style={rowStyle}>
-                  {nextErDisp && (
-                    <>
-                      {stat(
-                        "ER",
-                        <span style={{ color: (erDaysRaw != null && erDaysRaw >= 0 && erDaysRaw <= 21) ? ARIA.red : ARIA.textDim, fontWeight: (erDaysRaw != null && erDaysRaw >= 0 && erDaysRaw <= 21) ? 700 : 600 }}>
-                          {nextErDisp}{erTimingRaw ? ` ${erTimingRaw}` : ""}
-                        </span>,
-                        `Next earnings date${erCountdown ? ` (${erCountdown})` : ""}`
-                      )}
-                      {sep}
-                    </>
-                  )}
-                  {stat("CANSLIM", <span style={{ color: csColor(canslimGrade), fontWeight: 700 }}>{canslimGrade}</span>, "CANSLIM composite — unweighted average of O'Neil/IBD's gradeable criteria")}
-                  {stat(
-                    "EPS",
-                    <span style={{ color: pctColor(epsPct), fontWeight: 700 }}>
-                      {epsPct != null ? `${epsPct}` : "—"}
-                      {(stockInfo.eps_accel || op?.isAccelerating) && <span style={{ color: ARIA.green, marginLeft: 1 }}>▲</span>}
-                    </span>,
-                    stockInfo.eps_tip || `EPS Rating (1–99)${op?.epsYoy != null ? ` · Cur Q EPS YoY ${op.epsYoy > 0 ? "+" : ""}${Math.round(op.epsYoy)}%` : ""}${op?.roePct != null ? ` · ROE ${Math.round(op.roePct)}%` : ""}`
-                  )}
-                  {stat("Rev", <span style={{ color: pctColor(revPct), fontWeight: 700 }}>{revPct != null ? `${revPct}` : "—"}</span>, "Revenue growth (YoY) percentile vs the full universe")}
-                </div>
-
-                {/* Line 3: Base Structure & EMA ATR Extension */}
-                <div style={rowStyle}>
-                  {stat(
-                    "Base",
-                    <span style={{ display: "inline-flex", alignItems: "baseline", gap: 4 }}>
-                      <span style={{ color: baseColor, fontWeight: 700 }}>{baseW ? `${baseW % 1 === 0 ? baseW : baseW.toFixed(1)}w` : "—"}</span>
-                      {op?.stage && <span style={{ color: stageClr, fontWeight: 800 }}>{op.stage}</span>}
-                    </span>,
-                    `Base duration & O'Neil stage — ${baseW ? `${baseW}w consolidating` : "no active base"}${basePos != null ? ` (${basePos}th %ile of range)` : ""}${op?.stage ? ` · Stage ${op.stage} (${op.isEarlyStage ? "early-stage constructive" : "late-stage caution"})` : ""}`
-                  )}
-                  {sep}
-                  {hasEmaExt ? (
-                    <span style={{ display: "inline-flex", alignItems: "baseline", gap: 6, whiteSpace: "nowrap" }}>
-                      <span style={{ color: ARIA.textMuted }}>ATR×</span>
-                      {emaItems.map(([lbl, v, goodMax, warnMax]) => {
-                        if (v?.atrX == null) return null;
-                        const x = v.atrX;
-                        const c = x < (lbl === "50E" ? 0 : -1.0)
-                          ? ARIA.red
-                          : x <= goodMax
-                          ? ARIA.green
-                          : x <= warnMax
-                          ? "#f59e0b"
-                          : ARIA.red;
-                        const tip = `${lbl.replace("E", " EMA")}: $${v.ema.toFixed(2)} · ${v.pct >= 0 ? "+" : ""}${v.pct.toFixed(1)}% · ${x >= 0 ? "+" : ""}${x.toFixed(1)}× ATR${emaExt?.atr ? ` (14d ATR $${emaExt.atr.toFixed(2)})` : ""}`;
-                        return (
-                          <span key={lbl} title={tip} style={{ display: "inline-flex", alignItems: "baseline", gap: 2 }}>
-                            <span style={{ color: ARIA.textMuted }}>{lbl}</span>
-                            <span style={{ color: c, fontWeight: 700 }}>{x > 0 ? `+${x.toFixed(1)}` : x.toFixed(1)}×</span>
-                          </span>
-                        );
-                      })}
-                    </span>
-                  ) : (
-                    stat("Ext", <span style={{ color: extColor, fontWeight: 700 }}>{ext != null ? `${ext.toFixed(1)}×` : "—"}</span>, "Extension from the 20-day MA in ATR multiples.")
-                  )}
-                </div>
-
-                {/* Line 4: Institutional Flow, Group Leadership & Active O'Neil Signals */}
-                {(inst || op) && (
-                  <div style={{ ...rowStyle, marginBottom: 6 }}>
-                    {inst?.netPct != null && (
-                      <span title={tip13f} style={{ whiteSpace: "nowrap" }}>
-                        <span style={{ color: ARIA.textMuted }}>13F </span>
-                        <span
-                          style={{
-                            color: netColor,
-                            fontWeight: 800,
-                            padding: strongNet ? "0 4px" : 0,
-                            borderRadius: 3,
-                            background: strongNet ? `${netColor}1f` : "transparent",
-                            border: strongNet ? `1px solid ${netColor}55` : "none",
-                          }}
-                        >
-                          {inst.netPct > 0 ? "+" : ""}{inst.netPct.toFixed(1)}%
-                        </span>
-                        {inst.quarter && <span style={{ color: ARIA.textMuted, fontSize: 9 }}> ({inst.quarter})</span>}
-                      </span>
-                    )}
-                    {inst?.holders != null && (
-                      <span title={`${inst.holders.toLocaleString()} institutional funds holding${inst.newHolders > 0 ? ` · ${inst.newHolders} brand-new positions this quarter` : ""}`} style={{ whiteSpace: "nowrap" }}>
-                        <span style={{ color: ARIA.textMuted }}>Funds </span>
-                        <span style={{ color: ARIA.textDim, fontWeight: 600 }}>{inst.holders.toLocaleString()}</span>
-                        {inst.newHolders > 0 && (
-                          <span style={{ color: ARIA.green, fontWeight: 700 }}> (+{inst.newHolders})</span>
-                        )}
-                      </span>
-                    )}
-                    {inst?.ownPct != null && (
-                      <span title={`Institutional ownership: ${inst.ownPct.toFixed(1)}%${inst.transPct != null ? ` · Inst Trans: ${inst.transPct > 0 ? "+" : ""}${inst.transPct.toFixed(1)}%` : ""}`} style={{ whiteSpace: "nowrap" }}>
-                        <span style={{ color: ARIA.textMuted }}>Inst </span>
-                        <span style={{ color: ARIA.textDim, fontWeight: 600 }}>{Math.round(inst.ownPct)}%</span>
-                      </span>
-                    )}
-                    {inst?.udv20 != null && (
-                      <span title="20-day Up/Down volume ratio (≥1.4 = tape accumulation, ≤0.7 = distribution)" style={{ whiteSpace: "nowrap" }}>
-                        <span style={{ color: ARIA.textMuted }}>UDV </span>
-                        <span style={{ color: inst.udv20 >= 1.4 ? ARIA.green : inst.udv20 <= 0.7 ? ARIA.red : ARIA.textDim, fontWeight: inst.udv20 >= 1.4 || inst.udv20 <= 0.7 ? 700 : 600 }}>
-                          {inst.udv20.toFixed(2)}×
-                        </span>
-                      </span>
-                    )}
-                    {inst?.pp30 > 0 && (
-                      <span title={`${inst.pp30} Pocket Pivots in last 30 sessions`} style={{ whiteSpace: "nowrap" }}>
-                        <span style={{ color: ARIA.textMuted }}>PP </span>
-                        <span style={{ color: inst.pp30 >= 2 ? ARIA.green : ARIA.textDim, fontWeight: 700 }}>{inst.pp30}</span>
-                      </span>
-                    )}
-                    {hasFlowPart && hasStabPart && sep}
-                    {op?.stabRank != null && (
-                      <span title="5-Year Earnings Stability Rank (1–99; lower = steadier, <25 ideal per O'Neil Ch. 2)" style={{ whiteSpace: "nowrap" }}>
-                        <span style={{ color: ARIA.textMuted }}>Stab </span>
-                        <span style={{ color: op.stabRank <= 25 ? ARIA.green : op.stabRank >= 70 ? "#fbbf24" : ARIA.textDim, fontWeight: op.stabRank <= 25 ? 700 : 600 }}>
-                          {op.stabRank}
-                        </span>
-                      </span>
-                    )}
-                    {inst?.insiderCluster && (
-                      <span
-                        title={`Form 4 Insider Cluster Buy (${inst.insiderBuyers ?? "multi"} buyers in 90d${inst.insiderBuyUsd ? ` · $${Math.round(inst.insiderBuyUsd / 1e3).toLocaleString()}K` : ""})`}
-                        style={{ fontSize: 9, fontWeight: 800, padding: "0 4px", borderRadius: 3, color: ARIA.cyan || "#22d3ee", background: `${ARIA.cyan || "#22d3ee"}1a`, border: `1px solid ${ARIA.cyan || "#22d3ee"}55` }}
-                      >
-                        INSIDER CLUSTER
-                      </span>
-                    )}
-                    {op?.baseOnBase && (
-                      <span
-                        title="O'Neil Ch. 15: Base-on-Top-of-a-Base coiled spring"
-                        style={{ fontSize: 9, fontWeight: 800, padding: "0 4px", borderRadius: 3, color: ARIA.cyan || "#38bdf8", background: `${ARIA.cyan || "#38bdf8"}1a`, border: `1px solid ${ARIA.cyan || "#38bdf8"}55` }}
-                      >
-                        BASE-ON-BASE
-                      </span>
-                    )}
-                    {op?.washOverWarning && (
-                      <span
-                        title="O'Neil Ch. 18 Wash-Over Warning: top leader in this industry group is cracking"
-                        style={{ fontSize: 9, fontWeight: 800, padding: "0 4px", borderRadius: 3, color: "#fbbf24", background: "#fbbf241f", border: "1px solid #fbbf2466" }}
-                      >
-                        ⚠ WASH-OVER
-                      </span>
-                    )}
-                    {op?.sellFlags?.slice(0, 2).map((f) => {
-                      const fc = f.tone === "red" ? ARIA.red : f.tone === "amber" ? "#fbbf24" : ARIA.green;
-                      return (
-                        <span
-                          key={f.code}
-                          title={f.tip}
-                          style={{ fontSize: 9, fontWeight: 800, padding: "0 4px", borderRadius: 3, color: fc, background: `${fc}1f`, border: `1px solid ${fc}55` }}
-                        >
-                          {f.code}
-                        </span>
-                      );
-                    })}
-                  </div>
-                )}
-                <div style={{ fontSize: 10.5, color: "#6a6a7a", lineHeight: 1.4 }}>
-                  {stockInfo.ipo_date && (
-                    <span
-                      title={op?.isNewAmerica ? `O'Neil 'New America' young IPO (${op.ipoAgeLabel} old — 3m–3y sweet spot)` : "IPO Date"}
-                      style={{ fontFamily: MONO, fontSize: 10, fontWeight: 700, color: op?.isNewAmerica ? (ARIA.cyan || "#38bdf8") : isRecentIpo ? ARIA.green : ARIA.textDim, marginRight: 6 }}
-                    >
-                      IPO {stockInfo.ipo_date}{op?.ipoAgeLabel ? ` (${op.ipoAgeLabel})` : ""}{description ? " ·" : ""}
-                    </span>
-                  )}
-                  {description || (!stockInfo.ipo_date && <span style={{ fontSize: 10, color: "#4a4a5a", fontStyle: "italic" }}>No description available.</span>)}
-                </div>
-              </>
-            );
-          })()}
-
-          {/* News — below company description */}
-          <div style={{ marginTop: 8, paddingTop: 6, borderTop: `1px solid ${ARIA.border}` }}>
-            <div onClick={() => news.length > 0 && setNewsOpen(o => !o)}
-              style={{ display: "flex", alignItems: "center", gap: 5, cursor: news.length > 0 ? "pointer" : "default", userSelect: "none", fontSize: 10, fontWeight: 700, color: "#6a6a7a", textTransform: "uppercase", letterSpacing: 0.5, padding: "1px 0" }}
-              onMouseEnter={e => { if (news.length > 0) e.currentTarget.style.color = "#9090a0"; }}
-              onMouseLeave={e => { e.currentTarget.style.color = "#6a6a7a"; }}>
-              {news.length > 0 && <span style={{ fontSize: 9 }}>{newsOpen ? "▼" : "▶"}</span>}
-              News <span style={{ color: "#4a4a5a", fontWeight: 400, fontFamily: MONO }}>({news.length || stockInfo._newsPipe?.length || 0})</span>
-            </div>
-            {news.length === 0 && !(stockInfo._newsPipe?.length) && <div style={{ fontSize: 10, color: "#4a4a5a", fontStyle: "italic", marginTop: 2 }}>No recent headlines.</div>}
-            {news.length === 0 && stockInfo._newsPipe?.length > 0 && (
-              <div style={{ maxHeight: 150, overflowY: "auto" }}>
-                {stockInfo._newsPipe.map((h, i) => (
-                  <div key={i} title={h} style={{ fontSize: 10, color: "#9090a0", padding: "2px 0", lineHeight: 1.35, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", borderBottom: "1px solid rgba(255,255,255,0.03)" }}>
-                    <span style={{ color: "#5a5a6a", marginRight: 4 }}>⛭</span>{h}
-                  </div>
-                ))}
-              </div>
-            )}
-            {newsOpen && news.length > 0 && (
-              <div style={{ maxHeight: 150, overflowY: "auto" }}>
-                {news.slice(0, 8).map((a, i) => (
-                  <a key={i} href={a.url} target="_blank" rel="noopener noreferrer"
-                    style={{ display: "block", fontSize: 10, color: "#9090a0", textDecoration: "none", padding: "2px 0", lineHeight: 1.35, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", borderBottom: "1px solid rgba(255,255,255,0.03)" }}
-                    onMouseEnter={e => { e.currentTarget.style.color = "#c0c0d8"; e.currentTarget.style.background = "rgba(255,255,255,0.03)"; }}
-                    onMouseLeave={e => { e.currentTarget.style.color = "#9090a0"; e.currentTarget.style.background = "transparent"; }}>
-                    <span style={{ color: "#5a5a6a", marginRight: 4, fontFamily: MONO }}>{agoLabel(a.date)}</span>
-                    {a.headline}
-                    <span style={{ color: "#6a6a7a", marginLeft: 4 }}>{a.source}</span>
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-        {/* Right column — quarterly & annual fundamentals table */}
-        {earningsBox && (
-          <div style={{ flex: "1.45 1 360px", minWidth: 0 }}>
-            <EarningsBox
-              quarters={earningsBox.qCols}
-              annuals={earningsBox.aCols}
-              est={earningsBox.est}
-              ARIA={ARIA}
-              source={earningsBox.source}
-            />
-          </div>
-        )}
-      </div>
-      </div>
-
-      {/* Prior earnings responses — EPS/Sales surprise + 1d/10d reaction */}
-      <div style={{ borderTop: `1px solid ${ARIA.border}`, borderBottom: `1px solid ${ARIA.border}`, padding: "3px 14px 4px" }}>
-        <div onClick={() => setErHistOpen((o) => { const n = !o; try { localStorage.setItem("tp-erhist-open", n ? "1" : "0"); } catch {} return n; })}
-          style={{ display: "flex", alignItems: "center", gap: 5, cursor: "pointer", userSelect: "none", fontSize: 10, fontWeight: 700, color: "#6a6a7a", textTransform: "uppercase", letterSpacing: 0.5, padding: "1px 0" }}
-          onMouseEnter={(e) => { e.currentTarget.style.color = "#9090a0"; }}
-          onMouseLeave={(e) => { e.currentTarget.style.color = "#6a6a7a"; }}
-          title="Prior earnings responses: EPS/Sales surprise vs estimates + the price reaction (announcement day and 10 sessions incl. drift). How does this name treat its reports?">
-          <span style={{ fontSize: 9 }}>{erHistOpen ? "▼" : "▶"}</span>
-          Earnings History{erHist?.ticker === ticker && erHist.history.length ? <span style={{ fontFamily: MONO, fontWeight: 500 }}>({erHist.history.length}q)</span> : ""}
-        </div>
-        {erHistOpen && (() => {
-          if (erHist?.ticker !== ticker) return <div style={{ fontSize: 10, color: "#4a4a5a", fontStyle: "italic", padding: "2px 0" }}>loading…</div>;
-          if (!erHist.history.length) return <div style={{ fontSize: 10, color: "#4a4a5a", fontStyle: "italic", padding: "2px 0" }}>No reported quarters.</div>;
-          const fmtRev = (v) => v == null ? "—" : v >= 1e9 ? (v / 1e9).toFixed(1) + "B" : (v / 1e6).toFixed(0) + "M";
-          const surpC = (v) => v == null ? ARIA.textMuted : v >= 0 ? ARIA.green : ARIA.red;
-          const rxC = (v) => v == null ? ARIA.textMuted : Math.abs(v) < 2 ? ARIA.textDim : v > 0 ? ARIA.green : ARIA.red;
-          const sp = (v, dec = 1) => v == null ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(dec)}%`;
-          const yoy = (v) => v == null ? "—" : Math.abs(v) >= 1000 ? `${v > 0 ? ">+999" : "<-999"}%` : `${v > 0 ? "+" : ""}${v.toFixed(0)}%`;
-          // Calendar-quarter shorthand: the quarter that ENDED most recently
-          // before the report date (a 05/20/26 report covers Q1 26').
-          const qtrTag = (d) => {
-            if (!d) return null;
-            const [y, m] = d.split("-").map(Number);
-            const qEnd = Math.floor((m - 1) / 3); // 0 = Jan-Mar report → prior Q4
-            const q = qEnd === 0 ? 4 : qEnd;
-            const yr = qEnd === 0 ? y - 1 : y;
-            return `Q${q} ${String(yr).slice(2)}'`;
-          };
-          // Minervini Code 33: a quarter "accelerates" when EPS YoY, Sales YoY
-          // and net margin are ALL higher than the prior quarter's. Three
-          // consecutive accelerating quarters = Code 33 → light-blue rows.
-          const H = erHist.history; // newest first
-          const accel = H.map((q, i) => {
-            const p = H[i + 1];
-            return !!(p && q.eps_yoy_pct != null && p.eps_yoy_pct != null && q.revenue_yoy_pct != null && p.revenue_yoy_pct != null && q.net_margin_pct != null && p.net_margin_pct != null
-              && q.eps_yoy_pct > p.eps_yoy_pct && q.revenue_yoy_pct > p.revenue_yoy_pct && q.net_margin_pct > p.net_margin_pct);
-          });
-          const code33 = H.map((_, i) => {
-            for (let k = Math.max(0, i - 2); k <= i; k++) {
-              if (accel[k] && accel[k + 1] && accel[k + 2]) return true;
-            }
-            return false;
-          });
-          const liveCode33 = accel[0] && accel[1] && accel[2];
-          const th = { padding: "3px 6px", fontSize: 10, fontWeight: 600, color: ARIA.textMuted, textTransform: "uppercase", letterSpacing: 0.35, textAlign: "right", borderBottom: `1px solid ${ARIA.border}`, whiteSpace: "nowrap" };
-          const td = { padding: "2px 6px", fontSize: 10, fontFamily: MONO, fontVariantNumeric: "tabular-nums", textAlign: "right", whiteSpace: "nowrap", borderBottom: `1px solid ${ARIA.border}40` };
-          return (
-            <div style={{ overflowX: "auto" }}>
-              <table style={{ borderCollapse: "collapse", width: "100%" }}>
-                <thead><tr>
-                  <th style={{ ...th, textAlign: "left" }}>Qtr</th>
-                  <th style={th} title="Reported EPS (surprise vs consensus)">EPS</th>
-                  <th style={th} title="EPS growth vs the same quarter a year ago (4 reports back)">YoY</th>
-                  <th style={th} title="EPS beat/miss vs consensus estimate">Surp</th>
-                  <th style={th} title="Reported revenue (surprise vs consensus)">Sales</th>
-                  <th style={th} title="Revenue growth vs the same quarter a year ago">YoY</th>
-                  <th style={th} title="Revenue beat/miss vs consensus estimate">Surp</th>
-                  <th style={th} title="ADJUSTED net margin for the reported quarter (street-basis EPS × diluted shares / revenue) — one-time GAAP items can't fake acceleration. Minervini Code 33: three straight quarters where EPS YoY, Sales YoY AND net margin all accelerate — those rows glow light blue.">NM%</th>
-                  <th style={th} title="Announcement-day close-to-close move (BMO/AMC inferred from which session moved more)">1D</th>
-                  <th style={th} title="Close 10 sessions after the pre-ER close vs the pre-ER close — total response incl. drift">10D</th>
-                </tr></thead>
-                <tbody>
-                  {liveCode33 ? (
-                    <tr><td colSpan={10} style={{ padding: "2px 6px", fontSize: 10, fontWeight: 700, color: ARIA.blue, background: `${ARIA.blue}14`, letterSpacing: 0.3 }} title="EPS YoY, Sales YoY and net margin have ALL accelerated for 3 straight quarters — Minervini's 'hitting on all cylinders' condition">CODE 33 — sales, earnings & margins accelerating 3 straight quarters</td></tr>
-                  ) : null}
-                  {erHist.history.map((q, qi) => (
-                    <tr key={q.date} style={{ background: code33[qi] ? `${ARIA.blue}1f` : "transparent" }} title={code33[qi] ? "Part of a Code 33 run — EPS YoY, Sales YoY and net margin all accelerating for 3+ consecutive quarters" : undefined}>
-                      <td style={{ ...td, textAlign: "left", color: ARIA.textDim }}>{q.date?.slice(2)}{(q.fiscal_label || qtrTag(q.date)) ? <span style={{ color: ARIA.textMuted }} title="Company fiscal quarter (matches the chart's ER markers)"> ({q.fiscal_label || qtrTag(q.date)})</span> : null}</td>
-                      <td style={{ ...td, color: ARIA.textDim }}>{q.eps_actual != null ? q.eps_actual.toFixed(2) : "—"}</td>
-                      <td style={{ ...td, color: surpC(q.eps_yoy_pct), fontWeight: q.eps_yoy_pct != null && q.eps_yoy_pct >= 25 ? 700 : 400 }}>{yoy(q.eps_yoy_pct)}</td>
-                      <td style={{ ...td, color: surpC(q.eps_surprise_pct), fontWeight: q.eps_surprise_pct != null && Math.abs(q.eps_surprise_pct) >= 10 ? 700 : 400 }}>{sp(q.eps_surprise_pct)}</td>
-                      <td style={{ ...td, color: ARIA.textDim }}>{fmtRev(q.revenue_actual)}</td>
-                      <td style={{ ...td, color: surpC(q.revenue_yoy_pct), fontWeight: q.revenue_yoy_pct != null && q.revenue_yoy_pct >= 20 ? 700 : 400 }}>{yoy(q.revenue_yoy_pct)}</td>
-                      <td style={{ ...td, color: surpC(q.revenue_surprise_pct), fontWeight: q.revenue_surprise_pct != null && Math.abs(q.revenue_surprise_pct) >= 5 ? 700 : 400 }}>{sp(q.revenue_surprise_pct)}</td>
-                      <td style={{ ...td, color: accel[qi] ? ARIA.blue : ARIA.textDim, fontWeight: accel[qi] ? 700 : 400 }}>{q.net_margin_pct != null ? `${q.net_margin_pct.toFixed(1)}%` : "—"}</td>
-                      <td style={{ ...td, color: rxC(q.day1_pct), fontWeight: q.day1_pct != null && Math.abs(q.day1_pct) >= 5 ? 700 : 400 }}>{sp(q.day1_pct)}</td>
-                      <td style={{ ...td, color: rxC(q.day10_pct), fontWeight: q.day10_pct != null && Math.abs(q.day10_pct) >= 5 ? 700 : 400 }}>{sp(q.day10_pct)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          );
-        })()}
-      </div>
-
-      {/* Risk Management Dashboard */}
+      {/* Risk Management Dashboard (expanded directly below header/risk bar when TRADE is toggled on) */}
       {showTrade && (() => {
         const inputStyle = {
           width: 80, fontSize: 10.5, padding: "2px 5px", background: ARIA.bg,
@@ -2590,7 +2141,7 @@ export function ChartPanelInline({
         const headBg = ARIA.bgRow;
         const colColors = [ARIA.red, "#ea580c", ARIA.yellow, ARIA.textDim, "#f97316"];
         return (
-          <div style={{ borderBottom: `1px solid ${ARIA.border}`, background: ARIA.bgRow, padding: "8px 14px" }}>
+          <div style={{ borderBottom: `1px solid ${ARIA.border}`, background: ARIA.bgRow, padding: "8px 14px", flexShrink: 0 }}>
             <TradeStrikeGuardrailBanner A={ARIA} sector={stockInfo.sector} industry={stockInfo.industry} ticker={ticker} compact />
             {/* Input row */}
             <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 8, flexWrap: "wrap" }}>
@@ -2662,6 +2213,702 @@ export function ChartPanelInline({
               </table>
             )}
           </div>
+        );
+      })()}
+
+      {/* Compact Below-Chart Detail Tab Strip + Active Tab Body */}
+      {(() => {
+        const oneilIx = getCachedOneilIndex(stockMap);
+        const op = extractOneilProfile(stockInfo, oneilIx, liveQuote);
+        const inst = extract13fMetrics(stockInfo);
+        const isRecentIpo = stockInfo.ipo_date && (op?.isNewAmerica || (Date.now() - new Date(stockInfo.ipo_date).getTime()) < 157788000000);
+        const dossierHeadlineCount = leaderDossier?.catalysts?.length || news.length || stockInfo._newsPipe?.length || 0;
+        const erHistList = erHist?.ticker === ticker && Array.isArray(erHist.history) ? erHist.history : null;
+        const erHistCount = erHistList ? erHistList.length : 0;
+        const hasLiveCode33 = Boolean(
+          erHistList && erHistList.length >= 4 && [0, 1, 2].every((idx) => {
+            const q = erHistList[idx];
+            const p = erHistList[idx + 1];
+            return p && q.eps_yoy_pct != null && p.eps_yoy_pct != null
+              && q.revenue_yoy_pct != null && p.revenue_yoy_pct != null
+              && q.net_margin_pct != null && p.net_margin_pct != null
+              && q.eps_yoy_pct > p.eps_yoy_pct
+              && q.revenue_yoy_pct > p.revenue_yoy_pct
+              && q.net_margin_pct > p.net_margin_pct;
+          })
+        );
+
+        const tabs = [
+          {
+            id: "dossier",
+            label: "🧭 Dossier & Catalysts",
+            count: dossierHeadlineCount > 0 ? `(${dossierHeadlineCount})` : null,
+            badge: null,
+          },
+          {
+            id: "fundamentals",
+            label: "📊 Fundamentals",
+            count: null,
+            badge: null,
+          },
+          {
+            id: "erhist",
+            label: "📅 Earnings History",
+            count: erHistCount > 0 ? `(${erHistCount}q)` : null,
+            badge: hasLiveCode33 ? "C33" : null,
+          },
+        ];
+
+        const hasCompactDossierFlags = Boolean(
+          stockInfo.ipo_date ||
+          description ||
+          inst?.insiderCluster ||
+          op?.baseOnBase ||
+          op?.washOverWarning ||
+          (op?.sellFlags && op.sellFlags.length > 0)
+        );
+
+        return (
+          <>
+            {/* Compact Tab Strip */}
+            <div
+              role="tablist"
+              aria-label="Chart detail sections"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 6,
+                padding: "5px 14px",
+                borderTop: `1px solid ${ARIA.border}`,
+                borderBottom: `1px solid ${ARIA.border}`,
+                background: ARIA.bgCard,
+                flexShrink: 0,
+                flexWrap: "wrap",
+              }}
+            >
+              {tabs.map((tab) => {
+                const active = detailsOpen && detailTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => selectDetailTab(tab.id)}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 5,
+                      padding: "3px 9px",
+                      borderRadius: 5,
+                      fontSize: 10.5,
+                      fontWeight: active ? 700 : 600,
+                      cursor: "pointer",
+                      background: active ? `${ARIA.cyan || ARIA.blue}1c` : "transparent",
+                      border: `1px solid ${active ? (ARIA.cyan || ARIA.blue) : "transparent"}`,
+                      color: active ? ARIA.text : ARIA.textMuted,
+                      transition: "background 120ms ease, color 120ms ease",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    <span>{tab.label}</span>
+                    {tab.count && (
+                      <span style={{ fontFamily: MONO, fontSize: 9.5, color: active ? (ARIA.cyan || ARIA.blue) : ARIA.textMuted, fontWeight: 600 }}>
+                        {tab.count}
+                      </span>
+                    )}
+                    {tab.badge && (
+                      <span
+                        title="Minervini Code 33 active — EPS YoY, Sales YoY & net margin accelerated 3 straight quarters"
+                        style={{
+                          fontFamily: MONO,
+                          fontSize: 8.5,
+                          fontWeight: 800,
+                          padding: "0 4px",
+                          borderRadius: 3,
+                          color: ARIA.blue,
+                          background: `${ARIA.blue}22`,
+                          border: `1px solid ${ARIA.blue}66`,
+                        }}
+                      >
+                        {tab.badge}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+
+              <button
+                type="button"
+                onClick={toggleDetailsOpen}
+                aria-expanded={detailsOpen}
+                title={detailsOpen ? "Collapse details below chart to maximize chart workspace" : "Expand details below chart"}
+                style={{
+                  marginLeft: "auto",
+                  background: "transparent",
+                  border: `1px solid ${ARIA.border}`,
+                  borderRadius: 4,
+                  padding: "2px 8px",
+                  fontSize: 10,
+                  fontFamily: MONO,
+                  fontWeight: 600,
+                  color: ARIA.textMuted,
+                  cursor: "pointer",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {detailsOpen ? "Hide Details ▴" : "Show Details ▾"}
+              </button>
+            </div>
+
+            {/* Active Tab Content */}
+            {detailsOpen && (
+              <div style={{ flexShrink: 0, borderBottom: `1px solid ${ARIA.border}` }}>
+                {detailTab === "dossier" && (
+                  <div style={{ padding: "8px 14px 10px" }}>
+                    {hasCompactDossierFlags && (
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 6,
+                          flexWrap: "wrap",
+                          fontSize: 10.5,
+                          color: ARIA.textDim,
+                          marginBottom: 4,
+                          lineHeight: 1.4,
+                        }}
+                      >
+                        {stockInfo.ipo_date && (
+                          <span
+                            title={op?.isNewAmerica ? `O'Neil 'New America' young IPO (${op.ipoAgeLabel} old — 3m–3y sweet spot)` : "IPO Date"}
+                            style={{
+                              fontFamily: MONO,
+                              fontSize: 9.5,
+                              fontWeight: 700,
+                              color: op?.isNewAmerica ? (ARIA.cyan || "#38bdf8") : isRecentIpo ? ARIA.green : ARIA.textDim,
+                              whiteSpace: "nowrap",
+                            }}
+                          >
+                            IPO {stockInfo.ipo_date}{op?.ipoAgeLabel ? ` (${op.ipoAgeLabel})` : ""}
+                          </span>
+                        )}
+                        {inst?.insiderCluster && (
+                          <span
+                            title={`Form 4 Insider Cluster Buy (${inst.insiderBuyers ?? "multi"} buyers in 90d${inst.insiderBuyUsd ? ` · $${Math.round(inst.insiderBuyUsd / 1e3).toLocaleString()}K` : ""})`}
+                            style={{ fontSize: 9, fontFamily: MONO, fontWeight: 800, padding: "0 4px", borderRadius: 3, color: ARIA.cyan || "#22d3ee", background: `${ARIA.cyan || "#22d3ee"}1a`, border: `1px solid ${ARIA.cyan || "#22d3ee"}55`, whiteSpace: "nowrap" }}
+                          >
+                            INSIDER CLUSTER
+                          </span>
+                        )}
+                        {op?.baseOnBase && (
+                          <span
+                            title="O'Neil Ch. 15: Base-on-Top-of-a-Base coiled spring"
+                            style={{ fontSize: 9, fontFamily: MONO, fontWeight: 800, padding: "0 4px", borderRadius: 3, color: ARIA.cyan || "#38bdf8", background: `${ARIA.cyan || "#38bdf8"}1a`, border: `1px solid ${ARIA.cyan || "#38bdf8"}55`, whiteSpace: "nowrap" }}
+                          >
+                            BASE-ON-BASE
+                          </span>
+                        )}
+                        {op?.washOverWarning && (
+                          <span
+                            title="O'Neil Ch. 18 Wash-Over Warning: top leader in this industry group is cracking"
+                            style={{ fontSize: 9, fontFamily: MONO, fontWeight: 800, padding: "0 4px", borderRadius: 3, color: "#fbbf24", background: "#fbbf241f", border: "1px solid #fbbf2466", whiteSpace: "nowrap" }}
+                          >
+                            ⚠ WASH-OVER
+                          </span>
+                        )}
+                        {op?.sellFlags?.slice(0, 2).map((f) => {
+                          const fc = f.tone === "red" ? ARIA.red : f.tone === "amber" ? "#fbbf24" : ARIA.green;
+                          return (
+                            <span
+                              key={f.code}
+                              title={f.tip}
+                              style={{ fontSize: 9, fontFamily: MONO, fontWeight: 800, padding: "0 4px", borderRadius: 3, color: fc, background: `${fc}1f`, border: `1px solid ${fc}55`, whiteSpace: "nowrap" }}
+                            >
+                              {f.code}
+                            </span>
+                          );
+                        })}
+                        {description && (
+                          <span
+                            title={description}
+                            style={{
+                              color: ARIA.textMuted,
+                              overflow: "hidden",
+                              textOverflow: "ellipsis",
+                              whiteSpace: "nowrap",
+                              flex: "1 1 220px",
+                              minWidth: 0,
+                            }}
+                          >
+                            {description}
+                          </span>
+                        )}
+                      </div>
+                    )}
+                    {leaderDossier ? (
+                      <LeaderDossierCard dossier={leaderDossier} A={ARIA} defaultExpanded={true} />
+                    ) : (
+                      <div style={{ fontSize: 10.5, color: ARIA.textMuted, fontStyle: "italic", padding: "6px 0" }}>
+                        Dossier unavailable for {ticker}.
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {detailTab === "fundamentals" && (() => {
+                  const csColor = (l) => (l === "A+" || l === "A") ? ARIA.green : l === "B" ? ARIA.blue : l === "C" ? ARIA.yellow : l === "D" ? "#f59e0b" : l === "F" ? ARIA.red : ARIA.textMuted;
+                  const pctColor = (v) => v == null ? ARIA.textMuted : v >= 80 ? ARIA.green : v >= 50 ? ARIA.blue : v >= 30 ? ARIA.yellow : ARIA.textDim;
+                  const rsRank = rsScoreMap.get(ticker) ?? stockInfo?.rs_rank ?? null;
+                  const rsColor = rsRank == null ? ARIA.textMuted : rsRank >= 90 ? ARIA.green : rsRank >= 70 ? ARIA.blue : rsRank >= 50 ? ARIA.yellow : ARIA.textDim;
+                  const ext = stockInfo?.dist_20dma_atrx ?? null;
+                  const extColor = ext == null ? ARIA.textMuted : Math.abs(ext) <= 2 ? ARIA.green : ARIA.textDim;
+                  const baseW = stockInfo?.base_weeks ?? null;
+                  const basePos = stockInfo?.base_pos_pct ?? null;
+                  const baseColor = !baseW ? ARIA.textMuted : (baseW >= 6 && (basePos == null || basePos >= 50)) ? ARIA.green : baseW >= 3 ? ARIA.blue : ARIA.textDim;
+                  const stageClr = !op?.stage ? ARIA.textMuted : op.stage === "1B" ? ARIA.green : op.stage === "2B" ? (ARIA.cyan || "#38bdf8") : op.stage === "3B" ? "#fbbf24" : ARIA.red;
+
+                  const emaItems = [
+                    ["10E", emaExt?.ema10, 2.0, 3.5],
+                    ["21E", emaExt?.ema21, 2.0, 3.5],
+                    ["50E", emaExt?.ema50, 3.5, 5.0],
+                  ];
+                  const hasEmaExt = emaItems.some(([, v]) => v?.atrX != null);
+
+                  const projMult = projectedVol && avg30Vol ? projectedVol / avg30Vol : null;
+                  const projColor = projMult == null ? ARIA.textMuted : projMult >= 2 ? ARIA.purple : projMult >= 1.3 ? ARIA.green : projMult < 0.7 ? ARIA.textMuted : ARIA.textDim;
+                  const volDiffers = projectedVol && liveVol && Math.abs(projectedVol - liveVol) / Math.max(liveVol, 1) > 0.04;
+
+                  const netColor = inst?.netPct == null ? ARIA.textMuted : inst.netPct > 0 ? ARIA.green : inst.netPct < 0 ? ARIA.red : ARIA.textDim;
+                  const strongNet = inst?.netPct != null && Math.abs(inst.netPct) >= 5;
+                  const tip13f = inst ? [
+                    inst.netPct != null ? `13F ${inst.quarter || ""} Net % Change: ${inst.netPct > 0 ? "+" : ""}${inst.netPct.toFixed(2)}%` : null,
+                    inst.netShares != null ? `Net Shares: ${format13fShares(inst.netShares)}` : null,
+                    inst.top10Pct != null ? `Top-10 Concentration: ${inst.top10Pct.toFixed(1)}%` : null,
+                    inst.transPct != null ? `Inst Trans: ${inst.transPct > 0 ? "+" : ""}${inst.transPct.toFixed(1)}%` : null,
+                    inst.filingDate ? `Latest Filing: ${inst.filingDate}` : null,
+                  ].filter(Boolean).join(" · ") : "";
+                  const hasFlowPart = Boolean(inst && (inst.netPct != null || inst.holders != null || inst.ownPct != null || inst.udv20 != null || inst.pp30 > 0));
+                  const hasStabPart = Boolean(op && op.stabRank != null);
+
+                  const rowStyle = {
+                    display: "flex",
+                    alignItems: "center",
+                    flexWrap: "wrap",
+                    gap: "4px 10px",
+                    fontSize: 10,
+                    fontFamily: MONO,
+                    lineHeight: 1.5,
+                    marginBottom: 5,
+                  };
+                  const sep = <span style={{ color: ARIA.border }}>·</span>;
+                  const stat = (label, node, title) => (
+                    <span title={title} style={{ display: "inline-flex", alignItems: "baseline", gap: 3, whiteSpace: "nowrap" }}>
+                      <span style={{ color: ARIA.textMuted }}>{label}</span>{node}
+                    </span>
+                  );
+
+                  return (
+                    <div style={{ padding: "10px 14px 12px" }}>
+                      <div style={{ display: "flex", alignItems: "flex-start", gap: 16, flexWrap: "wrap" }}>
+                        {/* Left column — company header + CANSLIM/structure/13F/O'Neil flags + description */}
+                        <div style={{ flex: earningsBox ? "1 1 300px" : "1 1 100%", minWidth: 0 }}>
+                          {/* Company Name + Grade + RS + 52W + Leadership Tier + Action Badges */}
+                          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 6 }}>
+                            <span style={{ fontSize: 12, color: ARIA.text, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                              {stockInfo.company || ticker}
+                            </span>
+                            {grade && (
+                              setupEval?.scored ? (
+                                <button
+                                  type="button"
+                                  onClick={() => setWhyOpen(true)}
+                                  aria-label={`Inspect why ${ticker} scored ${grade} ${gradeScore ?? ""}`}
+                                  title={gradeTip}
+                                  style={{ fontSize: 10, fontFamily: MONO, fontWeight: 800, padding: "0.5px 6px", borderRadius: 3, background: gradeColor + "22", border: `1px solid ${gradeColor}66`, color: gradeColor, cursor: "pointer", lineHeight: "15px" }}
+                                >
+                                  {grade}{gradeScore != null ? ` ${gradeScore}` : ""}
+                                </button>
+                              ) : (
+                                <span title={gradeTip} style={{ fontSize: 10, fontFamily: MONO, fontWeight: 800, padding: "0.5px 5px", borderRadius: 3, background: gradeColor + "22", border: `1px solid ${gradeColor}55`, color: gradeColor }}>
+                                  {grade}{gradeScore != null ? ` ${gradeScore}` : ""}
+                                </span>
+                              )
+                            )}
+                            <span style={{ fontSize: 10, fontFamily: MONO, display: "inline-flex", alignItems: "baseline", gap: 3, whiteSpace: "nowrap" }} title="Relative Strength rank (0–99)">
+                              <span style={{ color: ARIA.textMuted }}>RS</span>
+                              <span style={{ color: rsColor, fontWeight: 700 }}>{rsRank != null ? rsRank : "—"}</span>
+                            </span>
+                            {fromHi != null && (
+                              <span style={{ fontSize: 10, fontFamily: MONO, display: "inline-flex", alignItems: "baseline", gap: 3, whiteSpace: "nowrap" }} title="% off 52-week high">
+                                <span style={{ color: ARIA.textMuted }}>52W</span>
+                                <span style={{ color: fromHi >= -20 ? ARIA.green : ARIA.textDim, fontWeight: fromHi >= -20 ? 700 : 400 }}>
+                                  {fromHi > 0 ? "+" : ""}{fromHi.toFixed(1)}%
+                                </span>
+                              </span>
+                            )}
+                            {atrStrength?.horizons && (() => {
+                              const h1 = atrStrength.horizons["1m"];
+                              const h3 = atrStrength.horizons["3m"];
+                              const h6 = atrStrength.horizons["6m"];
+                              const h12 = atrStrength.horizons["12m"];
+                              const primary = h3?.atrAboveLow ?? h12?.atrAboveLow ?? null;
+                              if (primary == null) return null;
+                              const pCol = primary >= 6 ? ARIA.green : primary >= 3 ? ARIA.cyan : primary < 1.5 ? ARIA.red : ARIA.textDim;
+                              const tip = [
+                                `Volatility-Normalized Strength (Wilder ATR14 $${atrStrength.atr?.toFixed(2) ?? "—"} · ${atrStrength.atrPct?.toFixed(1) ?? "—"}%)`,
+                                h1 ? `1M Low $${h1.low}: +${h1.atrAboveLow.toFixed(2)} ATR (${h1.atrBelowHigh != null ? `-${h1.atrBelowHigh.toFixed(1)}↓Hi` : "—"})` : null,
+                                h3 ? `3M Low $${h3.low}: +${h3.atrAboveLow.toFixed(2)} ATR (${h3.atrBelowHigh != null ? `-${h3.atrBelowHigh.toFixed(1)}↓Hi` : "—"})` : null,
+                                h6 ? `6M Low $${h6.low}: +${h6.atrAboveLow.toFixed(2)} ATR (${h6.atrBelowHigh != null ? `-${h6.atrBelowHigh.toFixed(1)}↓Hi` : "—"})` : null,
+                                h12 ? `12M Low $${h12.low}: +${h12.atrAboveLow.toFixed(2)} ATR (${h12.atrBelowHigh != null ? `-${h12.atrBelowHigh.toFixed(1)}↓Hi` : "—"})` : null,
+                              ].filter(Boolean).join("\n");
+                              return (
+                                <span
+                                  title={tip}
+                                  style={{
+                                    fontSize: 9.5,
+                                    fontFamily: MONO,
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    gap: 4,
+                                    padding: "0.5px 5px",
+                                    borderRadius: 4,
+                                    background: `${pCol}16`,
+                                    border: `1px solid ${pCol}44`,
+                                    color: pCol,
+                                    whiteSpace: "nowrap",
+                                  }}
+                                >
+                                  <span style={{ color: ARIA.textMuted, fontWeight: 700 }}>ATR↑</span>
+                                  {h1 && <span>1M <strong>{h1.atrAboveLow.toFixed(1)}</strong></span>}
+                                  {h3 && <span>3M <strong>{h3.atrAboveLow.toFixed(1)}</strong></span>}
+                                  {h6 && <span>6M <strong>{h6.atrAboveLow.toFixed(1)}</strong></span>}
+                                  {h12 && <span>12M <strong>{h12.atrAboveLow.toFixed(1)}</strong></span>}
+                                </span>
+                              );
+                            })()}
+                            <TierMark t={ticker} label />
+                            {has9M && <span style={badgeStyle("#f59e0b")} title="Unusual institutional volume">9M</span>}
+                            {!!stockInfo.two_day_tight && <span style={badgeStyle("#f472b6")} title="2-Days-Tight — last two closes within 1% + narrowing range, above the 50sma. Breakout candidate.">T2</span>}
+                            {!!stockInfo.de_ready && <span style={badgeStyle("#fb923c")} title={`Delayed Entry ready (2-7d post-gap, tight + narrowing, holding 4-EMA). Entry = break of ${stockInfo.de_trigger ?? "recent highs"}${stockInfo.de_hold ? ` · gap ${stockInfo.de_hold} (${stockInfo.de_hold_score}/5)` : ""}${stockInfo._epq ? ` · EP quality ${stockInfo._epq}` : ""}${stockInfo._newsPipe ? `\nCatalyst: ${stockInfo._newsPipe[0]}` : ""}`}>DE{stockInfo.de_trigger ? ` ${stockInfo.de_trigger}` : ""}{stockInfo.de_hold === "HELD" ? " ✓" : ""}</span>}
+                          </div>
+
+                          {/* Line 1: ADR% + Live Tape & Volume */}
+                          {(adr != null || liveQuote) && (
+                            <div style={rowStyle}>
+                              <span title="20-day Average Daily Range %" style={{ whiteSpace: "nowrap" }}>
+                                <span style={{ color: ARIA.textMuted }}>ADR </span>
+                                <span style={{ color: adr != null && adr >= 4 ? ARIA.cyan : ARIA.textDim, fontWeight: adr != null && adr >= 4 ? 700 : 400 }}>
+                                  {adr != null ? `${adr.toFixed(1)}%` : "\u2014"}
+                                </span>
+                              </span>
+                              {liveQuote && (
+                                <>
+                                  {[
+                                    ["Day", chgPct, "Change vs yesterday's close"],
+                                    ["Open", fromOpenPct, "Change since today's open"],
+                                  ].map(([lbl, v, tip]) => (
+                                    <span key={lbl} title={tip} style={{ whiteSpace: "nowrap" }}>
+                                      <span style={{ color: ARIA.textMuted }}>{lbl} </span>
+                                      <span style={{ color: v == null ? ARIA.textMuted : v >= 0 ? ARIA.green : ARIA.red, fontWeight: 700 }}>
+                                        {v == null ? "\u2014" : `${v >= 0 ? "+" : ""}${v.toFixed(2)}%`}
+                                      </span>
+                                    </span>
+                                  ))}
+                                  <span title="ZVR — today's volume ÷ a normal day's volume by this time (1.00× = normal pace)" style={{ whiteSpace: "nowrap" }}>
+                                    <span style={{ color: ARIA.textMuted }}>ZVR </span>
+                                    <span style={{ color: zvr == null ? ARIA.textMuted : zvr >= 2 ? ARIA.purple : zvr >= 1.3 ? ARIA.green : zvr < 0.7 ? ARIA.textMuted : ARIA.textDim, fontWeight: 700 }}>
+                                      {zvr == null ? "\u2014" : `${zvr.toFixed(2)}×`}
+                                    </span>
+                                  </span>
+                                  {(liveVol > 0 || avg30Vol > 0) && (
+                                    <>
+                                      {sep}
+                                      <span title={`Today ${fmtVolShort(liveVol)} · Projected ${fmtVolShort(projectedVol)} · 30d Avg ${fmtVolShort(avg30Vol)}${projMult != null ? ` (${projMult.toFixed(2)}× 30d avg)` : ""}`} style={{ whiteSpace: "nowrap" }}>
+                                        <span style={{ color: ARIA.textMuted }}>Vol </span>
+                                        <span style={{ color: ARIA.text, fontWeight: 700 }}>{fmtVolShort(liveVol)}</span>
+                                        {volDiffers && <span style={{ color: ARIA.textMuted }}> → </span>}
+                                        {volDiffers && <span style={{ color: projColor, fontWeight: 700 }}>{fmtVolShort(projectedVol)}</span>}
+                                        {projMult != null && (
+                                          <span style={{ color: projColor, fontWeight: 700 }}> ({projMult.toFixed(1)}×)</span>
+                                        )}
+                                      </span>
+                                    </>
+                                  )}
+                                </>
+                              )}
+                            </div>
+                          )}
+
+                          {/* Line 2: ER Date, CAN SLIM, EPS & Rev */}
+                          <div style={rowStyle}>
+                            {nextErDisp && (
+                              <>
+                                {stat(
+                                  "ER",
+                                  <span style={{ color: (erDaysRaw != null && erDaysRaw >= 0 && erDaysRaw <= 21) ? ARIA.red : ARIA.textDim, fontWeight: (erDaysRaw != null && erDaysRaw >= 0 && erDaysRaw <= 21) ? 700 : 600 }}>
+                                    {nextErDisp}{erTimingRaw ? ` ${erTimingRaw}` : ""}
+                                  </span>,
+                                  `Next earnings date${erCountdown ? ` (${erCountdown})` : ""}`
+                                )}
+                                {sep}
+                              </>
+                            )}
+                            {stat("CANSLIM", <span style={{ color: csColor(canslimGrade), fontWeight: 700 }}>{canslimGrade}</span>, "CANSLIM composite — unweighted average of O'Neil/IBD's gradeable criteria")}
+                            {stat(
+                              "EPS",
+                              <span style={{ color: pctColor(epsPct), fontWeight: 700 }}>
+                                {epsPct != null ? `${epsPct}` : "—"}
+                                {(stockInfo.eps_accel || op?.isAccelerating) && <span style={{ color: ARIA.green, marginLeft: 1 }}>▲</span>}
+                              </span>,
+                              stockInfo.eps_tip || `EPS Rating (1–99)${op?.epsYoy != null ? ` · Cur Q EPS YoY ${op.epsYoy > 0 ? "+" : ""}${Math.round(op.epsYoy)}%` : ""}${op?.roePct != null ? ` · ROE ${Math.round(op.roePct)}%` : ""}`
+                            )}
+                            {stat("Rev", <span style={{ color: pctColor(revPct), fontWeight: 700 }}>{revPct != null ? `${revPct}` : "—"}</span>, "Revenue growth (YoY) percentile vs the full universe")}
+                          </div>
+
+                          {/* Line 3: Base Structure & EMA ATR Extension */}
+                          <div style={rowStyle}>
+                            {stat(
+                              "Base",
+                              <span style={{ display: "inline-flex", alignItems: "baseline", gap: 4 }}>
+                                <span style={{ color: baseColor, fontWeight: 700 }}>{baseW ? `${baseW % 1 === 0 ? baseW : baseW.toFixed(1)}w` : "—"}</span>
+                                {op?.stage && <span style={{ color: stageClr, fontWeight: 800 }}>{op.stage}</span>}
+                              </span>,
+                              `Base duration & O'Neil stage — ${baseW ? `${baseW}w consolidating` : "no active base"}${basePos != null ? ` (${basePos}th %ile of range)` : ""}${op?.stage ? ` · Stage ${op.stage} (${op.isEarlyStage ? "early-stage constructive" : "late-stage caution"})` : ""}`
+                            )}
+                            {sep}
+                            {hasEmaExt ? (
+                              <span style={{ display: "inline-flex", alignItems: "baseline", gap: 6, whiteSpace: "nowrap" }}>
+                                <span style={{ color: ARIA.textMuted }}>ATR×</span>
+                                {emaItems.map(([lbl, v, goodMax, warnMax]) => {
+                                  if (v?.atrX == null) return null;
+                                  const x = v.atrX;
+                                  const c = x < (lbl === "50E" ? 0 : -1.0)
+                                    ? ARIA.red
+                                    : x <= goodMax
+                                    ? ARIA.green
+                                    : x <= warnMax
+                                    ? "#f59e0b"
+                                    : ARIA.red;
+                                  const tip = `${lbl.replace("E", " EMA")}: $${v.ema.toFixed(2)} · ${v.pct >= 0 ? "+" : ""}${v.pct.toFixed(1)}% · ${x >= 0 ? "+" : ""}${x.toFixed(1)}× ATR${emaExt?.atr ? ` (14d ATR $${emaExt.atr.toFixed(2)})` : ""}`;
+                                  return (
+                                    <span key={lbl} title={tip} style={{ display: "inline-flex", alignItems: "baseline", gap: 2 }}>
+                                      <span style={{ color: ARIA.textMuted }}>{lbl}</span>
+                                      <span style={{ color: c, fontWeight: 700 }}>{x > 0 ? `+${x.toFixed(1)}` : x.toFixed(1)}×</span>
+                                    </span>
+                                  );
+                                })}
+                              </span>
+                            ) : (
+                              stat("Ext", <span style={{ color: extColor, fontWeight: 700 }}>{ext != null ? `${ext.toFixed(1)}×` : "—"}</span>, "Extension from the 20-day MA in ATR multiples.")
+                            )}
+                          </div>
+
+                          {/* Line 4: Institutional Flow, Group Leadership & Active O'Neil Signals */}
+                          {(inst || op) && (
+                            <div style={{ ...rowStyle, marginBottom: 8 }}>
+                              {inst?.netPct != null && (
+                                <span title={tip13f} style={{ whiteSpace: "nowrap" }}>
+                                  <span style={{ color: ARIA.textMuted }}>13F </span>
+                                  <span
+                                    style={{
+                                      color: netColor,
+                                      fontWeight: 800,
+                                      padding: strongNet ? "0 4px" : 0,
+                                      borderRadius: 3,
+                                      background: strongNet ? `${netColor}1f` : "transparent",
+                                      border: strongNet ? `1px solid ${netColor}55` : "none",
+                                    }}
+                                  >
+                                    {inst.netPct > 0 ? "+" : ""}{inst.netPct.toFixed(1)}%
+                                  </span>
+                                  {inst.quarter && <span style={{ color: ARIA.textMuted, fontSize: 9 }}> ({inst.quarter})</span>}
+                                </span>
+                              )}
+                              {inst?.holders != null && (
+                                <span title={`${inst.holders.toLocaleString()} institutional funds holding${inst.newHolders > 0 ? ` · ${inst.newHolders} brand-new positions this quarter` : ""}`} style={{ whiteSpace: "nowrap" }}>
+                                  <span style={{ color: ARIA.textMuted }}>Funds </span>
+                                  <span style={{ color: ARIA.textDim, fontWeight: 600 }}>{inst.holders.toLocaleString()}</span>
+                                  {inst.newHolders > 0 && (
+                                    <span style={{ color: ARIA.green, fontWeight: 700 }}> (+{inst.newHolders})</span>
+                                  )}
+                                </span>
+                              )}
+                              {inst?.ownPct != null && (
+                                <span title={`Institutional ownership: ${inst.ownPct.toFixed(1)}%${inst.transPct != null ? ` · Inst Trans: ${inst.transPct > 0 ? "+" : ""}${inst.transPct.toFixed(1)}%` : ""}`} style={{ whiteSpace: "nowrap" }}>
+                                  <span style={{ color: ARIA.textMuted }}>Inst </span>
+                                  <span style={{ color: ARIA.textDim, fontWeight: 600 }}>{Math.round(inst.ownPct)}%</span>
+                                </span>
+                              )}
+                              {inst?.udv20 != null && (
+                                <span title="20-day Up/Down volume ratio (≥1.4 = tape accumulation, ≤0.7 = distribution)" style={{ whiteSpace: "nowrap" }}>
+                                  <span style={{ color: ARIA.textMuted }}>UDV </span>
+                                  <span style={{ color: inst.udv20 >= 1.4 ? ARIA.green : inst.udv20 <= 0.7 ? ARIA.red : ARIA.textDim, fontWeight: inst.udv20 >= 1.4 || inst.udv20 <= 0.7 ? 700 : 600 }}>
+                                    {inst.udv20.toFixed(2)}×
+                                  </span>
+                                </span>
+                              )}
+                              {inst?.pp30 > 0 && (
+                                <span title={`${inst.pp30} Pocket Pivots in last 30 sessions`} style={{ whiteSpace: "nowrap" }}>
+                                  <span style={{ color: ARIA.textMuted }}>PP </span>
+                                  <span style={{ color: inst.pp30 >= 2 ? ARIA.green : ARIA.textDim, fontWeight: 700 }}>{inst.pp30}</span>
+                                </span>
+                              )}
+                              {hasFlowPart && hasStabPart && sep}
+                              {op?.stabRank != null && (
+                                <span title="5-Year Earnings Stability Rank (1–99; lower = steadier, <25 ideal per O'Neil Ch. 2)" style={{ whiteSpace: "nowrap" }}>
+                                  <span style={{ color: ARIA.textMuted }}>Stab </span>
+                                  <span style={{ color: op.stabRank <= 25 ? ARIA.green : op.stabRank >= 70 ? "#fbbf24" : ARIA.textDim, fontWeight: op.stabRank <= 25 ? 700 : 600 }}>
+                                    {op.stabRank}
+                                  </span>
+                                </span>
+                              )}
+                              {inst?.insiderCluster && (
+                                <span
+                                  title={`Form 4 Insider Cluster Buy (${inst.insiderBuyers ?? "multi"} buyers in 90d${inst.insiderBuyUsd ? ` · $${Math.round(inst.insiderBuyUsd / 1e3).toLocaleString()}K` : ""})`}
+                                  style={{ fontSize: 9, fontWeight: 800, padding: "0 4px", borderRadius: 3, color: ARIA.cyan || "#22d3ee", background: `${ARIA.cyan || "#22d3ee"}1a`, border: `1px solid ${ARIA.cyan || "#22d3ee"}55` }}
+                                >
+                                  INSIDER CLUSTER
+                                </span>
+                              )}
+                              {op?.baseOnBase && (
+                                <span
+                                  title="O'Neil Ch. 15: Base-on-Top-of-a-Base coiled spring"
+                                  style={{ fontSize: 9, fontWeight: 800, padding: "0 4px", borderRadius: 3, color: ARIA.cyan || "#38bdf8", background: `${ARIA.cyan || "#38bdf8"}1a`, border: `1px solid ${ARIA.cyan || "#38bdf8"}55` }}
+                                >
+                                  BASE-ON-BASE
+                                </span>
+                              )}
+                              {op?.washOverWarning && (
+                                <span
+                                  title="O'Neil Ch. 18 Wash-Over Warning: top leader in this industry group is cracking"
+                                  style={{ fontSize: 9, fontWeight: 800, padding: "0 4px", borderRadius: 3, color: "#fbbf24", background: "#fbbf241f", border: "1px solid #fbbf2466" }}
+                                >
+                                  ⚠ WASH-OVER
+                                </span>
+                              )}
+                              {op?.sellFlags?.slice(0, 2).map((f) => {
+                                const fc = f.tone === "red" ? ARIA.red : f.tone === "amber" ? "#fbbf24" : ARIA.green;
+                                return (
+                                  <span
+                                    key={f.code}
+                                    title={f.tip}
+                                    style={{ fontSize: 9, fontWeight: 800, padding: "0 4px", borderRadius: 3, color: fc, background: `${fc}1f`, border: `1px solid ${fc}55` }}
+                                  >
+                                    {f.code}
+                                  </span>
+                                );
+                              })}
+                            </div>
+                          )}
+
+                          {/* IPO Date + Company Description */}
+                          <div style={{ fontSize: 10.5, color: ARIA.textDim, lineHeight: 1.48, paddingTop: 4, borderTop: `1px solid ${ARIA.border}` }}>
+                            {stockInfo.ipo_date && (
+                              <span
+                                title={op?.isNewAmerica ? `O'Neil 'New America' young IPO (${op.ipoAgeLabel} old — 3m–3y sweet spot)` : "IPO Date"}
+                                style={{ fontFamily: MONO, fontSize: 10, fontWeight: 700, color: op?.isNewAmerica ? (ARIA.cyan || "#38bdf8") : isRecentIpo ? ARIA.green : ARIA.textDim, marginRight: 6 }}
+                              >
+                                IPO {stockInfo.ipo_date}{op?.ipoAgeLabel ? ` (${op.ipoAgeLabel})` : ""}{description ? " ·" : ""}
+                              </span>
+                            )}
+                            {description || (!stockInfo.ipo_date && <span style={{ fontSize: 10, color: ARIA.textMuted, fontStyle: "italic" }}>No description available.</span>)}
+                          </div>
+                        </div>
+
+                        {/* Right column — quarterly & annual fundamentals table */}
+                        {earningsBox && (
+                          <div style={{ flex: "1.45 1 360px", minWidth: 0 }}>
+                            <EarningsBox
+                              quarters={earningsBox.qCols}
+                              annuals={earningsBox.aCols}
+                              est={earningsBox.est}
+                              ARIA={ARIA}
+                              source={earningsBox.source}
+                            />
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })()}
+
+                {detailTab === "erhist" && (() => {
+                  if (erHist?.ticker !== ticker) {
+                    return <div style={{ fontSize: 10.5, color: ARIA.textMuted, fontStyle: "italic", padding: "10px 14px" }}>Loading earnings history…</div>;
+                  }
+                  if (!erHist.history.length) {
+                    return <div style={{ fontSize: 10.5, color: ARIA.textMuted, fontStyle: "italic", padding: "10px 14px" }}>No reported quarters.</div>;
+                  }
+                  const fmtRev = (v) => v == null ? "—" : v >= 1e9 ? (v / 1e9).toFixed(1) + "B" : (v / 1e6).toFixed(0) + "M";
+                  const surpC = (v) => v == null ? ARIA.textMuted : v >= 0 ? ARIA.green : ARIA.red;
+                  const rxC = (v) => v == null ? ARIA.textMuted : Math.abs(v) < 2 ? ARIA.textDim : v > 0 ? ARIA.green : ARIA.red;
+                  const sp = (v, dec = 1) => v == null ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(dec)}%`;
+                  const yoy = (v) => v == null ? "—" : Math.abs(v) >= 1000 ? `${v > 0 ? ">+999" : "<-999"}%` : `${v > 0 ? "+" : ""}${v.toFixed(0)}%`;
+                  const qtrTag = (d) => {
+                    if (!d) return null;
+                    const [y, m] = d.split("-").map(Number);
+                    const qEnd = Math.floor((m - 1) / 3);
+                    const q = qEnd === 0 ? 4 : qEnd;
+                    const yr = qEnd === 0 ? y - 1 : y;
+                    return `Q${q} ${String(yr).slice(2)}'`;
+                  };
+                  const H = erHist.history;
+                  const accel = H.map((q, i) => {
+                    const p = H[i + 1];
+                    return !!(p && q.eps_yoy_pct != null && p.eps_yoy_pct != null && q.revenue_yoy_pct != null && p.revenue_yoy_pct != null && q.net_margin_pct != null && p.net_margin_pct != null
+                      && q.eps_yoy_pct > p.eps_yoy_pct && q.revenue_yoy_pct > p.revenue_yoy_pct && q.net_margin_pct > p.net_margin_pct);
+                  });
+                  const code33 = H.map((_, i) => {
+                    for (let k = Math.max(0, i - 2); k <= i; k++) {
+                      if (accel[k] && accel[k + 1] && accel[k + 2]) return true;
+                    }
+                    return false;
+                  });
+                  const liveCode33 = accel[0] && accel[1] && accel[2];
+                  const th = { padding: "4px 6px", fontSize: 10, fontWeight: 600, color: ARIA.textMuted, textTransform: "uppercase", letterSpacing: 0.35, textAlign: "right", borderBottom: `1px solid ${ARIA.border}`, whiteSpace: "nowrap" };
+                  const td = { padding: "3px 6px", fontSize: 10, fontFamily: MONO, fontVariantNumeric: "tabular-nums", textAlign: "right", whiteSpace: "nowrap", borderBottom: `1px solid ${ARIA.border}40` };
+                  return (
+                    <div style={{ padding: "8px 14px 10px", overflowX: "auto" }}>
+                      <table style={{ borderCollapse: "collapse", width: "100%" }}>
+                        <thead><tr>
+                          <th style={{ ...th, textAlign: "left" }}>Qtr</th>
+                          <th style={th} title="Reported EPS (surprise vs consensus)">EPS</th>
+                          <th style={th} title="EPS growth vs the same quarter a year ago (4 reports back)">YoY</th>
+                          <th style={th} title="EPS beat/miss vs consensus estimate">Surp</th>
+                          <th style={th} title="Reported revenue (surprise vs consensus)">Sales</th>
+                          <th style={th} title="Revenue growth vs the same quarter a year ago">YoY</th>
+                          <th style={th} title="Revenue beat/miss vs consensus estimate">Surp</th>
+                          <th style={th} title="ADJUSTED net margin for the reported quarter (street-basis EPS × diluted shares / revenue) — one-time GAAP items can't fake acceleration. Minervini Code 33: three straight quarters where EPS YoY, Sales YoY AND net margin all accelerate — those rows glow light blue.">NM%</th>
+                          <th style={th} title="Announcement-day close-to-close move (BMO/AMC inferred from which session moved more)">1D</th>
+                          <th style={th} title="Close 10 sessions after the pre-ER close vs the pre-ER close — total response incl. drift">10D</th>
+                        </tr></thead>
+                        <tbody>
+                          {liveCode33 ? (
+                            <tr><td colSpan={10} style={{ padding: "3px 6px", fontSize: 10, fontWeight: 700, color: ARIA.blue, background: `${ARIA.blue}14`, letterSpacing: 0.3 }} title="EPS YoY, Sales YoY and net margin have ALL accelerated for 3 straight quarters — Minervini's 'hitting on all cylinders' condition">CODE 33 — sales, earnings &amp; margins accelerating 3 straight quarters</td></tr>
+                          ) : null}
+                          {erHist.history.map((q, qi) => (
+                            <tr key={q.date} style={{ background: code33[qi] ? `${ARIA.blue}1f` : "transparent" }} title={code33[qi] ? "Part of a Code 33 run — EPS YoY, Sales YoY and net margin all accelerating for 3+ consecutive quarters" : undefined}>
+                              <td style={{ ...td, textAlign: "left", color: ARIA.textDim }}>{q.date?.slice(2)}{(q.fiscal_label || qtrTag(q.date)) ? <span style={{ color: ARIA.textMuted }} title="Company fiscal quarter (matches the chart's ER markers)"> ({q.fiscal_label || qtrTag(q.date)})</span> : null}</td>
+                              <td style={{ ...td, color: ARIA.textDim }}>{q.eps_actual != null ? q.eps_actual.toFixed(2) : "—"}</td>
+                              <td style={{ ...td, color: surpC(q.eps_yoy_pct), fontWeight: q.eps_yoy_pct != null && q.eps_yoy_pct >= 25 ? 700 : 400 }}>{yoy(q.eps_yoy_pct)}</td>
+                              <td style={{ ...td, color: surpC(q.eps_surprise_pct), fontWeight: q.eps_surprise_pct != null && Math.abs(q.eps_surprise_pct) >= 10 ? 700 : 400 }}>{sp(q.eps_surprise_pct)}</td>
+                              <td style={{ ...td, color: ARIA.textDim }}>{fmtRev(q.revenue_actual)}</td>
+                              <td style={{ ...td, color: surpC(q.revenue_yoy_pct), fontWeight: q.revenue_yoy_pct != null && q.revenue_yoy_pct >= 20 ? 700 : 400 }}>{yoy(q.revenue_yoy_pct)}</td>
+                              <td style={{ ...td, color: surpC(q.revenue_surprise_pct), fontWeight: q.revenue_surprise_pct != null && Math.abs(q.revenue_surprise_pct) >= 5 ? 700 : 400 }}>{sp(q.revenue_surprise_pct)}</td>
+                              <td style={{ ...td, color: accel[qi] ? ARIA.blue : ARIA.textDim, fontWeight: accel[qi] ? 700 : 400 }}>{q.net_margin_pct != null ? `${q.net_margin_pct.toFixed(1)}%` : "—"}</td>
+                              <td style={{ ...td, color: rxC(q.day1_pct), fontWeight: q.day1_pct != null && Math.abs(q.day1_pct) >= 5 ? 700 : 400 }}>{sp(q.day1_pct)}</td>
+                              <td style={{ ...td, color: rxC(q.day10_pct), fontWeight: q.day10_pct != null && Math.abs(q.day10_pct) >= 5 ? 700 : 400 }}>{sp(q.day10_pct)}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  );
+                })()}
+              </div>
+            )}
+          </>
         );
       })()}
       {whyOpen && setupEval?.scored && (

@@ -24,6 +24,7 @@ import { runZangerScan, isUsMarketHoliday } from "./zanger-scan.mjs";
 import {
   buildMarkdown,
   collectLivePivotAndVcs,
+  evaluateScanExecutionGate,
   getPlaybookPhase,
   getPtClock,
 } from "./intraday-playbook.mjs";
@@ -222,9 +223,15 @@ function daysBetweenDates(fromYmd, toYmd) {
 /**
  * Evaluates live P&L, stop proximity, earnings risk, 5-position cap, and 10d/2-strike cooldowns.
  */
-export function evaluateBrokerPositions(ledger, { liveQuotes = new Map(), stockMap = {}, now = new Date() } = {}) {
+export function evaluateBrokerPositions(
+  ledger,
+  { liveQuotes = new Map(), stockMap = {}, now = new Date(), isRedLight = false, halfDay = false } = {}
+) {
   const safe = ledger || loadBrokerLedger(null);
-  const todayEt = getEtClock(now).date;
+  const etNow = getEtClock(now);
+  const todayEt = etNow.date;
+  const closeMins = halfDay ? 13 * 60 : 16 * 60;
+  const inEodWindow = etNow.mins >= closeMins - 30 && etNow.mins <= closeMins + 15;
   const getQuote = (tk) => (liveQuotes instanceof Map ? liveQuotes.get(tk) : liveQuotes?.[tk]) || null;
 
   const rows = (safe.positions || []).map((p) => {
@@ -239,6 +246,8 @@ export function evaluateBrokerPositions(ledger, { liveQuotes = new Map(), stockM
     const pnlUsd = livePrice != null && p.avgCost > 0 && p.shares > 0 ? (livePrice - p.avgCost) * p.shares : null;
     const distToStopPct = livePrice != null && p.stop > 0 ? ((livePrice - p.stop) / livePrice) * 100 : null;
     const earningsDays = typeof s.earnings_days === "number" && Number.isFinite(s.earnings_days) ? s.earnings_days : null;
+    const daysHeld = p.entryDate ? daysBetweenDates(p.entryDate, todayEt) : null;
+    const isFastFailureZone = daysHeld == null || (daysHeld >= 0 && daysHeld <= 5);
 
     const alerts = [];
     if (livePrice != null && p.stop > 0 && livePrice <= p.stop) {
@@ -251,6 +260,9 @@ export function evaluateBrokerPositions(ledger, { liveQuotes = new Map(), stockM
     }
     if (dayChg != null && dayChg <= -3.0) {
       alerts.push("🔻 HEAVY SELL");
+    }
+    if (isRedLight && isFastFailureZone && cr != null && cr < 25) {
+      alerts.push(inEodWindow ? `🚨 CUT EOD SQUAT (CR ${cr}% < 25%)` : `⚠️ RED-LIGHT SQUAT (CR ${cr}% < 25%)`);
     } else if (cr != null && cr <= 30 && dayChg != null && dayChg < 0) {
       alerts.push(`⚠️ WEAK CR (${cr}%)`);
     }
@@ -267,6 +279,7 @@ export function evaluateBrokerPositions(ledger, { liveQuotes = new Map(), stockM
       pnlUsd,
       distToStopPct,
       earningsDays,
+      daysHeld,
       alerts,
     };
   });
@@ -403,10 +416,13 @@ async function main() {
     process.exit(2);
   }
 
+  const execGate = evaluateScanExecutionGate(res, { halfDay: win.halfDay });
   const brokerState = evaluateBrokerPositions(brokerLedger, {
     liveQuotes: res.liveQuotes,
     stockMap: res.stockMap,
     now,
+    isRedLight: execGate.isRedLight,
+    halfDay: win.halfDay,
   });
 
   const { orhSet, pivotByTicker, vcsByTicker } = await collectLivePivotAndVcs(res, { offline, now });

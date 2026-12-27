@@ -370,6 +370,65 @@ export async function fetchDailyVcsMap(
   return vcsByTicker;
 }
 
+export function evaluateScanExecutionGate(res, { halfDay = false } = {}) {
+  const mq = res?.market || null;
+  const idxs = Array.isArray(mq?.indices) ? mq.indices : [];
+  const mm = mq?.monitor || (mq?.decision || mq?.score != null ? mq : null);
+  const damaged = Array.isArray(res?.leaderDamage?.damagedLeaders) ? res.leaderDamage.damagedLeaders : [];
+  const holdRate = res?.delta?.holdRate || null;
+
+  const belowMajorMas = idxs.length > 0 && idxs.filter((i) => /below/i.test(i.maStatus || "")).length >= 2;
+  const decisionUpper = mm?.decision ? String(mm.decision).toUpperCase() : null;
+  const scoreNum = typeof mm?.score === "number" ? mm.score : null;
+  const isSquatTape = (holdRate?.totalToday ?? 0) >= 5 && typeof holdRate?.pct === "number" && holdRate.pct < 45;
+  const isBuyFreeze = damaged.length >= 8;
+  const isRedLight = Boolean(
+    decisionUpper === "NO" ||
+    (scoreNum != null && scoreNum < 55) ||
+    isSquatTape ||
+    (decisionUpper == null && scoreNum == null && belowMajorMas)
+  );
+  const isCautionPilot = !isBuyFreeze && !isRedLight && (decisionUpper === "CAUTION" || (scoreNum != null && scoreNum < 70) || belowMajorMas);
+
+  const powerHourLabel = halfDay ? "9:30 AM PT / 12:30 PM ET (Half-Day)" : "12:30 PM PT / 3:30 PM ET";
+  const eodCheckLabel = halfDay ? "9:45 AM PT" : "12:45 PM PT";
+
+  let posture = "GO";
+  let banner = "";
+  if (isBuyFreeze) {
+    posture = "BUY_FREEZE";
+    banner = `🚨 **EXECUTION GATE: BUY FREEZE** (Leader Damage ${damaged.length} ≥ 8) — Freeze all new buys, tighten stops, wait for ${powerHourLabel} or stay cash.`;
+  } else if (isRedLight) {
+    posture = "RED_LIGHT";
+    const reasons = [];
+    if (isSquatTape) reasons.push(`Hold Rate ${holdRate.pct}% < 45%`);
+    if (decisionUpper === "NO" || (scoreNum != null && scoreNum < 55)) reasons.push(`Gate ${decisionUpper || "NO"} ${scoreNum ?? "—"}/100`);
+    else if (belowMajorMas && decisionUpper == null) reasons.push("≥2 Indexes < 50/200d");
+    const reasonStr = reasons.length ? ` (${reasons.join(" · ")})` : "";
+    banner = `🔴 **EXECUTION GATE: RED LIGHT**${reasonStr} — **NO thin-vol (\`ZVR < 1.3×\`) morning buys** · Half-size pilot (\`$25K–$40K\`, \`$750\` risk) ONLY on **Tier-1 Best Setups with \`ZVR ≥ 1.3×\` & \`CR ≥ 75%\`** (skip gaps \`Opn% ≥ +2%\`); all else wait for **${powerHourLabel}** (\`CR ≥ 75%\`, \`ZVR ≥ 1.3×\`) or cash · **${eodCheckLabel}**: Cut Day 1–5 EOD squats (\`CR < 25%\`).`;
+  } else if (isCautionPilot) {
+    posture = "CAUTION_PILOT";
+    banner = `🟡 **EXECUTION GATE: CAUTION PILOT ONLY** — Half-size (\`$25K–$40K\`, \`$750\` risk, stop \`≤ -3.5%\`) ONLY if **ALL 3** pass: **A+ Go-To + Top-10 Layer + \`ZVR ≥ 1.5×\` & \`CR ≥ 70%\`** (skip gaps \`Opn% ≥ +2%\`; else **0 size**).`;
+  } else {
+    posture = "GO";
+    banner = `🟢 **EXECUTION GATE: GO** — Full size allowed (\`$40K–$100K\`, \`$1,500\` std / \`$2,000\` max risk, \`-5.0%\` hard stop cap).`;
+  }
+
+  return {
+    posture,
+    isBuyFreeze,
+    isRedLight,
+    isCautionPilot,
+    isSquatTape,
+    belowMajorMas,
+    leaderDamageCount: damaged.length,
+    holdRate,
+    powerHourLabel,
+    eodCheckLabel,
+    banner,
+  };
+}
+
 export function buildMarkdown({
   pt,
   phase,
@@ -462,6 +521,7 @@ export function buildMarkdown({
     (row?.theme && row?.layer ? `${row.theme}|${row.layer}` : null);
 
   const headingPrefix = isCombined ? "ThemePulse Combined Intraday Scan" : "ThemePulse Intraday Playbook";
+  const execGate = evaluateScanExecutionGate(res, { halfDay });
   lines.push(`# ${headingPrefix} — ${phase.title}`);
   lines.push(
     `_${pt.pretty} · ET: ${res.stamp?.pretty || ""} · Mode: **${res.mode}** · Pipeline: ${res.pipelineDate || staleness.pipelineDate || "—"} (${res.pipelineSource || "local"})_`
@@ -470,6 +530,8 @@ export function buildMarkdown({
     lines.push("");
     lines.push("> ⏰ **NYSE Half-Day Early Close** — Regular session closes at **1:00 PM ET / 10:00 AM PT** today.");
   }
+  lines.push("");
+  lines.push(`> ${execGate.banner}`);
   if (staleness.stale) {
     lines.push("");
     lines.push(`> ⚠️ **${staleness.label}** — refresh pipeline before sizing entries.`);
@@ -509,23 +571,12 @@ export function buildMarkdown({
     }
   }
   const mm = mq?.monitor || (mq?.decision || mq?.score != null ? mq : null);
-  const belowMajorMas = idxs.length > 0 && idxs.filter((i) => /below/i.test(i.maStatus || "")).length >= 2;
-  const decisionUpper = mm?.decision ? String(mm.decision).toUpperCase() : null;
-  const scoreNum = typeof mm?.score === "number" ? mm.score : null;
-  const holdRate = res.delta?.holdRate || null;
-  const isSquatTape = (holdRate?.totalToday ?? 0) >= 5 && typeof holdRate?.pct === "number" && holdRate.pct < 45;
-  const isRedLight = Boolean(
-    decisionUpper === "NO" ||
-    (scoreNum != null && scoreNum < 55) ||
-    isSquatTape ||
-    (decisionUpper == null && scoreNum == null && belowMajorMas)
-  );
-  const isCautionPilot = !isRedLight && (decisionUpper === "CAUTION" || (scoreNum != null && scoreNum < 70) || belowMajorMas);
+  const { isRedLight, isCautionPilot, powerHourLabel } = execGate;
   if (mm) {
     const vixStr = mq?.vix?.price != null ? ` · **VIX** ${mq.vix.price.toFixed(2)} (${fmtPct(mq.vix.change)})` : "";
     const tnxStr = mq?.tnx?.price != null ? ` · **10Y** ${mq.tnx.price.toFixed(2)}%` : "";
     const gateTag = isRedLight
-      ? " 🔴 **RED LIGHT — WAIT FOR POWER HOUR (`CR ≥ 75%`, `ZVR ≥ 1.3×`) / NO MORNING CHASING**"
+      ? ` 🔴 **RED LIGHT — NO THIN-VOL MORNING BUYS (Tier-1 \`ZVR ≥ 1.3×\` & \`CR ≥ 75%\` half-size pilot only; else ${powerHourLabel})**`
       : isCautionPilot
         ? " 🟡 **CAUTION PILOT MODE — Half-size A+ 30m ORH OK (`ZVR ≥ 1.5×`, `CR ≥ 70%`); skip morning gaps (`Opn% ≥ +2%`)**"
         : "";
@@ -533,7 +584,7 @@ export function buildMarkdown({
       `- **Market Gate**: **${mm.decision || "—"}** (${mm.score ?? "—"}/100 · ${mm.regime || "—"} · Size: ${mm.positionSize || "—"})${vixStr}${tnxStr} · **Breakouts**: ${res.breakoutCount ?? 0} · **All Movers**: ${res.moverCount ?? 0}${gateTag}`
     );
   } else if (isRedLight) {
-    lines.push(`- **Market Gate**: 🔴 **RED LIGHT (Major Indexes Below 50d/200d)** — WAIT FOR POWER HOUR (\`CR ≥ 75%\`, \`ZVR ≥ 1.3×\`) / NO MORNING CHASING`);
+    lines.push(`- **Market Gate**: 🔴 **RED LIGHT (Major Indexes Below 50d/200d)** — NO THIN-VOL MORNING BUYS (Tier-1 \`ZVR ≥ 1.3×\` & \`CR ≥ 75%\` half-size pilot only; else ${powerHourLabel})`);
   }
   if (isCombined && Array.isArray(mq?.commentary) && mq.commentary.length) {
     for (const c of mq.commentary) {
@@ -573,11 +624,12 @@ export function buildMarkdown({
       );
       if (brokerState.rows?.length) {
         lines.push("");
-        lines.push("| Ticker | Sh | Avg Cost | Live Px | Day% | Unrl P&L | Stop (Dist) | Flags |");
-        lines.push("|--------|---:|---------:|--------:|-----:|---------:|-------------|-------|");
+        lines.push("| Ticker | Sh | Avg Cost | Live Px | Day% | CR% | Unrl P&L | Stop (Dist) | Flags |");
+        lines.push("|--------|---:|---------:|--------:|-----:|----:|---------:|-------------|-------|");
         for (const r of brokerState.rows) {
           const pxStr = r.livePrice != null ? `$${r.livePrice.toFixed(2)}` : "—";
           const avgStr = r.avgCost != null ? `$${r.avgCost.toFixed(2)}` : "—";
+          const crStr = r.cr != null ? `${r.cr}%` : "—";
           const pnlStr =
             r.pnlPct != null
               ? `${fmtPct(r.pnlPct)}${r.pnlUsd != null ? ` (${r.pnlUsd >= 0 ? "+" : "-"}$${Math.abs(Math.round(r.pnlUsd)).toLocaleString("en-US")})` : ""}`
@@ -588,7 +640,7 @@ export function buildMarkdown({
               : "—";
           const flagStr = r.alerts?.length ? r.alerts.join(" · ") : "OK";
           lines.push(
-            `| **${r.ticker}** | ${r.shares ?? "—"} | ${avgStr} | ${pxStr} | ${r.dayChg != null ? fmtPct(r.dayChg) : "—"} | ${pnlStr} | ${stopStr} | ${flagStr} |`
+            `| **${r.ticker}** | ${r.shares ?? "—"} | ${avgStr} | ${pxStr} | ${r.dayChg != null ? fmtPct(r.dayChg) : "—"} | ${crStr} | ${pnlStr} | ${stopStr} | ${flagStr} |`
           );
         }
       }
