@@ -1,0 +1,795 @@
+{
+  "id": "brief-2026-12-22-am",
+  "date": "2026-12-22",
+  "session": "am",
+  "label": "Premarket Brief — Tue Dec 22, 2026 (6:25 AM PT)",
+  "headline": "CAUTION (62/100) & RED LIGHT Defensive: House 331-0 chip export bill hammers QQQ (-1.16%) and NVDA (-4.88%) while $84.17 WTI lifts Energy/Tankers; Cyber, DevOps & Media setups hold tight.",
+  "regime": {
+    "gate": "CAUTION",
+    "score": 62,
+    "scoreDelta": -4,
+    "exposure": "20-40% (pilot buys only)",
+    "healthBanner": "RED LIGHT — Defensive (Protect Cash)",
+    "trapBanner": "LEADER DAMAGE 8 — ACTIVE DISTRIBUTION TRAP",
+    "leadingLayers": 15,
+    "breakingDownLayers": 7,
+    "ftdStatus": "SPY 2026-12-17 (+3.3%, fails <$686.75); QQQ 2026-12-16 (+1.98%)",
+    "indexes": [
+      {
+        "symbol": "SPY",
+        "close": 731.48,
+        "closeChgPct": 0.56,
+        "pmPrice": 728.56,
+        "pmChgPct": -0.4,
+        "vs21ePct": 1.4,
+        "vs50dPct": -1.3,
+        "vs200dPct": -0.6,
+        "distDays": 6,
+        "cr": 61
+      },
+      {
+        "symbol": "QQQ",
+        "close": 677.99,
+        "closeChgPct": 0.19,
+        "pmPrice": 670.1,
+        "pmChgPct": -1.16,
+        "vs21ePct": 3.2,
+        "vs50dPct": 0.2,
+        "vs200dPct": -1.4,
+        "distDays": 4,
+        "cr": 58
+      },
+      {
+        "symbol": "IWM",
+        "close": 267.59,
+        "closeChgPct": 0.29,
+        "pmPrice": 266.77,
+        "pmChgPct": -0.31,
+        "vs21ePct": -0.1,
+        "vs50dPct": -1.9,
+        "vs200dPct": -4.5,
+        "distDays": 7,
+        "cr": 70
+      }
+    ],
+    "internals": {
+      "nh": 159,
+      "nl": 168,
+      "above20dPct": 62.7,
+      "above50dPct": 51,
+      "t2108": 39.9,
+      "stockbee4PctUp": 38,
+      "stockbee4PctDown": 24,
+      "weinsteinStage2Pct": 23,
+      "weinsteinStage4Pct": 61
+    }
+  },
+  "macroTape": [
+    {
+      "metric": "VIX",
+      "value": "17.66",
+      "chg": "+3.88%",
+      "impact": "Vol bid higher on House chip bill; keep stops tight."
+    },
+    {
+      "metric": "US 10Y Yield",
+      "value": "5.018%",
+      "chg": "+0.85 bps",
+      "impact": "Above 5% ceiling remains a valuation headwind for long-duration growth."
+    },
+    {
+      "metric": "WTI Crude",
+      "value": "$84.17",
+      "chg": "+3.06%",
+      "impact": "Middle East shipping threats lift Tankers (98), Refining (90), XLE (+1.08%), XOM (+1.53%)."
+    },
+    {
+      "metric": "DXY",
+      "value": "106.14",
+      "chg": "0.00%",
+      "impact": "Near 21-month high; weighs on metals (Gold -0.68%, Silver -2.72%)."
+    }
+  ],
+  "focusSetups": [
+    {
+      "ticker": "BB",
+      "grade": "A",
+      "theme": "Infrastructure Software",
+      "stage": "Stage 2 · RS NH",
+      "price": 13.39,
+      "pmPrice": 13.07,
+      "pmChgPct": -2.28,
+      "pivot": 13.5,
+      "buyZoneMax": 14.18,
+      "stop": 12.56,
+      "adrPct": 5.4,
+      "dollarVolM": 191,
+      "shortIntPct": 5.32,
+      "dtc": 2.53,
+      "cr": 82,
+      "note": "Emerging Infra Software (+9 1W) with raised QNX outlook; testing shallow PM support."
+    },
+    {
+      "ticker": "CDNA",
+      "grade": "A",
+      "theme": "Diagnostics / Biotech",
+      "stage": "Stage 2 · RS NH",
+      "price": 92.89,
+      "pmPrice": 92.49,
+      "pmChgPct": -0.43,
+      "pivot": 93.5,
+      "buyZoneMax": 98.18,
+      "stop": 86.96,
+      "adrPct": 4.8,
+      "dollarVolM": 152,
+      "shortIntPct": 13.21,
+      "dtc": 5.62,
+      "cr": 85,
+      "note": "High short-interest squeeze setup holding tight PM; insulated from chip bill."
+    },
+    {
+      "ticker": "RELY",
+      "grade": "A",
+      "theme": "Infrastructure Software",
+      "stage": "Stage 2 · Tight",
+      "price": 27.49,
+      "pmPrice": 27.51,
+      "pmChgPct": 0.07,
+      "pivot": 27.8,
+      "buyZoneMax": 29.19,
+      "stop": 25.85,
+      "adrPct": 4.1,
+      "dollarVolM": 95,
+      "shortIntPct": 9.59,
+      "dtc": 5.35,
+      "cr": 81,
+      "note": "Green PM in Emerging Infra Software with 9.59% short float."
+    },
+    {
+      "ticker": "SAIL",
+      "grade": "A",
+      "theme": "Cloud+Net Sec",
+      "stage": "Stage 1/2 · IPO Base",
+      "price": 28.73,
+      "pmPrice": 28.7,
+      "pmChgPct": -0.1,
+      "pivot": 29.1,
+      "buyZoneMax": 30.56,
+      "stop": 27.06,
+      "adrPct": 4.3,
+      "dollarVolM": 211,
+      "shortIntPct": null,
+      "dtc": null,
+      "cr": 80,
+      "note": "Top-ranked Cybersecurity complex (99/100) holding flat PM."
+    },
+    {
+      "ticker": "NET",
+      "grade": "A",
+      "theme": "Cloud+Net Sec",
+      "stage": "Stage 2 · Institutional",
+      "price": 398,
+      "pmPrice": 393.5,
+      "pmChgPct": -1.05,
+      "pivot": 402,
+      "buyZoneMax": 422.1,
+      "stop": 373.86,
+      "adrPct": 3.9,
+      "dollarVolM": 1770,
+      "shortIntPct": 2.75,
+      "dtc": 2,
+      "cr": 76,
+      "note": "Liquid leader in Cloud+Net Sec (99) & CDN+Edge (94); watch $386 10d EMA."
+    },
+    {
+      "ticker": "IMAX",
+      "grade": "A+",
+      "theme": "Streaming/Media",
+      "stage": "Stage 2 · RS 77",
+      "price": 49.93,
+      "pmPrice": 49.89,
+      "pmChgPct": -0.17,
+      "pivot": 50.1,
+      "buyZoneMax": 52.61,
+      "stop": 46.59,
+      "adrPct": 3.6,
+      "dollarVolM": null,
+      "shortIntPct": 16.91,
+      "dtc": 8.62,
+      "cr": 98,
+      "note": "A+ 90 breakout (ZVR 1.6x, CR 98%) on record box office + 16.9% SI in 34/37 green Media layer."
+    },
+    {
+      "ticker": "GTLB",
+      "grade": "A",
+      "theme": "DevOps+Obs",
+      "stage": "Stage 2 · RS 94",
+      "price": null,
+      "pmPrice": null,
+      "pmChgPct": null,
+      "pivot": null,
+      "buyZoneMax": null,
+      "stop": null,
+      "adrPct": 6.3,
+      "dollarVolM": null,
+      "shortIntPct": null,
+      "dtc": null,
+      "cr": 83,
+      "note": "DevOps+Obs 6/6 green (+1.5%, ROC2 +22); +4.3% Mon on 1.2x ZVR."
+    },
+    {
+      "ticker": "STGW",
+      "grade": "A",
+      "theme": "Adtech",
+      "stage": "Stage 2 · RS 95",
+      "price": null,
+      "pmPrice": null,
+      "pmChgPct": null,
+      "pivot": null,
+      "buyZoneMax": null,
+      "stop": null,
+      "adrPct": 4,
+      "dollarVolM": null,
+      "shortIntPct": null,
+      "dtc": null,
+      "cr": 84,
+      "note": "Adtech 13/14 green; +4.6% Mon breakout (CR 84%, RS 95)."
+    }
+  ],
+  "leadingPulse": [
+    {
+      "ticker": "RBRK",
+      "theme": "Cloud+Net Sec",
+      "pmPrice": 138.4,
+      "pmChgPct": -0.79,
+      "note": "$739M vol institutional cyber leader holding near $140 pivot."
+    },
+    {
+      "ticker": "U",
+      "theme": "Streaming/Media",
+      "pmPrice": null,
+      "pmChgPct": null,
+      "note": "A+ 87 (+8.4% Mon, 1.8x ZVR, RS 93); extended short-term, wait for 1-2d tight flag."
+    },
+    {
+      "ticker": "PD",
+      "theme": "DevOps+Obs",
+      "pmPrice": null,
+      "pmChgPct": null,
+      "note": "A 73 (+3.6% Mon, 1.3x ZVR, RS 92); confirms DevOps+Obs 6/6 breadth."
+    }
+  ],
+  "breakouts": [
+    {
+      "ticker": "CSGP",
+      "types": [
+        "SB4%",
+        "ZANGER"
+      ],
+      "price": null,
+      "chgPct": 8.8,
+      "zvr": 1.3,
+      "thrust": 2.5,
+      "cr": 90,
+      "rs": 57,
+      "layer": "Real Estate Info",
+      "note": "Grade B 57, EPS 86; strong CR but lagging RS 57."
+    },
+    {
+      "ticker": "U",
+      "types": [
+        "SB4%",
+        "ZANGER"
+      ],
+      "price": null,
+      "chgPct": 8.4,
+      "zvr": 1.8,
+      "thrust": 2.5,
+      "cr": 75,
+      "rs": 93,
+      "layer": "Streaming/Media",
+      "note": "Grade A+ 87; high-thrust breakout, ADR 6.1%, wait for tight handle."
+    },
+    {
+      "ticker": "CALX",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 8,
+      "zvr": 1.4,
+      "thrust": 2.4,
+      "cr": 100,
+      "rs": 42,
+      "layer": "Comm Equipment",
+      "note": "Grade B 54, EPS 94; 100% CR in Emerging Comm Equip (86), RS 42 rebuilding."
+    },
+    {
+      "ticker": "IMAX",
+      "types": [
+        "SB4%",
+        "ZANGER"
+      ],
+      "price": 49.93,
+      "chgPct": 4.5,
+      "zvr": 1.6,
+      "thrust": 2,
+      "cr": 98,
+      "rs": 77,
+      "layer": "Streaming/Media",
+      "note": "Grade A+ 90, EPS 81; record weekend box office + 16.9% SI."
+    },
+    {
+      "ticker": "COUR",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 9,
+      "zvr": null,
+      "thrust": 1.9,
+      "cr": null,
+      "rs": 21,
+      "layer": "EdTech",
+      "note": "Grade C 36; low-RS bounce (RS 21) — skip trap."
+    },
+    {
+      "ticker": "CAR",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 8.8,
+      "zvr": null,
+      "thrust": 1.7,
+      "cr": 98,
+      "rs": 82,
+      "layer": "Mobility",
+      "note": "Grade B 60; strong 98% CR close."
+    },
+    {
+      "ticker": "STGW",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 4.6,
+      "zvr": 1.2,
+      "thrust": 1.4,
+      "cr": 84,
+      "rs": 95,
+      "layer": "Adtech",
+      "note": "Grade A 74; 13/14 Adtech breadth confirmation."
+    },
+    {
+      "ticker": "CNK",
+      "types": [
+        "ZANGER"
+      ],
+      "price": null,
+      "chgPct": 3.8,
+      "zvr": 1.4,
+      "thrust": 1.3,
+      "cr": 99,
+      "rs": 86,
+      "layer": "Streaming/Media",
+      "note": "Grade B 64; sympathy breakout confirming IMAX."
+    },
+    {
+      "ticker": "PD",
+      "types": [
+        "ZANGER"
+      ],
+      "price": null,
+      "chgPct": 3.6,
+      "zvr": 1.3,
+      "thrust": 0.9,
+      "cr": 79,
+      "rs": 92,
+      "layer": "DevOps+Obs",
+      "note": "Grade A 73; 6/6 DevOps breadth confirmation."
+    },
+    {
+      "ticker": "GTLB",
+      "types": [
+        "SB4%"
+      ],
+      "price": null,
+      "chgPct": 4.3,
+      "zvr": 1.2,
+      "thrust": 0.8,
+      "cr": 83,
+      "rs": 94,
+      "layer": "DevOps+Obs",
+      "note": "Grade A 77; high-RS DevOps breakout."
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "FOCUS",
+      "ticker": "FLYW",
+      "price": null,
+      "chgPct": 1.43,
+      "zvr": null,
+      "cr": 64,
+      "rs": 91,
+      "alerts": [],
+      "note": "Strongest Cockpit Focus name; trail stop below $22.00 LoD."
+    },
+    {
+      "list": "FOCUS",
+      "ticker": "AMPL",
+      "price": null,
+      "chgPct": 0.99,
+      "zvr": null,
+      "cr": 77,
+      "rs": 97,
+      "alerts": [
+        "2Q DECEL",
+        "LATE 4B+"
+      ],
+      "note": "Late-stage base + 2Q deceleration; hold with tight stop, no adds."
+    },
+    {
+      "list": "FOCUS",
+      "ticker": "GEN",
+      "price": null,
+      "chgPct": 0.81,
+      "zvr": null,
+      "cr": 43,
+      "rs": 85,
+      "alerts": [
+        "GAP FADE"
+      ],
+      "note": "Weak mid-range close; tighten stop if opening bid fades."
+    },
+    {
+      "list": "FOCUS",
+      "ticker": "BOX",
+      "price": null,
+      "chgPct": -0.24,
+      "zvr": null,
+      "cr": 22,
+      "rs": 93,
+      "alerts": [
+        "GAP FADE"
+      ],
+      "note": "Poor 22% CR despite RS 93/EPS 95; watch 10d/21d support."
+    },
+    {
+      "list": "FOCUS",
+      "ticker": "OKTA",
+      "price": null,
+      "chgPct": 0.16,
+      "zvr": null,
+      "cr": 41,
+      "rs": 96,
+      "alerts": [
+        "GAP FADE",
+        "LATE 4B+"
+      ],
+      "note": "Late-stage stall; trim into strength rather than adding."
+    },
+    {
+      "list": "FOCUS",
+      "ticker": "APPN",
+      "price": null,
+      "chgPct": -0.46,
+      "zvr": null,
+      "cr": 46,
+      "rs": 96,
+      "alerts": [],
+      "note": "Quiet consolidation; keep stop under range low."
+    },
+    {
+      "list": "FOCUS",
+      "ticker": "PRCH",
+      "price": null,
+      "chgPct": -0.88,
+      "zvr": null,
+      "cr": 35,
+      "rs": 97,
+      "alerts": [
+        "LATE 4B+"
+      ],
+      "note": "Late-stage fade; protect gains below 10d EMA."
+    },
+    {
+      "list": "FOCUS",
+      "ticker": "SG",
+      "price": null,
+      "chgPct": -0.49,
+      "zvr": 1.03,
+      "cr": 7,
+      "rs": null,
+      "alerts": [
+        "GAP FADE"
+      ],
+      "note": "Closed near lows (CR 7%) on 1.03x ZVR; cut on weakness."
+    },
+    {
+      "list": "FOCUS",
+      "ticker": "GME",
+      "price": null,
+      "chgPct": -5.18,
+      "zvr": null,
+      "cr": 4,
+      "rs": 13,
+      "alerts": [
+        "ER",
+        "BELOW 10W VOL",
+        "RS <70"
+      ],
+      "note": "Broken structure (CR 4%, RS 13); avoid/exit."
+    }
+  ],
+  "layerUpdates": {
+    "summary": "15 Leading | 5 Emerging | 12 Weakening | 7 Breaking Down | 107 Lagging — Cybersecurity, DevOps, Media, and Shipping/Refining lead while Compute Hardware (+29 1W) and Comm Equipment (+34 1W) emerge into a chip-bill stress test.",
+    "rows": [
+      {
+        "layer": "Platform+Endpoint",
+        "theme": "Cybersecurity",
+        "status": "Leading",
+        "rank": 100,
+        "delta1w": 0,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "PANW",
+          "S",
+          "FTNT"
+        ],
+        "note": "#1 layer; institutional shelter."
+      },
+      {
+        "layer": "Cloud+Net Sec",
+        "theme": "Cybersecurity",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": 0,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "RDWR",
+          "NET",
+          "RBRK"
+        ],
+        "note": "Top-tier cyber breadth; NET/SAIL/RBRK holding well PM."
+      },
+      {
+        "layer": "Tankers",
+        "theme": "Shipping / Energy",
+        "status": "Leading",
+        "rank": 98,
+        "delta1w": 0,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "FRO",
+          "TRMD",
+          "INSW"
+        ],
+        "note": "Direct beneficiary of Middle East shipping threats & $84.17 WTI."
+      },
+      {
+        "layer": "DevOps+Obs",
+        "theme": "Software",
+        "status": "Leading",
+        "rank": 95,
+        "delta1w": 0,
+        "todayPct": 1.5,
+        "thrust": null,
+        "leaders": [
+          "GTLB",
+          "PD"
+        ],
+        "note": "6/6 green, ROC2 +22."
+      },
+      {
+        "layer": "Memory+Storage",
+        "theme": "Semis / Hardware",
+        "status": "Leading",
+        "rank": 92,
+        "delta1w": 29,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "MU"
+        ],
+        "note": "ROC2 +36, but facing House chip-bill gap-down today."
+      },
+      {
+        "layer": "Streaming/Media",
+        "theme": "Media",
+        "status": "Leading",
+        "rank": 91,
+        "delta1w": 0,
+        "todayPct": 2.2,
+        "thrust": 3,
+        "leaders": [
+          "IMAX",
+          "CNK",
+          "U"
+        ],
+        "note": "34/37 green, strong thrust (+3.0)."
+      },
+      {
+        "layer": "Compute Hardware",
+        "theme": "Hardware",
+        "status": "Emerging",
+        "rank": 96,
+        "delta1w": 29,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "CRCT",
+          "QNT",
+          "NTAP"
+        ],
+        "note": "Top emerging rotation; watch vs. chip selloff."
+      },
+      {
+        "layer": "Comm Equipment",
+        "theme": "Networking",
+        "status": "Emerging",
+        "rank": 86,
+        "delta1w": 34,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "FEIM",
+          "EXTR",
+          "TSAT"
+        ],
+        "note": "Largest 1W rank jump (+34)."
+      },
+      {
+        "layer": "Infrastructure Software",
+        "theme": "Software",
+        "status": "Emerging",
+        "rank": 71,
+        "delta1w": 9,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [
+          "BB",
+          "ATEN",
+          "RELY",
+          "GCT"
+        ],
+        "note": "Steady emerging software leadership."
+      },
+      {
+        "layer": "Social Media",
+        "theme": "Internet",
+        "status": "Emerging",
+        "rank": 70,
+        "delta1w": 21,
+        "todayPct": 3.6,
+        "thrust": null,
+        "leaders": [],
+        "note": "5/5 green (+3.6%), unconfirmed volume."
+      },
+      {
+        "layer": "Vertical SaaS",
+        "theme": "Software",
+        "status": "Weakening",
+        "rank": 89,
+        "delta1w": null,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [],
+        "note": "Exiting Leading layer."
+      },
+      {
+        "layer": "Retail / E&P / Insurance",
+        "theme": "Cyclicals & Defensives",
+        "status": "Breaking Down",
+        "rank": 38,
+        "delta1w": null,
+        "todayPct": null,
+        "thrust": null,
+        "leaders": [],
+        "note": "7 layers in active breakdown (with Staffing+HR, IT Services, Food+Bev, Waste)."
+      }
+    ]
+  },
+  "extendedMovers": [
+    {
+      "ticker": "XOM",
+      "price": 158.31,
+      "chgPct": 1.53,
+      "catalyst": "WTI crude +3.06% ($84.17) on Middle East shipping attacks (XLE +1.08%)."
+    },
+    {
+      "ticker": "PAYX",
+      "price": 109.35,
+      "chgPct": 1.76,
+      "catalyst": "Q2 FY27 EPS beat ($1.30 vs $1.27), rev $1.63B, raised FY27 adj. EPS growth floor to 8-9%."
+    },
+    {
+      "ticker": "MLYS",
+      "price": 13.68,
+      "chgPct": 0,
+      "catalyst": "FDA PDUFA decision today for lorundrostat (78% PoA)."
+    }
+  ],
+  "breakdowns": [
+    {
+      "ticker": "RFIL",
+      "price": 7.42,
+      "chgPct": -17.09,
+      "note": "Post-Q4/FY26 earnings plunge."
+    },
+    {
+      "ticker": "NVDA",
+      "price": 134.56,
+      "chgPct": -4.88,
+      "note": "21.0M PM vol; House 331-0 Export Controls Modernization Act hits MRVL -6.52%, ARM -5.47%, AMD -5.14%, LRCX -5.12%, ASML -4.57%, AMAT -4.56%, MU -4.13%, AVGO -3.94%."
+    },
+    {
+      "ticker": "MBX",
+      "price": null,
+      "chgPct": -11.48,
+      "note": "Leader Damage 8 (Mon close) alongside LAES -9.51%, NAVN -6.61%, SEZL -6.42%, PVLA -5.78%, CHTR -4.89%, ETON -4.71%, ALKS -4.28%."
+    }
+  ],
+  "radar": [
+    {
+      "date": "2026-12-22",
+      "event": "Conf Board Consumer Confidence & Richmond Fed (10:00 AM ET); 20Y Auction (1:00 PM ET); KBH AMC; MLYS FDA PDUFA"
+    },
+    {
+      "date": "2026-12-23",
+      "event": "Nov Core PCE & Q3 Final GDP (8:30 AM ET); GILD FDA PDUFA"
+    },
+    {
+      "date": "2026-12-24",
+      "event": "U.S. Equities Early Close 1:00 PM ET / 10:00 AM PT"
+    },
+    {
+      "date": "2026-12-25",
+      "event": "U.S. Markets Closed (Christmas Day)"
+    },
+    {
+      "date": "2026-12-27",
+      "event": "VTRS FDA PDUFA"
+    }
+  ],
+  "skipTraps": [
+    {
+      "group": "Low-RS Bounces",
+      "tickers": [
+        "COUR",
+        "FLO",
+        "APTV",
+        "JEF"
+      ],
+      "reason": "Sub-70 RS dead-cat bounces in Stage 4 bear breadth."
+    },
+    {
+      "group": "Late 4B+ Stalls",
+      "tickers": [
+        "OKTA",
+        "PRCH",
+        "AMPL",
+        "RPD"
+      ],
+      "reason": "Extended base counts with gap-fade / deceleration signals."
+    },
+    {
+      "group": "Falling Knives & Chip Bill Gap-Downs",
+      "tickers": [
+        "RFIL",
+        "GME",
+        "MBX",
+        "LAES",
+        "NVDA",
+        "MRVL",
+        "AMD"
+      ],
+      "reason": "Active institutional distribution or unresolved White House export-bill overhang."
+    }
+  ],
+  "watchlist": "BB,CDNA,RELY,SAIL,NET,IMAX,GTLB,STGW,PD,U,RBRK,ATEN"
+}

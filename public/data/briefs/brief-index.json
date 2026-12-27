@@ -1,6 +1,134 @@
 {
-  "latest": "brief-2026-12-18-pm.json",
+  "latest": "brief-2026-12-23-am.json",
   "briefs": [
+    {
+      "id": "brief-2026-12-23-am",
+      "date": "2026-12-23",
+      "session": "am",
+      "label": "Premarket Brief — Wed, Dec 23, 2026 (6:20 AM PT / 9:20 AM ET)",
+      "file": "brief-2026-12-23-am.json",
+      "regime": "Market Update"
+    },
+    {
+      "id": "brief-2026-12-22-pm",
+      "date": "2026-12-22",
+      "session": "pm",
+      "label": "Postmarket Brief — Tue Dec 22, 2026 (3:05 PM PT / 6:05 PM ET)",
+      "file": "brief-2026-12-22-pm.json",
+      "regime": "Market Update"
+    },
+    {
+      "id": "brief-2026-12-22-intraday-1306",
+      "date": "2026-12-22",
+      "session": "intraday",
+      "label": "ThemePulse Intraday Brief — 2026-12-22 1:06 PM PT",
+      "file": "brief-2026-12-22-intraday-1306.json",
+      "regime": "Market Update"
+    },
+    {
+      "id": "brief-2026-12-22-intraday-1228",
+      "date": "2026-12-22",
+      "session": "intraday",
+      "label": "Intraday Scan #6 — 12:28 PM PT (Power Hour)",
+      "file": "brief-2026-12-22-intraday-1228.json",
+      "regime": "MINIMAL"
+    },
+    {
+      "id": "brief-2026-12-22-intraday-1110",
+      "date": "2026-12-22",
+      "session": "intraday",
+      "label": "Intraday Scan #5 — 11:10 AM PT",
+      "file": "brief-2026-12-22-intraday-1110.json",
+      "regime": "DEFENSIVE / FREEZE NEW BUYS — Wait for 12:30 PM PT Power Hour (CR >= 75%, ZVR >= 1.3x)"
+    },
+    {
+      "id": "brief-2026-12-22-intraday-1018",
+      "date": "2026-12-22",
+      "session": "intraday",
+      "label": "Intraday Scan #4 — 10:18 AM PT",
+      "file": "brief-2026-12-22-intraday-1018.json",
+      "regime": "DEFENSIVE / MINIMAL — Wait for 12:30 PM PT Power Hour (CR >= 75%, ZVR >= 1.3x)"
+    },
+    {
+      "id": "brief-2026-12-22-intraday-0926",
+      "date": "2026-12-22",
+      "session": "intraday",
+      "label": "Intraday Scan #3 — 9:26 AM PT",
+      "file": "brief-2026-12-22-intraday-0926.json",
+      "regime": "MINIMAL / DEFENSIVE — Wait for 12:30 PM PT Power Hour (CR >= 75%, ZVR >= 1.3x)"
+    },
+    {
+      "id": "brief-2026-12-22-intraday-0808",
+      "date": "2026-12-22",
+      "session": "intraday",
+      "label": "Intraday Brief — Tue Dec 22, 2026 · 8:08 AM PT (Scan #2)",
+      "file": "brief-2026-12-22-intraday-0808.json",
+      "regime": "Market Update"
+    },
+    {
+      "id": "brief-2026-12-22-intraday-0705",
+      "date": "2026-12-22",
+      "session": "intraday",
+      "label": "Intraday Brief — Tue Dec 22, 2026 · 7:05 AM PT (Baseline)",
+      "file": "brief-2026-12-22-intraday-0705.json",
+      "regime": "Market Update"
+    },
+    {
+      "id": "brief-2026-12-22-am",
+      "date": "2026-12-22",
+      "session": "am",
+      "label": "Premarket Brief — Tue Dec 22, 2026 (6:25 AM PT)",
+      "file": "brief-2026-12-22-am.json",
+      "regime": "Market Update"
+    },
+    {
+      "id": "brief-2026-12-21-intraday-1115",
+      "date": "2026-12-21",
+      "session": "intraday",
+      "label": "11:15 AM PT Intraday Brief",
+      "file": "brief-2026-12-21-intraday-1115.json",
+      "regime": "Market Update"
+    },
+    {
+      "id": "brief-2026-12-21-intraday-1030",
+      "date": "2026-12-21",
+      "session": "intraday",
+      "label": "10:30 AM PT Intraday Brief",
+      "file": "brief-2026-12-21-intraday-1030.json",
+      "regime": "Market Update"
+    },
+    {
+      "id": "brief-2026-12-21-intraday-0910",
+      "date": "2026-12-21",
+      "session": "intraday",
+      "label": "9:10 AM PT Intraday",
+      "file": "brief-2026-12-21-intraday-0910.json",
+      "regime": "Market Update"
+    },
+    {
+      "id": "brief-2026-12-21-intraday-0805",
+      "date": "2026-12-21",
+      "session": "intraday",
+      "label": "8:05 AM PT Intraday",
+      "file": "brief-2026-12-21-intraday-0805.json",
+      "regime": "Market Update"
+    },
+    {
+      "id": "brief-2026-12-21-intraday-0715",
+      "date": "2026-12-21",
+      "session": "intraday",
+      "label": "Intraday Brief — 2026-12-21 7:15 AM PT (Baseline)",
+      "file": "brief-2026-12-21-intraday-0715.json",
+      "regime": "MINIMAL / REDUCED — Wait for 12:30 PM PT Power Hour (CR >= 75%, ZVR >= 1.3x)"
+    },
+    {
+      "id": "brief-2026-12-21-am",
+      "date": "2026-12-21",
+      "session": "am",
+      "label": "Premarket Brief — Mon Dec 21, 2026",
+      "file": "brief-2026-12-21-am.json",
+      "regime": "REDUCED (20-40% pilot buys only; wait for 12:30 PM PT Power Hour confirmation)"
+    },
     {
       "id": "brief-2026-12-18-pm",
       "date": "2026-12-18",
@@ -592,134 +720,6 @@
       "label": "Intraday Brief — Fri, Dec 4, 2026 (1:11 PM PT / 4:11 PM ET — Scan #7 Closing Bell)",
       "file": "brief-2026-12-04-intraday-1311.json",
       "regime": "Market Update"
-    },
-    {
-      "id": "brief-2026-12-04-intraday-1229",
-      "date": "2026-12-04",
-      "session": "intraday",
-      "label": "Intraday Brief — Fri, Dec 4, 2026 (12:29 PM PT / 3:29 PM ET — Scan #6 Power Hour)",
-      "file": "brief-2026-12-04-intraday-1229.json",
-      "regime": "Market Update"
-    },
-    {
-      "id": "brief-2026-12-04-intraday-1125",
-      "date": "2026-12-04",
-      "session": "intraday",
-      "label": "Intraday Brief — Fri, Dec 4, 2026 (11:25 AM PT / 2:25 PM ET — Scan #5)",
-      "file": "brief-2026-12-04-intraday-1125.json",
-      "regime": "Market Update"
-    },
-    {
-      "id": "brief-2026-12-04-intraday-1028",
-      "date": "2026-12-04",
-      "session": "intraday",
-      "label": "Intraday Brief — Fri, Dec 4, 2026 (10:28 AM PT / 1:28 PM ET — Scan #4)",
-      "file": "brief-2026-12-04-intraday-1028.json",
-      "regime": "Market Update"
-    },
-    {
-      "id": "brief-2026-12-04-intraday-0912",
-      "date": "2026-12-04",
-      "session": "intraday",
-      "label": "Intraday Brief — Fri, Dec 4, 2026 (9:12 AM PT / 12:12 PM ET — Scan #3)",
-      "file": "brief-2026-12-04-intraday-0912.json",
-      "regime": "Market Update"
-    },
-    {
-      "id": "brief-2026-12-04-intraday-0822",
-      "date": "2026-12-04",
-      "session": "intraday",
-      "label": "Intraday Brief — Fri, Dec 4, 2026 (8:22 AM PT / 11:22 AM ET — Scan #2)",
-      "file": "brief-2026-12-04-intraday-0822.json",
-      "regime": "Market Update"
-    },
-    {
-      "id": "brief-2026-12-04-intraday-0730",
-      "date": "2026-12-04",
-      "session": "intraday",
-      "label": "Intraday Brief — Fri, Dec 4, 2026 (7:30 AM PT / 10:30 AM ET — Baseline Scan)",
-      "file": "brief-2026-12-04-intraday-0730.json",
-      "regime": "Market Update"
-    },
-    {
-      "id": "brief-2026-12-04-am",
-      "date": "2026-12-04",
-      "session": "am",
-      "label": "Premarket Brief — Fri, Dec 4, 2026",
-      "file": "brief-2026-12-04-am.json",
-      "regime": "Market Update"
-    },
-    {
-      "id": "brief-2026-12-03-pm",
-      "date": "2026-12-03",
-      "session": "pm",
-      "label": "Postmarket Brief — Thursday, Dec 3, 2026",
-      "file": "brief-2026-12-03-pm.json",
-      "regime": "Market Update"
-    },
-    {
-      "id": "brief-2026-12-03-intraday-1323",
-      "date": "2026-12-03",
-      "session": "intraday",
-      "label": "ThemePulse Intraday Brief — 2026-12-03 1:23 PM PT",
-      "file": "brief-2026-12-03-intraday-1323.json",
-      "regime": "Market Update"
-    },
-    {
-      "id": "brief-2026-12-03-intraday-1208",
-      "date": "2026-12-03",
-      "session": "intraday",
-      "label": "Intraday Brief — Thu, Dec 3, 2026 (12:08 PM PT / 3:08 PM ET — Power Hour Entry)",
-      "file": "brief-2026-12-03-intraday-1208.json",
-      "regime": "Confirmed Uptrend — Power-Hour Entry Above 200d SMAs With AI Memory/Networking & Quantum Leaders Re-Accelerating (75%–85% Target Equity Exposure: 24 Leading vs. 8 Breaking Down Layers)"
-    },
-    {
-      "id": "brief-2026-12-03-intraday-1118",
-      "date": "2026-12-03",
-      "session": "intraday",
-      "label": "Intraday Brief — Thu, Dec 3, 2026 (11:18 AM PT / 2:18 PM ET)",
-      "file": "brief-2026-12-03-intraday-1118.json",
-      "regime": "Confirmed Uptrend — Mid-Afternoon Index Digestion Above 200d SMAs Testing Relative Strength (75%–85% Target Equity Exposure: 24 Leading vs. 8 Breaking Down Layers)"
-    },
-    {
-      "id": "brief-2026-12-03-intraday-1002",
-      "date": "2026-12-03",
-      "session": "intraday",
-      "label": "Intraday Brief — Thu, Dec 3, 2026 (10:05 AM PT / 1:05 PM ET)",
-      "file": "brief-2026-12-03-intraday-1002.json",
-      "regime": "Confirmed Uptrend — Early-Afternoon Institutional Follow-Through With SPY & QQQ at New Session Highs Above 200d SMAs (75%–85% Target Equity Exposure: 24 Leading vs. 8 Breaking Down Layers)"
-    },
-    {
-      "id": "brief-2026-12-03-intraday-0910",
-      "date": "2026-12-03",
-      "session": "intraday",
-      "label": "Intraday Brief — Thu, Dec 3, 2026 (9:14 AM PT / 12:14 PM ET)",
-      "file": "brief-2026-12-03-intraday-0910.json",
-      "regime": "Confirmed Uptrend — Midday Institutional Follow-Through With SPY & QQQ Near Session Highs Above 200d SMAs (75%–85% Target Equity Exposure: 24 Leading vs. 8 Breaking Down Layers)"
-    },
-    {
-      "id": "brief-2026-12-03-intraday-0826",
-      "date": "2026-12-03",
-      "session": "intraday",
-      "label": "Intraday Brief — Thu, Dec 3, 2026 (8:28 AM PT / 11:28 AM ET)",
-      "file": "brief-2026-12-03-intraday-0826.json",
-      "regime": "Confirmed Uptrend — Broad Mid-Morning Institutional Expansion Above 200d SMAs (75%–85% Target Equity Exposure: 23 Leading vs. 8 Breaking Down Layers)"
-    },
-    {
-      "id": "brief-2026-12-03-intraday-0706",
-      "date": "2026-12-03",
-      "session": "intraday",
-      "label": "Intraday Brief — Thu, Dec 3, 2026 (7:08 AM PT / 10:08 AM ET)",
-      "file": "brief-2026-12-03-intraday-0706.json",
-      "regime": "Confirmed Uptrend — Opening Drive Reclaims 200d SMAs on SPY & QQQ (75%–85% Target Equity Exposure: 22 Leading vs. 8 Breaking Down Layers)"
-    },
-    {
-      "id": "brief-2026-12-03-am",
-      "date": "2026-12-03",
-      "session": "am",
-      "label": "Premarket Brief — Thu, Dec 3, 2026 (6:08 AM PT / 9:08 AM ET)",
-      "file": "brief-2026-12-03-am.json",
-      "regime": "Confirmed Uptrend — Active 200d SMA Premarket Test (75%–85% Target Equity Exposure: Trim/Avoid Crypto & Legacy SaaS, Rotate Into Cybersecurity, Post-Quantum, AI Networking/Memory & High-RS Earnings EPs; 22 Leading vs. 8 Breaking Down Layers)"
     }
   ]
 }

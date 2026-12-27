@@ -10,6 +10,8 @@
     "lint": "eslint src",
     "test": "node --test",
     "scan:zanger": "node scripts/zanger-scan.mjs",
+    "intraday:agent": "node scripts/intraday-agent.mjs --require-live",
+    "intraday:eod": "node scripts/intraday-agent.mjs --require-live --eod",
     "scan:combined": "node scripts/combined-scan.mjs",
     "backtest:power-hour": "node scripts/backtest-power-hour.mjs",
     "sync:sheet": "node scripts/sync-sheet-setups.mjs",

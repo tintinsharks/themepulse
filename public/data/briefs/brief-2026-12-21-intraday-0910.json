@@ -1,0 +1,578 @@
+{
+  "id": "brief-2026-12-21-intraday-0910",
+  "date": "2026-12-21",
+  "session": "intraday",
+  "label": "9:10 AM PT Intraday",
+  "headline": "Midday Tape Rolls Over (Regime Back to NO · 56/100), TPC/U/RBRK/CDNA Buck Fade While SG Reverses",
+  "regime": {
+    "gate": "NO",
+    "score": 56,
+    "size": "MINIMAL",
+    "marketQuality": 65,
+    "qualityStatus": "CAUTION · REDUCED · Chop",
+    "oneilTape": "WARNING",
+    "alert": "LEADER DAMAGE 8 — ACTIVE DISTRIBUTION TRAP; wait for 12:30 PM PT Power Hour (CR >= 75%, ZVR >= 1.3x)"
+  },
+  "macroTape": {
+    "SPY": {
+      "price": 729.19,
+      "chgPct": 0.25,
+      "cr": 11
+    },
+    "QQQ": {
+      "price": 674.35,
+      "chgPct": -0.35,
+      "cr": 18
+    },
+    "IWM": {
+      "price": 267,
+      "chgPct": 0.07,
+      "cr": 44
+    },
+    "VIX": {
+      "price": 17.7,
+      "chgPct": 1.78
+    },
+    "US10Y": {
+      "price": 5.02,
+      "chgPct": 0
+    },
+    "WTI": {
+      "price": 81.25,
+      "chgPct": 0.69
+    },
+    "DXY": {
+      "price": 29.68,
+      "chgPct": -0.31
+    },
+    "sectorsGreen": "7/11"
+  },
+  "breakouts": [
+    {
+      "ticker": "U",
+      "types": [
+        "ZANGER",
+        "SB4%",
+        "SB$"
+      ],
+      "price": 54.66,
+      "chgPct": 9.45,
+      "zvr": 2.4,
+      "thrust": 3.8,
+      "cr": 96,
+      "rs": 92,
+      "layer": "Gaming",
+      "note": "A 72 accelerating Zanger breakout on 2.4x vol (Vector AI ad momentum); EPS 17 limits size."
+    },
+    {
+      "ticker": "TPC",
+      "types": [
+        "SB4%",
+        "SB$"
+      ],
+      "price": 103.64,
+      "chgPct": 4.16,
+      "zvr": 2.6,
+      "thrust": 2.6,
+      "cr": 95,
+      "rs": 89,
+      "layer": "E&C / Heavy Civil",
+      "note": "#1 Go-To Leader (A+ 96/98) hitting new $103.64 52wH on 2.6x vol; bucking midday tape fade."
+    },
+    {
+      "ticker": "EAT",
+      "types": [
+        "SB$"
+      ],
+      "price": 217.79,
+      "chgPct": 2.52,
+      "zvr": 1.1,
+      "thrust": 0.6,
+      "cr": 49,
+      "rs": 88,
+      "layer": "Restaurants + QSR",
+      "note": "B 59 cooling off $221.72 high (CR fell 90%->49%) alongside SG reversal."
+    },
+    {
+      "ticker": "PD",
+      "types": [
+        "VOL"
+      ],
+      "price": 16.68,
+      "chgPct": 2.3,
+      "zvr": 1.2,
+      "thrust": 0.5,
+      "cr": 75,
+      "rs": 93,
+      "layer": "DevOps + Observability",
+      "note": "#3 Go-To Leader (A 69/70) holding tight near 20d MA in 6/6 green DevOps layer."
+    },
+    {
+      "ticker": "HLF",
+      "types": [
+        "VOL"
+      ],
+      "price": 18.07,
+      "chgPct": 1.3,
+      "zvr": 1.2,
+      "thrust": 0.4,
+      "cr": 67,
+      "rs": 92,
+      "layer": "Food + Beverages",
+      "note": "B 62 green, but parent Food + Beverages layer broken."
+    },
+    {
+      "ticker": "GCT",
+      "types": [
+        "SB$"
+      ],
+      "price": 68.57,
+      "chgPct": 2.2,
+      "zvr": 0.8,
+      "thrust": 0.3,
+      "cr": 84,
+      "rs": 94,
+      "layer": "Infrastructure Software",
+      "note": "#4 Go-To Leader (B 63/64, EPS 75) holding CR 84%; needs ZVR >= 1.3x."
+    }
+  ],
+  "portfolioUpdates": [
+    {
+      "list": "PORT",
+      "ticker": "SG",
+      "price": 12.49,
+      "chgPct": 1.22,
+      "zvr": 1.14,
+      "cr": 3,
+      "rs": 94,
+      "alerts": [
+        "GAP FADE +2"
+      ],
+      "note": "Reversed sharply from +6.65% ($13.16) to $12.49 (CR 3%), breaking $12.62 LoD; protect gains."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "FLYW",
+      "price": 22.44,
+      "chgPct": 1.84,
+      "zvr": 0.65,
+      "cr": 80,
+      "rs": 91,
+      "alerts": [
+        "WAIT VOL"
+      ],
+      "note": "Dual RS 91 / EPS 83 leader holding CR 80% well; wait for volume."
+    },
+    {
+      "list": "PORT",
+      "ticker": "RPD",
+      "price": 20.53,
+      "chgPct": 0.93,
+      "zvr": 1.6,
+      "cr": 51,
+      "rs": 98,
+      "alerts": [
+        "LATE 4B+"
+      ],
+      "note": "Holding modest green gain, still below $20.92 open."
+    },
+    {
+      "list": "FLG",
+      "ticker": "CDNA",
+      "price": 92.23,
+      "chgPct": 4.69,
+      "zvr": 1.32,
+      "cr": 85,
+      "rs": 99,
+      "alerts": [
+        "BO",
+        "CHASE +1"
+      ],
+      "note": "A+ 91 dual leader (RS 99 / EPS 83) hit new $92.79 52wH."
+    },
+    {
+      "list": "FLG",
+      "ticker": "PGNY",
+      "price": 38.14,
+      "chgPct": 2.69,
+      "zvr": 1.21,
+      "cr": 70,
+      "rs": 92,
+      "alerts": [
+        "VOL"
+      ],
+      "note": "A 75 holding tight just under $38.40 52wH."
+    },
+    {
+      "list": "FLG",
+      "ticker": "MGNI",
+      "price": 33.62,
+      "chgPct": 2.24,
+      "zvr": 1.04,
+      "cr": 87,
+      "rs": 96,
+      "alerts": [
+        "WAIT VOL"
+      ],
+      "note": "Fresh Adtech dual leader (RS 96 / EPS 94) pressing $33.74 52wH."
+    },
+    {
+      "list": "FLG",
+      "ticker": "TENB",
+      "price": 55.41,
+      "chgPct": -3.1,
+      "zvr": 1.4,
+      "cr": 11,
+      "rs": 96,
+      "alerts": [
+        "GAP FADE +2",
+        "DOWN >=3%"
+      ],
+      "note": "Re-faded past -3% after Frost Radar PR."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "OKTA",
+      "price": 0,
+      "chgPct": -0.68,
+      "zvr": 0.94,
+      "cr": 23,
+      "rs": 97,
+      "alerts": [
+        "LATE 4B+",
+        "GAP FADE +1"
+      ],
+      "note": "Remains red with low CR 23%; avoid adding."
+    },
+    {
+      "list": "WATCH",
+      "ticker": "GME",
+      "price": 0,
+      "chgPct": -3.75,
+      "zvr": 0.58,
+      "cr": 4,
+      "rs": 17,
+      "alerts": [
+        "ER",
+        "RS <70",
+        "DOWN >=3%"
+      ],
+      "note": "Broken structure below 10W MA; avoid."
+    }
+  ],
+  "layerUpdates": {
+    "summary": "17 Leading vs 4 Breaking Down — Adtech (12/13 green, +1.6%), Tankers (10/10 green, +1.4%), DevOps (6/6 green), and Cloud Security (RBRK/NET) lead while Consumer (-0.76%) and Semiconductors (-2.47%, 10% green) drag midday tape.",
+    "rows": [
+      {
+        "layer": "Adtech",
+        "theme": "Internet",
+        "status": "Leading",
+        "rank": 94,
+        "delta1w": 5,
+        "todayPct": 1.6,
+        "thrust": 1.4,
+        "leaders": [
+          "PUBM",
+          "MGNI",
+          "CRTO",
+          "STGW"
+        ],
+        "note": "12/13 green; strongest midday thrust."
+      },
+      {
+        "layer": "Tankers",
+        "theme": "Shipping",
+        "status": "Leading",
+        "rank": 97,
+        "delta1w": -1,
+        "todayPct": 1.4,
+        "thrust": 0.9,
+        "leaders": [
+          "FRO",
+          "DHT",
+          "INSW",
+          "NAT"
+        ],
+        "note": "10/10 green; resilient accumulation with WTI +0.69%."
+      },
+      {
+        "layer": "Cloud + Network Sec",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 99,
+        "delta1w": 3,
+        "todayPct": 0.5,
+        "thrust": 0.4,
+        "leaders": [
+          "RDWR",
+          "NET",
+          "RBRK",
+          "ZS"
+        ],
+        "note": "4/6 green; RBRK (+5.9%) & NET (+4.1%) hitting fresh highs."
+      },
+      {
+        "layer": "DevOps + Observability",
+        "theme": "Software",
+        "status": "Leading",
+        "rank": 95,
+        "delta1w": 11,
+        "todayPct": 0.9,
+        "thrust": 0.5,
+        "leaders": [
+          "FROG",
+          "GTLB",
+          "PD",
+          "DDOG"
+        ],
+        "note": "6/6 green; steady relative strength."
+      },
+      {
+        "layer": "Refining",
+        "theme": "Energy",
+        "status": "Leading",
+        "rank": 93,
+        "delta1w": 6,
+        "todayPct": 0.7,
+        "thrust": 0.3,
+        "leaders": [
+          "VLO",
+          "MPC",
+          "PBF",
+          "SUN"
+        ],
+        "note": "9/13 green; energy bid intact."
+      },
+      {
+        "layer": "Platform + Endpoint",
+        "theme": "Cyber",
+        "status": "Leading",
+        "rank": 100,
+        "delta1w": 0,
+        "todayPct": -0.1,
+        "thrust": -0.1,
+        "leaders": [
+          "S",
+          "LAES",
+          "OKTA",
+          "OSPN"
+        ],
+        "note": "Selective: SAIL & FTNT lead while OKTA/S lag."
+      }
+    ]
+  },
+  "intradayMovers": {
+    "carryover": [
+      {
+        "ticker": "U",
+        "prevPct": 8.87,
+        "chgPct": 9.45,
+        "price": 54.66,
+        "zvr": 2.4,
+        "rs": 92,
+        "eps": 17,
+        "status": "Building / Accumulating"
+      },
+      {
+        "ticker": "RBLX",
+        "prevPct": 7.95,
+        "chgPct": 9.32,
+        "price": 78.55,
+        "zvr": 1.6,
+        "rs": 95,
+        "eps": 6,
+        "status": "Building / Accumulating"
+      },
+      {
+        "ticker": "RBRK",
+        "prevPct": 5.01,
+        "chgPct": 5.9,
+        "price": 139,
+        "zvr": 2.3,
+        "rs": 96,
+        "eps": 6,
+        "status": "Building / Accumulating"
+      },
+      {
+        "ticker": "CDNA",
+        "prevPct": 4.08,
+        "chgPct": 4.69,
+        "price": 92.23,
+        "zvr": 1.32,
+        "rs": 99,
+        "eps": 83,
+        "status": "Building / Accumulating"
+      },
+      {
+        "ticker": "TPC",
+        "prevPct": 2.54,
+        "chgPct": 4.16,
+        "price": 103.64,
+        "zvr": 2.6,
+        "rs": 89,
+        "eps": 71,
+        "status": "Building / Accumulating"
+      },
+      {
+        "ticker": "SAIL",
+        "prevPct": 4.12,
+        "chgPct": 4.21,
+        "price": 28.54,
+        "zvr": 1.2,
+        "rs": 95,
+        "eps": 12,
+        "status": "Holding Tight"
+      },
+      {
+        "ticker": "NET",
+        "prevPct": 3.89,
+        "chgPct": 4.13,
+        "price": 390.3,
+        "zvr": 0.8,
+        "rs": 96,
+        "eps": 12,
+        "status": "Holding Tight"
+      },
+      {
+        "ticker": "RELY",
+        "prevPct": 2.45,
+        "chgPct": 2.75,
+        "price": 27.42,
+        "zvr": 1.5,
+        "rs": 95,
+        "eps": 91,
+        "status": "Building / Accumulating"
+      },
+      {
+        "ticker": "PGNY",
+        "prevPct": 2.85,
+        "chgPct": 2.69,
+        "price": 38.14,
+        "zvr": 1.21,
+        "rs": 92,
+        "eps": 79,
+        "status": "Holding Tight"
+      },
+      {
+        "ticker": "TATT",
+        "prevPct": 3.7,
+        "chgPct": 2.55,
+        "price": 45.49,
+        "zvr": 4,
+        "rs": 84,
+        "eps": 88,
+        "status": "Holding Tight"
+      },
+      {
+        "ticker": "INSW",
+        "prevPct": 2.28,
+        "chgPct": 2.25,
+        "price": 105.37,
+        "zvr": 1,
+        "rs": 94,
+        "eps": 0,
+        "status": "Holding Tight"
+      }
+    ],
+    "freshThisHour": [
+      {
+        "ticker": "BB",
+        "price": 13.06,
+        "chgPct": 2.67,
+        "zvr": 1.4,
+        "rs": 98,
+        "eps": 91,
+        "note": "Dual RS/EPS leader on raised FY27 outlook & +35% QNX revenue"
+      },
+      {
+        "ticker": "MGNI",
+        "price": 33.62,
+        "chgPct": 2.24,
+        "zvr": 1.04,
+        "rs": 96,
+        "eps": 94,
+        "note": "Adtech dual leader pressing $33.74 52wH"
+      },
+      {
+        "ticker": "FTNT",
+        "price": 193.47,
+        "chgPct": 1.92,
+        "zvr": 0.9,
+        "rs": 96,
+        "eps": 0,
+        "note": "Cyber DNA 85 A+ at 96% CR"
+      }
+    ],
+    "fadedOrDropped": [
+      {
+        "ticker": "SG",
+        "price": 12.49,
+        "chgPct": 1.22,
+        "zvr": 1.14,
+        "rs": 94,
+        "note": "Reversed from +6.65% to CR 3%, broke $12.62 LoD"
+      },
+      {
+        "ticker": "MBX",
+        "price": 70.56,
+        "chgPct": -10.59,
+        "zvr": 1,
+        "rs": 90,
+        "note": "#1 Leader Damage post-$400M public offering"
+      },
+      {
+        "ticker": "NAVN",
+        "price": 32.2,
+        "chgPct": -5.41,
+        "zvr": 2.4,
+        "rs": 96,
+        "note": "Heavy-volume distribution (2.4x)"
+      },
+      {
+        "ticker": "TENB",
+        "price": 55.41,
+        "chgPct": -3.1,
+        "zvr": 1.4,
+        "rs": 96,
+        "note": "Re-faded past -3%"
+      },
+      {
+        "ticker": "VSTS",
+        "price": 0,
+        "chgPct": -1.19,
+        "zvr": 4.09,
+        "rs": 95,
+        "note": "Broke down to CR 0% on 4.09x churn"
+      }
+    ]
+  },
+  "leadingPulse": {
+    "tmlStatus": "MIXED / SELECTIVE (34/50 green, 68%) | High-Beta TML: MIXED (6/13 green, 46%)",
+    "triggers": [
+      "TPC",
+      "RBRK",
+      "U",
+      "CDNA",
+      "RELY",
+      "BB"
+    ],
+    "holdingTight": [
+      "INSW",
+      "PGNY",
+      "MGNI",
+      "FTNT",
+      "FLYW",
+      "PD"
+    ],
+    "stopAlerts": [
+      "SG",
+      "MBX",
+      "NAVN",
+      "QLYS",
+      "TENB",
+      "VSTS",
+      "ELF"
+    ],
+    "tradingViewList": "TPC,U,RBRK,CDNA,RELY,BB,RBLX,SAIL,NET,FTNT,MGNI,INSW,TATT,PGNY,PD"
+  }
+}
