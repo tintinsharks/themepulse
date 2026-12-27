@@ -521,4 +521,25 @@ describe("topSetupsMath — live intraday movers & Zanger/Stockbee breakouts", (
       ["HPQ_BO", "MGNI_BO", "SURGE1", "COILED"],
     );
   });
+
+  it("handles object-shaped stock.themes entries without throwing localeCompare errors", () => {
+    const stockMap = {
+      OBJ1: makeStock({
+        ticker: "OBJ1",
+        themes: [{ theme: "AI Infra", name: "Optical" }],
+        change_pct: 5.1,
+        rel_volume: 1.9,
+        cr_pct: 84,
+      }),
+      OBJ2: makeStock({
+        ticker: "OBJ2",
+        themes: [{ label: "Cyber" }],
+        change_pct: 4.6,
+        rel_volume: 1.6,
+        cr_pct: 80,
+      }),
+    };
+    const res = buildTopSetups({ stockMap, tickerLayer: {} });
+    assert.deepEqual(res.themes, ["AI Infra", "Cyber"]);
+  });
 });

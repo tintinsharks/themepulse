@@ -728,8 +728,8 @@ function ScannerPanel({
       if (L?.name) layers.add(L.name);
     });
     return {
-      themeOptions: [...themes].sort((a, b) => a.localeCompare(b)),
-      layerOptions: [...layers].sort((a, b) => a.localeCompare(b)),
+      themeOptions: [...themes].sort((a, b) => String(a).localeCompare(String(b))),
+      layerOptions: [...layers].sort((a, b) => String(a).localeCompare(String(b))),
     };
   }, [tickerLayer]);
 

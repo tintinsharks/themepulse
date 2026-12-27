@@ -180,15 +180,30 @@ function resolveFullLayer(ticker, tickerLayer, layerLookup) {
   return fallback;
 }
 
+function toLabelStr(val) {
+  if (typeof val === "string") {
+    const s = val.trim();
+    return s || null;
+  }
+  if (val && typeof val === "object") {
+    const cand = val.theme ?? val.name ?? val.label ?? val.subtheme ?? val.id ?? null;
+    if (typeof cand === "string") {
+      const s = cand.trim();
+      return s || null;
+    }
+  }
+  return null;
+}
+
 function resolveLayerContext(ticker, stock, tickerLayer, layerLookup, preResolvedLayer = undefined) {
   const fullLayer = preResolvedLayer !== undefined
     ? preResolvedLayer
     : resolveFullLayer(ticker, tickerLayer, layerLookup);
 
-  const firstTheme = Array.isArray(stock?.themes) && stock.themes.length > 0 ? stock.themes[0] : null;
-  const layerName = fullLayer?.name || fullLayer?.subtheme || firstTheme || null;
-  const themeName = fullLayer?.theme || fullLayer?.name || firstTheme || null;
-  const layerSt = fullLayer?.st || null;
+  const firstTheme = Array.isArray(stock?.themes) && stock.themes.length > 0 ? toLabelStr(stock.themes[0]) : null;
+  const layerName = toLabelStr(fullLayer?.name) || toLabelStr(fullLayer?.subtheme) || firstTheme || null;
+  const themeName = toLabelStr(fullLayer?.theme) || toLabelStr(fullLayer?.name) || firstTheme || null;
+  const layerSt = typeof fullLayer?.st === "string" ? fullLayer.st : null;
   const layerRs = toFinite(fullLayer?.now);
   const roc2Obj = fullLayer ? computeDruckenmillerRoc2(fullLayer) : null;
   const roc2 = roc2Obj?.roc2 ?? toFinite(fullLayer?.roc2) ?? null;
@@ -705,13 +720,13 @@ export function buildTopSetups({
       movingTodayCount++;
       if (r.dnaPass) dnaMovingTodayCount++;
     }
-    if (r.theme) {
+    if (typeof r.theme === "string" && r.theme) {
       themeCounts.set(r.theme, (themeCounts.get(r.theme) || 0) + 1);
     }
   }
 
   const themes = [...themeCounts.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])))
     .map(([theme]) => theme);
 
   return {
