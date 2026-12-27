@@ -699,20 +699,43 @@ export function rankLiquidLeaders(rows, { ohlcByTicker = null } = {}) {
     const efficiency = computeTrendEfficiency(bars, stock);
     const emaStack = classifyEmaStack(bars, stock, livePrice);
 
-    // 1. Momo / RS factor (0..30)
+    // 1. Tape + RS factor (0..30) — blends structural RS with live ZVR/Thrust/CR when intraday quotes present
     const rs = toFinite(r.rs) ?? toFinite(stock.rs_rank) ?? toFinite(stock.rs);
     const off52 = toFinite(r.off52) ?? toFinite(stock.off_52w_high) ?? toFinite(stock.pct_from_high);
     const r3m = toFinite(r.r3m) ?? toFinite(r.return_3m) ?? toFinite(stock.return_3m) ?? toFinite(stock.r3m);
+    const chg = toFinite(r.chg);
+    const zvr = toFinite(r.zvr);
+    const cr = toFinite(r.cr);
+    const adr = toFinitePos(r.adr) ?? toFinitePos(stock.adr20 ?? stock.adr_pct) ?? 4.0;
+    const hasLiveTape = chg != null && zvr != null;
 
-    const rsPts = rs != null && rs >= 70 ? clamp(((rs - 70) / 30) * 16, 0, 16) : 0;
-    const off52Pts = off52 != null && off52 >= -15 ? clamp(((off52 + 15) / 15) * 8, 0, 8) : 0;
-    const r3mPts = r3m != null && r3m > 0 ? clamp((r3m / 60) * 6, 0, 6) : 0;
-    const momoRsPts = +clamp(rsPts + off52Pts + r3mPts, 0, 30).toFixed(2);
+    let momoRsPts = 0;
+    if (hasLiveTape) {
+      const rsPts = rs != null && rs >= 50 ? clamp(((rs - 50) / 49) * 12, 0, 12) : 0;
+      const off52Pts = off52 != null && off52 >= -15 ? clamp(((off52 + 15) / 15) * 4, 0, 4) : 0;
+      const r3mPts = r3m != null && r3m > 0 ? clamp((r3m / 60) * 2, 0, 2) : 0;
 
-    // 2. Trend Efficiency factor (0..25)
-    const efficiencyPts = +clamp(efficiency.factorPts, 0, 25).toFixed(2);
+      let liveTapePts = 0;
+      const isSquat = chg < -0.5 || (cr != null && cr < 30);
+      if (!isSquat) {
+        const thrust = (chg / Math.max(adr, 1.5)) * zvr;
+        const thrPts = thrust > 0 ? clamp((Math.min(thrust, 3.0) / 3.0) * 6, 0, 6) : 0;
+        const volPts = zvr >= 2.0 ? 3 : zvr >= 1.3 ? 2 : zvr >= 1.0 ? 1 : 0;
+        const crPts = chg >= 0 && cr != null ? (cr >= 75 ? 3 : cr >= 55 ? 1.5 : 0) : 0;
+        liveTapePts = clamp(thrPts + volPts + crPts, 0, 12);
+      }
+      momoRsPts = +clamp(rsPts + off52Pts + r3mPts + liveTapePts, 0, 30).toFixed(2);
+    } else {
+      const rsPts = rs != null && rs >= 70 ? clamp(((rs - 70) / 30) * 16, 0, 16) : 0;
+      const off52Pts = off52 != null && off52 >= -15 ? clamp(((off52 + 15) / 15) * 8, 0, 8) : 0;
+      const r3mPts = r3m != null && r3m > 0 ? clamp((r3m / 60) * 6, 0, 6) : 0;
+      momoRsPts = +clamp(rsPts + off52Pts + r3mPts, 0, 30).toFixed(2);
+    }
 
-    // 3. Institutional Liquidity factor (0..20)
+    // 2. Trend Efficiency factor (0..20)
+    const efficiencyPts = +clamp(efficiency.score * 0.2, 0, 20).toFixed(2);
+
+    // 3. Institutional DNA factor (0..25): Liquidity (0..15) + Structure/EMA/Fresh/PP (0..10)
     const advM =
       toFinite(r.advM) ??
       (toFinite(stock.avg_dollar_vol_raw) != null ? stock.avg_dollar_vol_raw / 1e6 : null);
@@ -723,22 +746,27 @@ export function rankLiquidLeaders(rows, { ohlcByTicker = null } = {}) {
     let advPts = 0;
     if (advM != null && advM > 0) {
       if (advM >= 25) {
-        advPts = clamp(4 + ((Math.log10(advM) - LOG10_25) / (LOG10_2000 - LOG10_25)) * 8, 4, 12);
+        advPts = clamp(3 + ((Math.log10(advM) - LOG10_25) / (LOG10_2000 - LOG10_25)) * 6, 3, 9);
       } else {
-        advPts = clamp((Math.log10(Math.max(1, advM)) / LOG10_25) * 4, 0, 4);
+        advPts = clamp((Math.log10(Math.max(1, advM)) / LOG10_25) * 3, 0, 3);
       }
     }
 
     let mcapPts = 0;
     if (mcapB != null && mcapB > 0) {
       if (mcapB >= 1) {
-        mcapPts = clamp(2 + (Math.log10(mcapB) / LOG10_200) * 6, 2, 8);
+        mcapPts = clamp(1.5 + (Math.log10(mcapB) / LOG10_200) * 4.5, 1.5, 6);
       } else {
-        mcapPts = clamp(mcapB * 2, 0, 2);
+        mcapPts = clamp(mcapB * 1.5, 0, 1.5);
       }
     }
 
-    const liquidityPts = +clamp(advPts + mcapPts, 0, 20).toFixed(2);
+    const emaPts = emaStack.tier === "Leading" ? 5 : emaStack.tier === "Mediocre" ? 2 : 0;
+    const freshPts = (off52 != null && off52 >= -8) || r.isFresh ? 3 : (off52 != null && off52 >= -15 ? 1.5 : 0);
+    const ppCount = toFinite(r.ppCount ?? stock.pp_count_30d) ?? 0;
+    const ppPts = ppCount >= 2 ? 2 : ppCount >= 1 ? 1 : 0;
+
+    const liquidityPts = +clamp(advPts + mcapPts + emaPts + freshPts + ppPts, 0, 25).toFixed(2);
 
     // 4. Theme / Layer Bonus (0..25) with ROC² <= -15 Rollover Guardrail
     const layerRs = toFinite(r.layerRs) ?? toFinite(r.layerRank) ?? toFinite(r.layerNow);

@@ -665,15 +665,26 @@ export function ChartPanelInline({
     const L = tickerLayer?.[ticker] || null;
     const mcapB = stockInfo.market_cap_raw ? stockInfo.market_cap_raw / 1e9 : null;
     const advM = stockInfo.avg_dollar_vol_raw ? stockInfo.avg_dollar_vol_raw / 1e6 : null;
+    const liveChg = liveQuote?.change ?? stockInfo.chg_live ?? stockInfo.change_pct ?? null;
+    const liveCr =
+      liveQuote?.dayHigh > liveQuote?.dayLow && livePx != null
+        ? Math.round(((livePx - liveQuote.dayLow) / (liveQuote.dayHigh - liveQuote.dayLow)) * 100)
+        : (stockInfo.closing_range ?? stockInfo.cr_pct ?? null);
+    const effZvr = zvr ?? (stockInfo.rel_volume > 0 ? stockInfo.rel_volume : null);
     const singleRanked = rankLiquidLeaders(
       [
         {
           t: ticker,
-          s: stockInfo,
+          stock: stockInfo,
           px: livePx,
+          chg: liveChg,
+          zvr: effZvr,
+          cr: liveCr,
+          adr: stockInfo.adr20 ?? stockInfo.adr_pct ?? null,
           rs: stockInfo.rs_rank ?? null,
           r3m: stockInfo.return_3m ?? null,
           off52: stockInfo.off_52w_high ?? stockInfo.pct_from_high ?? null,
+          ppCount: stockInfo.pp_count_30d ?? null,
           mcapB,
           advM,
           layerRs: L?.now ?? null,
@@ -702,7 +713,7 @@ export function ChartPanelInline({
       emaStack: ema,
       factorScore: fs,
     });
-  }, [ticker, stockInfo, tf, ohlcBars, liveQuote, tickerLayer, rsRotation, news]);
+  }, [ticker, stockInfo, tf, ohlcBars, liveQuote, zvr, tickerLayer, rsRotation, news]);
   const gradeScore = setupGrade?.score ?? null;
   const gradeColor = setupGrade
     ? (setupGrade.grade === "A+" ? ARIA.green : setupGrade.grade === "A" ? (ARIA.cyan || ARIA.blue) : setupGrade.grade === "B" ? "#fbbf24" : ARIA.textMuted)

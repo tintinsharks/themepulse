@@ -412,6 +412,25 @@ test("rankLiquidLeaders computes Quant vs Final Rank, rankDelta, ROC² <= -15 ro
   assert.equal(result.summary.avgEfficiency, 80); // (100 + 100 + 40) / 3 = 80.0
 });
 
+test("rankLiquidLeaders rewards live volume-confirmed breakouts over thin-vol squats in unified Tape+RS score", () => {
+  const upBars = makeLinearBars({ count: 65, start: 80, step: 1.0 });
+  const ohlcByTicker = new Map([
+    ["VOL_BO", upBars],
+    ["SQUAT", upBars],
+  ]);
+  const res = rankLiquidLeaders(
+    [
+      { ticker: "VOL_BO", rs: 95, off52: -2, r3m: 40, chg: 4.5, zvr: 2.2, cr: 90, adr: 4.0, advM: 500, mcapB: 50, layerRs: 95, roc2: 12 },
+      { ticker: "SQUAT", rs: 95, off52: -2, r3m: 40, chg: -0.8, zvr: 0.7, cr: 18, adr: 4.0, advM: 500, mcapB: 50, layerRs: 95, roc2: 12 },
+    ],
+    { ohlcByTicker }
+  );
+  const byT = Object.fromEntries(res.rows.map((r) => [r.ticker, r]));
+  assert.ok(byT.VOL_BO.factorScore.momoRsPts > byT.SQUAT.factorScore.momoRsPts + 8);
+  assert.equal(byT.VOL_BO.factorScore.finalRank, 1);
+  assert.equal(byT.SQUAT.factorScore.finalRank, 2);
+});
+
 test("buildLeaderDossier extracts Direct/Adjacent theme exposures, deduplicates <=6 catalysts, and attaches causationNotice", () => {
   const layers = [
     {

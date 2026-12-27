@@ -12,9 +12,9 @@ export const FACTOR_COLORS = {
 };
 
 const FACTOR_DEFS = [
-  { key: "momoRs", label: "Momo+RS", short: "Momo+RS", max: 30, color: FACTOR_COLORS.momoRs },
-  { key: "efficiency", label: "Efficiency", short: "Eff", max: 25, color: FACTOR_COLORS.efficiency },
-  { key: "liquidity", label: "Liquidity", short: "Liq", max: 20, color: FACTOR_COLORS.liquidity },
+  { key: "momoRs", label: "Tape+RS", short: "Tape+RS", max: 30, color: FACTOR_COLORS.momoRs },
+  { key: "efficiency", label: "Efficiency", short: "Eff", max: 20, color: FACTOR_COLORS.efficiency },
+  { key: "liquidity", label: "Inst DNA", short: "Inst", max: 25, color: FACTOR_COLORS.liquidity },
   { key: "themeBonus", label: "Theme", short: "Theme", max: 25, color: FACTOR_COLORS.themeBonus },
 ];
 
@@ -305,9 +305,9 @@ export function FactorScoreBar({ factorScore, A = {}, compact = false }) {
   }
 
   const tooltipParts = [
-    `Momo+RS ${fs.momoRs.toFixed(1)}/30`,
-    `Eff ${fs.efficiency.toFixed(1)}/25`,
-    `Liq ${fs.liquidity.toFixed(1)}/20`,
+    `Tape+RS ${fs.momoRs.toFixed(1)}/30`,
+    `Eff ${fs.efficiency.toFixed(1)}/20`,
+    `Inst DNA ${fs.liquidity.toFixed(1)}/25`,
     `Theme ${fs.themeBonus.toFixed(1)}/25`,
   ];
   if (fs.quantRank != null && fs.finalRank != null) {
