@@ -769,8 +769,8 @@ export function rankLiquidLeaders(rows, { ohlcByTicker = null } = {}) {
     const liquidityPts = +clamp(advPts + mcapPts + emaPts + freshPts + ppPts, 0, 25).toFixed(2);
 
     // 4. Theme / Layer Bonus (0..25) with ROC² <= -15 Rollover Guardrail
-    const layerRs = toFinite(r.layerRs) ?? toFinite(r.layerRank) ?? toFinite(r.layerNow);
-    const roc2 = toFinite(r.roc2) ?? toFinite(r.layerRoc2);
+    const layerRs = toFinite(r.layerRs) ?? toFinite(r.layerRank) ?? toFinite(r.layerNow) ?? toFinite(r.layerObj?.now);
+    const roc2 = toFinite(r.roc2) ?? toFinite(r.layerRoc2) ?? resolveLayerRoc2(r.layerObj || (typeof r.layer === "object" ? r.layer : null));
 
     const baseThemePts = layerRs != null ? clamp(layerRs / 100, 0, 1) * 20 : 0;
     let rocBoost = 0;

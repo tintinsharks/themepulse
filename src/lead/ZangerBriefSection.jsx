@@ -356,6 +356,7 @@ export default function ZangerBriefSection({
   const [bars30Map, setBars30Map] = useState({});
   const [bars30Loading, setBars30Loading] = useState(false);
   const [bars30Tick, setBars30Tick] = useState(0);
+  const [bars1dMap, setBars1dMap] = useState({});
   const [themeFilter, setThemeFilter] = useState(() => loadGotoPreset().themeFilter);
   const [layerFilter, setLayerFilter] = useState(null); // live surging layer key filter (bypasses preset caps on click)
   const [excludedThemes, setExcludedThemes] = useState(() => {
@@ -1274,6 +1275,79 @@ export default function ZangerBriefSection({
     };
   }, [pivot30ScanKey, bars30Tick]);
 
+  // Hydrate daily (1d) OHLC bars via shared ohlcStore so Intraday Movers Factor Score
+  // matches the under-the-chart Dossier Factor Score 1-for-1 (real Kaufman KER + 10/20/50 EMAs).
+  useEffect(() => {
+    const tickers = [];
+    const seen = new Set();
+    if (chartTicker && !seen.has(chartTicker)) {
+      seen.add(chartTicker);
+      tickers.push(chartTicker);
+    }
+    if (pivot30ScanKey) {
+      for (const tk of pivot30ScanKey.split(",")) {
+        if (tk && !seen.has(tk)) {
+          seen.add(tk);
+          tickers.push(tk);
+        }
+      }
+    }
+    if (!tickers.length) return undefined;
+    let alive = true;
+    const cachedHit = {};
+    const missing = [];
+    for (const tk of tickers) {
+      const hit = ohlcStore.getCached(tk, "1d");
+      if (hit && hit.length >= 10) {
+        cachedHit[tk] = hit;
+      } else {
+        missing.push(tk);
+      }
+    }
+    if (Object.keys(cachedHit).length) {
+      setBars1dMap((prev) => {
+        let changed = false;
+        for (const [k, v] of Object.entries(cachedHit)) {
+          if (prev[k] !== v) {
+            changed = true;
+            break;
+          }
+        }
+        return changed ? { ...prev, ...cachedHit } : prev;
+      });
+    }
+    if (!missing.length) return () => { alive = false; };
+
+    const ac = new AbortController();
+    const timerId = setTimeout(() => {
+      ohlcStore
+        .fetchBatch(missing, "1d", {
+          chunkSize: 24,
+          concurrency: 2,
+          signal: ac.signal,
+          onChunk: (batch) => {
+            if (!alive || ac.signal.aborted || !batch) return;
+            const valid = {};
+            for (const [k, v] of Object.entries(batch)) {
+              if (Array.isArray(v) && v.length >= 10) valid[k] = v;
+            }
+            if (Object.keys(valid).length) {
+              setBars1dMap((prev) => ({ ...prev, ...valid }));
+            }
+          },
+        })
+        .catch(() => {
+          // ignore aborted or transient network errors
+        });
+    }, 240);
+
+    return () => {
+      alive = false;
+      clearTimeout(timerId);
+      ac.abort();
+    };
+  }, [pivot30ScanKey, chartTicker]);
+
   const pivot30ByTicker = useMemo(() => {
     const map = new Map();
     for (const [tk, bars] of Object.entries(bars30Map || {})) {
@@ -1951,8 +2025,14 @@ export default function ZangerBriefSection({
   }
 
   // Unified 4-Pillar Factor Score (Tape+RS /30 · Efficiency /20 · Inst DNA /25 · Theme /25)
+  // Uses real daily OHLC bars from shared ohlcStore / bars1dMap so scores match under-the-chart Dossier 1-for-1.
   const factorByTicker = new Map();
   if (filteredRows.length > 0) {
+    const ohlcLookup = new Map();
+    for (const r of filteredRows) {
+      const bars = bars1dMap[r.ticker] || ohlcStore.getCached(r.ticker, "1d");
+      if (Array.isArray(bars) && bars.length >= 10) ohlcLookup.set(r.ticker, bars);
+    }
     const rankedMovers = rankLiquidLeaders(
       filteredRows.map((r) => {
         const s = stockMap?.[r.ticker] || {};
@@ -1972,10 +2052,12 @@ export default function ZangerBriefSection({
           advM: s.avg_dollar_vol_raw ? s.avg_dollar_vol_raw / 1e6 : null,
           isFresh: r.isFresh,
           ppCount: r.ppCount ?? s.pp_count_30d,
+          layerObj: tl,
           layerRs: r.layerRank ?? tl?.now ?? null,
           roc2: computeDruckenmillerRoc2(tl)?.roc2 ?? null,
         };
-      })
+      }),
+      { ohlcByTicker: ohlcLookup }
     );
     for (const rr of rankedMovers.rows) {
       factorByTicker.set(rr.t, rr.factorScore);

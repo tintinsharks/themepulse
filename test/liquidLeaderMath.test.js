@@ -576,3 +576,25 @@ test("computeRankBlendScores ranks balanced multi-column leaders ahead of one-di
   // Empty cols returns empty map
   assert.equal(computeRankBlendScores(rows, [], (r, col) => r[col]).size, 0);
 });
+
+test("rankLiquidLeaders auto-resolves ROC² from layerObj when explicit roc2 is omitted", () => {
+  const upBars = makeLinearBars({ count: 65, start: 80, step: 1.0 });
+  const ohlcByTicker = new Map([
+    ["ACCEL", upBars],
+    ["ROLL", upBars],
+  ]);
+  const res = rankLiquidLeaders(
+    [
+      // v1 = 94 - 80 = +14, v0 = 80 - 78 = +2 => roc2 = +12 (>= 10 -> +5 boost)
+      { ticker: "ACCEL", rs: 92, off52: -3, r3m: 40, advM: 300, mcapB: 25, layerObj: { now: 94, w1: 80, w2: 78 } },
+      // v1 = 68 - 88 = -20, v0 = 88 - 86 = +2 => roc2 = -22 (<= -15 -> themeBonusPts = 0)
+      { ticker: "ROLL", rs: 92, off52: -3, r3m: 40, advM: 300, mcapB: 25, layerObj: { now: 68, w1: 88, w2: 86 } },
+    ],
+    { ohlcByTicker }
+  );
+  const byT = Object.fromEntries(res.rows.map((r) => [r.ticker, r]));
+  assert.equal(byT.ACCEL.factorScore.rocPenaltyApplied, false);
+  assert.ok(byT.ACCEL.factorScore.themeBonusPts > 23);
+  assert.equal(byT.ROLL.factorScore.rocPenaltyApplied, true);
+  assert.equal(byT.ROLL.factorScore.themeBonusPts, 0);
+});

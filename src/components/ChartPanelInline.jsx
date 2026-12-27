@@ -658,7 +658,13 @@ export function ChartPanelInline({
 
   const leaderDossier = useMemo(() => {
     if (!ticker || !stockInfo?.ticker) return null;
-    const dailyBars = tf === "D" && Array.isArray(ohlcBars) && ohlcBars.length >= 10 ? ohlcBars : null;
+    const cachedDaily = ohlcStore.getCached(ticker, "1d");
+    const dailyBars =
+      tf === "D" && Array.isArray(ohlcBars) && ohlcBars.length >= 10
+        ? ohlcBars
+        : Array.isArray(cachedDaily) && cachedDaily.length >= 10
+          ? cachedDaily
+          : null;
     const livePx = liveQuote?.rthPrice ?? liveQuote?.price ?? stockInfo.close ?? stockInfo.price ?? null;
     const eff = computeTrendEfficiency(dailyBars, stockInfo);
     const ema = classifyEmaStack(dailyBars, stockInfo, livePx);
@@ -684,9 +690,11 @@ export function ChartPanelInline({
           rs: stockInfo.rs_rank ?? null,
           r3m: stockInfo.return_3m ?? null,
           off52: stockInfo.off_52w_high ?? stockInfo.pct_from_high ?? null,
+          isFresh: Boolean(setupEval?.scored?.isFresh),
           ppCount: stockInfo.pp_count_30d ?? null,
           mcapB,
           advM,
+          layerObj: L,
           layerRs: L?.now ?? null,
           layerSt: L?.st ?? null,
           roc2: L?.roc2 ?? null,
@@ -713,7 +721,7 @@ export function ChartPanelInline({
       emaStack: ema,
       factorScore: fs,
     });
-  }, [ticker, stockInfo, tf, ohlcBars, liveQuote, zvr, tickerLayer, rsRotation, news]);
+  }, [ticker, stockInfo, tf, ohlcBars, liveQuote, zvr, tickerLayer, rsRotation, news, setupEval]);
   const gradeScore = setupGrade?.score ?? null;
   const gradeColor = setupGrade
     ? (setupGrade.grade === "A+" ? ARIA.green : setupGrade.grade === "A" ? (ARIA.cyan || ARIA.blue) : setupGrade.grade === "B" ? "#fbbf24" : ARIA.textMuted)

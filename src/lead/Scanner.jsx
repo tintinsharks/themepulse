@@ -1173,21 +1173,38 @@ function ScannerPanel({
     if (!list.length) return undefined;
     let alive = true;
     const ctrl = new AbortController();
+    const cachedSeed = new Map();
+    for (const tk of list) {
+      const hit = ohlcStore.getCached(tk, "1d");
+      if (Array.isArray(hit) && hit.length) cachedSeed.set(tk, hit);
+    }
+    if (cachedSeed.size) {
+      setAdxOhlcMap((prev) => {
+        const next = new Map(prev);
+        for (const [k, v] of cachedSeed.entries()) next.set(k, v);
+        return next;
+      });
+    }
     setAdxHydrating(true);
     ohlcStore
       .fetchBatch(list, "1d", {
         chunkSize: 24,
         concurrency: 2,
         signal: ctrl.signal,
-        onChunk: (chunkMap) => {
-          if (!alive || !chunkMap?.size) return;
+        onChunk: (patch) => {
+          if (!alive || !patch) return;
+          const entries = patch instanceof Map ? [...patch.entries()] : Object.entries(patch);
+          if (!entries.length) return;
           setAdxOhlcMap((prev) => {
             const next = new Map(prev);
-            for (const [k, v] of chunkMap.entries()) next.set(k, v);
+            for (const [k, v] of entries) {
+              if (Array.isArray(v) && v.length) next.set(k, v);
+            }
             return next;
           });
         },
       })
+      .catch(() => {})
       .finally(() => {
         if (alive) setAdxHydrating(false);
       });
@@ -1227,21 +1244,38 @@ function ScannerPanel({
     if (!list.length) return undefined;
     let alive = true;
     const ctrl = new AbortController();
+    const cachedSeed = new Map();
+    for (const tk of list) {
+      const hit = ohlcStore.getCached(tk, "1d");
+      if (Array.isArray(hit) && hit.length) cachedSeed.set(tk, hit);
+    }
+    if (cachedSeed.size) {
+      setTmlOhlcMap((prev) => {
+        const next = new Map(prev);
+        for (const [k, v] of cachedSeed.entries()) next.set(k, v);
+        return next;
+      });
+    }
     setTmlOhlcLoading(true);
     ohlcStore
       .fetchBatch(list, "1d", {
         chunkSize: 24,
         concurrency: 2,
         signal: ctrl.signal,
-        onChunk: (chunkMap) => {
-          if (!alive || !chunkMap?.size) return;
+        onChunk: (patch) => {
+          if (!alive || !patch) return;
+          const entries = patch instanceof Map ? [...patch.entries()] : Object.entries(patch);
+          if (!entries.length) return;
           setTmlOhlcMap((prev) => {
             const next = new Map(prev);
-            for (const [k, v] of chunkMap.entries()) next.set(k, v);
+            for (const [k, v] of entries) {
+              if (Array.isArray(v) && v.length) next.set(k, v);
+            }
             return next;
           });
         },
       })
+      .catch(() => {})
       .finally(() => {
         if (alive) setTmlOhlcLoading(false);
       });
