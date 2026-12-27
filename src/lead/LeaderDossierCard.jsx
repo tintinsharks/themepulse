@@ -595,7 +595,7 @@ export function EmaStackPill({ emaStack, A = {}, showRank = false }) {
  * Left column: Quant Factor Score breakdown, EMA Stack + 3D trend, Primary & Secondary Themes.
  * Right column: Recent Catalysts / Headlines with source tags and honest disclaimer.
  */
-export function LeaderDossierCard({ dossier, A = {}, onLayer, defaultExpanded = true }) {
+export function LeaderDossierCard({ dossier, A = {}, onLayer, defaultExpanded = true, headerLeft = null }) {
   const [expanded, setExpanded] = useState(Boolean(defaultExpanded));
 
   if (!dossier) return null;
@@ -627,7 +627,7 @@ export function LeaderDossierCard({ dossier, A = {}, onLayer, defaultExpanded = 
         ? `${Math.round(dossier.efficiency * 100)}%`
         : `${dossier.efficiency.toFixed(1)}`
       : fs
-        ? `${fs.efficiency.toFixed(1)}/25`
+        ? `${fs.efficiency.toFixed(1)}/20`
         : null;
 
   const erDays = isNum(dossier.earningsDays)
@@ -679,12 +679,16 @@ export function LeaderDossierCard({ dossier, A = {}, onLayer, defaultExpanded = 
         }}
       >
         <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 6 }}>
-          <span style={{ fontSize: 11.5, fontWeight: 800, color: text, letterSpacing: "-0.01em" }}>
-            🧭 Leader Dossier
-          </span>
-          <span style={{ fontSize: 10.5, color: textMuted }}>
-            — Theme Exposure, Quant Profile &amp; Catalysts
-          </span>
+          {headerLeft || (
+            <>
+              <span style={{ fontSize: 11.5, fontWeight: 800, color: text, letterSpacing: "-0.01em" }}>
+                🧭 Leader Dossier
+              </span>
+              <span style={{ fontSize: 10.5, color: textMuted }}>
+                — Theme Exposure, Quant Profile &amp; Catalysts
+              </span>
+            </>
+          )}
         </div>
 
         {/* Quick Pills + Collapse Chevron */}
