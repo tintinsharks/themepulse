@@ -397,16 +397,20 @@ function ScannerPanel({
   indexQuotes,
   portfolio = [],
   watchlist = [],
+  forcedScan = null,
 }) {
   const ctxTiers = useContext(TierCtx);
   const effectiveTiers = tiers || ctxTiers;
   const [whyEval, setWhyEval] = useState(null);
-  const [scan, setScan] = useState(() => {
+  const [scanState, setScan] = useState(() => {
+    if (forcedScan) return forcedScan;
     try {
       return resolveInitialScan(localStorage.getItem("tp-scan-tab"));
     } catch { /* ignore */ }
     return "mydna";
   });
+  const scan = forcedScan || scanState;
+  const isEmbeddedTopSetups = forcedScan === TOP_SETUPS_SCAN;
   const [sort, setSort] = useState(() => {
     try {
       return defaultSortFor(resolveInitialScan(localStorage.getItem("tp-scan-tab")));
@@ -2894,7 +2898,7 @@ function ScannerPanel({
   return (
     <Card
       A={A}
-      title="Scanner"
+      title={isEmbeddedTopSetups ? "🏆 Top Setups" : "Scanner"}
       sub={
         <span style={{ display: "inline-flex", alignItems: "center", gap: 8, flexWrap: "wrap", fontFamily: MONO, fontSize: 10.5 }}>
           <span>
@@ -2945,8 +2949,10 @@ function ScannerPanel({
     >
       <MarketGuardrailBanner A={A} brief={latestBrief} breadth={breadth} />
 
-      {/* Row 1: Consolidated 3-Mode Switcher (Leaders · Entry Setups · Classic Momentum) */}
-      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, marginBottom: 7 }}>
+      {/* Row 1 & Row 2: Scanner mode/sub-pill bars (hidden when embedded directly as 🏆 Top Setups on Today) */}
+      {!isEmbeddedTopSetups && (
+        <>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, marginBottom: 7 }}>
         <div
           style={{
             display: "inline-flex",
@@ -3038,6 +3044,8 @@ function ScannerPanel({
           );
         })}
       </div>
+        </>
+      )}
 
       {/* Filter & Description Strip */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8, marginBottom: 8, paddingBottom: 7, borderBottom: `1px solid ${A.border}` }}>

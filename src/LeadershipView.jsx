@@ -125,9 +125,10 @@ export default function LeadershipView({
       const sp = new URLSearchParams(window.location.search);
       const qv = (sp.get("view") || "").trim().toLowerCase();
       if (qv === "atlas" || qv === "confluence" || qv === "rotation") return "overview";
+      if (qv === "top_setups" || qv === "setups") return "top_setups";
       if (sp.get("preset")) return "deep";
       const saved = localStorage.getItem("tp-today-mode");
-      if (saved === "overview" || saved === "deep") return saved;
+      if (saved === "overview" || saved === "deep" || saved === "top_setups") return saved;
     } catch { /* ignore */ }
     return "deep";
   });
@@ -653,7 +654,7 @@ export default function LeadershipView({
     }
   }, [applySplitPreset]);
 
-  const isBriefPanelShown = !["ibd", "scanner", "expectancy", "earnings", "qqq"].includes(view) && todayMode !== "overview";
+  const isBriefPanelShown = !["ibd", "scanner", "expectancy", "earnings", "qqq"].includes(view) && todayMode === "deep";
   const showSideChart = Boolean(chartSlot) && (
     cockpitOpen ||
     (view === "ibd"
@@ -954,9 +955,10 @@ export default function LeadershipView({
                   display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8,
                   marginBottom: 12, paddingBottom: 10, borderBottom: `1px solid ${A.border}`,
                 }}>
-                  <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
+                  <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
                     {[
                       ["deep", "🔥 Intraday Movers & Live Brief"],
+                      ["top_setups", "🏆 Top Setups"],
                       ["overview", "⚡ Market Health · Money Flow · Confluence"],
                     ].map(([m, label]) => (
                       <button
@@ -976,7 +978,11 @@ export default function LeadershipView({
                     ))}
                   </div>
                   <span style={{ fontSize: 10.5, fontFamily: "monospace", color: A.textMuted }}>
-                    {todayMode === "deep" ? "Intraday Movers, Breakouts, ★ Go-To & Presets" : "Traffic-Light Health (All-Mkt + QQQ), 3-Lane Flow & Confluence"}
+                    {todayMode === "deep"
+                      ? "Intraday Movers, Breakouts, ★ Go-To & Presets"
+                      : todayMode === "top_setups"
+                        ? "Unified Cross-Scanner Top Setups ($10B+ · ADR ≥ 3.5% · Strike Zone · Real-Candle Score)"
+                        : "Traffic-Light Health (All-Mkt + QQQ), 3-Lane Flow & Confluence"}
                   </span>
                 </div>
                 {todayMode === "overview" ? (
@@ -996,6 +1002,22 @@ export default function LeadershipView({
                     chartTicker={chartTicker}
                     onLayer={(l) => showLayer(l)}
                     onTheme={showTheme}
+                  />
+                ) : todayMode === "top_setups" ? (
+                  <ScannerPanel
+                    A={A}
+                    stockMap={stockMapX}
+                    pipeline={pipeline}
+                    onTicker={onTickerClick}
+                    chartTicker={chartTicker}
+                    tickerLayer={tickerLayer}
+                    layers={layers}
+                    tiers={tiers}
+                    onLayer={layerOfTicker}
+                    indexQuotes={indexQuotes}
+                    portfolio={portfolio}
+                    watchlist={watchlist}
+                    forcedScan="top_setups"
                   />
                 ) : (
                   <BriefPanel
