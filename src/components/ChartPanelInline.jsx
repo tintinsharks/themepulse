@@ -939,7 +939,7 @@ export function ChartPanelInline({
   // Portfolio/Watchlist via shared cross-component hook (Aria's +WL / +PF)
   const [portfolio, setPortfolio] = useLocalStorageList("themepulse-portfolio");
   const [watchlist, setWatchlist] = useLocalStorageList("themepulse-watchlist");
-  const [focus, setFocus] = useLocalStorageList("themepulse-focus");
+  const [focus] = useLocalStorageList("themepulse-focus");
   const { alerts: customAlerts, addAlert, removeAlert } = useCustomAlerts();
   const [planCopied, setPlanCopied] = useState(false);
   const planCopyTimerRef = useRef(null);
@@ -1208,11 +1208,6 @@ export function ChartPanelInline({
       prev.includes(ticker) ? prev.filter((x) => x !== ticker) : [...prev, ticker]
     );
   }, [ticker, setPortfolio]);
-  const toggleFC = useCallback(() => {
-    setFocus((prev) =>
-      prev.includes(ticker) ? prev.filter((x) => x !== ticker) : [...prev, ticker]
-    );
-  }, [ticker, setFocus]);
 
   const submitTicker = () => {
     const t = tickerInput.trim().toUpperCase();
@@ -2101,13 +2096,15 @@ export function ChartPanelInline({
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: 6,
-                padding: "5px 14px",
+                gap: 4,
+                padding: "4px 10px",
                 borderTop: `1px solid ${ARIA.border}`,
                 borderBottom: `1px solid ${ARIA.border}`,
                 background: ARIA.bgCard,
                 flexShrink: 0,
-                flexWrap: "wrap",
+                flexWrap: "nowrap",
+                overflowX: "auto",
+                whiteSpace: "nowrap",
               }}
             >
               {tabs.map((tab) => {
@@ -2122,10 +2119,10 @@ export function ChartPanelInline({
                     style={{
                       display: "inline-flex",
                       alignItems: "center",
-                      gap: 5,
-                      padding: "3px 9px",
+                      gap: 4,
+                      padding: "2px 7px",
                       borderRadius: 5,
-                      fontSize: 10.5,
+                      fontSize: 10,
                       fontWeight: active ? 700 : 600,
                       cursor: "pointer",
                       background: active ? `${ARIA.cyan || ARIA.blue}1c` : "transparent",
@@ -2162,7 +2159,7 @@ export function ChartPanelInline({
                 );
               })}
 
-              <div style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 4, flexWrap: "wrap" }}>
+              <div style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 3, flexWrap: "nowrap", flexShrink: 0 }}>
                 {["30m", "D", "W"].map(tfOpt => (
                   <button key={tfOpt} onClick={() => { setTf(tfOpt); try { localStorage.setItem("themepulse-chart-tf", tfOpt); } catch {} }}
                     style={{ fontSize: 10, padding: "1.5px 6px", borderRadius: 4, cursor: "pointer", background: tf === tfOpt ? "#0d9163" : "transparent", border: "1px solid #0d9163", color: tf === tfOpt ? "#fff" : "#0d9163", fontWeight: 600, minWidth: tfOpt === "30m" ? 28 : 20 }}>
@@ -2254,7 +2251,6 @@ export function ChartPanelInline({
                   TRADE
                 </button>
                 <button onClick={togglePF} title={inPF ? "Remove from Portfolio" : "Add to Portfolio"} style={{ fontSize: 10, padding: "1.5px 6px", borderRadius: 4, border: `1px solid ${ARIA.yellow}80`, color: inPF ? ARIA.bg : ARIA.yellow, background: inPF ? ARIA.yellow : "transparent", cursor: "pointer", fontWeight: 600 }}>{inPF ? "✓PF" : "+PF"}</button>
-                <button onClick={toggleFC} title={inFC ? "Remove from Focus" : "Add to Focus (high-priority recent setups)"} style={{ fontSize: 10, padding: "1.5px 6px", borderRadius: 4, border: `1px solid ${ARIA.cyan}80`, color: inFC ? ARIA.bg : ARIA.cyan, background: inFC ? ARIA.cyan : "transparent", cursor: "pointer", fontWeight: 600 }}>{inFC ? "✓FC" : "⚡FC"}</button>
                 <button onClick={toggleWL} title={inWL ? "Remove from Watchlist" : "Add to Watchlist"} style={{ fontSize: 10, padding: "1.5px 6px", borderRadius: 4, border: `1px solid ${ARIA.green}80`, color: inWL ? ARIA.bg : ARIA.green, background: inWL ? ARIA.green : "transparent", cursor: "pointer", fontWeight: 600 }}>{inWL ? "✓WL" : "+WL"}</button>
                 <input ref={tickerInputRef} value={tickerInput} onChange={(e) => setTickerInput(e.target.value.toUpperCase())} onKeyDown={(e) => { if (e.key === "Enter") { submitTicker(); e.currentTarget.blur(); } else if (e.key === "Escape") { e.currentTarget.blur(); } }} placeholder="Ticker (/)" title="Jump to ticker (press /)" style={{ width: 72, fontSize: 10, padding: "1.5px 6px", background: ARIA.bg, border: `1px solid ${ARIA.border}`, borderRadius: 4, color: ARIA.textDim, fontFamily: MONO, textTransform: "uppercase", outline: "none" }} />
                 <button
