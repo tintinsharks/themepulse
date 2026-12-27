@@ -319,8 +319,6 @@ export function FactorScoreBar({ factorScore, A = {}, compact = false }) {
   const tooltip = tooltipParts.join(" · ");
 
   const scoreColor = fs.finalScore >= 75 ? "#4ade80" : fs.finalScore >= 55 ? "#38bdf8" : textDim;
-  const deltaColor =
-    fs.rankDelta == null || fs.rankDelta === 0 ? textMuted : fs.rankDelta > 0 ? "#4ade80" : "#f87171";
 
   const stackedTrack = (
     <div
@@ -368,26 +366,6 @@ export function FactorScoreBar({ factorScore, A = {}, compact = false }) {
           {fs.finalScore.toFixed(1)}
         </span>
         {stackedTrack}
-        {fs.quantRank != null && fs.finalRank != null && (
-          <span
-            style={{
-              fontSize: 9,
-              fontWeight: 700,
-              color: deltaColor,
-              background: `${deltaColor}18`,
-              border: `1px solid ${deltaColor}44`,
-              borderRadius: 3,
-              padding: "0.5px 4px",
-              lineHeight: "13px",
-            }}
-          >
-            {fs.rankDelta > 0
-              ? `+#${fs.rankDelta}`
-              : fs.rankDelta < 0
-                ? `#${fs.rankDelta}`
-                : `Q#${fs.quantRank}`}
-          </span>
-        )}
         {fs.rocPenaltyApplied && (
           <span
             title="ROC² Rollover — Theme Bonus zeroed"
@@ -415,27 +393,6 @@ export function FactorScoreBar({ factorScore, A = {}, compact = false }) {
         </div>
 
         <div style={{ display: "inline-flex", alignItems: "center", gap: 4, flexWrap: "wrap" }}>
-          {fs.quantRank != null && fs.finalRank != null && (
-            <span
-              style={{
-                fontSize: 10,
-                fontFamily: MONO,
-                fontWeight: 700,
-                color: textDim,
-                background: trackBg,
-                border: `1px solid ${border}`,
-                borderRadius: 4,
-                padding: "1px 6px",
-              }}
-            >
-              Quant #{fs.quantRank} → Final #{fs.finalRank}
-              {fs.rankDelta != null && fs.rankDelta !== 0 ? (
-                <span style={{ color: deltaColor, marginLeft: 4 }}>
-                  ({fs.rankDelta > 0 ? `+${fs.rankDelta}` : fs.rankDelta})
-                </span>
-              ) : null}
-            </span>
-          )}
           {fs.rocPenaltyApplied && (
             <span
               style={{
