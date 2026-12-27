@@ -739,6 +739,55 @@ export function LeaderDossierCard({ dossier, A = {}, onLayer, defaultExpanded = 
               Score {fs.finalScore.toFixed(1)}
             </span>
           )}
+          {dossier?.stopExt?.lodStopPct != null && (() => {
+            const se = dossier.stopExt;
+            const col = se.stopStatus === "tight" ? "#4ade80" : se.stopStatus === "ok" ? "#38bdf8" : "#f87171";
+            return (
+              <span
+                title={`LoD Stop Risk: -${se.lodStopPct.toFixed(1)}%${se.lodPx != null ? ` ($${se.lodPx.toFixed(2)})` : ""}${se.stopStatus === "wide" ? " — exceeds -5.0% hard stop ceiling; snap to -5% or wait for tighter pivot" : " — within -5.0% hard stop ceiling"}`}
+                style={{
+                  fontSize: 9.5,
+                  fontFamily: MONO,
+                  fontWeight: 800,
+                  color: col,
+                  background: `${col}1a`,
+                  border: `1px solid ${col}55`,
+                  borderRadius: 4,
+                  padding: "1px 5px",
+                }}
+              >
+                {se.stopStatus === "wide" ? "⚠ " : ""}LoD -{se.lodStopPct.toFixed(1)}%
+              </span>
+            );
+          })()}
+          {dossier?.stopExt?.ext20Adr != null && (() => {
+            const se = dossier.stopExt;
+            const col =
+              se.extStatus === "buyzone"
+                ? "#4ade80"
+                : se.extStatus === "ok"
+                  ? "#fbbf24"
+                  : se.extStatus === "extended"
+                    ? "#f87171"
+                    : textMuted;
+            return (
+              <span
+                title={`20d EMA Extension: ${se.ext20Adr >= 0 ? "+" : ""}${se.ext20Adr.toFixed(1)}× ADR (${se.ext20Pct >= 0 ? "+" : ""}${se.ext20Pct.toFixed(1)}% vs 20d)${se.extStatus === "extended" ? " — extended chase zone (>2.2× ADR)" : se.extStatus === "buyzone" ? " — prime buy zone (≤1.5× ADR)" : ""}`}
+                style={{
+                  fontSize: 9.5,
+                  fontFamily: MONO,
+                  fontWeight: 700,
+                  color: col,
+                  background: `${col}1a`,
+                  border: `1px solid ${col}55`,
+                  borderRadius: 4,
+                  padding: "1px 5px",
+                }}
+              >
+                {se.extStatus === "extended" ? "⚠ " : ""}Ext {se.ext20Adr >= 0 ? "+" : ""}{se.ext20Adr.toFixed(1)}×
+              </span>
+            );
+          })()}
           {showErWarning && (
             <span
               title={`Earnings in ${Math.round(erDays)} days — verify binary event runway`}

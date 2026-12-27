@@ -43,6 +43,7 @@ import IndustryRankPopover from "../lead/IndustryRankPopover.jsx";
 import {
   buildLeaderDossier,
   classifyEmaStack,
+  computeStopExtMetrics,
   computeTrendEfficiency,
   rankLiquidLeaders,
 } from "../lead/liquidLeaderMath.js";
@@ -708,6 +709,14 @@ export function ChartPanelInline({
       { ohlcByTicker: dailyBars ? new Map([[ticker, dailyBars]]) : null }
     );
     const fs = singleRanked.rows[0]?.factorScore || null;
+    const stopExt = computeStopExtMetrics({
+      px: sc?.price ?? livePx,
+      lod: qLow ?? stockInfo.low ?? null,
+      sma20Pct: stockInfo.sma20_pct ?? null,
+      ema20: ema?.ema20 ?? null,
+      adr: sc?.adr ?? stockInfo.adr20 ?? stockInfo.adr_pct ?? null,
+      bars: dailyBars,
+    });
     const mergedNews =
       news?.length > 0
         ? news.map((a) => ({
@@ -725,6 +734,7 @@ export function ChartPanelInline({
       efficiency: eff,
       emaStack: ema,
       factorScore: fs,
+      stopExt,
     });
   }, [ticker, stockInfo, tf, ohlcBars, liveQuote, zvr, tickerLayer, rsRotation, news, setupEval]);
   const gradeScore = setupGrade?.score ?? null;

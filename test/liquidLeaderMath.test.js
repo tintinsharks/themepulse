@@ -10,6 +10,8 @@ import {
   rankLiquidLeaders,
   buildLeaderDossier,
   computeRankBlendScores,
+  applyPinnedRowOrder,
+  computeStopExtMetrics,
 } from "../src/lead/liquidLeaderMath.js";
 
 /**
@@ -597,4 +599,66 @@ test("rankLiquidLeaders auto-resolves ROC² from layerObj when explicit roc2 is 
   assert.ok(byT.ACCEL.factorScore.themeBonusPts > 23);
   assert.equal(byT.ROLL.factorScore.rocPenaltyApplied, true);
   assert.equal(byT.ROLL.factorScore.themeBonusPts, 0);
+});
+
+test("applyPinnedRowOrder keeps frozen order while updating live row values and flagging orderChanged", () => {
+  // Live scores changed so B > C > A, plus brand-new D appeared
+  const liveRows = [
+    { ticker: "B", score: 82 },
+    { ticker: "C", score: 74 },
+    { ticker: "A", score: 61 },
+    { ticker: "D", score: 58 },
+  ];
+  // User had frozen order ["A", "B", "C", "REMOVED"]
+  const res = applyPinnedRowOrder(liveRows, ["A", "B", "C", "REMOVED"]);
+  assert.deepEqual(res.rows.map((r) => r.ticker), ["A", "B", "C", "D"]);
+  // Live values stay up to date in place
+  assert.equal(res.rows[0].score, 61);
+  assert.equal(res.rows[1].score, 82);
+  assert.equal(res.orderChanged, true);
+
+  // When frozen order already matches live order -> orderChanged = false
+  const same = applyPinnedRowOrder(liveRows, ["B", "C", "A", "D"]);
+  assert.equal(same.orderChanged, false);
+
+  // When unlocked (null) -> returns liveRows untouched
+  const unlocked = applyPinnedRowOrder(liveRows, null);
+  assert.deepEqual(unlocked.rows.map((r) => r.ticker), ["B", "C", "A", "D"]);
+  assert.equal(unlocked.orderChanged, false);
+});
+
+test("computeStopExtMetrics classifies tight buy-zone, wide stop (>5%), extended (>2.2x ADR), and OHLC bar fallback", () => {
+  // Tight buy zone: LoD -3.0%, +4% above 20d EMA with 4.0% ADR => +1.0x
+  const tight = computeStopExtMetrics({ px: 100, lod: 97, ema20: 96.15, adr: 4.0 });
+  assert.equal(tight.lodStopPct, 3.0);
+  assert.equal(tight.stopStatus, "tight");
+  assert.equal(tight.ext20Adr, 1.0);
+  assert.equal(tight.extStatus, "buyzone");
+  assert.equal(tight.actionable, true);
+
+  // Wide stop (>5.0% hard cap) -> not actionable
+  const wide = computeStopExtMetrics({ px: 100, lod: 93.5, ema20: 98, adr: 4.0 });
+  assert.equal(wide.lodStopPct, 6.5);
+  assert.equal(wide.stopStatus, "wide");
+  assert.equal(wide.actionable, false);
+
+  // Extended (>2.2x ADR above 20d) -> not actionable
+  const ext = computeStopExtMetrics({ px: 112, lod: 109, ema20: 100, adr: 4.0 });
+  assert.equal(ext.stopStatus, "tight");
+  assert.equal(ext.ext20Adr, 3.0);
+  assert.equal(ext.extStatus, "extended");
+  assert.equal(ext.actionable, false);
+
+  // Fallback to latest OHLC bar low + sma20Pct when live lod & ema20 omitted
+  const fromBars = computeStopExtMetrics({
+    px: 50,
+    sma20Pct: 6.0,
+    adr: 5.0,
+    bars: [{ close: 49, low: 48 }, { close: 50, low: 47.8 }],
+  });
+  assert.equal(fromBars.lodPx, 47.8);
+  assert.equal(fromBars.lodStopPct, 4.4);
+  assert.equal(fromBars.stopStatus, "ok");
+  assert.equal(fromBars.ext20Adr, 1.2);
+  assert.equal(fromBars.actionable, true);
 });

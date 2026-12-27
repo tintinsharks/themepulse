@@ -29,7 +29,7 @@ import {
   useScanQuotes,
 } from "./core.jsx";
 import TmlBriefCard from "./TmlBriefCard.jsx";
-import { computeRankBlendScores, rankLiquidLeaders } from "./liquidLeaderMath.js";
+import { applyPinnedRowOrder, computeRankBlendScores, rankLiquidLeaders } from "./liquidLeaderMath.js";
 import { FactorScoreBar } from "./LeaderDossierCard.jsx";
 import { ohlcStore } from "../ohlcStore.js";
 import { getCachedNews, fetchBatchNews } from "../newsStore.js";
@@ -724,6 +724,11 @@ export default function ZangerBriefSection({
   };
   const [moverSort, setMoverSort] = useState({ k: "factorScore", d: -1, chain: [] });
   const [blendCols, setBlendCols] = useState([]);
+  const [pinnedOrder, setPinnedOrder] = useState(null);
+  const sortFilterSig = `${moverSort.k}|${moverSort.d}|${(moverSort.chain || []).map((c) => `${c.k}:${c.d}`).join(",")}|${blendCols.join(",")}|${catTab}|${baseFilter}|${boFilter || ""}|${instOnly ? 1 : 0}|${noHealth ? 1 : 0}|${themeFilter || ""}|${layerFilter || ""}|${onlyNear52w ? 1 : 0}|${onlyFresh ? 1 : 0}|${onlyEmaStack ? 1 : 0}|${onlyEarly ? 1 : 0}|${onlyPullback ? 1 : 0}|${only2dt ? 1 : 0}|${only8w ? 1 : 0}|${onlyLockIn ? 1 : 0}|${onlyOrh ? 1 : 0}|${only30m ? 1 : 0}|${onlyConfluence ? 1 : 0}|${minZvr}|${minRs}|${minAdr ?? ""}|${minDollarVol}`;
+  useEffect(() => {
+    setPinnedOrder(null);
+  }, [sortFilterSig]);
   const DEFAULT_BLEND_COLS = ["zvr", "cr", "rs", "factorScore"];
   const BLEND_COL_LABELS = {
     zvr: "ZVR",
@@ -1528,9 +1533,9 @@ export default function ZangerBriefSection({
   const rsC = (v) => (v >= 90 ? A.green : v >= 70 ? A.yellow : typeof v === "number" ? A.red : A.textMuted);
   const epsC = (v) => (v >= 80 ? A.green : v >= 50 ? A.yellow : typeof v === "number" ? A.red : A.textMuted);
 
-  const Tk = ({ t }) => (
+  const Tk = ({ t, onSelect }) => (
     <span
-      onClick={(e) => { e.stopPropagation(); onTicker && onTicker(t); }}
+      onClick={(e) => { e.stopPropagation(); onSelect?.(); onTicker && onTicker(t); }}
       style={{ cursor: "pointer", fontFamily: MONO, fontWeight: 700, color: chartTicker === t ? A.green : A.text }}
     >
       {t}
@@ -2184,7 +2189,7 @@ export default function ZangerBriefSection({
     ? computeRankBlendScores(filteredRows, blendCols, getMoverSortVal)
     : null;
 
-  const allSortedMovers = [...filteredRows].sort((a, b) => {
+  const liveSortedMovers = [...filteredRows].sort((a, b) => {
     if (blendScores) {
       const sa = blendScores.get(a) ?? -1;
       const sb = blendScores.get(b) ?? -1;
@@ -2194,6 +2199,16 @@ export default function ZangerBriefSection({
     }
     return cmpSort(a, b, moverSort, getMoverSortVal);
   });
+  const { rows: allSortedMovers, orderChanged: moversOrderChanged } = applyPinnedRowOrder(
+    liveSortedMovers,
+    pinnedOrder,
+    (r) => r.ticker
+  );
+  const lockMoverOrder = () => {
+    if (!pinnedOrder && allSortedMovers.length > 1) {
+      setPinnedOrder(allSortedMovers.map((r) => r.ticker));
+    }
+  };
   const sortedMovers = showAllMovers ? allSortedMovers : allSortedMovers.slice(0, MOVERS_PAGE_CAP);
 
   const whyRow = whyTicker
@@ -3530,6 +3545,16 @@ export default function ZangerBriefSection({
                   ? `⊞ Blend: ${blendCols.map((k) => BLEND_COL_LABELS[k] || k).join(" + ")} ✕`
                   : "⊞ Blend"}
               </button>
+              {moversOrderChanged && (
+                <button
+                  type="button"
+                  onClick={() => setPinnedOrder(null)}
+                  title="Row order locked while stepping through charts so tickers don't jump — click to apply latest live sort"
+                  style={{ ...chipStyle(true, "#f59e0b"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  ↻ Re-sort
+                </button>
+              )}
               <button
                 type="button"
                 onClick={toggleInstOnly}
@@ -3962,6 +3987,7 @@ export default function ZangerBriefSection({
                         data-nav-tf={any30mFilter ? "30m" : undefined}
                         className="tp-click-row"
                         onClick={() => {
+                          lockMoverOrder();
                           onTicker && onTicker(m.ticker);
                           if (any30mFilter) {
                             try { window.dispatchEvent(new CustomEvent("tp-chart-tf", { detail: "30m" })); } catch { /* ignore */ }
@@ -3976,7 +4002,7 @@ export default function ZangerBriefSection({
                         {/* 1. Ticker (clean — symbol + company + at most 👑/🔥) */}
                         <td style={mtd("left", { whiteSpace: "nowrap" })}>
                           <div style={{ display: "inline-flex", alignItems: "center", gap: 3 }}>
-                            <Tk t={m.ticker} />
+                            <Tk t={m.ticker} onSelect={lockMoverOrder} />
                             {tmlInstSet.has(m.ticker) && (
                               <span title="Institutional True Market Leader ($10B+ · $100M+ ADV · RS 90+ · >50d)" style={{ fontSize: 10, lineHeight: 1 }}>👑</span>
                             )}
@@ -4146,6 +4172,7 @@ export default function ZangerBriefSection({
                     data-nav-tf={any30mFilter ? "30m" : undefined}
                     className="tp-click-row"
                     onClick={() => {
+                      lockMoverOrder();
                       onTicker && onTicker(m.ticker);
                       if (any30mFilter) {
                         try { window.dispatchEvent(new CustomEvent("tp-chart-tf", { detail: "30m" })); } catch { /* ignore */ }
@@ -4160,7 +4187,7 @@ export default function ZangerBriefSection({
                     <td style={mtd()}>
                       <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
                         <FlagButton t={m.ticker} A={A} />
-                        <Tk t={m.ticker} />
+                        <Tk t={m.ticker} onSelect={lockMoverOrder} />
                         {tmlInstSet.has(m.ticker) && (
                           <span
                             title="Institutional True Market Leader ($10B+ · $100M+ ADV · RS 90+ · >50d)"

@@ -1049,6 +1049,7 @@ export function buildLeaderDossier({
   efficiency = null,
   emaStack = null,
   factorScore = null,
+  stopExt = null,
 } = {}) {
   const s = stock && typeof stock === "object" ? stock : {};
   const ticker = s.ticker || null;
@@ -1128,6 +1129,7 @@ export function buildLeaderDossier({
     efficiency,
     emaStack,
     factorScore,
+    stopExt,
     catalysts,
     causationNotice: "Price-move causation not verified",
   };
@@ -1188,4 +1190,124 @@ export function computeRankBlendScores(rows, cols, getVal) {
     out.set(r, +(sums.get(r) / specs.length).toFixed(1));
   }
   return out;
+}
+
+/**
+ * Preserve a frozen row order while still displaying each row's latest live values
+ * (quotes, scores, OHLC efficiency). New tickers entering the list append at the end
+ * in their live order; removed tickers drop out cleanly.
+ *
+ * @param {Array<object>} liveRows
+ * @param {Array<string>|null|undefined} pinnedTickers
+ * @param {(row: object) => string|null|undefined} [getTicker]
+ * @returns {{ rows: Array<object>, orderChanged: boolean }}
+ */
+export function applyPinnedRowOrder(
+  liveRows,
+  pinnedTickers,
+  getTicker = (r) => r?.ticker ?? r?.t
+) {
+  const list = Array.isArray(liveRows) ? liveRows : [];
+  if (!Array.isArray(pinnedTickers) || pinnedTickers.length === 0 || list.length <= 1) {
+    return { rows: list, orderChanged: false };
+  }
+  const byTicker = new Map();
+  for (const r of list) {
+    const tk = getTicker(r);
+    if (tk != null && !byTicker.has(tk)) byTicker.set(tk, r);
+  }
+  const ordered = [];
+  const placed = new Set();
+  for (const tk of pinnedTickers) {
+    const row = byTicker.get(tk);
+    if (row) {
+      ordered.push(row);
+      placed.add(tk);
+    }
+  }
+  for (const r of list) {
+    const tk = getTicker(r);
+    if (!placed.has(tk)) ordered.push(r);
+  }
+  let orderChanged = false;
+  for (let i = 0; i < ordered.length; i++) {
+    if (getTicker(ordered[i]) !== getTicker(list[i])) {
+      orderChanged = true;
+      break;
+    }
+  }
+  return { rows: ordered, orderChanged };
+}
+
+/**
+ * Compute intraday LoD stop distance (%) and 20d MA extension (× ADR) for
+ * instant buy-zone vs. wide-stop / extended triage (AGENTS.md -5.0% hard stop cap).
+ *
+ * @param {{
+ *   px?: number|null,
+ *   lod?: number|null,
+ *   sma20Pct?: number|null,
+ *   ema20?: number|null,
+ *   adr?: number|null,
+ *   bars?: Array<object>|null,
+ * }} params
+ */
+export function computeStopExtMetrics({
+  px = null,
+  lod = null,
+  sma20Pct = null,
+  ema20 = null,
+  adr = null,
+  bars = null,
+} = {}) {
+  const price = toFinitePos(px);
+  const lastBar = Array.isArray(bars) && bars.length > 0 ? bars[bars.length - 1] : null;
+  const barLow = toFinitePos(lastBar?.low ?? lastBar?.l);
+  const lodPx = toFinitePos(lod) ?? barLow ?? null;
+
+  let lodStopPct = null;
+  if (price != null && lodPx != null && lodPx <= price * 1.002) {
+    lodStopPct = round1(Math.max(0, ((price - lodPx) / price) * 100));
+  }
+
+  let ext20Pct = null;
+  const e20 = toFinitePos(ema20);
+  if (price != null && e20 != null) {
+    ext20Pct = round1(((price - e20) / e20) * 100);
+  } else {
+    const s20 = toFinite(sma20Pct);
+    if (s20 != null) ext20Pct = round1(s20);
+  }
+
+  const effAdr = Math.max(toFinitePos(adr) ?? 4.0, 1.5);
+  const ext20Adr = ext20Pct != null ? round1(ext20Pct / effAdr) : null;
+
+  let stopStatus = "unknown";
+  if (lodStopPct != null) {
+    if (lodStopPct <= 3.5) stopStatus = "tight";
+    else if (lodStopPct <= 5.0) stopStatus = "ok";
+    else stopStatus = "wide";
+  }
+
+  let extStatus = "unknown";
+  if (ext20Adr != null) {
+    if (ext20Adr < -0.5) extStatus = "below";
+    else if (ext20Adr <= 1.5) extStatus = "buyzone";
+    else if (ext20Adr <= 2.2) extStatus = "ok";
+    else extStatus = "extended";
+  }
+
+  const stopOk = lodStopPct == null || lodStopPct <= 5.0;
+  const extOk = ext20Adr == null || (ext20Adr >= -0.5 && ext20Adr <= 2.0);
+  const actionable = (lodStopPct != null || ext20Adr != null) && stopOk && extOk;
+
+  return {
+    lodPx,
+    lodStopPct,
+    ext20Pct,
+    ext20Adr,
+    stopStatus,
+    extStatus,
+    actionable,
+  };
 }

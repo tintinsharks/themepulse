@@ -14,7 +14,7 @@ import {
   scoreZangerCandidate,
   zvrFor,
 } from "./math.js";
-import { rankLiquidLeaders } from "./liquidLeaderMath.js";
+import { computeStopExtMetrics, rankLiquidLeaders } from "./liquidLeaderMath.js";
 
 export const TWO_STRIKE_BAN = new Set(["AXTI", "LITE", "CRSR", "MU", "HIMS"]);
 
@@ -569,6 +569,7 @@ export function buildTopSetups({
       toFinitePos(q?.price) ??
       toFinitePos(s.close) ??
       toFinitePos(s.price);
+    const lod = toFinitePos(q?.low) ?? toFinitePos(q?.dayLow) ?? toFinitePos(s.low);
     const vsSpy = chg != null && spyChgNum != null ? +(chg - spyChgNum).toFixed(2) : null;
     const volConfirmed = zvr != null && zvr >= 1.3 && cr != null && cr >= 75;
 
@@ -595,6 +596,7 @@ export function buildTopSetups({
       sector,
       themes,
       px,
+      lod,
       chg,
       vsSpy,
       zvr,
@@ -644,6 +646,14 @@ export function buildTopSetups({
     if (r.emaStack?.tier === "Lagging") dnaBlockers.push("Lagging EMA");
 
     const dnaPass = dnaBlockers.length === 0;
+    const stopExt = computeStopExtMetrics({
+      px: r.px,
+      lod: r.lod,
+      sma20Pct: r.stock?.sma20_pct,
+      ema20: r.emaStack?.ema20,
+      adr: r.adr,
+      bars: getMapOrObj(ohlcByTicker, r.t),
+    });
 
     const primaryTrigger = pickPrimaryTrigger({
       erDays: r.erDays,
@@ -685,6 +695,7 @@ export function buildTopSetups({
       ...r,
       dnaPass,
       dnaBlockers,
+      stopExt,
       primaryTrigger,
       rankScore,
       moverScore,

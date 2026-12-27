@@ -2,7 +2,7 @@
 // Calm, IronmanSec-inspired high-signal table fusing Leaders, Entry Setups,
 // and Momentum scanners with AGENTS.md $10B+ Institutional DNA gating.
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   CopyTickersBtn,
   FlagButton,
@@ -12,6 +12,7 @@ import {
   th,
 } from "./core.jsx";
 import { EmaStackPill, FactorScoreBar } from "./LeaderDossierCard.jsx";
+import { applyPinnedRowOrder } from "./liquidLeaderMath.js";
 
 const TRIGGER_TONES = {
   green: "#4ade80",
@@ -108,7 +109,9 @@ export function TopSetupsView({
   const [sortBy, setSortBy] = useState("confluence"); // "confluence" | "live"
   const [volOkOnly, setVolOkOnly] = useState(false);
   const [leadingEmaOnly, setLeadingEmaOnly] = useState(false);
+  const [tightOnly, setTightOnly] = useState(false);
   const [showAll, setShowAll] = useState(false);
+  const [pinnedOrder, setPinnedOrder] = useState(null);
 
   const allRows = useMemo(() => (Array.isArray(data?.allRows) ? data.allRows : []), [data]);
   const dnaRows = useMemo(() => (Array.isArray(data?.dnaRows) ? data.dnaRows : []), [data]);
@@ -153,12 +156,17 @@ export function TopSetupsView({
 
   const activeTheme = themeFilter && themeOptions.includes(themeFilter) ? themeFilter : "";
 
-  const filteredRows = useMemo(() => {
+  useEffect(() => {
+    setPinnedOrder(null);
+  }, [scope, sortBy, activeTheme, movingOnly, volOkOnly, leadingEmaOnly, tightOnly]);
+
+  const liveFilteredRows = useMemo(() => {
     const rows = baseRows.filter((r) => {
       if (activeTheme && r.theme !== activeTheme) return false;
       if (movingOnly && !r.isLiveMover) return false;
       if (volOkOnly && !r.volConfirmed) return false;
       if (leadingEmaOnly && r.emaStack?.tier !== "Leading") return false;
+      if (tightOnly && !r.stopExt?.actionable) return false;
       return true;
     });
     if (sortBy === "live") {
@@ -172,7 +180,12 @@ export function TopSetupsView({
       );
     }
     return rows;
-  }, [baseRows, activeTheme, movingOnly, volOkOnly, leadingEmaOnly, sortBy]);
+  }, [baseRows, activeTheme, movingOnly, volOkOnly, leadingEmaOnly, tightOnly, sortBy]);
+
+  const { rows: filteredRows, orderChanged } = useMemo(
+    () => applyPinnedRowOrder(liveFilteredRows, pinnedOrder, (r) => r.t),
+    [liveFilteredRows, pinnedOrder],
+  );
 
   const visibleRows = useMemo(
     () => (showAll ? filteredRows : filteredRows.slice(0, 15)),
@@ -210,7 +223,7 @@ export function TopSetupsView({
     ...extra,
   });
 
-  const hasActiveFilters = Boolean(activeTheme || movingOnly || volOkOnly || leadingEmaOnly);
+  const hasActiveFilters = Boolean(activeTheme || movingOnly || volOkOnly || leadingEmaOnly || tightOnly);
 
   return (
     <div>
@@ -386,6 +399,29 @@ export function TopSetupsView({
             </button>
           </div>
 
+          {orderChanged && (
+            <button
+              type="button"
+              onClick={() => setPinnedOrder(null)}
+              title="Row order locked while stepping through charts — click to apply latest live sort"
+              style={{
+                background: "rgba(245,158,11,0.16)",
+                border: "1px solid rgba(245,158,11,0.55)",
+                color: "#f59e0b",
+                borderRadius: 6,
+                padding: "2.5px 8px",
+                fontSize: 10.5,
+                fontFamily: MONO,
+                fontWeight: 700,
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+                lineHeight: "15px",
+              }}
+            >
+              ↻ Re-sort
+            </button>
+          )}
+
           {/* Compact Toggle Pills */}
           <TogglePill
             active={volOkOnly}
@@ -393,6 +429,14 @@ export function TopSetupsView({
             label={volOkOnly ? "✓ Vol OK" : "Vol OK"}
             title="Volume confirmed only: ZVR ≥ 1.3× and Closing Range ≥ 75%"
             accent={green}
+            A={A}
+          />
+          <TogglePill
+            active={tightOnly}
+            onClick={() => setTightOnly((v) => !v)}
+            label={tightOnly ? "✓ Tight ≤5%" : "Tight ≤5%"}
+            title="Actionable buy-zone only: LoD stop ≤ -5.0% hard cap AND not extended (≤ 2.0× ADR above 20d EMA)"
+            accent={cyan}
             A={A}
           />
           <TogglePill
@@ -478,6 +522,9 @@ export function TopSetupsView({
                 <th style={headStyle("right", { minWidth: 96 })} title="Zanger Volume Ratio · Closing Range % (green when ZVR ≥ 1.3× & CR ≥ 75%)">
                   ZVR · CR%
                 </th>
+                <th style={headStyle("right", { minWidth: 96 })} title="LoD Stop Risk % (≤ -5.0% ceiling) & Extension above 20d EMA in ADR multiples (≤ 1.5× buy zone, > 2.2× extended)">
+                  Stop · Ext
+                </th>
                 <th style={headStyle("left", { minWidth: 170 })}>Trigger · Theme</th>
               </tr>
             </thead>
@@ -513,7 +560,12 @@ export function TopSetupsView({
                     key={r.t}
                     data-nav={r.t}
                     className={isSelected ? "tp-click-row tp-row-active" : "tp-click-row"}
-                    onClick={() => onRowClick?.(r.t)}
+                    onClick={() => {
+                      if (!pinnedOrder && filteredRows.length > 1) {
+                        setPinnedOrder(filteredRows.map((row) => row.t));
+                      }
+                      onRowClick?.(r.t);
+                    }}
                     style={{
                       cursor: onRowClick ? "pointer" : "default",
                       background: isSelected ? bgHover : "transparent",
@@ -677,6 +729,52 @@ export function TopSetupsView({
                       <span style={{ color: textMuted, margin: "0 4px", fontWeight: 400 }}>·</span>
                       {r.cr != null ? `${Math.round(r.cr)}%` : "—"}
                     </td>
+
+                    {/* 9. Stop · Ext (LoD Stop % vs -5% ceiling & 20d EMA Extension × ADR) */}
+                    {(() => {
+                      const se = r.stopExt;
+                      const stopCol =
+                        se?.stopStatus === "tight"
+                          ? green
+                          : se?.stopStatus === "ok"
+                            ? cyan
+                            : se?.stopStatus === "wide"
+                              ? red
+                              : textMuted;
+                      const extCol =
+                        se?.extStatus === "buyzone"
+                          ? green
+                          : se?.extStatus === "ok"
+                            ? "#fbbf24"
+                            : se?.extStatus === "extended"
+                              ? red
+                              : textMuted;
+                      const seTip = [
+                        se?.lodStopPct != null
+                          ? `LoD Stop: -${se.lodStopPct.toFixed(1)}%${se.lodPx != null ? ` ($${se.lodPx.toFixed(2)})` : ""}${se.stopStatus === "wide" ? " — EXCEEDS -5.0% ceiling (snap to -5% or wait for tighter pivot)" : se.stopStatus === "tight" ? " — tight pilot-ready stop" : " — within -5.0% ceiling"}`
+                          : "LoD stop unavailable",
+                        se?.ext20Adr != null
+                          ? `20d Extension: ${se.ext20Adr >= 0 ? "+" : ""}${se.ext20Adr.toFixed(1)}× ADR (${se.ext20Pct >= 0 ? "+" : ""}${se.ext20Pct.toFixed(1)}% vs 20d)${se.extStatus === "extended" ? " — EXTENDED chase risk" : se.extStatus === "buyzone" ? " — prime buy zone" : ""}`
+                          : "20d extension unavailable",
+                      ].join("\n");
+                      return (
+                        <td
+                          title={seTip}
+                          style={cellStyle("right", {
+                            fontFamily: MONO,
+                            whiteSpace: "nowrap",
+                            lineHeight: "13px",
+                          })}
+                        >
+                          <div style={{ fontSize: 11, fontWeight: se?.stopStatus === "wide" || se?.stopStatus === "tight" ? 700 : 600, color: stopCol }}>
+                            {se?.lodStopPct != null ? `-${se.lodStopPct.toFixed(1)}%` : "—"}
+                          </div>
+                          <div style={{ fontSize: 9.5, fontWeight: se?.extStatus === "extended" ? 700 : 500, color: extCol }}>
+                            {se?.ext20Adr != null ? `${se.ext20Adr >= 0 ? "+" : ""}${se.ext20Adr.toFixed(1)}× 20d` : "—"}
+                          </div>
+                        </td>
+                      );
+                    })()}
 
                     {/* 9. Trigger · Theme */}
                     <td style={cellStyle("left")}>
