@@ -29,7 +29,7 @@ import {
   useScanQuotes,
 } from "./core.jsx";
 import TmlBriefCard from "./TmlBriefCard.jsx";
-import { rankLiquidLeaders } from "./liquidLeaderMath.js";
+import { computeRankBlendScores, rankLiquidLeaders } from "./liquidLeaderMath.js";
 import { FactorScoreBar } from "./LeaderDossierCard.jsx";
 import { ohlcStore } from "../ohlcStore.js";
 import { getCachedNews, fetchBatchNews } from "../newsStore.js";
@@ -722,6 +722,27 @@ export default function ZangerBriefSection({
     });
   };
   const [moverSort, setMoverSort] = useState({ k: "factorScore", d: -1, chain: [] });
+  const [blendCols, setBlendCols] = useState([]);
+  const DEFAULT_BLEND_COLS = ["zvr", "cr", "rs", "factorScore"];
+  const BLEND_COL_LABELS = {
+    zvr: "ZVR",
+    cr: "CR",
+    chg: "Chg%",
+    fromOpen: "Opn%",
+    thrust: "Thrust",
+    factorScore: "Score",
+    rs: "RS",
+    layerRs: "Lyr RS",
+    aplus: "A+",
+    roc2: "ROC²",
+    adr: "ADR",
+    vsSpy: "vsSPY",
+    eps: "EPS",
+    off52: "52wH",
+  };
+  const toggleBlendMode = () => {
+    setBlendCols((prev) => (prev.length > 0 ? [] : DEFAULT_BLEND_COLS));
+  };
   const [flowSort, setFlowSort] = useState({ k: "avgChg", d: -1 });
   const [liveNews, setLiveNews] = useState({});
   const [tapeOpen, setTapeOpen] = useState(false);
@@ -1589,34 +1610,31 @@ export default function ZangerBriefSection({
     return String(tie(a)).localeCompare(String(tie(b)));
   };
 
-  const makeSortTh = (sortState, setSortState, styleOverride, { multi = false } = {}) => (k, label, align = "right", title, textDefault = false) => {
-    const chain = Array.isArray(sortState.chain) ? sortState.chain : [];
-    const primary = sortState.k === k;
-    const secIdx = chain.findIndex((c) => c.k === k);
-    const active = primary || secIdx >= 0;
-    const dir = primary ? sortState.d : secIdx >= 0 ? chain[secIdx].d : null;
-    const rankNum = primary ? (chain.length > 0 ? 1 : null) : secIdx >= 0 ? secIdx + 2 : null;
-    const tipText = multi
-      ? `${title ? `${title}\n` : ""}Click to sort · Shift+Click to add/toggle multi-column sort`
+  const makeSortTh = (sortState, setSortState, styleOverride, { blend = false } = {}) => (k, label, align = "right", title, textDefault = false) => {
+    const isBlendable = blend && !textDefault && Boolean(BLEND_COL_LABELS[k]);
+    const inBlend = isBlendable && blendCols.includes(k);
+    const blendActive = blend && blendCols.length > 0;
+    const primary = !blendActive && sortState.k === k;
+    const active = blendActive ? inBlend : primary;
+    const tipText = isBlendable
+      ? `${title ? `${title}\n` : ""}${blendActive ? "Blend Mode ON: click to add/remove this column from the equal-weight rank blend" : "Click to sort · Shift+Click (or toggle ⊞ Blend) to rank-blend multiple columns"}`
       : title;
     return (
       <th
         key={k}
         title={tipText}
         onClick={(e) => {
-          if (multi && e.shiftKey) {
-            setSortState((p) => {
-              const curChain = Array.isArray(p.chain) ? p.chain : [];
-              if (p.k === k) return { ...p, d: -p.d };
-              const idx = curChain.findIndex((c) => c.k === k);
-              if (idx >= 0) {
-                const nextChain = curChain.map((c, i) => (i === idx ? { ...c, d: -c.d } : c));
-                return { ...p, chain: nextChain };
+          if (isBlendable && (blendActive || e.shiftKey)) {
+            setBlendCols((prev) => {
+              if (prev.length === 0) {
+                const seed = BLEND_COL_LABELS[sortState.k] && sortState.k !== k ? [sortState.k, k] : [k];
+                return seed;
               }
-              return { ...p, chain: [...curChain, { k, d: textDefault ? 1 : -1 }] };
+              return prev.includes(k) ? prev.filter((x) => x !== k) : [...prev, k];
             });
             return;
           }
+          if (blend) setBlendCols([]);
           setSortState((p) => ({ k, d: p.k === k ? -p.d : (textDefault ? 1 : -1), chain: [] }));
         }}
         style={{
@@ -1624,14 +1642,15 @@ export default function ZangerBriefSection({
           ...styleOverride,
           cursor: "pointer",
           userSelect: "none",
-          color: active ? A.text : A.textMuted,
+          color: inBlend ? (A.cyan || "#38bdf8") : active ? A.text : A.textMuted,
         }}
       >
         {label}
-        {active ? (dir < 0 ? "▼" : "▲") : ""}
-        {rankNum != null && (
-          <sup style={{ fontSize: 8, color: A.cyan || "#38bdf8", marginLeft: 1 }}>{rankNum}</sup>
-        )}
+        {inBlend ? (
+          <span style={{ fontSize: 8, color: A.cyan || "#38bdf8", marginLeft: 3 }}>●</span>
+        ) : primary ? (
+          sortState.d < 0 ? "▼" : "▲"
+        ) : ""}
       </th>
     );
   };
@@ -1640,7 +1659,7 @@ export default function ZangerBriefSection({
     moverSort,
     setMoverSort,
     fullMetrics ? { padding: "5px 4px", fontSize: 10, letterSpacing: 0.25 } : { padding: "6px 7px", fontSize: 10.5, letterSpacing: 0.3 },
-    { multi: true }
+    { blend: true }
   );
   const mtd = (align = "left", extra) => ({
     ...td(A, align),
@@ -1963,57 +1982,70 @@ export default function ZangerBriefSection({
     }
   }
 
+  const getMoverSortVal = (r, k) => {
+    if (k === "factorScore") {
+      return factorByTicker.get(r.ticker)?.finalScore ?? 0;
+    }
+    if (k === "bestVol") {
+      const apScore = aPlusByTicker.get(r.ticker)?.score ?? 0;
+      const rsScore = typeof r.rs === "number" && Number.isFinite(r.rs) ? Math.max(0, Math.min(99, r.rs)) : 0;
+      const z = typeof r.zvr === "number" && Number.isFinite(r.zvr) ? r.zvr : 0;
+      const zNorm = (Math.min(z, 3.0) / 3.0) * 100;
+      const thr = stockThrust(r.chg, r.zvr, r.adr);
+      const tNorm =
+        thr != null && thr > 0
+          ? (Math.min(thr, 4.0) / 4.0) * 100
+          : thr != null && thr < 0
+            ? Math.max(-25, thr * 10)
+            : 0;
+      const volBonus = z >= 1.3 && (r.cr ?? 0) >= 75 ? 12 : z < 1.0 ? -12 : 0;
+      return apScore * 0.35 + rsScore * 0.25 + zNorm * 0.22 + tNorm * 0.18 + volBonus;
+    }
+    if (k === "confluence") {
+      const cScore = confluenceByTicker.get(r.ticker)?.score ?? 0;
+      const t1Score = tier1ByTicker.get(r.ticker)?.confluenceScore ?? 0;
+      return cScore > 0 || t1Score > 0 ? cScore * 10 + t1Score : -1;
+    }
+    if (k === "rvolSurge") {
+      const rs = getRowRvolSurge(r);
+      return rs?.active ? rs.score : -1;
+    }
+    if (k === "aplus") return aPlusByTicker.get(r.ticker)?.score ?? 0;
+    if (k === "sig") {
+      return (r.breakoutTypes?.length || 0) * 10
+        + (isRow30mLock(r) ? 8 : 0)
+        + (isRow30m(r) ? 6 : 0)
+        + (isRowRvolBull(r) || isRowRvolBear(r) ? 5 : 0)
+        + (isRowOrh(r) ? 3 : 0)
+        + (getRowPpCount(r) >= 2 ? 2 : 0)
+        + (r.isNew ? 5 : 0)
+        + (r.rsl ? 1 : 0);
+    }
+    if (k === "theme") return `${r.theme || ""} ${r.layer || ""}`;
+    if (k === "layerRs") return r.layerRank ?? tickerLayer?.[r.ticker]?.now ?? null;
+    if (k === "roc2") return computeDruckenmillerRoc2(tickerLayer?.[r.ticker])?.roc2 ?? null;
+    if (k === "thrust") return stockThrust(r.chg, r.zvr, r.adr);
+    if (k === "vsSpy") {
+      const imp = computeIntradayRsImpulse(r.chg, spyChg, r.adr).impulseAdr;
+      if (imp == null) return null;
+      return (r.chg != null && r.chg > 0 ? 1000 : 0) + imp;
+    }
+    return r[k];
+  };
+
+  const blendScores = blendCols.length > 0
+    ? computeRankBlendScores(filteredRows, blendCols, getMoverSortVal)
+    : null;
+
   const allSortedMovers = [...filteredRows].sort((a, b) => {
-    return cmpSort(a, b, moverSort, (r, k) => {
-      if (k === "factorScore") {
-        return factorByTicker.get(r.ticker)?.finalScore ?? 0;
-      }
-      if (k === "bestVol") {
-        const apScore = aPlusByTicker.get(r.ticker)?.score ?? 0;
-        const rsScore = typeof r.rs === "number" && Number.isFinite(r.rs) ? Math.max(0, Math.min(99, r.rs)) : 0;
-        const z = typeof r.zvr === "number" && Number.isFinite(r.zvr) ? r.zvr : 0;
-        const zNorm = (Math.min(z, 3.0) / 3.0) * 100;
-        const thr = stockThrust(r.chg, r.zvr, r.adr);
-        const tNorm =
-          thr != null && thr > 0
-            ? (Math.min(thr, 4.0) / 4.0) * 100
-            : thr != null && thr < 0
-              ? Math.max(-25, thr * 10)
-              : 0;
-        const volBonus = z >= 1.3 && (r.cr ?? 0) >= 75 ? 12 : z < 1.0 ? -12 : 0;
-        return apScore * 0.35 + rsScore * 0.25 + zNorm * 0.22 + tNorm * 0.18 + volBonus;
-      }
-      if (k === "confluence") {
-        const cScore = confluenceByTicker.get(r.ticker)?.score ?? 0;
-        const t1Score = tier1ByTicker.get(r.ticker)?.confluenceScore ?? 0;
-        return cScore > 0 || t1Score > 0 ? cScore * 10 + t1Score : -1;
-      }
-      if (k === "rvolSurge") {
-        const rs = getRowRvolSurge(r);
-        return rs?.active ? rs.score : -1;
-      }
-      if (k === "aplus") return aPlusByTicker.get(r.ticker)?.score ?? 0;
-      if (k === "sig") {
-        return (r.breakoutTypes?.length || 0) * 10
-          + (isRow30mLock(r) ? 8 : 0)
-          + (isRow30m(r) ? 6 : 0)
-          + (isRowRvolBull(r) || isRowRvolBear(r) ? 5 : 0)
-          + (isRowOrh(r) ? 3 : 0)
-          + (getRowPpCount(r) >= 2 ? 2 : 0)
-          + (r.isNew ? 5 : 0)
-          + (r.rsl ? 1 : 0);
-      }
-      if (k === "theme") return `${r.theme || ""} ${r.layer || ""}`;
-      if (k === "layerRs") return r.layerRank ?? tickerLayer?.[r.ticker]?.now ?? null;
-      if (k === "roc2") return computeDruckenmillerRoc2(tickerLayer?.[r.ticker])?.roc2 ?? null;
-      if (k === "thrust") return stockThrust(r.chg, r.zvr, r.adr);
-      if (k === "vsSpy") {
-        const imp = computeIntradayRsImpulse(r.chg, spyChg, r.adr).impulseAdr;
-        if (imp == null) return null;
-        return (r.chg != null && r.chg > 0 ? 1000 : 0) + imp;
-      }
-      return r[k];
-    });
+    if (blendScores) {
+      const sa = blendScores.get(a) ?? -1;
+      const sb = blendScores.get(b) ?? -1;
+      if (sb !== sa) return sb - sa;
+      return (factorByTicker.get(b.ticker)?.finalScore ?? 0) - (factorByTicker.get(a.ticker)?.finalScore ?? 0)
+        || String(a.ticker).localeCompare(String(b.ticker));
+    }
+    return cmpSort(a, b, moverSort, getMoverSortVal);
   });
   const sortedMovers = showAllMovers ? allSortedMovers : allSortedMovers.slice(0, MOVERS_PAGE_CAP);
 
@@ -3333,22 +3365,24 @@ export default function ZangerBriefSection({
             <div style={{ marginLeft: moreControlsOpen ? "auto" : 0, display: "inline-flex", flexWrap: "wrap", alignItems: "center", gap: 5 }}>
               <button
                 type="button"
-                onClick={() => setMoverSort({ k: "factorScore", d: -1, chain: [] })}
-                title="Unified 4-Pillar Score: Tape+RS (/30) · Efficiency (/20) · Inst DNA (/25) · Theme (/25, zeroed on ROC² rollovers). Tip: Shift+Click any column headers for custom multi-column sort."
-                style={{ ...chipStyle(moverSort.k === "factorScore", "#22c55e"), fontFamily: MONO, fontSize: 10.5 }}
+                onClick={() => { setBlendCols([]); setMoverSort({ k: "factorScore", d: -1, chain: [] }); }}
+                title="Unified 4-Pillar Score: Tape+RS (/30) · Efficiency (/20) · Inst DNA (/25) · Theme (/25, zeroed on ROC² rollovers)"
+                style={{ ...chipStyle(blendCols.length === 0 && moverSort.k === "factorScore", "#22c55e"), fontFamily: MONO, fontSize: 10.5 }}
               >
                 ⚡ Top Score
               </button>
-              {Array.isArray(moverSort.chain) && moverSort.chain.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setMoverSort({ k: "factorScore", d: -1, chain: [] })}
-                  title="Active multi-column sort — click to clear back to Unified Score"
-                  style={{ ...chipStyle(true, A.cyan), fontFamily: MONO, fontSize: 10 }}
-                >
-                  Sort: {[moverSort.k, ...moverSort.chain.map((c) => c.k)].join(" › ")} ✕
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={toggleBlendMode}
+                title={blendCols.length > 0
+                  ? `Multi-Column Rank Blend active (${blendCols.map((k) => BLEND_COL_LABELS[k] || k).join(" + ")}): click any column header to add/remove it, or click here to exit`
+                  : "Multi-Column Rank Blend: averages each stock's 0–100 percentile rank across every selected column (starts with ZVR + CR + RS + Score; tap any column header to customize)"}
+                style={{ ...chipStyle(blendCols.length > 0, A.cyan), fontFamily: MONO, fontSize: 10.5 }}
+              >
+                {blendCols.length > 0
+                  ? `⊞ Blend: ${blendCols.map((k) => BLEND_COL_LABELS[k] || k).join(" + ")} ✕`
+                  : "⊞ Blend"}
+              </button>
               <button
                 type="button"
                 onClick={toggleInstOnly}

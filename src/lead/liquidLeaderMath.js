@@ -1130,3 +1130,60 @@ export function buildLeaderDossier({
     causationNotice: "Price-move causation not verified",
   };
 }
+
+/**
+ * Multi-Column Equal-Weight Rank Blend:
+ * Computes each row's 0–100 percentile rank on every selected numeric column
+ * (handling exact ties with average rank; missing values score 0) and returns
+ * a Map<row, avgPercentile> so every selected column contributes equally.
+ *
+ * @param {Array<object>} rows
+ * @param {Array<string|{ k: string, d?: number }>} cols
+ * @param {(row: object, key: string) => number|null|undefined} getVal
+ * @returns {Map<object, number>}
+ */
+export function computeRankBlendScores(rows, cols, getVal) {
+  const out = new Map();
+  const list = Array.isArray(rows) ? rows : [];
+  const specs = (Array.isArray(cols) ? cols : [])
+    .map((c) => (typeof c === "string" ? { k: c, d: -1 } : { k: c?.k, d: c?.d ?? -1 }))
+    .filter((c) => Boolean(c.k));
+
+  if (list.length === 0 || specs.length === 0) return out;
+
+  const sums = new Map();
+  for (const r of list) sums.set(r, 0);
+
+  for (const { k, d } of specs) {
+    const valid = [];
+    for (const r of list) {
+      const v = toFinite(getVal(r, k));
+      if (v != null) valid.push({ r, v });
+    }
+    const n = valid.length;
+    if (n === 0) continue;
+    if (n === 1) {
+      sums.set(valid[0].r, (sums.get(valid[0].r) || 0) + 100);
+      continue;
+    }
+    // Sort ascending so higher index = higher value; invert when d === 1 (lower is better)
+    valid.sort((a, b) => (d === 1 ? b.v - a.v : a.v - b.v));
+
+    let i = 0;
+    while (i < n) {
+      let j = i;
+      while (j + 1 < n && valid[j + 1].v === valid[i].v) j++;
+      const avgRank = (i + j) / 2;
+      const pct = (avgRank / (n - 1)) * 100;
+      for (let t = i; t <= j; t++) {
+        sums.set(valid[t].r, (sums.get(valid[t].r) || 0) + pct);
+      }
+      i = j + 1;
+    }
+  }
+
+  for (const r of list) {
+    out.set(r, +(sums.get(r) / specs.length).toFixed(1));
+  }
+  return out;
+}

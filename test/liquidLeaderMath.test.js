@@ -9,6 +9,7 @@ import {
   buildEmaBreadthSeries,
   rankLiquidLeaders,
   buildLeaderDossier,
+  computeRankBlendScores,
 } from "../src/lead/liquidLeaderMath.js";
 
 /**
@@ -540,4 +541,38 @@ test("buildLeaderDossier extracts Direct/Adjacent theme exposures, deduplicates 
 
   // Mandatory causation disclaimer
   assert.equal(dossier.causationNotice, "Price-move causation not verified");
+});
+
+test("computeRankBlendScores ranks balanced multi-column leaders ahead of one-dimensional pops and handles ties/missing values", () => {
+  const junkPop = { ticker: "JUNK_POP", zvr: 4.5, cr: 15, rs: 32, factorScore: 30 };
+  const quietGiant = { ticker: "QUIET_GIANT", zvr: 0.6, cr: 35, rs: 99, factorScore: 86 };
+  const trueLeader = { ticker: "TRUE_LEADER", zvr: 2.8, cr: 92, rs: 96, factorScore: 84 };
+  const missingRow = { ticker: "MISSING", zvr: 2.8, cr: null, rs: 70, factorScore: 55 };
+  const rows = [junkPop, quietGiant, trueLeader, missingRow];
+
+  const scores = computeRankBlendScores(
+    rows,
+    ["zvr", "cr", "rs", "factorScore"],
+    (r, col) => r[col]
+  );
+
+  // TRUE_LEADER must beat both JUNK_POP and QUIET_GIANT
+  assert.ok(scores.get(trueLeader) > scores.get(quietGiant));
+  assert.ok(scores.get(trueLeader) > scores.get(junkPop));
+  assert.ok(scores.get(trueLeader) > scores.get(missingRow));
+  assert.ok(scores.get(trueLeader) >= 70 && scores.get(trueLeader) <= 100);
+
+  // Tie handling: two identical rows in a 2-row set should receive identical 50.0 scores
+  const rowA = { ticker: "A", zvr: 2.0, cr: 80 };
+  const rowB = { ticker: "B", zvr: 2.0, cr: 80 };
+  const tied = computeRankBlendScores(
+    [rowA, rowB],
+    ["zvr", "cr"],
+    (r, col) => r[col]
+  );
+  assert.equal(tied.get(rowA), 50);
+  assert.equal(tied.get(rowB), 50);
+
+  // Empty cols returns empty map
+  assert.equal(computeRankBlendScores(rows, [], (r, col) => r[col]).size, 0);
 });
