@@ -1944,107 +1944,7 @@ export function ChartPanelInline({
         </div>
       )}
 
-      {/* Thin control bar — timeframe, chart toggles, watchlist & ticker input */}
-      <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "4px 12px", borderBottom: `1px solid ${ARIA.border}`, flexShrink: 0, overflowX: "auto", whiteSpace: "nowrap" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 4, flexShrink: 0 }}>
-          {["30m", "D", "W"].map(tfOpt => (
-            <button key={tfOpt} onClick={() => { setTf(tfOpt); try { localStorage.setItem("themepulse-chart-tf", tfOpt); } catch {} }}
-              style={{ fontSize: 10.5, padding: "2px 7px", borderRadius: 4, cursor: "pointer", background: tf === tfOpt ? "#0d9163" : "transparent", border: "1px solid #0d9163", color: tf === tfOpt ? "#fff" : "#0d9163", fontWeight: 600, minWidth: tfOpt === "30m" ? 30 : 22 }}>
-              {tfOpt}
-            </button>
-          ))}
-          {tf === "D" && (
-            <button
-              type="button"
-              onClick={toggleDailyLookback}
-              title={dailyLookback === "8m" ? "Daily lookback: 8 months (~168 sessions) — click for 15M" : "Daily lookback: 15 months (~315 sessions) — click for 8M"}
-              style={{
-                fontSize: 10,
-                fontFamily: MONO,
-                padding: "2px 6px",
-                borderRadius: 4,
-                cursor: "pointer",
-                background: dailyLookback === "8m" ? "rgba(251,191,36,0.16)" : "transparent",
-                border: `1px solid ${dailyLookback === "8m" ? "#fbbf24" : ARIA.border}`,
-                color: dailyLookback === "8m" ? "#fbbf24" : ARIA.textMuted,
-                fontWeight: 700,
-              }}
-            >
-              {dailyLookback === "8m" ? "8M" : "15M"}
-            </button>
-          )}
-          {tf !== "30m" && (
-            <button
-              type="button"
-              onClick={toggleLogScale}
-              title={logScale ? "Logarithmic scale active on Daily & Weekly (click for Linear)" : "Linear scale active on Daily & Weekly (click for Log)"}
-              style={{
-                fontSize: 10,
-                fontFamily: MONO,
-                padding: "2px 6px",
-                borderRadius: 4,
-                cursor: "pointer",
-                background: logScale ? "rgba(56,189,248,0.16)" : "transparent",
-                border: `1px solid ${logScale ? "#38bdf8" : ARIA.border}`,
-                color: logScale ? "#38bdf8" : ARIA.textMuted,
-                fontWeight: 700,
-              }}
-            >
-              LOG
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={toggleShowDmi}
-            title={showDmi ? "Hide Dr. Charles Schaap Directional Movement(13,8) + ADX sub-pane" : "Show Dr. Charles Schaap Directional Movement(13,8) + ADX sub-pane (ADXpress / ADXtender)"}
-            style={{
-              fontSize: 10,
-              fontFamily: MONO,
-              padding: "2px 6px",
-              borderRadius: 4,
-              cursor: "pointer",
-              background: showDmi ? "rgba(245,158,11,0.16)" : "transparent",
-              border: `1px solid ${showDmi ? "#f59e0b" : ARIA.border}`,
-              color: showDmi ? "#f59e0b" : ARIA.textMuted,
-              fontWeight: 700,
-            }}
-          >
-            DMI
-          </button>
-          {tf !== "30m" && tickerTrades.length > 0 && (
-            <button
-              type="button"
-              onClick={toggleTradeMarkers}
-              title={showTradeMarkers
-                ? `Hide your ${tickerTrades.length} 2026 entry/exit trade marker${tickerTrades.length === 1 ? "" : "s"} on this chart`
-                : `Show your ${tickerTrades.length} 2026 entry/exit trade marker${tickerTrades.length === 1 ? "" : "s"} on this chart`}
-              style={{
-                fontSize: 10,
-                fontFamily: MONO,
-                padding: "2px 6px",
-                borderRadius: 4,
-                cursor: "pointer",
-                background: showTradeMarkers ? "rgba(34,197,94,0.16)" : "transparent",
-                border: `1px solid ${showTradeMarkers ? "#22c55e" : ARIA.border}`,
-                color: showTradeMarkers ? "#22c55e" : ARIA.textMuted,
-                fontWeight: 700,
-              }}
-            >
-              📍26({tickerTrades.length})
-            </button>
-          )}
-          <button onClick={() => setShowTrade(prev => !prev)}
-            style={{ fontSize: 10.5, padding: "2px 7px", borderRadius: 4, cursor: "pointer", background: showTrade ? "#0d9163" : "transparent", border: "1px solid #0d9163", color: showTrade ? "#fff" : "#0d9163", fontWeight: 600 }}>
-            TRADE
-          </button>
-          <button onClick={togglePF} title={inPF ? "Remove from Portfolio" : "Add to Portfolio"} style={{ fontSize: 10.5, padding: "2px 7px", borderRadius: 4, border: `1px solid ${ARIA.yellow}80`, color: inPF ? ARIA.bg : ARIA.yellow, background: inPF ? ARIA.yellow : "transparent", cursor: "pointer", fontWeight: 600 }}>{inPF ? "✓PF" : "+PF"}</button>
-          <button onClick={toggleFC} title={inFC ? "Remove from Focus" : "Add to Focus (high-priority recent setups)"} style={{ fontSize: 10.5, padding: "2px 7px", borderRadius: 4, border: `1px solid ${ARIA.cyan}80`, color: inFC ? ARIA.bg : ARIA.cyan, background: inFC ? ARIA.cyan : "transparent", cursor: "pointer", fontWeight: 600 }}>{inFC ? "✓FC" : "⚡FC"}</button>
-          <button onClick={toggleWL} title={inWL ? "Remove from Watchlist" : "Add to Watchlist"} style={{ fontSize: 10.5, padding: "2px 7px", borderRadius: 4, border: `1px solid ${ARIA.green}80`, color: inWL ? ARIA.bg : ARIA.green, background: inWL ? ARIA.green : "transparent", cursor: "pointer", fontWeight: 600 }}>{inWL ? "✓WL" : "+WL"}</button>
-          <input ref={tickerInputRef} value={tickerInput} onChange={(e) => setTickerInput(e.target.value.toUpperCase())} onKeyDown={(e) => { if (e.key === "Enter") { submitTicker(); e.currentTarget.blur(); } else if (e.key === "Escape") { e.currentTarget.blur(); } }} placeholder="Ticker (/)" title="Jump to ticker (press /)" style={{ width: 78, fontSize: 10.5, padding: "2px 6px", background: ARIA.bg, border: `1px solid ${ARIA.border}`, borderRadius: 4, color: ARIA.textDim, fontFamily: MONO, textTransform: "uppercase", outline: "none" }} />
-        </div>
-      </div>
-
-      {/* Risk Management Dashboard (expanded directly below header/risk bar when TRADE is toggled on) */}
+      {/* Risk Management Dashboard (expanded when TRADE is toggled on) */}
       {showTrade && (() => {
         const inputStyle = {
           width: 80, fontSize: 10.5, padding: "2px 5px", background: ARIA.bg,
@@ -2262,27 +2162,122 @@ export function ChartPanelInline({
                 );
               })}
 
-              <button
-                type="button"
-                onClick={toggleDetailsOpen}
-                aria-expanded={detailsOpen}
-                title={detailsOpen ? "Collapse details below chart to maximize chart workspace" : "Expand details below chart"}
-                style={{
-                  marginLeft: "auto",
-                  background: "transparent",
-                  border: `1px solid ${ARIA.border}`,
-                  borderRadius: 4,
-                  padding: "2px 8px",
-                  fontSize: 10,
-                  fontFamily: MONO,
-                  fontWeight: 600,
-                  color: ARIA.textMuted,
-                  cursor: "pointer",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                {detailsOpen ? "Hide Details ▴" : "Show Details ▾"}
-              </button>
+              <div style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 4, flexWrap: "wrap" }}>
+                {["30m", "D", "W"].map(tfOpt => (
+                  <button key={tfOpt} onClick={() => { setTf(tfOpt); try { localStorage.setItem("themepulse-chart-tf", tfOpt); } catch {} }}
+                    style={{ fontSize: 10, padding: "1.5px 6px", borderRadius: 4, cursor: "pointer", background: tf === tfOpt ? "#0d9163" : "transparent", border: "1px solid #0d9163", color: tf === tfOpt ? "#fff" : "#0d9163", fontWeight: 600, minWidth: tfOpt === "30m" ? 28 : 20 }}>
+                    {tfOpt}
+                  </button>
+                ))}
+                {tf === "D" && (
+                  <button
+                    type="button"
+                    onClick={toggleDailyLookback}
+                    title={dailyLookback === "8m" ? "Daily lookback: 8 months (~168 sessions) — click for 15M" : "Daily lookback: 15 months (~315 sessions) — click for 8M"}
+                    style={{
+                      fontSize: 9.5,
+                      fontFamily: MONO,
+                      padding: "1.5px 5.5px",
+                      borderRadius: 4,
+                      cursor: "pointer",
+                      background: dailyLookback === "8m" ? "rgba(251,191,36,0.16)" : "transparent",
+                      border: `1px solid ${dailyLookback === "8m" ? "#fbbf24" : ARIA.border}`,
+                      color: dailyLookback === "8m" ? "#fbbf24" : ARIA.textMuted,
+                      fontWeight: 700,
+                    }}
+                  >
+                    {dailyLookback === "8m" ? "8M" : "15M"}
+                  </button>
+                )}
+                {tf !== "30m" && (
+                  <button
+                    type="button"
+                    onClick={toggleLogScale}
+                    title={logScale ? "Logarithmic scale active on Daily & Weekly (click for Linear)" : "Linear scale active on Daily & Weekly (click for Log)"}
+                    style={{
+                      fontSize: 9.5,
+                      fontFamily: MONO,
+                      padding: "1.5px 5.5px",
+                      borderRadius: 4,
+                      cursor: "pointer",
+                      background: logScale ? "rgba(56,189,248,0.16)" : "transparent",
+                      border: `1px solid ${logScale ? "#38bdf8" : ARIA.border}`,
+                      color: logScale ? "#38bdf8" : ARIA.textMuted,
+                      fontWeight: 700,
+                    }}
+                  >
+                    LOG
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={toggleShowDmi}
+                  title={showDmi ? "Hide Dr. Charles Schaap Directional Movement(13,8) + ADX sub-pane" : "Show Dr. Charles Schaap Directional Movement(13,8) + ADX sub-pane (ADXpress / ADXtender)"}
+                  style={{
+                    fontSize: 9.5,
+                    fontFamily: MONO,
+                    padding: "1.5px 5.5px",
+                    borderRadius: 4,
+                    cursor: "pointer",
+                    background: showDmi ? "rgba(245,158,11,0.16)" : "transparent",
+                    border: `1px solid ${showDmi ? "#f59e0b" : ARIA.border}`,
+                    color: showDmi ? "#f59e0b" : ARIA.textMuted,
+                    fontWeight: 700,
+                  }}
+                >
+                  DMI
+                </button>
+                {tf !== "30m" && tickerTrades.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={toggleTradeMarkers}
+                    title={showTradeMarkers
+                      ? `Hide your ${tickerTrades.length} 2026 entry/exit trade marker${tickerTrades.length === 1 ? "" : "s"} on this chart`
+                      : `Show your ${tickerTrades.length} 2026 entry/exit trade marker${tickerTrades.length === 1 ? "" : "s"} on this chart`}
+                    style={{
+                      fontSize: 9.5,
+                      fontFamily: MONO,
+                      padding: "1.5px 5.5px",
+                      borderRadius: 4,
+                      cursor: "pointer",
+                      background: showTradeMarkers ? "rgba(34,197,94,0.16)" : "transparent",
+                      border: `1px solid ${showTradeMarkers ? "#22c55e" : ARIA.border}`,
+                      color: showTradeMarkers ? "#22c55e" : ARIA.textMuted,
+                      fontWeight: 700,
+                    }}
+                  >
+                    📍26({tickerTrades.length})
+                  </button>
+                )}
+                <button onClick={() => setShowTrade(prev => !prev)}
+                  style={{ fontSize: 10, padding: "1.5px 6px", borderRadius: 4, cursor: "pointer", background: showTrade ? "#0d9163" : "transparent", border: "1px solid #0d9163", color: showTrade ? "#fff" : "#0d9163", fontWeight: 600 }}>
+                  TRADE
+                </button>
+                <button onClick={togglePF} title={inPF ? "Remove from Portfolio" : "Add to Portfolio"} style={{ fontSize: 10, padding: "1.5px 6px", borderRadius: 4, border: `1px solid ${ARIA.yellow}80`, color: inPF ? ARIA.bg : ARIA.yellow, background: inPF ? ARIA.yellow : "transparent", cursor: "pointer", fontWeight: 600 }}>{inPF ? "✓PF" : "+PF"}</button>
+                <button onClick={toggleFC} title={inFC ? "Remove from Focus" : "Add to Focus (high-priority recent setups)"} style={{ fontSize: 10, padding: "1.5px 6px", borderRadius: 4, border: `1px solid ${ARIA.cyan}80`, color: inFC ? ARIA.bg : ARIA.cyan, background: inFC ? ARIA.cyan : "transparent", cursor: "pointer", fontWeight: 600 }}>{inFC ? "✓FC" : "⚡FC"}</button>
+                <button onClick={toggleWL} title={inWL ? "Remove from Watchlist" : "Add to Watchlist"} style={{ fontSize: 10, padding: "1.5px 6px", borderRadius: 4, border: `1px solid ${ARIA.green}80`, color: inWL ? ARIA.bg : ARIA.green, background: inWL ? ARIA.green : "transparent", cursor: "pointer", fontWeight: 600 }}>{inWL ? "✓WL" : "+WL"}</button>
+                <input ref={tickerInputRef} value={tickerInput} onChange={(e) => setTickerInput(e.target.value.toUpperCase())} onKeyDown={(e) => { if (e.key === "Enter") { submitTicker(); e.currentTarget.blur(); } else if (e.key === "Escape") { e.currentTarget.blur(); } }} placeholder="Ticker (/)" title="Jump to ticker (press /)" style={{ width: 72, fontSize: 10, padding: "1.5px 6px", background: ARIA.bg, border: `1px solid ${ARIA.border}`, borderRadius: 4, color: ARIA.textDim, fontFamily: MONO, textTransform: "uppercase", outline: "none" }} />
+                <button
+                  type="button"
+                  onClick={toggleDetailsOpen}
+                  aria-expanded={detailsOpen}
+                  title={detailsOpen ? "Collapse details below chart to maximize chart workspace" : "Expand details below chart"}
+                  style={{
+                    background: "transparent",
+                    border: `1px solid ${ARIA.border}`,
+                    borderRadius: 4,
+                    padding: "1.5px 6px",
+                    fontSize: 10,
+                    fontFamily: MONO,
+                    fontWeight: 600,
+                    color: ARIA.textMuted,
+                    cursor: "pointer",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {detailsOpen ? "▴" : "▾"}
+                </button>
+              </div>
             </div>
 
             {/* Active Tab Content */}
