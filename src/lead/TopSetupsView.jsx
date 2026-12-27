@@ -110,6 +110,7 @@ export function TopSetupsView({
   const [volOkOnly, setVolOkOnly] = useState(false);
   const [leadingEmaOnly, setLeadingEmaOnly] = useState(false);
   const [tightOnly, setTightOnly] = useState(false);
+  const [watchlistOnly, setWatchlistOnly] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const [pinnedOrder, setPinnedOrder] = useState(null);
 
@@ -129,6 +130,11 @@ export function TopSetupsView({
   const movingCount = useMemo(
     () => baseRows.reduce((acc, r) => acc + (r.isLiveMover ? 1 : 0), 0),
     [baseRows],
+  );
+
+  const watchedCount = useMemo(
+    () => (wlSet?.size ? allRows.reduce((acc, r) => acc + (wlSet.has(r.t) ? 1 : 0), 0) : 0),
+    [allRows, wlSet],
   );
 
   // Theme dropdown options derived from current scope (fallback to data.themes)
@@ -158,10 +164,12 @@ export function TopSetupsView({
 
   useEffect(() => {
     setPinnedOrder(null);
-  }, [scope, sortBy, activeTheme, movingOnly, volOkOnly, leadingEmaOnly, tightOnly]);
+  }, [scope, sortBy, activeTheme, movingOnly, volOkOnly, leadingEmaOnly, tightOnly, watchlistOnly]);
 
   const liveFilteredRows = useMemo(() => {
-    const rows = baseRows.filter((r) => {
+    const sourceRows = watchlistOnly ? allRows : baseRows;
+    const rows = sourceRows.filter((r) => {
+      if (watchlistOnly && !wlSet?.has?.(r.t)) return false;
       if (activeTheme && r.theme !== activeTheme) return false;
       if (movingOnly && !r.isLiveMover) return false;
       if (volOkOnly && !r.volConfirmed) return false;
@@ -180,7 +188,7 @@ export function TopSetupsView({
       );
     }
     return rows;
-  }, [baseRows, activeTheme, movingOnly, volOkOnly, leadingEmaOnly, tightOnly, sortBy]);
+  }, [allRows, baseRows, wlSet, watchlistOnly, activeTheme, movingOnly, volOkOnly, leadingEmaOnly, tightOnly, sortBy]);
 
   const { rows: filteredRows, orderChanged } = useMemo(
     () => applyPinnedRowOrder(liveFilteredRows, pinnedOrder, (r) => r.t),
@@ -223,7 +231,7 @@ export function TopSetupsView({
     ...extra,
   });
 
-  const hasActiveFilters = Boolean(activeTheme || movingOnly || volOkOnly || leadingEmaOnly || tightOnly);
+  const hasActiveFilters = Boolean(activeTheme || movingOnly || volOkOnly || leadingEmaOnly || tightOnly || watchlistOnly);
 
   return (
     <div>
@@ -423,6 +431,14 @@ export function TopSetupsView({
           )}
 
           {/* Compact Toggle Pills */}
+          <TogglePill
+            active={watchlistOnly}
+            onClick={() => setWatchlistOnly((v) => !v)}
+            label={`★ Watchlist${watchedCount > 0 ? ` (${watchedCount})` : ""}`}
+            title="Show only tickers starred in your Watchlist (premarket stalking list)"
+            accent="#fbbf24"
+            A={A}
+          />
           <TogglePill
             active={volOkOnly}
             onClick={() => setVolOkOnly((v) => !v)}
