@@ -719,7 +719,7 @@ export default function ZangerBriefSection({
       return next;
     });
   };
-  const [moverSort, setMoverSort] = useState({ k: "aplus", d: -1 });
+  const [moverSort, setMoverSort] = useState({ k: "bestVol", d: -1, chain: [] });
   const [flowSort, setFlowSort] = useState({ k: "avgChg", d: -1 });
   const [liveNews, setLiveNews] = useState({});
   const [tapeOpen, setTapeOpen] = useState(false);
@@ -1565,38 +1565,80 @@ export default function ZangerBriefSection({
 
   const onDeckTickers = onDeck.map((r) => r.ticker);
 
-  const cmpSort = (a, b, { k, d }, getVal, tie = (x) => x.ticker || x.theme || "") => {
-    const va = getVal(a, k), vb = getVal(b, k);
-    if (va == null && vb == null) return String(tie(a)).localeCompare(String(tie(b)));
-    if (va == null) return 1;
-    if (vb == null) return -1;
-    if (typeof va === "string" || typeof vb === "string") {
-      return String(va).localeCompare(String(vb)) * d || String(tie(a)).localeCompare(String(tie(b)));
+  const cmpSort = (a, b, sortSpec, getVal, tie = (x) => x.ticker || x.theme || "") => {
+    const specs = [
+      { k: sortSpec.k, d: sortSpec.d },
+      ...(Array.isArray(sortSpec.chain) ? sortSpec.chain : []),
+    ];
+    for (const { k, d } of specs) {
+      const va = getVal(a, k);
+      const vb = getVal(b, k);
+      if (va == null && vb == null) continue;
+      if (va == null) return 1;
+      if (vb == null) return -1;
+      let diff = 0;
+      if (typeof va === "string" || typeof vb === "string") {
+        diff = String(va).localeCompare(String(vb)) * d;
+      } else {
+        diff = (va - vb) * d;
+      }
+      if (diff !== 0) return diff;
     }
-    return (va - vb) * d || String(tie(a)).localeCompare(String(tie(b)));
+    return String(tie(a)).localeCompare(String(tie(b)));
   };
 
-  const makeSortTh = (sortState, setSortState, styleOverride) => (k, label, align = "right", title, textDefault = false) => (
-    <th
-      key={k}
-      title={title}
-      onClick={() => setSortState((p) => ({ k, d: p.k === k ? -p.d : (textDefault ? 1 : -1) }))}
-      style={{
-        ...th(A, align),
-        ...styleOverride,
-        cursor: "pointer",
-        userSelect: "none",
-        color: sortState.k === k ? A.text : A.textMuted,
-      }}
-    >
-      {label}{sortState.k === k ? (sortState.d < 0 ? "▼" : "▲") : ""}
-    </th>
-  );
+  const makeSortTh = (sortState, setSortState, styleOverride, { multi = false } = {}) => (k, label, align = "right", title, textDefault = false) => {
+    const chain = Array.isArray(sortState.chain) ? sortState.chain : [];
+    const primary = sortState.k === k;
+    const secIdx = chain.findIndex((c) => c.k === k);
+    const active = primary || secIdx >= 0;
+    const dir = primary ? sortState.d : secIdx >= 0 ? chain[secIdx].d : null;
+    const rankNum = primary ? (chain.length > 0 ? 1 : null) : secIdx >= 0 ? secIdx + 2 : null;
+    const tipText = multi
+      ? `${title ? `${title}\n` : ""}Click to sort · Shift+Click to add/toggle multi-column sort`
+      : title;
+    return (
+      <th
+        key={k}
+        title={tipText}
+        onClick={(e) => {
+          if (multi && e.shiftKey) {
+            setSortState((p) => {
+              const curChain = Array.isArray(p.chain) ? p.chain : [];
+              if (p.k === k) return { ...p, d: -p.d };
+              const idx = curChain.findIndex((c) => c.k === k);
+              if (idx >= 0) {
+                const nextChain = curChain.map((c, i) => (i === idx ? { ...c, d: -c.d } : c));
+                return { ...p, chain: nextChain };
+              }
+              return { ...p, chain: [...curChain, { k, d: textDefault ? 1 : -1 }] };
+            });
+            return;
+          }
+          setSortState((p) => ({ k, d: p.k === k ? -p.d : (textDefault ? 1 : -1), chain: [] }));
+        }}
+        style={{
+          ...th(A, align),
+          ...styleOverride,
+          cursor: "pointer",
+          userSelect: "none",
+          color: active ? A.text : A.textMuted,
+        }}
+      >
+        {label}
+        {active ? (dir < 0 ? "▼" : "▲") : ""}
+        {rankNum != null && (
+          <sup style={{ fontSize: 8, color: A.cyan || "#38bdf8", marginLeft: 1 }}>{rankNum}</sup>
+        )}
+      </th>
+    );
+  };
 
   const moverTh = makeSortTh(
     moverSort,
     setMoverSort,
-    fullMetrics ? { padding: "5px 4px", fontSize: 10, letterSpacing: 0.25 } : { padding: "6px 7px", fontSize: 10.5, letterSpacing: 0.3 }
+    fullMetrics ? { padding: "5px 4px", fontSize: 10, letterSpacing: 0.25 } : { padding: "6px 7px", fontSize: 10.5, letterSpacing: 0.3 },
+    { multi: true }
   );
   const mtd = (align = "left", extra) => ({
     ...td(A, align),
@@ -1889,6 +1931,21 @@ export default function ZangerBriefSection({
 
   const allSortedMovers = [...filteredRows].sort((a, b) => {
     return cmpSort(a, b, moverSort, (r, k) => {
+      if (k === "bestVol") {
+        const apScore = aPlusByTicker.get(r.ticker)?.score ?? 0;
+        const rsScore = typeof r.rs === "number" && Number.isFinite(r.rs) ? Math.max(0, Math.min(99, r.rs)) : 0;
+        const z = typeof r.zvr === "number" && Number.isFinite(r.zvr) ? r.zvr : 0;
+        const zNorm = (Math.min(z, 3.0) / 3.0) * 100;
+        const thr = stockThrust(r.chg, r.zvr, r.adr);
+        const tNorm =
+          thr != null && thr > 0
+            ? (Math.min(thr, 4.0) / 4.0) * 100
+            : thr != null && thr < 0
+              ? Math.max(-25, thr * 10)
+              : 0;
+        const volBonus = z >= 1.3 && (r.cr ?? 0) >= 75 ? 12 : z < 1.0 ? -12 : 0;
+        return apScore * 0.35 + rsScore * 0.25 + zNorm * 0.22 + tNorm * 0.18 + volBonus;
+      }
       if (k === "confluence") {
         const cScore = confluenceByTicker.get(r.ticker)?.score ?? 0;
         const t1Score = tier1ByTicker.get(r.ticker)?.confluenceScore ?? 0;
@@ -3239,6 +3296,24 @@ export default function ZangerBriefSection({
             <div style={{ marginLeft: moreControlsOpen ? "auto" : 0, display: "inline-flex", flexWrap: "wrap", alignItems: "center", gap: 5 }}>
               <button
                 type="button"
+                onClick={() => setMoverSort({ k: "bestVol", d: -1, chain: [] })}
+                title="Composite rank: Best A+ Grade (35%) × Highest RS (25%) × Live Volume ZVR (22%) × ADR Thrust (18%), with volume-confirmation bonus (ZVR ≥ 1.3× & CR ≥ 75%). Tip: Shift+Click any column headers for custom multi-column sort."
+                style={{ ...chipStyle(moverSort.k === "bestVol", "#22c55e"), fontFamily: MONO, fontSize: 10.5 }}
+              >
+                ⚡ Grade×RS×Vol
+              </button>
+              {Array.isArray(moverSort.chain) && moverSort.chain.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setMoverSort({ k: "bestVol", d: -1, chain: [] })}
+                  title="Active multi-column sort — click to clear back to Grade×RS×Vol"
+                  style={{ ...chipStyle(true, A.cyan), fontFamily: MONO, fontSize: 10 }}
+                >
+                  Sort: {[moverSort.k, ...moverSort.chain.map((c) => c.k)].join(" › ")} ✕
+                </button>
+              )}
+              <button
+                type="button"
                 onClick={toggleInstOnly}
                 title="Filter Intraday Movers to Institutional $10B+ Market Cap & True Market Leaders (2026 audit: $10B+ = +$87.4K vs <$10B = -$32.7K)"
                 style={{ ...chipStyle(instOnly, "#fbbf24"), fontFamily: MONO, fontSize: 10.5 }}
@@ -3566,27 +3641,38 @@ export default function ZangerBriefSection({
           <div style={{ overflowX: "auto", maxHeight: 520, overflowY: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse" }}>
               <thead style={{ position: "sticky", top: 0, background: A.bgCard, zIndex: 1 }}>
+                {fullMetrics ? (
                 <tr>
                   {moverTh("ticker", "Ticker", "left", undefined, true)}
                   {moverTh("theme", "Theme", "left", "Theme & Layer", true)}
-                  {fullMetrics && moverTh("roc2", "ROC²", "right", "Druckenmiller 2nd Derivative on the stock's layer: (now − w1) − (w1 − w2). ↗ Inflecting Up · ▲ Accelerating · ↘ Rolling Over")}
+                  {moverTh("roc2", "ROC²", "right", "Druckenmiller 2nd Derivative on the stock's layer: (now − w1) − (w1 − w2). ↗ Inflecting Up · ▲ Accelerating · ↘ Rolling Over")}
                   {moverTh("aplus", "A+", "right", "Actionable-Now A+ Setup Score (0–100): 50% Live Tape (ADR-Thrust, CR%, Green) + 50% Leadership (RS, EMA Stack, Fresh, PP/BO, Hot Theme Cluster)")}
-                  {fullMetrics && moverTh("thrust", "Thr", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
-                  {fullMetrics && moverTh("adr", "ADR")}
-                  {moverTh("chg", fullMetrics ? "Chg%" : "Today")}
-                  {fullMetrics && moverTh("fromOpen", "Opn%", "right", "Intraday gain/loss from today's open")}
-                  {fullMetrics && moverTh("vsSpy", "vsSPY", "right", `Intraday RS Impulse vs SPY${spyChg != null ? ` (SPY ${fmtPct(spyChg, 1)})` : ""}: (Chg% − SPY%) ÷ max(ADR, 2) · sorts by ADR-normalized outperformance`)}
-                  {moverTh("zvr", fullMetrics ? "ZVR" : "Vol×", "right", "Pace-adjusted Zanger Volume Ratio vs 10-day intraday volume profile")}
-                  {!fullMetrics && moverTh("thrust", "Thrust", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
+                  {moverTh("thrust", "Thr", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
+                  {moverTh("adr", "ADR")}
+                  {moverTh("chg", "Chg%")}
+                  {moverTh("fromOpen", "Opn%", "right", "Intraday gain/loss from today's open")}
+                  {moverTh("vsSpy", "vsSPY", "right", `Intraday RS Impulse vs SPY${spyChg != null ? ` (SPY ${fmtPct(spyChg, 1)})` : ""}: (Chg% − SPY%) ÷ max(ADR, 2) · sorts by ADR-normalized outperformance`)}
+                  {moverTh("zvr", "ZVR", "right", "Pace-adjusted Zanger Volume Ratio vs 10-day intraday volume profile")}
                   {moverTh("cr", "CR", "right", "Closing Range — where price sits in today's low-to-high range")}
                   {moverTh("rs", "RS", "right", "IBD-style Relative Strength rank (0–99)")}
                   {moverTh("layerRs", "Layer RS", "right", "Live Layer RS rank (0–100) of this stock's ThemePulse layer")}
-                  {fullMetrics && moverTh("eps", "EPS", "right", EPS_TIP)}
-                  {fullMetrics && moverTh("off52", "52wH", "right", "% off 52-week high")}
-                  {fullMetrics && (setPortfolio || setWatchlist) && (
+                  {moverTh("eps", "EPS", "right", EPS_TIP)}
+                  {moverTh("off52", "52wH", "right", "% off 52-week high")}
+                  {(setPortfolio || setWatchlist) && (
                     <th style={{ ...th(A, "right"), padding: "5px 4px", fontSize: 10, letterSpacing: 0.25 }}>List</th>
                   )}
                 </tr>
+                ) : (
+                <tr>
+                  {moverTh("ticker", "Ticker", "left", "Stock symbol & company", true)}
+                  {moverTh("zvr", "ZVR", "right", "Pace-adjusted Zanger Volume Ratio vs 10-day intraday profile (≥1.3× vol confirmed, ≥2.0× institutional surge)")}
+                  {moverTh("thrust", "Thrust", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR — highest-conviction intraday movement")}
+                  {moverTh("chg", "Today", "right", "Session % change with Closing Range (CR%) underneath")}
+                  {moverTh("aplus", "A+", "right", "Actionable-Now A+ Setup Score (0–100) — click any badge to inspect")}
+                  {moverTh("rs", "RS", "right", "IBD-style Relative Strength rank (0–99)")}
+                  {moverTh("theme", "Theme", "left", "Theme & Live Layer RS rank", true)}
+                </tr>
+                )}
               </thead>
               <tbody>
                 {sortedMovers.map((m) => {
@@ -3640,6 +3726,201 @@ export default function ZangerBriefSection({
                   const lock30mTip = rowLock30m
                     ? `🔒 LOCKED-IN (5-Rule Mechanical + 30m Confirmed): CR ${Math.round(m.cr ?? 0)}% · ZVR ${m.zvr?.toFixed(1)}× · +${m.chg?.toFixed(1)}% · Above 30m ORH · Above VWAP · RVol↑ ${rvolS.cumPctileLabel} %ile (${rvolBarsTxt}) — click to open 30m chart`
                     : "";
+                  const cleanAp = aPlusByTicker.get(m.ticker);
+                  const cleanThr = stockThrust(m.chg, m.zvr, m.adr);
+                  const cleanZvr = m.zvr;
+                  const cleanZvrColor = cleanZvr == null ? A.textMuted : cleanZvr >= 2.0 ? "#fbbf24" : cleanZvr >= 1.3 ? A.green : A.textMuted;
+                  const cleanThrColor = cleanThr == null ? A.textMuted : cleanThr >= 1.5 ? A.green : cleanThr > 0 ? A.text : A.red;
+                  const cleanCrColor = m.cr == null ? A.textMuted : m.cr >= 75 ? A.green : m.cr >= 50 ? "#f59e0b" : A.red;
+                  const cleanApColor = !cleanAp ? A.textMuted : cleanAp.tone === "good" ? A.green : cleanAp.tone === "cyan" ? A.cyan : cleanAp.tone === "amber" ? "#f59e0b" : A.textMuted;
+
+                  if (!fullMetrics) {
+                    return (
+                      <tr
+                        key={m.ticker}
+                        data-nav={m.ticker}
+                        data-nav-tf={any30mFilter ? "30m" : undefined}
+                        className="tp-click-row"
+                        onClick={() => {
+                          onTicker && onTicker(m.ticker);
+                          if (any30mFilter) {
+                            try { window.dispatchEvent(new CustomEvent("tp-chart-tf", { detail: "30m" })); } catch { /* ignore */ }
+                          }
+                        }}
+                        style={{
+                          cursor: "pointer",
+                          background: chartTicker === m.ticker ? A.bgHover : m.isNew ? "rgba(56,189,248,0.06)" : "transparent",
+                          boxShadow: chartTicker === m.ticker ? `inset 2px 0 0 ${A.green}` : "none",
+                        }}
+                      >
+                        {/* 1. Ticker (clean — symbol + company + at most 👑/🔥) */}
+                        <td style={mtd("left", { whiteSpace: "nowrap" })}>
+                          <div style={{ display: "inline-flex", alignItems: "center", gap: 3 }}>
+                            <Tk t={m.ticker} />
+                            {tmlInstSet.has(m.ticker) && (
+                              <span title="Institutional True Market Leader ($10B+ · $100M+ ADV · RS 90+ · >50d)" style={{ fontSize: 10, lineHeight: 1 }}>👑</span>
+                            )}
+                            {m.isBreakout && (
+                              <span title={`Breakout (${(m.breakoutTypes || []).join(", ")})`} style={{ fontSize: 10, lineHeight: 1 }}>🔥</span>
+                            )}
+                          </div>
+                          {company && (
+                            <div title={company} style={{ fontSize: 9.5, color: A.textMuted, maxWidth: 96, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", marginTop: 1 }}>
+                              {company}
+                            </div>
+                          )}
+                        </td>
+
+                        {/* 2. ZVR (Prominent) */}
+                        <td
+                          title={cleanZvr != null ? `Pace-adjusted ZVR: ${cleanZvr.toFixed(2)}× vs 10d intraday profile` : undefined}
+                          style={mtd("right", { fontFamily: MONO, whiteSpace: "nowrap" })}
+                        >
+                          {cleanZvr != null ? (
+                            <span
+                              style={{
+                                display: "inline-block",
+                                padding: cleanZvr >= 1.3 ? "1.5px 5.5px" : "0",
+                                borderRadius: 4,
+                                fontWeight: cleanZvr >= 1.3 ? 800 : 500,
+                                fontSize: 11.5,
+                                color: cleanZvrColor,
+                                background: cleanZvr >= 1.3 ? `${cleanZvrColor}1a` : "transparent",
+                                border: cleanZvr >= 1.3 ? `1px solid ${cleanZvrColor}55` : "1px solid transparent",
+                              }}
+                            >
+                              {cleanZvr.toFixed(1)}×
+                            </span>
+                          ) : (
+                            <span style={{ color: A.textMuted }}>—</span>
+                          )}
+                        </td>
+
+                        {/* 3. Thrust (Prominent) */}
+                        <td
+                          title={cleanThr != null ? `ADR-adjusted Thrust: (${fmtPct(m.chg, 2)} ÷ ${m.adr != null ? `${m.adr.toFixed(1)}%` : "4.0%"} ADR) × ${cleanZvr?.toFixed(2) ?? "—"}× = ${cleanThr > 0 ? "+" : ""}${cleanThr.toFixed(1)}` : undefined}
+                          style={mtd("right", { fontFamily: MONO, whiteSpace: "nowrap" })}
+                        >
+                          {cleanThr != null ? (
+                            <span
+                              style={{
+                                display: "inline-block",
+                                padding: cleanThr >= 1.5 ? "1.5px 5.5px" : "0",
+                                borderRadius: 4,
+                                fontWeight: cleanThr >= 1.5 ? 800 : 600,
+                                fontSize: 11.5,
+                                color: cleanThrColor,
+                                background: cleanThr >= 1.5 ? `${A.green}1a` : "transparent",
+                                border: cleanThr >= 1.5 ? `1px solid ${A.green}55` : "1px solid transparent",
+                              }}
+                            >
+                              {cleanThr > 0 ? "+" : ""}{cleanThr.toFixed(1)}
+                            </span>
+                          ) : (
+                            <span style={{ color: A.textMuted }}>—</span>
+                          )}
+                        </td>
+
+                        {/* 4. Today (Chg% + CR% underneath) */}
+                        <td
+                          title={`Today ${fmtPct(m.chg, 2)}${m.cr != null ? ` · Closing Range ${Math.round(m.cr)}%` : ""}`}
+                          style={mtd("right", { fontFamily: MONO, whiteSpace: "nowrap" })}
+                        >
+                          <div style={{ fontWeight: 700, color: pc(m.chg), lineHeight: 1.2 }}>
+                            {fmtPct(m.chg, 1)}
+                          </div>
+                          {m.cr != null && (
+                            <div style={{ fontSize: 9.5, color: cleanCrColor, fontWeight: m.cr >= 75 ? 700 : 500, lineHeight: 1.2, marginTop: 1 }}>
+                              CR {Math.round(m.cr)}%
+                            </div>
+                          )}
+                        </td>
+
+                        {/* 5. A+ Grade (clean single pill) */}
+                        <td
+                          onClick={(e) => {
+                            if (cleanAp) {
+                              e.stopPropagation();
+                              setWhyTicker(m.ticker);
+                            }
+                          }}
+                          title={cleanAp ? `${cleanAp.tip} — Click to inspect Why It Scored` : undefined}
+                          style={mtd("right", { whiteSpace: "nowrap" })}
+                        >
+                          {cleanAp ? (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setWhyTicker(m.ticker);
+                              }}
+                              style={{
+                                display: "inline-flex",
+                                alignItems: "center",
+                                gap: 3,
+                                fontFamily: MONO,
+                                fontSize: 10.5,
+                                fontWeight: cleanAp.score >= 65 ? 800 : 600,
+                                padding: "1.5px 5px",
+                                borderRadius: 4,
+                                color: cleanApColor,
+                                background: cleanAp.score >= 50 ? `${cleanApColor}18` : "transparent",
+                                border: `1px solid ${cleanAp.score >= 50 ? `${cleanApColor}55` : "transparent"}`,
+                                cursor: "pointer",
+                              }}
+                            >
+                              <span>{cleanAp.grade}</span>
+                              <span style={{ opacity: 0.85 }}>{cleanAp.score}</span>
+                            </button>
+                          ) : (
+                            <span style={{ color: A.textMuted, fontFamily: MONO }}>—</span>
+                          )}
+                        </td>
+
+                        {/* 6. RS (clean crisp number) */}
+                        <td
+                          title={m.rs != null ? `RS ${m.rs}/99${m.eps != null ? ` · EPS ${m.eps}` : ""}${m.off52 != null ? ` · ${fmtPct(m.off52, 1)} off 52wH` : ""}` : undefined}
+                          style={mtd("right", { fontFamily: MONO, fontWeight: 800, color: rsC(m.rs), whiteSpace: "nowrap" })}
+                        >
+                          {m.rs ?? "—"}
+                        </td>
+
+                        {/* 7. Theme + Layer RS */}
+                        <td style={mtd("left", { color: A.textDim })}>
+                          <button
+                            type="button"
+                            onClick={(e) => { e.stopPropagation(); openThemeRankModal(m, tl, "peers"); }}
+                            title={layerTip}
+                            style={{
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: 4,
+                              background: "transparent",
+                              border: "none",
+                              padding: 0,
+                              margin: 0,
+                              font: "inherit",
+                              color: A.textDim,
+                              cursor: "pointer",
+                              textAlign: "left",
+                              maxWidth: 112,
+                            }}
+                          >
+                            <span style={{ width: 6, height: 6, borderRadius: 3, background: dotColor, flexShrink: 0 }} />
+                            <span style={{ color: A.text, fontWeight: 600, fontSize: 10.5, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                              {m.theme || "—"}
+                            </span>
+                            {layerRank != null && (
+                              <span style={{ fontFamily: MONO, fontSize: 9.5, color: dotColor, fontWeight: 700, flexShrink: 0 }}>
+                                {Math.round(layerRank)}
+                              </span>
+                            )}
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  }
+
                   return (
                   <tr
                     key={m.ticker}
