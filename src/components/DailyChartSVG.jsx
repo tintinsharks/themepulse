@@ -475,11 +475,10 @@ export function DailyChartSVG({
     const dmiH = showDmi && volSubTab !== "dmi" && precomputed.dmiSeries ? 88 : 0;
     const dmiGap = dmiH > 0 ? 8 : 0;
     // Price panel fills the available container height while reserving exact space
-    // for the legend row + optional RVol@T / VCS readout strip (or daily RS legend) + optional dedicated DMI pane.
+    // for the 1-line legend row + optional RVol@T / VCS readout strip + optional dedicated DMI pane.
     const hasRvolStrip = Boolean(isIntraday && volSubTab === "rvol" && rvolAtTime?.summary);
     const hasVcsStrip = Boolean(!isIntraday && volSubTab === "vcs" && precomputed.vcsSeries?.length);
-    const hasRsStrip = Boolean(!isIntraday && showRS);
-    const footerReserve = 24 + (hasRvolStrip ? 26 : 0) + (hasVcsStrip ? 26 : 0) + (hasRsStrip ? 18 : 0);
+    const footerReserve = 18 + (hasRvolStrip ? 22 : 0) + (hasVcsStrip ? 22 : 0);
     const priceH = Math.max(170, Math.min(900, (containerH || 380) - volH - volGap - dmiH - dmiGap - pad.t - pad.b - footerReserve));
     const totalH = priceH + volGap + volH + dmiGap + dmiH + pad.t + pad.b;
     const chartRight = W - pad.r;
@@ -2144,7 +2143,7 @@ export function DailyChartSVG({
       rsiOverboughtPathD, rsiOversoldPathD, rvolPane, rvolSlice, vcsPane, vcsSlice,
       dmiSubPane, dmiBottomPane, dmiCandleMarkers,
     };
-  }, [ohlc, precomputed, quarters, visibleCount, endIdx, containerW, containerH, benchMap, owned, CH_ARIA, isIntraday, logScale, pivot30, showCpr, showDmi, rvolAtTime, rvolSurge, volSubTab, showRS, stock, guiraoResistance, patternResult, tradeMarkers, focusCampaignId]);
+  }, [ohlc, precomputed, quarters, visibleCount, endIdx, containerW, containerH, benchMap, owned, CH_ARIA, isIntraday, logScale, pivot30, showCpr, showDmi, rvolAtTime, rvolSurge, volSubTab, stock, guiraoResistance, patternResult, tradeMarkers, focusCampaignId]);
 
   // Wheel zoom — LightweightCharts style: right edge stays pinned,
   // ~3 bars per wheel tick (deltaY normalized to ±1 for trackpad smoothness)
@@ -2881,7 +2880,7 @@ export function DailyChartSVG({
         })}
       </svg>
       {/* Legend + zoom info */}
-      <div style={{ display: "flex", gap: 10, padding: "4px 8px", fontSize: 8, fontFamily: "monospace", color: "#7a7a8a", flexWrap: "wrap" }}>
+      <div style={{ display: "flex", gap: 10, padding: "2px 8px", fontSize: 8, fontFamily: "monospace", color: "#7a7a8a", flexWrap: "wrap", lineHeight: "14px" }}>
         {isIntraday ? (
           <>
             <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>

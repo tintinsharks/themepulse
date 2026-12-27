@@ -1471,7 +1471,7 @@ export function ChartPanelInline({
       })()}
 
       {/* SVG 30m/D/W Chart */}
-      <div style={{ height: (tf === "30m" && pivot30?.ok ? 570 : 600) + (showDmi ? 54 : 0), overflow: "hidden", flexShrink: 0 }}>
+      <div style={{ height: (tf === "30m" && pivot30?.ok ? 490 : 515) + (showDmi ? 54 : 0), overflow: "hidden", flexShrink: 0 }}>
         <ErrorBoundary>
           <DailyChartSVG
             ohlc={ohlcBars}
