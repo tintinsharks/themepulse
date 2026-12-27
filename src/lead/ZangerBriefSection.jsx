@@ -1302,16 +1302,44 @@ export default function ZangerBriefSection({
     const seen = new Set();
     const out = [];
     const push = (tk) => {
-      if (!tk || seen.has(tk) || out.length >= 96) return;
+      if (!tk || seen.has(tk) || out.length >= 144) return;
       seen.add(tk);
       out.push(tk);
     };
     if (chartTicker) push(chartTicker);
-    // Prioritize highest-RS leaders and highest-ZVR movers so the top displayed rows hydrate first
-    const byRs = pool.slice().sort((a, b) => (b.rs ?? 0) - (a.rs ?? 0) || (b.zvr ?? 0) - (a.zvr ?? 0));
-    for (const r of byRs.slice(0, 64)) push(r.ticker);
+    // 1. Prioritize top 72 by preliminary Factor Score so 100% of rows #1-#60 on screen
+    //    always hydrate real daily OHLC bars (zero proxy-vs-chart drift when clicking rows).
+    const prelimRanked = rankLiquidLeaders(
+      pool.map((r) => {
+        const s = stockMap?.[r.ticker] || {};
+        const tl = tickerLayer?.[r.ticker] || null;
+        return {
+          t: r.ticker,
+          stock: s,
+          px: r.price ?? s.close ?? s.price,
+          chg: r.chg,
+          zvr: r.zvr,
+          cr: r.cr,
+          adr: r.adr ?? s.adr20 ?? s.adr_pct,
+          rs: r.rs ?? s.rs_rank,
+          r3m: s.return_3m,
+          off52: r.off52 ?? s.off_52w_high ?? s.pct_from_high,
+          mcapB: s.market_cap_raw ? s.market_cap_raw / 1e9 : null,
+          advM: s.avg_dollar_vol_raw ? s.avg_dollar_vol_raw / 1e6 : null,
+          isFresh: r.isFresh,
+          ppCount: r.ppCount ?? s.pp_count_30d,
+          layerObj: tl,
+          layerRs: r.layerRank ?? tl?.now ?? null,
+          roc2: computeDruckenmillerRoc2(tl)?.roc2 ?? null,
+        };
+      })
+    );
+    for (const r of prelimRanked.rows.slice(0, 72)) push(r.t);
+    // 2. Also hydrate top ZVR movers and top RS leaders for Blend / ZVR / RS sorting
     const byZvr = pool.slice().sort((a, b) => (b.zvr ?? 0) - (a.zvr ?? 0) || (b.rs ?? 0) - (a.rs ?? 0));
     for (const r of byZvr.slice(0, 48)) push(r.ticker);
+    const byRs = pool.slice().sort((a, b) => (b.rs ?? 0) - (a.rs ?? 0) || (b.zvr ?? 0) - (a.zvr ?? 0));
+    for (const r of byRs.slice(0, 48)) push(r.ticker);
     return out.join(",");
   }, [liveComputed, snap, baseFilter, catTab, instOnly, tmlInstSet, stockMap, noHealth, tickerLayer, themeFilter, layerFilter, chartTicker]);
 

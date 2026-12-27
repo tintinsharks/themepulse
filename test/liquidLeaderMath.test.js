@@ -126,8 +126,8 @@ test("computeTrendEfficiency handles 20d-only bars, reverse sorting, shorthand k
   assert.equal(smoothProxy.ker20, null);
   assert.equal(smoothProxy.ker40, null);
   assert.equal(smoothProxy.direction, "up");
-  assert.ok(smoothProxy.score >= 65 && smoothProxy.score <= 90);
-  assert.equal(smoothProxy.tier, "Smooth");
+  assert.ok(smoothProxy.score >= 35 && smoothProxy.score <= 55);
+  assert.equal(smoothProxy.tier, "Orderly");
 
   const weakProxy = computeTrendEfficiency([{ c: 100, d: "2026-01-02" }], {
     off_52w_high: -28,
@@ -138,7 +138,7 @@ test("computeTrendEfficiency handles 20d-only bars, reverse sorting, shorthand k
   });
   assert.equal(weakProxy.source, "proxy");
   assert.equal(weakProxy.direction, "down");
-  assert.ok(weakProxy.score >= 10 && weakProxy.score <= 40);
+  assert.ok(weakProxy.score >= 10 && weakProxy.score <= 28);
   assert.equal(weakProxy.tier, "Choppy");
 });
 

@@ -260,33 +260,35 @@ export function computeTrendEfficiency(bars, stock = null, { lookback = 20 } = {
     };
   }
 
-  // Proxy fallback from core stock fields when daily OHLC bars are missing or short
+  // Proxy fallback from core stock fields when daily OHLC bars are missing or short.
+  // Calibrated conservatively to real 20d/40d Kaufman KER medians (~20–45 for typical
+  // uptrends, capped at 55) so unhydrated rows never artificially leapfrog real-candle leaders.
   const r1m = toFinite(stock?.return_1m);
   const r3m = toFinite(stock?.return_3m);
   const adr = toFinitePos(stock?.adr20 ?? stock?.adr_pct);
   const off52 = toFinite(stock?.off_52w_high ?? stock?.pct_from_high);
   const emaStackFlag = stock?.ema_stack;
 
-  let raw = 34;
+  let raw = 20;
   if (off52 != null) {
-    raw += off52 >= -5 ? 14 : off52 >= -12 ? 8 : off52 < -25 ? -8 : 0;
+    raw += off52 >= -5 ? 8 : off52 >= -12 ? 4 : off52 < -25 ? -6 : 0;
   }
   if (r3m != null && r3m > 0) {
-    raw += clamp(r3m / 5, 0, 12);
+    raw += clamp(r3m / 10, 0, 7);
   }
 
   // EMA stack alignment bonus / penalty
   if (emaStackFlag === true || emaStackFlag === 1) {
-    raw += 16;
+    raw += 8;
   } else if (typeof emaStackFlag === "number" && Number.isFinite(emaStackFlag)) {
-    if (emaStackFlag > 0) raw += Math.min(16, emaStackFlag * 5);
-    else if (emaStackFlag < 0) raw -= 10;
+    if (emaStackFlag > 0) raw += Math.min(8, emaStackFlag * 2.5);
+    else if (emaStackFlag < 0) raw -= 6;
   } else if (typeof emaStackFlag === "string") {
     const lower = emaStackFlag.toLowerCase();
     if (lower.includes("10>20>50") || lower.includes("lead") || lower.includes("bull")) {
-      raw += 16;
+      raw += 8;
     } else if (lower.includes("50>20>10") || lower.includes("lag") || lower.includes("bear")) {
-      raw -= 10;
+      raw -= 6;
     }
   }
 
@@ -296,15 +298,15 @@ export function computeTrendEfficiency(bars, stock = null, { lookback = 20 } = {
     direction = r1m > 0 ? "up" : r1m < 0 ? "down" : "flat";
     if (r1m > 0) {
       const normMove = adr != null ? r1m / (adr * 4.5) : r1m / 20;
-      raw += clamp(normMove * 16, 0, 22);
+      raw += clamp(normMove * 9, 0, 12);
     } else if (r1m < 0) {
-      raw += Math.max(-18, r1m * 0.6);
+      raw += Math.max(-10, r1m * 0.35);
     }
   }
 
-  let score = Math.round(clamp(raw, 10, 90));
+  let score = Math.round(clamp(raw, 10, 55));
   if (direction === "down") {
-    score = Math.min(40, score);
+    score = Math.min(28, score);
   }
 
   const tier = score >= 65 ? "Smooth" : score >= 45 ? "Orderly" : "Choppy";
