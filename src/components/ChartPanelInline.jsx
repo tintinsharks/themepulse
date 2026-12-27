@@ -1944,18 +1944,9 @@ export function ChartPanelInline({
         </div>
       )}
 
-      {/* Thin header bar — layer pill (left), timeframe/action controls & ticker input (right) */}
-      <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "5px 12px", borderBottom: `1px solid ${ARIA.border}`, flexShrink: 0, overflowX: "auto", whiteSpace: "nowrap" }}>
-        {tickerLayers.length > 0 ? (
-          <span onClick={() => { try { window.dispatchEvent(new CustomEvent("tp-open-layer", { detail: { themeId: tickerLayers[0].themeId, layer: tickerLayers[0].layer } })); } catch {} }}
-            title={`${tickerLayers[0].theme} — click to view layer members${tickerLayers.length > 1 ? ` (+${tickerLayers.length - 1} more layer${tickerLayers.length - 1 > 1 ? "s" : ""})` : ""}`}
-            style={{ fontSize: 10, fontWeight: 600, padding: "1px 7px", borderRadius: 4, background: "rgba(251,191,36,0.12)", border: "1px solid #a07a1f", color: "#fbbf24", textTransform: "uppercase", letterSpacing: 0.4, cursor: "pointer", flexShrink: 0 }}>
-            {tickerLayers[0].theme} • {tickerLayers[0].layer}{tickerLayers.length > 1 ? ` +${tickerLayers.length - 1}` : ""}
-          </span>
-        ) : stockInfo.sector ? (
-          <span style={{ fontSize: 10, fontWeight: 600, padding: "1px 7px", borderRadius: 4, background: "rgba(108,213,232,0.12)", border: "1px solid #3a8a9e", color: "#6cd5e8", textTransform: "uppercase", letterSpacing: 0.4, flexShrink: 0 }}>{stockInfo.sector}</span>
-        ) : null}
-        <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 4, flexShrink: 0 }}>
+      {/* Thin control bar — timeframe, chart toggles, watchlist & ticker input */}
+      <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "4px 12px", borderBottom: `1px solid ${ARIA.border}`, flexShrink: 0, overflowX: "auto", whiteSpace: "nowrap" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 4, flexShrink: 0 }}>
           {["30m", "D", "W"].map(tfOpt => (
             <button key={tfOpt} onClick={() => { setTf(tfOpt); try { localStorage.setItem("themepulse-chart-tf", tfOpt); } catch {} }}
               style={{ fontSize: 10.5, padding: "2px 7px", borderRadius: 4, cursor: "pointer", background: tf === tfOpt ? "#0d9163" : "transparent", border: "1px solid #0d9163", color: tf === tfOpt ? "#fff" : "#0d9163", fontWeight: 600, minWidth: tfOpt === "30m" ? 30 : 22 }}>
