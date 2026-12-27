@@ -138,16 +138,29 @@ export default function LeadershipView({
   }, []);
   const [, setFocus] = useLocalStorageList("themepulse-focus");
 
+  const handleSelectTicker = useCallback((t) => {
+    if (!t) return;
+    onTickerClick?.(t);
+    if (typeof window !== "undefined" && window.matchMedia?.("(max-width: 900px)").matches) {
+      setMobileChartOpen(true);
+    }
+  }, [onTickerClick]);
+
   useEffect(() => {
     if (!mobileChartOpen || typeof window === "undefined") return;
-    const raf = requestAnimationFrame(() => {
+    const fireResize = () => {
       try {
         const Evt = window.Event || CustomEvent;
         window.dispatchEvent(new Evt("resize"));
       } catch { /* ignore */ }
-    });
-    return () => cancelAnimationFrame(raf);
-  }, [mobileChartOpen]);
+    };
+    const raf = requestAnimationFrame(fireResize);
+    const tid = setTimeout(fireResize, 80);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(tid);
+    };
+  }, [mobileChartOpen, chartTicker]);
 
   // Keyboard-first chart triage (zero UI chrome):
   //   ↑/↓ or j/k — step next/prev visible [data-nav] row into the chart
@@ -569,7 +582,7 @@ export default function LeadershipView({
     const l = tickerLayer[t];
     if (!l) return;
     showLayer(l, false);
-    onTickerClick(t);
+    handleSelectTicker(t);
   };
 
   // Sync global CSS variables used by index.html row hover / active highlight
@@ -656,6 +669,7 @@ export default function LeadershipView({
 
   const isBriefPanelShown = !["ibd", "scanner", "expectancy", "earnings", "qqq"].includes(view) && todayMode === "deep";
   const showSideChart = Boolean(chartSlot) && (
+    mobileChartOpen ||
     cockpitOpen ||
     (view === "ibd"
       ? ibdChartOpen
@@ -733,15 +747,17 @@ export default function LeadershipView({
               top: 0 !important;
               right: 0 !important;
               bottom: 0 !important;
-              width: min(94vw, 520px) !important;
+              width: min(96vw, 520px) !important;
               max-width: 100vw !important;
-              max-height: 100vh !important;
-              z-index: 51 !important;
+              height: 100dvh !important;
+              max-height: 100dvh !important;
+              z-index: 61 !important;
               background: ${A.bg};
               border-left: 1px solid ${A.border};
               box-shadow: -8px 0 32px rgba(0, 0, 0, 0.45);
-              padding: 10px 12px 24px;
+              padding: 10px 10px 24px;
               overflow-y: auto;
+              -webkit-overflow-scrolling: touch;
             }
             .tp-mobile-drawer-backdrop { display: block !important; }
             .tp-mobile-drawer-head { display: flex !important; }
@@ -856,7 +872,7 @@ export default function LeadershipView({
                   ARIA={A}
                   stockMap={stockMapX}
                   tickerLayer={tickerLayer}
-                  onTicker={onTickerClick}
+                  onTicker={handleSelectTicker}
                   chartTicker={chartTicker}
                   onLayer={layerOfTicker}
                 />
@@ -882,7 +898,7 @@ export default function LeadershipView({
                   layer={shownLayer}
                   tickers={members[shownLayer.key] || (shownLayer.holds || []).map((h) => h.t)}
                   stockMap={stockMapX}
-                  onTicker={onTickerClick}
+                  onTicker={handleSelectTicker}
                   chartTicker={chartTicker}
                 />
               </Card>
@@ -896,7 +912,7 @@ export default function LeadershipView({
                 themes={themes}
                 tiers={tiers}
                 indexQuotes={indexQuotes}
-                onTicker={onTickerClick}
+                onTicker={handleSelectTicker}
                 chartTicker={chartTicker}
                 chartOpen={ibdChartOpen}
                 onToggleChart={setIbdChartOpen}
@@ -906,7 +922,7 @@ export default function LeadershipView({
                 A={A}
                 stockMap={stockMapX}
                 pipeline={pipeline}
-                onTicker={onTickerClick}
+                onTicker={handleSelectTicker}
                 chartTicker={chartTicker}
                 tickerLayer={tickerLayer}
                 layers={layers}
@@ -921,7 +937,7 @@ export default function LeadershipView({
                 A={A}
                 idxBars={idxBars}
                 stockMap={stockMapX}
-                onTicker={onTickerClick}
+                onTicker={handleSelectTicker}
                 chartOpen={expectancyChartOpen}
                 onToggleChart={setExpectancyChartOpen}
               />
@@ -930,7 +946,7 @@ export default function LeadershipView({
                 A={A}
                 stockMap={stockMapX}
                 tickerLayer={tickerLayer}
-                onTicker={onTickerClick}
+                onTicker={handleSelectTicker}
                 chartTicker={chartTicker}
                 onLayer={layerOfTicker}
                 portfolio={portfolio}
@@ -946,7 +962,7 @@ export default function LeadershipView({
                 setPortfolio={setPortfolio}
                 watchlist={watchlist}
                 setWatchlist={setWatchlist}
-                onTicker={onTickerClick}
+                onTicker={handleSelectTicker}
                 chartTicker={chartTicker}
               />
             ) : (
@@ -998,7 +1014,7 @@ export default function LeadershipView({
                     monitor={monitor}
                     hist={hist}
                     indexQuotes={indexQuotes}
-                    onTicker={onTickerClick}
+                    onTicker={handleSelectTicker}
                     chartTicker={chartTicker}
                     onLayer={(l) => showLayer(l)}
                     onTheme={showTheme}
@@ -1008,7 +1024,7 @@ export default function LeadershipView({
                     A={A}
                     stockMap={stockMapX}
                     pipeline={pipeline}
-                    onTicker={onTickerClick}
+                    onTicker={handleSelectTicker}
                     chartTicker={chartTicker}
                     tickerLayer={tickerLayer}
                     layers={layers}
@@ -1042,7 +1058,7 @@ export default function LeadershipView({
                     theme={null}
                     lb={layerBreadth}
                     onTicker={(t) => {
-                      onTickerClick?.(t);
+                      handleSelectTicker(t);
                       if (briefSplitActive && !briefSplitChartOpen) setBriefSplitChartOpen(true);
                     }}
                     chartTicker={chartTicker}
@@ -1088,7 +1104,7 @@ export default function LeadershipView({
               style={{
                 position: "fixed",
                 inset: 0,
-                zIndex: 50,
+                zIndex: 60,
                 background: "rgba(0, 0, 0, 0.52)",
                 backdropFilter: "blur(2px)",
               }}
