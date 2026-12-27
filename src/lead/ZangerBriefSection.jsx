@@ -28,6 +28,7 @@ import {
   useRvolProfiles,
   useScanQuotes,
 } from "./core.jsx";
+import TmlBriefCard from "./TmlBriefCard.jsx";
 import { ohlcStore } from "../ohlcStore.js";
 import { getCachedNews, fetchBatchNews } from "../newsStore.js";
 import { useMarketQuality } from "../marketQualityStore.js";
@@ -282,6 +283,8 @@ export default function ZangerBriefSection({
   chartTicker,
   onLayer,
   onOpenMarketHealth,
+  profiles: profilesProp = null,
+  onOpenScannerTml = null,
 }) {
   const [index, setIndex] = useState(null);
   const [sel, setSel] = useState(null);
@@ -436,6 +439,16 @@ export default function ZangerBriefSection({
     });
   };
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [moreControlsOpen, setMoreControlsOpen] = useState(() => {
+    try { return localStorage.getItem("tp-zanger-more-controls") === "1"; } catch { return false; }
+  });
+  const toggleMoreControls = () => {
+    setMoreControlsOpen((prev) => {
+      const next = !prev;
+      try { localStorage.setItem("tp-zanger-more-controls", next ? "1" : "0"); } catch { /* ignore */ }
+      return next;
+    });
+  };
   const [fullMetrics, setFullMetrics] = useState(() => {
     try { return localStorage.getItem("tp-movers-full-metrics") === "1"; } catch { return false; }
   });
@@ -1996,65 +2009,121 @@ export default function ZangerBriefSection({
 
   return (
     <div>
-      {/* Collapsible Live Index Tape & Leadership Summary (collapsed by default so Intraday Movers sits at top) */}
+      {/* Unified 2-Column Index Tape / TML Pulse Box (both collapsed by default so Intraday Movers sits at top) */}
       <div id="sec-breadth" style={{ scrollMarginTop: 96 }}>
-      <Card
-        A={A}
-        title={
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-            <button
-              type="button"
-              onClick={() => setTapeOpen((v) => !v)}
-              aria-expanded={tapeOpen}
-              style={{
-                display: "inline-flex", alignItems: "center", gap: 6,
-                background: "none", border: "none", padding: 0, cursor: "pointer",
-                color: A.text, fontWeight: 700, fontSize: "inherit",
-              }}
-            >
-              <span style={{ fontFamily: MONO, fontSize: 11, color: A.textMuted }}>{tapeOpen ? "▾" : "▸"}</span>
-              <span>Live Index Tape &amp; Leadership Summary</span>
-            </button>
-            {dec && (
-              <span style={{ fontSize: 10, fontWeight: 800, fontFamily: MONO, padding: "2px 7px", borderRadius: 4, background: `${decColor}22`, border: `1px solid ${decColor}`, color: decColor }}>
-                {dec}{mktScore != null ? ` · ${mktScore}/100` : ""}{posSize ? ` · ${posSize}` : ""}
-              </span>
-            )}
-            {!tapeOpen && liveIndices.length > 0 && (
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontFamily: MONO, fontSize: 11, fontWeight: 700 }}>
-                {liveIndices.filter((x) => x.ticker === "SPY" || x.ticker === "QQQ" || x.ticker === "IWM").map((idx) => (
+        <TmlBriefCard
+          A={A}
+          stockMap={stockMap}
+          layers={layers}
+          tickerLayer={tickerLayer}
+          profiles={profilesProp}
+          indexQuotes={indexQuotes}
+          chartTicker={chartTicker}
+          onTicker={onTicker}
+          onLayer={onLayer}
+          onOpenScannerTml={onOpenScannerTml}
+          leftColumn={
+            <>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6, flexWrap: "wrap" }}>
+                <div style={{ display: "inline-flex", alignItems: "center", gap: 6, flexWrap: "wrap", minWidth: 0 }}>
                   <button
-                    key={idx.ticker}
                     type="button"
-                    onClick={() => onTicker && onTicker(idx.ticker)}
+                    onClick={() => setTapeOpen((v) => !v)}
+                    aria-expanded={tapeOpen}
+                    title={tapeOpen ? "Collapse Index Tape & Leadership Summary" : "Expand Index Tape & Leadership Summary"}
                     style={{
-                      background: A.bgRow || A.bg, border: `1px solid ${A.border}`, borderRadius: 4,
-                      padding: "1px 6px", cursor: "pointer", fontFamily: MONO, fontSize: 10.5, color: A.text,
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 4,
+                      background: "none",
+                      border: "none",
+                      padding: 0,
+                      cursor: "pointer",
+                      color: A.text,
+                      fontWeight: 800,
+                      fontSize: 10.5,
+                      fontFamily: MONO,
+                      letterSpacing: 0.3,
+                      whiteSpace: "nowrap",
                     }}
                   >
-                    {idx.ticker} <span style={{ color: pc(idx.change) }}>{fmtPct(idx.change, 1)}</span>
+                    <span style={{ color: A.textMuted, fontSize: 10 }}>{tapeOpen ? "▾" : "▸"}</span>
+                    <span>📈 Index Tape</span>
                   </button>
-                ))}
-              </span>
-            )}
-            {onOpenMarketHealth && (
-              <button
-                type="button"
-                onClick={onOpenMarketHealth}
-                style={{
-                  fontSize: 10, fontWeight: 700, fontFamily: MONO, padding: "2px 7px", borderRadius: 4,
-                  background: "transparent", border: `1px solid ${A.border}`, color: A.cyan, cursor: "pointer",
-                }}
-              >
-                Full Breadth →
-              </button>
-            )}
-          </span>
-        }
-        right={picker}
-      >
-        {tapeOpen && (
-        <>
+                  {dec && (
+                    <span
+                      style={{
+                        fontSize: 9,
+                        fontWeight: 800,
+                        fontFamily: MONO,
+                        padding: "1px 5.5px",
+                        borderRadius: 4,
+                        background: `${decColor}20`,
+                        border: `1px solid ${decColor}`,
+                        color: decColor,
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {dec}{mktScore != null ? ` · ${mktScore}` : ""}{posSize ? ` · ${posSize}` : ""}
+                    </span>
+                  )}
+                </div>
+                <div style={{ display: "inline-flex", alignItems: "center", gap: 4, flexShrink: 0 }}>
+                  {onOpenMarketHealth && (
+                    <button
+                      type="button"
+                      onClick={onOpenMarketHealth}
+                      style={{
+                        fontSize: 9.5,
+                        fontWeight: 700,
+                        fontFamily: MONO,
+                        padding: "1.5px 6px",
+                        borderRadius: 4,
+                        background: "transparent",
+                        border: `1px solid ${A.border}`,
+                        color: A.cyan,
+                        cursor: "pointer",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      Breadth →
+                    </button>
+                  )}
+                </div>
+              </div>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6, flexWrap: "wrap" }}>
+                {liveIndices.length > 0 ? (
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 5, flexWrap: "wrap", fontFamily: MONO, fontSize: 10.5, fontWeight: 700 }}>
+                    {liveIndices.filter((x) => x.ticker === "SPY" || x.ticker === "QQQ" || x.ticker === "IWM").map((idx) => (
+                      <button
+                        key={idx.ticker}
+                        type="button"
+                        onClick={() => onTicker && onTicker(idx.ticker)}
+                        style={{
+                          background: A.bgRow || A.bg,
+                          border: `1px solid ${A.border}`,
+                          borderRadius: 4,
+                          padding: "1px 5.5px",
+                          cursor: "pointer",
+                          fontFamily: MONO,
+                          fontSize: 10,
+                          color: A.text,
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {idx.ticker} <span style={{ color: pc(idx.change) }}>{fmtPct(idx.change, 1)}</span>
+                      </button>
+                    ))}
+                  </span>
+                ) : (
+                  <span style={{ fontSize: 10, color: A.textMuted, fontFamily: MONO }}>Tape loading…</span>
+                )}
+                {tapeOpen && picker}
+              </div>
+            </>
+          }
+          leftExpanded={tapeOpen ? (
+            <>
         {/* Merged Major Indexes Strip (SPY, QQQ, IWM, DIA, MDY, RSP — sparklines, MAs, dist days, CR%) */}
         {liveIndices.length > 0 && (
           <div style={{ marginBottom: 10 }}>
@@ -2376,9 +2445,9 @@ export default function ZangerBriefSection({
             {baseMkt.commentary.map((c, i) => <li key={i} style={{ marginBottom: 3 }}>{c}</li>)}
           </ul>
         )}
-        </>
-        )}
-      </Card>
+            </>
+          ) : null}
+        />
       </div>
 
       {(ph.id === "premarket" || ph.id === "open") && EpCard}
@@ -2421,6 +2490,8 @@ export default function ZangerBriefSection({
                 </span>
               )}
             </button>
+            {moreControlsOpen && (
+              <>
             <span aria-hidden="true" style={{ width: 1, height: 14, background: A.border, margin: "0 2px" }} />
             <button
               type="button"
@@ -2482,6 +2553,8 @@ export default function ZangerBriefSection({
             >
               Tight Bases
             </button>
+              </>
+            )}
             <span aria-hidden="true" style={{ width: 1, height: 14, background: A.border, margin: "0 2px" }} />
             <button
               type="button"
@@ -2524,6 +2597,7 @@ export default function ZangerBriefSection({
             >
               Breakouts
             </button>
+            {moreControlsOpen && (
             <button
               type="button"
               onClick={() => applyGotoPreset(CONFLUENCE_PRESET)}
@@ -2552,6 +2626,7 @@ export default function ZangerBriefSection({
                 </span>
               )}
             </button>
+            )}
             <span aria-hidden="true" style={{ width: 1, height: 14, background: A.border, margin: "0 2px" }} />
             <button
               type="button"
@@ -2573,7 +2648,7 @@ export default function ZangerBriefSection({
             >
               All
             </button>
-            {customPresets.slice(0, 2).map((cp) => {
+            {moreControlsOpen && customPresets.slice(0, 2).map((cp) => {
               const active = activeCustomPresetId === cp.id;
               return (
                 <button
@@ -2602,7 +2677,7 @@ export default function ZangerBriefSection({
                 </button>
               );
             })}
-            {catTab !== "ext" && (
+            {moreControlsOpen && catTab !== "ext" && (
               <div ref={presetsMenuRef} style={{ position: "relative", display: "inline-flex" }}>
                 <button
                   type="button"
@@ -2770,12 +2845,33 @@ export default function ZangerBriefSection({
             <CopyTickersBtn
               A={A}
               tickers={catTab === "ext" ? extMeta.tickers : sortedMovers.map((m) => m.ticker)}
-              label="Copy Shown"
+              label="Copy"
             />
+            <button
+              type="button"
+              onClick={toggleMoreControls}
+              aria-expanded={moreControlsOpen}
+              title={moreControlsOpen ? "Hide advanced preset, surging layer, and breakout-type bars" : "Show all advanced presets (Pullback/Early/Tight/Confluence), category counts, Surging Live, and TYPE filters"}
+              style={{
+                background: moreControlsOpen ? `${A.cyan}1f` : "transparent",
+                border: `1px solid ${moreControlsOpen ? A.cyan : A.border}`,
+                color: moreControlsOpen ? A.cyan : A.textMuted,
+                borderRadius: 6,
+                padding: "3px 7px",
+                fontSize: 10.5,
+                fontWeight: 700,
+                fontFamily: MONO,
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {moreControlsOpen ? "Less ▴" : "More ▾"}
+            </button>
           </div>
         }
       >
-        {/* Compact single-row Category Tabs + Base Filters (symbols + counts, full labels on hover) */}
+        {/* Compact single-row Category Tabs + Base Filters (tucked behind More ▾ by default for calm UI) */}
+        {moreControlsOpen && (
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 4, marginBottom: 7 }}>
           {CAT_TABS.map(([id, icon, name, color, tip]) => {
             const active = catTab === id;
@@ -2834,6 +2930,7 @@ export default function ZangerBriefSection({
             </>
           )}
         </div>
+        )}
 
         {catTab === "ext" ? (
           <ExtHoursMovers
@@ -2847,8 +2944,8 @@ export default function ZangerBriefSection({
           />
         ) : (
         <>
-        {/* Live Intraday Surging Layers Strip (60s live quotes, spots rotations before EOD) */}
-        {surgingLayersTop.length > 0 && (
+        {/* Live Intraday Surging Layers Strip (tucked behind More ▾ by default) */}
+        {moreControlsOpen && surgingLayersTop.length > 0 && (
           <div
             style={{
               display: "flex",
@@ -2931,8 +3028,8 @@ export default function ZangerBriefSection({
             )}
           </div>
         )}
-        {/* Leading & Emerging Themes Filter Strip (single-row horizontal scroll) */}
-        {(visibleTopThemes.length > 0 || extraThemeChip) && (
+        {/* Leading & Emerging Themes Filter Strip (tucked behind More ▾ by default — Themes ▾ dropdown stays visible) */}
+        {moreControlsOpen && (visibleTopThemes.length > 0 || extraThemeChip) && (
           <div
             style={{
               display: "flex",
@@ -2982,10 +3079,10 @@ export default function ZangerBriefSection({
           </div>
         )}
 
-        {/* Sub-filters: TYPE + 9M directly visible, secondary filters tucked behind Filters toggle */}
-        <div style={{ marginBottom: 8, paddingBottom: 8, borderBottom: `1px solid ${A.border}` }}>
+        {/* Sub-filters: calm 1-row bar by default; TYPE + 9M + 30m tucked behind More ▾ */}
+        <div style={{ marginBottom: 6, paddingBottom: 6, borderBottom: `1px solid ${A.border}` }}>
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
-            {showZvrFilter ? (
+            {moreControlsOpen && (showZvrFilter ? (
               <div style={{ display: "inline-flex", flexWrap: "wrap", alignItems: "center", gap: 4 }}>
                 <span style={{ fontSize: 10, fontWeight: 700, color: A.textMuted, letterSpacing: 0.4 }}>TYPE</span>
                 <button onClick={() => setBoFilter(null)} style={chipStyle(!boFilter, A.green)}>All</button>
@@ -3129,8 +3226,17 @@ export default function ZangerBriefSection({
                   </span>
                 ) : null}
               </div>
+            ))}
+            {!moreControlsOpen && (layerFilter || themeFilter) && (
+              <button
+                type="button"
+                onClick={() => { setLayerFilter(null); setThemeFilter(null); }}
+                style={{ ...chipStyle(true, A.cyan), fontFamily: MONO, fontSize: 10 }}
+              >
+                {activeLayerMeta ? activeLayerMeta.name : themeFilter} ✕
+              </button>
             )}
-            <div style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 6 }}>
+            <div style={{ marginLeft: moreControlsOpen ? "auto" : 0, display: "inline-flex", flexWrap: "wrap", alignItems: "center", gap: 5 }}>
               <button
                 type="button"
                 onClick={toggleInstOnly}
@@ -3139,6 +3245,7 @@ export default function ZangerBriefSection({
               >
                 👑 $10B+ / TML ({countInst10b})
               </button>
+              {moreControlsOpen && (
               <button
                 type="button"
                 onClick={() => setMinDollarVol((v) => (v > 0 ? 0 : 20e6))}
@@ -3147,6 +3254,7 @@ export default function ZangerBriefSection({
               >
                 {minDollarVol >= 100e6 ? "$100M+" : minDollarVol >= 50e6 ? "$50M+" : "$20M+"}
               </button>
+              )}
               <button
                 type="button"
                 onClick={toggleNoHealth}
@@ -3282,7 +3390,7 @@ export default function ZangerBriefSection({
                   </div>
                 )}
               </div>
-              <AdrFilter A={A} value={minAdr} onChange={setMinAdr} />
+              {moreControlsOpen && <AdrFilter A={A} value={minAdr} onChange={setMinAdr} />}
               {filtersOpen && activeFilterCount > 0 && (
                 <button
                   type="button"
@@ -3301,6 +3409,7 @@ export default function ZangerBriefSection({
                   Reset
                 </button>
               )}
+              {moreControlsOpen && (
               <button
                 type="button"
                 onClick={toggleFullMetrics}
@@ -3309,6 +3418,7 @@ export default function ZangerBriefSection({
               >
                 {fullMetrics ? "Clean View" : "Full Metrics"}
               </button>
+              )}
               <button
                 type="button"
                 onClick={() => setFiltersOpen((v) => !v)}

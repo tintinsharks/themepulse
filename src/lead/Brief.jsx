@@ -3,7 +3,6 @@ import { Card, ChangesPanel, EarningsBadge, FlagButton, MONO, TierMark, closingR
 import { useMarketQuality } from "../marketQualityStore.js";
 import { collectBriefTickers, evalPivotStatus, matchMacroLive, normalizeWrittenBrief } from "./briefLive.js";
 import RotationView from "./Rotation.jsx";
-import TmlBriefCard from "./TmlBriefCard.jsx";
 import ZangerBriefSection from "./ZangerBriefSection.jsx";
 
 // ── Written desk notes (merged into Live Brief as collapsible drawer) ────
@@ -678,16 +677,14 @@ function BriefPanel(props) {
     subtab === "split"
       ? [
           { id: "sec-breakouts", scrollId: "sec-breakouts", label: "🔥 Movers" },
-          { id: "sec-breadth", scrollId: "sec-breadth", label: "Tape" },
-          { id: "sec-tml", scrollId: "sec-tml", label: "👑 TML" },
+          { id: "sec-breadth", scrollId: "sec-breadth", label: "Tape / TML" },
           { id: "sec-followthrough", scrollId: "sec-followthrough", label: "Follow-Through" },
           { id: "sec-desk", scrollId: "sec-desk", label: "Desk Notes" },
           { id: "sec-rotation", scrollId: "sec-rotation", label: "Rotation" },
         ]
       : [
           { id: "sec-breakouts", scrollId: "sec-breakouts", label: "🔥 Movers" },
-          { id: "sec-breadth", scrollId: "sec-breadth", label: "Tape" },
-          { id: "sec-tml", scrollId: "sec-tml", label: "👑 TML" },
+          { id: "sec-breadth", scrollId: "sec-breadth", label: "Tape / TML" },
           { id: "sec-followthrough", scrollId: "sec-followthrough", label: "Follow-Through" },
           { id: "sec-desk", scrollId: "sec-desk", label: "Desk Notes" },
         ]
@@ -697,8 +694,8 @@ function BriefPanel(props) {
     if (subtab !== "live" && subtab !== "split") return undefined;
     let raf = 0;
     const scrollTargets = subtab === "split"
-      ? ["sec-tml", "sec-breadth", "sec-breakouts", "sec-followthrough", "sec-desk", "sec-rotation"]
-      : ["sec-tml", "sec-breadth", "sec-breakouts", "sec-followthrough", "sec-desk"];
+      ? ["sec-breadth", "sec-breakouts", "sec-followthrough", "sec-desk", "sec-rotation"]
+      : ["sec-breadth", "sec-breakouts", "sec-followthrough", "sec-desk"];
     const updateActive = () => {
       raf = 0;
       const threshold = 116;
@@ -789,20 +786,6 @@ function BriefPanel(props) {
 
   const renderLiveBriefContent = () => (
     <>
-      <div id="sec-tml" style={{ scrollMarginTop: 104 }}>
-        <TmlBriefCard
-          A={A}
-          stockMap={props.stockMap}
-          layers={props.layers}
-          tickerLayer={props.tickerLayer}
-          profiles={profiles}
-          indexQuotes={props.indexQuotes}
-          chartTicker={props.chartTicker}
-          onTicker={props.onTicker}
-          onLayer={props.layerOfTicker}
-          onOpenScannerTml={props.onOpenScannerTml}
-        />
-      </div>
       <ZangerBriefSection
         A={A}
         stockMap={props.stockMap}
@@ -825,6 +808,8 @@ function BriefPanel(props) {
         onLayer={props.layerOfTicker}
         onTheme={props.onTheme}
         onOpenMarketHealth={props.onOpenMarketHealth}
+        profiles={profiles}
+        onOpenScannerTml={props.onOpenScannerTml}
       />
 
       <div id="sec-desk" style={{ marginTop: 10, scrollMarginTop: 104 }}>
