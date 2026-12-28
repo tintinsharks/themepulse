@@ -12,6 +12,11 @@ import { detectChartPatterns } from "../lead/patternMath.js";
 import { analyzeAdxcellenceBars, computeDmiAdx, detectDmiChartSetups } from "../lead/adxcellenceMath.js";
 import { computeVcsSeries, analyzeVcsLatest, VCS_COLORS } from "../lead/vcsMath.js";
 import { clusterCampaignsByDate, findBarIndexByDate, findMonthBarRange, hasExactTradePins } from "../lead/modelBookMath.js";
+import {
+  classifyMomentumBurstBars,
+  getMomentumBurstBarColors,
+  MOMENTUM_BURST_LABELS,
+} from "../lead/momentumBurstMath.js";
 
 export { computeVcpSeries };
 
@@ -269,9 +274,9 @@ export function DailyChartSVG({
   const [showRS, setShowRS] = useState(() => { try { return localStorage.getItem("tp-chart-rs") !== "0"; } catch { return true; } });
   const [candleStyle, setCandleStyle] = useState(() => {
     try {
-      const s = localStorage.getItem("tp-chart-candle-style");
-      return s === "solid" || s === "hollow" ? s : "hollow";
-    } catch { return "hollow"; }
+      const s = localStorage.getItem("tp-chart-candle-style-v2");
+      return s === "burst" || s === "hollow" || s === "solid" ? s : "burst";
+    } catch { return "burst"; }
   });
   const benchMap = useSpyCloses();
   const rvolAtTime = useMemo(
@@ -444,9 +449,13 @@ export function DailyChartSVG({
     const vcsSeries = !isIntraday ? computeVcsSeries(ohlc) : null;
     const vcsLatest = !isIntraday ? analyzeVcsLatest(ohlc) : null;
 
+    const ema10 = calcEMA(fullC, 10);
+    const ema20 = calcEMA(fullC, 20);
+    const momentumBursts = !isIntraday ? classifyMomentumBurstBars(ohlc, ema10, ema20, { linkedEma: true }) : null;
+
     return {
-      ema10: calcEMA(fullC, 10),
-      ema20: calcEMA(fullC, 20),
+      ema10,
+      ema20,
       ema21hi: calcEMA(fullH, 21),
       ema21close: calcEMA(fullC, 21),
       ema21lo: calcEMA(fullL, 21),
@@ -462,6 +471,7 @@ export function DailyChartSVG({
       adxAnalysis,
       vcsSeries,
       vcsLatest,
+      momentumBursts,
       totalBars: ohlc.length,
     };
   }, [ohlc, isIntraday]);
@@ -681,15 +691,15 @@ export function DailyChartSVG({
     const entryHiColor = pvActive?.state === "TRIGGERED" ? "#22c55e" : "#f59e0b";
     const tvUpColor = chLight ? "#089981" : "#26a69a";
     const tvDownColor = "#f23645";
-    const useHollow = candleStyle !== "solid";
+    const useBurst = !isIntraday && candleStyle === "burst";
+    const useHollow = candleStyle === "hollow" || (isIntraday && candleStyle === "burst");
     bars.forEach((b, i) => {
       const gi = start + i;
       const x = pad.l + i * (bw + gap);
       const isUp = b.close >= b.open;
       const prevCloseBar = gi > 0 ? ohlc[gi - 1].close : b.open;
       const isNetUp = b.close >= prevCloseBar;
-      const candleColor = useHollow ? (isNetUp ? tvUpColor : tvDownColor) : (isUp ? tvUpColor : tvDownColor);
-      const isHollowBody = useHollow && isUp && bw >= 2.4;
+      const burstType = useBurst ? (precomputed.momentumBursts?.[gi] || null) : null;
       const isEntryBar = isIntraday && entryGlobalIdx != null && gi === entryGlobalIdx;
       const isSetupPivotBar =
         isIntraday &&
@@ -703,34 +713,62 @@ export function DailyChartSVG({
       const hiY = py(b.high);
       const loY = py(b.low);
       const wickX = Math.round(x + bw / 2) + 0.5;
-      const wickStroke = isEntryBar ? entryHiColor : candleColor;
+
+      let bodyFill;
+      let bodyStroke;
+      let bodyStrokeW;
+      let wickColor;
+      let bodyOpacity = 1;
+      if (useBurst) {
+        const mb = getMomentumBurstBarColors({ burstType, isUp, isLight: chLight });
+        wickColor = mb.wick;
+        if (mb.solidBurst) {
+          bodyFill = mb.fill;
+          bodyStroke = mb.stroke;
+          bodyStrokeW = Math.min(1.1, Math.max(0.75, bw * 0.18));
+        } else if (bw >= 2.2) {
+          bodyFill = mb.fill;
+          bodyStroke = mb.stroke;
+          bodyStrokeW = Math.min(1.15, Math.max(0.85, bw * 0.20));
+        } else {
+          bodyFill = mb.stroke;
+          bodyStroke = "none";
+          bodyStrokeW = 0;
+          bodyOpacity = 0.65;
+        }
+      } else {
+        const candleColor = useHollow ? (isNetUp ? tvUpColor : tvDownColor) : (isUp ? tvUpColor : tvDownColor);
+        const isHollowBody = useHollow && isUp && bw >= 2.4;
+        wickColor = candleColor;
+        bodyFill = isHollowBody ? CH_ARIA.bg : candleColor;
+        bodyStroke = isHollowBody ? candleColor : "none";
+        bodyStrokeW = isHollowBody ? Math.min(1.25, Math.max(0.95, bw * 0.22)) : 0;
+      }
+
+      const wickStroke = isEntryBar ? entryHiColor : wickColor;
       const wickW = isEntryBar ? 1.5 : bw >= 5 ? 1.1 : 1.0;
-      const bodyStrokeW = isEntryBar
-        ? 1.6
-        : isSetupPivotBar
-          ? 1.15
-          : isHollowBody
-            ? Math.min(1.25, Math.max(0.95, bw * 0.22))
-            : 0;
-      // Split upper & lower wicks so they stay razor-sharp and never bisect hollow candle interiors
+      const finalStroke = isEntryBar ? entryHiColor : isSetupPivotBar ? "#f59e0b" : bodyStroke;
+      const finalStrokeW = isEntryBar ? 1.6 : isSetupPivotBar ? 1.15 : bodyStrokeW;
+      // Split upper & lower wicks so they stay razor-sharp and never bisect hollow/translucent candle interiors
       if (bodyTop - hiY > 0.3) {
         candleElements.push(
           <line key={`wu${i}`} x1={wickX} y1={hiY} x2={wickX} y2={bodyTop}
-            stroke={wickStroke} strokeWidth={wickW} opacity={isEntryBar ? 1 : 0.92} />
+            stroke={wickStroke} strokeWidth={wickW} opacity={isEntryBar ? 1 : (useBurst && !burstType ? 0.78 : 0.94)} />
         );
       }
       if (loY - bodyBot > 0.3) {
         candleElements.push(
           <line key={`wl${i}`} x1={wickX} y1={bodyBot} x2={wickX} y2={loY}
-            stroke={wickStroke} strokeWidth={wickW} opacity={isEntryBar ? 1 : 0.92} />
+            stroke={wickStroke} strokeWidth={wickW} opacity={isEntryBar ? 1 : (useBurst && !burstType ? 0.78 : 0.94)} />
         );
       }
       candleElements.push(
         <rect key={`b${i}`} x={x} y={bodyTop} width={bw} height={bodyH}
-          fill={isHollowBody ? CH_ARIA.bg : candleColor}
+          fill={bodyFill}
+          fillOpacity={bodyOpacity}
           rx={0.4}
-          stroke={isEntryBar ? entryHiColor : isSetupPivotBar ? "#f59e0b" : isHollowBody ? candleColor : "none"}
-          strokeWidth={bodyStrokeW}
+          stroke={finalStroke}
+          strokeWidth={finalStrokeW}
           filter={isEntryBar ? "url(#tpGlow)" : undefined} />
       );
       const vol = b.volume || 0;
@@ -2201,6 +2239,7 @@ export function DailyChartSVG({
       W, totalH, sepY, barCount: bars.length, totalBars: total, chartRight,
       rsLinePts, rsDots, rsCross, rsLabelY, rsEnd, rsBandTop, rsBandBot, divTint, rsPosD, rsNegD, rsZeroY,
       barsVis: bars, bwPx: bw, gapPx: gap, rightOffsetBars,
+      burstVis: !isIntraday && precomputed.momentumBursts ? precomputed.momentumBursts.slice(start, end) : null,
       lastDot: lastPricePill ? { x: lastPricePill.x, y: lastPricePill.y, color: lastPricePill.color } : null,
       lastPricePill, volTicks,
       candleElements, volElements, erMarkers, yAxisElements, xAxisElements,
@@ -2715,12 +2754,15 @@ export function DailyChartSVG({
             : "";
           const vcsPt = !isIntraday && volSubTab === "vcs" ? chartData.vcsSlice?.[hoverI] : null;
           const vcsTxt = vcsPt != null ? `  VCS ${vcsPt.score.toFixed(1)}` : "";
+          const burstType = !isIntraday && candleStyle === "burst" ? (chartData.burstVis?.[hoverI] || null) : null;
+          const burstTxt = burstType && MOMENTUM_BURST_LABELS[burstType] ? `  [${MOMENTUM_BURST_LABELS[burstType]}]` : "";
+          const burstCol = burstType?.startsWith("bull") ? "#34a853" : "#ef4444";
           const tradeHits = !isIntraday ? (chartData.tradeFillsByVisIdx?.[hoverI] || null) : null;
           const tradeHitLead = tradeHits ? (tradeHits.find((h) => h.focused) || tradeHits[0]) : null;
           const tradeTxt = tradeHits?.length
             ? `  |  ${tradeHits.map((h) => h.text).join(" · ")}`
             : "";
-          const txt = `${tsLabel}   O ${fmtP(b.open)}  H ${fmtP(b.high)}  L ${fmtP(b.low)}  C ${fmtP(b.close)}${chg != null ? `  ${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%` : ""}  V ${fmtV(b.volume)}${rvTxt}${vcsTxt}${tradeTxt}`;
+          const txt = `${tsLabel}   O ${fmtP(b.open)}  H ${fmtP(b.high)}  L ${fmtP(b.low)}  C ${fmtP(b.close)}${chg != null ? `  ${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%` : ""}  V ${fmtV(b.volume)}${burstTxt}${rvTxt}${vcsTxt}${tradeTxt}`;
           const tw = Math.min(chartData.chartRight - 8, txt.length * 5.1 + 12);
           const left = cx <= chartData.chartRight / 2;
           const bx = left ? Math.min(cx + 10, chartData.chartRight - tw - 4) : Math.max(4, cx - 10 - tw);
@@ -2728,10 +2770,10 @@ export function DailyChartSVG({
             <g pointerEvents="none">
               <line x1={cx} y1={chartData.padT} x2={cx} y2={chartData.dmiBottomPane ? chartData.dmiBottomPane.bottom : chartData.volTop + chartData.volH} stroke={CH_ARIA.textDim} strokeWidth={0.7} strokeDasharray="3,3" opacity={0.55} />
               <line x1={chartData.padL} y1={cy} x2={chartData.chartRight} y2={cy} stroke={CH_ARIA.textDim} strokeWidth={0.6} strokeDasharray="3,3" opacity={0.4} />
-              <circle cx={cx} cy={cy} r={2.6} fill={up ? "#2bb886" : "#f87171"} stroke={CH_ARIA.bg} strokeWidth={0.8} />
-              <rect x={bx} y={chartData.padT + 2} width={tw} height={15} rx={3} fill={CH_ARIA.bg} opacity={0.94} stroke={tradeHitLead ? tradeHitLead.color : CH_ARIA.borderLight} strokeWidth={tradeHitLead ? 0.9 : 0.6} />
+              <circle cx={cx} cy={cy} r={2.6} fill={up ? "#26a69a" : "#f23645"} stroke={CH_ARIA.bg} strokeWidth={0.8} />
+              <rect x={bx} y={chartData.padT + 2} width={tw} height={15} rx={3} fill={CH_ARIA.bg} opacity={0.94} stroke={tradeHitLead ? tradeHitLead.color : burstType ? burstCol : CH_ARIA.borderLight} strokeWidth={tradeHitLead || burstType ? 0.9 : 0.6} />
               <text x={bx + 6} y={chartData.padT + 12.5} fontSize={8} fill={CH_ARIA.text} fontFamily="ui-monospace,monospace">
-                {tsLabel}   O {fmtP(b.open)}  H {fmtP(b.high)}  L {fmtP(b.low)}  C <tspan fill={up ? "#2bb886" : "#f87171"} fontWeight="700">{fmtP(b.close)}</tspan>{chg != null ? <tspan fill={up ? "#2bb886" : "#f87171"}>{`  ${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%`}</tspan> : null}  V {fmtV(b.volume)}{rvPt && rvPt.rvolBar != null ? <tspan fill={rvPt.rvolBar >= 2 ? "#22c55e" : "#fb923c"} fontWeight="700">{rvTxt}</tspan> : null}{vcsPt != null ? <tspan fill={vcsPt.color || VCS_COLORS.base} fontWeight="700">{vcsTxt}</tspan> : null}{tradeTxt ? <tspan fill={tradeHitLead?.color || "#38bdf8"} fontWeight="700">{tradeTxt}</tspan> : null}
+                {tsLabel}   O {fmtP(b.open)}  H {fmtP(b.high)}  L {fmtP(b.low)}  C <tspan fill={up ? "#26a69a" : "#f23645"} fontWeight="700">{fmtP(b.close)}</tspan>{chg != null ? <tspan fill={up ? "#26a69a" : "#f23645"}>{`  ${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%`}</tspan> : null}  V {fmtV(b.volume)}{burstTxt ? <tspan fill={burstCol} fontWeight="800">{burstTxt}</tspan> : null}{rvPt && rvPt.rvolBar != null ? <tspan fill={rvPt.rvolBar >= 2 ? "#22c55e" : "#fb923c"} fontWeight="700">{rvTxt}</tspan> : null}{vcsPt != null ? <tspan fill={vcsPt.color || VCS_COLORS.base} fontWeight="700">{vcsTxt}</tspan> : null}{tradeTxt ? <tspan fill={tradeHitLead?.color || "#38bdf8"} fontWeight="700">{tradeTxt}</tspan> : null}
               </text>
             </g>
           );
@@ -2807,19 +2849,21 @@ export function DailyChartSVG({
           fontSize={7.5}
           fontFamily="ui-monospace,monospace"
           fontWeight={800}
-          fill={candleStyle !== "solid" ? "#26a69a" : CH_ARIA.textMuted}
+          fill={candleStyle === "burst" ? "#34a853" : candleStyle === "hollow" ? "#26a69a" : CH_ARIA.textMuted}
           style={{ cursor: "pointer", userSelect: "none" }}
           onMouseDown={(e) => e.stopPropagation()}
           onClick={() => setCandleStyle((prev) => {
-            const next = prev === "solid" ? "hollow" : "solid";
-            try { localStorage.setItem("tp-chart-candle-style", next); } catch {}
+            const next = prev === "burst" ? "hollow" : prev === "hollow" ? "solid" : "burst";
+            try { localStorage.setItem("tp-chart-candle-style-v2", next); } catch {}
             return next;
           })}
         >
-          <title>{candleStyle !== "solid"
-            ? "TradingView Hollow Candles active (color = net change vs prior close, hollow = close ≥ open, solid = close < open) — click for Solid"
-            : "Solid Candles active (color = close vs open) — click for TradingView Hollow Candles"}</title>
-          {candleStyle !== "solid" ? "HC" : "SOL"}
+          <title>{candleStyle === "burst"
+            ? "Momentum Burst Bars active (4% BO bright green, $0.90 BO emerald, 4% BD deep red, $0.90 BD crimson · Linked EMA10/20 momentum filter · Calm neutral bars) — click for Hollow Candles"
+            : candleStyle === "hollow"
+              ? "TradingView Hollow Candles active (color = net change vs prior close, hollow = close ≥ open) — click for Solid"
+              : "Solid Candles active — click for Momentum Burst Bars"}</title>
+          {candleStyle === "burst" ? "MB" : candleStyle === "hollow" ? "HC" : "SOL"}
         </text>
         {volSubTab === "rvol" && isIntraday && chartData.rvolPane && (() => {
           const { padL, chartRight } = chartData;
