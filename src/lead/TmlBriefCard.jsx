@@ -441,14 +441,24 @@ export default function TmlBriefCard({
                 const erTag = r.erTag || formatEarningsTag(r.ticker, r.layerKey, earningsGuardrails);
                 const isOwnEr = Boolean(erTag && !erTag.includes("Peer ER"));
                 const isRocRollover = r.roc2 != null && r.roc2 <= -15;
-                const rsColor = r.rs >= 95 ? A.green : TML_ACCENT;
+                const zvrVal = typeof r.zvr === "number" && Number.isFinite(r.zvr) ? r.zvr : null;
+                const zvrColor =
+                  zvrVal == null
+                    ? A.textMuted
+                    : zvrVal >= 2.0
+                      ? TML_ACCENT
+                      : zvrVal >= 1.3
+                        ? A.green
+                        : zvrVal >= 1.0
+                          ? (A.cyan || "#38bdf8")
+                          : A.textMuted;
 
                 return (
                   <div
                     key={r.ticker}
                     data-nav={r.ticker}
                     onClick={() => onTicker?.(r.ticker)}
-                    title={`${r.ticker}${r.company ? ` — ${r.company}` : ""} · $${r.mcapB ?? "—"}B MCap · $${r.advM ?? "—"}M ADV · Off 52wH: ${fmtSignedPct(r.off52, 1)}`}
+                    title={`${r.ticker}${r.company ? ` — ${r.company}` : ""} · RS ${r.rs ?? "—"} · $${r.mcapB ?? "—"}B MCap · $${r.advM ?? "—"}M ADV · Off 52wH: ${fmtSignedPct(r.off52, 1)}`}
                     style={{
                       display: "flex",
                       flexDirection: "column",
@@ -547,18 +557,20 @@ export default function TmlBriefCard({
                           {r.cr != null ? `${r.cr}%` : "—"}
                         </span>
                         <span
-                          title={`Relative Strength Rank: ${r.rs}`}
+                          title={zvrVal != null ? `Pace-adjusted ZVR: ${zvrVal.toFixed(2)}× vs 10d intraday profile · RS ${r.rs ?? "—"}` : `ZVR unavailable · RS ${r.rs ?? "—"}`}
                           style={{
                             padding: "0.5px 4.5px",
                             borderRadius: 4,
                             fontSize: 9.5,
-                            fontWeight: 800,
-                            color: rsColor,
-                            background: `${rsColor}1c`,
-                            border: `1px solid ${rsColor}55`,
+                            fontWeight: zvrVal != null && zvrVal >= 1.3 ? 800 : 600,
+                            color: zvrColor,
+                            background: zvrVal != null && zvrVal >= 1.3 ? `${zvrColor}1c` : "transparent",
+                            border: `1px solid ${zvrVal != null && zvrVal >= 1.3 ? `${zvrColor}55` : A.border}`,
+                            minWidth: 46,
+                            textAlign: "center",
                           }}
                         >
-                          RS {r.rs}
+                          {zvrVal != null ? `ZVR ${zvrVal.toFixed(1)}×` : "ZVR —"}
                         </span>
                       </div>
                     </div>

@@ -103,14 +103,13 @@ export function TopSetupsView({
   wlSet = null,
   onToggleWatch,
 }) {
-  const [scope, setScope] = useState("dna"); // "dna" | "all"
+  const [scope, setScope] = useState("dna"); // "dna" | "all" | "watchlist"
   const [themeFilter, setThemeFilter] = useState("");
   const [movingOnly, setMovingOnly] = useState(false);
   const [sortBy, setSortBy] = useState("confluence"); // "confluence" | "live"
   const [volOkOnly, setVolOkOnly] = useState(false);
   const [leadingEmaOnly, setLeadingEmaOnly] = useState(false);
   const [tightOnly, setTightOnly] = useState(false);
-  const [watchlistOnly, setWatchlistOnly] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const [pinnedOrder, setPinnedOrder] = useState(null);
 
@@ -125,16 +124,17 @@ export function TopSetupsView({
     dnaMovingToday: 0,
   };
 
-  const baseRows = scope === "dna" ? dnaRows : allRows;
+  const watchedRows = useMemo(
+    () => (wlSet?.size ? allRows.filter((r) => wlSet.has(r.t)) : []),
+    [allRows, wlSet],
+  );
+  const watchedCount = watchedRows.length;
+
+  const baseRows = scope === "dna" ? dnaRows : scope === "watchlist" ? watchedRows : allRows;
 
   const movingCount = useMemo(
     () => baseRows.reduce((acc, r) => acc + (r.isLiveMover ? 1 : 0), 0),
     [baseRows],
-  );
-
-  const watchedCount = useMemo(
-    () => (wlSet?.size ? allRows.reduce((acc, r) => acc + (wlSet.has(r.t) ? 1 : 0), 0) : 0),
-    [allRows, wlSet],
   );
 
   // Theme dropdown options derived from current scope (fallback to data.themes)
@@ -164,12 +164,10 @@ export function TopSetupsView({
 
   useEffect(() => {
     setPinnedOrder(null);
-  }, [scope, sortBy, activeTheme, movingOnly, volOkOnly, leadingEmaOnly, tightOnly, watchlistOnly]);
+  }, [scope, sortBy, activeTheme, movingOnly, volOkOnly, leadingEmaOnly, tightOnly]);
 
   const liveFilteredRows = useMemo(() => {
-    const sourceRows = watchlistOnly ? allRows : baseRows;
-    const rows = sourceRows.filter((r) => {
-      if (watchlistOnly && !wlSet?.has?.(r.t)) return false;
+    const rows = baseRows.filter((r) => {
       if (activeTheme && r.theme !== activeTheme) return false;
       if (movingOnly && !r.isLiveMover) return false;
       if (volOkOnly && !r.volConfirmed) return false;
@@ -188,7 +186,7 @@ export function TopSetupsView({
       );
     }
     return rows;
-  }, [allRows, baseRows, wlSet, watchlistOnly, activeTheme, movingOnly, volOkOnly, leadingEmaOnly, tightOnly, sortBy]);
+  }, [baseRows, activeTheme, movingOnly, volOkOnly, leadingEmaOnly, tightOnly, sortBy]);
 
   const { rows: filteredRows, orderChanged } = useMemo(
     () => applyPinnedRowOrder(liveFilteredRows, pinnedOrder, (r) => r.t),
@@ -231,7 +229,7 @@ export function TopSetupsView({
     ...extra,
   });
 
-  const hasActiveFilters = Boolean(activeTheme || movingOnly || volOkOnly || leadingEmaOnly || tightOnly || watchlistOnly);
+  const hasActiveFilters = Boolean(activeTheme || movingOnly || volOkOnly || leadingEmaOnly || tightOnly);
 
   return (
     <div>
@@ -307,6 +305,27 @@ export function TopSetupsView({
               }}
             >
               All Multi-Scan ({counts.total})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={scope === "watchlist"}
+              onClick={() => setScope("watchlist")}
+              title="Show only tickers starred in your Watchlist (premarket stalking list)"
+              style={{
+                background: scope === "watchlist" ? "rgba(251,191,36,0.18)" : "transparent",
+                border: `1px solid ${scope === "watchlist" ? "rgba(251,191,36,0.65)" : "transparent"}`,
+                color: scope === "watchlist" ? "#fbbf24" : textDim,
+                borderRadius: 5,
+                padding: "3px 9px",
+                fontSize: 11,
+                fontFamily: MONO,
+                fontWeight: scope === "watchlist" ? 800 : 600,
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+              }}
+            >
+              ★ Watchlist ({watchedCount})
             </button>
           </div>
 
@@ -431,14 +450,6 @@ export function TopSetupsView({
           )}
 
           {/* Compact Toggle Pills */}
-          <TogglePill
-            active={watchlistOnly}
-            onClick={() => setWatchlistOnly((v) => !v)}
-            label={`★ Watchlist${watchedCount > 0 ? ` (${watchedCount})` : ""}`}
-            title="Show only tickers starred in your Watchlist (premarket stalking list)"
-            accent="#fbbf24"
-            A={A}
-          />
           <TogglePill
             active={volOkOnly}
             onClick={() => setVolOkOnly((v) => !v)}

@@ -352,6 +352,7 @@ export default function ZangerBriefSection({
   const [onlyVsSpy, setOnlyVsSpy] = useState(() => Boolean(loadGotoPreset().onlyVsSpy)); // Red-tape / intraday outperformance vs SPY
   const [onlyPp, setOnlyPp] = useState(() => loadGotoPreset().onlyPp); // >= 2 pocket pivots in last 30 sessions
   const [onlyConfluence, setOnlyConfluence] = useState(() => Boolean(loadGotoPreset().onlyConfluence)); // dual-engine Theme Tail-Wind x Breakout/Setup confluence
+  const [onlyWatchlist, setOnlyWatchlist] = useState(false); // top-level filter to user's Watchlist stalking list
   const [minDollarVol, setMinDollarVol] = useState(() => loadGotoPreset().minDollarVol); // 0 | 20e6 | 50e6 | 100e6
   const [bars30Map, setBars30Map] = useState({});
   const [bars30Loading, setBars30Loading] = useState(false);
@@ -518,6 +519,7 @@ export default function ZangerBriefSection({
     setOnlyVsSpy(Boolean(preset.onlyVsSpy));
     setOnlyPp(Boolean(preset.onlyPp));
     setOnlyConfluence(Boolean(preset.onlyConfluence));
+    setOnlyWatchlist(false);
     setMinDollarVol(preset.minDollarVol ?? 0);
     setNoHealth(preset.noHealth);
     setThemeFilter(preset.themeFilter);
@@ -758,7 +760,7 @@ export default function ZangerBriefSection({
     } catch { /* ignore */ }
   }, [blendCols]);
   const [pinnedOrder, setPinnedOrder] = useState(null);
-  const sortFilterSig = `${moverSort.k}|${moverSort.d}|${(moverSort.chain || []).map((c) => `${c.k}:${c.d}`).join(",")}|${blendCols.join(",")}|${catTab}|${baseFilter}|${boFilter || ""}|${instOnly ? 1 : 0}|${noHealth ? 1 : 0}|${themeFilter || ""}|${layerFilter || ""}|${onlyNear52w ? 1 : 0}|${onlyFresh ? 1 : 0}|${onlyEmaStack ? 1 : 0}|${onlyEarly ? 1 : 0}|${onlyPullback ? 1 : 0}|${only2dt ? 1 : 0}|${only8w ? 1 : 0}|${onlyLockIn ? 1 : 0}|${onlyOrh ? 1 : 0}|${only30m ? 1 : 0}|${onlyConfluence ? 1 : 0}|${minZvr}|${minRs}|${minAdr ?? ""}|${minDollarVol}`;
+  const sortFilterSig = `${moverSort.k}|${moverSort.d}|${(moverSort.chain || []).map((c) => `${c.k}:${c.d}`).join(",")}|${blendCols.join(",")}|${catTab}|${baseFilter}|${boFilter || ""}|${instOnly ? 1 : 0}|${noHealth ? 1 : 0}|${themeFilter || ""}|${layerFilter || ""}|${onlyNear52w ? 1 : 0}|${onlyFresh ? 1 : 0}|${onlyEmaStack ? 1 : 0}|${onlyEarly ? 1 : 0}|${onlyPullback ? 1 : 0}|${only2dt ? 1 : 0}|${only8w ? 1 : 0}|${onlyLockIn ? 1 : 0}|${onlyOrh ? 1 : 0}|${only30m ? 1 : 0}|${onlyConfluence ? 1 : 0}|${onlyWatchlist ? 1 : 0}|${minZvr}|${minRs}|${minAdr ?? ""}|${minDollarVol}`;
   useEffect(() => {
     setPinnedOrder(null);
   }, [sortFilterSig]);
@@ -1328,6 +1330,7 @@ export default function ZangerBriefSection({
       out.push(tk);
     };
     if (chartTicker) push(chartTicker);
+    for (const tk of wlSet) push(tk);
     // 1. Prioritize top 72 by preliminary Blend (ZVR + CR + RS + Score) so 100% of rows #1-#60
     //    on the default Blend view hydrate real daily OHLC bars immediately.
     const prelimRanked = rankLiquidLeaders(
@@ -1370,7 +1373,7 @@ export default function ZangerBriefSection({
     const byZvr = pool.slice().sort((a, b) => (b.zvr ?? 0) - (a.zvr ?? 0) || (b.rs ?? 0) - (a.rs ?? 0));
     for (const r of byZvr.slice(0, 36)) push(r.ticker);
     return out.join(",");
-  }, [liveComputed, snap, baseFilter, catTab, instOnly, tmlInstSet, stockMap, noHealth, tickerLayer, themeFilter, layerFilter, chartTicker]);
+  }, [liveComputed, snap, baseFilter, catTab, instOnly, tmlInstSet, stockMap, noHealth, tickerLayer, themeFilter, layerFilter, chartTicker, wlSet]);
 
   // Listen to shared ohlcStore so any 1d bars fetched by ChartPanelInline (or another tab)
   // immediately sync into bars1dMap without waiting or re-fetching.
@@ -2081,7 +2084,9 @@ export default function ZangerBriefSection({
   const activeLayerMeta = layerFilter ? liveLayerHeat.byKey.get(layerFilter) || null : null;
   const activeLayerTickerSet = layerFilter ? new Set(members?.[layerFilter] || []) : null;
 
-  const filteredRows = layerFilter
+  const filteredRows = onlyWatchlist
+    ? allPool.filter((r) => wlSet.has(r.ticker))
+    : layerFilter
     ? allPool.filter((r) => {
         const inMembers = activeLayerTickerSet?.size ? activeLayerTickerSet.has(r.ticker) : false;
         const matchName = activeLayerMeta && r.layer === activeLayerMeta.name && (!activeLayerMeta.theme || r.theme === activeLayerMeta.theme);
@@ -2947,18 +2952,43 @@ export default function ZangerBriefSection({
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                background: isAllPresetActive ? "rgba(56,189,248,0.18)" : "transparent",
-                border: `1px solid ${isAllPresetActive ? "#38bdf8" : A.border}`,
-                color: isAllPresetActive ? "#38bdf8" : A.textDim,
+                background: !onlyWatchlist && isAllPresetActive ? "rgba(56,189,248,0.18)" : "transparent",
+                border: `1px solid ${!onlyWatchlist && isAllPresetActive ? "#38bdf8" : A.border}`,
+                color: !onlyWatchlist && isAllPresetActive ? "#38bdf8" : A.textDim,
                 borderRadius: 6,
                 padding: "3px 7px",
                 fontSize: 10.5,
-                fontWeight: isAllPresetActive ? 800 : 600,
+                fontWeight: !onlyWatchlist && isAllPresetActive ? 800 : 600,
                 cursor: "pointer",
                 whiteSpace: "nowrap",
               }}
             >
               All
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setLayerFilter(null);
+                if (catTab === "ext") setCatTab("all");
+                setOnlyWatchlist((v) => !v);
+              }}
+              title="Show only tickers in your Watchlist stalking list (live ZVR, CR, Chg%, Thrust & real-candle Score)"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 4,
+                background: onlyWatchlist ? "rgba(251,191,36,0.20)" : "transparent",
+                border: `1px solid ${onlyWatchlist ? "#fbbf24" : A.border}`,
+                color: onlyWatchlist ? "#fbbf24" : A.textDim,
+                borderRadius: 6,
+                padding: "3px 7px",
+                fontSize: 10.5,
+                fontWeight: onlyWatchlist ? 800 : 600,
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+              }}
+            >
+              ★ Watchlist{wlSet.size > 0 ? ` (${wlSet.size})` : ""}
             </button>
             {moreControlsOpen && customPresets.slice(0, 2).map((cp) => {
               const active = activeCustomPresetId === cp.id;
