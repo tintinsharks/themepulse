@@ -12,7 +12,7 @@
   "px": 45.81,
   "layer": "Threat Operations",
   "peak": 57.54,
-  "last_seen": "2026-12-26",
+  "last_seen": "2026-12-28",
   "ondeck": false
  },
  "CDNA": {
@@ -170,7 +170,7 @@
   "px": 43.21,
   "layer": "Cloud + Network Sec",
   "peak": 48.29,
-  "last_seen": "2026-12-26",
+  "last_seen": "2026-12-28",
   "ondeck": true
  },
  "ZS": {
@@ -179,14 +179,16 @@
   "layer": "Cloud + Network Sec",
   "peak": 302.75,
   "last_seen": "2026-12-21",
-  "ondeck": false
+  "ondeck": false,
+  "exited": "2026-12-28",
+  "exit_px": 289.42
  },
  "NET": {
   "entered": "2026-12-21",
   "px": 397.68,
   "layer": "Cloud + Network Sec",
   "peak": 397.68,
-  "last_seen": "2026-12-26",
+  "last_seen": "2026-12-28",
   "ondeck": true
  },
  "RPD": {
@@ -194,7 +196,7 @@
   "px": 17.19,
   "layer": "Threat Operations",
   "peak": 21.83,
-  "last_seen": "2026-12-26",
+  "last_seen": "2026-12-28",
   "ondeck": true
  },
  "LAES": {
@@ -203,7 +205,9 @@
   "layer": "Platform + Endpoint",
   "peak": 4.0,
   "last_seen": "2026-12-21",
-  "ondeck": false
+  "ondeck": false,
+  "exited": "2026-12-28",
+  "exit_px": 2.36
  },
  "QLYS": {
   "entered": "2026-12-10",
@@ -220,7 +224,7 @@
   "px": 466.61,
   "layer": "Platform + Endpoint",
   "peak": 500.95,
-  "last_seen": "2026-12-26",
+  "last_seen": "2026-12-28",
   "ondeck": true
  },
  "S": {
@@ -228,7 +232,7 @@
   "px": 32.22,
   "layer": "Platform + Endpoint",
   "peak": 34.57,
-  "last_seen": "2026-12-26",
+  "last_seen": "2026-12-28",
   "ondeck": true
  },
  "DHT": {
@@ -246,7 +250,7 @@
   "px": 50.43,
   "layer": "Tankers",
   "peak": 51.63,
-  "last_seen": "2026-12-26",
+  "last_seen": "2026-12-28",
   "ondeck": false
  },
  "INSW": {
@@ -254,7 +258,7 @@
   "px": 103.05,
   "layer": "Tankers",
   "peak": 109.31,
-  "last_seen": "2026-12-26",
+  "last_seen": "2026-12-28",
   "ondeck": true
  },
  "REGN": {
@@ -372,7 +376,7 @@
   "px": 10.6,
   "layer": "Compute Hardware",
   "peak": 10.6,
-  "last_seen": "2026-12-26",
+  "last_seen": "2026-12-28",
   "ondeck": true
  },
  "NTAP": {
@@ -380,7 +384,7 @@
   "px": 206.18,
   "layer": "Compute Hardware",
   "peak": 206.18,
-  "last_seen": "2026-12-26",
+  "last_seen": "2026-12-28",
   "ondeck": false
  }
 }

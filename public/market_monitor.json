@@ -1,21 +1,21 @@
 {
   "date": "2026-12-24",
-  "generated": "2026-12-26 08:49",
-  "total_stocks": 2657,
+  "generated": "2026-12-28 01:04",
+  "total_stocks": 2721,
   "current": {
     "date": "2026-12-24",
-    "up_4pct": 37,
-    "down_4pct": 8,
-    "up_25q": 200,
-    "down_25q": 394,
-    "up_25m": 147,
-    "down_25m": 41,
-    "up_50m": 34,
+    "up_4pct": 32,
+    "down_4pct": 7,
+    "up_25q": 213,
+    "down_25q": 397,
+    "up_25m": 150,
+    "down_25m": 38,
+    "up_50m": 33,
     "down_50m": 6,
-    "up_13_34d": 341,
-    "down_13_34d": 514,
-    "t2108": 45.9,
-    "total_stocks": 2657,
+    "up_13_34d": 347,
+    "down_13_34d": 525,
+    "t2108": 46.3,
+    "total_stocks": 2721,
     "ratio_5d": 0,
     "ratio_10d": 0
   },
@@ -253,23 +253,29 @@
   "history": [
     {
       "date": "2026-12-24",
-      "up_4pct": 37,
-      "down_4pct": 8,
-      "up_25q": 200,
-      "down_25q": 394,
-      "up_25m": 147,
-      "down_25m": 41,
-      "up_50m": 34,
+      "up_4pct": 32,
+      "down_4pct": 7,
+      "up_25q": 213,
+      "down_25q": 397,
+      "up_25m": 150,
+      "down_25m": 38,
+      "up_50m": 33,
       "down_50m": 6,
-      "up_13_34d": 341,
-      "down_13_34d": 514,
-      "t2108": 45.9,
-      "total_stocks": 2657,
-      "ratio_5d": 4.62,
-      "ratio_10d": 4.62
+      "up_13_34d": 347,
+      "down_13_34d": 525,
+      "t2108": 46.3,
+      "total_stocks": 2721,
+      "ratio_5d": 4.57,
+      "ratio_10d": 4.57
     }
   ],
   "theme_breadth": [
+    {
+      "theme": "FINTECH",
+      "up_4pct": 5,
+      "down_4pct": 1,
+      "net": 4
+    },
     {
       "theme": "ENERGY",
       "up_4pct": 3,
@@ -277,10 +283,16 @@
       "net": 3
     },
     {
-      "theme": "FINTECH",
-      "up_4pct": 4,
-      "down_4pct": 1,
-      "net": 3
+      "theme": "EV",
+      "up_4pct": 2,
+      "down_4pct": 0,
+      "net": 2
+    },
+    {
+      "theme": "SOFTWARE",
+      "up_4pct": 2,
+      "down_4pct": 0,
+      "net": 2
     },
     {
       "theme": "AI INFRASTRUCTURE",
@@ -296,12 +308,6 @@
     },
     {
       "theme": "DEFENSE",
-      "up_4pct": 1,
-      "down_4pct": 0,
-      "net": 1
-    },
-    {
-      "theme": "EV",
       "up_4pct": 1,
       "down_4pct": 0,
       "net": 1
@@ -328,12 +334,6 @@
       "theme": "ROBOTICS",
       "up_4pct": 1,
       "down_4pct": 0,
-      "net": 1
-    },
-    {
-      "theme": "SOFTWARE",
-      "up_4pct": 2,
-      "down_4pct": 1,
       "net": 1
     }
   ],
