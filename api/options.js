@@ -5,10 +5,10 @@
 // Automatic fallback: Yahoo Finance v7 options API (query1/query2 crumb).
 //
 // Routes:
-//   GET /api/options?ticker=QQQ[&date=UNIX][&swing=1]
-//       → Single-ticker full option chain (plus optional 25–65 DTE swing expiry)
-//   GET /api/options?mode=scan&tickers=NVDA,PLTR,...
-//       → Batched multi-ticker scan (near-term flow + 25–65 DTE swing call chain)
+//   GET /api/options?ticker=QQQ[&date=UNIX][&swing=1][&shortPut=1&putDteMin=25&putDteMax=30]
+//       → Single-ticker full option chain (plus optional 25–65 DTE swing expiry / short-put expiry)
+//   GET /api/options?mode=scan&tickers=NVDA,PLTR,...[&shortPut=1&putDteMin=25&putDteMax=30]
+//       → Batched multi-ticker scan (near-term flow + swing call / short-put chains)
 
 import { requireAuth } from "./auth.js";
 import { applyCors } from "./_lib/cors.js";
@@ -85,6 +85,28 @@ function pickSwingExpiration(expirations, excludeUnix = null) {
   return best;
 }
 
+// Pick best short-put expiration inside [minDte, maxDte] (default 25–30 DTE).
+// Prefers monthly OPEX when multiple expirations fall inside the window,
+// otherwise picks the expiration closest to the window midpoint.
+function pickShortPutExpiration(expirations, { minDte = 25, maxDte = 30 } = {}) {
+  if (!Array.isArray(expirations) || !expirations.length) return null;
+  const mid = (minDte + maxDte) / 2;
+  const inBand = expirations.filter((e) => e.dte >= minDte && e.dte <= maxDte);
+  const monthlyInBand = inBand.filter((e) => isMonthlyOpex(e.date));
+  const widened = expirations.filter(
+    (e) => e.dte >= Math.max(14, minDte - 8) && e.dte <= maxDte + 15
+  );
+  const pool = monthlyInBand.length
+    ? monthlyInBand
+    : inBand.length
+      ? inBand
+      : widened.length
+        ? widened
+        : expirations.filter((e) => e.dte >= 10 && e.dte <= 90);
+  if (!pool.length) return null;
+  return [...pool].sort((a, b) => Math.abs(a.dte - mid) - Math.abs(b.dte - mid))[0];
+}
+
 function compactChainForScan(chain, spot) {
   if (!chain || !spot) return chain;
   const keep = (arr) =>
@@ -96,6 +118,21 @@ function compactChainForScan(chain, spot) {
     ...chain,
     calls: keep(chain.calls),
     puts: keep(chain.puts),
+  };
+}
+
+// Short-put compact slice: drops calls and retains OTM puts up to 42% below spot
+// so high-IV growth leaders never lose their 0.20Δ strike.
+function compactShortPutChain(chain, spot) {
+  if (!chain || !spot) return chain;
+  const puts = (chain.puts || []).filter((c) => {
+    const ratio = c.strike / spot;
+    return ratio >= 0.58 && ratio <= 1.05;
+  });
+  return {
+    ...chain,
+    calls: [],
+    puts,
   };
 }
 
@@ -199,7 +236,10 @@ async function fetchCboeFull(ticker, ttlMs = CHAIN_TTL_MS) {
   return full;
 }
 
-function sliceCboeBundle(full, { dateUnix = null, wantSwing = true, compact = false } = {}) {
+function sliceCboeBundle(
+  full,
+  { dateUnix = null, wantSwing = true, wantShortPut = false, putDteMin = 25, putDteMax = 30, compact = false } = {}
+) {
   const targetExp = (dateUnix && full.byExp.has(dateUnix) ? full.byExp.get(dateUnix) : null)
     || full.byExp.get(full.expirations[0].unix);
   if (!targetExp) return null;
@@ -208,6 +248,12 @@ function sliceCboeBundle(full, { dateUnix = null, wantSwing = true, compact = fa
   if (wantSwing && !(targetExp.dte >= 24 && targetExp.dte <= 70)) {
     const sw = pickSwingExpiration(full.expirations, targetExp.unix);
     if (sw) swingExp = full.byExp.get(sw.unix) || null;
+  }
+
+  let shortPutExp = null;
+  if (wantShortPut) {
+    const sp = pickShortPutExpiration(full.expirations, { minDte: putDteMin, maxDte: putDteMax });
+    if (sp) shortPutExp = full.byExp.get(sp.unix) || null;
   }
 
   return {
@@ -221,6 +267,9 @@ function sliceCboeBundle(full, { dateUnix = null, wantSwing = true, compact = fa
     expirations: full.expirations,
     selected: compact ? compactChainForScan(targetExp, full.spot) : targetExp,
     swingChain: swingExp ? (compact ? compactChainForScan(swingExp, full.spot) : swingExp) : null,
+    shortPutChain: shortPutExp
+      ? (compact ? compactShortPutChain(shortPutExp, full.spot) : shortPutExp)
+      : null,
     asOf: full.asOf,
   };
 }
@@ -287,8 +336,11 @@ function normalizeYahooResult(raw, nowMs = Date.now()) {
   };
 }
 
-async function fetchYahooBundle(ticker, { dateUnix = null, wantSwing = true, compact = false } = {}) {
-  const key = `${ticker}|${dateUnix || "near"}|${wantSwing ? 1 : 0}|${compact ? 1 : 0}`;
+async function fetchYahooBundle(
+  ticker,
+  { dateUnix = null, wantSwing = true, wantShortPut = false, putDteMin = 25, putDteMax = 30, compact = false } = {}
+) {
+  const key = `${ticker}|${dateUnix || "near"}|${wantSwing ? 1 : 0}|${wantShortPut ? `${putDteMin}-${putDteMax}` : 0}|${compact ? 1 : 0}`;
   const cached = cacheGet(_yahooCache, key);
   if (cached) return cached;
 
@@ -308,6 +360,24 @@ async function fetchYahooBundle(ticker, { dateUnix = null, wantSwing = true, com
     }
   }
 
+  let shortPutChain = null;
+  if (wantShortPut) {
+    const spTarget = pickShortPutExpiration(base.expirations, { minDte: putDteMin, maxDte: putDteMax });
+    if (spTarget) {
+      if (spTarget.unix === base.chain?.unix) {
+        shortPutChain = base.chain;
+      } else if (spTarget.unix === swingChain?.unix) {
+        shortPutChain = swingChain;
+      } else {
+        try {
+          const spRaw = await fetchYahooOptionsRaw(ticker, spTarget.unix);
+          const spNorm = normalizeYahooResult(spRaw);
+          if (spNorm?.chain) shortPutChain = spNorm.chain;
+        } catch { /* ignore */ }
+      }
+    }
+  }
+
   const payload = {
     source: "yahoo",
     ticker: base.ticker,
@@ -318,6 +388,9 @@ async function fetchYahooBundle(ticker, { dateUnix = null, wantSwing = true, com
     expirations: base.expirations,
     selected: compact ? compactChainForScan(base.chain, base.spot) : base.chain,
     swingChain: swingChain ? (compact ? compactChainForScan(swingChain, base.spot) : swingChain) : null,
+    shortPutChain: shortPutChain
+      ? (compact ? compactShortPutChain(shortPutChain, base.spot) : shortPutChain)
+      : null,
     asOf: new Date().toISOString(),
   };
   cacheSet(_yahooCache, key, payload, compact ? SCAN_TTL_MS : CHAIN_TTL_MS);
@@ -355,9 +428,27 @@ export default async function handler(req, res) {
   if (req.method === "OPTIONS") return res.status(200).end();
   if (!requireAuth(req, res)) return;
 
-  const { mode, ticker: tickerRaw, date: dateRaw, tickers: tickersRaw, swing } = req.query || {};
+  const {
+    mode,
+    ticker: tickerRaw,
+    date: dateRaw,
+    tickers: tickersRaw,
+    swing,
+    shortPut,
+    putDteMin: putDteMinRaw,
+    putDteMax: putDteMaxRaw,
+  } = req.query || {};
 
-  // ── Route 1: Multi-ticker batch scan (Swing Call Finder + Unusual Flow) ──
+  const wantShortPut = shortPut === "1" || shortPut === "true";
+  const parsedMin = Number(putDteMinRaw);
+  const parsedMax = Number(putDteMaxRaw);
+  const putDteMin = Number.isFinite(parsedMin) && parsedMin >= 7 && parsedMin <= 90 ? Math.round(parsedMin) : 25;
+  const putDteMax =
+    Number.isFinite(parsedMax) && parsedMax >= putDteMin && parsedMax <= 120
+      ? Math.round(parsedMax)
+      : Math.max(putDteMin + 5, 30);
+
+  // ── Route 1: Multi-ticker batch scan (Swing Call / Short Put / Unusual Flow) ──
   if (mode === "scan") {
     const list = String(tickersRaw || "")
       .split(",")
@@ -369,7 +460,13 @@ export default async function handler(req, res) {
     }
     try {
       const results = await runPool(unique, 6, (t) =>
-        fetchTickerBundle(t, { wantSwing: swing !== "0", compact: true })
+        fetchTickerBundle(t, {
+          wantSwing: swing !== "0",
+          wantShortPut,
+          putDteMin,
+          putDteMax,
+          compact: true,
+        })
       );
       res.setHeader("Cache-Control", "private, max-age=30");
       return res.status(200).json({
@@ -391,7 +488,14 @@ export default async function handler(req, res) {
   const wantSwing = swing !== "0";
 
   try {
-    const bundle = await fetchTickerBundle(ticker, { dateUnix, wantSwing, compact: false });
+    const bundle = await fetchTickerBundle(ticker, {
+      dateUnix,
+      wantSwing,
+      wantShortPut,
+      putDteMin,
+      putDteMax,
+      compact: false,
+    });
     if (!bundle) {
       return res.status(404).json({ error: `No options chain available for ${ticker}` });
     }

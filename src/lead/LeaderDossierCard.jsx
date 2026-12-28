@@ -595,7 +595,17 @@ export function EmaStackPill({ emaStack, A = {}, showRank = false }) {
  * Left column: Quant Factor Score breakdown, EMA Stack + 3D trend, Primary & Secondary Themes.
  * Right column: Recent Catalysts / Headlines with source tags and honest disclaimer.
  */
-export function LeaderDossierCard({ dossier, A = {}, onLayer, defaultExpanded = true, headerLeft = null }) {
+export function LeaderDossierCard({
+  dossier,
+  A = {},
+  onLayer,
+  defaultExpanded = true,
+  headerLeft = null,
+  shortPut = null,
+  shortPutLoading = false,
+  putWindow = "25-30",
+  onPutWindowChange = null,
+}) {
   const [expanded, setExpanded] = useState(Boolean(defaultExpanded));
 
   if (!dossier) return null;
@@ -883,6 +893,190 @@ export function LeaderDossierCard({ dossier, A = {}, onLayer, defaultExpanded = 
                 </span>
               )}
             </div>
+
+            {/* Compact 0.20Δ Short Put Readout (25–30d | 30–45d) */}
+            {(shortPut || shortPutLoading || onPutWindowChange) && (() => {
+              const sp = shortPut;
+              const erColor = sp?.erBeforeExpiry ? "#f87171" : sp?.erDays != null ? "#4ade80" : textMuted;
+              const yieldColor = sp?.annYieldPct >= 15 ? "#4ade80" : sp?.annYieldPct >= 10 ? "#38bdf8" : textDim;
+              const supColor = sp?.below50d === true ? "#4ade80" : sp?.below20d === true ? "#38bdf8" : textMuted;
+              const expShort = sp?.expDate
+                ? fmtHeadlineDate(sp.expDate)
+                : "";
+              const neighborTip = sp?.neighbors
+                ? [
+                    sp.neighbors.lower
+                      ? `Lower: $${sp.neighbors.lower.strike}P (${sp.neighbors.lower.delta.toFixed(2)}Δ, Mid $${sp.neighbors.lower.mid.toFixed(2)}, ${sp.neighbors.lower.annYieldPct.toFixed(1)}% ann)`
+                      : null,
+                    sp.neighbors.higher
+                      ? `Higher: $${sp.neighbors.higher.strike}P (${sp.neighbors.higher.delta.toFixed(2)}Δ, Mid $${sp.neighbors.higher.mid.toFixed(2)}, ${sp.neighbors.higher.annYieldPct.toFixed(1)}% ann)`
+                      : null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")
+                : "";
+              return (
+                <div
+                  title={
+                    sp
+                      ? `0.20Δ Cash-Secured Put (${sp.source.toUpperCase()}) · Bid $${sp.bid.toFixed(2)} / Ask $${sp.ask.toFixed(2)} · Spread ${sp.spreadPct != null ? `${sp.spreadPct.toFixed(1)}%` : "—"} · OI ${sp.oi.toLocaleString()} · Collateral $${Math.round(sp.collateral).toLocaleString()} (max ${sp.maxContracts}× under $100K cap)${neighborTip ? `\n${neighborTip}` : ""}`
+                      : "0.20Δ OTM Short Put finder (25–30 or 30–45 DTE)"
+                  }
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 4,
+                    padding: "5px 7px",
+                    borderRadius: 6,
+                    background: bgHover,
+                    border: `1px solid ${sp?.erBeforeExpiry ? "#f8717155" : border}`,
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      flexWrap: "wrap",
+                      gap: 5,
+                    }}
+                  >
+                    <div style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                      <span
+                        style={{
+                          fontSize: 10,
+                          fontFamily: MONO,
+                          color: "#fbbf24",
+                          fontWeight: 800,
+                          textTransform: "uppercase",
+                        }}
+                      >
+                        💰 0.20Δ Put
+                      </span>
+                      {onPutWindowChange && (
+                        <span
+                          style={{
+                            display: "inline-flex",
+                            borderRadius: 4,
+                            overflow: "hidden",
+                            border: `1px solid ${border}`,
+                          }}
+                        >
+                          {["25-30", "30-45"].map((w) => {
+                            const active = putWindow === w;
+                            return (
+                              <button
+                                key={w}
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  onPutWindowChange(w);
+                                }}
+                                style={{
+                                  background: active ? "rgba(251,191,36,0.18)" : "transparent",
+                                  color: active ? "#fbbf24" : textMuted,
+                                  border: "none",
+                                  padding: "1px 5px",
+                                  fontSize: 9,
+                                  fontFamily: MONO,
+                                  fontWeight: active ? 800 : 600,
+                                  cursor: "pointer",
+                                  lineHeight: "13px",
+                                }}
+                              >
+                                {w}d
+                              </button>
+                            );
+                          })}
+                        </span>
+                      )}
+                    </div>
+
+                    {sp ? (
+                      <span
+                        style={{
+                          fontSize: 9.5,
+                          fontFamily: MONO,
+                          fontWeight: 700,
+                          color: erColor,
+                          background: `${erColor}18`,
+                          border: `1px solid ${erColor}50`,
+                          borderRadius: 4,
+                          padding: "0.5px 5px",
+                        }}
+                      >
+                        {sp.erBeforeExpiry
+                          ? `⚠ ER in ${sp.erDays}d (before exp)`
+                          : sp.erDays != null
+                            ? `✓ ER Safe (+${sp.erBufferDays}d)`
+                            : "ER —"}
+                      </span>
+                    ) : null}
+                  </div>
+
+                  {shortPutLoading && !sp ? (
+                    <span style={{ fontSize: 10, fontFamily: MONO, color: textMuted }}>
+                      Loading {putWindow}d put chain…
+                    </span>
+                  ) : !sp ? (
+                    <span style={{ fontSize: 10, fontFamily: MONO, color: textMuted }}>
+                      No liquid {putWindow}d put chain available.
+                    </span>
+                  ) : (
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        flexWrap: "wrap",
+                        gap: "3px 8px",
+                        fontSize: 10,
+                        fontFamily: MONO,
+                        lineHeight: 1.35,
+                      }}
+                    >
+                      <span style={{ color: text, fontWeight: 800 }}>
+                        {expShort} ({sp.dte}d){!sp.inTargetDte ? "*" : ""} · ${sp.strike}P
+                      </span>
+                      <span style={{ color: textDim }}>
+                        {sp.delta.toFixed(2)}Δ
+                      </span>
+                      <span style={{ color: "#fbbf24", fontWeight: 700 }}>
+                        ${sp.mid.toFixed(2)} (${Math.round(sp.creditPerContract)})
+                      </span>
+                      <span style={{ color: yieldColor, fontWeight: 800 }}>
+                        {sp.rocPct.toFixed(2)}% ROC · {sp.annYieldPct.toFixed(1)}% ann
+                      </span>
+                      <span style={{ color: textDim }}>
+                        BE {fmtPx(sp.breakeven)} (-{sp.cushionPct.toFixed(1)}%)
+                      </span>
+                      {sp.supportLabel !== "—" && (
+                        <span
+                          style={{
+                            fontSize: 9,
+                            fontWeight: 700,
+                            color: supColor,
+                            background: `${supColor}16`,
+                            border: `1px solid ${supColor}48`,
+                            borderRadius: 3,
+                            padding: "0.5px 4px",
+                          }}
+                        >
+                          {sp.supportLabel}
+                        </span>
+                      )}
+                      {!sp.liquid && (
+                        <span
+                          title={`Wide spread (${sp.spreadPct ?? "—"}%) or thin OI (${sp.oi})`}
+                          style={{ fontSize: 9, color: "#fbbf24", fontWeight: 700 }}
+                        >
+                          ⚠ Thin
+                        </span>
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
 
             {/* Primary & Secondary Themes */}
             <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>

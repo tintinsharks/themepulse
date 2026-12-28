@@ -48,6 +48,7 @@ import {
   rankLiquidLeaders,
 } from "../lead/liquidLeaderMath.js";
 import LeaderDossierCard from "../lead/LeaderDossierCard.jsx";
+import { pickShortPutCandidate } from "../lead/shortPutMath.js";
 
 const MONO = "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace";
 
@@ -251,6 +252,12 @@ export function calcRiskSize(stopPrice, entryPrice, accountSize, riskPct, maxAll
 
 const _tickerEarningsCache = createLruCache(150);
 const EARNINGS_CACHE_TTL_MS = 5 * 60 * 1000;
+const _shortPutChainCache = createLruCache(120);
+const SHORT_PUT_CACHE_TTL_MS = 2 * 60 * 1000;
+const SHORT_PUT_WINDOWS = {
+  "25-30": { min: 25, max: 30 },
+  "30-45": { min: 30, max: 45 },
+};
 const TICKER_DEBOUNCE_MS = 120;
 
 export function ChartPanelInline({
@@ -760,6 +767,63 @@ export function ChartPanelInline({
     }
     return { erDaysRaw: stockInfo.earnings_days ?? null, erTimingRaw: stockInfo.er_timing || "" };
   }, [liveEarningsDate, stockInfo.earnings_days, stockInfo.er_timing]);
+
+  // Live 0.20Δ Short Put lookup (25–30d default, toggleable to 30–45d)
+  const [putWindow, setPutWindow] = useState("25-30");
+  const [shortPutBundle, setShortPutBundle] = useState(null);
+  const [shortPutLoading, setShortPutLoading] = useState(false);
+
+  useEffect(() => {
+    if (!ticker || detailTab !== "dossier") return;
+    const win = SHORT_PUT_WINDOWS[putWindow] || SHORT_PUT_WINDOWS["25-30"];
+    const cacheKey = `${ticker}:${win.min}-${win.max}`;
+    const cached = _shortPutChainCache.get(cacheKey);
+    if (cached && Date.now() - cached.ts < SHORT_PUT_CACHE_TTL_MS) {
+      setShortPutBundle(cached.data);
+      setShortPutLoading(false);
+      return;
+    }
+    const ac = new AbortController();
+    setShortPutBundle(null);
+    setShortPutLoading(true);
+    const timer = setTimeout(() => {
+      authFetch(
+        `/api/options?ticker=${encodeURIComponent(ticker)}&swing=0&shortPut=1&putDteMin=${win.min}&putDteMax=${win.max}`,
+        { signal: ac.signal }
+      )
+        .then((r) => (r.ok ? r.json() : null))
+        .then((json) => {
+          if (ac.signal.aborted) return;
+          _shortPutChainCache.set(cacheKey, { data: json, ts: Date.now() });
+          setShortPutBundle(json);
+          setShortPutLoading(false);
+        })
+        .catch(() => {
+          if (!ac.signal.aborted) {
+            setShortPutBundle(null);
+            setShortPutLoading(false);
+          }
+        });
+    }, 220);
+    return () => {
+      clearTimeout(timer);
+      ac.abort();
+    };
+  }, [ticker, putWindow, detailTab]);
+
+  const shortPutCandidate = useMemo(() => {
+    if (!shortPutBundle || shortPutBundle.ticker !== ticker) return null;
+    const win = SHORT_PUT_WINDOWS[putWindow] || SHORT_PUT_WINDOWS["25-30"];
+    return pickShortPutCandidate(shortPutBundle, {
+      targetDelta: 0.20,
+      minDte: win.min,
+      maxDte: win.max,
+      stock: stockInfo,
+      ema20: leaderDossier?.emaStack?.ema20 ?? null,
+      sma50: leaderDossier?.emaStack?.ema50 ?? null,
+      earningsDays: erDaysRaw,
+    });
+  }, [shortPutBundle, ticker, putWindow, stockInfo, leaderDossier?.emaStack?.ema20, leaderDossier?.emaStack?.ema50, erDaysRaw]);
   const erCountdown = erDaysRaw != null
     ? (erDaysRaw === 0 ? "TODAY" : erDaysRaw > 0 ? `${erDaysRaw}d` : `${-erDaysRaw}d ago`)
     : "";
@@ -2366,6 +2430,10 @@ export function ChartPanelInline({
                         dossier={leaderDossier}
                         A={ARIA}
                         defaultExpanded={true}
+                        shortPut={shortPutCandidate}
+                        shortPutLoading={shortPutLoading}
+                        putWindow={putWindow}
+                        onPutWindowChange={setPutWindow}
                         headerLeft={(() => {
                           const oneilIx = getCachedOneilIndex(stockMap);
                           const opTop = extractOneilProfile(stockInfo, oneilIx, liveQuote);

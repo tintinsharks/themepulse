@@ -2,7 +2,8 @@
 // Calm, IronmanSec-inspired high-signal table fusing Leaders, Entry Setups,
 // and Momentum scanners with AGENTS.md $10B+ Institutional DNA gating.
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { authFetch } from "../utils.js";
 import {
   CopyTickersBtn,
   FlagButton,
@@ -13,6 +14,22 @@ import {
 } from "./core.jsx";
 import { EmaStackPill, FactorScoreBar } from "./LeaderDossierCard.jsx";
 import { applyPinnedRowOrder } from "./liquidLeaderMath.js";
+import { buildShortPutBoard } from "./shortPutMath.js";
+
+const SHORT_PUT_WINDOWS = {
+  "25-30": { min: 25, max: 30, label: "25–30 DTE" },
+  "30-45": { min: 30, max: 45, label: "30–45 DTE" },
+};
+const SHORT_PUT_CACHE_TTL_MS = 2 * 60 * 1000;
+
+function fmtExpShort(iso) {
+  if (!iso || iso.length < 10) return "—";
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const parts = iso.slice(0, 10).split("-");
+  const m = months[Number(parts[1]) - 1];
+  const d = Number(parts[2]);
+  return m && Number.isFinite(d) ? `${m} ${d}` : iso;
+}
 
 const TRIGGER_TONES = {
   green: "#4ade80",
@@ -100,10 +117,11 @@ export function TopSetupsView({
   chartTicker = null,
   onRowClick,
   onLayer,
+  stockMap = null,
   wlSet = null,
   onToggleWatch,
 }) {
-  const [scope, setScope] = useState("dna"); // "dna" | "all" | "watchlist"
+  const [scope, setScope] = useState("dna"); // "dna" | "all" | "watchlist" | "short_puts"
   const [themeFilter, setThemeFilter] = useState("");
   const [movingOnly, setMovingOnly] = useState(false);
   const [sortBy, setSortBy] = useState("confluence"); // "confluence" | "live"
@@ -113,8 +131,95 @@ export function TopSetupsView({
   const [showAll, setShowAll] = useState(false);
   const [pinnedOrder, setPinnedOrder] = useState(null);
 
+  // ── 0.20Δ Short Put Screener state ──
+  const [putPool, setPutPool] = useState("watchlist"); // "watchlist" | "dna15"
+  const [putWindow, setPutWindow] = useState("25-30"); // "25-30" | "30-45"
+  const [putErSafeOnly, setPutErSafeOnly] = useState(false);
+  const [putBelow50Only, setPutBelow50Only] = useState(false);
+  const [putNonce, setPutNonce] = useState(0);
+  const [putBundles, setPutBundles] = useState([]);
+  const [putLoading, setPutLoading] = useState(false);
+  const [putError, setPutError] = useState(null);
+  const putCacheRef = useRef(new Map());
+
   const allRows = useMemo(() => (Array.isArray(data?.allRows) ? data.allRows : []), [data]);
   const dnaRows = useMemo(() => (Array.isArray(data?.dnaRows) ? data.dnaRows : []), [data]);
+  const rowByTicker = useMemo(() => {
+    const m = new Map();
+    for (const r of allRows) m.set(r.t, r);
+    return m;
+  }, [allRows]);
+
+  const wlAllTickers = useMemo(() => (wlSet?.size ? [...wlSet].slice(0, 24) : []), [wlSet]);
+  const dnaPoolTickers = useMemo(
+    () => (dnaRows.length ? dnaRows : allRows).slice(0, 15).map((r) => r.t),
+    [dnaRows, allRows],
+  );
+  const effectivePutPool = putPool === "watchlist" && wlAllTickers.length === 0 ? "dna15" : putPool;
+  const putTargetTickers = effectivePutPool === "watchlist" ? wlAllTickers : dnaPoolTickers;
+  const putTickersKey = putTargetTickers.join(",");
+
+  useEffect(() => {
+    if (scope !== "short_puts") return;
+    if (!putTargetTickers.length) {
+      setPutBundles([]);
+      setPutLoading(false);
+      setPutError(null);
+      return;
+    }
+    const win = SHORT_PUT_WINDOWS[putWindow] || SHORT_PUT_WINDOWS["25-30"];
+    const cacheKey = `${putTickersKey}|${win.min}-${win.max}`;
+    const cached = putNonce === 0 ? putCacheRef.current.get(cacheKey) : null;
+    if (cached && Date.now() - cached.ts < SHORT_PUT_CACHE_TTL_MS) {
+      setPutBundles(cached.items);
+      setPutLoading(false);
+      setPutError(null);
+      return;
+    }
+    const ac = new AbortController();
+    setPutLoading(true);
+    setPutError(null);
+    authFetch(
+      `/api/options?mode=scan&tickers=${encodeURIComponent(putTickersKey)}&swing=0&shortPut=1&putDteMin=${win.min}&putDteMax=${win.max}`,
+      { signal: ac.signal }
+    )
+      .then((r) => {
+        if (!r.ok) throw new Error(`Options scan HTTP ${r.status}`);
+        return r.json();
+      })
+      .then((json) => {
+        if (ac.signal.aborted) return;
+        const items = Array.isArray(json?.items) ? json.items : [];
+        putCacheRef.current.set(cacheKey, { items, ts: Date.now() });
+        setPutBundles(items);
+        setPutLoading(false);
+      })
+      .catch((e) => {
+        if (ac.signal.aborted) return;
+        setPutError(e?.message || "Failed to load 0.20Δ put chains");
+        setPutLoading(false);
+      });
+    return () => ac.abort();
+  }, [scope, putTickersKey, putWindow, putNonce, putTargetTickers.length]);
+
+  const shortPutBoard = useMemo(() => {
+    const win = SHORT_PUT_WINDOWS[putWindow] || SHORT_PUT_WINDOWS["25-30"];
+    return buildShortPutBoard(putBundles, {
+      stockMap: stockMap || {},
+      rowByTicker,
+      targetDelta: 0.20,
+      minDte: win.min,
+      maxDte: win.max,
+    });
+  }, [putBundles, stockMap, rowByTicker, putWindow]);
+
+  const filteredShortPutRows = useMemo(() => {
+    return shortPutBoard.rows.filter((r) => {
+      if (putErSafeOnly && r.erBeforeExpiry) return false;
+      if (putBelow50Only && r.below50d !== true) return false;
+      return true;
+    });
+  }, [shortPutBoard.rows, putErSafeOnly, putBelow50Only]);
   const counts = data?.counts || {
     total: allRows.length,
     dna: dnaRows.length,
@@ -198,7 +303,13 @@ export function TopSetupsView({
     [filteredRows, showAll],
   );
 
-  const visibleTickers = useMemo(() => visibleRows.map((r) => r.t), [visibleRows]);
+  const visibleTickers = useMemo(
+    () =>
+      scope === "short_puts"
+        ? filteredShortPutRows.map((r) => r.ticker)
+        : visibleRows.map((r) => r.t),
+    [scope, filteredShortPutRows, visibleRows],
+  );
 
   const border = A.border || "rgba(148,163,184,0.2)";
   const bgCard = A.bgCard || "#0f172a";
@@ -327,166 +438,346 @@ export function TopSetupsView({
             >
               ★ Watchlist ({watchedCount})
             </button>
-          </div>
-
-          {/* Theme Dropdown */}
-          <select
-            aria-label="Filter by theme"
-            value={activeTheme}
-            onChange={(e) => setThemeFilter(e.target.value)}
-            style={{
-              background: bgCard,
-              color: activeTheme ? text : textDim,
-              border: `1px solid ${activeTheme ? cyan : border}`,
-              borderRadius: 6,
-              padding: "3.5px 8px",
-              fontSize: 11,
-              fontFamily: MONO,
-              cursor: "pointer",
-              maxWidth: 190,
-            }}
-          >
-            <option value="">All Themes</option>
-            {themeOptions.map((thName) => (
-              <option key={thName} value={thName}>
-                {thName}
-              </option>
-            ))}
-          </select>
-
-          {/* Live Movers Toggle + Compact Sort Switch */}
-          <TogglePill
-            active={movingOnly}
-            onClick={() => {
-              setMovingOnly((prev) => {
-                const next = !prev;
-                setSortBy(next ? "live" : "confluence");
-                return next;
-              });
-            }}
-            label={`🔥 Moving Today (${movingCount})`}
-            title="Live intraday movers: Zanger / Stockbee 4% / Stockbee $ / Qullamaggie breakouts or ZVR ≥ 1.3× green surges (RS ≥ 80)"
-            accent={orange}
-            A={A}
-          />
-          <div
-            role="group"
-            aria-label="Sort Top Setups"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              background: bgCard,
-              border: `1px solid ${border}`,
-              borderRadius: 6,
-              padding: 1.5,
-              gap: 1.5,
-            }}
-          >
             <button
               type="button"
-              aria-pressed={sortBy === "confluence"}
-              onClick={() => setSortBy("confluence")}
-              title="Sort by multi-scanner Confluence & 4-factor Rank Score"
+              role="tab"
+              aria-selected={scope === "short_puts"}
+              onClick={() => setScope("short_puts")}
+              title="Live 0.20Δ cash-secured short put screener (25–30 DTE or 30–45 DTE) across Watchlist or Top $10B+ DNA Leaders"
               style={{
-                background: sortBy === "confluence" ? `${cyan}1e` : "transparent",
-                border: `1px solid ${sortBy === "confluence" ? `${cyan}55` : "transparent"}`,
-                color: sortBy === "confluence" ? cyan : textDim,
-                borderRadius: 4.5,
-                padding: "2px 7px",
-                fontSize: 10.5,
+                background: scope === "short_puts" ? "rgba(167,139,250,0.20)" : "transparent",
+                border: `1px solid ${scope === "short_puts" ? "rgba(167,139,250,0.65)" : "transparent"}`,
+                color: scope === "short_puts" ? "#c4b5fd" : textDim,
+                borderRadius: 5,
+                padding: "3px 9px",
+                fontSize: 11,
                 fontFamily: MONO,
-                fontWeight: sortBy === "confluence" ? 700 : 600,
+                fontWeight: scope === "short_puts" ? 800 : 600,
                 cursor: "pointer",
                 whiteSpace: "nowrap",
-                lineHeight: "14px",
               }}
             >
-              Confluence
-            </button>
-            <button
-              type="button"
-              aria-pressed={sortBy === "live"}
-              onClick={() => setSortBy("live")}
-              title="Sort by Live Action moverScore (breakouts, ZVR surge, Chg%, factor score & DNA)"
-              style={{
-                background: sortBy === "live" ? `${orange}22` : "transparent",
-                border: `1px solid ${sortBy === "live" ? `${orange}66` : "transparent"}`,
-                color: sortBy === "live" ? orange : textDim,
-                borderRadius: 4.5,
-                padding: "2px 7px",
-                fontSize: 10.5,
-                fontFamily: MONO,
-                fontWeight: sortBy === "live" ? 700 : 600,
-                cursor: "pointer",
-                whiteSpace: "nowrap",
-                lineHeight: "14px",
-              }}
-            >
-              🔥 Live Action
+              💰 0.20Δ Puts
             </button>
           </div>
 
-          {orderChanged && (
-            <button
-              type="button"
-              onClick={() => setPinnedOrder(null)}
-              title="Row order locked while stepping through charts — click to apply latest live sort"
-              style={{
-                background: "rgba(245,158,11,0.16)",
-                border: "1px solid rgba(245,158,11,0.55)",
-                color: "#f59e0b",
-                borderRadius: 6,
-                padding: "2.5px 8px",
-                fontSize: 10.5,
-                fontFamily: MONO,
-                fontWeight: 700,
-                cursor: "pointer",
-                whiteSpace: "nowrap",
-                lineHeight: "15px",
-              }}
-            >
-              ↻ Re-sort
-            </button>
+          {scope === "short_puts" ? (
+            <>
+              {/* Pool Switcher: Watchlist vs Top $10B+ DNA */}
+              <div
+                role="group"
+                aria-label="Short Put Ticker Pool"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  background: bgCard,
+                  border: `1px solid ${border}`,
+                  borderRadius: 6,
+                  padding: 1.5,
+                  gap: 1.5,
+                }}
+              >
+                <button
+                  type="button"
+                  aria-pressed={effectivePutPool === "watchlist"}
+                  disabled={wlAllTickers.length === 0}
+                  onClick={() => setPutPool("watchlist")}
+                  title="Scan all starred Watchlist tickers for 0.20Δ puts"
+                  style={{
+                    background: effectivePutPool === "watchlist" ? "rgba(251,191,36,0.18)" : "transparent",
+                    border: `1px solid ${effectivePutPool === "watchlist" ? "rgba(251,191,36,0.55)" : "transparent"}`,
+                    color: effectivePutPool === "watchlist" ? "#fbbf24" : textDim,
+                    borderRadius: 4.5,
+                    padding: "2px 7px",
+                    fontSize: 10.5,
+                    fontFamily: MONO,
+                    fontWeight: effectivePutPool === "watchlist" ? 700 : 600,
+                    cursor: wlAllTickers.length === 0 ? "not-allowed" : "pointer",
+                    opacity: wlAllTickers.length === 0 ? 0.45 : 1,
+                    whiteSpace: "nowrap",
+                    lineHeight: "14px",
+                  }}
+                >
+                  ★ Watchlist ({wlAllTickers.length})
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={effectivePutPool === "dna15"}
+                  onClick={() => setPutPool("dna15")}
+                  title="Scan Top 15 $10B+ Edge leaders for 0.20Δ puts"
+                  style={{
+                    background: effectivePutPool === "dna15" ? `${green}1e` : "transparent",
+                    border: `1px solid ${effectivePutPool === "dna15" ? `${green}55` : "transparent"}`,
+                    color: effectivePutPool === "dna15" ? green : textDim,
+                    borderRadius: 4.5,
+                    padding: "2px 7px",
+                    fontSize: 10.5,
+                    fontFamily: MONO,
+                    fontWeight: effectivePutPool === "dna15" ? 700 : 600,
+                    cursor: "pointer",
+                    whiteSpace: "nowrap",
+                    lineHeight: "14px",
+                  }}
+                >
+                  🎯 Top $10B+ ({dnaPoolTickers.length})
+                </button>
+              </div>
+
+              {/* DTE Window Switcher: 25–30 DTE | 30–45 DTE */}
+              <div
+                role="group"
+                aria-label="Short Put DTE Window"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  background: bgCard,
+                  border: `1px solid ${border}`,
+                  borderRadius: 6,
+                  padding: 1.5,
+                  gap: 1.5,
+                }}
+              >
+                {Object.entries(SHORT_PUT_WINDOWS).map(([key, meta]) => {
+                  const active = putWindow === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setPutWindow(key)}
+                      style={{
+                        background: active ? `${cyan}1e` : "transparent",
+                        border: `1px solid ${active ? `${cyan}55` : "transparent"}`,
+                        color: active ? cyan : textDim,
+                        borderRadius: 4.5,
+                        padding: "2px 7px",
+                        fontSize: 10.5,
+                        fontFamily: MONO,
+                        fontWeight: active ? 700 : 600,
+                        cursor: "pointer",
+                        whiteSpace: "nowrap",
+                        lineHeight: "14px",
+                      }}
+                    >
+                      {meta.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <TogglePill
+                active={putErSafeOnly}
+                onClick={() => setPutErSafeOnly((v) => !v)}
+                label={putErSafeOnly ? `✓ ER Safe (${shortPutBoard.counts.erSafe})` : `ER Safe (${shortPutBoard.counts.erSafe})`}
+                title="Hide contracts whose expiration crosses an upcoming earnings report"
+                accent={green}
+                A={A}
+              />
+              <TogglePill
+                active={putBelow50Only}
+                onClick={() => setPutBelow50Only((v) => !v)}
+                label={putBelow50Only ? `✓ Below 50d (${shortPutBoard.counts.below50d})` : `Below 50d (${shortPutBoard.counts.below50d})`}
+                title="Only show 0.20Δ strikes seated at or below the 50-day moving average"
+                accent={cyan}
+                A={A}
+              />
+              <button
+                type="button"
+                onClick={() => setPutNonce((n) => n + 1)}
+                disabled={putLoading}
+                title="Refresh live Cboe/Yahoo option chains"
+                style={{
+                  background: "transparent",
+                  border: `1px solid ${border}`,
+                  color: textDim,
+                  borderRadius: 6,
+                  padding: "3px 8px",
+                  fontSize: 10.5,
+                  fontFamily: MONO,
+                  fontWeight: 600,
+                  cursor: putLoading ? "wait" : "pointer",
+                  whiteSpace: "nowrap",
+                  lineHeight: "15px",
+                }}
+              >
+                {putLoading ? "Scanning…" : "↻ Refresh"}
+              </button>
+            </>
+          ) : (
+            <>
+              {/* Theme Dropdown */}
+              <select
+                aria-label="Filter by theme"
+                value={activeTheme}
+                onChange={(e) => setThemeFilter(e.target.value)}
+                style={{
+                  background: bgCard,
+                  color: activeTheme ? text : textDim,
+                  border: `1px solid ${activeTheme ? cyan : border}`,
+                  borderRadius: 6,
+                  padding: "3.5px 8px",
+                  fontSize: 11,
+                  fontFamily: MONO,
+                  cursor: "pointer",
+                  maxWidth: 190,
+                }}
+              >
+                <option value="">All Themes</option>
+                {themeOptions.map((thName) => (
+                  <option key={thName} value={thName}>
+                    {thName}
+                  </option>
+                ))}
+              </select>
+
+              {/* Live Movers Toggle + Compact Sort Switch */}
+              <TogglePill
+                active={movingOnly}
+                onClick={() => {
+                  setMovingOnly((prev) => {
+                    const next = !prev;
+                    setSortBy(next ? "live" : "confluence");
+                    return next;
+                  });
+                }}
+                label={`🔥 Moving Today (${movingCount})`}
+                title="Live intraday movers: Zanger / Stockbee 4% / Stockbee $ / Qullamaggie breakouts or ZVR ≥ 1.3× green surges (RS ≥ 80)"
+                accent={orange}
+                A={A}
+              />
+              <div
+                role="group"
+                aria-label="Sort Top Setups"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  background: bgCard,
+                  border: `1px solid ${border}`,
+                  borderRadius: 6,
+                  padding: 1.5,
+                  gap: 1.5,
+                }}
+              >
+                <button
+                  type="button"
+                  aria-pressed={sortBy === "confluence"}
+                  onClick={() => setSortBy("confluence")}
+                  title="Sort by multi-scanner Confluence & 4-factor Rank Score"
+                  style={{
+                    background: sortBy === "confluence" ? `${cyan}1e` : "transparent",
+                    border: `1px solid ${sortBy === "confluence" ? `${cyan}55` : "transparent"}`,
+                    color: sortBy === "confluence" ? cyan : textDim,
+                    borderRadius: 4.5,
+                    padding: "2px 7px",
+                    fontSize: 10.5,
+                    fontFamily: MONO,
+                    fontWeight: sortBy === "confluence" ? 700 : 600,
+                    cursor: "pointer",
+                    whiteSpace: "nowrap",
+                    lineHeight: "14px",
+                  }}
+                >
+                  Confluence
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={sortBy === "live"}
+                  onClick={() => setSortBy("live")}
+                  title="Sort by Live Action moverScore (breakouts, ZVR surge, Chg%, factor score & DNA)"
+                  style={{
+                    background: sortBy === "live" ? `${orange}22` : "transparent",
+                    border: `1px solid ${sortBy === "live" ? `${orange}66` : "transparent"}`,
+                    color: sortBy === "live" ? orange : textDim,
+                    borderRadius: 4.5,
+                    padding: "2px 7px",
+                    fontSize: 10.5,
+                    fontFamily: MONO,
+                    fontWeight: sortBy === "live" ? 700 : 600,
+                    cursor: "pointer",
+                    whiteSpace: "nowrap",
+                    lineHeight: "14px",
+                  }}
+                >
+                  🔥 Live Action
+                </button>
+              </div>
+
+              {orderChanged && (
+                <button
+                  type="button"
+                  onClick={() => setPinnedOrder(null)}
+                  title="Row order locked while stepping through charts — click to apply latest live sort"
+                  style={{
+                    background: "rgba(245,158,11,0.16)",
+                    border: "1px solid rgba(245,158,11,0.55)",
+                    color: "#f59e0b",
+                    borderRadius: 6,
+                    padding: "2.5px 8px",
+                    fontSize: 10.5,
+                    fontFamily: MONO,
+                    fontWeight: 700,
+                    cursor: "pointer",
+                    whiteSpace: "nowrap",
+                    lineHeight: "15px",
+                  }}
+                >
+                  ↻ Re-sort
+                </button>
+              )}
+
+              {/* Compact Toggle Pills */}
+              <TogglePill
+                active={volOkOnly}
+                onClick={() => setVolOkOnly((v) => !v)}
+                label={volOkOnly ? "✓ Vol OK" : "Vol OK"}
+                title="Volume confirmed only: ZVR ≥ 1.3× and Closing Range ≥ 75%"
+                accent={green}
+                A={A}
+              />
+              <TogglePill
+                active={tightOnly}
+                onClick={() => setTightOnly((v) => !v)}
+                label={tightOnly ? "✓ Tight ≤5%" : "Tight ≤5%"}
+                title="Actionable buy-zone only: LoD stop ≤ -5.0% hard cap AND not extended (≤ 2.0× ADR above 20d EMA)"
+                accent={cyan}
+                A={A}
+              />
+              <TogglePill
+                active={leadingEmaOnly}
+                onClick={() => setLeadingEmaOnly((v) => !v)}
+                label={leadingEmaOnly ? "✓ Leading EMA" : "Leading EMA"}
+                title="Show only Leading EMA stacks (EMA 10 > 20 > 50)"
+                accent="#a78bfa"
+                A={A}
+              />
+              <TogglePill
+                active={showAll}
+                onClick={() => setShowAll((v) => !v)}
+                label={showAll ? `All (${filteredRows.length})` : `Top 15 / ${filteredRows.length}`}
+                title={showAll ? "Showing all matching rows — click for Top 15" : "Showing Top 15 — click to expand all"}
+                accent={cyan}
+                A={A}
+              />
+            </>
           )}
-
-          {/* Compact Toggle Pills */}
-          <TogglePill
-            active={volOkOnly}
-            onClick={() => setVolOkOnly((v) => !v)}
-            label={volOkOnly ? "✓ Vol OK" : "Vol OK"}
-            title="Volume confirmed only: ZVR ≥ 1.3× and Closing Range ≥ 75%"
-            accent={green}
-            A={A}
-          />
-          <TogglePill
-            active={tightOnly}
-            onClick={() => setTightOnly((v) => !v)}
-            label={tightOnly ? "✓ Tight ≤5%" : "Tight ≤5%"}
-            title="Actionable buy-zone only: LoD stop ≤ -5.0% hard cap AND not extended (≤ 2.0× ADR above 20d EMA)"
-            accent={cyan}
-            A={A}
-          />
-          <TogglePill
-            active={leadingEmaOnly}
-            onClick={() => setLeadingEmaOnly((v) => !v)}
-            label={leadingEmaOnly ? "✓ Leading EMA" : "Leading EMA"}
-            title="Show only Leading EMA stacks (EMA 10 > 20 > 50)"
-            accent="#a78bfa"
-            A={A}
-          />
-          <TogglePill
-            active={showAll}
-            onClick={() => setShowAll((v) => !v)}
-            label={showAll ? `All (${filteredRows.length})` : `Top 15 / ${filteredRows.length}`}
-            title={showAll ? "Showing all matching rows — click for Top 15" : "Showing Top 15 — click to expand all"}
-            accent={cyan}
-            A={A}
-          />
         </div>
 
         {/* Right: Subtle Hydration Status + Copy Tickers */}
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          {loading && (
+          {scope === "short_puts" ? (
+            <span
+              style={{
+                fontSize: 10,
+                fontFamily: MONO,
+                color: textMuted,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {putLoading
+                ? `Fetching ${putTargetTickers.length} chains…`
+                : `${filteredShortPutRows.length}/${shortPutBoard.counts.total} puts`}
+            </span>
+          ) : loading ? (
             <span
               title="Streaming daily OHLC bars for exact Kaufman Efficiency and 24-state EMA stack"
               style={{
@@ -498,7 +789,7 @@ export function TopSetupsView({
             >
               {totalCount > 0 ? `OHLC ${hydratedCount}/${totalCount}` : "Hydrating OHLC…"}
             </span>
-          )}
+          ) : null}
           <CopyTickersBtn
             tickers={visibleTickers}
             A={A}
@@ -508,8 +799,232 @@ export function TopSetupsView({
         </div>
       </div>
 
-      {/* Clean 9-Column Table */}
-      {visibleRows.length === 0 ? (
+      {/* Scope Body: 0.20Δ Short Put Screener OR Clean 10-Column Equity Table */}
+      {scope === "short_puts" ? (
+        putLoading && filteredShortPutRows.length === 0 ? (
+          <div
+            style={{
+              padding: "28px 16px",
+              textAlign: "center",
+              color: textMuted,
+              fontSize: 12,
+              fontFamily: MONO,
+              borderRadius: 8,
+              border: `1px dashed ${border}`,
+            }}
+          >
+            Scanning live Cboe/Yahoo {SHORT_PUT_WINDOWS[putWindow]?.label} chains for {putTargetTickers.length} names…
+          </div>
+        ) : putError ? (
+          <div
+            style={{
+              padding: "24px 16px",
+              textAlign: "center",
+              color: red,
+              fontSize: 12,
+              borderRadius: 8,
+              border: `1px dashed ${red}55`,
+            }}
+          >
+            {putError}
+          </div>
+        ) : filteredShortPutRows.length === 0 ? (
+          <div
+            style={{
+              padding: "28px 16px",
+              textAlign: "center",
+              color: textMuted,
+              fontSize: 12,
+              borderRadius: 8,
+              border: `1px dashed ${border}`,
+            }}
+          >
+            {shortPutBoard.counts.total > 0
+              ? "No 0.20Δ puts match the active ER Safe / Below 50d filters."
+              : "No liquid option chains returned for the selected pool."}
+          </div>
+        ) : (
+          <div style={{ overflowX: "auto" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse" }}>
+              <thead>
+                <tr>
+                  <th style={headStyle("right", { width: 32 })}>#</th>
+                  <th style={headStyle("left", { minWidth: 132 })}>Ticker</th>
+                  <th style={headStyle("left", { minWidth: 94 })} title="Expiration date & DTE (* = nearest available outside exact band)">
+                    Exp · DTE
+                  </th>
+                  <th style={headStyle("right", { minWidth: 102 })} title="0.20Δ OTM Put Strike & exchange/BS Delta (hover row for adjacent strikes)">
+                    Strike (Δ)
+                  </th>
+                  <th style={headStyle("right", { minWidth: 112 })} title="Bid / Mid price per share · Credit per contract">
+                    Bid / Mid
+                  </th>
+                  <th style={headStyle("right", { minWidth: 108 })} title="Return on Cash Collateral (Mid / Strike) · Annualized Yield">
+                    ROC% · Ann%
+                  </th>
+                  <th style={headStyle("right", { minWidth: 114 })} title="Breakeven (Strike − Mid) · Downside Cushion % from Spot">
+                    BE · Cushion
+                  </th>
+                  <th style={headStyle("left", { minWidth: 136 })} title="Technical support alignment vs 50d/20d MA · Earnings runway vs expiration">
+                    Support · ER
+                  </th>
+                  <th style={headStyle("right", { minWidth: 112 })} title="Bid-Ask Spread % · Open Interest · Max contracts under $100K cap">
+                    Spr · OI · Size
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredShortPutRows.map((r, idx) => {
+                  const isSelected = chartTicker === r.ticker;
+                  const isWatched = Boolean(wlSet?.has?.(r.ticker));
+                  const yieldCol = r.annYieldPct >= 15 ? green : r.annYieldPct >= 10 ? cyan : textDim;
+                  const supCol = r.below50d === true ? green : r.below20d === true ? cyan : textMuted;
+                  const erCol = r.erBeforeExpiry ? red : r.erDays != null ? green : textMuted;
+                  const sprCol = r.spreadPct == null ? textMuted : r.spreadPct <= 6 ? green : r.spreadPct <= 12 ? "#fbbf24" : red;
+                  const neighborTip = [
+                    `Spot $${r.spot.toFixed(2)} · IV ${r.ivPct != null ? `${r.ivPct.toFixed(0)}%` : "—"} · Collateral $${Math.round(r.collateral).toLocaleString()} (max ${r.maxContracts}× ≤ $100K)`,
+                    r.neighbors?.lower
+                      ? `Lower strike: $${r.neighbors.lower.strike}P (${r.neighbors.lower.delta.toFixed(2)}Δ · Mid $${r.neighbors.lower.mid.toFixed(2)} · ${r.neighbors.lower.annYieldPct.toFixed(1)}% ann)`
+                      : null,
+                    r.neighbors?.higher
+                      ? `Higher strike: $${r.neighbors.higher.strike}P (${r.neighbors.higher.delta.toFixed(2)}Δ · Mid $${r.neighbors.higher.mid.toFixed(2)} · ${r.neighbors.higher.annYieldPct.toFixed(1)}% ann)`
+                      : null,
+                  ]
+                    .filter(Boolean)
+                    .join("\n");
+
+                  return (
+                    <tr
+                      key={r.ticker}
+                      data-nav={r.ticker}
+                      title={neighborTip}
+                      className={isSelected ? "tp-click-row tp-row-active" : "tp-click-row"}
+                      onClick={() => onRowClick?.(r.ticker)}
+                      style={{
+                        cursor: onRowClick ? "pointer" : "default",
+                        background: isSelected ? bgHover : "transparent",
+                        boxShadow: isSelected ? `inset 2px 0 0 ${green}` : "none",
+                        opacity: r.erBeforeExpiry ? 0.72 : 1,
+                      }}
+                    >
+                      <td style={cellStyle("right", { fontFamily: MONO, fontSize: 11, fontWeight: 700, color: textMuted })}>
+                        {idx + 1}
+                      </td>
+                      <td style={cellStyle("left")}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                          <FlagButton t={r.ticker} A={A} />
+                          <span style={{ fontFamily: MONO, fontSize: 12.5, fontWeight: 800, color: text }}>
+                            {r.ticker}
+                          </span>
+                          <WatchStar t={r.ticker} active={isWatched} onToggle={onToggleWatch} A={A} />
+                          <span style={{ fontFamily: MONO, fontSize: 10, color: textMuted }}>
+                            {fmtPx(r.spot)}
+                          </span>
+                        </div>
+                        <div
+                          style={{
+                            fontSize: 10,
+                            color: textMuted,
+                            maxWidth: 148,
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            whiteSpace: "nowrap",
+                            marginTop: 1,
+                          }}
+                        >
+                          {r.theme && r.theme !== "—" ? r.theme : r.company}
+                        </div>
+                      </td>
+                      <td style={cellStyle("left", { fontFamily: MONO, whiteSpace: "nowrap" })}>
+                        <span style={{ color: text, fontWeight: 700 }}>{fmtExpShort(r.expDate)}</span>
+                        <span style={{ color: r.inTargetDte ? textDim : "#fbbf24", marginLeft: 5, fontSize: 10.5 }}>
+                          {r.dte}d{!r.inTargetDte ? "*" : ""}
+                        </span>
+                      </td>
+                      <td style={cellStyle("right", { fontFamily: MONO, whiteSpace: "nowrap" })}>
+                        <span style={{ color: text, fontWeight: 800 }}>${r.strike}P</span>
+                        <span style={{ color: "#c4b5fd", marginLeft: 5, fontSize: 10.5, fontWeight: 700 }}>
+                          {r.delta.toFixed(2)}Δ
+                        </span>
+                      </td>
+                      <td style={cellStyle("right", { fontFamily: MONO, whiteSpace: "nowrap", lineHeight: "13px" })}>
+                        <div style={{ color: "#fbbf24", fontWeight: 700 }}>
+                          ${r.bid.toFixed(2)} / ${r.mid.toFixed(2)}
+                        </div>
+                        <div style={{ fontSize: 9.5, color: textMuted }}>
+                          ${Math.round(r.creditPerContract)}/ct
+                        </div>
+                      </td>
+                      <td style={cellStyle("right", { fontFamily: MONO, whiteSpace: "nowrap", lineHeight: "13px" })}>
+                        <div style={{ color: yieldCol, fontWeight: 800 }}>
+                          {r.annYieldPct.toFixed(1)}% ann
+                        </div>
+                        <div style={{ fontSize: 9.5, color: textDim }}>
+                          {r.rocPct.toFixed(2)}% ROC
+                        </div>
+                      </td>
+                      <td style={cellStyle("right", { fontFamily: MONO, whiteSpace: "nowrap", lineHeight: "13px" })}>
+                        <div style={{ color: text, fontWeight: 600 }}>{fmtPx(r.breakeven)}</div>
+                        <div style={{ fontSize: 9.5, color: green }}>-{r.cushionPct.toFixed(1)}% cush</div>
+                      </td>
+                      <td style={cellStyle("left", { fontFamily: MONO, whiteSpace: "nowrap" })}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 4, flexWrap: "wrap" }}>
+                          {r.supportLabel !== "—" && (
+                            <span
+                              style={{
+                                fontSize: 9.5,
+                                fontWeight: 700,
+                                color: supCol,
+                                background: `${supCol}18`,
+                                border: `1px solid ${supCol}4c`,
+                                borderRadius: 4,
+                                padding: "1px 5px",
+                              }}
+                            >
+                              {r.supportLabel}
+                            </span>
+                          )}
+                          <span
+                            style={{
+                              fontSize: 9.5,
+                              fontWeight: 700,
+                              color: erCol,
+                              background: `${erCol}18`,
+                              border: `1px solid ${erCol}4c`,
+                              borderRadius: 4,
+                              padding: "1px 5px",
+                            }}
+                          >
+                            {r.erBeforeExpiry
+                              ? `⚠ ER ${r.erDays}d`
+                              : r.erDays != null
+                                ? `✓ ER +${r.erBufferDays}d`
+                                : "ER —"}
+                          </span>
+                        </div>
+                      </td>
+                      <td style={cellStyle("right", { fontFamily: MONO, whiteSpace: "nowrap", lineHeight: "13px" })}>
+                        <div style={{ fontSize: 10.5 }}>
+                          <span style={{ color: sprCol, fontWeight: 700 }}>
+                            {r.spreadPct != null ? `${r.spreadPct.toFixed(1)}%` : "—"}
+                          </span>
+                          <span style={{ color: textMuted }}> · </span>
+                          <span style={{ color: r.oi >= 50 ? textDim : "#fbbf24" }}>
+                            {r.oi >= 1000 ? `${(r.oi / 1000).toFixed(1)}k` : r.oi}
+                          </span>
+                        </div>
+                        <div style={{ fontSize: 9.5, color: textMuted }}>
+                          ≤{r.maxContracts}× (${Math.round((r.collateral * r.maxContracts) / 1000)}K)
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )
+      ) : visibleRows.length === 0 ? (
         <div
           style={{
             padding: "28px 16px",

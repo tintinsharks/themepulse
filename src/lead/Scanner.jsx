@@ -4145,6 +4145,7 @@ function ScannerPanel({
           chartTicker={chartTicker}
           onRowClick={onTmlRowClick}
           onLayer={onLayer}
+          stockMap={stockMap}
           wlSet={wlSet}
           onToggleWatch={toggleWatchlist}
         />
