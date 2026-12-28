@@ -1393,3 +1393,66 @@ export function factorScorePercentileColor(score, pct, A = {}) {
   if (score >= 40) return "#fbbf24";
   return A.textMuted || "#94a3b8";
 }
+
+export function evaluateStockFactorScore({
+  s,
+  q = null,
+  layer = null,
+  stockMap = null,
+  tickerLayer = null,
+  bars = null,
+  zvr = null,
+} = {}) {
+  if (!s?.ticker) return null;
+  const L = layer || tickerLayer?.[s.ticker] || null;
+  const livePx = q?.price ?? q?.last ?? s.px_live ?? s.close ?? s.price ?? null;
+  const liveChg = q?.changePct ?? q?.chgPct ?? s.chg_live ?? s.change_pct ?? null;
+  const qHigh = q?.high ?? q?.dayHigh ?? null;
+  const qLow = q?.low ?? q?.dayLow ?? null;
+  const liveCr =
+    qHigh != null && qLow != null && qHigh > qLow && livePx != null
+      ? Math.round(((livePx - qLow) / (qHigh - qLow)) * 100)
+      : (s.closing_range ?? s.cr_pct ?? null);
+  const effZvr =
+    zvr != null && Number.isFinite(zvr) && zvr > 0
+      ? zvr
+      : (q?.zvr > 0 ? q.zvr : (s.rel_volume > 0 ? s.rel_volume : null));
+  const mcapB = s.market_cap_raw ? s.market_cap_raw / 1e9 : null;
+  const advM = s.avg_dollar_vol_raw ? s.avg_dollar_vol_raw / 1e6 : null;
+  const singleRanked = rankLiquidLeaders(
+    [
+      {
+        t: s.ticker,
+        stock: s,
+        px: livePx,
+        chg: liveChg,
+        zvr: effZvr,
+        cr: liveCr,
+        adr: s.adr20 ?? s.adr_pct ?? null,
+        rs: s.rs_rank ?? null,
+        r3m: s.return_3m ?? null,
+        off52: s.off_52w_high ?? s.pct_from_high ?? null,
+        ppCount: s.pp_count_30d ?? null,
+        mcapB,
+        advM,
+        layerObj: L,
+        layerRs: L?.now ?? null,
+        layerSt: L?.st ?? null,
+        roc2: L?.roc2 ?? null,
+      },
+    ],
+    { ohlcByTicker: Array.isArray(bars) && bars.length ? new Map([[s.ticker, bars]]) : null }
+  );
+  const factorScore = singleRanked.rows[0]?.factorScore || null;
+  const score = factorScore?.finalScore ?? null;
+  if (typeof score !== "number" || !Number.isFinite(score)) return null;
+  const { pct, total } = computeFactorScorePercentile(score, stockMap, tickerLayer);
+  const tip = [
+    `ThemePulse Factor Score ${score.toFixed(1)}/100${pct != null ? ` (P${pct} of ${total.toLocaleString()} stocks)` : ""}`,
+    `Tape+RS ${(factorScore.momoRs ?? 0).toFixed(1)}/30 · Eff ${(factorScore.efficiency ?? 0).toFixed(1)}/20 · Inst DNA ${(factorScore.liquidity ?? 0).toFixed(1)}/25 · Theme ${(factorScore.themeBonus ?? 0).toFixed(1)}/25`,
+    factorScore.rocPenaltyApplied ? "⚠ ROC² Rollover (Theme Bonus = 0)" : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  return { factorScore, score, pct, total, tip };
+}

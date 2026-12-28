@@ -20,6 +20,7 @@ import AiDeskNotePanel from "./AiDeskNotePanel.jsx";
 import { evalScanHits } from "./scannerMath.js";
 import { buildIbdCardMeta, fmtSignedPct, reconcileIbdSessionDiff } from "./ibdSheetMath.js";
 import { detectOhlcLeaderSignals, scoreNextLeader } from "./nextLeadersMath.js";
+import { evaluateStockFactorScore, factorScorePercentileColor } from "./liquidLeaderMath.js";
 import IbdMiniChartSVG from "./IbdMiniChartSVG.jsx";
 
 const MAX_SHEET_SIZE = 50;
@@ -245,7 +246,24 @@ export default function IbdSheetView({
       const clusterN = r.theme ? (themeClusterCounts.get(r.theme) || 0) : 0;
       const grpOpts = resolveGroupScoreOpts(r.ticker, { stockMap, rsLayers: rsRot?.layers, layerObj: tickerLayer?.[r.ticker] });
       const ap = scoreAPlusSetup(r, { themeClusterCount: clusterN, ...grpOpts });
-      return { ...r, aPlusScore: ap.score, grade: ap.grade, aPlusTip: ap.tip };
+      const fsEval = evaluateStockFactorScore({
+        s: stockMap?.[r.ticker],
+        q: quotes?.[r.ticker] || null,
+        layer: tickerLayer?.[r.ticker] || null,
+        stockMap,
+        tickerLayer,
+        bars: ohlcStore.getCached(r.ticker, "1d"),
+        zvr: r.zvr ?? null,
+      });
+      return {
+        ...r,
+        aPlusScore: fsEval?.score ?? ap.score,
+        grade: ap.grade,
+        aPlusTip: fsEval?.tip || ap.tip,
+        factorScore: fsEval?.score ?? null,
+        factorPct: fsEval?.pct ?? null,
+        factorTip: fsEval?.tip || "",
+      };
     });
 
     enriched.sort((a, b) =>
@@ -504,7 +522,7 @@ export default function IbdSheetView({
         serif: "'Georgia', 'Times New Roman', serif",
       };
 
-  const gradeColor = (g) => (g === "A+" ? P.green : g === "A" ? P.cyan : g === "B" ? P.amber : P.inkMuted);
+  const scoreTone = (c) => factorScorePercentileColor(c.factorScore, c.factorPct, { green: P.green, cyan: P.cyan, red: P.red, textDim: P.inkDim, textMuted: P.inkMuted });
   const pctColor = (v) => (typeof v !== "number" ? P.inkMuted : v >= 0 ? P.green : P.red);
 
   const toggleSort = (k, textDefault = false) => {
@@ -967,7 +985,7 @@ export default function IbdSheetView({
                         {sortTh("zvr", "ZVR", "right", "Zanger Volume Ratio vs 10d intraday volume profile")}
                         {screenMode === "next"
                           ? sortTh("nlScore", "NL", "right", "Next Leader Score (0–100): Trend Template + RS Blue Dot + VCP/VDU + Code 33 + Pocket Pivots")
-                          : sortTh("aPlusScore", "A+", "right", "A+ Setup Score (0–100)")}
+                          : sortTh("aPlusScore", "Score", "right", "ThemePulse Factor Score & Percentile (P1–P99)")}
                         {sortTh("epsRating", "EPS", "right", "EPS Rating")}
                         {sortTh("rsRank", "RS", "right", "Relative Strength Rank")}
                         {sortTh("lastQtrEps", "Qtr", "right", "Last Quarter EPS YoY %")}
@@ -1039,7 +1057,7 @@ export default function IbdSheetView({
                               {c.zvr != null ? `${c.zvr.toFixed(1)}x` : "—"}
                             </td>
                             <td
-                              title={screenMode === "next" ? c.nlTip : undefined}
+                              title={screenMode === "next" ? c.nlTip : (c.factorTip || undefined)}
                               style={{
                                 padding: "4px 2px",
                                 textAlign: "right",
@@ -1047,11 +1065,16 @@ export default function IbdSheetView({
                                 fontWeight: 800,
                                 color: screenMode === "next"
                                   ? (c.nlScore >= 70 ? P.green : c.nlScore >= 58 ? P.cyan : P.amber)
-                                  : gradeColor(c.grade),
+                                  : scoreTone(c),
                                 verticalAlign: "top",
+                                whiteSpace: "nowrap",
                               }}
                             >
-                              {screenMode === "next" ? c.nlScore : c.aPlusScore}
+                              {screenMode === "next"
+                                ? c.nlScore
+                                : (c.factorScore != null
+                                    ? `${c.factorScore.toFixed(1)}${c.factorPct != null ? ` P${c.factorPct}` : ""}`
+                                    : "—")}
                             </td>
                             <td style={{ padding: "4px 2px", textAlign: "right", fontFamily: MONO, color: P.ink, verticalAlign: "top" }}>
                               {c.epsRating ?? "—"}
@@ -1245,7 +1268,11 @@ export default function IbdSheetView({
                           >
                             <span>
                               {c.sharesFloat ? `${c.sharesFloat} Shs · ` : ""}
-                              <strong style={{ color: gradeColor(c.grade) }}>{c.grade} {c.aPlusScore}</strong>
+                              <strong title={c.factorTip || undefined} style={{ color: scoreTone(c) }}>
+                                {c.factorScore != null
+                                  ? `${c.factorScore.toFixed(1)}${c.factorPct != null ? ` · P${c.factorPct}` : ""}`
+                                  : "—"}
+                              </strong>
                               {" · "}EPS <strong>{c.epsRating ?? "—"}</strong>
                               {" · "}RS <strong>{c.rsRank ?? "—"}</strong>
                               {c.roePct != null ? ` · ROE ${c.roePct}` : ""}

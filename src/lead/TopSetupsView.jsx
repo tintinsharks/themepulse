@@ -13,7 +13,7 @@ import {
   th,
 } from "./core.jsx";
 import { EmaStackPill, FactorScoreBar } from "./LeaderDossierCard.jsx";
-import { applyPinnedRowOrder } from "./liquidLeaderMath.js";
+import { applyPinnedRowOrder, computeFactorScorePercentile } from "./liquidLeaderMath.js";
 import { buildShortPutBoard } from "./shortPutMath.js";
 
 const SHORT_PUT_WINDOWS = {
@@ -1235,7 +1235,12 @@ export function TopSetupsView({
 
                     {/* 4. Score */}
                     <td style={cellStyle("left")}>
-                      <FactorScoreBar factorScore={r.factorScore} A={A} compact />
+                      <FactorScoreBar
+                        factorScore={r.factorScore}
+                        pct={computeFactorScorePercentile(r.factorScore?.finalScore, stockMap).pct}
+                        A={A}
+                        compact
+                      />
                     </td>
 
                     {/* 5. EMA */}

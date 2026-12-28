@@ -11,7 +11,6 @@ import {
   LayerLink,
   MONO,
   RslDot,
-  SetupGradePill,
   TierMark,
   td,
   th,
@@ -19,6 +18,7 @@ import {
 import { VCS_COLORS } from "./vcsMath.js";
 import EmaTrendBreadthChart from "./EmaTrendBreadthChart.jsx";
 import { EmaStackPill, FactorScoreBar } from "./LeaderDossierCard.jsx";
+import { computeFactorScorePercentile } from "./liquidLeaderMath.js";
 
 const TML_ACCENT = "#fbbf24";
 const SUBVIEW_STORAGE_KEY = "tp-tml-subview";
@@ -313,7 +313,6 @@ export function TmlScannerView({
   chartTicker,
   onRowClick,
   onLayer,
-  onInspectGrade,
   stockMap,
   wlSet,
   onToggleWatch,
@@ -1152,7 +1151,12 @@ export function TmlScannerView({
 
                       {/* 3. Score */}
                       <td style={ctd("left", { whiteSpace: "nowrap" })}>
-                        <FactorScoreBar factorScore={r.factorScore} A={A} compact />
+                        <FactorScoreBar
+                          factorScore={r.factorScore}
+                          pct={computeFactorScorePercentile(r.factorScore?.finalScore, stockMap).pct}
+                          A={A}
+                          compact
+                        />
                       </td>
 
                       {/* 4. EMA */}
@@ -1474,7 +1478,6 @@ export function TmlScannerView({
                             </span>
                           ) : null}
                           <TierMark t={r.t} />
-                          <SetupGradePill A={A} evalObj={r.gradeEval} onInspect={onInspectGrade} />
                           <EarningsBadge s={s} />
                           <RslDot tip={r.rsl} A={A} />
                         </div>
@@ -1482,7 +1485,12 @@ export function TmlScannerView({
 
                       {/* 4-Factor Score Bar */}
                       <td style={std("left", { whiteSpace: "nowrap" })}>
-                        <FactorScoreBar factorScore={r.factorScore} A={A} compact />
+                        <FactorScoreBar
+                          factorScore={r.factorScore}
+                          pct={computeFactorScorePercentile(r.factorScore?.finalScore, stockMap).pct}
+                          A={A}
+                          compact
+                        />
                       </td>
 
                       {/* Trend Efficiency */}

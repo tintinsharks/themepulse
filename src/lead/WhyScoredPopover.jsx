@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { MONO, scoreAPlusSetup } from "./core.jsx";
+import { factorScorePercentileColor } from "./liquidLeaderMath.js";
 import { authFetch } from "../utils.js";
 import { filterRecentHeadlines } from "./briefLive.js";
 
@@ -36,6 +37,9 @@ export default function WhyScoredPopover({
   row,
   stock = null,
   ap = null,
+  factorScore = null,
+  factorPct = null,
+  factorTip = "",
   themeClusterCount = 0,
   initialHeadlines = [],
   liveOn = true,
@@ -126,14 +130,22 @@ export default function WhyScoredPopover({
   if (!row || !bd) return null;
 
   const light = isLightPalette(A);
+  const fsScoreVal =
+    typeof factorScore === "number" && Number.isFinite(factorScore)
+      ? factorScore
+      : (typeof factorScore?.finalScore === "number" && Number.isFinite(factorScore.finalScore)
+          ? factorScore.finalScore
+          : null);
   const displayScore = ap?.score ?? bd.score;
   const displayGrade = ap?.grade ?? bd.grade;
   const displayTone = ap?.tone ?? bd.tone;
   const gradeColor =
-    displayTone === "good" ? A.green
-      : displayTone === "cyan" ? A.cyan
-        : displayTone === "amber" ? (A.yellow || "#f59e0b")
-          : A.textMuted;
+    fsScoreVal != null
+      ? factorScorePercentileColor(fsScoreVal, factorPct, A)
+      : displayTone === "good" ? A.green
+        : displayTone === "cyan" ? A.cyan
+          : displayTone === "amber" ? (A.yellow || "#f59e0b")
+            : A.textMuted;
   const amber = A.yellow || "#f59e0b";
 
   const sma50Pct = stock?.sma50_pct ?? null;
@@ -390,6 +402,7 @@ export default function WhyScoredPopover({
                 {row.ticker}
               </span>
               <span
+                title={factorTip || undefined}
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -404,8 +417,17 @@ export default function WhyScoredPopover({
                   border: `1px solid ${gradeColor}66`,
                 }}
               >
-                <span>{displayGrade}</span>
-                <span>{displayScore}/100</span>
+                {fsScoreVal != null ? (
+                  <>
+                    <span>{fsScoreVal.toFixed(1)}</span>
+                    {factorPct != null && <span style={{ opacity: 0.88 }}>· P{Math.round(factorPct)}</span>}
+                  </>
+                ) : (
+                  <>
+                    <span>{displayGrade}</span>
+                    <span>{displayScore}/100</span>
+                  </>
+                )}
               </span>
               {row.price != null && (
                 <span style={{ fontFamily: MONO, fontSize: 12, fontWeight: 700, color: A.text }}>

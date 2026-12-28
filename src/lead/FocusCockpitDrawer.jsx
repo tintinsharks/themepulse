@@ -462,7 +462,7 @@ function FocusTab({ A, stockMap, tickerLayer, onTicker, chartTicker, onLayer, ac
               <tr>
                 {col("flag", "Ticker", "left", "Click to group by flag colour")}
                 {col("zvr", "ZVR", "right", "Relative volume at time: today's volume ÷ the stock's average volume by this time of day. 1.00 = normal pace. After hours: the last value from the session")}
-                {col("gradeScore", "Grade", "left", "Setup Quality Grade (A+/A/B/C · 0–100) — click any badge for breakdown")}
+                {col("gradeScore", "Score", "left", "ThemePulse Factor Score & Percentile (P1–P99) — click any badge for breakdown")}
                 {col("execRank", "Exec", "left", "Intraday Execution Guardrail (VOL OK vs GAP FADE / THIN VOL / CHASE / WEAK CR) — click to sort cleanest first")}
                 {col("chg", "Chg")}
                 {col("thrust", "Thrust", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
@@ -952,7 +952,7 @@ function AlertsTab({ A, stockMap, tickerLayer, onTicker, chartTicker, active, on
           <table style={{ width: "100%", borderCollapse: "collapse" }}>
             <thead>
               <tr>
-                <th style={th(A, "left")} title="Setup Quality Grade (A+/A/B/C · 0–100) — click any badge for breakdown">Grade</th>
+                <th style={th(A, "left")} title="ThemePulse Factor Score & Percentile (P1–P99) — click any badge for breakdown">Score</th>
                 <th style={th(A, "left")}>Ticker</th>
                 <th style={th(A, "left")}>Trigger</th>
                 <th style={th(A, "right")}>Target</th>
@@ -1675,6 +1675,9 @@ export function FocusCockpitDrawer({
           row={whyEval.scored}
           stock={whyEval.stock}
           ap={whyEval.ap}
+          factorScore={whyEval.factorScore}
+          factorPct={whyEval.factorPct}
+          factorTip={whyEval.factorTip}
           themeClusterCount={whyEval.themeClusterCount}
           liveOn
           onClose={() => setWhyEval(null)}

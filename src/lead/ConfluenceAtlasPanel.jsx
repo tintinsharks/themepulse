@@ -17,6 +17,10 @@ import {
   selectDailyBriefIndexEntries,
   normalizeHistoricalDaySetups,
 } from "./atlasMath.js";
+import {
+  evaluateStockFactorScore,
+  factorScorePercentileColor,
+} from "./liquidLeaderMath.js";
 
 const fmtPct = (v, d = 1) =>
   typeof v === "number" && Number.isFinite(v) ? `${v >= 0 ? "+" : ""}${v.toFixed(d)}%` : "—";
@@ -1033,9 +1037,34 @@ export default function ConfluenceAtlasPanel({
                       <td style={{ padding: "7px 6px", verticalAlign: "top" }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                           <strong style={{ fontFamily: FONT_MONO, fontSize: 13 }}>{p.ticker}</strong>
-                          <span style={{ fontSize: 10, fontFamily: FONT_MONO, fontWeight: 700, padding: "1px 5px", borderRadius: 4, background: A.bgRow, border: `1px solid ${A.borderLight}`, color: A.green }}>
-                            {p.grade} {p.aPlusScore}
-                          </span>
+                          {(() => {
+                            const fsEval = evaluateStockFactorScore({
+                              s: stockMap?.[p.ticker],
+                              layer: tickerLayer?.[p.ticker] || null,
+                              stockMap,
+                              tickerLayer,
+                            });
+                            if (!fsEval) return null;
+                            const fsCol = factorScorePercentileColor(fsEval.score, fsEval.pct, A);
+                            return (
+                              <span
+                                title={fsEval.tip}
+                                style={{
+                                  fontSize: 10,
+                                  fontFamily: FONT_MONO,
+                                  fontWeight: 800,
+                                  padding: "1px 5px",
+                                  borderRadius: 4,
+                                  background: `${fsCol}1f`,
+                                  border: `1px solid ${fsCol}55`,
+                                  color: fsCol,
+                                  whiteSpace: "nowrap",
+                                }}
+                              >
+                                {fsEval.score.toFixed(1)}{fsEval.pct != null ? ` · P${fsEval.pct}` : ""}
+                              </span>
+                            );
+                          })()}
                         </div>
                         <div style={{ fontSize: 11, color: A.textMuted, marginTop: 2 }}>{p.theme} · {p.layer}</div>
                       </td>

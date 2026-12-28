@@ -4196,7 +4196,7 @@ function ScannerPanel({
             <thead style={{ position: "sticky", top: 0, background: A.bgCard, zIndex: 1 }}>
               <tr>
                 <th style={{ ...th(A), padding: "5px 5px", fontSize: 10 }}>Ticker</th>
-                {col("gradeScore", "Grade", "Setup Quality Grade (A+ / A / B / C, 0–100) — click any badge for full breakdown", "left")}
+                {col("gradeScore", "Score", "ThemePulse Factor Score & Percentile (P1–P99) — click any badge for full breakdown", "left")}
                 {col("chg", "Chg%")}
                 {col("zvr", "ZVR", "Zanger Volume Ratio vs 10d intraday profile (falls back to EOD RVol)")}
                 {col("execRank", "Exec", "Intraday Execution Guardrail (VOL OK vs GAP FADE / THIN VOL / CHASE / WEAK CR) — click to sort cleanest first", "left")}
@@ -4281,6 +4281,9 @@ function ScannerPanel({
           row={whyEval.scored}
           stock={whyEval.stock}
           ap={whyEval.ap}
+          factorScore={whyEval.factorScore}
+          factorPct={whyEval.factorPct}
+          factorTip={whyEval.factorTip}
           themeClusterCount={whyEval.themeClusterCount}
           liveOn
           onClose={() => setWhyEval(null)}

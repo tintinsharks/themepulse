@@ -14,6 +14,7 @@ import {
   useScanQuotes,
 } from "./core.jsx";
 import { EmaStackPill, FactorScoreBar } from "./LeaderDossierCard.jsx";
+import { computeFactorScorePercentile } from "./liquidLeaderMath.js";
 import { THEME_HEAT_COLORS, buildThemeHeatBoard } from "./themeHeatMath.js";
 import { ohlcStore } from "../ohlcStore.js";
 
@@ -708,7 +709,12 @@ export function ThemeHeatView({
                         </div>
                       </td>
                       <td style={td(A, "left")}>
-                        <FactorScoreBar factorScore={s.factorScore} A={A} compact />
+                        <FactorScoreBar
+                          factorScore={s.factorScore}
+                          pct={computeFactorScorePercentile(s.factorScore?.finalScore, stockMap).pct}
+                          A={A}
+                          compact
+                        />
                       </td>
                       <td style={td(A, "right", { fontFamily: MONO, fontSize: 11, color: text })}>{fmtPx(s.px)}</td>
                       <td style={td(A, "right", { fontFamily: MONO, fontSize: 11, fontWeight: 700, color: (s.ret1d ?? 0) >= 0 ? green : red })}>

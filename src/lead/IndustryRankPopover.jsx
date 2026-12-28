@@ -500,9 +500,9 @@ export function IndustryRankPopover({
                     <th
                       style={{ ...thStyle("left"), cursor: "pointer", color: peerSortBy === "grade" ? A.text : A.textMuted }}
                       onClick={() => setPeerSortBy((p) => (p === "grade" ? "rank" : "grade"))}
-                      title="Sort by Setup Quality Grade (A+/A/B/C) — click any badge for breakdown"
+                      title="Sort by ThemePulse Factor Score & Percentile (P1–P99) — click any badge for breakdown"
                     >
-                      Grade{peerSortBy === "grade" ? " ↓" : ""}
+                      Score{peerSortBy === "grade" ? " ↓" : ""}
                     </th>
                     <th
                       style={{ ...thStyle("right"), cursor: "pointer", color: peerSortBy === "zvr" ? A.text : A.textMuted }}
@@ -545,9 +545,9 @@ export function IndustryRankPopover({
                     <th
                       style={{ ...thStyle("left"), cursor: "pointer", color: peerSortBy === "grade" ? A.text : A.textMuted }}
                       onClick={() => setPeerSortBy((p) => (p === "grade" ? "rank" : "grade"))}
-                      title="Sort by Setup Quality Grade (A+/A/B/C) — click any badge for breakdown"
+                      title="Sort by ThemePulse Factor Score & Percentile (P1–P99) — click any badge for breakdown"
                     >
-                      Grade{peerSortBy === "grade" ? " ↓" : ""}
+                      Score{peerSortBy === "grade" ? " ↓" : ""}
                     </th>
                     <th style={thStyle("left")}>Ticker</th>
                     <th style={thStyle("left")}>Company</th>
@@ -838,6 +838,9 @@ export function IndustryRankPopover({
           row={whyEval.scored}
           stock={whyEval.stock}
           ap={whyEval.ap}
+          factorScore={whyEval.factorScore}
+          factorPct={whyEval.factorPct}
+          factorTip={whyEval.factorTip}
           themeClusterCount={whyEval.themeClusterCount}
           liveOn
           onClose={() => setWhyEval(null)}

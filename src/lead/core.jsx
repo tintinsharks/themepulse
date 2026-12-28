@@ -17,6 +17,10 @@ import { ATR_LOOKBACKS, rankGroupAtrStrength } from "./atrStrengthMath.js";
 import GroupAtrWall from "./GroupAtrWall.jsx";
 import { evaluateExecutionFlags } from "./executionGuardrails.js";
 import { ConfirmedOnlyBtn, ExecFlagBadge } from "./ExecutionGuardrailUI.jsx";
+import {
+  evaluateStockFactorScore,
+  factorScorePercentileColor,
+} from "./liquidLeaderMath.js";
 
 import {
   LEAD,
@@ -58,30 +62,53 @@ export function evalSetupGrade({ s, q, layer, tiers, profiles, stockMap, tickerL
     now: new Date(),
     unfiltered: true,
   });
-  if (!scored) return null;
+  const cachedDaily = ohlcStore.getCached(s.ticker, "1d");
+  const fsEval = evaluateStockFactorScore({
+    s,
+    q: q || null,
+    layer: layer || null,
+    stockMap,
+    tickerLayer,
+    bars: cachedDaily,
+    zvr: scored?.zvr ?? null,
+  });
+  if (!scored && !fsEval) return null;
   let themeClusterCount = 0;
-  if (scored.theme && scored.theme !== "—" && tickerLayer && stockMap) {
-    for (const [t, lObj] of Object.entries(tickerLayer)) {
-      if (lObj?.theme !== scored.theme) continue;
-      const st = stockMap[t];
-      if (st && (st.chg_live ?? st.change_pct ?? 0) > 0) themeClusterCount++;
+  let ap = null;
+  if (scored) {
+    if (scored.theme && scored.theme !== "—" && tickerLayer && stockMap) {
+      for (const [t, lObj] of Object.entries(tickerLayer)) {
+        if (lObj?.theme !== scored.theme) continue;
+        const st = stockMap[t];
+        if (st && (st.chg_live ?? st.change_pct ?? 0) > 0) themeClusterCount++;
+      }
     }
+    const grpOpts = resolveGroupScoreOpts(s.ticker, { stockMap, rsLayers, layerObj: layer });
+    ap = scoreAPlusSetup(scored, { themeClusterCount, ...grpOpts });
   }
-  const grpOpts = resolveGroupScoreOpts(s.ticker, { stockMap, rsLayers, layerObj: layer });
-  const ap = scoreAPlusSetup(scored, { themeClusterCount, ...grpOpts });
-  return { scored, ap, stock: s, themeClusterCount, grade: ap.grade, score: ap.score, tip: ap.tip };
+  return {
+    scored,
+    ap,
+    stock: s,
+    themeClusterCount,
+    factorScore: fsEval?.factorScore || null,
+    factorPct: fsEval?.pct ?? null,
+    factorTotal: fsEval?.total ?? 0,
+    factorTip: fsEval?.tip || "",
+    grade: ap?.grade ?? null,
+    score: fsEval?.score ?? ap?.score ?? null,
+    tip: fsEval?.tip || ap?.tip || "",
+  };
 }
 
 export function SetupGradePill({ A, evalObj, onInspect }) {
-  if (!evalObj?.ap) return <span style={{ color: A.textMuted, fontFamily: MONO, fontSize: 10 }}>—</span>;
-  const { grade, score, tip } = evalObj;
-  const color = grade === "A+"
-    ? A.green
-    : grade === "A"
-      ? (A.cyan || A.blue || "#38bdf8")
-      : grade === "B"
-        ? "#fbbf24"
-        : A.textMuted;
+  const fs = evalObj?.factorScore || null;
+  const scoreVal = typeof fs?.finalScore === "number" && Number.isFinite(fs.finalScore) ? fs.finalScore : null;
+  if (scoreVal == null) return <span style={{ color: A.textMuted, fontFamily: MONO, fontSize: 10 }}>—</span>;
+  const pct = typeof evalObj?.factorPct === "number" && Number.isFinite(evalObj.factorPct) ? evalObj.factorPct : null;
+  const tip = evalObj?.factorTip || evalObj?.tip || `Factor Score ${scoreVal.toFixed(1)}/100`;
+  const color = factorScorePercentileColor(scoreVal, pct, A);
+  const canInspect = Boolean(onInspect && evalObj?.scored);
   const style = {
     display: "inline-flex",
     alignItems: "center",
@@ -95,10 +122,16 @@ export function SetupGradePill({ A, evalObj, onInspect }) {
     background: `${color}1f`,
     border: `1px solid ${color}55`,
     whiteSpace: "nowrap",
-    cursor: onInspect ? "pointer" : "default",
+    cursor: canInspect ? "pointer" : "default",
     lineHeight: "14px",
   };
-  if (onInspect) {
+  const content = (
+    <>
+      <span>{scoreVal.toFixed(1)}</span>
+      {pct != null && <span style={{ opacity: 0.85, fontWeight: 700 }}>· P{Math.round(pct)}</span>}
+    </>
+  );
+  if (canInspect) {
     return (
       <button
         type="button"
@@ -106,18 +139,16 @@ export function SetupGradePill({ A, evalObj, onInspect }) {
           e.stopPropagation();
           onInspect(evalObj);
         }}
-        title={`Click for full Grade breakdown · ${tip}`}
+        title={`Click for full breakdown · ${tip}`}
         style={style}
       >
-        <span>{grade}</span>
-        <span style={{ opacity: 0.85, fontWeight: 700 }}>{score}</span>
+        {content}
       </button>
     );
   }
   return (
     <span title={tip} style={style}>
-      <span>{grade}</span>
-      <span style={{ opacity: 0.85, fontWeight: 700 }}>{score}</span>
+      {content}
     </span>
   );
 }
@@ -1724,7 +1755,7 @@ export function FlaggedTab({ A, stockMap, tickerLayer, onTicker, chartTicker, on
           <tr>
             {col("flag", "Ticker", "left", "Click to group by flag colour")}
             {col("zvr", "ZVR", "right", "Relative volume at time: today's volume ÷ the stock's average volume by this time of day. 1.00 = normal pace. After hours: the last value from the session")}
-            {col("gradeScore", "Grade", "left", "Setup Quality Grade (A+/A/B/C · 0–100) — click any badge for breakdown")}
+            {col("gradeScore", "Score", "left", "ThemePulse Factor Score & Percentile (P1–P99) — click any badge for breakdown")}
             {col("execRank", "Exec", "left", "Intraday Execution Guardrail (VOL OK vs GAP FADE / THIN VOL / CHASE / WEAK CR) — click to sort cleanest first")}
             {col("chg", "Chg")}
             {col("thrust", "Thrust", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
@@ -2287,7 +2318,7 @@ export function WatchlistPortfolioTab({
                 {col("group", "List", "left", "Grouped by Portfolio then Watchlist")}
                 <th style={thC("left")}>Ticker</th>
                 {col("zvr", "ZVR", "right", "Relative volume at time vs 10-day intraday volume profile")}
-                {col("gradeScore", "Grade", "left", "Setup Quality Grade (A+/A/B/C · 0–100) — click any badge for breakdown")}
+                {col("gradeScore", "Score", "left", "ThemePulse Factor Score & Percentile (P1–P99) — click any badge for breakdown")}
                 {col("chg", "Chg")}
                 {col("fromOpen", "From open")}
                 {col("cr", "CR%", "right", "Closing Range — where price sits in today's low-to-high range")}

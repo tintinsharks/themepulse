@@ -33,6 +33,7 @@ import {
   applyPinnedRowOrder,
   computeFactorScorePercentile,
   computeRankBlendScores,
+  factorScorePercentileColor,
   rankLiquidLeaders,
 } from "./liquidLeaderMath.js";
 import { FactorScoreBar } from "./LeaderDossierCard.jsx";
@@ -3948,7 +3949,7 @@ export default function ZangerBriefSection({
                   {moverTh("ticker", "Ticker", "left", undefined, true)}
                   {moverTh("theme", "Theme", "left", "Theme & Layer", true)}
                   {moverTh("roc2", "ROC²", "right", "Druckenmiller 2nd Derivative on the stock's layer: (now − w1) − (w1 − w2). ↗ Inflecting Up · ▲ Accelerating · ↘ Rolling Over")}
-                  {moverTh("aplus", "A+", "right", "Actionable-Now A+ Setup Score (0–100): 50% Live Tape (ADR-Thrust, CR%, Green) + 50% Leadership (RS, EMA Stack, Fresh, PP/BO, Hot Theme Cluster)")}
+                  {moverTh("factorScore", "Score", "right", "ThemePulse Factor Score & Percentile (P1–P99: Tape+RS /30 · Efficiency /20 · Inst DNA /25 · Theme /25) — click any badge for breakdown")}
                   {moverTh("thrust", "Thr", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR")}
                   {moverTh("adr", "ADR")}
                   {moverTh("chg", "Chg%")}
@@ -4464,6 +4465,18 @@ export default function ZangerBriefSection({
                     })()}
                     {(() => {
                       const ap = aPlusByTicker.get(m.ticker);
+                      const fs = factorByTicker.get(m.ticker) || null;
+                      const fsVal = typeof fs?.finalScore === "number" && Number.isFinite(fs.finalScore) ? fs.finalScore : null;
+                      const fsPctRes = fsVal != null ? computeFactorScorePercentile(fsVal, stockMap, tickerLayer) : { pct: null, total: 0 };
+                      const fsPct = fsPctRes.pct;
+                      const fsCol = factorScorePercentileColor(fsVal, fsPct, A);
+                      const fsTip = fs && fsVal != null
+                        ? [
+                            `ThemePulse Factor Score ${fsVal.toFixed(1)}/100${fsPct != null ? ` (P${fsPct} of ${fsPctRes.total.toLocaleString()} stocks)` : ""}`,
+                            `Tape+RS ${(fs.momoRs ?? 0).toFixed(1)}/30 · Eff ${(fs.efficiency ?? 0).toFixed(1)}/20 · Inst DNA ${(fs.liquidity ?? 0).toFixed(1)}/25 · Theme ${(fs.themeBonus ?? 0).toFixed(1)}/25`,
+                            fs.rocPenaltyApplied ? "⚠ ROC² Rollover (Theme Bonus = 0)" : null,
+                          ].filter(Boolean).join(" · ")
+                        : null;
                       const conf = confluenceByTicker.get(m.ticker);
                       const t1 = tier1ByTicker.get(m.ticker);
                       const t1Score = t1?.confluenceScore ?? 0;
@@ -4477,8 +4490,7 @@ export default function ZangerBriefSection({
                       const confTip = conf
                         ? `Confluence ${conf.conviction} ${conf.score}/100 (${conf.tailwindPts} TW + ${conf.setupPts} SU) · TW: ${conf.signals.filter((s) => s.group === "tailwind").map((s) => s.label).join(" · ") || "—"} | SU: ${conf.signals.filter((s) => s.group === "setup").map((s) => s.label).join(" · ") || "—"}`
                         : "";
-                      const combinedTip = [ap ? ap.tip : null, t1Tip || null, confTip || null].filter(Boolean).join("\n");
-                      const apColor = !ap ? A.textMuted : ap.tone === "good" ? A.green : ap.tone === "cyan" ? A.cyan : ap.tone === "amber" ? "#f59e0b" : A.textMuted;
+                      const combinedTip = [fsTip, t1Tip || null, confTip || null].filter(Boolean).join("\n");
                       const fo = typeof m.fromOpen === "number" && Number.isFinite(m.fromOpen) ? m.fromOpen : null;
                       const chgV = typeof m.chg === "number" && Number.isFinite(m.chg) ? m.chg : null;
                       const primaryMove = fo != null && Math.abs(fo) >= 0.25 ? fo : chgV;
@@ -4505,7 +4517,7 @@ export default function ZangerBriefSection({
                           title={combinedTip ? `${combinedTip}${ap ? " — Click to inspect Why It Scored" : ""}` : undefined}
                           style={mtd("right", { whiteSpace: "nowrap" })}
                         >
-                          {ap ? (
+                          {fsVal != null ? (
                             <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "flex-end", gap: 4 }}>
                               {showT1Badge && (
                                 <span
@@ -4548,27 +4560,29 @@ export default function ZangerBriefSection({
                               <button
                                 type="button"
                                 onClick={(e) => {
-                                  e.stopPropagation();
-                                  setWhyTicker(m.ticker);
+                                  if (ap) {
+                                    e.stopPropagation();
+                                    setWhyTicker(m.ticker);
+                                  }
                                 }}
-                                aria-label={`Inspect why ${m.ticker} scored ${ap.grade} ${ap.score}`}
+                                aria-label={`Inspect why ${m.ticker} scored ${fsVal.toFixed(1)}${fsPct != null ? ` P${fsPct}` : ""}`}
                                 style={{
                                   display: "inline-flex",
                                   alignItems: "center",
                                   gap: 3,
                                   fontFamily: MONO,
                                   fontSize: 10,
-                                  fontWeight: ap.score >= 65 ? 800 : 600,
-                                  padding: "1px 4px",
+                                  fontWeight: 800,
+                                  padding: "1px 5px",
                                   borderRadius: 4,
-                                  color: apColor,
-                                  background: ap.score >= 50 ? `${apColor}18` : "transparent",
-                                  border: `1px solid ${ap.score >= 50 ? `${apColor}55` : "transparent"}`,
-                                  cursor: "pointer",
+                                  color: fsCol,
+                                  background: `${fsCol}1f`,
+                                  border: `1px solid ${fsCol}55`,
+                                  cursor: ap ? "pointer" : "default",
                                 }}
                               >
-                                <span>{ap.grade}</span>
-                                <span style={{ opacity: 0.85 }}>{ap.score}</span>
+                                <span>{fsVal.toFixed(1)}</span>
+                                {fsPct != null && <span style={{ opacity: 0.85, fontWeight: 700 }}>· P{fsPct}</span>}
                               </button>
                               <span
                                 title={dirTip}
@@ -5110,6 +5124,8 @@ export default function ZangerBriefSection({
           row={whyRow}
           stock={stockMap?.[whyRow.ticker] || null}
           ap={whyAp}
+          factorScore={factorByTicker.get(whyRow.ticker) || null}
+          factorPct={computeFactorScorePercentile(factorByTicker.get(whyRow.ticker)?.finalScore, stockMap, tickerLayer).pct}
           themeClusterCount={whyClusterCount}
           initialHeadlines={whyHeadlines}
           liveOn={liveOn}
