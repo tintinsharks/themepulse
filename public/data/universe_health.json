@@ -1,16 +1,15 @@
 {
- "generated": "2026-12-28T01:05",
- "universe": 2932,
- "in_layer": 2427,
+ "generated": "2026-12-28T23:17",
+ "universe": 2931,
+ "in_layer": 2421,
  "layers": 161,
  "checks": [
   {
    "id": "dead_curated",
    "label": "Curated layer tickers missing from the universe",
-   "count": 2,
+   "count": 1,
    "items": [
-    "Satellites + Connect:IRDM",
-    "Space Defense:IRDM"
+    "Capital Markets + Exchanges:MKTX"
    ],
    "status": "warn",
    "note": "acquired / renamed / delisted, or a new listing not yet ingested"
@@ -62,10 +61,10 @@
     "JMUB",
     "FDXF",
     "FRVO",
-    "MMED",
     "BSP",
-    "MBGL",
+    "MMED",
     "DFAC",
+    "MBGL",
     "HTHT"
    ],
    "status": "warn",
@@ -93,14 +92,13 @@
   },
   {
    "id": "stale_prices",
-   "label": "Liquid names whose price history is behind 2026-12-24",
-   "count": 5,
+   "label": "Liquid names whose price history is behind 2026-12-28",
+   "count": 4,
    "items": [
     "BEPC",
     "HTZ",
     "KDK",
-    "MKTX",
-    "TE"
+    "VRNS"
    ],
    "status": "ok",
    "note": ""
