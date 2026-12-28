@@ -4076,7 +4076,7 @@ export default function ZangerBriefSection({
                           )}
                         </td>
 
-                        {/* 2. Sub-Layer + Layer RS + Live Today Peer Pulse */}
+                        {/* 2. Sub-Layer (colored structural dot + name + live 1D% pack move; full RS/breadth on hover) */}
                         {(() => {
                           const lKey = tl ? (tl.key || `${tl.themeId}|${tl.name}`) : null;
                           const lHeat = lKey ? (liveLayerHeat.byKey.get(lKey) || null) : null;
@@ -4105,9 +4105,8 @@ export default function ZangerBriefSection({
                                 title={fullTip}
                                 style={{
                                   display: "inline-flex",
-                                  flexDirection: "column",
-                                  alignItems: "flex-start",
-                                  gap: 1.5,
+                                  alignItems: "center",
+                                  gap: 5,
                                   background: "transparent",
                                   border: "none",
                                   padding: 0,
@@ -4116,32 +4115,26 @@ export default function ZangerBriefSection({
                                   color: A.textDim,
                                   cursor: "pointer",
                                   textAlign: "left",
-                                  maxWidth: 138,
+                                  maxWidth: 162,
+                                  whiteSpace: "nowrap",
                                 }}
                               >
-                                <span style={{ display: "inline-flex", alignItems: "center", gap: 4, maxWidth: "100%" }}>
-                                  <span style={{ width: 6, height: 6, borderRadius: 3, background: dotColor, flexShrink: 0 }} />
-                                  <span style={{ color: A.text, fontWeight: 600, fontSize: 10.5, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                                    {subLabel}
-                                  </span>
-                                  {layerRank != null && (
-                                    <span style={{ fontFamily: MONO, fontSize: 9.5, color: dotColor, fontWeight: 700, flexShrink: 0 }}>
-                                      {Math.round(layerRank)}
-                                    </span>
-                                  )}
+                                <span style={{ width: 6, height: 6, borderRadius: 3, background: dotColor, flexShrink: 0 }} />
+                                <span style={{ color: A.text, fontWeight: 600, fontSize: 10.5, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                                  {subLabel}
                                 </span>
-                                {lHeat && (
-                                  <span style={{ display: "inline-flex", alignItems: "center", gap: 4, paddingLeft: 10, fontFamily: MONO, fontSize: 9, color: heatCol, whiteSpace: "nowrap" }}>
-                                    <span style={{ fontWeight: lHeat.isSurging || Math.abs(heatChg ?? 0) >= 1 ? 700 : 500 }}>
-                                      {heatChg >= 0 ? `+${heatChg.toFixed(1)}%` : `${heatChg.toFixed(1)}%`}
-                                    </span>
-                                    <span style={{ color: A.textMuted }}>·</span>
-                                    <span>{lHeat.green}/{lHeat.n}</span>
-                                    {lHeat.avgZvr != null && lHeat.avgZvr >= 1.2 && (
-                                      <span style={{ color: lHeat.avgZvr >= 1.5 ? "#fbbf24" : A.green, fontWeight: 700 }}>
-                                        {lHeat.avgZvr.toFixed(1)}×
-                                      </span>
-                                    )}
+                                {heatChg != null && (
+                                  <span
+                                    style={{
+                                      fontFamily: MONO,
+                                      fontSize: 9.5,
+                                      color: heatCol,
+                                      fontWeight: lHeat?.isSurging || Math.abs(heatChg) >= 1 ? 700 : 500,
+                                      flexShrink: 0,
+                                    }}
+                                  >
+                                    {heatChg >= 0 ? `+${heatChg.toFixed(1)}%` : `${heatChg.toFixed(1)}%`}
+                                    {lHeat?.isSurging ? "🔥" : ""}
                                   </span>
                                 )}
                               </button>
