@@ -250,6 +250,7 @@ export function ThemeHeatView({
 }) {
   const [search, setSearch] = useState("");
   const [granularity, setGranularity] = useState("layers"); // "layers" | "themes"
+  const [sortMode, setSortMode] = useState("heat"); // "heat" | "today"
   const [filterMode, setFilterMode] = useState("all"); // "all" | "inflecting" | "broad"
   const [noHealth, setNoHealth] = useState(() => {
     try { return localStorage.getItem("tp-no-health") === "1"; } catch { return false; }
@@ -367,7 +368,7 @@ export function ThemeHeatView({
 
   const normQ = search.trim().toLowerCase();
   const visibleCards = useMemo(() => {
-    return board.cards.filter((c) => {
+    const filtered = board.cards.filter((c) => {
       if (noHealth && c.isHealth) return false;
       if (filterMode === "inflecting" && !c.isInflecting) return false;
       if (filterMode === "broad" && (c.isSingleton || c.pctAdv5d < 60)) return false;
@@ -377,7 +378,18 @@ export function ThemeHeatView({
       }
       return true;
     });
-  }, [board.cards, noHealth, filterMode, normQ]);
+    if (sortMode === "today") {
+      return [...filtered].sort(
+        (a, b) =>
+          Number(a.isSingleton) - Number(b.isSingleton) ||
+          (b.todayScore ?? -999) - (a.todayScore ?? -999) ||
+          (b.avg1d ?? -999) - (a.avg1d ?? -999) ||
+          (b.medZvr ?? 0) - (a.medZvr ?? 0) ||
+          b.score - a.score
+      );
+    }
+    return filtered;
+  }, [board.cards, noHealth, filterMode, normQ, sortMode]);
 
   const bgCard = A.bgCard || "#0f172a";
   const bgRow = A.bgRow || "rgba(15,23,42,0.75)";
@@ -677,6 +689,30 @@ export function ThemeHeatView({
               outline: "none",
             }}
           />
+          <div
+            role="group"
+            aria-label="Sort Theme Heat"
+            style={{
+              display: "inline-flex",
+              background: bgCard,
+              border: `1px solid ${border}`,
+              borderRadius: 6,
+              padding: 1.5,
+              gap: 1.5,
+            }}
+          >
+            <button type="button" onClick={() => setSortMode("heat")} style={pillBtn(sortMode === "heat", cyan)}>
+              Heat Score
+            </button>
+            <button
+              type="button"
+              onClick={() => setSortMode("today")}
+              title="Sort by live intraday flow (1D% × ZVR × % Green Today + vol-confirmed movers)"
+              style={pillBtn(sortMode === "today", "#fb923c")}
+            >
+              ⚡ Moving Today
+            </button>
+          </div>
           <button type="button" onClick={() => setFilterMode("all")} style={pillBtn(filterMode === "all", cyan)}>
             All ({board.counts.multiStock})
           </button>
@@ -814,8 +850,17 @@ export function ThemeHeatView({
             gap: 10,
           }}
         >
-          {visibleCards.map((c) => {
+          {visibleCards.map((c, idx) => {
+            const displayRank = sortMode === "today" ? idx + 1 : c.rank;
             const advCol = c.pctAdv5d >= 70 ? green : c.pctAdv5d >= 45 ? textDim : red;
+            const todayCol = c.pctGreen1d >= 70 ? green : c.pctGreen1d >= 45 ? textDim : red;
+            const orderedStocks = sortMode === "today"
+              ? [...c.stocks].sort(
+                  (a, b) =>
+                    ((b.ret1d ?? -99) * Math.min(b.zvr ?? 1, 3)) - ((a.ret1d ?? -99) * Math.min(a.zvr ?? 1, 3)) ||
+                    (b.ret1d ?? -99) - (a.ret1d ?? -99)
+                )
+              : c.stocks;
             return (
               <div
                 key={c.id}
@@ -844,8 +889,8 @@ export function ThemeHeatView({
                 {/* Header: #Rank Name (left) + Score /100 (right) */}
                 <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 8 }}>
                   <div style={{ fontSize: 12.5, fontWeight: 800, color: text, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                    <span style={{ fontFamily: MONO, color: c.rank <= 5 ? cyan : textMuted, marginRight: 5 }}>
-                      #{c.rank}
+                    <span style={{ fontFamily: MONO, color: displayRank <= 5 ? (sortMode === "today" ? "#fb923c" : cyan) : textMuted, marginRight: 5 }}>
+                      #{displayRank}
                     </span>
                     {c.name}
                   </div>
@@ -889,12 +934,13 @@ export function ThemeHeatView({
                   <span>20D <strong style={{ color: (c.avg20d ?? 0) >= 0 ? green : red }}>{fmtSigned(c.avg20d, 1)}</strong></span>
                 </div>
 
-                {/* Metric Row 3: Advancing 5D + Live ZVR + ROC² tag */}
+                {/* Metric Row 3: Today 1D + Advancing 5D + Live ZVR + ROC² tag */}
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 6, fontFamily: MONO, fontSize: 10, color: textMuted }}>
-                  <span>
-                    Advancing 5D: <strong style={{ color: advCol }}>{c.adv5d}/{c.stockCount}</strong>
+                  <span style={{ display: "inline-flex", flexWrap: "wrap", gap: "2px 8px" }}>
+                    <span>Today: <strong style={{ color: todayCol }}>{c.green1d}/{c.stockCount}</strong></span>
+                    <span>5D: <strong style={{ color: advCol }}>{c.adv5d}/{c.stockCount}</strong></span>
                     {c.medZvr != null && (
-                      <span style={{ marginLeft: 8 }}>
+                      <span>
                         ZVR <strong style={{ color: c.medZvr >= 1.3 ? green : textDim }}>{c.medZvr.toFixed(1)}×</strong>
                       </span>
                     )}
@@ -920,12 +966,17 @@ export function ThemeHeatView({
                   ) : null}
                 </div>
 
-                {/* Constituent Ticker Chips */}
+                {/* Constituent Ticker Chips (with inline 1D% on movers) */}
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginTop: 2 }}>
-                  {c.stocks.slice(0, 12).map((s) => {
+                  {orderedStocks.slice(0, 12).map((s) => {
                     const isActive = chartTicker === s.t;
                     const isWatched = wlSet.has(s.t);
-                    const hotLive = (s.ret1d ?? 0) > 0 && (s.zvr ?? 0) >= 1.3;
+                    const chg1d = s.ret1d;
+                    const hotLive = chg1d != null && chg1d > 0 && (s.zvr ?? 0) >= 1.3;
+                    const showMovePct =
+                      chg1d != null &&
+                      (Math.abs(chg1d) >= 2.0 || (chg1d >= 1.5 && (s.zvr ?? 0) >= 1.3));
+                    const pctCol = chg1d != null && chg1d >= 0 ? green : red;
                     return (
                       <button
                         key={s.t}
@@ -934,8 +985,11 @@ export function ThemeHeatView({
                           e.stopPropagation();
                           onTicker?.(s.t);
                         }}
-                        title={`${s.t}${s.company ? ` — ${s.company}` : ""} · Score ${s.factorScore?.finalScore?.toFixed(1) ?? "—"} · 1D ${fmtSigned(s.ret1d, 1)} · 5D ${fmtSigned(s.ret5d, 1)} · ZVR ${s.zvr != null ? `${s.zvr.toFixed(1)}×` : "—"}`}
+                        title={`${s.t}${s.company ? ` — ${s.company}` : ""} · Score ${s.factorScore?.finalScore?.toFixed(1) ?? "—"} · 1D ${fmtSigned(chg1d, 1)} · 5D ${fmtSigned(s.ret5d, 1)} · ZVR ${s.zvr != null ? `${s.zvr.toFixed(1)}×` : "—"}`}
                         style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 3,
                           padding: "2px 6px",
                           borderRadius: 5,
                           fontFamily: MONO,
@@ -945,14 +999,21 @@ export function ThemeHeatView({
                           background: isActive
                             ? `${green}24`
                             : hotLive
-                              ? "rgba(74,222,128,0.10)"
-                              : bgRow,
-                          border: `1px solid ${isActive ? green : hotLive ? "rgba(74,222,128,0.45)" : border}`,
+                              ? "rgba(74,222,128,0.11)"
+                              : showMovePct && chg1d < -2
+                                ? "rgba(248,113,113,0.09)"
+                                : bgRow,
+                          border: `1px solid ${isActive ? green : hotLive ? "rgba(74,222,128,0.45)" : showMovePct && chg1d < -2 ? "rgba(248,113,113,0.35)" : border}`,
                           color: isActive ? green : text,
                         }}
                       >
-                        {isWatched ? <span style={{ color: gold, marginRight: 2 }}>★</span> : null}
-                        {s.t}
+                        {isWatched ? <span style={{ color: gold }}>★</span> : null}
+                        <span>{s.t}</span>
+                        {showMovePct && (
+                          <span style={{ fontSize: 9.5, fontWeight: 700, color: pctCol }}>
+                            {chg1d >= 0 ? `+${chg1d.toFixed(1)}%` : `${chg1d.toFixed(1)}%`}
+                          </span>
+                        )}
                       </button>
                     );
                   })}

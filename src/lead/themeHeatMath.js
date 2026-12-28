@@ -210,10 +210,24 @@ function scoreHeatGroup({
   const adv5d = rawConstituents.filter((r) => r.ret5d != null && r.ret5d > 0).length;
   const above50Count = rawConstituents.filter((r) => r.above50).length;
   const leadingEmaCount = stocks.filter((r) => r.emaStack?.tier === "Leading").length;
+  const volMoversToday = rawConstituents.filter(
+    (r) => r.ret1d != null && r.ret1d >= 1.0 && r.zvr != null && r.zvr >= 1.3 && (r.cr == null || r.cr >= 70)
+  ).length;
 
   const pctGreen1d = Math.round((green1d / n) * 100);
   const pctAdv5d = Math.round((adv5d / n) * 100);
   const pctAbove50 = Math.round((above50Count / n) * 100);
+
+  // Live Intraday Flow Score (powers the "⚡ Moving Today" sort):
+  // Combines 1D return × live ZVR × intraday breadth (% Green 1D) + vol-confirmed pack bonus.
+  const zvrMult = medZvr != null ? clamp(medZvr, 0.5, 3.0) : 1.0;
+  const breadthMult = 0.4 + 0.6 * (green1d / n);
+  const base1d = avg1d ?? 0;
+  const todayScore = round2(
+    (base1d >= 0 ? base1d * zvrMult * breadthMult : base1d * (1.2 - 0.4 * (green1d / n))) * 10 +
+    volMoversToday * 6 +
+    (green1d / n - 0.5) * 8
+  );
   const medRs = median(rawConstituents.map((r) => r.rs));
   const layerRs = toFinite(layerObj?.now) ?? medRs ?? 50;
   const roc2Info = layerObj ? computeDruckenmillerRoc2(layerObj) : null;
@@ -289,6 +303,8 @@ function scoreHeatGroup({
     isHealth,
     isSingleton,
     score,
+    todayScore,
+    volMoversToday,
     turnoverPts,
     breadthPts,
     momentumPts,

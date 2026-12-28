@@ -131,3 +131,26 @@ test("buildThemeHeatBoard supports macro theme roll-up granularity", () => {
   assert.equal(board.cards[0].stockCount, 2);
   assert.equal(board.cards[0].isSingleton, false);
 });
+
+test("buildThemeHeatBoard todayScore ranks Day-1 live surge above quiet multi-week leader", () => {
+  const stockMap = {
+    // Quiet leader: strong 20D/5D, flat/red today on light volume
+    QUIET1: makeStock({ ticker: "QUIET1", change_pct: -0.4, return_1w: 9, return_1m: 28, rel_volume: 0.7, cr_pct: 35 }),
+    QUIET2: makeStock({ ticker: "QUIET2", change_pct: -0.2, return_1w: 8, return_1m: 25, rel_volume: 0.8, cr_pct: 40 }),
+    // Day-1 wake-up: negative 5D, surging +4% today on 2x ZVR with CR 88%
+    WAKE1: makeStock({ ticker: "WAKE1", change_pct: 4.2, return_1w: -1.5, return_1m: 4, rel_volume: 2.1, cr_pct: 88 }),
+    WAKE2: makeStock({ ticker: "WAKE2", change_pct: 3.6, return_1w: -0.8, return_1m: 5, rel_volume: 1.8, cr_pct: 84 }),
+  };
+  const layers = [
+    { key: "l1", themeId: "t1", theme: "Leader", name: "Quiet Leader", now: 98, w1: 95, w2: 92, st: "lead", holds: [{ t: "QUIET1" }, { t: "QUIET2" }] },
+    { key: "l2", themeId: "t2", theme: "Wakeup", name: "Day-1 Surge", now: 65, w1: 60, w2: 60, st: "lag", holds: [{ t: "WAKE1" }, { t: "WAKE2" }] },
+  ];
+  const board = buildThemeHeatBoard({ layers, stockMap });
+  const quiet = board.cards.find((c) => c.id === "l1");
+  const wake = board.cards.find((c) => c.id === "l2");
+  // Multi-week Heat Score favors Quiet Leader, while todayScore strongly favors Day-1 Surge
+  assert.ok(quiet.score > wake.score);
+  assert.ok(wake.todayScore > quiet.todayScore);
+  assert.equal(wake.volMoversToday, 2);
+  assert.equal(wake.green1d, 2);
+});
