@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-26T08:52:51.157Z",
-  "et": "2026-12-26 03:52 ET",
-  "date": "2026-12-26",
+  "generatedAt": "2026-12-28T01:07:19.604Z",
+  "et": "2026-12-27 20:07 ET",
+  "date": "2026-12-27",
   "phase": "midday",
   "mode": "Live Intraday (874 quotes from https://themepulse.vercel.app)",
-  "pipelineDate": "2026-12-26",
+  "pipelineDate": "2026-12-28",
   "links": {
     "pullback": "https://themepulse.vercel.app/?view=brief&preset=pullback",
     "early": "https://themepulse.vercel.app/?view=brief&preset=early",
@@ -252,7 +252,7 @@
           "tags": [
             "PP2"
           ],
-          "topHeadline": "Xerox stock is up more than 100% on cybersecurity concerns: Is the rally built to last or paper thin?"
+          "topHeadline": "Disney Takes 2026-Can 'Avengers' Keep the Box Office Magic Going?"
         },
         {
           "ticker": "TENB",
@@ -480,7 +480,7 @@
             "2DT",
             "PP2"
           ],
-          "topHeadline": "Anthropic was 2026's biggest market mover  and it didn't have a ticker for 10 months: Chart of the Day"
+          "topHeadline": "The Holiday Gift for Rich Kids That Keeps on Giving-Tax-Free"
         },
         {
           "ticker": "ZS",
@@ -700,7 +700,7 @@
         "breakoutTypes": [],
         "isBreakout": false,
         "qualifiesZanger": false,
-        "topHeadline": "Xerox stock is up more than 100% on cybersecurity concerns: Is the rally built to last or paper thin?"
+        "topHeadline": "Disney Takes 2026-Can 'Avengers' Keep the Box Office Magic Going?"
       },
       {
         "ticker": "TENB",
