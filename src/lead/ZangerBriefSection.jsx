@@ -29,7 +29,12 @@ import {
   useScanQuotes,
 } from "./core.jsx";
 import TmlBriefCard from "./TmlBriefCard.jsx";
-import { applyPinnedRowOrder, computeRankBlendScores, rankLiquidLeaders } from "./liquidLeaderMath.js";
+import {
+  applyPinnedRowOrder,
+  computeFactorScorePercentile,
+  computeRankBlendScores,
+  rankLiquidLeaders,
+} from "./liquidLeaderMath.js";
 import { FactorScoreBar } from "./LeaderDossierCard.jsx";
 import { ohlcStore } from "../ohlcStore.js";
 import { getCachedNews, fetchBatchNews } from "../newsStore.js";
@@ -3968,7 +3973,7 @@ export default function ZangerBriefSection({
                   {moverTh("chg", "Chg%", "right", "Session % change vs prior close")}
                   {moverTh("fromOpen", "Opn%", "right", "Intraday gain/loss from today's open (negative = gap fade)")}
                   {moverTh("thrust", "Thrust", "right", "ADR-adjusted Stock Thrust: (Chg% ÷ ADR%) × ZVR — highest-conviction intraday movement")}
-                  {moverTh("factorScore", "Score", "left", "Unified 4-Pillar Score (Tape+RS /30 · Efficiency /20 · Inst DNA /25 · Theme /25) — click to inspect breakdown")}
+                  {moverTh("factorScore", "Score", "left", "Unified 4-Pillar Score & ThemePulse Percentile (P1–P99: Tape+RS /30 · Efficiency /20 · Inst DNA /25 · Theme /25) — click to inspect breakdown")}
                   {moverTh("rs", "RS", "right", "IBD-style Relative Strength rank (0–99)")}
                 </tr>
                 )}
@@ -4235,7 +4240,7 @@ export default function ZangerBriefSection({
                           )}
                         </td>
 
-                        {/* 8. Unified 4-Pillar Score (number + 4-color bar, matching Dossier under chart) */}
+                        {/* 8. Unified 4-Pillar Score + ThemePulse Percentile (matches Fundamentals & Dossier) */}
                         <td
                           onClick={(e) => {
                             if (cleanAp) {
@@ -4245,7 +4250,12 @@ export default function ZangerBriefSection({
                           }}
                           style={mtd("left", { whiteSpace: "nowrap", cursor: cleanAp ? "pointer" : "default" })}
                         >
-                          <FactorScoreBar factorScore={cleanFactor} A={A} compact />
+                          <FactorScoreBar
+                            factorScore={cleanFactor}
+                            pct={computeFactorScorePercentile(cleanFactor?.finalScore, stockMap, tickerLayer).pct}
+                            A={A}
+                            compact
+                          />
                         </td>
 
                         {/* 9. RS */}

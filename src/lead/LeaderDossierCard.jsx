@@ -292,7 +292,7 @@ function fmtHeadlineDate(raw) {
  * 4-color proportional stacked Factor Score bar (`Momo+RS`, `Efficiency`, `Liquidity`, `Theme`)
  * usable both compactly inside TML scanner table rows and expanded in LeaderDossierCard.
  */
-export function FactorScoreBar({ factorScore, A = {}, compact = false }) {
+export function FactorScoreBar({ factorScore, pct = null, A = {}, compact = false }) {
   const fs = normalizeFactorScore(factorScore);
   const textMuted = A.textMuted || "#94a3b8";
   const textDim = A.textDim || "#cbd5e1";
@@ -304,7 +304,9 @@ export function FactorScoreBar({ factorScore, A = {}, compact = false }) {
     return <span style={{ color: textMuted, fontFamily: MONO, fontSize: 10 }}>—</span>;
   }
 
+  const hasPct = isNum(pct);
   const tooltipParts = [
+    ...(hasPct ? [`ThemePulse P${Math.round(pct)}`] : []),
     `Tape+RS ${fs.momoRs.toFixed(1)}/30`,
     `Eff ${fs.efficiency.toFixed(1)}/20`,
     `Inst DNA ${fs.liquidity.toFixed(1)}/25`,
@@ -318,7 +320,21 @@ export function FactorScoreBar({ factorScore, A = {}, compact = false }) {
   }
   const tooltip = tooltipParts.join(" · ");
 
-  const scoreColor = fs.finalScore >= 75 ? "#4ade80" : fs.finalScore >= 55 ? "#38bdf8" : textDim;
+  const scoreColor = hasPct
+    ? pct >= 90
+      ? "#4ade80"
+      : pct >= 75
+        ? "#38bdf8"
+        : pct >= 50
+          ? "#fbbf24"
+          : pct < 30
+            ? "#f87171"
+            : textDim
+    : fs.finalScore >= 75
+      ? "#4ade80"
+      : fs.finalScore >= 55
+        ? "#38bdf8"
+        : textDim;
 
   const stackedTrack = (
     <div
@@ -366,6 +382,24 @@ export function FactorScoreBar({ factorScore, A = {}, compact = false }) {
           {fs.finalScore.toFixed(1)}
         </span>
         {stackedTrack}
+        {hasPct && (
+          <span
+            style={{
+              fontSize: 9.5,
+              fontWeight: 800,
+              color: scoreColor,
+              background: `${scoreColor}1a`,
+              border: `1px solid ${scoreColor}50`,
+              borderRadius: 3.5,
+              padding: "0.5px 4px",
+              lineHeight: "13px",
+              minWidth: 26,
+              textAlign: "center",
+            }}
+          >
+            P{Math.round(pct)}
+          </span>
+        )}
         {fs.rocPenaltyApplied && (
           <span
             title="ROC² Rollover — Theme Bonus zeroed"
@@ -390,6 +424,22 @@ export function FactorScoreBar({ factorScore, A = {}, compact = false }) {
             {fs.finalScore.toFixed(1)}
           </span>
           <span style={{ fontSize: 10, fontFamily: MONO, color: textMuted }}>/100</span>
+          {hasPct && (
+            <span
+              style={{
+                fontSize: 10,
+                fontFamily: MONO,
+                fontWeight: 800,
+                color: scoreColor,
+                background: `${scoreColor}1a`,
+                border: `1px solid ${scoreColor}50`,
+                borderRadius: 4,
+                padding: "0.5px 5px",
+              }}
+            >
+              P{Math.round(pct)}
+            </span>
+          )}
         </div>
 
         <div style={{ display: "inline-flex", alignItems: "center", gap: 4, flexWrap: "wrap" }}>
@@ -866,7 +916,7 @@ export function LeaderDossierCard({
         >
           {/* Left Column: Quant & Theme Exposure */}
           <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
-            <FactorScoreBar factorScore={dossier.factorScore} A={A} compact={false} />
+            <FactorScoreBar factorScore={dossier.factorScore} pct={factorPct} A={A} compact={false} />
 
             {/* EMA Stack Row */}
             <div

@@ -42,8 +42,10 @@ import IndustryRankPopover from "../lead/IndustryRankPopover.jsx";
 import {
   buildLeaderDossier,
   classifyEmaStack,
+  computeFactorScorePercentile,
   computeStopExtMetrics,
   computeTrendEfficiency,
+  factorScorePercentileColor,
   rankLiquidLeaders,
 } from "../lead/liquidLeaderMath.js";
 import LeaderDossierCard from "../lead/LeaderDossierCard.jsx";
@@ -164,62 +166,6 @@ function rankPctFromSorted(sortedAsc, val, minPeers) {
   if (val == null || !Number.isFinite(val) || !sortedAsc || sortedAsc.length < minPeers) return null;
   const better = sortedAsc.length - upperBoundAsc(sortedAsc, val);
   return Math.round((1 - better / sortedAsc.length) * 100);
-}
-
-// Pre-compute ThemePulse universe Factor Score distribution ONCE per (stockMap, tickerLayer)
-// so every ticker click gets an O(log N) ThemePulse-wide percentile (P1–P99).
-const _factorScoreDistCache = new WeakMap();
-
-function getFactorScoreDist(stockMap, tickerLayer) {
-  if (!stockMap || typeof stockMap !== "object") return null;
-  const prev = _factorScoreDistCache.get(stockMap);
-  if (prev && prev.tickerLayer === tickerLayer) return prev.sorted;
-  const rows = [];
-  for (const s of Object.values(stockMap)) {
-    if (!s?.ticker) continue;
-    const L = tickerLayer?.[s.ticker] || null;
-    rows.push({
-      t: s.ticker,
-      stock: s,
-      px: s.px_live ?? s.close ?? s.price ?? null,
-      chg: s.chg_live ?? s.change_pct ?? null,
-      zvr: s.rel_volume > 0 ? s.rel_volume : null,
-      cr: s.closing_range ?? s.cr_pct ?? null,
-      adr: s.adr20 ?? s.adr_pct ?? null,
-      rs: s.rs_rank ?? null,
-      r3m: s.return_3m ?? null,
-      off52: s.off_52w_high ?? s.pct_from_high ?? null,
-      ppCount: s.pp_count_30d ?? null,
-      mcapB: s.market_cap_raw ? s.market_cap_raw / 1e9 : null,
-      advM: s.avg_dollar_vol_raw ? s.avg_dollar_vol_raw / 1e6 : null,
-      layerObj: L,
-      layerRs: L?.now ?? null,
-      layerSt: L?.st ?? null,
-      roc2: L?.roc2 ?? null,
-    });
-  }
-  const ranked = rankLiquidLeaders(rows);
-  const sorted = ranked.rows
-    .map((r) => r.factorScore?.finalScore)
-    .filter((v) => typeof v === "number" && Number.isFinite(v))
-    .sort((a, b) => a - b);
-  _factorScoreDistCache.set(stockMap, { tickerLayer, sorted });
-  return sorted;
-}
-
-function factorScoreTone(score, pct, A) {
-  if (pct != null) {
-    if (pct >= 90) return A.green || "#4ade80";
-    if (pct >= 75) return A.cyan || "#38bdf8";
-    if (pct >= 50) return "#fbbf24";
-    if (pct < 30) return A.red || "#f87171";
-    return A.textDim || "#cbd5e1";
-  }
-  if (score == null) return A.textMuted || "#94a3b8";
-  if (score >= 70) return A.green || "#4ade80";
-  if (score >= 55) return A.cyan || "#38bdf8";
-  if (score >= 40) return "#fbbf24";
-  return A.textMuted || "#94a3b8";
 }
 
 // Compact CANSLIM composite (letter A+..F) from synchronously-available
@@ -799,15 +745,10 @@ export function ChartPanelInline({
   const factorScoreObj = leaderDossier?.factorScore || null;
   const factorScoreVal = factorScoreObj?.finalScore ?? null;
   const { factorScorePct, factorScoreTotal } = useMemo(() => {
-    if (factorScoreVal == null) return { factorScorePct: null, factorScoreTotal: 0 };
-    const dist = getFactorScoreDist(stockMap, tickerLayer);
-    const raw = rankPctFromSorted(dist, factorScoreVal, 10);
-    return {
-      factorScorePct: raw != null ? Math.min(99, Math.max(1, raw)) : null,
-      factorScoreTotal: dist?.length || 0,
-    };
+    const res = computeFactorScorePercentile(factorScoreVal, stockMap, tickerLayer);
+    return { factorScorePct: res.pct, factorScoreTotal: res.total };
   }, [factorScoreVal, stockMap, tickerLayer]);
-  const factorColor = factorScoreTone(factorScoreVal, factorScorePct, ARIA);
+  const factorColor = factorScorePercentileColor(factorScoreVal, factorScorePct, ARIA);
   const factorTip = factorScoreObj
     ? [
         `ThemePulse Factor Score ${factorScoreVal.toFixed(1)}/100${factorScorePct != null ? ` (P${factorScorePct} of ${factorScoreTotal.toLocaleString()} stocks)` : ""}`,

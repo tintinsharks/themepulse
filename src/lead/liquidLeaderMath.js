@@ -1311,3 +1311,85 @@ export function computeStopExtMetrics({
     actionable,
   };
 }
+
+// Pre-compute ThemePulse universe Factor Score distribution ONCE per (stockMap, tickerLayer)
+// so Intraday Movers, Chart Fundamentals, and Leader Dossier share the exact same O(log N)
+// ThemePulse-wide percentile (P1–P99).
+const _universeFactorScoreDist = new WeakMap();
+
+function upperBoundAsc(sortedAsc, target) {
+  let lo = 0;
+  let hi = sortedAsc.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if (sortedAsc[mid] <= target) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+
+export function getUniverseFactorScoreDist(stockMap, tickerLayer = null) {
+  if (!stockMap || typeof stockMap !== "object") return null;
+  const prev = _universeFactorScoreDist.get(stockMap);
+  if (prev && prev.tickerLayer === tickerLayer) return prev.sorted;
+  const rows = [];
+  for (const s of Object.values(stockMap)) {
+    if (!s?.ticker) continue;
+    const L = tickerLayer?.[s.ticker] || null;
+    rows.push({
+      t: s.ticker,
+      stock: s,
+      px: s.px_live ?? s.close ?? s.price ?? null,
+      chg: s.chg_live ?? s.change_pct ?? null,
+      zvr: s.rel_volume > 0 ? s.rel_volume : null,
+      cr: s.closing_range ?? s.cr_pct ?? null,
+      adr: s.adr20 ?? s.adr_pct ?? null,
+      rs: s.rs_rank ?? null,
+      r3m: s.return_3m ?? null,
+      off52: s.off_52w_high ?? s.pct_from_high ?? null,
+      ppCount: s.pp_count_30d ?? null,
+      mcapB: s.market_cap_raw ? s.market_cap_raw / 1e9 : null,
+      advM: s.avg_dollar_vol_raw ? s.avg_dollar_vol_raw / 1e6 : null,
+      layerObj: L,
+      layerRs: L?.now ?? null,
+      layerSt: L?.st ?? null,
+      roc2: L?.roc2 ?? null,
+    });
+  }
+  const ranked = rankLiquidLeaders(rows);
+  const sorted = ranked.rows
+    .map((r) => r.factorScore?.finalScore)
+    .filter((v) => typeof v === "number" && Number.isFinite(v))
+    .sort((a, b) => a - b);
+  _universeFactorScoreDist.set(stockMap, { tickerLayer, sorted });
+  return sorted;
+}
+
+export function computeFactorScorePercentile(score, stockMap, tickerLayer = null) {
+  if (typeof score !== "number" || !Number.isFinite(score)) {
+    return { pct: null, total: 0 };
+  }
+  const sorted = getUniverseFactorScoreDist(stockMap, tickerLayer);
+  if (!sorted || sorted.length < 10) return { pct: null, total: sorted?.length || 0 };
+  const better = sorted.length - upperBoundAsc(sorted, score);
+  const raw = Math.round((1 - better / sorted.length) * 100);
+  return {
+    pct: Math.min(99, Math.max(1, raw)),
+    total: sorted.length,
+  };
+}
+
+export function factorScorePercentileColor(score, pct, A = {}) {
+  if (typeof pct === "number" && Number.isFinite(pct)) {
+    if (pct >= 90) return A.green || "#4ade80";
+    if (pct >= 75) return A.cyan || "#38bdf8";
+    if (pct >= 50) return "#fbbf24";
+    if (pct < 30) return A.red || "#f87171";
+    return A.textDim || "#cbd5e1";
+  }
+  if (typeof score !== "number" || !Number.isFinite(score)) return A.textMuted || "#94a3b8";
+  if (score >= 70) return A.green || "#4ade80";
+  if (score >= 55) return A.cyan || "#38bdf8";
+  if (score >= 40) return "#fbbf24";
+  return A.textMuted || "#94a3b8";
+}
