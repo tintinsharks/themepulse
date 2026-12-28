@@ -5,8 +5,10 @@ on:
     branches: [main]
     paths-ignore:
       - "public/**"
+      - "!public/data/chain_taxonomy.json"
       - "*.md"
   pull_request:
+  workflow_dispatch:
 
 jobs:
   verify:

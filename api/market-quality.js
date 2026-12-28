@@ -355,7 +355,6 @@ export function scoreVolatility(vix, cboeSentiment = null) {
 
 function scoreTrend(quotes, monitor) {
   const spy = quotes.SPY || {};
-  const qqq = quotes.QQQ || {};
   const indices = monitor?.indices || {};
   const spyMa = indices.SPY || {};
   const qqqMa = indices.QQQ || {};
@@ -504,11 +503,6 @@ function scoreMomentum(sectorQuotes) {
 
   // Participation score
   const participationScore = pct(positive, 0, 11) * 0.5;
-
-  // Spread between top 3 and bottom 3
-  const top3Avg = sectors.slice(0, 3).reduce((s, x) => s + x.change, 0) / 3;
-  const bot3Avg = sectors.slice(-3).reduce((s, x) => s + x.change, 0) / 3;
-  const spread = top3Avg - bot3Avg;
 
   // Leadership quality
   const leadershipScore = leader.change > 0 ? Math.min(leader.change * 10, 25) : 0;
@@ -799,7 +793,7 @@ function buildTrendSummary(monitor, breadthData) {
 }
 
 function generateAnalysis(total, scores, decision) {
-  const { volatility, trend, breadth, momentum, macro, execution } = scores;
+  const { volatility, breadth, momentum, macro } = scores;
   const parts = [];
 
   if (decision === "NO") {

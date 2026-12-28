@@ -196,7 +196,7 @@ function normalizeRow(r) {
 }
 
 // ── Fetch watchlist quotes (FMP primary, Finviz fallback) ──
-async function fetchWatchlist(cookies, tickers) {
+async function _fetchWatchlist(cookies, tickers) {
   if (!tickers || tickers.length === 0) return [];
 
   const fmpKey = process.env.FMP_API_KEY;
@@ -356,7 +356,7 @@ async function fetchWatchlistFinviz(cookies, tickers) {
   return results;
 }
 
-function parseQuotePage(ticker, html) {
+function _parseQuotePage(ticker, html) {
   // Extract key data from the snapshot table on finviz quote page
   const get = (label) => {
     // Pattern: <td ...>Label</td><td ...><b>Value</b></td>
@@ -403,7 +403,7 @@ function parseQuotePage(ticker, html) {
 }
 
 // ── Fetch top gainers ──
-async function fetchTopGainers(cookies) {
+async function _fetchTopGainers(cookies) {
   const url = `${FINVIZ_EXPORT_URL}?v=152&s=ta_topgainers&f=cap_midover&o=-change`;
 
   const resp = await fetchT(url, {
@@ -524,7 +524,7 @@ async function fetchThemeUniverse(cookies, tickers) {
 }
 
 // ── Fetch premarket/afterhours movers ──
-async function fetchPremarketMovers(cookies) {
+async function _fetchPremarketMovers(cookies) {
   const url = `${FINVIZ_EXPORT_URL}?v=152&f=cap_midover,ta_gap_u1&o=-gap`;
 
   const resp = await fetchT(url, {
@@ -1603,7 +1603,6 @@ export default async function handler(req, res) {
 
     // Deduplicate all tickers into one set
     const allTickers = [...new Set([...watchlistTickers, ...universeTickers])];
-    const watchlistSet = new Set(watchlistTickers);
     const universeSet = new Set(universeTickers);
 
     if (allTickers.length > 0 && fmpKey) {
