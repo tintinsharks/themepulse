@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-28-1820",
-  "generatedAt": "2026-12-28T23:20:14.335Z",
+  "id": "zanger-2026-12-28-1832",
+  "generatedAt": "2026-12-28T23:32:15.508Z",
   "stamp": {
     "date": "2026-12-28",
-    "hhmm": "1820",
-    "pretty": "2026-12-28 18:20 ET",
+    "hhmm": "1832",
+    "pretty": "2026-12-28 18:32 ET",
     "hours": 18,
-    "minutes": 20,
+    "minutes": 32,
     "day": 1
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-28",
-  "subject": "🎯 Best Setups: OKTA, TENB, QLYS · 4 BO · ⚠️ 8 DMG | SPY -0.2% QQQ -0.3% — 18:20 ET",
+  "subject": "🎯 Best Setups: OKTA, TENB, QLYS · 4 BO · ⚠️ 8 DMG | SPY -0.2% QQQ -0.3% — 18:32 ET",
   "breakoutCount": 4,
   "moverCount": 4,
   "market": {
@@ -67,26 +67,26 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 738.7869,
-        "change": 0.21,
-        "changePct": 0.03
+        "price": 738.9,
+        "change": 0.32,
+        "changePct": 0.04
       },
       {
         "name": "Nasdaq 100",
-        "price": 679.08,
-        "change": 0.41,
-        "changePct": 0.06
+        "price": 679.29,
+        "change": 0.62,
+        "changePct": 0.09
       },
       {
         "name": "Russell 2000",
-        "price": 267.3266,
-        "change": 0.12,
+        "price": 267.32,
+        "change": 0.11,
         "changePct": 0.04
       },
       {
         "name": "Dow",
-        "price": 504.1835,
-        "change": 0.1,
+        "price": 504.1601,
+        "change": 0.08,
         "changePct": 0.02
       },
       {
@@ -97,15 +97,15 @@
       },
       {
         "name": "Gold",
-        "price": 3608.5,
-        "change": 1.5,
-        "changePct": 0.04158581
+        "price": 3609.8,
+        "change": 2.8,
+        "changePct": 0.07762684
       },
       {
         "name": "BTC/USD",
-        "price": 48742.58,
-        "change": -498.686,
-        "changePct": -1.01274
+        "price": 49056.96,
+        "change": -184.306,
+        "changePct": -0.37429
       }
     ],
     "vix": {
@@ -174,11 +174,11 @@
       "Market Quality 68/100 (CAUTION · REDUCED size · Uptrend). Mixed/selective tape — stick to A+ leaders and reduced sizing.",
       "Index action: SPY -0.22% (CR 88%) · QQQ -0.32% (CR 90%) · IWM -0.32% (CR 37%) · DIA -0.09% (CR 72%).",
       "Breadth & rotation: 44% of liquid leaders green intraday (358↑ / 464↓); 4/11 sectors positive (leaders: XLE +0.4%, XLP +0.3%; laggards: XLC -0.9%, XLY -0.4%); 55% of stocks >50MA; Stockbee 4% movers 52↑ vs 10↓ (T2108 46.8%).",
-      "Tape & risk: VIX 15.43 (+4.1%) — low volatility · 10Y yield 5.04% (+0.1%) · ⚠️ 8 RS 90+ leaders hit hard on volume."
+      "Tape & risk: VIX 15.43 (+4.1%) — low volatility · 10Y yield 5.04% (+0.1%) · Breakout hold rate 4/4 (100%) · ⚠️ 8 RS 90+ leaders hit hard on volume."
     ]
   },
   "delta": {
-    "hasPriorState": false,
+    "hasPriorState": true,
     "newBreakoutCount": 0,
     "fadedCount": 0,
     "fadedBreakouts": [],
@@ -294,12 +294,12 @@
       "headline": ""
     },
     {
-      "ticker": "GEMI",
-      "company": "Gemini Space Station, Inc. Class A Common Stock",
-      "chg": 15.36,
-      "volume": 306093,
+      "ticker": "CCU",
+      "company": "Compania Cervecerias Unidas S.A.",
+      "chg": 12.71,
+      "volume": 13437,
       "category": "DOG",
-      "headline": "Gemini Space Station (GEMI) director Winklevoss Capital Fund bought 1,183,462 shares for $1.48M at $1.25 - Quantisnow [12/28/2026 11:04 PM]"
+      "headline": "Is Central Puerto (CEPU) Stock Undervalued Right Now? - Yahoo Finance [12/25/2026 1:40 PM]"
     },
     {
       "ticker": "CRML",
@@ -3704,44 +3704,18 @@
         "url": "https://finance.yahoo.com/technology/ai/articles/ai-hackers-set-table-cybersecurity-050100500.html"
       }
     ],
-    "ZS": [
+    "TRMD": [
       {
-        "title": "Are SIF, ZS, RSSS, SHLS Obtaining Fair Deals for their Shareholders?",
+        "title": "TORM plc: Financial Calendar 2027",
         "source": "",
-        "date": "Dec-22-26 08:21PM",
-        "url": "/news/436143/are-sif-zs-rsss-shls-obtaining-fair-deals-for-their-shareholders"
+        "date": "Dec-21-26 02:29AM",
+        "url": "/news/435402/torm-plc-financial-calendar-2027"
       },
       {
-        "title": "Cybersecurity leads 2027 M&A consolidation as tech deal volume hits $1.09T",
+        "title": "TORM plc capital increase in connection with exercise of Restricted Share Units as part of TORM's incentive program",
         "source": "",
-        "date": "04:07PM",
-        "url": "https://finance.yahoo.com/technology/articles/cybersecurity-leads-2027-m-consolidation-210712529.html"
-      },
-      {
-        "title": "CrowdStrikes $43.9B all-stock acquisition of Zscaler: deal math, synergies and risks",
-        "source": "",
-        "date": "03:51PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/crowdstrike-43-9b-stock-acquisition-205103974.html"
-      }
-    ],
-    "SN": [
-      {
-        "title": "These Are The 10 S&P 500 Stocks That Analysts Like Most For 2027",
-        "source": "",
-        "date": "Today 07:31AM",
-        "url": "https://www.investors.com/news/sp500-stocks-top-ten-analysts-like?mod=IBD_FV"
-      },
-      {
-        "title": "SharkNinja sell-off over FDA mask inquiry presents buying opportunity, says Jefferies",
-        "source": "",
-        "date": "Dec-24-26 11:30AM",
-        "url": "https://finance.yahoo.com/healthcare/articles/sharkninja-sell-off-over-fda-163000393.html"
-      },
-      {
-        "title": "SharkNinja Stock Rebounds From FDA Probe Into CryoGlow Masks",
-        "source": "",
-        "date": "Dec-23-26 01:54PM",
-        "url": "https://www.investors.com/news/technology/sharkninja-stock-rebounds-fda-probe-cryoglow-masks?mod=IBD_FV"
+        "date": "Dec-16-26 03:58AM",
+        "url": "/news/434008/torm-plc-capital-increase-in-connection-with-exercise-of-restricted-share-units-as-part-of-torms-incentive-program"
       }
     ],
     "DLTR": [
@@ -3764,96 +3738,6 @@
         "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-and-nasdaq-poised-for-weaker-start-in-last-trading-week-of-2027/card/consumer-staples-stocks-rally-as-investors-get-defensive-u3myUbRwTaj1uOhe9IWp?mod=mw_FV"
       }
     ],
-    "U": [
-      {
-        "title": "'Everywhere we look, the Creator Economy is winning.' Platforms that embrace user-generated content are beating 'closed' rivals, analyst says",
-        "source": "",
-        "date": "Dec-27-26 05:04PM",
-        "url": "https://finance.yahoo.com/media-advertising/articles/everywhere-look-creator-economy-winning-220401911.html"
-      },
-      {
-        "title": "Citi's Top US Interactive Media & Entertainment Stock Picks",
-        "source": "",
-        "date": "Dec-24-26 07:19AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/citi-top-us-interactive-media-121926701.html"
-      },
-      {
-        "title": "Dow Jones Credit Card Giant Visa, GE Aerospace In Or Near Buy Zones",
-        "source": "",
-        "date": "Dec-15-26 12:12PM",
-        "url": "https://www.investors.com/stock-lists/stocks-near-a-buy-zone/dow-jones-visa-stock-v-new-buy-point?mod=IBD_FV"
-      }
-    ],
-    "TRMD": [
-      {
-        "title": "TORM plc: Financial Calendar 2027",
-        "source": "",
-        "date": "Dec-21-26 02:29AM",
-        "url": "/news/435402/torm-plc-financial-calendar-2027"
-      },
-      {
-        "title": "TORM plc capital increase in connection with exercise of Restricted Share Units as part of TORM's incentive program",
-        "source": "",
-        "date": "Dec-16-26 03:58AM",
-        "url": "/news/434008/torm-plc-capital-increase-in-connection-with-exercise-of-restricted-share-units-as-part-of-torms-incentive-program"
-      }
-    ],
-    "TENB": [
-      {
-        "title": "Tenable Demonstrates the Power of Anthropic's Claude Opus 5.6 to Prioritize Critical Cyber Attack Paths",
-        "source": "",
-        "date": "Dec-21-26 05:19PM",
-        "url": "/news/435774/tenable-demonstrates-the-power-of-anthropics-claude-opus-56-to-prioritize-critical-cyber-attack-paths"
-      },
-      {
-        "title": "Tenable Named a Visionary Leader in Frost Radar for Exposure Assessment & Prioritization, 2026",
-        "source": "",
-        "date": "09:00AM",
-        "url": "/news/435636/tenable-named-a-visionary-leader-in-frost-radar-for-exposure-assessment-prioritization-2026"
-      },
-      {
-        "title": "Tenable Brings AI Model Independence to Exposure Management",
-        "source": "",
-        "date": "Dec-17-26 09:00AM",
-        "url": "/news/434774/tenable-brings-ai-model-independence-to-exposure-management"
-      }
-    ],
-    "PD": [
-      {
-        "title": "PagerDuty to Host Product Session",
-        "source": "",
-        "date": "Dec-18-26 08:00AM",
-        "url": "/news/435178/pagerduty-to-host-product-session"
-      }
-    ],
-    "YOU": [
-      {
-        "title": "Airport Security Stock Forms Bullish Chart As Company Expands Beyond Travel",
-        "source": "",
-        "date": "Dec-23-26 01:59PM",
-        "url": "https://www.investors.com/stock-lists/sector-leaders/clear-secure-you-stock-airports-travel?mod=IBD_FV"
-      }
-    ],
-    "ANF": [
-      {
-        "title": "A Santa Claus Rally For Retail Stocks Despite Cuba. This Is Why.",
-        "source": "",
-        "date": "Today 01:27PM",
-        "url": "https://www.investors.com/news/retail-stocks-anf-olli-dltr-santa-claus-rally?mod=IBD_FV"
-      },
-      {
-        "title": "Analyst says Nike has a major problem: 'Big is the enemy of cool'",
-        "source": "",
-        "date": "Dec-18-26 01:07PM",
-        "url": "https://finance.yahoo.com/markets/stocks/article/analyst-says-nike-has-a-major-problem-big-is-the-enemy-of-cool-180715462.html"
-      },
-      {
-        "title": "These IBD 50 Stocks Look To Capitalize on Holiday Spending",
-        "source": "",
-        "date": "12:42PM",
-        "url": "https://www.investors.com/stock-lists/ibd-50/sharkninja-hasbro-abercrombie-fitch-consumer-stocks-holidays?mod=IBD_FV"
-      }
-    ],
     "AMC": [
       {
         "title": "AMC Theatres Celebrates a Record-Breaking Christmas, Setting All-Time Revenue Records for Christmas Eve, Christmas Day, and the Day After Christmas",
@@ -3874,12 +3758,80 @@
         "url": "https://finance.yahoo.com/markets/stocks/articles/xerox-stock-more-100-cybersecurity-130600285.html"
       }
     ],
+    "ZS": [
+      {
+        "title": "Are SIF, ZS, RSSS, SHLS Obtaining Fair Deals for their Shareholders?",
+        "source": "",
+        "date": "Dec-22-26 08:21PM",
+        "url": "/news/436143/are-sif-zs-rsss-shls-obtaining-fair-deals-for-their-shareholders"
+      },
+      {
+        "title": "Cybersecurity leads 2027 M&A consolidation as tech deal volume hits $1.09T",
+        "source": "",
+        "date": "04:07PM",
+        "url": "https://finance.yahoo.com/technology/articles/cybersecurity-leads-2027-m-consolidation-210712529.html"
+      },
+      {
+        "title": "CrowdStrikes $43.9B all-stock acquisition of Zscaler: deal math, synergies and risks",
+        "source": "",
+        "date": "03:51PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/crowdstrike-43-9b-stock-acquisition-205103974.html"
+      }
+    ],
+    "U": [
+      {
+        "title": "'Everywhere we look, the Creator Economy is winning.' Platforms that embrace user-generated content are beating 'closed' rivals, analyst says",
+        "source": "",
+        "date": "Dec-27-26 05:04PM",
+        "url": "https://finance.yahoo.com/media-advertising/articles/everywhere-look-creator-economy-winning-220401911.html"
+      },
+      {
+        "title": "Citi's Top US Interactive Media & Entertainment Stock Picks",
+        "source": "",
+        "date": "Dec-24-26 07:19AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/citi-top-us-interactive-media-121926701.html"
+      },
+      {
+        "title": "Dow Jones Credit Card Giant Visa, GE Aerospace In Or Near Buy Zones",
+        "source": "",
+        "date": "Dec-15-26 12:12PM",
+        "url": "https://www.investors.com/stock-lists/stocks-near-a-buy-zone/dow-jones-visa-stock-v-new-buy-point?mod=IBD_FV"
+      }
+    ],
+    "YOU": [
+      {
+        "title": "Airport Security Stock Forms Bullish Chart As Company Expands Beyond Travel",
+        "source": "",
+        "date": "Dec-23-26 01:59PM",
+        "url": "https://www.investors.com/stock-lists/sector-leaders/clear-secure-you-stock-airports-travel?mod=IBD_FV"
+      }
+    ],
     "NTSK": [
       {
         "title": "Cybersecurity is turning into the next big AI trade after an 'unprecedented' wave of attacks",
         "source": "",
         "date": "Dec-22-26 11:40AM",
         "url": "https://www.marketwatch.com/story/cybersecurity-is-turning-into-the-next-big-ai-trade-after-an-unprecedented-wave-of-attacks-529e807c?mod=mw_FV"
+      }
+    ],
+    "SN": [
+      {
+        "title": "These Are The 10 S&P 500 Stocks That Analysts Like Most For 2027",
+        "source": "",
+        "date": "Today 07:31AM",
+        "url": "https://www.investors.com/news/sp500-stocks-top-ten-analysts-like?mod=IBD_FV"
+      },
+      {
+        "title": "SharkNinja sell-off over FDA mask inquiry presents buying opportunity, says Jefferies",
+        "source": "",
+        "date": "Dec-24-26 11:30AM",
+        "url": "https://finance.yahoo.com/healthcare/articles/sharkninja-sell-off-over-fda-163000393.html"
+      },
+      {
+        "title": "SharkNinja Stock Rebounds From FDA Probe Into CryoGlow Masks",
+        "source": "",
+        "date": "Dec-23-26 01:54PM",
+        "url": "https://www.investors.com/news/technology/sharkninja-stock-rebounds-fda-probe-cryoglow-masks?mod=IBD_FV"
       }
     ],
     "APPN": [
@@ -3914,6 +3866,54 @@
         "source": "",
         "date": "07:12AM",
         "url": "https://finance.yahoo.com/markets/stocks/articles/markets-live-small-cap-wrap-071200549.html"
+      }
+    ],
+    "TENB": [
+      {
+        "title": "Tenable Demonstrates the Power of Anthropic's Claude Opus 5.6 to Prioritize Critical Cyber Attack Paths",
+        "source": "",
+        "date": "Dec-21-26 05:19PM",
+        "url": "/news/435774/tenable-demonstrates-the-power-of-anthropics-claude-opus-56-to-prioritize-critical-cyber-attack-paths"
+      },
+      {
+        "title": "Tenable Named a Visionary Leader in Frost Radar for Exposure Assessment & Prioritization, 2026",
+        "source": "",
+        "date": "09:00AM",
+        "url": "/news/435636/tenable-named-a-visionary-leader-in-frost-radar-for-exposure-assessment-prioritization-2026"
+      },
+      {
+        "title": "Tenable Brings AI Model Independence to Exposure Management",
+        "source": "",
+        "date": "Dec-17-26 09:00AM",
+        "url": "/news/434774/tenable-brings-ai-model-independence-to-exposure-management"
+      }
+    ],
+    "ANF": [
+      {
+        "title": "A Santa Claus Rally For Retail Stocks Despite Cuba. This Is Why.",
+        "source": "",
+        "date": "Today 01:27PM",
+        "url": "https://www.investors.com/news/retail-stocks-anf-olli-dltr-santa-claus-rally?mod=IBD_FV"
+      },
+      {
+        "title": "Analyst says Nike has a major problem: 'Big is the enemy of cool'",
+        "source": "",
+        "date": "Dec-18-26 01:07PM",
+        "url": "https://finance.yahoo.com/markets/stocks/article/analyst-says-nike-has-a-major-problem-big-is-the-enemy-of-cool-180715462.html"
+      },
+      {
+        "title": "These IBD 50 Stocks Look To Capitalize on Holiday Spending",
+        "source": "",
+        "date": "12:42PM",
+        "url": "https://www.investors.com/stock-lists/ibd-50/sharkninja-hasbro-abercrombie-fitch-consumer-stocks-holidays?mod=IBD_FV"
+      }
+    ],
+    "PD": [
+      {
+        "title": "PagerDuty to Host Product Session",
+        "source": "",
+        "date": "Dec-18-26 08:00AM",
+        "url": "/news/435178/pagerduty-to-host-product-session"
       }
     ]
   },
