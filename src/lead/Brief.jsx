@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Card, ChangesPanel, EarningsBadge, FlagButton, MONO, TierMark, closingRange, etClock, th, useRvolProfiles, useScanQuotes, zvrFor } from "./core.jsx";
 import { useMarketQuality } from "../marketQualityStore.js";
 import { collectBriefTickers, evalPivotStatus, matchMacroLive, normalizeWrittenBrief } from "./briefLive.js";
-import RotationView from "./Rotation.jsx";
+import ThemeHeatView from "./ThemeHeatView.jsx";
 import ZangerBriefSection from "./ZangerBriefSection.jsx";
 
 // ── Written desk notes (merged into Live Brief as collapsible drawer) ────
@@ -626,6 +626,7 @@ function readInitialSubtab() {
     if (qs.get("preset") || window.location.hash === "#goto") return "live";
     const saved = localStorage.getItem(SUBTAB_STORAGE_KEY);
     if (saved === "desk") return "live";
+    if (saved === "heat") return "rotation";
     if (VALID_SUBTABS.has(saved)) return saved;
   } catch { /* ignore */ }
   return "live";
@@ -761,14 +762,14 @@ function BriefPanel(props) {
       label: "◫ Split",
       date: null,
       accent: A.cyan,
-      tip: "Side-by-side Breakouts & Intraday Movers (left) + Theme Rotation (right) on desktop · auto-stacks on narrow screens",
+      tip: "Side-by-side Breakouts & Intraday Movers (left) + Theme Heat (right) on desktop · auto-stacks on narrow screens",
     },
     {
       id: "rotation",
-      label: "Theme Rotation",
+      label: "🔥 Theme Heat",
       date: rotDate,
       accent: A.purple || "#a78bfa",
-      tip: `What Changed Today & Theme/Layer RS Rotation${rotDate ? ` · layers as of ${rotDate}` : ""}`,
+      tip: `IronmanSec-style Theme Heat board (Turnover /45 · Breadth /25 · Momentum /30 + Live ROC² & Top-5 Overlay)${rotDate ? ` · as of ${rotDate}` : ""}`,
     },
   ];
 
@@ -894,28 +895,17 @@ function BriefPanel(props) {
 
   const renderRotationContent = () => (
     <div id="sec-rotation" style={{ scrollMarginTop: 104 }}>
-      <Card
+      <ThemeHeatView
         A={A}
-        title="Theme & Layer Rotation"
-        sub={rotDate
-          ? `All ${(props.layers || []).length} ThemePulse layers ranked 100→0 by live Layer RS & rotation flow · as of ${rotDate}`
-          : `All ${(props.layers || []).length} ThemePulse layers ranked 100→0 by live Layer RS & rotation flow`}
-      >
-        <RotationView
-          A={A}
-          layers={props.layers}
-          themes={props.themes}
-          dates={props.dates}
-          theme={props.theme}
-          lb={props.lb}
-          stockMap={props.stockMap}
-          members={props.members}
-          onTicker={props.onTicker}
-          chartTicker={props.chartTicker}
-          onLayer={props.onLayer}
-          onTheme={(id) => props.onTheme(id)}
-        />
-      </Card>
+        layers={props.layers}
+        themes={props.themes}
+        members={props.members}
+        stockMap={props.stockMap}
+        watchlist={props.watchlist}
+        setWatchlist={props.setWatchlist}
+        chartTicker={props.chartTicker}
+        onTicker={props.onTicker}
+      />
       <div style={{ marginTop: 10 }}>
         <button
           type="button"
