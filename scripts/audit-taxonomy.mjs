@@ -164,8 +164,12 @@ if (isDirectRun) {
 
   if (prune) {
     const { taxonomy: cleaned, removed, deduped } = pruneDeadCurated(tax, dash);
-    fs.writeFileSync(taxPath, JSON.stringify(cleaned));
-    console.log(`Pruned ${removed} dead curated tickers and ${deduped} duplicates from ${taxPath}`);
+    if (removed > 0 || deduped > 0) {
+      fs.writeFileSync(taxPath, JSON.stringify(cleaned));
+      console.log(`Pruned ${removed} dead curated tickers and ${deduped} duplicates from ${taxPath}`);
+    } else {
+      console.log(`No dead curated tickers or duplicates to prune in ${taxPath}`);
+    }
   }
 
   const freshTax = prune ? JSON.parse(fs.readFileSync(taxPath, "utf8")) : tax;

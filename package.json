@@ -18,6 +18,7 @@
     "scan:confluence": "node scripts/confluence-scan.mjs",
     "scan:atr": "node scripts/atr-alpha-scan.mjs",
     "audit:taxonomy": "node scripts/audit-taxonomy.mjs",
+    "prune:taxonomy": "node scripts/audit-taxonomy.mjs --prune-dead",
     "optimize:data": "node scripts/optimize-dashboard-data.mjs"
   },
   "dependencies": {
