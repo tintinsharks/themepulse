@@ -238,7 +238,7 @@ export function DailyChartSVG({
   rsRating = null,
   rsRatingColor = null,
   isIntraday = false,
-  defaultDailyBars = 315,
+  defaultDailyBars = 115,
   logScale = !isIntraday,
   onToggleLog = null,
   pivot30 = null,
@@ -251,8 +251,8 @@ export function DailyChartSVG({
   focusWindow = null,
 }) {
   const MAX_BARS = 504; // up to 2 years daily
-  const defaultBars = isIntraday ? Math.min(ohlc?.length || 65, 65) : defaultDailyBars;   // 8M (168) or 15M (315) daily, or ~5d 30m
-  const minVisible = isIntraday ? 15 : 30;
+  const defaultBars = isIntraday ? Math.min(ohlc?.length || 65, 65) : defaultDailyBars;   // 5M (115) default, or 3M/8M/15M daily, or ~5d 30m
+  const minVisible = isIntraday ? 15 : 25;
 
   // Visible window: endIdx is always the right edge (exclusive), visibleCount is how many bars to show
   const [visibleCount, setVisibleCount] = useState(() => focusWindow?.visibleCount || defaultBars);
@@ -267,6 +267,12 @@ export function DailyChartSVG({
   const [hoverI, setHoverI] = useState(null); // crosshair bar index (visible window)
   const CH_ARIA = useAriaTheme();
   const [showRS, setShowRS] = useState(() => { try { return localStorage.getItem("tp-chart-rs") !== "0"; } catch { return true; } });
+  const [candleStyle, setCandleStyle] = useState(() => {
+    try {
+      const s = localStorage.getItem("tp-chart-candle-style");
+      return s === "solid" || s === "hollow" ? s : "hollow";
+    } catch { return "hollow"; }
+  });
   const benchMap = useSpyCloses();
   const rvolAtTime = useMemo(
     () => (isIntraday && ohlc?.length ? computeRvolAtTime(ohlc) : null),
@@ -470,8 +476,11 @@ export function DailyChartSVG({
     const bars = ohlc.slice(start, end);
     if (bars.length === 0) return null;
 
-    const W = containerW, volH = 80, yAxisW = 48, pad = { l: 0, r: yAxisW, t: 16, b: 0 };
-    const volGap = 6;
+    const W = containerW;
+    const baseH = containerH || height || 515;
+    const volH = Math.round(Math.max(88, Math.min(132, baseH * (showDmi ? 0.19 : 0.23))));
+    const yAxisW = 56, pad = { l: 4, r: yAxisW, t: 16, b: 0 };
+    const volGap = 8;
     const dmiH = showDmi && volSubTab !== "dmi" && precomputed.dmiSeries ? 88 : 0;
     const dmiGap = dmiH > 0 ? 8 : 0;
     // Price panel fills the available container height while reserving exact space
@@ -479,11 +488,16 @@ export function DailyChartSVG({
     const hasRvolStrip = Boolean(isIntraday && volSubTab === "rvol" && rvolAtTime?.summary);
     const hasVcsStrip = Boolean(!isIntraday && volSubTab === "vcs" && precomputed.vcsSeries?.length);
     const footerReserve = 18 + (hasRvolStrip ? 22 : 0) + (hasVcsStrip ? 22 : 0);
-    const priceH = Math.max(170, Math.min(900, (containerH || 380) - volH - volGap - dmiH - dmiGap - pad.t - pad.b - footerReserve));
+    const priceH = Math.max(170, Math.min(900, baseH - volH - volGap - dmiH - dmiGap - pad.t - pad.b - footerReserve));
     const totalH = priceH + volGap + volH + dmiGap + dmiH + pad.t + pad.b;
     const chartRight = W - pad.r;
-    const barStep = (chartRight - pad.l) / bars.length;
-    const gap = barStep >= 3.2 ? 1 : barStep >= 2 ? 0.6 : 0.4;
+    // TradingView-style right-side breathing room (~6.5% of visible bars, 4–9 empty bar slots)
+    const rightOffsetBars = Math.max(4, Math.min(9, Math.round(bars.length * 0.065)));
+    const barStep = (chartRight - pad.l) / (bars.length + rightOffsetBars);
+    // Proportional ~70% body / ~30% whitespace gap so candles never smear together when zoomed in
+    const gap = barStep > 1.5
+      ? Math.max(0.6, Math.min(barStep * 0.30, barStep - 0.9))
+      : Math.max(0.25, barStep - 0.8);
     const bw = Math.max(0.8, barStep - gap);
     const rawMax = Math.max(...bars.map(b => b.high));
     const rawMin = Math.min(...bars.map(b => b.low));
@@ -575,6 +589,18 @@ export function DailyChartSVG({
       const padBot = (pMax - pMin || rawMax * 0.02) * 0.09;
       pMax += padTop;
       pMin = Math.max(0.01, pMin - padBot);
+    } else if (pMin > 0 && pMax > pMin) {
+      // TradingView-style 8% top/bottom vertical scale margins so highs/lows never touch frame edges
+      if (logScale) {
+        const ratio = Math.max(1.01, pMax / pMin);
+        const factor = Math.pow(ratio, 0.08);
+        pMax *= factor;
+        pMin = Math.max(0.01, pMin / factor);
+      } else {
+        const padY = (pMax - pMin) * 0.08;
+        pMax += padY;
+        pMin = Math.max(0.01, pMin - padY);
+      }
     }
 
     const pRange = pMax - pMin || 1;
@@ -653,11 +679,17 @@ export function DailyChartSVG({
           : null;
     const pivotGlobalIdx = pvActive?.pivotBarIdx ?? null;
     const entryHiColor = pvActive?.state === "TRIGGERED" ? "#22c55e" : "#f59e0b";
+    const tvUpColor = chLight ? "#089981" : "#26a69a";
+    const tvDownColor = "#f23645";
+    const useHollow = candleStyle !== "solid";
     bars.forEach((b, i) => {
       const gi = start + i;
       const x = pad.l + i * (bw + gap);
       const isUp = b.close >= b.open;
-      const candleColor = isUp ? "#2bb886" : "#f87171";
+      const prevCloseBar = gi > 0 ? ohlc[gi - 1].close : b.open;
+      const isNetUp = b.close >= prevCloseBar;
+      const candleColor = useHollow ? (isNetUp ? tvUpColor : tvDownColor) : (isUp ? tvUpColor : tvDownColor);
+      const isHollowBody = useHollow && isUp && bw >= 2.4;
       const isEntryBar = isIntraday && entryGlobalIdx != null && gi === entryGlobalIdx;
       const isSetupPivotBar =
         isIntraday &&
@@ -667,30 +699,51 @@ export function DailyChartSVG({
         !isEntryBar;
       const bodyTop = py(Math.max(b.open, b.close));
       const bodyBot = py(Math.min(b.open, b.close));
-      const bodyH = Math.max(isEntryBar ? 2 : 1, bodyBot - bodyTop);
-      const wickX = x + bw / 2;
+      const bodyH = Math.max(isEntryBar ? 2 : 1.1, bodyBot - bodyTop);
+      const hiY = py(b.high);
+      const loY = py(b.low);
+      const wickX = Math.round(x + bw / 2) + 0.5;
+      const wickStroke = isEntryBar ? entryHiColor : candleColor;
+      const wickW = isEntryBar ? 1.5 : bw >= 5 ? 1.1 : 1.0;
+      const bodyStrokeW = isEntryBar
+        ? 1.6
+        : isSetupPivotBar
+          ? 1.15
+          : isHollowBody
+            ? Math.min(1.25, Math.max(0.95, bw * 0.22))
+            : 0;
+      // Split upper & lower wicks so they stay razor-sharp and never bisect hollow candle interiors
+      if (bodyTop - hiY > 0.3) {
+        candleElements.push(
+          <line key={`wu${i}`} x1={wickX} y1={hiY} x2={wickX} y2={bodyTop}
+            stroke={wickStroke} strokeWidth={wickW} opacity={isEntryBar ? 1 : 0.92} />
+        );
+      }
+      if (loY - bodyBot > 0.3) {
+        candleElements.push(
+          <line key={`wl${i}`} x1={wickX} y1={bodyBot} x2={wickX} y2={loY}
+            stroke={wickStroke} strokeWidth={wickW} opacity={isEntryBar ? 1 : 0.92} />
+        );
+      }
       candleElements.push(
-        <line key={`w${i}`} x1={wickX} y1={py(b.high)} x2={wickX} y2={py(b.low)}
-          stroke={isEntryBar ? entryHiColor : candleColor}
-          strokeWidth={isEntryBar ? 1.5 : 0.9}
-          opacity={isEntryBar ? 1 : 0.9} />,
         <rect key={`b${i}`} x={x} y={bodyTop} width={bw} height={bodyH}
-          fill={candleColor} rx={Math.min(1, bw / 4)}
-          stroke={isEntryBar ? entryHiColor : isSetupPivotBar ? "#f59e0b" : "rgba(0,0,0,0.35)"}
-          strokeWidth={isEntryBar ? 1.6 : isSetupPivotBar ? 1.1 : 0.4}
+          fill={isHollowBody ? CH_ARIA.bg : candleColor}
+          rx={0.4}
+          stroke={isEntryBar ? entryHiColor : isSetupPivotBar ? "#f59e0b" : isHollowBody ? candleColor : "none"}
+          strokeWidth={bodyStrokeW}
           filter={isEntryBar ? "url(#tpGlow)" : undefined} />
       );
       const vol = b.volume || 0;
       const vh = Math.max(0.5, (vol / vMax) * volH);
       const vy = volTop + volH - vh;
       if (isIntraday) {
-        const vColor = isUp ? "#2bb886cc" : (chLight ? "#94a3b8cc" : "#f8717199");
+        const vColor = isUp ? "#26a69acc" : (chLight ? "#94a3b8cc" : "#f2364599");
         volElements.push(
           <rect key={`v${i}`} x={x} y={vy} width={bw} height={vh}
             fill={isEntryBar ? entryHiColor : vColor}
             stroke={isEntryBar ? entryHiColor : undefined}
             strokeWidth={isEntryBar ? 1.1 : 0}
-            opacity={isEntryBar ? 0.95 : 0.72} rx={0.4} />
+            opacity={isEntryBar ? 0.96 : 0.80} rx={0.3} />
         );
       } else {
         let vColor;
@@ -710,7 +763,7 @@ export function DailyChartSVG({
           }
         }
         volElements.push(
-          <rect key={`v${i}`} x={x} y={vy} width={bw} height={vh} fill={vColor} opacity={0.7} rx={0.3} />
+          <rect key={`v${i}`} x={x} y={vy} width={bw} height={vh} fill={vColor} opacity={0.82} rx={0.3} />
         );
         const prevClose = gi > 0 ? ohlc[gi - 1].close : b.open;
         const prevVol = gi > 0 ? (ohlc[gi - 1].volume || 0) : 0;
@@ -2119,11 +2172,37 @@ export function DailyChartSVG({
       }
     }
 
+    const fmtVolTick = (v) => {
+      if (!Number.isFinite(v) || v <= 0) return "";
+      if (v >= 1e9) return `${(v / 1e9).toFixed(1)}B`;
+      if (v >= 1e6) return `${(v / 1e6).toFixed(1)}M`;
+      if (v >= 1e3) return `${Math.round(v / 1e3)}K`;
+      return String(Math.round(v));
+    };
+    const volTicks = vMax > 0 ? [
+      { y: volTop + 7, label: fmtVolTick(vMax) },
+      { y: volTop + volH * 0.5, label: fmtVolTick(vMax * 0.5) },
+    ] : [];
+    const lastBar = bars.length ? bars[bars.length - 1] : null;
+    const prevLastBar = bars.length > 1 ? bars[bars.length - 2] : (start > 0 ? ohlc[start - 1] : null);
+    const lastIsUp = lastBar
+      ? (useHollow && prevLastBar ? lastBar.close >= prevLastBar.close : lastBar.close >= lastBar.open)
+      : true;
+    const lastColor = lastIsUp ? tvUpColor : tvDownColor;
+    const lastPricePill = lastBar ? {
+      x: pad.l + (bars.length - 1) * (bw + gap) + bw / 2,
+      y: py(lastBar.close),
+      price: lastBar.close,
+      label: `$${fmtPrice(lastBar.close)}`,
+      color: lastColor,
+    } : null;
+
     return {
       W, totalH, sepY, barCount: bars.length, totalBars: total, chartRight,
       rsLinePts, rsDots, rsCross, rsLabelY, rsEnd, rsBandTop, rsBandBot, divTint, rsPosD, rsNegD, rsZeroY,
-      barsVis: bars, bwPx: bw, gapPx: gap,
-      lastDot: bars.length ? { x: pad.l + (bars.length - 1) * (bw + gap) + bw / 2, y: py(bars[bars.length - 1].close), color: bars[bars.length - 1].close >= bars[bars.length - 1].open ? "#2bb886" : "#f87171" } : null,
+      barsVis: bars, bwPx: bw, gapPx: gap, rightOffsetBars,
+      lastDot: lastPricePill ? { x: lastPricePill.x, y: lastPricePill.y, color: lastPricePill.color } : null,
+      lastPricePill, volTicks,
       candleElements, volElements, erMarkers, yAxisElements, xAxisElements,
       cprElements, pivotBgElements, orElements, pivotElements, guiraoPivotEl,
       vcsBoxBgEl, vcsBoxFgEl,
@@ -2143,7 +2222,7 @@ export function DailyChartSVG({
       rsiOverboughtPathD, rsiOversoldPathD, rvolPane, rvolSlice, vcsPane, vcsSlice,
       dmiSubPane, dmiBottomPane, dmiCandleMarkers,
     };
-  }, [ohlc, precomputed, quarters, visibleCount, endIdx, containerW, containerH, benchMap, owned, CH_ARIA, isIntraday, logScale, pivot30, showCpr, showDmi, rvolAtTime, rvolSurge, volSubTab, stock, guiraoResistance, patternResult, tradeMarkers, focusCampaignId]);
+  }, [ohlc, precomputed, quarters, visibleCount, endIdx, containerW, containerH, height, benchMap, owned, CH_ARIA, isIntraday, candleStyle, logScale, pivot30, showCpr, showDmi, rvolAtTime, rvolSurge, volSubTab, stock, guiraoResistance, patternResult, tradeMarkers, focusCampaignId]);
 
   // Wheel zoom — LightweightCharts style: right edge stays pinned,
   // ~3 bars per wheel tick (deltaY normalized to ±1 for trackpad smoothness)
@@ -2168,7 +2247,8 @@ export function DailyChartSVG({
       const rect = svgRef.current.getBoundingClientRect();
       const t = ohlc.length;
       const vis = Math.max(1, Math.min(visibleCount, t));
-      const pxPerBar = rect.width / vis;
+      const rightOff = Math.max(4, Math.min(9, Math.round(vis * 0.065)));
+      const pxPerBar = Math.max(1, (rect.width - 60) / (vis + rightOff));
       const dx = ev.clientX - dragRef.current.startX;
       const barShift = Math.round(dx / pxPerBar);
       const newEnd = Math.max(vis, Math.min(t, dragRef.current.startEndIdx - barShift));
@@ -2598,6 +2678,22 @@ export function DailyChartSVG({
         {chartData.guiraoPivotEl}
         {chartData.vcsBoxFgEl}
         {chartData.tradeFgElements}
+        {chartData.lastPricePill && (() => {
+          const lp = chartData.lastPricePill;
+          const pyClamped = Math.max(chartData.padT + 7, Math.min(chartData.padT + chartData.priceH - 7, lp.y));
+          return (
+            <g pointerEvents="none">
+              <line x1={lp.x} y1={lp.y} x2={chartData.chartRight} y2={lp.y}
+                stroke={lp.color} strokeWidth={0.75} strokeDasharray="2.5,2.5" opacity={0.55} />
+              <rect x={chartData.chartRight + 2} y={pyClamped - 6.5} width={52} height={13} rx={2.5}
+                fill={lp.color} opacity={0.96} />
+              <text x={chartData.chartRight + 28} y={pyClamped + 2.8} textAnchor="middle"
+                fontSize={7.8} fontWeight={800} fill="#ffffff" fontFamily="ui-monospace,monospace">
+                {lp.label}
+              </text>
+            </g>
+          );
+        })()}
         {chartData.lastDot && (
           <circle cx={chartData.lastDot.x} cy={chartData.lastDot.y} r={2.6} fill={chartData.lastDot.color} filter="url(#tpGlow)">
             <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite" />
@@ -2705,6 +2801,26 @@ export function DailyChartSVG({
             </text>
           </>
         )}
+        <text
+          x={chartData.chartRight + (isIntraday ? 4 : 28)}
+          y={10}
+          fontSize={7.5}
+          fontFamily="ui-monospace,monospace"
+          fontWeight={800}
+          fill={candleStyle !== "solid" ? "#26a69a" : CH_ARIA.textMuted}
+          style={{ cursor: "pointer", userSelect: "none" }}
+          onMouseDown={(e) => e.stopPropagation()}
+          onClick={() => setCandleStyle((prev) => {
+            const next = prev === "solid" ? "hollow" : "solid";
+            try { localStorage.setItem("tp-chart-candle-style", next); } catch {}
+            return next;
+          })}
+        >
+          <title>{candleStyle !== "solid"
+            ? "TradingView Hollow Candles active (color = net change vs prior close, hollow = close ≥ open, solid = close < open) — click for Solid"
+            : "Solid Candles active (color = close vs open) — click for TradingView Hollow Candles"}</title>
+          {candleStyle !== "solid" ? "HC" : "SOL"}
+        </text>
         {volSubTab === "rvol" && isIntraday && chartData.rvolPane && (() => {
           const { padL, chartRight } = chartData;
           const { rvolBarElements, rvolCumPathD, lastCumX, lastCumY, lastCumVal, refLevels } = chartData.rvolPane;
@@ -2744,8 +2860,18 @@ export function DailyChartSVG({
             </>
           );
         })()}
+        {volSubTab === "vol" && chartData.volTicks?.map((vt, idx) => (
+          <g key={`vt_${idx}`} pointerEvents="none">
+            <line x1={chartData.padL} y1={vt.y} x2={chartData.chartRight} y2={vt.y}
+              stroke={CH_ARIA.border} strokeWidth={0.45} strokeDasharray="2,4" opacity={0.45} />
+            <text x={chartData.chartRight + 4} y={vt.y + 2.5} fontSize={7.2}
+              fill={CH_ARIA.textMuted} fontFamily="ui-monospace,monospace" opacity={0.85}>
+              {vt.label}
+            </text>
+          </g>
+        ))}
         {volSubTab === "vol" && chartData.volElements}
-        {volSubTab === "vol" && chartData.volMaPts && <polyline points={chartData.volMaPts} fill="none" stroke="#fbbf24" strokeWidth={1} opacity={0.5} />}
+        {volSubTab === "vol" && chartData.volMaPts && <polyline points={chartData.volMaPts} fill="none" stroke="#f59e0b" strokeWidth={1.25} opacity={0.85} />}
         {volSubTab === "rsi" && (() => {
           const { volTop, volH, chartRight, padL, rsiPathD, lastRsiX, lastRsiY, lastRsi } = chartData;
           const yRef = (v) => volTop + (1 - v / 100) * volH;

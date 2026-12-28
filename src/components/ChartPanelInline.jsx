@@ -260,6 +260,12 @@ const SHORT_PUT_WINDOWS = {
   "30-45": { min: 30, max: 45 },
 };
 const TICKER_DEBOUNCE_MS = 120;
+const DAILY_LOOKBACK_PRESETS = [
+  { id: "5m", label: "5M", bars: 115, desc: "5.5 months (~115 sessions, TradingView default density)" },
+  { id: "8m", label: "8M", bars: 168, desc: "8 months (~168 sessions)" },
+  { id: "15m", label: "15M", bars: 315, desc: "15 months (~315 sessions)" },
+  { id: "3m", label: "3M", bars: 65, desc: "3 months (~65 sessions)" },
+];
 
 export function ChartPanelInline({
   ticker,
@@ -302,16 +308,18 @@ export function ChartPanelInline({
   }, []);
   const [dailyLookback, setDailyLookback] = useState(() => {
     try {
-      const saved = localStorage.getItem("themepulse-chart-lookback");
-      return saved === "8m" || saved === "15m" ? saved : "15m";
+      const saved = localStorage.getItem("themepulse-chart-lookback-v2");
+      return DAILY_LOOKBACK_PRESETS.some((p) => p.id === saved) ? saved : "5m";
     } catch {
-      return "15m";
+      return "5m";
     }
   });
+  const dailyLookbackPreset = DAILY_LOOKBACK_PRESETS.find((p) => p.id === dailyLookback) || DAILY_LOOKBACK_PRESETS[0];
   const toggleDailyLookback = useCallback(() => {
     setDailyLookback((prev) => {
-      const next = prev === "8m" ? "15m" : "8m";
-      try { localStorage.setItem("themepulse-chart-lookback", next); } catch {}
+      const idx = DAILY_LOOKBACK_PRESETS.findIndex((p) => p.id === prev);
+      const next = DAILY_LOOKBACK_PRESETS[(idx + 1) % DAILY_LOOKBACK_PRESETS.length].id;
+      try { localStorage.setItem("themepulse-chart-lookback-v2", next); } catch {}
       return next;
     });
   }, []);
@@ -1550,7 +1558,7 @@ export function ChartPanelInline({
             rsRating={rsRating}
             rsRatingColor={rsRatingColor}
             isIntraday={tf === "30m"}
-            defaultDailyBars={tf === "D" ? (dailyLookback === "8m" ? 168 : 315) : 315}
+            defaultDailyBars={tf === "D" ? dailyLookbackPreset.bars : 115}
             logScale={tf !== "30m" && logScale}
             onToggleLog={tf !== "30m" ? toggleLogScale : null}
             pivot30={tf === "30m" ? pivot30 : null}
@@ -2241,20 +2249,20 @@ export function ChartPanelInline({
                   <button
                     type="button"
                     onClick={toggleDailyLookback}
-                    title={dailyLookback === "8m" ? "Daily lookback: 8 months (~168 sessions) — click for 15M" : "Daily lookback: 15 months (~315 sessions) — click for 8M"}
+                    title={`Daily lookback: ${dailyLookbackPreset.desc} — click to cycle 5M / 8M / 15M / 3M`}
                     style={{
                       fontSize: 9.5,
                       fontFamily: MONO,
                       padding: "1.5px 5.5px",
                       borderRadius: 4,
                       cursor: "pointer",
-                      background: dailyLookback === "8m" ? "rgba(251,191,36,0.16)" : "transparent",
-                      border: `1px solid ${dailyLookback === "8m" ? "#fbbf24" : ARIA.border}`,
-                      color: dailyLookback === "8m" ? "#fbbf24" : ARIA.textMuted,
+                      background: dailyLookback === "5m" ? "rgba(38,166,154,0.16)" : dailyLookback === "3m" || dailyLookback === "8m" ? "rgba(251,191,36,0.16)" : "transparent",
+                      border: `1px solid ${dailyLookback === "5m" ? "#26a69a" : dailyLookback === "3m" || dailyLookback === "8m" ? "#fbbf24" : ARIA.border}`,
+                      color: dailyLookback === "5m" ? "#26a69a" : dailyLookback === "3m" || dailyLookback === "8m" ? "#fbbf24" : ARIA.textMuted,
                       fontWeight: 700,
                     }}
                   >
-                    {dailyLookback === "8m" ? "8M" : "15M"}
+                    {dailyLookbackPreset.label}
                   </button>
                 )}
                 {tf !== "30m" && (
