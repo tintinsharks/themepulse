@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-28-1832",
-  "generatedAt": "2026-12-28T23:32:15.508Z",
+  "id": "zanger-2026-12-28-1845",
+  "generatedAt": "2026-12-28T23:45:29.913Z",
   "stamp": {
     "date": "2026-12-28",
-    "hhmm": "1832",
-    "pretty": "2026-12-28 18:32 ET",
+    "hhmm": "1845",
+    "pretty": "2026-12-28 18:45 ET",
     "hours": 18,
-    "minutes": 32,
+    "minutes": 45,
     "day": 1
   },
   "clock": {
@@ -22,7 +22,7 @@
     "accent": "#4ade80"
   },
   "pipelineDate": "2026-12-28",
-  "subject": "🎯 Best Setups: OKTA, TENB, QLYS · 4 BO · ⚠️ 8 DMG | SPY -0.2% QQQ -0.3% — 18:32 ET",
+  "subject": "🎯 Best Setups: OKTA, TENB, QLYS · 4 BO · ⚠️ 8 DMG | SPY -0.2% QQQ -0.3% — 18:45 ET",
   "breakoutCount": 4,
   "moverCount": 4,
   "market": {
@@ -67,45 +67,45 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 738.9,
-        "change": 0.32,
-        "changePct": 0.04
-      },
-      {
-        "name": "Nasdaq 100",
-        "price": 679.29,
-        "change": 0.62,
-        "changePct": 0.09
-      },
-      {
-        "name": "Russell 2000",
-        "price": 267.32,
-        "change": 0.11,
-        "changePct": 0.04
-      },
-      {
-        "name": "Dow",
-        "price": 504.1601,
-        "change": 0.08,
+        "price": 738.7,
+        "change": 0.12,
         "changePct": 0.02
       },
       {
+        "name": "Nasdaq 100",
+        "price": 679.21,
+        "change": 0.54,
+        "changePct": 0.08
+      },
+      {
+        "name": "Russell 2000",
+        "price": 267.2725,
+        "change": 0.06,
+        "changePct": 0.02
+      },
+      {
+        "name": "Dow",
+        "price": 504.09,
+        "change": 0.01,
+        "changePct": 0
+      },
+      {
         "name": "Crude Oil",
-        "price": 80.14,
-        "change": 0.02,
-        "changePct": 0.02496256
+        "price": 80.13,
+        "change": 0.01,
+        "changePct": 0.01248128
       },
       {
         "name": "Gold",
-        "price": 3609.8,
-        "change": 2.8,
-        "changePct": 0.07762684
+        "price": 3615.3,
+        "change": 8.3,
+        "changePct": 0.23011
       },
       {
         "name": "BTC/USD",
-        "price": 49056.96,
-        "change": -184.306,
-        "changePct": -0.37429
+        "price": 49050.01,
+        "change": -191.256,
+        "changePct": -0.38841
       }
     ],
     "vix": {
@@ -3684,38 +3684,24 @@
     "fourOfFiveCount": 5
   },
   "headlines": {
-    "OKTA": [
+    "PLAY": [
       {
-        "title": "CIBR, HACK, BUG Hit Record Highs As Cybersecurity Rally Gains Steam - FTNT, PANW Scale New Peaks",
+        "title": "Dave & Buster's Announces Inducement Grants Under Nasdaq Listing Rule 5635(c)(4)",
         "source": "",
-        "date": "Dec-24-26 12:33PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/cibr-hack-bug-hit-record-173307628.html"
+        "date": "Dec-18-26 04:05PM",
+        "url": "/news/435332/dave-busters-announces-inducement-grants-under-nasdaq-listing-rule-5635c4"
       },
       {
-        "title": "Moderna's 700% moonshot and Nvidia's $1.2 trillion free fall are making 2026 the stock market's wildest ride in years",
+        "title": "Dave & Buster's gets a lift from cost cuts and EBITDA beat",
         "source": "",
-        "date": "08:00AM",
-        "url": "https://finance.yahoo.com/markets/article/modernas-700-moonshot-and-nvidias-12-trillion-free-fall-are-making-2026-the-stock-markets-wildest-ride-in-years-130000242.html"
+        "date": "Dec-15-26 08:34AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/dave-buster-gets-lift-cost-133400452.html"
       },
       {
-        "title": "AI Hackers Set the Table for Cybersecurity Companies",
+        "title": "MARKETS LIVE: FTSE falls to two-week low, Wall Street retreats into the red after sticky PPI",
         "source": "",
-        "date": "12:01AM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/ai-hackers-set-table-cybersecurity-050100500.html"
-      }
-    ],
-    "TRMD": [
-      {
-        "title": "TORM plc: Financial Calendar 2027",
-        "source": "",
-        "date": "Dec-21-26 02:29AM",
-        "url": "/news/435402/torm-plc-financial-calendar-2027"
-      },
-      {
-        "title": "TORM plc capital increase in connection with exercise of Restricted Share Units as part of TORM's incentive program",
-        "source": "",
-        "date": "Dec-16-26 03:58AM",
-        "url": "/news/434008/torm-plc-capital-increase-in-connection-with-exercise-of-restricted-share-units-as-part-of-torms-incentive-program"
+        "date": "07:12AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/markets-live-small-cap-wrap-071200549.html"
       }
     ],
     "DLTR": [
@@ -3738,44 +3724,18 @@
         "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-and-nasdaq-poised-for-weaker-start-in-last-trading-week-of-2027/card/consumer-staples-stocks-rally-as-investors-get-defensive-u3myUbRwTaj1uOhe9IWp?mod=mw_FV"
       }
     ],
-    "AMC": [
+    "APPN": [
       {
-        "title": "AMC Theatres Celebrates a Record-Breaking Christmas, Setting All-Time Revenue Records for Christmas Eve, Christmas Day, and the Day After Christmas",
+        "title": "Bahia Metals Corp. (CSE:BMT) Appoints Jürgen Uhlmann to Board of Directors",
         "source": "",
-        "date": "Today 06:55AM",
-        "url": "/news/436493/amc-theatres-celebrates-a-record-breaking-christmas-setting-all-time-revenue-records-for-christmas-eve-christmas-day-and-the-day-after-christmas"
+        "date": "Dec-18-26 07:26PM",
+        "url": "https://finance.yahoo.com/markets/commodities/articles/bahia-metals-corp-cse-bmt-002600710.html"
       },
       {
-        "title": "Disney Takes 2026-Can 'Avengers' Keep the Box Office Magic Going?",
+        "title": "Appian Celebrates 2026 EMEA Innovation Award Winners",
         "source": "",
-        "date": "Dec-27-26 05:25PM",
-        "url": "https://www.barrons.com/articles/disney-tops-2026-box-office-movies-avengers-stock-fa1d0a45?mod=bar_FV"
-      },
-      {
-        "title": "Xerox stock is up more than 100% on cybersecurity concerns: Is the rally built to last or paper thin?",
-        "source": "",
-        "date": "Dec-23-26 08:06AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/xerox-stock-more-100-cybersecurity-130600285.html"
-      }
-    ],
-    "ZS": [
-      {
-        "title": "Are SIF, ZS, RSSS, SHLS Obtaining Fair Deals for their Shareholders?",
-        "source": "",
-        "date": "Dec-22-26 08:21PM",
-        "url": "/news/436143/are-sif-zs-rsss-shls-obtaining-fair-deals-for-their-shareholders"
-      },
-      {
-        "title": "Cybersecurity leads 2027 M&A consolidation as tech deal volume hits $1.09T",
-        "source": "",
-        "date": "04:07PM",
-        "url": "https://finance.yahoo.com/technology/articles/cybersecurity-leads-2027-m-consolidation-210712529.html"
-      },
-      {
-        "title": "CrowdStrikes $43.9B all-stock acquisition of Zscaler: deal math, synergies and risks",
-        "source": "",
-        "date": "03:51PM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/crowdstrike-43-9b-stock-acquisition-205103974.html"
+        "date": "Dec-15-26 10:00AM",
+        "url": "/news/433783/appian-celebrates-2026-emea-innovation-award-winners"
       }
     ],
     "U": [
@@ -3798,20 +3758,26 @@
         "url": "https://www.investors.com/stock-lists/stocks-near-a-buy-zone/dow-jones-visa-stock-v-new-buy-point?mod=IBD_FV"
       }
     ],
-    "YOU": [
+    "PD": [
       {
-        "title": "Airport Security Stock Forms Bullish Chart As Company Expands Beyond Travel",
+        "title": "PagerDuty to Host Product Session",
         "source": "",
-        "date": "Dec-23-26 01:59PM",
-        "url": "https://www.investors.com/stock-lists/sector-leaders/clear-secure-you-stock-airports-travel?mod=IBD_FV"
+        "date": "Dec-18-26 08:00AM",
+        "url": "/news/435178/pagerduty-to-host-product-session"
       }
     ],
-    "NTSK": [
+    "TRMD": [
       {
-        "title": "Cybersecurity is turning into the next big AI trade after an 'unprecedented' wave of attacks",
+        "title": "TORM plc: Financial Calendar 2027",
         "source": "",
-        "date": "Dec-22-26 11:40AM",
-        "url": "https://www.marketwatch.com/story/cybersecurity-is-turning-into-the-next-big-ai-trade-after-an-unprecedented-wave-of-attacks-529e807c?mod=mw_FV"
+        "date": "Dec-21-26 02:29AM",
+        "url": "/news/435402/torm-plc-financial-calendar-2027"
+      },
+      {
+        "title": "TORM plc capital increase in connection with exercise of Restricted Share Units as part of TORM's incentive program",
+        "source": "",
+        "date": "Dec-16-26 03:58AM",
+        "url": "/news/434008/torm-plc-capital-increase-in-connection-with-exercise-of-restricted-share-units-as-part-of-torms-incentive-program"
       }
     ],
     "SN": [
@@ -3834,40 +3800,6 @@
         "url": "https://www.investors.com/news/technology/sharkninja-stock-rebounds-fda-probe-cryoglow-masks?mod=IBD_FV"
       }
     ],
-    "APPN": [
-      {
-        "title": "Bahia Metals Corp. (CSE:BMT) Appoints Jürgen Uhlmann to Board of Directors",
-        "source": "",
-        "date": "Dec-18-26 07:26PM",
-        "url": "https://finance.yahoo.com/markets/commodities/articles/bahia-metals-corp-cse-bmt-002600710.html"
-      },
-      {
-        "title": "Appian Celebrates 2026 EMEA Innovation Award Winners",
-        "source": "",
-        "date": "Dec-15-26 10:00AM",
-        "url": "/news/433783/appian-celebrates-2026-emea-innovation-award-winners"
-      }
-    ],
-    "PLAY": [
-      {
-        "title": "Dave & Buster's Announces Inducement Grants Under Nasdaq Listing Rule 5635(c)(4)",
-        "source": "",
-        "date": "Dec-18-26 04:05PM",
-        "url": "/news/435332/dave-busters-announces-inducement-grants-under-nasdaq-listing-rule-5635c4"
-      },
-      {
-        "title": "Dave & Buster's gets a lift from cost cuts and EBITDA beat",
-        "source": "",
-        "date": "Dec-15-26 08:34AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/dave-buster-gets-lift-cost-133400452.html"
-      },
-      {
-        "title": "MARKETS LIVE: FTSE falls to two-week low, Wall Street retreats into the red after sticky PPI",
-        "source": "",
-        "date": "07:12AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/markets-live-small-cap-wrap-071200549.html"
-      }
-    ],
     "TENB": [
       {
         "title": "Tenable Demonstrates the Power of Anthropic's Claude Opus 5.6 to Prioritize Critical Cyber Attack Paths",
@@ -3886,6 +3818,22 @@
         "source": "",
         "date": "Dec-17-26 09:00AM",
         "url": "/news/434774/tenable-brings-ai-model-independence-to-exposure-management"
+      }
+    ],
+    "NTSK": [
+      {
+        "title": "Cybersecurity is turning into the next big AI trade after an 'unprecedented' wave of attacks",
+        "source": "",
+        "date": "Dec-22-26 11:40AM",
+        "url": "https://www.marketwatch.com/story/cybersecurity-is-turning-into-the-next-big-ai-trade-after-an-unprecedented-wave-of-attacks-529e807c?mod=mw_FV"
+      }
+    ],
+    "YOU": [
+      {
+        "title": "Airport Security Stock Forms Bullish Chart As Company Expands Beyond Travel",
+        "source": "",
+        "date": "Dec-23-26 01:59PM",
+        "url": "https://www.investors.com/stock-lists/sector-leaders/clear-secure-you-stock-airports-travel?mod=IBD_FV"
       }
     ],
     "ANF": [
@@ -3908,12 +3856,64 @@
         "url": "https://www.investors.com/stock-lists/ibd-50/sharkninja-hasbro-abercrombie-fitch-consumer-stocks-holidays?mod=IBD_FV"
       }
     ],
-    "PD": [
+    "ZS": [
       {
-        "title": "PagerDuty to Host Product Session",
+        "title": "Are SIF, ZS, RSSS, SHLS Obtaining Fair Deals for their Shareholders?",
         "source": "",
-        "date": "Dec-18-26 08:00AM",
-        "url": "/news/435178/pagerduty-to-host-product-session"
+        "date": "Dec-22-26 08:21PM",
+        "url": "/news/436143/are-sif-zs-rsss-shls-obtaining-fair-deals-for-their-shareholders"
+      },
+      {
+        "title": "Cybersecurity leads 2027 M&A consolidation as tech deal volume hits $1.09T",
+        "source": "",
+        "date": "04:07PM",
+        "url": "https://finance.yahoo.com/technology/articles/cybersecurity-leads-2027-m-consolidation-210712529.html"
+      },
+      {
+        "title": "CrowdStrikes $43.9B all-stock acquisition of Zscaler: deal math, synergies and risks",
+        "source": "",
+        "date": "03:51PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/crowdstrike-43-9b-stock-acquisition-205103974.html"
+      }
+    ],
+    "OKTA": [
+      {
+        "title": "CIBR, HACK, BUG Hit Record Highs As Cybersecurity Rally Gains Steam - FTNT, PANW Scale New Peaks",
+        "source": "",
+        "date": "Dec-24-26 12:33PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/cibr-hack-bug-hit-record-173307628.html"
+      },
+      {
+        "title": "Moderna's 700% moonshot and Nvidia's $1.2 trillion free fall are making 2026 the stock market's wildest ride in years",
+        "source": "",
+        "date": "08:00AM",
+        "url": "https://finance.yahoo.com/markets/article/modernas-700-moonshot-and-nvidias-12-trillion-free-fall-are-making-2026-the-stock-markets-wildest-ride-in-years-130000242.html"
+      },
+      {
+        "title": "AI Hackers Set the Table for Cybersecurity Companies",
+        "source": "",
+        "date": "12:01AM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/ai-hackers-set-table-cybersecurity-050100500.html"
+      }
+    ],
+    "AMC": [
+      {
+        "title": "AMC Theatres Celebrates a Record-Breaking Christmas, Setting All-Time Revenue Records for Christmas Eve, Christmas Day, and the Day After Christmas",
+        "source": "",
+        "date": "Today 06:55AM",
+        "url": "/news/436493/amc-theatres-celebrates-a-record-breaking-christmas-setting-all-time-revenue-records-for-christmas-eve-christmas-day-and-the-day-after-christmas"
+      },
+      {
+        "title": "Disney Takes 2026-Can 'Avengers' Keep the Box Office Magic Going?",
+        "source": "",
+        "date": "Dec-27-26 05:25PM",
+        "url": "https://www.barrons.com/articles/disney-tops-2026-box-office-movies-avengers-stock-fa1d0a45?mod=bar_FV"
+      },
+      {
+        "title": "Xerox stock is up more than 100% on cybersecurity concerns: Is the rally built to last or paper thin?",
+        "source": "",
+        "date": "Dec-23-26 08:06AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/xerox-stock-more-100-cybersecurity-130600285.html"
       }
     ]
   },

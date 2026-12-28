@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-28-1832.json",
+  "latest": "zanger-2026-12-28-1845.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-28-1845",
+      "file": "zanger-2026-12-28-1845.json",
+      "date": "2026-12-28",
+      "et": "2026-12-28 18:45 ET",
+      "phase": "midday",
+      "label": "2026-12-28 18:45 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: OKTA, TENB, QLYS · 4 BO · ⚠️ 8 DMG | SPY -0.2% QQQ -0.3% — 18:45 ET",
+      "breakoutCount": 4,
+      "moverCount": 4,
+      "decision": "CAUTION",
+      "score": 68
+    },
     {
       "id": "zanger-2026-12-28-1832",
       "file": "zanger-2026-12-28-1832.json",
@@ -195,19 +208,6 @@
       "moverCount": 6,
       "decision": "CAUTION",
       "score": 64
-    },
-    {
-      "id": "zanger-2026-12-23-0355",
-      "file": "zanger-2026-12-23-0355.json",
-      "date": "2026-12-23",
-      "et": "2026-12-23 03:55 ET",
-      "phase": "midday",
-      "label": "2026-12-23 03:55 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: DHT, OKTA, ECO · 6 BO · ⚠️ 8 DMG | SPY -0.4% QQQ -1.3% — 03:55 ET",
-      "breakoutCount": 6,
-      "moverCount": 6,
-      "decision": "CAUTION",
-      "score": 63
     }
   ]
 }
