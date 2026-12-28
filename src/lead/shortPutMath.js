@@ -51,7 +51,7 @@ function selectBestChain(bundle, { minDte = 25, maxDte = 30 } = {}) {
   return [...pool].sort((a, b) => Math.abs(a.dte - mid) - Math.abs(b.dte - mid))[0];
 }
 
-function buildContractMetrics(c, { spot, dte, expDate, minDte, maxDte, fallbackIv, ema20, sma50, erDays, maxAllocUsd }) {
+function buildContractMetrics(c, { spot, dte, expDate, minDte, maxDte, fallbackIv, ema20, sma50, erDays, budgetUsd }) {
   const strike = toFinitePos(c?.strike);
   if (!strike || !(spot > 0)) return null;
 
@@ -92,7 +92,12 @@ function buildContractMetrics(c, { spot, dte, expDate, minDte, maxDte, fallbackI
   const erBufferDays = erDays != null ? Math.round(erDays - dte) : null;
   const liquid = bid > 0 && (spreadPct == null || spreadPct <= 12) && (oi >= 25 || vol >= 10);
   const inTargetDte = dte >= minDte && dte <= maxDte;
-  const maxContracts = collateral > 0 ? Math.max(1, Math.floor(maxAllocUsd / collateral)) : 1;
+  const effBudget = toFinitePos(budgetUsd) ?? 40000;
+  const contractsAtBudget = collateral > 0 ? Math.floor(effBudget / collateral) : 0;
+  const sellContracts = Math.max(1, contractsAtBudget);
+  const exceedsBudget = contractsAtBudget === 0;
+  const capitalUsed = round2(sellContracts * collateral);
+  const totalCreditUsd = round2(sellContracts * creditPerContract);
 
   return {
     sym: c.sym || "",
@@ -123,7 +128,13 @@ function buildContractMetrics(c, { spot, dte, expDate, minDte, maxDte, fallbackI
     erBeforeExpiry,
     erBufferDays,
     liquid,
-    maxContracts,
+    budgetUsd: effBudget,
+    contractsAtBudget,
+    sellContracts,
+    exceedsBudget,
+    capitalUsed,
+    totalCreditUsd,
+    maxContracts: sellContracts,
   };
 }
 
@@ -140,9 +151,11 @@ export function pickShortPutCandidate(
     ema20 = null,
     sma50 = null,
     earningsDays = null,
-    maxAllocUsd = 100000,
+    budgetUsd = 40000,
+    maxAllocUsd = null,
   } = {}
 ) {
+  const effBudget = toFinitePos(maxAllocUsd) ?? toFinitePos(budgetUsd) ?? 40000;
   if (!bundle) return null;
   const spot = toFinitePos(bundle.spot) ?? toFinitePos(stock?.px_live) ?? toFinitePos(stock?.close);
   if (!spot) return null;
@@ -174,7 +187,7 @@ export function pickShortPutCandidate(
       ema20: effEma20,
       sma50: effSma50,
       erDays,
-      maxAllocUsd,
+      budgetUsd: effBudget,
     });
     if (!m) continue;
     // Keep reasonable short-put delta band (0.08Δ to 0.35Δ)
@@ -229,6 +242,7 @@ export function buildShortPutBoard(
     targetDelta = 0.20,
     minDte = 25,
     maxDte = 30,
+    budgetUsd = 40000,
   } = {}
 ) {
   const rows = [];
@@ -244,6 +258,7 @@ export function buildShortPutBoard(
       ema20: meta?.emaStack?.ema20 ?? null,
       sma50: meta?.emaStack?.ema50 ?? null,
       earningsDays: meta?.erDays ?? stock?.earnings_days ?? null,
+      budgetUsd,
     });
     if (!cand) continue;
     rows.push({

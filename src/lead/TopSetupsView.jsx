@@ -134,6 +134,7 @@ export function TopSetupsView({
   // ── 0.20Δ Short Put Screener state ──
   const [putPool, setPutPool] = useState("watchlist"); // "watchlist" | "dna15"
   const [putWindow, setPutWindow] = useState("25-30"); // "25-30" | "30-45"
+  const [putBudgetK, setPutBudgetK] = useState(40); // collateral budget in $K (default $40K)
   const [putErSafeOnly, setPutErSafeOnly] = useState(false);
   const [putBelow50Only, setPutBelow50Only] = useState(false);
   const [putNonce, setPutNonce] = useState(0);
@@ -210,8 +211,9 @@ export function TopSetupsView({
       targetDelta: 0.20,
       minDte: win.min,
       maxDte: win.max,
+      budgetUsd: putBudgetK * 1000,
     });
-  }, [putBundles, stockMap, rowByTicker, putWindow]);
+  }, [putBundles, stockMap, rowByTicker, putWindow, putBudgetK]);
 
   const filteredShortPutRows = useMemo(() => {
     return shortPutBoard.rows.filter((r) => {
@@ -565,6 +567,30 @@ export function TopSetupsView({
                 })}
               </div>
 
+              <select
+                aria-label="Short put collateral budget"
+                value={putBudgetK}
+                onChange={(e) => setPutBudgetK(Number(e.target.value))}
+                title="Cash collateral budget for sizing how many puts to sell and max $ gain"
+                style={{
+                  background: bgCard,
+                  color: green,
+                  border: `1px solid ${green}66`,
+                  borderRadius: 6,
+                  padding: "3px 7px",
+                  fontSize: 10.5,
+                  fontFamily: MONO,
+                  fontWeight: 800,
+                  cursor: "pointer",
+                }}
+              >
+                {[20, 40, 60, 80, 100].map((k) => (
+                  <option key={k} value={k}>
+                    Risk ${k}K
+                  </option>
+                ))}
+              </select>
+
               <TogglePill
                 active={putErSafeOnly}
                 onClick={() => setPutErSafeOnly((v) => !v)}
@@ -868,8 +894,8 @@ export function TopSetupsView({
                   <th style={headStyle("left", { minWidth: 136 })} title="Technical support alignment vs 50d/20d MA · Earnings runway vs expiration">
                     Support · ER
                   </th>
-                  <th style={headStyle("right", { minWidth: 112 })} title="Bid-Ask Spread % · Open Interest · Max contracts under $100K cap">
-                    Spr · OI · Size
+                  <th style={headStyle("right", { minWidth: 138 })} title={`Contracts to sell and total max $ gain on a $${putBudgetK}K collateral budget (plus bid-ask spread % & OI)`}>
+                    Sell (${putBudgetK}K) · Gain
                   </th>
                 </tr>
               </thead>
@@ -1003,18 +1029,21 @@ export function TopSetupsView({
                           </span>
                         </div>
                       </td>
-                      <td style={cellStyle("right", { fontFamily: MONO, whiteSpace: "nowrap", lineHeight: "13px" })}>
-                        <div style={{ fontSize: 10.5 }}>
+                      <td style={cellStyle("right", { fontFamily: MONO, whiteSpace: "nowrap", lineHeight: "14px" })}>
+                        <div style={{ fontSize: 11, fontWeight: 800, color: r.exceedsBudget ? "#fbbf24" : green }}>
+                          {r.exceedsBudget
+                            ? `1× ($${(r.capitalUsed / 1000).toFixed(1)}K) · +$${Math.round(r.totalCreditUsd).toLocaleString()}`
+                            : `Sell ${r.sellContracts}× · +$${Math.round(r.totalCreditUsd).toLocaleString()}`}
+                        </div>
+                        <div style={{ fontSize: 9.5, color: textMuted }}>
+                          {!r.exceedsBudget ? `$${(r.capitalUsed / 1000).toFixed(1)}K col · ` : `>$${putBudgetK}K cap · `}
                           <span style={{ color: sprCol, fontWeight: 700 }}>
                             {r.spreadPct != null ? `${r.spreadPct.toFixed(1)}%` : "—"}
                           </span>
-                          <span style={{ color: textMuted }}> · </span>
+                          <span> · OI </span>
                           <span style={{ color: r.oi >= 50 ? textDim : "#fbbf24" }}>
                             {r.oi >= 1000 ? `${(r.oi / 1000).toFixed(1)}k` : r.oi}
                           </span>
-                        </div>
-                        <div style={{ fontSize: 9.5, color: textMuted }}>
-                          ≤{r.maxContracts}× (${Math.round((r.collateral * r.maxContracts) / 1000)}K)
                         </div>
                       </td>
                     </tr>

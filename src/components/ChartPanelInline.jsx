@@ -775,6 +775,7 @@ export function ChartPanelInline({
 
   // Live 0.20Δ Short Put lookup (25–30d default, toggleable to 30–45d)
   const [putWindow, setPutWindow] = useState("25-30");
+  const [putBudgetK, setPutBudgetK] = useState(40);
   const [shortPutBundle, setShortPutBundle] = useState(null);
   const [shortPutLoading, setShortPutLoading] = useState(false);
 
@@ -827,8 +828,9 @@ export function ChartPanelInline({
       ema20: leaderDossier?.emaStack?.ema20 ?? null,
       sma50: leaderDossier?.emaStack?.ema50 ?? null,
       earningsDays: erDaysRaw,
+      budgetUsd: putBudgetK * 1000,
     });
-  }, [shortPutBundle, ticker, putWindow, stockInfo, leaderDossier?.emaStack?.ema20, leaderDossier?.emaStack?.ema50, erDaysRaw]);
+  }, [shortPutBundle, ticker, putWindow, putBudgetK, stockInfo, leaderDossier?.emaStack?.ema20, leaderDossier?.emaStack?.ema50, erDaysRaw]);
   const erCountdown = erDaysRaw != null
     ? (erDaysRaw === 0 ? "TODAY" : erDaysRaw > 0 ? `${erDaysRaw}d` : `${-erDaysRaw}d ago`)
     : "";
@@ -2440,6 +2442,8 @@ export function ChartPanelInline({
                         shortPutLoading={shortPutLoading}
                         putWindow={putWindow}
                         onPutWindowChange={setPutWindow}
+                        putBudgetK={putBudgetK}
+                        onPutBudgetChange={setPutBudgetK}
                         headerLeft={(() => {
                           const oneilIx = getCachedOneilIndex(stockMap);
                           const opTop = extractOneilProfile(stockInfo, oneilIx, liveQuote);

@@ -113,4 +113,29 @@ test("buildShortPutBoard ranks ER-safe liquid high-yield puts above ER-trap puts
   assert.equal(board.rows[1].ticker, "TRAP");
   assert.equal(board.counts.erSafe, 1);
   assert.equal(board.counts.below50d, 2);
+  // Default $40K budget: $88P ($8,800 collateral) -> 4 puts ($35,200 used), $175 x 4 = $700 gain
+  assert.equal(board.rows[0].contractsAtBudget, 4);
+  assert.equal(board.rows[0].sellContracts, 4);
+  assert.equal(board.rows[0].exceedsBudget, false);
+  assert.equal(board.rows[0].capitalUsed, 35200);
+  assert.equal(board.rows[0].totalCreditUsd, 700);
+});
+
+test("pickShortPutCandidate flags exceedsBudget when 1 contract collateral exceeds $40K budget", () => {
+  const bundle = {
+    source: "cboe",
+    ticker: "CRWD",
+    spot: 500,
+    shortPutChain: {
+      date: "2027-01-22",
+      dte: 28,
+      puts: [{ sym: "CRWD_450P", strike: 450, bid: 5.10, ask: 5.30, oi: 400, vol: 50, iv: 0.40, delta: -0.20 }],
+    },
+  };
+  const cand = pickShortPutCandidate(bundle, { budgetUsd: 40000 });
+  assert.equal(cand.contractsAtBudget, 0);
+  assert.equal(cand.sellContracts, 1);
+  assert.equal(cand.exceedsBudget, true);
+  assert.equal(cand.capitalUsed, 45000);
+  assert.equal(cand.totalCreditUsd, 520);
 });

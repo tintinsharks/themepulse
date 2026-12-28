@@ -656,6 +656,8 @@ export function LeaderDossierCard({
   shortPutLoading = false,
   putWindow = "25-30",
   onPutWindowChange = null,
+  putBudgetK = 40,
+  onPutBudgetChange = null,
 }) {
   const [expanded, setExpanded] = useState(Boolean(defaultExpanded));
 
@@ -986,7 +988,7 @@ export function LeaderDossierCard({
                 <div
                   title={
                     sp
-                      ? `0.20Δ Cash-Secured Put (${sp.source.toUpperCase()}) · Bid $${sp.bid.toFixed(2)} / Ask $${sp.ask.toFixed(2)} · Spread ${sp.spreadPct != null ? `${sp.spreadPct.toFixed(1)}%` : "—"} · OI ${sp.oi.toLocaleString()} · Collateral $${Math.round(sp.collateral).toLocaleString()} (max ${sp.maxContracts}× under $100K cap)${neighborTip ? `\n${neighborTip}` : ""}`
+                      ? `0.20Δ Cash-Secured Put (${sp.source.toUpperCase()}) · Bid $${sp.bid.toFixed(2)} / Ask $${sp.ask.toFixed(2)} · Spread ${sp.spreadPct != null ? `${sp.spreadPct.toFixed(1)}%` : "—"} · OI ${sp.oi.toLocaleString()} · ${sp.exceedsBudget ? `1× needs $${Math.round(sp.capitalUsed).toLocaleString()} (> $${putBudgetK}K budget)` : `Sell ${sp.sellContracts}× uses $${Math.round(sp.capitalUsed).toLocaleString()} of $${putBudgetK}K for +$${Math.round(sp.totalCreditUsd).toLocaleString()} max credit`}${neighborTip ? `\n${neighborTip}` : ""}`
                       : "0.20Δ OTM Short Put finder (25–30 or 30–45 DTE)"
                   }
                   style={{
@@ -1057,6 +1059,33 @@ export function LeaderDossierCard({
                           })}
                         </span>
                       )}
+                      {onPutBudgetChange && (
+                        <select
+                          aria-label="Short put collateral budget"
+                          value={putBudgetK}
+                          onClick={(e) => e.stopPropagation()}
+                          onChange={(e) => onPutBudgetChange(Number(e.target.value))}
+                          title="Cash collateral budget for short put contract sizing & $ gain"
+                          style={{
+                            background: bgCard,
+                            color: "#4ade80",
+                            border: `1px solid ${border}`,
+                            borderRadius: 4,
+                            padding: "0.5px 4px",
+                            fontSize: 9,
+                            fontFamily: MONO,
+                            fontWeight: 700,
+                            cursor: "pointer",
+                            lineHeight: "13px",
+                          }}
+                        >
+                          {[20, 40, 60, 80, 100].map((k) => (
+                            <option key={k} value={k}>
+                              ${k}K
+                            </option>
+                          ))}
+                        </select>
+                      )}
                     </div>
 
                     {sp ? (
@@ -1108,7 +1137,21 @@ export function LeaderDossierCard({
                         {sp.delta.toFixed(2)}Δ
                       </span>
                       <span style={{ color: "#fbbf24", fontWeight: 700 }}>
-                        ${sp.mid.toFixed(2)} (${Math.round(sp.creditPerContract)})
+                        ${sp.mid.toFixed(2)} (${Math.round(sp.creditPerContract)}/ct)
+                      </span>
+                      <span
+                        style={{
+                          color: sp.exceedsBudget ? "#fbbf24" : "#4ade80",
+                          background: sp.exceedsBudget ? "rgba(251,191,36,0.14)" : "rgba(74,222,128,0.14)",
+                          border: `1px solid ${sp.exceedsBudget ? "rgba(251,191,36,0.45)" : "rgba(74,222,128,0.45)"}`,
+                          borderRadius: 4,
+                          padding: "0.5px 5px",
+                          fontWeight: 800,
+                        }}
+                      >
+                        {sp.exceedsBudget
+                          ? `1× ($${(sp.capitalUsed / 1000).toFixed(1)}K > $${putBudgetK}K) → +$${Math.round(sp.totalCreditUsd).toLocaleString()}`
+                          : `Sell ${sp.sellContracts}× ($${(sp.capitalUsed / 1000).toFixed(1)}K) → +$${Math.round(sp.totalCreditUsd).toLocaleString()}`}
                       </span>
                       <span style={{ color: yieldColor, fontWeight: 800 }}>
                         {sp.rocPct.toFixed(2)}% ROC · {sp.annYieldPct.toFixed(1)}% ann
