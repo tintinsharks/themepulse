@@ -3962,7 +3962,7 @@ export default function ZangerBriefSection({
                 ) : (
                 <tr>
                   {moverTh("ticker", "Ticker", "left", "Stock symbol & company", true)}
-                  {moverTh("theme", "Theme", "left", "Theme & Live Layer RS rank", true)}
+                  {moverTh("theme", "Sub-Layer", "left", "Sub-layer name, Live Layer RS (0–100), and today's live peer move (% · green/total · ZVR)", true)}
                   {moverTh("zvr", "ZVR", "right", "Pace-adjusted Zanger Volume Ratio vs 10-day intraday profile (≥1.3× vol confirmed, ≥2.0× institutional surge)")}
                   {moverTh("cr", "CR", "right", "Closing Range — where price sits in today's low-to-high range (≥75% strong close, <25% squat)")}
                   {moverTh("chg", "Chg%", "right", "Session % change vs prior close")}
@@ -4071,38 +4071,78 @@ export default function ZangerBriefSection({
                           )}
                         </td>
 
-                        {/* 2. Theme + Layer RS */}
-                        <td style={mtd("left", { color: A.textDim })}>
-                          <button
-                            type="button"
-                            onClick={(e) => { e.stopPropagation(); openThemeRankModal(m, tl, "peers"); }}
-                            title={layerTip}
-                            style={{
-                              display: "inline-flex",
-                              alignItems: "center",
-                              gap: 4,
-                              background: "transparent",
-                              border: "none",
-                              padding: 0,
-                              margin: 0,
-                              font: "inherit",
-                              color: A.textDim,
-                              cursor: "pointer",
-                              textAlign: "left",
-                              maxWidth: 112,
-                            }}
-                          >
-                            <span style={{ width: 6, height: 6, borderRadius: 3, background: dotColor, flexShrink: 0 }} />
-                            <span style={{ color: A.text, fontWeight: 600, fontSize: 10.5, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                              {m.theme || "—"}
-                            </span>
-                            {layerRank != null && (
-                              <span style={{ fontFamily: MONO, fontSize: 9.5, color: dotColor, fontWeight: 700, flexShrink: 0 }}>
-                                {Math.round(layerRank)}
-                              </span>
-                            )}
-                          </button>
-                        </td>
+                        {/* 2. Sub-Layer + Layer RS + Live Today Peer Pulse */}
+                        {(() => {
+                          const lKey = tl ? (tl.key || `${tl.themeId}|${tl.name}`) : null;
+                          const lHeat = lKey ? (liveLayerHeat.byKey.get(lKey) || null) : null;
+                          const subLabel = m.layer || tl?.name || m.theme || "—";
+                          const heatChg = lHeat?.medChg ?? null;
+                          const heatCol =
+                            heatChg == null
+                              ? A.textMuted
+                              : lHeat?.isSurging || (heatChg >= 0.8 && (lHeat?.pctGreen ?? 0) >= 60)
+                                ? A.green
+                                : heatChg <= -0.8
+                                  ? A.red
+                                  : A.textMuted;
+                          const fullTip = [
+                            `${m.theme || ""}${m.layer ? ` · ${m.layer}` : ""}${layerRank != null ? ` (Layer RS ${Math.round(layerRank)}/100)` : ""}`,
+                            lHeat
+                              ? `Today: ${lHeat.medChg >= 0 ? "+" : ""}${lHeat.medChg.toFixed(1)}% med · ${lHeat.green}/${lHeat.n} green (${lHeat.pctGreen}%)${lHeat.avgZvr != null ? ` · ${lHeat.avgZvr.toFixed(1)}× ZVR` : ""}${lHeat.isSurging ? " · 🔥 SURGING" : ""}`
+                              : null,
+                            "Click to view all peers in this sub-layer",
+                          ].filter(Boolean).join("\n");
+                          return (
+                            <td style={mtd("left", { color: A.textDim })}>
+                              <button
+                                type="button"
+                                onClick={(e) => { e.stopPropagation(); openThemeRankModal(m, tl, "peers"); }}
+                                title={fullTip}
+                                style={{
+                                  display: "inline-flex",
+                                  flexDirection: "column",
+                                  alignItems: "flex-start",
+                                  gap: 1.5,
+                                  background: "transparent",
+                                  border: "none",
+                                  padding: 0,
+                                  margin: 0,
+                                  font: "inherit",
+                                  color: A.textDim,
+                                  cursor: "pointer",
+                                  textAlign: "left",
+                                  maxWidth: 138,
+                                }}
+                              >
+                                <span style={{ display: "inline-flex", alignItems: "center", gap: 4, maxWidth: "100%" }}>
+                                  <span style={{ width: 6, height: 6, borderRadius: 3, background: dotColor, flexShrink: 0 }} />
+                                  <span style={{ color: A.text, fontWeight: 600, fontSize: 10.5, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                                    {subLabel}
+                                  </span>
+                                  {layerRank != null && (
+                                    <span style={{ fontFamily: MONO, fontSize: 9.5, color: dotColor, fontWeight: 700, flexShrink: 0 }}>
+                                      {Math.round(layerRank)}
+                                    </span>
+                                  )}
+                                </span>
+                                {lHeat && (
+                                  <span style={{ display: "inline-flex", alignItems: "center", gap: 4, paddingLeft: 10, fontFamily: MONO, fontSize: 9, color: heatCol, whiteSpace: "nowrap" }}>
+                                    <span style={{ fontWeight: lHeat.isSurging || Math.abs(heatChg ?? 0) >= 1 ? 700 : 500 }}>
+                                      {heatChg >= 0 ? `+${heatChg.toFixed(1)}%` : `${heatChg.toFixed(1)}%`}
+                                    </span>
+                                    <span style={{ color: A.textMuted }}>·</span>
+                                    <span>{lHeat.green}/{lHeat.n}</span>
+                                    {lHeat.avgZvr != null && lHeat.avgZvr >= 1.2 && (
+                                      <span style={{ color: lHeat.avgZvr >= 1.5 ? "#fbbf24" : A.green, fontWeight: 700 }}>
+                                        {lHeat.avgZvr.toFixed(1)}×
+                                      </span>
+                                    )}
+                                  </span>
+                                )}
+                              </button>
+                            </td>
+                          );
+                        })()}
 
                         {/* 3. ZVR (First sortable live column next to Theme) */}
                         <td
