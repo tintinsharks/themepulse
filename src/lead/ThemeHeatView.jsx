@@ -4,7 +4,7 @@
 // Enhanced with live intraday 1D/ZVR overlay, Druckenmiller ROC² inflection/rollover tags,
 // direct chart & Leader Dossier clicks on every ticker chip, and Watchlist starring.
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   CopyTickersBtn,
   MONO,
@@ -27,6 +27,26 @@ function fmtSigned(v, dec = 2) {
 function fmtPx(v) {
   if (v == null || !Number.isFinite(v)) return "—";
   return `$${v.toFixed(2)}`;
+}
+
+// Scroll a card smoothly inside its nearest scrollable column (e.g. Split View's
+// sticky middle pane) without jerking the outer page / left Intraday Movers column.
+function scrollCardIntoNearestContainer(el) {
+  if (!el) return;
+  let parent = el.parentElement;
+  while (parent && parent !== document.body && parent !== document.documentElement) {
+    const style = window.getComputedStyle(parent);
+    const overflowY = style.overflowY;
+    if ((overflowY === "auto" || overflowY === "scroll") && parent.scrollHeight > parent.clientHeight + 4) {
+      const elRect = el.getBoundingClientRect();
+      const pRect = parent.getBoundingClientRect();
+      const topOffset = elRect.top - pRect.top + parent.scrollTop - 16;
+      parent.scrollTo({ top: Math.max(0, topOffset), behavior: "smooth" });
+      return;
+    }
+    parent = parent.parentElement;
+  }
+  el.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 /**
@@ -247,6 +267,7 @@ export function ThemeHeatView({
   setWatchlist = null,
   chartTicker = null,
   onTicker,
+  focusTarget = null,
 }) {
   const [search, setSearch] = useState("");
   const [granularity, setGranularity] = useState("layers"); // "layers" | "themes"
@@ -260,6 +281,9 @@ export function ThemeHeatView({
   const [overlayWin, setOverlayWin] = useState(60); // 60 | 120
   const [drillOhlcMap, setDrillOhlcMap] = useState(() => new Map());
   const [drillOhlcLoading, setDrillOhlcLoading] = useState(false);
+  const [focusedCardId, setFocusedCardId] = useState(null);
+  const [pendingScroll, setPendingScroll] = useState(null);
+  const cardRefs = useRef(new Map());
 
   const profiles = useRvolProfiles();
   const wlSet = useMemo(() => new Set(Array.isArray(watchlist) ? watchlist : []), [watchlist]);
@@ -390,6 +414,65 @@ export function ThemeHeatView({
     }
     return filtered;
   }, [board.cards, noHealth, filterMode, normQ, sortMode]);
+
+  // Split View sync: clicking a ticker in Intraday Movers scrolls the Theme Heat
+  // column straight to that ticker's primary sub-layer/theme card and highlights it.
+  const focusNonce = focusTarget?.nonce ?? null;
+  const focusTicker = focusTarget?.ticker ?? null;
+  const focusLayerName = focusTarget?.layerName ?? null;
+  const focusThemeId = focusTarget?.themeId ?? null;
+  const focusThemeName = focusTarget?.themeName ?? null;
+
+  useEffect(() => {
+    if (!focusNonce || !focusTicker || !board.cards.length) return;
+    let match = null;
+    if (granularity === "layers" && focusLayerName) {
+      match =
+        board.cards.find(
+          (c) =>
+            c.layer === focusLayerName &&
+            ((focusThemeId && c.themeId === focusThemeId) ||
+              (focusThemeName && c.theme === focusThemeName))
+        ) || board.cards.find((c) => c.layer === focusLayerName);
+    } else if (granularity === "themes" && (focusThemeId || focusThemeName)) {
+      match = board.cards.find(
+        (c) =>
+          (focusThemeId && c.themeId === focusThemeId) ||
+          (focusThemeName && c.theme === focusThemeName)
+      );
+    }
+    if (!match) {
+      match = board.cards.find((c) => c.tickers.includes(focusTicker)) || null;
+    }
+    if (!match) return;
+
+    // Return to card grid if a different theme drill-down is open
+    if (selectedId && selectedId !== match.id) setSelectedId(null);
+    // Relax only filters that would hide the target card
+    if (noHealth && match.isHealth) setNoHealth(false);
+    if (filterMode === "inflecting" && !match.isInflecting) setFilterMode("all");
+    if (filterMode === "broad" && (match.isSingleton || match.pctAdv5d < 60)) setFilterMode("all");
+    if (normQ) {
+      const hay = `${match.name} ${match.theme} ${match.layer || ""} ${match.tickers.join(" ")}`.toLowerCase();
+      if (!hay.includes(normQ)) setSearch("");
+    }
+
+    setFocusedCardId(match.id);
+    setPendingScroll({ id: match.id, nonce: focusNonce });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focusNonce, focusTicker, focusLayerName, focusThemeId, focusThemeName, granularity]);
+
+  useEffect(() => {
+    if (!pendingScroll?.id || selectedId) return undefined;
+    const raf = window.requestAnimationFrame(() => {
+      const el = cardRefs.current.get(pendingScroll.id);
+      if (el) {
+        scrollCardIntoNearestContainer(el);
+        setPendingScroll(null);
+      }
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [pendingScroll, selectedId, visibleCards]);
 
   const bgCard = A.bgCard || "#0f172a";
   const bgRow = A.bgRow || "rgba(15,23,42,0.75)";
@@ -861,9 +944,23 @@ export function ThemeHeatView({
                     (b.ret1d ?? -99) - (a.ret1d ?? -99)
                 )
               : c.stocks;
+            const visibleChips = (() => {
+              const top12 = orderedStocks.slice(0, 12);
+              if (chartTicker && !top12.some((s) => s.t === chartTicker)) {
+                const hit = orderedStocks.find((s) => s.t === chartTicker);
+                if (hit) return [hit, ...top12.slice(0, 11)];
+              }
+              return top12;
+            })();
+            const isFocusedCard =
+              focusedCardId === c.id && (!chartTicker || c.tickers.includes(chartTicker));
             return (
               <div
                 key={c.id}
+                ref={(el) => {
+                  if (el) cardRefs.current.set(c.id, el);
+                  else cardRefs.current.delete(c.id);
+                }}
                 onClick={() => setSelectedId(c.id)}
                 role="button"
                 tabIndex={0}
@@ -874,8 +971,17 @@ export function ThemeHeatView({
                   }
                 }}
                 style={{
-                  background: bgCard,
-                  border: `1px solid ${c.isRollover ? "rgba(248,113,113,0.38)" : c.isInflecting ? "rgba(74,222,128,0.38)" : border}`,
+                  background: isFocusedCard ? "rgba(74,222,128,0.06)" : bgCard,
+                  border: `1px solid ${
+                    isFocusedCard
+                      ? green
+                      : c.isRollover
+                        ? "rgba(248,113,113,0.38)"
+                        : c.isInflecting
+                          ? "rgba(74,222,128,0.38)"
+                          : border
+                  }`,
+                  boxShadow: isFocusedCard ? `0 0 0 1px ${green}55, 0 0 18px rgba(74,222,128,0.16)` : "none",
                   borderRadius: 10,
                   padding: "11px 13px",
                   display: "flex",
@@ -883,7 +989,7 @@ export function ThemeHeatView({
                   gap: 7,
                   cursor: "pointer",
                   opacity: c.isSingleton ? 0.72 : 1,
-                  transition: "border-color 140ms ease, background-color 140ms ease",
+                  transition: "border-color 140ms ease, background-color 140ms ease, box-shadow 180ms ease",
                 }}
               >
                 {/* Header: #Rank Name (left) + Score /100 (right) */}
@@ -968,7 +1074,7 @@ export function ThemeHeatView({
 
                 {/* Constituent Ticker Chips (with inline 1D% on movers) */}
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginTop: 2 }}>
-                  {orderedStocks.slice(0, 12).map((s) => {
+                  {visibleChips.map((s) => {
                     const isActive = chartTicker === s.t;
                     const isWatched = wlSet.has(s.t);
                     const chg1d = s.ret1d;

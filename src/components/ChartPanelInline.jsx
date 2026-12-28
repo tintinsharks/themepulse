@@ -38,7 +38,6 @@ import { ErrorBoundary } from "./ErrorBoundary.jsx";
 import { DailyChartSVG } from "./DailyChartSVG.jsx";
 import { EarningsBox } from "./EarningsBox.jsx";
 import { getCampaignsForTicker, TRADES_UPDATED_EVENT } from "../lead/modelBookMath.js";
-import WhyScoredPopover from "../lead/WhyScoredPopover.jsx";
 import IndustryRankPopover from "../lead/IndustryRankPopover.jsx";
 import {
   buildLeaderDossier,
@@ -165,6 +164,62 @@ function rankPctFromSorted(sortedAsc, val, minPeers) {
   if (val == null || !Number.isFinite(val) || !sortedAsc || sortedAsc.length < minPeers) return null;
   const better = sortedAsc.length - upperBoundAsc(sortedAsc, val);
   return Math.round((1 - better / sortedAsc.length) * 100);
+}
+
+// Pre-compute ThemePulse universe Factor Score distribution ONCE per (stockMap, tickerLayer)
+// so every ticker click gets an O(log N) ThemePulse-wide percentile (P1–P99).
+const _factorScoreDistCache = new WeakMap();
+
+function getFactorScoreDist(stockMap, tickerLayer) {
+  if (!stockMap || typeof stockMap !== "object") return null;
+  const prev = _factorScoreDistCache.get(stockMap);
+  if (prev && prev.tickerLayer === tickerLayer) return prev.sorted;
+  const rows = [];
+  for (const s of Object.values(stockMap)) {
+    if (!s?.ticker) continue;
+    const L = tickerLayer?.[s.ticker] || null;
+    rows.push({
+      t: s.ticker,
+      stock: s,
+      px: s.px_live ?? s.close ?? s.price ?? null,
+      chg: s.chg_live ?? s.change_pct ?? null,
+      zvr: s.rel_volume > 0 ? s.rel_volume : null,
+      cr: s.closing_range ?? s.cr_pct ?? null,
+      adr: s.adr20 ?? s.adr_pct ?? null,
+      rs: s.rs_rank ?? null,
+      r3m: s.return_3m ?? null,
+      off52: s.off_52w_high ?? s.pct_from_high ?? null,
+      ppCount: s.pp_count_30d ?? null,
+      mcapB: s.market_cap_raw ? s.market_cap_raw / 1e9 : null,
+      advM: s.avg_dollar_vol_raw ? s.avg_dollar_vol_raw / 1e6 : null,
+      layerObj: L,
+      layerRs: L?.now ?? null,
+      layerSt: L?.st ?? null,
+      roc2: L?.roc2 ?? null,
+    });
+  }
+  const ranked = rankLiquidLeaders(rows);
+  const sorted = ranked.rows
+    .map((r) => r.factorScore?.finalScore)
+    .filter((v) => typeof v === "number" && Number.isFinite(v))
+    .sort((a, b) => a - b);
+  _factorScoreDistCache.set(stockMap, { tickerLayer, sorted });
+  return sorted;
+}
+
+function factorScoreTone(score, pct, A) {
+  if (pct != null) {
+    if (pct >= 90) return A.green || "#4ade80";
+    if (pct >= 75) return A.cyan || "#38bdf8";
+    if (pct >= 50) return "#fbbf24";
+    if (pct < 30) return A.red || "#f87171";
+    return A.textDim || "#cbd5e1";
+  }
+  if (score == null) return A.textMuted || "#94a3b8";
+  if (score >= 70) return A.green || "#4ade80";
+  if (score >= 55) return A.cyan || "#38bdf8";
+  if (score >= 40) return "#fbbf24";
+  return A.textMuted || "#94a3b8";
 }
 
 // Compact CANSLIM composite (letter A+..F) from synchronously-available
@@ -349,9 +404,8 @@ export function ChartPanelInline({
   }, []);
   const [tickerInput, setTickerInput] = useState("");
   const tickerInputRef = useRef(null);
-  const [whyOpen, setWhyOpen] = useState(false);
   const [rankModal, setRankModal] = useState(null);
-  useEffect(() => { setWhyOpen(false); setRankModal(null); }, [ticker]);
+  useEffect(() => { setRankModal(null); }, [ticker]);
   useEffect(() => {
     const onKey = (e) => {
       if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -373,10 +427,10 @@ export function ChartPanelInline({
   const [news, setNews] = useState([]);
   const [detailTab, setDetailTab] = useState(() => {
     try {
-      const saved = localStorage.getItem("tp-chart-detail-tab");
-      return saved === "fundamentals" || saved === "erhist" || saved === "dossier" ? saved : "dossier";
+      const saved = localStorage.getItem("tp-chart-detail-tab-v2");
+      return saved === "fundamentals" || saved === "erhist" || saved === "dossier" ? saved : "fundamentals";
     } catch {
-      return "dossier";
+      return "fundamentals";
     }
   });
   const [detailsOpen, setDetailsOpen] = useState(() => {
@@ -385,7 +439,7 @@ export function ChartPanelInline({
   const selectDetailTab = useCallback((next) => {
     setDetailTab(next);
     setDetailsOpen(true);
-    try { localStorage.setItem("tp-chart-detail-tab", next); } catch {}
+    try { localStorage.setItem("tp-chart-detail-tab-v2", next); } catch {}
     try { localStorage.setItem("tp-chart-details-open", "1"); } catch {}
   }, []);
   const toggleDetailsOpen = useCallback(() => {
@@ -661,9 +715,6 @@ export function ChartPanelInline({
     return { scored, ap, themeClusterCount };
   }, [stockInfo, ticker, tickerLayer, tiers, liveQuote, rvolProfiles, stockMap, rsRotation]);
 
-  const setupGrade = setupEval?.ap || null;
-  const grade = setupGrade?.grade || stockInfo.grade || "";
-
   const leaderDossier = useMemo(() => {
     if (!ticker || !stockInfo?.ticker) return null;
     const cachedDaily = ohlcStore.getCached(ticker, "1d");
@@ -744,16 +795,29 @@ export function ChartPanelInline({
       stopExt,
     });
   }, [ticker, stockInfo, tf, ohlcBars, liveQuote, zvr, tickerLayer, rsRotation, news, setupEval]);
-  const gradeScore = setupGrade?.score ?? null;
-  const gradeColor = setupGrade
-    ? (setupGrade.grade === "A+" ? ARIA.green : setupGrade.grade === "A" ? (ARIA.cyan || ARIA.blue) : setupGrade.grade === "B" ? "#fbbf24" : ARIA.textMuted)
-    : (grade && grade[0] === "A" ? ARIA.green : grade && grade[0] === "B" ? ARIA.blue : ARIA.textMuted);
-  const rtsTipPart = stockInfo.grade
-    ? ` · RTS ${stockInfo.grade}${stockInfo.rts_score != null ? ` (${stockInfo.rts_score}: RS ${stockInfo.rs_rank ?? "—"} / TS ${stockInfo.ts_rank ?? "—"})` : ""}`
+
+  const factorScoreObj = leaderDossier?.factorScore || null;
+  const factorScoreVal = factorScoreObj?.finalScore ?? null;
+  const { factorScorePct, factorScoreTotal } = useMemo(() => {
+    if (factorScoreVal == null) return { factorScorePct: null, factorScoreTotal: 0 };
+    const dist = getFactorScoreDist(stockMap, tickerLayer);
+    const raw = rankPctFromSorted(dist, factorScoreVal, 10);
+    return {
+      factorScorePct: raw != null ? Math.min(99, Math.max(1, raw)) : null,
+      factorScoreTotal: dist?.length || 0,
+    };
+  }, [factorScoreVal, stockMap, tickerLayer]);
+  const factorColor = factorScoreTone(factorScoreVal, factorScorePct, ARIA);
+  const factorTip = factorScoreObj
+    ? [
+        `ThemePulse Factor Score ${factorScoreVal.toFixed(1)}/100${factorScorePct != null ? ` (P${factorScorePct} of ${factorScoreTotal.toLocaleString()} stocks)` : ""}`,
+        `Tape+RS ${(factorScoreObj.momoRs ?? 0).toFixed(1)}/30 · Eff ${(factorScoreObj.efficiency ?? 0).toFixed(1)}/20 · Inst DNA ${(factorScoreObj.liquidity ?? 0).toFixed(1)}/25 · Theme ${(factorScoreObj.themeBonus ?? 0).toFixed(1)}/25`,
+        factorScoreObj.rocPenaltyApplied ? "⚠ ROC² Rollover (Theme Bonus = 0)" : null,
+        "Click to view Dossier & 4-pillar bar",
+      ]
+        .filter(Boolean)
+        .join(" · ")
     : "";
-  const gradeTip = setupGrade?.tip
-    ? `Click to inspect Grade breakdown · ${setupGrade.tip}${rtsTipPart}`
-    : `RTS Technical Grade ${grade}${rtsTipPart}`;
 
   const adr = stockInfo.adr20 ?? stockInfo.adr_pct ?? null;
   // Prefer live FMP earnings date over pipeline's stale earnings_days
@@ -2123,15 +2187,15 @@ export function ChartPanelInline({
 
         const tabs = [
           {
-            id: "dossier",
-            label: "🧭 Dossier & Catalysts",
-            count: dossierHeadlineCount > 0 ? `(${dossierHeadlineCount})` : null,
-            badge: null,
-          },
-          {
             id: "fundamentals",
             label: "📊 Fundamentals",
             count: null,
+            badge: null,
+          },
+          {
+            id: "dossier",
+            label: "🧭 Dossier & Catalysts",
+            count: dossierHeadlineCount > 0 ? `(${dossierHeadlineCount})` : null,
             badge: null,
           },
           {
@@ -2430,6 +2494,7 @@ export function ChartPanelInline({
                         dossier={leaderDossier}
                         A={ARIA}
                         defaultExpanded={true}
+                        factorPct={factorScorePct}
                         shortPut={shortPutCandidate}
                         shortPutLoading={shortPutLoading}
                         putWindow={putWindow}
@@ -2610,27 +2675,34 @@ export function ChartPanelInline({
                       <div style={{ display: "flex", alignItems: "flex-start", gap: 16, flexWrap: "wrap" }}>
                         {/* Left column — company header + CANSLIM/structure/13F/O'Neil flags + description */}
                         <div style={{ flex: earningsBox ? "1 1 300px" : "1 1 100%", minWidth: 0 }}>
-                          {/* Company Name + Grade + RS + 52W + Leadership Tier + Action Badges */}
+                          {/* Company Name + Factor Score/Percentile + RS + 52W + Leadership Tier + Action Badges */}
                           <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 6 }}>
                             <span style={{ fontSize: 12, color: ARIA.text, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                               {stockInfo.company || ticker}
                             </span>
-                            {grade && (
-                              setupEval?.scored ? (
-                                <button
-                                  type="button"
-                                  onClick={() => setWhyOpen(true)}
-                                  aria-label={`Inspect why ${ticker} scored ${grade} ${gradeScore ?? ""}`}
-                                  title={gradeTip}
-                                  style={{ fontSize: 10, fontFamily: MONO, fontWeight: 800, padding: "0.5px 6px", borderRadius: 3, background: gradeColor + "22", border: `1px solid ${gradeColor}66`, color: gradeColor, cursor: "pointer", lineHeight: "15px" }}
-                                >
-                                  {grade}{gradeScore != null ? ` ${gradeScore}` : ""}
-                                </button>
-                              ) : (
-                                <span title={gradeTip} style={{ fontSize: 10, fontFamily: MONO, fontWeight: 800, padding: "0.5px 5px", borderRadius: 3, background: gradeColor + "22", border: `1px solid ${gradeColor}55`, color: gradeColor }}>
-                                  {grade}{gradeScore != null ? ` ${gradeScore}` : ""}
-                                </span>
-                              )
+                            {factorScoreVal != null && (
+                              <button
+                                type="button"
+                                onClick={() => selectDetailTab("dossier")}
+                                aria-label={`Factor Score ${factorScoreVal.toFixed(1)}${factorScorePct != null ? `, ${factorScorePct}th percentile in ThemePulse` : ""}`}
+                                title={factorTip}
+                                style={{
+                                  fontSize: 10,
+                                  fontFamily: MONO,
+                                  fontWeight: 800,
+                                  padding: "0.5px 6px",
+                                  borderRadius: 3,
+                                  background: `${factorColor}22`,
+                                  border: `1px solid ${factorColor}66`,
+                                  color: factorColor,
+                                  cursor: "pointer",
+                                  lineHeight: "15px",
+                                  whiteSpace: "nowrap",
+                                }}
+                              >
+                                {factorScoreVal.toFixed(1)}
+                                {factorScorePct != null ? ` · P${factorScorePct}` : ""}
+                              </button>
                             )}
                             <span style={{ fontSize: 10, fontFamily: MONO, display: "inline-flex", alignItems: "baseline", gap: 3, whiteSpace: "nowrap" }} title="Relative Strength rank (0–99)">
                               <span style={{ color: ARIA.textMuted }}>RS</span>
@@ -3008,20 +3080,6 @@ export function ChartPanelInline({
           </>
         );
       })()}
-      {whyOpen && setupEval?.scored && (
-        <WhyScoredPopover
-          A={ARIA}
-          row={setupEval.scored}
-          stock={stockInfo}
-          ap={setupEval.ap}
-          themeClusterCount={setupEval.themeClusterCount}
-          initialHeadlines={news}
-          liveOn={Boolean(liveQuote)}
-          asOf={null}
-          onClose={() => setWhyOpen(false)}
-          onTicker={onTickerChange}
-        />
-      )}
       {rankModal && (
         <IndustryRankPopover
           A={ARIA}

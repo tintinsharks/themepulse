@@ -642,6 +642,21 @@ function BriefPanel(props) {
   const [activeDeskMeta, setActiveDeskMeta] = useState(null);
   const [deskOpen, setDeskOpen] = useState(false);
   const [changesOpen, setChangesOpen] = useState(false);
+  const [splitFocusTarget, setSplitFocusTarget] = useState(null);
+
+  const handleLeftColumnTicker = (tk) => {
+    props.onTicker?.(tk);
+    if (subtab === "split" && tk) {
+      const info = props.tickerLayer?.[tk] || null;
+      setSplitFocusTarget({
+        ticker: tk,
+        layerName: info?.name || info?.layer || null,
+        themeId: info?.themeId || null,
+        themeName: info?.theme || null,
+        nonce: Date.now(),
+      });
+    }
+  };
 
   const pickSubtab = (next) => {
     if (!VALID_SUBTABS.has(next)) return;
@@ -804,7 +819,7 @@ function BriefPanel(props) {
         setPortfolio={props.setPortfolio}
         watchlist={props.watchlist}
         setWatchlist={props.setWatchlist}
-        onTicker={props.onTicker}
+        onTicker={handleLeftColumnTicker}
         chartTicker={props.chartTicker}
         onLayer={props.layerOfTicker}
         onTheme={props.onTheme}
@@ -880,7 +895,7 @@ function BriefPanel(props) {
             <WrittenBrief
               A={A}
               stockMap={props.stockMap}
-              onTicker={props.onTicker}
+              onTicker={handleLeftColumnTicker}
               chartTicker={props.chartTicker}
               briefIndex={briefIndex}
               briefIndexErr={briefIndexErr}
@@ -905,6 +920,7 @@ function BriefPanel(props) {
         setWatchlist={props.setWatchlist}
         chartTicker={props.chartTicker}
         onTicker={props.onTicker}
+        focusTarget={subtab === "split" ? splitFocusTarget : null}
       />
       <div style={{ marginTop: 10 }}>
         <button

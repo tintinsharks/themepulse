@@ -601,6 +601,7 @@ export function LeaderDossierCard({
   onLayer,
   defaultExpanded = true,
   headerLeft = null,
+  factorPct = null,
   shortPut = null,
   shortPutLoading = false,
   putWindow = "25-30",
@@ -736,23 +737,39 @@ export function LeaderDossierCard({
               Eff {effDisplay}
             </span>
           )}
-          {fs && (
-            <span
-              title="Final Liquid-Leader Factor Score"
-              style={{
-                fontSize: 9.5,
-                fontFamily: MONO,
-                fontWeight: 800,
-                color: fs.finalScore >= 75 ? "#4ade80" : "#38bdf8",
-                background: fs.finalScore >= 75 ? "#4ade801a" : "#38bdf81a",
-                border: `1px solid ${fs.finalScore >= 75 ? "#4ade8055" : "#38bdf855"}`,
-                borderRadius: 4,
-                padding: "1px 5px",
-              }}
-            >
-              Score {fs.finalScore.toFixed(1)}
-            </span>
-          )}
+          {fs && (() => {
+            const scCol =
+              factorPct != null
+                ? factorPct >= 90
+                  ? "#4ade80"
+                  : factorPct >= 75
+                    ? "#38bdf8"
+                    : factorPct >= 50
+                      ? "#fbbf24"
+                      : factorPct < 30
+                        ? "#f87171"
+                        : textDim
+                : fs.finalScore >= 75
+                  ? "#4ade80"
+                  : "#38bdf8";
+            return (
+              <span
+                title={`Final Liquid-Leader Factor Score${factorPct != null ? ` · P${factorPct} in ThemePulse` : ""}`}
+                style={{
+                  fontSize: 9.5,
+                  fontFamily: MONO,
+                  fontWeight: 800,
+                  color: scCol,
+                  background: `${scCol}1a`,
+                  border: `1px solid ${scCol}55`,
+                  borderRadius: 4,
+                  padding: "1px 5px",
+                }}
+              >
+                Score {fs.finalScore.toFixed(1)}{factorPct != null ? ` · P${factorPct}` : ""}
+              </span>
+            );
+          })()}
           {dossier?.stopExt?.lodStopPct != null && (() => {
             const se = dossier.stopExt;
             const col = se.stopStatus === "tight" ? "#4ade80" : se.stopStatus === "ok" ? "#38bdf8" : "#f87171";
