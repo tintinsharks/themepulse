@@ -44,3 +44,19 @@ Whenever guiding the user through **any trade idea, entry, add/pyramid, stop adj
 - **Briefing Preference:** Always post the **expanded 5-section trading-desk brief** on live intraday scans (never compress to the 5-line pulse unless the user asks).
 - **Adding / Pyramiding:** Only add **into strength** with an existing profit cushion so total open risk stays `<= $2,000` (and raise stop toward breakeven). Never average down into a red breakout.
 - **Days 6–30+ (Wealth-Creation Zone):** **`100%` of 2026 net equity gains (`+$159.7K`) came from `18` trades held `15+` days (`83%` WR, avg win `+$10.7K`)**. Once a true leader clears `+1.5R–2R` and holds above the rising 10d/21d EMA, **coach patience** — trail with the 10d/21d EMA instead of taking quick `+3%` scalps on A+ TMLs.
+
+---
+
+## 4. 2027 Core Campaign Strategy — Put-Protected Covered Strangle
+*(Also known on options desks as **Stock + Bull Put Spread + Covered Call**; live workbench in ThemePulse's `STRANGLE` tab.)*
+
+- **Eligible Underlyings:** `$10B+` institutional leaders in **A+ Strike Zones** (`Technology`, `Consumer Cyclical`, `Communication Services`), trading above the rising `50d SMA`, `RS >= 90`, `ADR >= 3.5%`, and clear of 10-day post-loss / 2-strike 0-win cooldowns.
+- **Equity Core & Uncapped Runner Edge (`~$40K` sweet spot):** Buy **`130–200+` shares** (so selling `1×` covered call always leaves **`30–100+` uncapped runner shares** free above the call strike, never 100% capped). Total max commitment (stock + put-spread width) must stay **`<= $100K`**.
+- **Defined-Risk Income Overlay (`21–35 DTE`, Always `ER-Safe`):**
+  - **Put Credit Spread (`~0.18–0.20Δ` short put seated below `50d SMA` + `~0.06Δ` long put wing below it):** Collects high-probability credit, caps put-leg risk at **`$1.5K–$2.5K`**, eliminates forced 100-share assignment, and frees `~$20K+` of buying power vs. a naked cash-secured put.
+  - **Covered Call (`~0.15–0.20Δ`, `+12–18%` OTM on `100` shares):** Adds credit + downside dip cushion without choking normal swings. Skip long call wings (`+$330C`) — the uncapped shares already handle extreme upside for `$0`.
+- **Two-Tier Downside Defense:**
+  1. **Hard Stop on Uncapped Shares** (`~ -4%` to `-5%`, e.g., `50 sh` stop @ `$251.11` on `CRWD`) — trims `1/3` of equity automatically without colliding with Fidelity's covered-call shares.
+  2. **Full Campaign Eject Level** (just below key structure / pivot, e.g., `$247` on `CRWD`, capping total net loss near `~$2.2K–$2.5K` after call cushion + put wing): **① BTC short call first → ② Sell remaining covered shares → ③ Close put credit spread**.
+- **Profit-Taking Discipline:** Place **GTC limit orders at `50%` max profit** on both the put credit spread and short call to lock gains early and reset on the next base.
+- **Regime Fit:** Default flagship structure in **CAUTION / RED LIGHT / Chop** markets (and anytime a leader is basing); in explosive **GREEN LIGHT (`Hold Rate >= 65%`, `ZVR >= 2.0×`)** breakouts, optionally leave shares uncapped for Days 1–10 before layering the strangle.

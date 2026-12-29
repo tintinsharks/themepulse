@@ -924,7 +924,9 @@ export function CoveredStranglePanel({
   const [callQty, setCallQty] = useState(initialCampaign?.callQty ?? 1);
   const [selectedPutStrike, setSelectedPutStrike] = useState(initialCampaign?.shortPutStrike ?? null);
   const [selectedCallStrike, setSelectedCallStrike] = useState(initialCampaign?.shortCallStrike ?? null);
-  const [usePutWing, setUsePutWing] = useState(Boolean(initialCampaign?.longPutStrike));
+  const [usePutWing, setUsePutWing] = useState(
+    initialCampaign ? Boolean(initialCampaign.longPutStrike) : true
+  );
   const [useCallWing, setUseCallWing] = useState(Boolean(initialCampaign?.longCallStrike));
   const [selectedPutWingStrike, setSelectedPutWingStrike] = useState(initialCampaign?.longPutStrike ?? null);
   const [selectedCallWingStrike, setSelectedCallWingStrike] = useState(initialCampaign?.longCallStrike ?? null);
@@ -1004,7 +1006,7 @@ export function CoveredStranglePanel({
       setPendingExpDate(null);
       setSelectedPutStrike(null);
       setSelectedCallStrike(null);
-      setUsePutWing(false);
+      setUsePutWing(true);
       setUseCallWing(false);
       setSelectedPutWingStrike(null);
       setSelectedCallWingStrike(null);
