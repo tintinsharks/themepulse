@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-29-1545.json",
+  "latest": "zanger-2026-12-29-1558.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-29-1558",
+      "file": "zanger-2026-12-29-1558.json",
+      "date": "2026-12-29",
+      "et": "2026-12-29 15:58 ET",
+      "phase": "close",
+      "label": "2026-12-29 15:58 ET · CLOSING BELL WRAP",
+      "subject": "🏁 EOD Best Setups: OKTA, TENB, QLYS · 22 BO (3 NEW) | SPY -0.3% QQQ -0.6% — 15:58 ET",
+      "breakoutCount": 22,
+      "moverCount": 22,
+      "decision": "CAUTION",
+      "score": 66
+    },
     {
       "id": "zanger-2026-12-29-1545",
       "file": "zanger-2026-12-29-1545.json",
@@ -195,19 +208,6 @@
       "moverCount": 10,
       "decision": "CAUTION",
       "score": 77
-    },
-    {
-      "id": "zanger-2026-12-23-1454",
-      "file": "zanger-2026-12-23-1454.json",
-      "date": "2026-12-23",
-      "et": "2026-12-23 14:54 ET",
-      "phase": "midday",
-      "label": "2026-12-23 14:54 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: ANF, BH, INSW · 7 BO | SPY +0.5% QQQ +0.8% — 14:54 ET",
-      "breakoutCount": 7,
-      "moverCount": 8,
-      "decision": "CAUTION",
-      "score": 76
     }
   ]
 }
