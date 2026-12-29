@@ -372,8 +372,79 @@ export function buildStrangleStrikeLadders(
 }
 
 /**
- * Evaluate a complete Covered Strangle Campaign:
- *   Long `shares` @ `entryPx` + Short `putQty`x Put + Short `callQty`x Call
+ * List protective wing strikes (Long Put below shortPutStrike, or Long Call above shortCallStrike)
+ * down to 0.02Δ and pick a clean default (~$15–$25 wide / ~0.05–0.08Δ) to cap spread risk or
+ * re-open upside while keeping most of the strangle credit.
+ */
+export function listProtectionWings(
+  chain,
+  { side = "put", shortStrike = null, spot = null, fallbackIv = null } = {}
+) {
+  const effSpot = toPos(spot);
+  const effShort = toPos(shortStrike);
+  if (!chain || !effSpot || !effShort) return { wings: [], defaultWing: null };
+
+  const dte = Math.max(1, toNum(chain.dte) ?? 28);
+  const rawList = side === "put" ? chain.puts || [] : chain.calls || [];
+  const wings = [];
+
+  for (const c of rawList) {
+    const k = toPos(c?.strike);
+    if (!k) continue;
+    if (side === "put" && k >= effShort) continue;
+    if (side === "call" && k <= effShort) continue;
+    // Keep reasonable wing widths (2% to 22% away from short strike)
+    const widthPct = (Math.abs(k - effShort) / effSpot) * 100;
+    if (widthPct < 1.5 || widthPct > 24) continue;
+    const delta = resolveDelta(c, side, { spot: effSpot, dte, fallbackIv });
+    if (delta == null) continue;
+    const absDelta = round2(Math.abs(delta));
+    if (absDelta < 0.015 || absDelta > 0.25) continue;
+
+    const bid = toNum(c.bid) != null && c.bid >= 0 ? round2(c.bid) : 0;
+    const ask = toNum(c.ask) != null && c.ask >= 0 ? round2(c.ask) : 0;
+    const mid = contractMid(c);
+    if (mid <= 0) continue;
+    const spreadPct = contractSpreadPct(c);
+    const oi = toNum(c.oi) ?? 0;
+    const iv = toPos(c.iv) ?? toPos(fallbackIv) ?? 0.48;
+    const width = round2(Math.abs(k - effShort));
+
+    wings.push({
+      type: side,
+      sym: c.sym || "",
+      strike: k,
+      width,
+      delta,
+      absDelta,
+      bid,
+      ask,
+      mid,
+      spreadPct,
+      oi,
+      iv,
+    });
+  }
+
+  wings.sort((a, b) => (side === "put" ? b.strike - a.strike : a.strike - b.strike));
+
+  // Default wing targets ~0.065Δ (roughly 7-10% below short put / above short call)
+  const targetWingDelta = 0.065;
+  const defaultWing = wings.length
+    ? [...wings].sort(
+        (a, b) =>
+          Math.abs(a.absDelta - targetWingDelta) - Math.abs(b.absDelta - targetWingDelta) ||
+          b.oi - a.oi
+      )[0]
+    : null;
+
+  return { wings: wings.slice(0, 8), defaultWing };
+}
+
+/**
+ * Evaluate a complete Covered Strangle (or Put-Wing / Call-Wing / Iron Condor) Campaign:
+ *   Long `shares` @ `entryPx` + Short `putQty`x Put (+ optional Long Put Wing)
+ *                             + Short `callQty`x Call (+ optional Long Call Wing)
  */
 export function evaluateCoveredStrangleCampaign({
   ticker = "",
@@ -382,6 +453,8 @@ export function evaluateCoveredStrangleCampaign({
   shares = 150,
   putContract = null,
   callContract = null,
+  putWingContract = null,
+  callWingContract = null,
   putQty = 1,
   callQty = 1,
   dte = 28,
@@ -403,8 +476,24 @@ export function evaluateCoveredStrangleCampaign({
   const pStrike = putContract ? toPos(putContract.strike) : null;
   const cStrike = callContract ? toPos(callContract.strike) : null;
 
+  const hasPutWing = Boolean(
+    putWingContract && pQty > 0 && pStrike != null && toPos(putWingContract.strike) < pStrike
+  );
+  const hasCallWing = Boolean(
+    callWingContract && cQty > 0 && cStrike != null && toPos(callWingContract.strike) > cStrike
+  );
+  const pWingStrike = hasPutWing ? toPos(putWingContract.strike) : null;
+  const cWingStrike = hasCallWing ? toPos(callWingContract.strike) : null;
+  const pWingMid = hasPutWing ? toNum(putWingContract.mid) ?? 0 : 0;
+  const cWingMid = hasCallWing ? toNum(callWingContract.mid) ?? 0 : 0;
+
   const stockCost = round2(effShares * effEntry);
-  const putCollateral = pStrike != null && pQty > 0 ? round2(pStrike * 100 * pQty) : 0;
+  const nakedPutCollateral = pStrike != null && pQty > 0 ? round2(pStrike * 100 * pQty) : 0;
+  const putSpreadWidth = hasPutWing ? round2(pStrike - pWingStrike) : null;
+  const putCollateral = hasPutWing
+    ? round2(putSpreadWidth * 100 * pQty)
+    : nakedPutCollateral;
+  const collateralFreed = hasPutWing ? round2(nakedPutCollateral - putCollateral) : 0;
   const totalMaxCapital = round2(stockCost + putCollateral);
   const withinCap = totalMaxCapital <= maxCapUsd;
 
@@ -412,11 +501,24 @@ export function evaluateCoveredStrangleCampaign({
   const uncappedShares = Math.max(0, effShares - cQty * 100);
   const nakedCallContracts = Math.max(0, cQty - Math.floor(effShares / 100));
 
-  const putCredit = round2(pMid * 100 * pQty);
-  const callCredit = round2(cMid * 100 * cQty);
+  const putGrossCredit = round2(pMid * 100 * pQty);
+  const callGrossCredit = round2(cMid * 100 * cQty);
+  const putWingCost = hasPutWing ? round2(pWingMid * 100 * pQty) : 0;
+  const callWingCost = hasCallWing ? round2(cWingMid * 100 * cQty) : 0;
+  const putCredit = round2(putGrossCredit - putWingCost);
+  const callCredit = round2(callGrossCredit - callWingCost);
   const totalCredit = round2(putCredit + callCredit);
   const creditPerShare = effShares > 0 ? round2(totalCredit / effShares) : 0;
   const netBasis = effShares > 0 ? round2(effEntry - creditPerShare) : effEntry;
+
+  const structureLabel =
+    hasPutWing && hasCallWing
+      ? "Shares + Iron Condor"
+      : hasPutWing
+        ? "Put-Protected Strangle"
+        : hasCallWing
+          ? "Call-Uncapped Strangle"
+          : "Covered Strangle";
 
   const rocOnStockPct = stockCost > 0 ? round2((totalCredit / stockCost) * 100) : 0;
   const annYieldStockPct = stockCost > 0 ? round1(rocOnStockPct * (365 / effDte)) : 0;
@@ -439,12 +541,16 @@ export function evaluateCoveredStrangleCampaign({
     cStrike != null && uncappedShares > 0 ? round2((cStrike - effEntry) * uncappedShares) : 0;
   const upsideTotalAtCallStrikePnl = round2(upsideLockedPnl + upsideUncappedAtStrikePnl);
 
-  // Scenario 3: Downside Assignment (S_T < putStrike)
-  const assignedShares = effShares + pQty * 100;
-  const assignedAvgBasis =
-    assignedShares > 0 ? round2((stockCost + putCollateral - totalCredit) / assignedShares) : null;
+  // Scenario 3: Downside (Assignment for short put, or Max Put-Spread Loss when Put Wing is active)
+  const assignedShares = hasPutWing ? effShares : effShares + pQty * 100;
+  const assignedAvgBasis = hasPutWing
+    ? netBasis
+    : assignedShares > 0
+      ? round2((stockCost + nakedPutCollateral - totalCredit) / assignedShares)
+      : null;
   const downsideCushionPct =
     assignedAvgBasis != null ? round1(((effSpot - assignedAvgBasis) / effSpot) * 100) : null;
+  const maxPutSpreadLoss = hasPutWing ? round2(putCollateral - putCredit) : null;
 
   // Mid-campaign 50d SMA Eject Estimate (Black-Scholes mark at dte/2 if spot hits SMA 50)
   const sma50 = toPos(techZones?.sma50);
@@ -456,12 +562,24 @@ export function evaluateCoveredStrangleCampaign({
       cStrike != null && cQty > 0
         ? bsPrice(sma50, cStrike, remT, RISK_FREE_RATE, toPos(callContract?.iv) ?? 0.45, "call")
         : 0;
+    const estCallWingMark = hasCallWing
+      ? bsPrice(sma50, cWingStrike, remT, RISK_FREE_RATE, toPos(callWingContract?.iv) ?? 0.47, "call")
+      : 0;
     const estPutMark =
       pStrike != null && pQty > 0
         ? bsPrice(sma50, pStrike, remT, RISK_FREE_RATE, toPos(putContract?.iv) ?? 0.48, "put")
         : 0;
-    const callPnlAt50d = cQty > 0 ? round2((cMid - estCallMark) * 100 * cQty) : 0;
-    const putPnlAt50d = pQty > 0 ? round2((pMid - estPutMark) * 100 * pQty) : 0;
+    const estPutWingMark = hasPutWing
+      ? bsPrice(sma50, pWingStrike, remT, RISK_FREE_RATE, toPos(putWingContract?.iv) ?? 0.50, "put")
+      : 0;
+    const callPnlAt50d =
+      cQty > 0
+        ? round2(((cMid - estCallMark) + (hasCallWing ? estCallWingMark - cWingMid : 0)) * 100 * cQty)
+        : 0;
+    const putPnlAt50d =
+      pQty > 0
+        ? round2(((pMid - estPutMark) + (hasPutWing ? estPutWingMark - pWingMid : 0)) * 100 * pQty)
+        : 0;
     eject50d = {
       level: sma50,
       distPct: round1(((sma50 - effSpot) / effSpot) * 100),
@@ -472,7 +590,7 @@ export function evaluateCoveredStrangleCampaign({
     };
   }
 
-  // Expiration Payoff Curve (Covered Strangle vs Plain Stock) from -32% to +38% of spot
+  // Expiration Payoff Curve (Covered Strangle / Wings vs Plain Stock) from -32% to +38% of spot
   const minPx = round2(effSpot * 0.68);
   const maxPx = round2(effSpot * 1.38);
   const steps = 56;
@@ -480,12 +598,14 @@ export function evaluateCoveredStrangleCampaign({
   for (let i = 0; i <= steps; i++) {
     const px = round2(minPx + ((maxPx - minPx) * i) / steps);
     const stockPnl = (px - effEntry) * effShares;
-    const putPayoff = pStrike != null && pQty > 0 ? (pMid - Math.max(0, pStrike - px)) * 100 * pQty : 0;
-    const callPayoff = cStrike != null && cQty > 0 ? (cMid - Math.max(0, px - cStrike)) * 100 * cQty : 0;
+    const putShortPayoff = pStrike != null && pQty > 0 ? (pMid - Math.max(0, pStrike - px)) * 100 * pQty : 0;
+    const putWingPayoff = hasPutWing ? (Math.max(0, pWingStrike - px) - pWingMid) * 100 * pQty : 0;
+    const callShortPayoff = cStrike != null && cQty > 0 ? (cMid - Math.max(0, px - cStrike)) * 100 * cQty : 0;
+    const callWingPayoff = hasCallWing ? (Math.max(0, px - cWingStrike) - cWingMid) * 100 * cQty : 0;
     payoffPoints.push({
       px,
       stockPnl: round2(stockPnl),
-      stranglePnl: round2(stockPnl + putPayoff + callPayoff),
+      stranglePnl: round2(stockPnl + putShortPayoff + putWingPayoff + callShortPayoff + callWingPayoff),
     });
   }
 
@@ -510,9 +630,11 @@ export function evaluateCoveredStrangleCampaign({
     },
     {
       id: "cap",
-      label: withinCap
-        ? `Max Capital $${(totalMaxCapital / 1000).toFixed(1)}K ≤ $${Math.round(maxCapUsd / 1000)}K`
-        : `Max Capital $${(totalMaxCapital / 1000).toFixed(1)}K > $${Math.round(maxCapUsd / 1000)}K cap`,
+      label: hasPutWing
+        ? `Max Capital $${(totalMaxCapital / 1000).toFixed(1)}K (Put Wing frees $${(collateralFreed / 1000).toFixed(1)}K)`
+        : withinCap
+          ? `Max Capital $${(totalMaxCapital / 1000).toFixed(1)}K ≤ $${Math.round(maxCapUsd / 1000)}K`
+          : `Max Capital $${(totalMaxCapital / 1000).toFixed(1)}K > $${Math.round(maxCapUsd / 1000)}K cap`,
       status: withinCap ? "pass" : "fail",
     },
     {
@@ -520,22 +642,26 @@ export function evaluateCoveredStrangleCampaign({
       label:
         pQty === 0
           ? "No short put active"
-          : putBelow50d === true
-            ? `Put $${pStrike} seated Below 50d SMA`
-            : putBelow50d === false
-              ? `Put $${pStrike} is Above 50d SMA`
-              : "50d SMA unavailable",
-      status: pQty === 0 ? "pass" : putBelow50d === true ? "pass" : "warn",
+          : hasPutWing
+            ? `Put Spread $${pWingStrike}/$${pStrike} ($${(putCollateral / 1000).toFixed(1)}K max risk)`
+            : putBelow50d === true
+              ? `Put $${pStrike} seated Below 50d SMA`
+              : putBelow50d === false
+                ? `Put $${pStrike} is Above 50d SMA`
+                : "50d SMA unavailable",
+      status: pQty === 0 || hasPutWing || putBelow50d === true ? "pass" : "warn",
     },
     {
       id: "runner",
       label:
         nakedCallContracts > 0
           ? `${nakedCallContracts}× UNCOVERED call (add shares)`
-          : uncappedShares > 0
-            ? `${uncappedShares} uncapped runner shares`
-            : "0 uncapped shares (100% capped)",
-      status: nakedCallContracts > 0 ? "fail" : uncappedShares > 0 ? "pass" : "warn",
+          : hasCallWing
+            ? `${uncappedShares} uncapped sh + re-uncapped > $${cWingStrike}`
+            : uncappedShares > 0
+              ? `${uncappedShares} uncapped runner shares`
+              : "0 uncapped shares (100% capped)",
+      status: nakedCallContracts > 0 ? "fail" : uncappedShares > 0 || hasCallWing ? "pass" : "warn",
     },
     {
       id: "liq",
@@ -551,6 +677,7 @@ export function evaluateCoveredStrangleCampaign({
 
   return {
     ticker,
+    structureLabel,
     spot: effSpot,
     entryPx: effEntry,
     shares: effShares,
@@ -559,6 +686,15 @@ export function evaluateCoveredStrangleCampaign({
     dte: effDte,
     stockCost,
     putCollateral,
+    collateralFreed,
+    hasPutWing,
+    hasCallWing,
+    putWingStrike: pWingStrike,
+    callWingStrike: cWingStrike,
+    putWingCost,
+    callWingCost,
+    putSpreadWidth,
+    maxPutSpreadLoss,
     totalMaxCapital,
     withinCap,
     coveredShares,

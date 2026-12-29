@@ -12,6 +12,7 @@ import {
   buildStrangleStrikeLadders,
   evaluateCoveredStrangleCampaign,
   extractTechnicalZones,
+  listProtectionWings,
   listStrangleExpirations,
   pickDefaultStrangleExpiration,
 } from "./coveredStrangleMath.js";
@@ -57,6 +58,8 @@ function StrangleTechnicalChartSVG({
   techZones,
   putStrike,
   callStrike,
+  putWingStrike,
+  callWingStrike,
   hoverStrike,
   hoverSide,
   expectedMove,
@@ -95,6 +98,8 @@ function StrangleTechnicalChartSVG({
     spot,
     putStrike,
     callStrike,
+    putWingStrike,
+    callWingStrike,
     hoverStrike,
     techZones?.sma50,
     techZones?.high52w,
@@ -147,6 +152,8 @@ function StrangleTechnicalChartSVG({
 
   const putY = putStrike != null ? sy(putStrike) : null;
   const callY = callStrike != null ? sy(callStrike) : null;
+  const putWingY = putWingStrike != null ? sy(putWingStrike) : null;
+  const callWingY = callWingStrike != null ? sy(callWingStrike) : null;
   const spotY = spot != null ? sy(spot) : null;
   const hoverY = hoverStrike != null ? sy(hoverStrike) : null;
   const emUpperY = spot != null && expectedMove != null ? sy(spot + expectedMove) : null;
@@ -505,6 +512,50 @@ function StrangleTechnicalChartSVG({
           </g>
         )}
 
+        {/* Protective Long Put Wing Line + Pill */}
+        {putWingY != null && (
+          <g>
+            <line
+              x1={todayX}
+              x2={W - pad.r}
+              y1={putWingY}
+              y2={putWingY}
+              stroke="#2dd4bf"
+              strokeWidth="1.6"
+              strokeDasharray="6,4"
+            />
+            <rect x={W - pad.r + 3} y={putWingY - 9} width={71} height={18} rx="4" fill="rgba(45,212,191,0.18)" stroke="#2dd4bf" />
+            <text x={W - pad.r + 38.5} y={putWingY + 3.5} textAnchor="middle" fontSize={9.5} fontFamily={MONO} fontWeight={800} fill="#2dd4bf">
+              +${putWingStrike}P
+            </text>
+            <text x={todayX + 6} y={putWingY + 12} fontSize={9} fontFamily={MONO} fontWeight={700} fill="#2dd4bf">
+              PUT WING +${putWingStrike}P (CAPS PUT RISK)
+            </text>
+          </g>
+        )}
+
+        {/* Protective Long Call Wing Line + Pill */}
+        {callWingY != null && (
+          <g>
+            <line
+              x1={todayX}
+              x2={W - pad.r}
+              y1={callWingY}
+              y2={callWingY}
+              stroke="#38bdf8"
+              strokeWidth="1.6"
+              strokeDasharray="6,4"
+            />
+            <rect x={W - pad.r + 3} y={callWingY - 9} width={71} height={18} rx="4" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" />
+            <text x={W - pad.r + 38.5} y={callWingY + 3.5} textAnchor="middle" fontSize={9.5} fontFamily={MONO} fontWeight={800} fill="#38bdf8">
+              +${callWingStrike}C
+            </text>
+            <text x={todayX + 6} y={callWingY - 5} fontSize={9} fontFamily={MONO} fontWeight={700} fill="#38bdf8">
+              CALL WING +${callWingStrike}C (RE-UNCAPS UPSIDE)
+            </text>
+          </g>
+        )}
+
         {/* Profit Zone Probability Center Callout */}
         {putY != null && callY != null && bandH >= 48 && (
           <g>
@@ -665,6 +716,38 @@ function PayoffCurveSVG({ campaign, A }) {
             </text>
           </g>
         )}
+        {campaign.putWingStrike != null && campaign.putWingStrike >= minPx && (
+          <g>
+            <line
+              x1={sx(campaign.putWingStrike)}
+              x2={sx(campaign.putWingStrike)}
+              y1={pad.t}
+              y2={H - pad.b}
+              stroke="#2dd4bf"
+              strokeOpacity="0.55"
+              strokeDasharray="2,3"
+            />
+            <text x={sx(campaign.putWingStrike)} y={pad.t + 9} textAnchor="middle" fontSize={8.5} fontFamily={MONO} fontWeight={700} fill="#2dd4bf">
+              +${campaign.putWingStrike}P
+            </text>
+          </g>
+        )}
+        {campaign.callWingStrike != null && campaign.callWingStrike <= maxPx && (
+          <g>
+            <line
+              x1={sx(campaign.callWingStrike)}
+              x2={sx(campaign.callWingStrike)}
+              y1={pad.t}
+              y2={H - pad.b}
+              stroke="#38bdf8"
+              strokeOpacity="0.55"
+              strokeDasharray="2,3"
+            />
+            <text x={sx(campaign.callWingStrike)} y={pad.t + 9} textAnchor="middle" fontSize={8.5} fontFamily={MONO} fontWeight={700} fill="#38bdf8">
+              +${campaign.callWingStrike}C
+            </text>
+          </g>
+        )}
         <line
           x1={sx(campaign.spot)}
           x2={sx(campaign.spot)}
@@ -733,6 +816,10 @@ export function CoveredStranglePanel({
   const [callQty, setCallQty] = useState(1);
   const [selectedPutStrike, setSelectedPutStrike] = useState(null);
   const [selectedCallStrike, setSelectedCallStrike] = useState(null);
+  const [usePutWing, setUsePutWing] = useState(false);
+  const [useCallWing, setUseCallWing] = useState(false);
+  const [selectedPutWingStrike, setSelectedPutWingStrike] = useState(null);
+  const [selectedCallWingStrike, setSelectedCallWingStrike] = useState(null);
   const [hoverInfo, setHoverInfo] = useState({ strike: null, side: null });
   const [copiedPlan, setCopiedPlan] = useState(false);
   const autoSizedTickerRef = useRef(null);
@@ -770,6 +857,8 @@ export function CoveredStranglePanel({
       setSelectedExpUnix(null);
       setSelectedPutStrike(null);
       setSelectedCallStrike(null);
+      setSelectedPutWingStrike(null);
+      setSelectedCallWingStrike(null);
       setCustomEntry("");
       setHoverInfo({ strike: null, side: null });
       autoSizedTickerRef.current = null;
@@ -930,6 +1019,46 @@ export function CoveredStranglePanel({
     return ladders.defaultCall;
   }, [ladders.calls, ladders.defaultCall, selectedCallStrike]);
 
+  const putWingOptions = useMemo(
+    () =>
+      listProtectionWings(activeChain, {
+        side: "put",
+        shortStrike: activePut?.strike ?? null,
+        spot,
+        fallbackIv: bundle?.iv30,
+      }),
+    [activeChain, activePut?.strike, spot, bundle?.iv30]
+  );
+
+  const callWingOptions = useMemo(
+    () =>
+      listProtectionWings(activeChain, {
+        side: "call",
+        shortStrike: activeCall?.strike ?? null,
+        spot,
+        fallbackIv: bundle?.iv30,
+      }),
+    [activeChain, activeCall?.strike, spot, bundle?.iv30]
+  );
+
+  const activePutWing = useMemo(() => {
+    if (!usePutWing || !putWingOptions.wings.length) return null;
+    if (selectedPutWingStrike != null) {
+      const hit = putWingOptions.wings.find((w) => w.strike === selectedPutWingStrike);
+      if (hit) return hit;
+    }
+    return putWingOptions.defaultWing;
+  }, [usePutWing, putWingOptions, selectedPutWingStrike]);
+
+  const activeCallWing = useMemo(() => {
+    if (!useCallWing || !callWingOptions.wings.length) return null;
+    if (selectedCallWingStrike != null) {
+      const hit = callWingOptions.wings.find((w) => w.strike === selectedCallWingStrike);
+      if (hit) return hit;
+    }
+    return callWingOptions.defaultWing;
+  }, [useCallWing, callWingOptions, selectedCallWingStrike]);
+
   const parsedEntry = Number(customEntry);
   const effEntryPx = Number.isFinite(parsedEntry) && parsedEntry > 0 ? parsedEntry : spot;
 
@@ -942,6 +1071,8 @@ export function CoveredStranglePanel({
         shares,
         putContract: activePut,
         callContract: activeCall,
+        putWingContract: activePutWing,
+        callWingContract: activeCallWing,
         putQty,
         callQty,
         dte: activeChain?.dte ?? 28,
@@ -949,22 +1080,46 @@ export function CoveredStranglePanel({
         maxCapUsd: 100000,
         techZones,
       }),
-    [ticker, spot, effEntryPx, shares, activePut, activeCall, putQty, callQty, activeChain?.dte, erDays, techZones]
+    [
+      ticker,
+      spot,
+      effEntryPx,
+      shares,
+      activePut,
+      activeCall,
+      activePutWing,
+      activeCallWing,
+      putQty,
+      callQty,
+      activeChain?.dte,
+      erDays,
+      techZones,
+    ]
   );
 
   const orderPlanText = useMemo(() => {
     if (!campaign) return "";
     const expLbl = fmtExpShort(activeChain?.date);
-    const parts = [`Buy ${campaign.shares} ${ticker} @ ${fmtPx(campaign.entryPx)}`];
+    const parts = [`[${campaign.structureLabel}] Buy ${campaign.shares} ${ticker} @ ${fmtPx(campaign.entryPx)}`];
     if (putQty > 0 && activePut) {
-      parts.push(`STO ${putQty}x ${expLbl} $${activePut.strike}P @ ${fmtPx(activePut.mid)} (GTC 50% BTC @ ${fmtPx(campaign.putBtcTarget)})`);
+      parts.push(
+        `STO ${putQty}x ${expLbl} $${activePut.strike}P @ ${fmtPx(activePut.mid)}${
+          activePutWing ? ` + BTO ${putQty}x $${activePutWing.strike}P @ ${fmtPx(activePutWing.mid)}` : ""
+        }`
+      );
     }
     if (callQty > 0 && activeCall) {
-      parts.push(`STO ${callQty}x ${expLbl} $${activeCall.strike}C @ ${fmtPx(activeCall.mid)} (GTC 50% BTC @ ${fmtPx(campaign.callBtcTarget)})`);
+      parts.push(
+        `STO ${callQty}x ${expLbl} $${activeCall.strike}C @ ${fmtPx(activeCall.mid)}${
+          activeCallWing ? ` + BTO ${callQty}x $${activeCallWing.strike}C @ ${fmtPx(activeCallWing.mid)}` : ""
+        }`
+      );
     }
-    parts.push(`Net Credit ${fmtUsd(campaign.totalCredit, true)} | Net Basis ${fmtPx(campaign.netBasis)} | Max Cap ${fmtUsd(campaign.totalMaxCapital)}`);
+    parts.push(
+      `Net Credit ${fmtUsd(campaign.totalCredit, true)} | Net Basis ${fmtPx(campaign.netBasis)} | Max Cap ${fmtUsd(campaign.totalMaxCapital)}`
+    );
     return parts.join(" · ");
-  }, [campaign, activeChain?.date, ticker, putQty, activePut, callQty, activeCall]);
+  }, [campaign, activeChain?.date, ticker, putQty, activePut, activePutWing, callQty, activeCall, activeCallWing]);
 
   const copyPlan = () => {
     if (!orderPlanText) return;
@@ -1211,6 +1366,8 @@ export function CoveredStranglePanel({
                     setSelectedExpUnix(ex.unix);
                     setSelectedPutStrike(null);
                     setSelectedCallStrike(null);
+                    setSelectedPutWingStrike(null);
+                    setSelectedCallWingStrike(null);
                   }}
                   title={
                     ex.erBeforeExpiry
@@ -1357,6 +1514,97 @@ export function CoveredStranglePanel({
               ))}
             </select>
           </label>
+
+          {/* Independent Protection Wing Toggles (Put Wing only, Call Wing only, Both, or Neither) */}
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 5, flexWrap: "wrap" }}>
+            <button
+              type="button"
+              onClick={() => setUsePutWing((v) => !v)}
+              disabled={putQty === 0 || !putWingOptions.wings.length}
+              title="Buy a protective Long Put below your Short Put to cap downside put risk & slash collateral (independent of Call Wing)"
+              style={{
+                background: usePutWing ? "rgba(45,212,191,0.18)" : "transparent",
+                border: `1px solid ${usePutWing ? "#2dd4bf" : border}`,
+                color: usePutWing ? "#2dd4bf" : textDim,
+                borderRadius: 5,
+                padding: "2.5px 7px",
+                fontFamily: MONO,
+                fontSize: 10,
+                fontWeight: usePutWing ? 800 : 600,
+                cursor: putQty === 0 || !putWingOptions.wings.length ? "not-allowed" : "pointer",
+                opacity: putQty === 0 || !putWingOptions.wings.length ? 0.45 : 1,
+              }}
+            >
+              {usePutWing ? "✓ 🛡️ Put Wing" : "🛡️ Put Wing"}
+            </button>
+            {usePutWing && putWingOptions.wings.length > 0 && (
+              <select
+                aria-label="Long put wing strike"
+                value={activePutWing?.strike ?? ""}
+                onChange={(e) => setSelectedPutWingStrike(Number(e.target.value))}
+                style={{
+                  padding: "2px 6px",
+                  borderRadius: 5,
+                  border: "1px solid #2dd4bf88",
+                  background: A.bg || "#090e1a",
+                  color: "#2dd4bf",
+                  fontFamily: MONO,
+                  fontSize: 10,
+                  fontWeight: 700,
+                }}
+              >
+                {putWingOptions.wings.map((w) => (
+                  <option key={w.strike} value={w.strike}>
+                    +${w.strike}P (-${w.mid.toFixed(2)} · {w.delta.toFixed(2)}Δ)
+                  </option>
+                ))}
+              </select>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setUseCallWing((v) => !v)}
+              disabled={callQty === 0 || !callWingOptions.wings.length}
+              title="Buy a protective Long Call above your Short Call to re-uncap explosive upside (independent of Put Wing)"
+              style={{
+                background: useCallWing ? `${cyan}20` : "transparent",
+                border: `1px solid ${useCallWing ? cyan : border}`,
+                color: useCallWing ? cyan : textDim,
+                borderRadius: 5,
+                padding: "2.5px 7px",
+                fontFamily: MONO,
+                fontSize: 10,
+                fontWeight: useCallWing ? 800 : 600,
+                cursor: callQty === 0 || !callWingOptions.wings.length ? "not-allowed" : "pointer",
+                opacity: callQty === 0 || !callWingOptions.wings.length ? 0.45 : 1,
+              }}
+            >
+              {useCallWing ? "✓ 🚀 Call Wing" : "🚀 Call Wing"}
+            </button>
+            {useCallWing && callWingOptions.wings.length > 0 && (
+              <select
+                aria-label="Long call wing strike"
+                value={activeCallWing?.strike ?? ""}
+                onChange={(e) => setSelectedCallWingStrike(Number(e.target.value))}
+                style={{
+                  padding: "2px 6px",
+                  borderRadius: 5,
+                  border: `1px solid ${cyan}88`,
+                  background: A.bg || "#090e1a",
+                  color: cyan,
+                  fontFamily: MONO,
+                  fontSize: 10,
+                  fontWeight: 700,
+                }}
+              >
+                {callWingOptions.wings.map((w) => (
+                  <option key={w.strike} value={w.strike}>
+                    +${w.strike}C (-${w.mid.toFixed(2)} · +{w.delta.toFixed(2)}Δ)
+                  </option>
+                ))}
+              </select>
+            )}
+          </div>
         </div>
       </div>
 
@@ -1383,6 +1631,8 @@ export function CoveredStranglePanel({
           techZones={techZones}
           putStrike={putQty > 0 ? activePut?.strike ?? null : null}
           callStrike={callQty > 0 ? activeCall?.strike ?? null : null}
+          putWingStrike={campaign?.putWingStrike ?? null}
+          callWingStrike={campaign?.callWingStrike ?? null}
           hoverStrike={hoverInfo.strike}
           hoverSide={hoverInfo.side}
           expectedMove={ladders.expectedMove}
@@ -1644,7 +1894,8 @@ export function CoveredStranglePanel({
                   </div>
                   <div style={{ fontSize: 9.5, color: textDim, marginTop: 3, lineHeight: 1.35 }}>
                     {campaign.coveredShares} sh called away +{" "}
-                    <strong style={{ color: green }}>{campaign.uncappedShares} sh uncapped</strong> riding above!
+                    <strong style={{ color: green }}>{campaign.uncappedShares} sh uncapped</strong>
+                    {campaign.hasCallWing ? ` + re-uncapped > $${campaign.callWingStrike}` : " riding above!"}
                   </div>
                 </div>
 
@@ -1657,20 +1908,26 @@ export function CoveredStranglePanel({
                     fontFamily: MONO,
                   }}
                 >
-                  <div style={{ fontSize: 9.5, fontWeight: 800, color: gold }}>🛡️ DIP / 50D EJECT</div>
+                  <div style={{ fontSize: 9.5, fontWeight: 800, color: gold }}>
+                    {campaign.hasPutWing ? "🛡️ DEFINED-RISK PUT SPREAD" : "🛡️ DIP / 50D EJECT"}
+                  </div>
                   <div style={{ fontSize: 13, fontWeight: 900, color: text, marginTop: 3 }}>
-                    {campaign.eject50d
-                      ? `50d (${fmtPx(campaign.eject50d.level)}): ${fmtUsd(campaign.eject50d.netPnl, true)}`
-                      : `Assign ${campaign.assignedShares} sh`}
+                    {campaign.hasPutWing
+                      ? `Put Cap -${fmtUsd(campaign.putCollateral)} (Saves $${(campaign.collateralFreed / 1000).toFixed(1)}K)`
+                      : campaign.eject50d
+                        ? `50d (${fmtPx(campaign.eject50d.level)}): ${fmtUsd(campaign.eject50d.netPnl, true)}`
+                        : `Assign ${campaign.assignedShares} sh`}
                   </div>
                   <div style={{ fontSize: 9.5, color: textDim, marginTop: 3, lineHeight: 1.35 }}>
                     {campaign.eject50d && (
                       <>
-                        Call cushion <strong style={{ color: green }}>{fmtUsd(campaign.eject50d.callPnl, true)}</strong> ·{" "}
+                        50d net {fmtUsd(campaign.eject50d.netPnl, true)} (call{" "}
+                        <strong style={{ color: green }}>{fmtUsd(campaign.eject50d.callPnl, true)}</strong>) ·{" "}
                       </>
                     )}
-                    Assign: <strong>{campaign.assignedShares} sh</strong> @{" "}
-                    <strong>{fmtPx(campaign.assignedAvgBasis)}</strong>
+                    {campaign.hasPutWing
+                      ? `No forced assignment; shares still defend 50d`
+                      : <>Assign: <strong>{campaign.assignedShares} sh</strong> @ <strong>{fmtPx(campaign.assignedAvgBasis)}</strong></>}
                   </div>
                 </div>
               </div>

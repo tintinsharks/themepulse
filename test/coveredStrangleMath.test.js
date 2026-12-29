@@ -4,6 +4,7 @@ import {
   buildStrangleStrikeLadders,
   evaluateCoveredStrangleCampaign,
   extractTechnicalZones,
+  listProtectionWings,
   listStrangleExpirations,
   pickDefaultStrangleExpiration,
 } from "../src/lead/coveredStrangleMath.js";
@@ -111,4 +112,88 @@ test("evaluateCoveredStrangleCampaign reproduces exact CRWD 150sh + 235P + 305C 
   assert.ok(res.eject50d.callPnl > 100, "Short call should produce a positive dip cushion at 50d SMA");
   assert.equal(res.payoffPoints.length, 57);
   assert.ok(res.checks.every((c) => c.status === "pass"), "All 6 guardrails should pass on CRWD");
+});
+
+test("independent Put Wing only, Call Wing only, and Full Iron Condor wings calculate exact collateral & payoff", () => {
+  const chain = {
+    dte: 24,
+    puts: [
+      { strike: 210, bid: 0.74, ask: 0.94, delta: -0.05, oi: 67, iv: 0.55 },
+      { strike: 215, bid: 0.92, ask: 1.28, delta: -0.064, oi: 90, iv: 0.54 },
+      { strike: 225, bid: 1.74, ask: 2.15, delta: -0.106, oi: 1400, iv: 0.53 },
+      { strike: 235, bid: 3.25, ask: 3.85, delta: -0.168, oi: 520, iv: 0.52 },
+    ],
+    calls: [
+      { strike: 305, bid: 2.46, ask: 3.2, delta: 0.169, oi: 207, iv: 0.51 },
+      { strike: 320, bid: 0.93, ask: 1.63, delta: 0.095, oi: 48, iv: 0.50 },
+      { strike: 330, bid: 0.76, ask: 1.44, delta: 0.064, oi: 551, iv: 0.50 },
+    ],
+  };
+
+  const pWings = listProtectionWings(chain, { side: "put", shortStrike: 235, spot: 265 });
+  const cWings = listProtectionWings(chain, { side: "call", shortStrike: 305, spot: 265 });
+  assert.equal(pWings.defaultWing.strike, 215);
+  assert.equal(cWings.defaultWing.strike, 330);
+
+  // Put Wing ONLY: frees $21,500 collateral, keeps call untouched
+  const putOnly = evaluateCoveredStrangleCampaign({
+    ticker: "CRWD",
+    spot: 265,
+    entryPx: 264.82,
+    shares: 150,
+    putContract: { strike: 235, mid: 3.89, absDelta: 0.17, iv: 0.52, liquid: true, below50d: true },
+    callContract: { strike: 305, mid: 2.36, absDelta: 0.17, iv: 0.51, liquid: true },
+    putWingContract: pWings.defaultWing,
+    callWingContract: null,
+    putQty: 1,
+    callQty: 1,
+    dte: 24,
+    erDays: 55,
+  });
+  assert.equal(putOnly.structureLabel, "Put-Protected Strangle");
+  assert.equal(putOnly.putCollateral, 2000);
+  assert.equal(putOnly.collateralFreed, 21500);
+  assert.equal(putOnly.totalCredit, 515); // 625 - 110
+  assert.equal(putOnly.hasPutWing, true);
+  assert.equal(putOnly.hasCallWing, false);
+
+  // Call Wing ONLY: re-opens upside > $330 while keeping cash-secured put
+  const callOnly = evaluateCoveredStrangleCampaign({
+    ticker: "CRWD",
+    spot: 265,
+    entryPx: 264.82,
+    shares: 150,
+    putContract: { strike: 235, mid: 3.89, absDelta: 0.17, iv: 0.52, liquid: true, below50d: true },
+    callContract: { strike: 305, mid: 2.36, absDelta: 0.17, iv: 0.51, liquid: true },
+    putWingContract: null,
+    callWingContract: cWings.defaultWing,
+    putQty: 1,
+    callQty: 1,
+    dte: 24,
+    erDays: 55,
+  });
+  assert.equal(callOnly.structureLabel, "Call-Uncapped Strangle");
+  assert.equal(callOnly.putCollateral, 23500);
+  assert.equal(callOnly.totalCredit, 515);
+  assert.equal(callOnly.hasPutWing, false);
+  assert.equal(callOnly.hasCallWing, true);
+
+  // Full Iron Condor (both wings)
+  const both = evaluateCoveredStrangleCampaign({
+    ticker: "CRWD",
+    spot: 265,
+    entryPx: 264.82,
+    shares: 150,
+    putContract: { strike: 235, mid: 3.89, absDelta: 0.17, iv: 0.52, liquid: true, below50d: true },
+    callContract: { strike: 305, mid: 2.36, absDelta: 0.17, iv: 0.51, liquid: true },
+    putWingContract: pWings.defaultWing,
+    callWingContract: cWings.defaultWing,
+    putQty: 1,
+    callQty: 1,
+    dte: 24,
+    erDays: 55,
+  });
+  assert.equal(both.structureLabel, "Shares + Iron Condor");
+  assert.equal(both.putCollateral, 2000);
+  assert.equal(both.totalCredit, 405);
 });
