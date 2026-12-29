@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-28-1845.json",
+  "latest": "zanger-2026-12-28-1917.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-28-1917",
+      "file": "zanger-2026-12-28-1917.json",
+      "date": "2026-12-28",
+      "et": "2026-12-28 19:17 ET",
+      "phase": "midday",
+      "label": "2026-12-28 19:17 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: OKTA, TENB, QLYS · 4 BO · ⚠️ 8 DMG | SPY -0.2% QQQ -0.3% — 19:17 ET",
+      "breakoutCount": 4,
+      "moverCount": 4,
+      "decision": "CAUTION",
+      "score": 68
+    },
     {
       "id": "zanger-2026-12-28-1845",
       "file": "zanger-2026-12-28-1845.json",
@@ -195,19 +208,6 @@
       "moverCount": 8,
       "decision": "CAUTION",
       "score": 76
-    },
-    {
-      "id": "zanger-2026-12-23-0926",
-      "file": "zanger-2026-12-23-0926.json",
-      "date": "2026-12-23",
-      "et": "2026-12-23 09:26 ET",
-      "phase": "premarket",
-      "label": "2026-12-23 09:26 ET · PRE-MARKET BRIEF",
-      "subject": "☀️ Pre-Market Brief: 6 Gappers | S&P -0.0% NQ -0.2% — 09:26 ET",
-      "breakoutCount": 6,
-      "moverCount": 6,
-      "decision": "CAUTION",
-      "score": 64
     }
   ]
 }
