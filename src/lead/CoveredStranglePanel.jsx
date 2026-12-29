@@ -12,6 +12,7 @@ import {
   SEEDED_ACTIVE_STRANGLES,
   buildStrangleStrikeLadders,
   computeActiveCampaignLivePnl,
+  computeCampaignEjectEstimate,
   evaluateCoveredStrangleCampaign,
   extractTechnicalZones,
   listProtectionWings,
@@ -19,7 +20,7 @@ import {
   pickDefaultStrangleExpiration,
 } from "./coveredStrangleMath.js";
 
-const ACTIVE_STRANGLES_KEY = "tp-active-strangles-v1";
+const ACTIVE_STRANGLES_KEY = "tp-active-strangles-v2";
 
 function loadActiveStrangles() {
   try {
@@ -78,6 +79,7 @@ function StrangleTechnicalChartSVG({
   entryPx,
   stopPx,
   stopShares,
+  ejectPx,
   hoverStrike,
   hoverSide,
   expectedMove,
@@ -116,6 +118,7 @@ function StrangleTechnicalChartSVG({
     spot,
     entryPx,
     stopPx,
+    ejectPx,
     putStrike,
     callStrike,
     putWingStrike,
@@ -502,13 +505,33 @@ function StrangleTechnicalChartSVG({
               x2={expX}
               y1={sy(stopPx)}
               y2={sy(stopPx)}
-              stroke="#f87171"
-              strokeWidth="1.3"
+              stroke="#fbbf24"
+              strokeWidth="1.2"
               strokeDasharray="4,4"
-              opacity="0.75"
+              opacity="0.8"
             />
-            <text x={pad.l + 6} y={sy(stopPx) - 4} fontSize={9} fontFamily={MONO} fontWeight={700} fill="#f87171">
+            <text x={pad.l + 6} y={sy(stopPx) - 4} fontSize={9} fontFamily={MONO} fontWeight={700} fill="#fbbf24">
               STOP {fmtPx(stopPx)}{stopShares ? ` (${stopShares} sh)` : ""}
+            </text>
+          </g>
+        )}
+        {ejectPx != null && (
+          <g>
+            <line
+              x1={pad.l}
+              x2={W - pad.r}
+              y1={sy(ejectPx)}
+              y2={sy(ejectPx)}
+              stroke="#f87171"
+              strokeWidth="1.8"
+              strokeDasharray="6,3"
+            />
+            <rect x={W - pad.r + 3} y={sy(ejectPx) - 9} width={71} height={18} rx="4" fill="rgba(248,113,113,0.22)" stroke="#f87171" />
+            <text x={W - pad.r + 38.5} y={sy(ejectPx) + 3.5} textAnchor="middle" fontSize={9} fontFamily={MONO} fontWeight={800} fill="#f87171">
+              EJT ${ejectPx}
+            </text>
+            <text x={pad.l + 6} y={sy(ejectPx) + 12} fontSize={9.5} fontFamily={MONO} fontWeight={800} fill="#f87171">
+              FULL EJECT {fmtPx(ejectPx)} (CLOSE CALL + ALL SH + PUT SPREAD)
             </text>
           </g>
         )}
@@ -646,7 +669,7 @@ function StrangleTechnicalChartSVG({
  * Interactive Expiration Payoff Curve SVG (Covered Strangle vs Plain Shares)
  * with live mouse crosshair showing exact P&L at any expiration price.
  */
-function PayoffCurveSVG({ campaign, A }) {
+function PayoffCurveSVG({ campaign, ejectPx = null, A }) {
   const [hoverIdx, setHoverIdx] = useState(null);
   const pts = campaign?.payoffPoints || [];
   if (!pts.length) return null;
@@ -801,6 +824,22 @@ function PayoffCurveSVG({ campaign, A }) {
             />
             <text x={sx(campaign.callWingStrike)} y={pad.t + 9} textAnchor="middle" fontSize={8.5} fontFamily={MONO} fontWeight={700} fill="#38bdf8">
               +${campaign.callWingStrike}C
+            </text>
+          </g>
+        )}
+        {ejectPx != null && ejectPx >= minPx && ejectPx <= maxPx && (
+          <g>
+            <line
+              x1={sx(ejectPx)}
+              x2={sx(ejectPx)}
+              y1={pad.t}
+              y2={H - pad.b}
+              stroke="#f87171"
+              strokeWidth="1.5"
+              strokeDasharray="4,3"
+            />
+            <text x={sx(ejectPx)} y={pad.t + 9} textAnchor="middle" fontSize={8.5} fontFamily={MONO} fontWeight={800} fill="#f87171">
+              EJECT ${ejectPx}
             </text>
           </g>
         )}
@@ -1254,6 +1293,25 @@ export function CoveredStranglePanel({
     });
   }, [activePosition, spot, activePosMatchesChain, activeChain]);
 
+  const activeEjectPlan = useMemo(() => {
+    if (!activePosition || !activePosition.defensePx) return null;
+    return computeCampaignEjectEstimate(activePosition, {
+      ejectPx: activePosition.defensePx,
+      currentDte: activeChain?.dte ?? 24,
+      ivPut: activePut?.iv ?? 0.56,
+      ivCall: activeCall?.iv ?? 0.54,
+    });
+  }, [activePosition, activeChain?.dte, activePut?.iv, activeCall?.iv]);
+
+  const updateActiveEjectPx = (val) => {
+    if (!activePosition) return;
+    const num = Number(val);
+    if (!Number.isFinite(num) || num <= 0) return;
+    persistStrangles(
+      activeStrangles.map((p) => (p.ticker === activePosition.ticker ? { ...p, defensePx: num } : p))
+    );
+  };
+
   const saveCurrentAsActive = () => {
     if (!campaign || !activeChain?.date) return;
     const nextPos = {
@@ -1664,10 +1722,75 @@ export function CoveredStranglePanel({
                 <span style={{ fontSize: 9.5, color: green }}>(Put ${Math.round(liveActivePnl.putCollateral / 1000)}K)</span>
               </div>
               <div style={{ fontSize: 9, color: textDim, marginTop: 1 }}>
-                Stop {fmtPx(activePosition.stopPx)} ({activePosition.stopShares || 50} sh) · 50d Alert {fmtPx(activePosition.defensePx)}
+                Stop {fmtPx(activePosition.stopPx)} ({activePosition.stopShares || 50} sh) · Full Eject{" "}
+                <strong style={{ color: red }}>{fmtPx(activePosition.defensePx)}</strong>
               </div>
             </div>
           </div>
+
+          {/* Interactive Full-Eject Plan Strip ($247.00) with Live BS Checkpoints & Fidelity Exit Sequence */}
+          {activeEjectPlan && (
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                flexWrap: "wrap",
+                gap: "6px 12px",
+                padding: "6px 10px",
+                borderRadius: 7,
+                background: "rgba(248,113,113,0.08)",
+                border: "1px solid rgba(248,113,113,0.40)",
+                fontSize: 10,
+              }}
+            >
+              <div style={{ display: "inline-flex", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
+                <span style={{ fontWeight: 800, color: red }}>🚨 FULL EJECT RULE</span>
+                <label style={{ display: "inline-flex", alignItems: "center", gap: 4, color: textDim }}>
+                  <span>Trigger $</span>
+                  <input
+                    type="number"
+                    step="0.5"
+                    value={activePosition.defensePx ?? ""}
+                    onChange={(e) => updateActiveEjectPx(e.target.value)}
+                    style={{
+                      width: 64,
+                      padding: "1px 5px",
+                      borderRadius: 4,
+                      border: `1px solid ${red}77`,
+                      background: A.bg || "#090e1a",
+                      color: red,
+                      fontFamily: MONO,
+                      fontSize: 10.5,
+                      fontWeight: 800,
+                    }}
+                  />
+                </label>
+                {activeEjectPlan.checkpoints.map((cp) => (
+                  <span
+                    key={cp.dte}
+                    title={`At ${cp.dte} DTE if ${activePosition.ticker} hits ${fmtPx(activeEjectPlan.ejectPx)}: Stock ${fmtUsd(activeEjectPlan.stockPnl, true)} · Put Spread ${fmtUsd(cp.putSpreadPnl, true)} (mark ${fmtPx(cp.putSpreadMark)}) · Short Call ${fmtUsd(cp.callPnl, true)} (mark ${fmtPx(cp.callMark)})`}
+                    style={{
+                      background: A.bg || "#090e1a",
+                      border: `1px solid ${border}`,
+                      borderRadius: 4,
+                      padding: "1.5px 6px",
+                      color: text,
+                    }}
+                  >
+                    <span style={{ color: textMuted }}>{cp.dte}d:</span>{" "}
+                    <strong style={{ color: red }}>{fmtUsd(cp.totalNet, true)}</strong>{" "}
+                    <span style={{ fontSize: 9, color: green }}>(Call {fmtUsd(cp.callPnl, true)})</span>
+                  </span>
+                ))}
+              </div>
+              <div style={{ fontSize: 9.5, color: textDim }}>
+                <strong style={{ color: text }}>Exit Order:</strong> ① BTC ${activePosition.shortCallStrike}C → ② Sell{" "}
+                {activeEjectPlan.remainingShares} sh @ {fmtPx(activeEjectPlan.ejectPx)} → ③ Close{" "}
+                {activePosition.longPutStrike ? `$${activePosition.longPutStrike}/` : ""}${activePosition.shortPutStrike}P
+              </div>
+            </div>
+          )}
         </div>
       )}
 
@@ -1976,6 +2099,7 @@ export function CoveredStranglePanel({
           entryPx={activePosition ? activePosition.entryPx : null}
           stopPx={activePosition ? activePosition.stopPx : null}
           stopShares={activePosition ? activePosition.stopShares : null}
+          ejectPx={activePosition ? activePosition.defensePx : null}
           hoverStrike={hoverInfo.strike}
           hoverSide={hoverInfo.side}
           expectedMove={ladders.expectedMove}
@@ -2284,7 +2408,7 @@ export function CoveredStranglePanel({
                   padding: "10px 12px",
                 }}
               >
-                <PayoffCurveSVG campaign={campaign} A={A} />
+                <PayoffCurveSVG campaign={campaign} ejectPx={activePosition ? activePosition.defensePx : null} A={A} />
               </div>
 
               {/* Order Ticket & AGENTS.md 6-Point Guardrail Strip */}

@@ -455,7 +455,7 @@ export const SEEDED_ACTIVE_STRANGLES = [
     entryPx: 264.82,
     stopPx: 251.11,
     stopShares: 50,
-    defensePx: 239.0,
+    defensePx: 247.0,
     expDate: "2027-01-22",
     putQty: 1,
     callQty: 1,
@@ -576,6 +576,81 @@ export function computeActiveCampaignLivePnl(pos, { spot = null, chain = null } 
     maxCapital,
     putTargetHit: livePutSpreadMid != null && pos.putBtcTarget != null && livePutSpreadMid <= pos.putBtcTarget,
     callTargetHit: liveCallSpreadMid != null && pos.callBtcTarget != null && liveCallSpreadMid <= pos.callBtcTarget,
+  };
+}
+
+/**
+ * Estimate full-campaign exit P&L if underlying hits `ejectPx` (accounting for any
+ * partial hard stop on uncapped shares first, plus Black-Scholes marks on put spread
+ * & short call across 3 remaining-DTE checkpoints).
+ */
+export function computeCampaignEjectEstimate(
+  pos,
+  { ejectPx = null, currentDte = 24, ivPut = 0.56, ivCall = 0.54 } = {}
+) {
+  if (!pos) return null;
+  const effEject = toPos(ejectPx) ?? toPos(pos.defensePx);
+  const entryPx = toPos(pos.entryPx);
+  const shares = Math.max(0, Number(pos.shares) || 0);
+  if (!effEject || !entryPx) return null;
+
+  const stopPx = toPos(pos.stopPx);
+  const stopSh =
+    stopPx != null && stopPx > effEject
+      ? Math.min(shares, Math.max(0, Number(pos.stopShares) || 0))
+      : 0;
+  const remSh = Math.max(0, shares - stopSh);
+  const stockPnl = round2((stopSh > 0 ? (stopPx - entryPx) * stopSh : 0) + (effEject - entryPx) * remSh);
+
+  const pQty = Math.max(0, Number(pos.putQty) || 0);
+  const cQty = Math.max(0, Number(pos.callQty) || 0);
+  const spK = toPos(pos.shortPutStrike);
+  const lpK = toPos(pos.longPutStrike);
+  const scK = toPos(pos.shortCallStrike);
+  const lcK = toPos(pos.longCallStrike);
+  const hasPutWing = Boolean(lpK && pQty > 0);
+  const hasCallWing = Boolean(lcK && cQty > 0);
+
+  const putNetFill = pQty > 0 ? (toNum(pos.shortPutFill) ?? 0) - (hasPutWing ? toNum(pos.longPutFill) ?? 0 : 0) : 0;
+  const callNetFill = cQty > 0 ? (toNum(pos.shortCallFill) ?? 0) - (hasCallWing ? toNum(pos.longCallFill) ?? 0 : 0) : 0;
+
+  const effCurDte = Math.max(2, Math.round(toNum(currentDte) ?? 24));
+  const rawDtes = [
+    Math.max(2, effCurDte - 4),
+    Math.max(2, Math.round(effCurDte * 0.58)),
+    Math.min(7, Math.max(1, effCurDte - 1)),
+  ];
+  const dteList = [...new Set(rawDtes)].sort((a, b) => b - a);
+
+  const checkpoints = dteList.map((dte) => {
+    const T = Math.max(dte, 1) / 365;
+    const pShortMark = spK && pQty > 0 ? bsPrice(effEject, spK, T, RISK_FREE_RATE, ivPut, "put") : 0;
+    const pLongMark = hasPutWing ? bsPrice(effEject, lpK, T, RISK_FREE_RATE, ivPut + 0.02, "put") : 0;
+    const putSpreadMark = round2(Math.max(0, pShortMark - pLongMark));
+    const putSpreadPnl = pQty > 0 ? round2((putNetFill - putSpreadMark) * 100 * pQty) : 0;
+
+    const cShortMark = scK && cQty > 0 ? bsPrice(effEject, scK, T, RISK_FREE_RATE, ivCall, "call") : 0;
+    const cLongMark = hasCallWing ? bsPrice(effEject, lcK, T, RISK_FREE_RATE, ivCall + 0.02, "call") : 0;
+    const callMark = round2(Math.max(0, cShortMark - cLongMark));
+    const callPnl = cQty > 0 ? round2((callNetFill - callMark) * 100 * cQty) : 0;
+
+    return {
+      dte,
+      putSpreadMark,
+      putSpreadPnl,
+      callMark,
+      callPnl,
+      totalNet: round2(stockPnl + putSpreadPnl + callPnl),
+    };
+  });
+
+  return {
+    ejectPx: effEject,
+    stopPx: stopSh > 0 ? stopPx : null,
+    stopShares: stopSh,
+    remainingShares: remSh,
+    stockPnl,
+    checkpoints,
   };
 }
 

@@ -4,6 +4,7 @@ import {
   SEEDED_ACTIVE_STRANGLES,
   buildStrangleStrikeLadders,
   computeActiveCampaignLivePnl,
+  computeCampaignEjectEstimate,
   evaluateCoveredStrangleCampaign,
   extractTechnicalZones,
   listProtectionWings,
@@ -224,4 +225,13 @@ test("computeActiveCampaignLivePnl tracks live CRWD Put-Protected Strangle P&L &
   assert.equal(live.putCollateral, 2000);
   assert.equal(live.maxCapital, 41723);
   assert.ok(live.totalPnl > 750, `Expected strong positive live total P&L, got ${live.totalPnl}`);
+
+  const eject = computeCampaignEjectEstimate(crwdPos, { ejectPx: 247, currentDte: 24 });
+  assert.equal(eject.ejectPx, 247);
+  assert.equal(eject.stopShares, 50);
+  assert.equal(eject.remainingShares, 100);
+  assert.equal(eject.stockPnl, -2467.5);
+  assert.equal(eject.checkpoints.length, 3);
+  assert.ok(eject.checkpoints[0].callPnl > 140, "Short call should cushion $247 eject");
+  assert.ok(eject.checkpoints[0].totalNet > -2700 && eject.checkpoints[0].totalNet < -2200);
 });
