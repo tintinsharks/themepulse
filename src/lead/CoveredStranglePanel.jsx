@@ -9,13 +9,28 @@ import { authFetch } from "../utils.js";
 import { createLruCache, ohlcStore } from "../ohlcStore.js";
 import { MONO } from "./core.jsx";
 import {
+  SEEDED_ACTIVE_STRANGLES,
   buildStrangleStrikeLadders,
+  computeActiveCampaignLivePnl,
   evaluateCoveredStrangleCampaign,
   extractTechnicalZones,
   listProtectionWings,
   listStrangleExpirations,
   pickDefaultStrangleExpiration,
 } from "./coveredStrangleMath.js";
+
+const ACTIVE_STRANGLES_KEY = "tp-active-strangles-v1";
+
+function loadActiveStrangles() {
+  try {
+    const raw = localStorage.getItem(ACTIVE_STRANGLES_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch { /* ignore */ }
+  return SEEDED_ACTIVE_STRANGLES;
+}
 
 const _chainCache = createLruCache(120);
 const CHAIN_TTL_MS = 2 * 60 * 1000;
@@ -60,6 +75,9 @@ function StrangleTechnicalChartSVG({
   callStrike,
   putWingStrike,
   callWingStrike,
+  entryPx,
+  stopPx,
+  stopShares,
   hoverStrike,
   hoverSide,
   expectedMove,
@@ -96,6 +114,8 @@ function StrangleTechnicalChartSVG({
   }
   for (const v of [
     spot,
+    entryPx,
+    stopPx,
     putStrike,
     callStrike,
     putWingStrike,
@@ -457,6 +477,42 @@ function StrangleTechnicalChartSVG({
           </g>
         )}
 
+        {/* Active Position Entry & Partial Stop Markers */}
+        {entryPx != null && spot != null && Math.abs(entryPx - spot) / spot <= 0.25 && (
+          <g>
+            <line
+              x1={pad.l}
+              x2={todayX}
+              y1={sy(entryPx)}
+              y2={sy(entryPx)}
+              stroke="#e2e8f0"
+              strokeWidth="1.2"
+              strokeDasharray="3,3"
+              opacity="0.7"
+            />
+            <text x={pad.l + 6} y={sy(entryPx) - 4} fontSize={9} fontFamily={MONO} fontWeight={700} fill="#e2e8f0">
+              MY ENTRY {fmtPx(entryPx)}
+            </text>
+          </g>
+        )}
+        {stopPx != null && (
+          <g>
+            <line
+              x1={pad.l}
+              x2={expX}
+              y1={sy(stopPx)}
+              y2={sy(stopPx)}
+              stroke="#f87171"
+              strokeWidth="1.3"
+              strokeDasharray="4,4"
+              opacity="0.75"
+            />
+            <text x={pad.l + 6} y={sy(stopPx) - 4} fontSize={9} fontFamily={MONO} fontWeight={700} fill="#f87171">
+              STOP {fmtPx(stopPx)}{stopShares ? ` (${stopShares} sh)` : ""}
+            </text>
+          </g>
+        )}
+
         {/* Current Spot Marker */}
         {spotY != null && (
           <g>
@@ -793,38 +849,84 @@ export function CoveredStranglePanel({
   chartOpen = false,
   onToggleChart = null,
 }) {
+  const [activeStrangles, setActiveStrangles] = useState(loadActiveStrangles);
+
+  const initialCampaign = useMemo(() => {
+    const byChart = chartTicker
+      ? activeStrangles.find((c) => c.ticker === chartTicker)
+      : null;
+    return byChart || activeStrangles[0] || null;
+  }, [activeStrangles, chartTicker]);
+
   const initialTicker = useMemo(() => {
+    if (initialCampaign?.ticker) return initialCampaign.ticker;
     if (chartTicker && stockMap?.[chartTicker]) return chartTicker;
     if (Array.isArray(watchlist) && watchlist.length && stockMap?.[watchlist[0]]) return watchlist[0];
     return stockMap?.CRWD ? "CRWD" : "QQQ";
-  }, [chartTicker, watchlist, stockMap]);
+  }, [initialCampaign, chartTicker, watchlist, stockMap]);
 
   const [ticker, setTicker] = useState(initialTicker);
   const [searchInput, setSearchInput] = useState("");
   const [bundle, setBundle] = useState(null);
   const [selectedExpUnix, setSelectedExpUnix] = useState(null);
+  const [pendingExpDate, setPendingExpDate] = useState(initialCampaign?.expDate || null);
   const [chainLoading, setChainLoading] = useState(false);
   const [chainError, setChainError] = useState(null);
   const [bars, setBars] = useState(() => ohlcStore.getCached(initialTicker, "1d") || []);
   const [barsLoading, setBarsLoading] = useState(false);
 
-  // Campaign sizing state
+  // Campaign sizing state (auto-hydrated from matching active position if present)
   const [budgetK, setBudgetK] = useState(40);
-  const [shares, setShares] = useState(150);
-  const [customEntry, setCustomEntry] = useState("");
-  const [putQty, setPutQty] = useState(1);
-  const [callQty, setCallQty] = useState(1);
-  const [selectedPutStrike, setSelectedPutStrike] = useState(null);
-  const [selectedCallStrike, setSelectedCallStrike] = useState(null);
-  const [usePutWing, setUsePutWing] = useState(false);
-  const [useCallWing, setUseCallWing] = useState(false);
-  const [selectedPutWingStrike, setSelectedPutWingStrike] = useState(null);
-  const [selectedCallWingStrike, setSelectedCallWingStrike] = useState(null);
+  const [shares, setShares] = useState(initialCampaign?.shares ?? 150);
+  const [customEntry, setCustomEntry] = useState(
+    initialCampaign?.entryPx != null ? String(initialCampaign.entryPx) : ""
+  );
+  const [putQty, setPutQty] = useState(initialCampaign?.putQty ?? 1);
+  const [callQty, setCallQty] = useState(initialCampaign?.callQty ?? 1);
+  const [selectedPutStrike, setSelectedPutStrike] = useState(initialCampaign?.shortPutStrike ?? null);
+  const [selectedCallStrike, setSelectedCallStrike] = useState(initialCampaign?.shortCallStrike ?? null);
+  const [usePutWing, setUsePutWing] = useState(Boolean(initialCampaign?.longPutStrike));
+  const [useCallWing, setUseCallWing] = useState(Boolean(initialCampaign?.longCallStrike));
+  const [selectedPutWingStrike, setSelectedPutWingStrike] = useState(initialCampaign?.longPutStrike ?? null);
+  const [selectedCallWingStrike, setSelectedCallWingStrike] = useState(initialCampaign?.longCallStrike ?? null);
   const [hoverInfo, setHoverInfo] = useState({ strike: null, side: null });
   const [copiedPlan, setCopiedPlan] = useState(false);
-  const autoSizedTickerRef = useRef(null);
+  const [savedNotice, setSavedNotice] = useState(false);
+  const autoSizedTickerRef = useRef(initialCampaign ? initialCampaign.ticker : null);
 
   const stock = stockMap?.[ticker] || null;
+  const activePosition = useMemo(
+    () => activeStrangles.find((p) => p.ticker === ticker) || null,
+    [activeStrangles, ticker]
+  );
+
+  const persistStrangles = useCallback((next) => {
+    setActiveStrangles(next);
+    try { localStorage.setItem(ACTIVE_STRANGLES_KEY, JSON.stringify(next)); } catch { /* ignore */ }
+  }, []);
+
+  const loadPositionIntoStudio = useCallback(
+    (pos) => {
+      if (!pos?.ticker) return;
+      setTicker(pos.ticker);
+      setSelectedExpUnix(null);
+      setPendingExpDate(pos.expDate || null);
+      setShares(pos.shares ?? 150);
+      setCustomEntry(pos.entryPx != null ? String(pos.entryPx) : "");
+      setPutQty(pos.putQty ?? 1);
+      setCallQty(pos.callQty ?? 1);
+      setSelectedPutStrike(pos.shortPutStrike ?? null);
+      setSelectedCallStrike(pos.shortCallStrike ?? null);
+      setUsePutWing(Boolean(pos.longPutStrike));
+      setUseCallWing(Boolean(pos.longCallStrike));
+      setSelectedPutWingStrike(pos.longPutStrike ?? null);
+      setSelectedCallWingStrike(pos.longCallStrike ?? null);
+      setHoverInfo({ strike: null, side: null });
+      autoSizedTickerRef.current = pos.ticker;
+      onTicker?.(pos.ticker);
+    },
+    [onTicker]
+  );
 
   // Quick-select high-conviction rails: Watchlist + Top $10B+ RS Leaders
   const quickWatchlist = useMemo(() => {
@@ -853,18 +955,28 @@ export function CoveredStranglePanel({
     (raw) => {
       const clean = String(raw || "").trim().toUpperCase();
       if (!clean || !/^[A-Z0-9.-]{1,10}$/.test(clean)) return;
+      const savedPos = activeStrangles.find((p) => p.ticker === clean);
+      if (savedPos) {
+        loadPositionIntoStudio(savedPos);
+        return;
+      }
       setTicker(clean);
       setSelectedExpUnix(null);
+      setPendingExpDate(null);
       setSelectedPutStrike(null);
       setSelectedCallStrike(null);
+      setUsePutWing(false);
+      setUseCallWing(false);
       setSelectedPutWingStrike(null);
       setSelectedCallWingStrike(null);
       setCustomEntry("");
+      setPutQty(1);
+      setCallQty(1);
       setHoverInfo({ strike: null, side: null });
       autoSizedTickerRef.current = null;
       onTicker?.(clean);
     },
-    [onTicker]
+    [activeStrangles, loadPositionIntoStudio, onTicker]
   );
 
   // Fetch 1d OHLC bars for Hero Candlestick Chart + exact MAs/support
@@ -944,14 +1056,23 @@ export function CoveredStranglePanel({
     [bundle?.expirations, erDays]
   );
 
-  // Pick optimal default expiration once expirations arrive for a new ticker
+  // Pick exact active position expiration (or optimal default) once expirations arrive
   useEffect(() => {
     if (!bundle || bundle.ticker !== ticker || selectedExpUnix != null) return;
+    if (pendingExpDate) {
+      const exact = (bundle.expirations || []).find((e) => e.date === pendingExpDate);
+      if (exact) {
+        if (exact.unix !== bundle.selected?.unix && exact.unix !== bundle.shortPutChain?.unix) {
+          setSelectedExpUnix(exact.unix);
+        }
+        return;
+      }
+    }
     const best = pickDefaultStrangleExpiration(annotatedExps);
     if (best && best.unix !== bundle.selected?.unix && best.unix !== bundle.shortPutChain?.unix) {
       setSelectedExpUnix(best.unix);
     }
-  }, [bundle, ticker, selectedExpUnix, annotatedExps]);
+  }, [bundle, ticker, selectedExpUnix, pendingExpDate, annotatedExps]);
 
   // Active chain object for the chosen expiration
   const activeChain = useMemo(() => {
@@ -1121,6 +1242,60 @@ export function CoveredStranglePanel({
     return parts.join(" · ");
   }, [campaign, activeChain?.date, ticker, putQty, activePut, activePutWing, callQty, activeCall, activeCallWing]);
 
+  const activePosMatchesChain = Boolean(
+    activePosition && activeChain && activeChain.date === activePosition.expDate
+  );
+
+  const liveActivePnl = useMemo(() => {
+    if (!activePosition) return null;
+    return computeActiveCampaignLivePnl(activePosition, {
+      spot,
+      chain: activePosMatchesChain ? activeChain : null,
+    });
+  }, [activePosition, spot, activePosMatchesChain, activeChain]);
+
+  const saveCurrentAsActive = () => {
+    if (!campaign || !activeChain?.date) return;
+    const nextPos = {
+      id: `${ticker}-${activeChain.date}`,
+      ticker,
+      entryDate: new Date().toISOString().slice(0, 10),
+      shares: campaign.shares,
+      entryPx: campaign.entryPx,
+      stopPx: activePosition?.stopPx ?? null,
+      stopShares: activePosition?.stopShares ?? (campaign.uncappedShares > 0 ? campaign.uncappedShares : null),
+      defensePx: techZones?.sma50 ?? null,
+      expDate: activeChain.date,
+      putQty: campaign.putQty,
+      callQty: campaign.callQty,
+      shortPutStrike: activePut?.strike ?? null,
+      shortPutFill: activePut?.mid ?? null,
+      longPutStrike: activePutWing?.strike ?? null,
+      longPutFill: activePutWing?.mid ?? null,
+      shortCallStrike: activeCall?.strike ?? null,
+      shortCallFill: activeCall?.mid ?? null,
+      longCallStrike: activeCallWing?.strike ?? null,
+      longCallFill: activeCallWing?.mid ?? null,
+      putBtcTarget:
+        activePut && campaign.putQty > 0
+          ? Math.round(((activePut.mid - (activePutWing?.mid ?? 0)) * 0.5) * 100) / 100
+          : null,
+      callBtcTarget:
+        activeCall && campaign.callQty > 0
+          ? Math.round(((activeCall.mid - (activeCallWing?.mid ?? 0)) * 0.5) * 100) / 100
+          : null,
+    };
+    const next = [nextPos, ...activeStrangles.filter((p) => p.ticker !== ticker)];
+    persistStrangles(next);
+    setSavedNotice(true);
+    setTimeout(() => setSavedNotice(false), 1800);
+  };
+
+  const removeActivePosition = (tk) => {
+    const next = activeStrangles.filter((p) => p.ticker !== tk);
+    persistStrangles(next);
+  };
+
   const copyPlan = () => {
     if (!orderPlanText) return;
     try {
@@ -1266,11 +1441,48 @@ export function CoveredStranglePanel({
           )}
         </div>
 
-        {/* Watchlist + High-Conviction Leader Quick-Switch Chips */}
+        {/* Active Positions + Watchlist + High-Conviction Leader Quick-Switch Chips */}
         <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 5 }}>
+          {activeStrangles.length > 0 && (
+            <>
+              <span style={{ fontFamily: MONO, fontSize: 9.5, fontWeight: 800, color: green, marginRight: 2 }}>
+                ● MY ACTIVE
+              </span>
+              {activeStrangles.map((pos) => {
+                const active = pos.ticker === ticker;
+                return (
+                  <button
+                    key={pos.id || pos.ticker}
+                    type="button"
+                    onClick={() => loadPositionIntoStudio(pos)}
+                    title={`Load active ${pos.ticker} campaign (${pos.shares} sh @ $${pos.entryPx} · ${fmtExpShort(pos.expDate)} ${pos.longPutStrike ? `$${pos.longPutStrike}/` : ""}$${pos.shortPutStrike}P + $${pos.shortCallStrike}C)`}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 5,
+                      background: active ? "rgba(74,222,128,0.20)" : "rgba(74,222,128,0.09)",
+                      border: `1px solid ${active ? green : "rgba(74,222,128,0.45)"}`,
+                      color: green,
+                      borderRadius: 5,
+                      padding: "2px 8px",
+                      fontFamily: MONO,
+                      fontSize: 10.5,
+                      fontWeight: 800,
+                      cursor: "pointer",
+                    }}
+                  >
+                    <span>● {pos.ticker}</span>
+                    <span style={{ fontSize: 9.5, opacity: 0.88 }}>
+                      {pos.shares}sh · {fmtExpShort(pos.expDate)} {pos.longPutStrike ? `$${pos.longPutStrike}/` : ""}${pos.shortPutStrike}P + ${pos.shortCallStrike}C
+                    </span>
+                  </button>
+                );
+              })}
+            </>
+          )}
           {quickWatchlist.length > 0 && (
             <>
-              <span style={{ fontFamily: MONO, fontSize: 9.5, fontWeight: 800, color: gold, marginRight: 2 }}>
+              <span style={{ fontFamily: MONO, fontSize: 9.5, fontWeight: 800, color: gold, marginLeft: activeStrangles.length ? 8 : 0, marginRight: 2 }}>
                 ★ WATCHLIST
               </span>
               {quickWatchlist.map((tk) => {
@@ -1330,6 +1542,134 @@ export function CoveredStranglePanel({
           )}
         </div>
       </div>
+
+      {/* 1B. Live Active Campaign Card (when viewing a broker-tracked campaign like CRWD) */}
+      {activePosition && liveActivePnl && (
+        <div
+          style={{
+            background: "linear-gradient(135deg, rgba(74,222,128,0.09) 0%, rgba(15,23,42,0.92) 60%)",
+            border: `1px solid rgba(74,222,128,0.45)`,
+            borderRadius: 12,
+            padding: "10px 14px",
+            display: "flex",
+            flexDirection: "column",
+            gap: 8,
+            fontFamily: MONO,
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
+            <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
+              <span
+                style={{
+                  fontSize: 10,
+                  fontWeight: 800,
+                  color: "#090e1a",
+                  background: green,
+                  borderRadius: 4,
+                  padding: "1.5px 6px",
+                }}
+              >
+                LIVE POSITION
+              </span>
+              <span style={{ fontSize: 12.5, fontWeight: 900, color: text }}>
+                {activePosition.ticker} · {activePosition.shares} sh @ {fmtPx(activePosition.entryPx)}
+              </span>
+              <span style={{ fontSize: 11, color: textDim }}>
+                {fmtExpShort(activePosition.expDate)} ·{" "}
+                <strong style={{ color: "#2dd4bf" }}>
+                  {activePosition.longPutStrike ? `+$${activePosition.longPutStrike}P / ` : ""}
+                  -${activePosition.shortPutStrike}P
+                </strong>{" "}
+                (+${(liveActivePnl.putNetCreditPerSh * 100 * (activePosition.putQty || 1)).toFixed(0)}) ·{" "}
+                <strong style={{ color: orange }}>-${activePosition.shortCallStrike}C</strong> (+$
+                {(liveActivePnl.callNetCreditPerSh * 100 * (activePosition.callQty || 1)).toFixed(0)})
+              </span>
+            </div>
+
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
+              <span style={{ fontSize: 12.5, fontWeight: 900, color: (liveActivePnl.totalPnl ?? 0) >= 0 ? green : red }}>
+                Total Live P&amp;L: {fmtUsd(liveActivePnl.totalPnl, true)}
+              </span>
+              <button
+                type="button"
+                onClick={() => removeActivePosition(activePosition.ticker)}
+                title="Remove from My Active Strangles list"
+                style={{
+                  background: "transparent",
+                  border: `1px solid ${border}`,
+                  color: textMuted,
+                  borderRadius: 5,
+                  padding: "1.5px 6px",
+                  fontSize: 9.5,
+                  cursor: "pointer",
+                }}
+              >
+                Close / Remove
+              </button>
+            </div>
+          </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))", gap: 8, fontSize: 10.5 }}>
+            <div style={{ background: A.bg || "#090e1a", border: `1px solid ${border}`, borderRadius: 7, padding: "6px 9px" }}>
+              <div style={{ fontSize: 9, color: textMuted }}>EQUITY ({activePosition.shares} SH)</div>
+              <div style={{ fontWeight: 800, color: (liveActivePnl.stockPnl ?? 0) >= 0 ? green : red, marginTop: 2 }}>
+                {fmtUsd(liveActivePnl.stockPnl, true)}{" "}
+                <span style={{ fontSize: 9.5, opacity: 0.85 }}>
+                  ({liveActivePnl.stockPnlPct != null ? `${liveActivePnl.stockPnlPct >= 0 ? "+" : ""}${liveActivePnl.stockPnlPct.toFixed(2)}%` : "—"})
+                </span>
+              </div>
+              <div style={{ fontSize: 9, color: textDim, marginTop: 1 }}>
+                Net Basis {fmtPx(liveActivePnl.netBasis)} · Credit {fmtUsd(liveActivePnl.totalCreditCollected, true)}
+              </div>
+            </div>
+
+            <div style={{ background: A.bg || "#090e1a", border: `1px solid ${border}`, borderRadius: 7, padding: "6px 9px" }}>
+              <div style={{ fontSize: 9, color: "#2dd4bf" }}>
+                PUT SPREAD ({activePosition.longPutStrike ? `$${activePosition.longPutStrike}/` : ""}${activePosition.shortPutStrike}P)
+              </div>
+              <div style={{ fontWeight: 800, color: (liveActivePnl.putLegPnl ?? 0) >= 0 ? green : red, marginTop: 2 }}>
+                {liveActivePnl.putLegPnl != null ? fmtUsd(liveActivePnl.putLegPnl, true) : "Loading mark…"}
+                {liveActivePnl.putPctCaptured != null && (
+                  <span style={{ fontSize: 9.5, color: liveActivePnl.putTargetHit ? green : textDim }}>
+                    {" "}· {liveActivePnl.putPctCaptured.toFixed(0)}% captured
+                  </span>
+                )}
+              </div>
+              <div style={{ fontSize: 9, color: textDim, marginTop: 1 }}>
+                Mark {fmtPx(liveActivePnl.livePutSpreadMid)} · 50% GTC Target {fmtPx(activePosition.putBtcTarget)}
+                {liveActivePnl.putTargetHit ? " ✓ HIT!" : ""}
+              </div>
+            </div>
+
+            <div style={{ background: A.bg || "#090e1a", border: `1px solid ${border}`, borderRadius: 7, padding: "6px 9px" }}>
+              <div style={{ fontSize: 9, color: orange }}>SHORT CALL (-${activePosition.shortCallStrike}C)</div>
+              <div style={{ fontWeight: 800, color: (liveActivePnl.callLegPnl ?? 0) >= 0 ? green : red, marginTop: 2 }}>
+                {liveActivePnl.callLegPnl != null ? fmtUsd(liveActivePnl.callLegPnl, true) : "Loading mark…"}
+                {liveActivePnl.callPctCaptured != null && (
+                  <span style={{ fontSize: 9.5, color: liveActivePnl.callTargetHit ? green : textDim }}>
+                    {" "}· {liveActivePnl.callPctCaptured.toFixed(0)}% captured
+                  </span>
+                )}
+              </div>
+              <div style={{ fontSize: 9, color: textDim, marginTop: 1 }}>
+                Mark {fmtPx(liveActivePnl.liveCallSpreadMid)} · 50% GTC Target {fmtPx(activePosition.callBtcTarget)}
+                {liveActivePnl.callTargetHit ? " ✓ HIT!" : ""}
+              </div>
+            </div>
+
+            <div style={{ background: A.bg || "#090e1a", border: `1px solid ${border}`, borderRadius: 7, padding: "6px 9px" }}>
+              <div style={{ fontSize: 9, color: gold }}>RISK &amp; DEFENSE</div>
+              <div style={{ fontWeight: 800, color: text, marginTop: 2 }}>
+                Max Cap ${(liveActivePnl.maxCapital / 1000).toFixed(1)}K{" "}
+                <span style={{ fontSize: 9.5, color: green }}>(Put ${Math.round(liveActivePnl.putCollateral / 1000)}K)</span>
+              </div>
+              <div style={{ fontSize: 9, color: textDim, marginTop: 1 }}>
+                Stop {fmtPx(activePosition.stopPx)} ({activePosition.stopShares || 50} sh) · 50d Alert {fmtPx(activePosition.defensePx)}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* 2. Expiration Ribbon + Share/Contract Sizing Bar */}
       <div
@@ -1633,6 +1973,9 @@ export function CoveredStranglePanel({
           callStrike={callQty > 0 ? activeCall?.strike ?? null : null}
           putWingStrike={campaign?.putWingStrike ?? null}
           callWingStrike={campaign?.callWingStrike ?? null}
+          entryPx={activePosition ? activePosition.entryPx : null}
+          stopPx={activePosition ? activePosition.stopPx : null}
+          stopShares={activePosition ? activePosition.stopShares : null}
           hoverStrike={hoverInfo.strike}
           hoverSide={hoverInfo.side}
           expectedMove={ladders.expectedMove}
@@ -1956,27 +2299,50 @@ export function CoveredStranglePanel({
                   gap: 8,
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
                   <span style={{ fontFamily: MONO, fontSize: 10, fontWeight: 800, color: textMuted, textTransform: "uppercase" }}>
                     Order Plan &amp; 50% GTC Profit Targets
                   </span>
-                  <button
-                    type="button"
-                    onClick={copyPlan}
-                    style={{
-                      background: copiedPlan ? `${green}22` : `${cyan}18`,
-                      border: `1px solid ${copiedPlan ? green : `${cyan}66`}`,
-                      color: copiedPlan ? green : cyan,
-                      borderRadius: 5,
-                      padding: "2px 8px",
-                      fontFamily: MONO,
-                      fontSize: 10,
-                      fontWeight: 700,
-                      cursor: "pointer",
-                    }}
-                  >
-                    {copiedPlan ? "✓ Copied Plan" : "Copy Order Plan"}
-                  </button>
+                  <div style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                    <button
+                      type="button"
+                      onClick={saveCurrentAsActive}
+                      style={{
+                        background: savedNotice ? `${green}22` : "rgba(74,222,128,0.12)",
+                        border: `1px solid ${green}66`,
+                        color: green,
+                        borderRadius: 5,
+                        padding: "2px 8px",
+                        fontFamily: MONO,
+                        fontSize: 10,
+                        fontWeight: 700,
+                        cursor: "pointer",
+                      }}
+                    >
+                      {savedNotice
+                        ? "✓ Saved to Active"
+                        : activePosition
+                          ? "↻ Update Active Position"
+                          : "+ Save as Active Position"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={copyPlan}
+                      style={{
+                        background: copiedPlan ? `${green}22` : `${cyan}18`,
+                        border: `1px solid ${copiedPlan ? green : `${cyan}66`}`,
+                        color: copiedPlan ? green : cyan,
+                        borderRadius: 5,
+                        padding: "2px 8px",
+                        fontFamily: MONO,
+                        fontSize: 10,
+                        fontWeight: 700,
+                        cursor: "pointer",
+                      }}
+                    >
+                      {copiedPlan ? "✓ Copied Plan" : "Copy Order Plan"}
+                    </button>
+                  </div>
                 </div>
                 <div
                   style={{

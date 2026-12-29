@@ -446,6 +446,139 @@ export function listProtectionWings(
  *   Long `shares` @ `entryPx` + Short `putQty`x Put (+ optional Long Put Wing)
  *                             + Short `callQty`x Call (+ optional Long Call Wing)
  */
+export const SEEDED_ACTIVE_STRANGLES = [
+  {
+    id: "CRWD-2027-01-22",
+    ticker: "CRWD",
+    entryDate: "2026-12-29",
+    shares: 150,
+    entryPx: 264.82,
+    stopPx: 251.11,
+    stopShares: 50,
+    defensePx: 239.0,
+    expDate: "2027-01-22",
+    putQty: 1,
+    callQty: 1,
+    shortPutStrike: 235,
+    shortPutFill: 3.8934,
+    longPutStrike: 215,
+    longPutFill: 1.1566,
+    shortCallStrike: 305,
+    shortCallFill: 2.3634,
+    longCallStrike: null,
+    longCallFill: null,
+    putBtcTarget: 1.37,
+    callBtcTarget: 1.18,
+  },
+];
+
+/**
+ * Compute live mark-to-market P&L and 50% GTC profit-capture progress for an active
+ * Covered Strangle / Put-Protected Strangle campaign against current live quotes.
+ */
+export function computeActiveCampaignLivePnl(pos, { spot = null, chain = null } = {}) {
+  if (!pos || !pos.ticker) return null;
+  const effSpot = toPos(spot);
+  const shares = Math.max(0, Number(pos.shares) || 0);
+  const entryPx = toPos(pos.entryPx) ?? effSpot;
+  const pQty = Math.max(0, Number(pos.putQty) || 0);
+  const cQty = Math.max(0, Number(pos.callQty) || 0);
+
+  const findMid = (side, strike) => {
+    if (!chain || !toPos(strike)) return null;
+    const arr = side === "put" ? chain.puts || [] : chain.calls || [];
+    const hit = arr.find((c) => Math.abs((c?.strike ?? 0) - strike) < 0.005);
+    return hit ? contractMid(hit) : null;
+  };
+
+  const stockPnl = effSpot != null && entryPx != null ? round2((effSpot - entryPx) * shares) : null;
+  const stockPnlPct =
+    effSpot != null && entryPx != null && entryPx > 0 ? round2(((effSpot - entryPx) / entryPx) * 100) : null;
+
+  const spFill = toNum(pos.shortPutFill) ?? 0;
+  const lpFill = toNum(pos.longPutFill) ?? 0;
+  const scFill = toNum(pos.shortCallFill) ?? 0;
+  const lcFill = toNum(pos.longCallFill) ?? 0;
+
+  const hasPutWing = Boolean(toPos(pos.longPutStrike) && pQty > 0);
+  const hasCallWing = Boolean(toPos(pos.longCallStrike) && cQty > 0);
+
+  const putNetCreditPerSh = pQty > 0 ? round2(spFill - (hasPutWing ? lpFill : 0)) : 0;
+  const callNetCreditPerSh = cQty > 0 ? round2(scFill - (hasCallWing ? lcFill : 0)) : 0;
+  const totalCreditCollected = round2((putNetCreditPerSh * pQty + callNetCreditPerSh * cQty) * 100);
+  const netBasis = shares > 0 && entryPx != null ? round2(entryPx - totalCreditCollected / shares) : entryPx;
+
+  const liveSpMid = pQty > 0 ? findMid("put", pos.shortPutStrike) : null;
+  const liveLpMid = hasPutWing ? findMid("put", pos.longPutStrike) : null;
+  const liveScMid = cQty > 0 ? findMid("call", pos.shortCallStrike) : null;
+  const liveLcMid = hasCallWing ? findMid("call", pos.longCallStrike) : null;
+
+  const livePutSpreadMid =
+    pQty > 0 && liveSpMid != null && (!hasPutWing || liveLpMid != null)
+      ? round2(Math.max(0, liveSpMid - (hasPutWing ? liveLpMid : 0)))
+      : null;
+  const liveCallSpreadMid =
+    cQty > 0 && liveScMid != null && (!hasCallWing || liveLcMid != null)
+      ? round2(Math.max(0, liveScMid - (hasCallWing ? liveLcMid : 0)))
+      : null;
+
+  const putLegPnl =
+    livePutSpreadMid != null ? round2((putNetCreditPerSh - livePutSpreadMid) * 100 * pQty) : null;
+  const callLegPnl =
+    liveCallSpreadMid != null ? round2((callNetCreditPerSh - liveCallSpreadMid) * 100 * cQty) : null;
+
+  const putPctCaptured =
+    livePutSpreadMid != null && putNetCreditPerSh > 0
+      ? round1(((putNetCreditPerSh - livePutSpreadMid) / putNetCreditPerSh) * 100)
+      : null;
+  const callPctCaptured =
+    liveCallSpreadMid != null && callNetCreditPerSh > 0
+      ? round1(((callNetCreditPerSh - liveCallSpreadMid) / callNetCreditPerSh) * 100)
+      : null;
+
+  const optionPnl =
+    putLegPnl != null || callLegPnl != null ? round2((putLegPnl ?? 0) + (callLegPnl ?? 0)) : null;
+  const totalPnl =
+    stockPnl != null && optionPnl != null
+      ? round2(stockPnl + optionPnl)
+      : stockPnl != null
+        ? stockPnl
+        : optionPnl;
+
+  const putCollateral =
+    pQty > 0 && toPos(pos.shortPutStrike)
+      ? hasPutWing
+        ? round2((pos.shortPutStrike - pos.longPutStrike) * 100 * pQty)
+        : round2(pos.shortPutStrike * 100 * pQty)
+      : 0;
+  const maxCapital = round2(shares * (entryPx ?? 0) + putCollateral);
+
+  return {
+    ticker: pos.ticker,
+    spot: effSpot,
+    entryPx,
+    shares,
+    netBasis,
+    totalCreditCollected,
+    putNetCreditPerSh,
+    callNetCreditPerSh,
+    livePutSpreadMid,
+    liveCallSpreadMid,
+    stockPnl,
+    stockPnlPct,
+    putLegPnl,
+    callLegPnl,
+    optionPnl,
+    totalPnl,
+    putPctCaptured,
+    callPctCaptured,
+    putCollateral,
+    maxCapital,
+    putTargetHit: livePutSpreadMid != null && pos.putBtcTarget != null && livePutSpreadMid <= pos.putBtcTarget,
+    callTargetHit: liveCallSpreadMid != null && pos.callBtcTarget != null && liveCallSpreadMid <= pos.callBtcTarget,
+  };
+}
+
 export function evaluateCoveredStrangleCampaign({
   ticker = "",
   spot,

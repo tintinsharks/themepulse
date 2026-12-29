@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  SEEDED_ACTIVE_STRANGLES,
   buildStrangleStrikeLadders,
+  computeActiveCampaignLivePnl,
   evaluateCoveredStrangleCampaign,
   extractTechnicalZones,
   listProtectionWings,
@@ -196,4 +198,30 @@ test("independent Put Wing only, Call Wing only, and Full Iron Condor wings calc
   assert.equal(both.structureLabel, "Shares + Iron Condor");
   assert.equal(both.putCollateral, 2000);
   assert.equal(both.totalCredit, 405);
+});
+
+test("computeActiveCampaignLivePnl tracks live CRWD Put-Protected Strangle P&L & 50% GTC targets", () => {
+  const crwdPos = SEEDED_ACTIVE_STRANGLES[0];
+  const liveChain = {
+    date: "2027-01-22",
+    dte: 24,
+    puts: [
+      { strike: 215, bid: 0.90, ask: 1.00 }, // mid 0.95
+      { strike: 235, bid: 2.20, ask: 2.40 }, // mid 2.30 -> spread mid 1.35 (<= 1.37 target!)
+    ],
+    calls: [
+      { strike: 305, bid: 1.80, ask: 2.00 }, // mid 1.90
+    ],
+  };
+
+  const live = computeActiveCampaignLivePnl(crwdPos, { spot: 268.82, chain: liveChain });
+  assert.equal(live.totalCreditCollected, 510); // 273.68 + 236.34 = 510.02 -> rounded per-sh 2.74 + 2.36 = 510
+  assert.equal(live.stockPnl, 600); // +$4 x 150
+  assert.equal(live.livePutSpreadMid, 1.35);
+  assert.equal(live.putTargetHit, true);
+  assert.equal(live.liveCallSpreadMid, 1.90);
+  assert.equal(live.callTargetHit, false);
+  assert.equal(live.putCollateral, 2000);
+  assert.equal(live.maxCapital, 41723);
+  assert.ok(live.totalPnl > 750, `Expected strong positive live total P&L, got ${live.totalPnl}`);
 });
