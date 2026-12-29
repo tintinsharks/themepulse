@@ -1,17 +1,15 @@
 {
- "generated": "2026-12-28T23:17",
- "universe": 2931,
+ "generated": "2026-12-29T09:36",
+ "universe": 2932,
  "in_layer": 2421,
  "layers": 161,
  "checks": [
   {
    "id": "dead_curated",
    "label": "Curated layer tickers missing from the universe",
-   "count": 1,
-   "items": [
-    "Capital Markets + Exchanges:MKTX"
-   ],
-   "status": "warn",
+   "count": 0,
+   "items": [],
+   "status": "ok",
    "note": "acquired / renamed / delisted, or a new listing not yet ingested"
   },
   {
@@ -93,11 +91,9 @@
   {
    "id": "stale_prices",
    "label": "Liquid names whose price history is behind 2026-12-28",
-   "count": 4,
+   "count": 2,
    "items": [
     "BEPC",
-    "HTZ",
-    "KDK",
     "VRNS"
    ],
    "status": "ok",
