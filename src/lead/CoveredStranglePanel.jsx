@@ -1,0 +1,1786 @@
+// Covered Strangle Campaign Studio — visually stunning technical strike-targeting
+// workbench pairing 110-day real OHLC charts (10/20 EMA, 50/200 SMA, 52wH, 60d Sup,
+// forward ±1σ expected-move cone & shaded profit zone) with live Cboe/Yahoo option
+// chains, interactive Put/Call strike ladders, expiration payoff curves, and AGENTS.md
+// capital & earnings guardrails.
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { authFetch } from "../utils.js";
+import { createLruCache, ohlcStore } from "../ohlcStore.js";
+import { MONO } from "./core.jsx";
+import {
+  buildStrangleStrikeLadders,
+  evaluateCoveredStrangleCampaign,
+  extractTechnicalZones,
+  listStrangleExpirations,
+  pickDefaultStrangleExpiration,
+} from "./coveredStrangleMath.js";
+
+const _chainCache = createLruCache(120);
+const CHAIN_TTL_MS = 2 * 60 * 1000;
+const SHARE_BUDGET_PRESETS = [25, 40, 60, 80];
+
+function fmtPx(v) {
+  return typeof v === "number" && Number.isFinite(v) ? `$${v.toFixed(2)}` : "—";
+}
+
+function fmtUsd(v, signed = false) {
+  if (typeof v !== "number" || !Number.isFinite(v)) return "—";
+  const abs = Math.round(Math.abs(v)).toLocaleString();
+  if (signed) return v >= 0 ? `+$${abs}` : `-$${abs}`;
+  return v < 0 ? `-$${abs}` : `$${abs}`;
+}
+
+function fmtExpShort(iso) {
+  if (!iso || iso.length < 10) return "—";
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const parts = iso.slice(0, 10).split("-");
+  const m = months[Number(parts[1]) - 1];
+  const d = Number(parts[2]);
+  return m && Number.isFinite(d) ? `${m} ${d}` : iso;
+}
+
+const TAG_TONES = {
+  green: "#4ade80",
+  cyan: "#38bdf8",
+  amber: "#fbbf24",
+  red: "#f87171",
+  muted: "#94a3b8",
+};
+
+/**
+ * Hero Technical Candlestick + Moving Averages + Forward ±1σ Probability Cone
+ * + Interactive Shaded Covered Strangle Profit Zone SVG.
+ */
+function StrangleTechnicalChartSVG({
+  ticker,
+  techZones,
+  putStrike,
+  callStrike,
+  hoverStrike,
+  hoverSide,
+  expectedMove,
+  dte,
+  expDate,
+  netBasis,
+  assignedAvgBasis,
+  probProfitZonePct,
+  A,
+}) {
+  const allBars = techZones?.bars || [];
+  const viewCount = Math.min(110, allBars.length);
+  const startIdx = Math.max(0, allBars.length - viewCount);
+  const bars = allBars.slice(startIdx);
+  const ema10 = (techZones?.ema10Series || []).slice(startIdx);
+  const ema20 = (techZones?.ema20Series || []).slice(startIdx);
+  const sma50 = (techZones?.sma50Series || []).slice(startIdx);
+  const sma200 = (techZones?.sma200Series || []).slice(startIdx);
+
+  const spot = techZones?.spot;
+  const W = 1120;
+  const H = 430;
+  const pad = { l: 14, r: 78, t: 30, b: 30 };
+  const plotW = W - pad.l - pad.r;
+  const plotH = H - pad.t - pad.b;
+  const histW = plotW * 0.74;
+  const todayX = pad.l + histW;
+  const expX = pad.l + plotW - 6;
+
+  // Determine vertical price scale covering candles, MAs, strikes, and ±1σ cone
+  const yCandidates = [];
+  for (const b of bars) {
+    yCandidates.push(b.high, b.low);
+  }
+  for (const v of [
+    spot,
+    putStrike,
+    callStrike,
+    hoverStrike,
+    techZones?.sma50,
+    techZones?.high52w,
+    techZones?.low60d,
+    netBasis,
+    assignedAvgBasis,
+    spot != null && expectedMove != null ? spot + expectedMove * 1.15 : null,
+    spot != null && expectedMove != null ? spot - expectedMove * 1.15 : null,
+  ]) {
+    if (typeof v === "number" && Number.isFinite(v) && v > 0) yCandidates.push(v);
+  }
+
+  let minP = yCandidates.length ? Math.min(...yCandidates) : (spot || 100) * 0.8;
+  let maxP = yCandidates.length ? Math.max(...yCandidates) : (spot || 100) * 1.2;
+  const padP = Math.max(1, (maxP - minP) * 0.08);
+  minP = Math.max(0.01, minP - padP);
+  maxP += padP;
+  const spanP = Math.max(0.01, maxP - minP);
+
+  const sy = (p) => pad.t + (1 - (p - minP) / spanP) * (plotH - 36); // bottom 36px reserved for volume
+  const stepX = bars.length > 1 ? histW / bars.length : 8;
+  const sx = (i) => pad.l + (i + 0.5) * stepX;
+
+  const maxVol = bars.reduce((m, b) => Math.max(m, b.volume || 0), 1);
+  const volBaseY = H - pad.b;
+  const volMaxH = 32;
+
+  const buildPath = (series) => {
+    let d = "";
+    for (let i = 0; i < series.length; i++) {
+      const v = series[i];
+      if (v == null || !Number.isFinite(v)) continue;
+      const x = sx(i).toFixed(1);
+      const y = sy(v).toFixed(1);
+      d += d === "" || series[i - 1] == null ? `M${x},${y}` : ` L${x},${y}`;
+    }
+    return d;
+  };
+
+  // Price gridlines (6 ticks)
+  const ticks = [];
+  for (let i = 0; i <= 5; i++) {
+    ticks.push(minP + (spanP * i) / 5);
+  }
+
+  const bg = A.bg || "#090e1a";
+  const border = A.border || "rgba(148,163,184,0.18)";
+  const textMuted = A.textMuted || "#94a3b8";
+  const text = A.text || "#f8fafc";
+
+  const putY = putStrike != null ? sy(putStrike) : null;
+  const callY = callStrike != null ? sy(callStrike) : null;
+  const spotY = spot != null ? sy(spot) : null;
+  const hoverY = hoverStrike != null ? sy(hoverStrike) : null;
+  const emUpperY = spot != null && expectedMove != null ? sy(spot + expectedMove) : null;
+  const emLowerY = spot != null && expectedMove != null ? sy(spot - expectedMove) : null;
+
+  // Build smooth parabolic ±1σ expected move cone (scales with √t)
+  const conePath = (() => {
+    if (spotY == null || emUpperY == null || emLowerY == null) return "";
+    const topPts = [];
+    const botPts = [];
+    const steps = 16;
+    for (let i = 0; i <= steps; i++) {
+      const frac = i / steps;
+      const x = todayX + (expX - todayX) * frac;
+      const emAt = expectedMove * Math.sqrt(frac);
+      topPts.push(`${x.toFixed(1)},${sy(spot + emAt).toFixed(1)}`);
+      botPts.unshift(`${x.toFixed(1)},${sy(spot - emAt).toFixed(1)}`);
+    }
+    return `M${topPts.join(" L")} L${botPts.join(" L")} Z`;
+  })();
+
+  const bandTopY = callY != null ? callY : pad.t;
+  const bandBotY = putY != null ? putY : H - pad.b - 36;
+  const bandH = Math.max(0, bandBotY - bandTopY);
+
+  return (
+    <div
+      style={{
+        position: "relative",
+        borderRadius: 12,
+        overflow: "hidden",
+        border: `1px solid ${border}`,
+        background: `radial-gradient(120% 90% at 82% 20%, rgba(56,189,248,0.08), transparent 55%), ${bg}`,
+      }}
+    >
+      {/* Top-Left Overlay Legend */}
+      <div
+        style={{
+          position: "absolute",
+          top: 8,
+          left: 14,
+          zIndex: 2,
+          display: "flex",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: "4px 12px",
+          fontFamily: MONO,
+          fontSize: 10,
+          pointerEvents: "none",
+        }}
+      >
+        <span style={{ color: text, fontWeight: 800, fontSize: 11.5 }}>{ticker} Daily · Strike Targeting Map</span>
+        <span style={{ color: "#a78bfa" }}>EMA10 {fmtPx(techZones?.ema10)}</span>
+        <span style={{ color: "#38bdf8" }}>EMA20 {fmtPx(techZones?.ema20)}</span>
+        <span style={{ color: "#fbbf24", fontWeight: 700 }}>SMA50 {fmtPx(techZones?.sma50)}</span>
+        {techZones?.sma200 != null && <span style={{ color: "#c084fc" }}>SMA200 {fmtPx(techZones?.sma200)}</span>}
+        {techZones?.high52w != null && <span style={{ color: "#7dd3fc" }}>52wH {fmtPx(techZones?.high52w)}</span>}
+        {techZones?.low60d != null && <span style={{ color: "#34d399" }}>60d Sup {fmtPx(techZones?.low60d)}</span>}
+      </div>
+
+      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", height: "auto", display: "block" }}>
+        <defs>
+          <linearGradient id="csProfitZoneGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#fb923c" stopOpacity="0.14" />
+            <stop offset="45%" stopColor="#38bdf8" stopOpacity="0.06" />
+            <stop offset="100%" stopColor="#4ade80" stopOpacity="0.16" />
+          </linearGradient>
+          <linearGradient id="csConeGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#a78bfa" stopOpacity="0.07" />
+          </linearGradient>
+        </defs>
+
+        {/* Horizontal Price Gridlines */}
+        {ticks.map((tv) => {
+          const y = sy(tv);
+          return (
+            <g key={tv.toFixed(2)}>
+              <line x1={pad.l} x2={W - pad.r} y1={y} y2={y} stroke="rgba(148,163,184,0.10)" />
+              <text x={W - pad.r + 7} y={y + 3.5} fontSize={9.5} fontFamily={MONO} fill={textMuted}>
+                ${tv >= 100 ? tv.toFixed(0) : tv.toFixed(1)}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Today Divider Line */}
+        <line
+          x1={todayX}
+          x2={todayX}
+          y1={pad.t}
+          y2={H - pad.b}
+          stroke="rgba(148,163,184,0.32)"
+          strokeDasharray="4,4"
+        />
+        <text x={todayX - 4} y={H - 10} textAnchor="end" fontSize={9} fontFamily={MONO} fill={textMuted}>
+          TODAY
+        </text>
+        <text x={expX} y={H - 10} textAnchor="end" fontSize={9.5} fontFamily={MONO} fontWeight={700} fill="#38bdf8">
+          EXP {fmtExpShort(expDate)} ({dte}d)
+        </text>
+
+        {/* Shaded Covered Strangle Profit Zone (across forward cone + subtle wash over history) */}
+        {(putY != null || callY != null) && bandH > 0 && (
+          <>
+            <rect
+              x={pad.l}
+              y={bandTopY}
+              width={histW}
+              height={bandH}
+              fill="url(#csProfitZoneGrad)"
+              opacity="0.35"
+            />
+            <rect
+              x={todayX}
+              y={bandTopY}
+              width={expX - todayX}
+              height={bandH}
+              fill="url(#csProfitZoneGrad)"
+              opacity="0.95"
+            />
+          </>
+        )}
+
+        {/* Forward ±1σ Expected Move Cone */}
+        {conePath && (
+          <path
+            d={conePath}
+            fill="url(#csConeGrad)"
+            stroke="rgba(167,139,250,0.45)"
+            strokeWidth="1.2"
+            strokeDasharray="3,3"
+          />
+        )}
+
+        {/* Structural Support / Resistance Reference Lines */}
+        {techZones?.high52w != null && (
+          <g>
+            <line
+              x1={pad.l}
+              x2={expX}
+              y1={sy(techZones.high52w)}
+              y2={sy(techZones.high52w)}
+              stroke="#38bdf8"
+              strokeWidth="1"
+              strokeOpacity="0.45"
+              strokeDasharray="5,5"
+            />
+            <text
+              x={todayX + 6}
+              y={sy(techZones.high52w) - 4}
+              fontSize={9}
+              fontFamily={MONO}
+              fill="#7dd3fc"
+              opacity="0.85"
+            >
+              52wH {fmtPx(techZones.high52w)}
+            </text>
+          </g>
+        )}
+        {techZones?.low60d != null && (
+          <g>
+            <line
+              x1={pad.l}
+              x2={expX}
+              y1={sy(techZones.low60d)}
+              y2={sy(techZones.low60d)}
+              stroke="#10b981"
+              strokeWidth="1"
+              strokeOpacity="0.45"
+              strokeDasharray="5,5"
+            />
+            <text
+              x={todayX + 6}
+              y={sy(techZones.low60d) + 11}
+              fontSize={9}
+              fontFamily={MONO}
+              fill="#34d399"
+              opacity="0.85"
+            >
+              60d Sup {fmtPx(techZones.low60d)}
+            </text>
+          </g>
+        )}
+
+        {/* 50d SMA Horizontal Projection across Forward Zone */}
+        {techZones?.sma50 != null && (
+          <g>
+            <line
+              x1={todayX}
+              x2={expX}
+              y1={sy(techZones.sma50)}
+              y2={sy(techZones.sma50)}
+              stroke="#fbbf24"
+              strokeWidth="1.2"
+              strokeOpacity="0.6"
+              strokeDasharray="3,3"
+            />
+            <text
+              x={todayX + 6}
+              y={sy(techZones.sma50) - 4}
+              fontSize={9}
+              fontFamily={MONO}
+              fontWeight={700}
+              fill="#fbbf24"
+            >
+              50d SMA {fmtPx(techZones.sma50)}
+            </text>
+          </g>
+        )}
+
+        {/* Volume Histogram */}
+        {bars.map((b, i) => {
+          const x = sx(i);
+          const up = b.close >= (b.open ?? b.close);
+          const vh = Math.max(1, ((b.volume || 0) / maxVol) * volMaxH);
+          const bw = Math.max(1.5, stepX * 0.56);
+          return (
+            <rect
+              key={`v-${i}`}
+              x={x - bw / 2}
+              y={volBaseY - vh}
+              width={bw}
+              height={vh}
+              fill={up ? "rgba(74,222,128,0.22)" : "rgba(248,113,113,0.22)"}
+            />
+          );
+        })}
+
+        {/* Moving Average Curves */}
+        {sma200.some((v) => v != null) && (
+          <path d={buildPath(sma200)} fill="none" stroke="#c084fc" strokeWidth="1.2" strokeDasharray="4,3" opacity="0.7" />
+        )}
+        {sma50.some((v) => v != null) && (
+          <path d={buildPath(sma50)} fill="none" stroke="#fbbf24" strokeWidth="2.0" opacity="0.92" />
+        )}
+        {ema20.some((v) => v != null) && (
+          <path d={buildPath(ema20)} fill="none" stroke="#38bdf8" strokeWidth="1.4" opacity="0.85" />
+        )}
+        {ema10.some((v) => v != null) && (
+          <path d={buildPath(ema10)} fill="none" stroke="#a78bfa" strokeWidth="1.15" opacity="0.8" />
+        )}
+
+        {/* Daily Candlesticks */}
+        {bars.map((b, i) => {
+          const x = sx(i);
+          const o = b.open ?? b.close;
+          const up = b.close >= o;
+          const col = up ? "#4ade80" : "#f87171";
+          const yH = sy(b.high);
+          const yL = sy(b.low);
+          const yTop = sy(Math.max(o, b.close));
+          const yBot = sy(Math.min(o, b.close));
+          const bw = Math.max(2, stepX * 0.62);
+          return (
+            <g key={`c-${i}`}>
+              <line x1={x} x2={x} y1={yH} y2={yL} stroke={col} strokeWidth="1" opacity="0.85" />
+              <rect
+                x={x - bw / 2}
+                y={yTop}
+                width={bw}
+                height={Math.max(1.5, yBot - yTop)}
+                fill={col}
+                rx="0.8"
+              />
+            </g>
+          );
+        })}
+
+        {/* Net Basis & Assigned Avg Basis Markers in Forward Zone */}
+        {netBasis != null && (
+          <g>
+            <line
+              x1={todayX}
+              x2={expX}
+              y1={sy(netBasis)}
+              y2={sy(netBasis)}
+              stroke="#38bdf8"
+              strokeWidth="1.2"
+              strokeDasharray="2,3"
+            />
+            <text x={expX - 4} y={sy(netBasis) - 4} textAnchor="end" fontSize={9} fontFamily={MONO} fill="#7dd3fc">
+              Net Basis {fmtPx(netBasis)}
+            </text>
+          </g>
+        )}
+        {assignedAvgBasis != null && putStrike != null && (
+          <g>
+            <line
+              x1={todayX}
+              x2={expX}
+              y1={sy(assignedAvgBasis)}
+              y2={sy(assignedAvgBasis)}
+              stroke="#94a3b8"
+              strokeWidth="1"
+              strokeDasharray="2,4"
+            />
+            <text x={expX - 4} y={sy(assignedAvgBasis) + 10} textAnchor="end" fontSize={8.5} fontFamily={MONO} fill="#cbd5e1">
+              Assign Avg {fmtPx(assignedAvgBasis)}
+            </text>
+          </g>
+        )}
+
+        {/* Current Spot Marker */}
+        {spotY != null && (
+          <g>
+            <circle cx={todayX} cy={spotY} r="4" fill="#38bdf8" stroke="#090e1a" strokeWidth="1.5" />
+            <rect x={W - pad.r + 3} y={spotY - 9} width={70} height={18} rx="4" fill="#1e293b" stroke="#38bdf8" />
+            <text x={W - pad.r + 38} y={spotY + 3.5} textAnchor="middle" fontSize={9.5} fontFamily={MONO} fontWeight={800} fill="#f8fafc">
+              {fmtPx(spot)}
+            </text>
+          </g>
+        )}
+
+        {/* Hover Preview Ghost Strike Line */}
+        {hoverY != null && (
+          <g>
+            <line
+              x1={pad.l}
+              x2={W - pad.r}
+              y1={hoverY}
+              y2={hoverY}
+              stroke={hoverSide === "put" ? "#4ade80" : "#fb923c"}
+              strokeWidth="1.5"
+              strokeDasharray="6,4"
+              opacity="0.75"
+            />
+          </g>
+        )}
+
+        {/* Active Short Call Strike Line + Pill */}
+        {callY != null && (
+          <g>
+            <line x1={pad.l} x2={W - pad.r} y1={callY} y2={callY} stroke="#fb923c" strokeWidth="2" />
+            <rect x={W - pad.r + 3} y={callY - 10} width={71} height={20} rx="5" fill="#fb923c" />
+            <text x={W - pad.r + 38.5} y={callY + 3.5} textAnchor="middle" fontSize={10} fontFamily={MONO} fontWeight={800} fill="#090e1a">
+              ${callStrike}C
+            </text>
+            <text x={todayX + 6} y={callY - 5} fontSize={9.5} fontFamily={MONO} fontWeight={800} fill="#fb923c">
+              SHORT CALL ${callStrike} (+{(((callStrike - spot) / spot) * 100).toFixed(1)}%)
+            </text>
+          </g>
+        )}
+
+        {/* Active Short Put Strike Line + Pill */}
+        {putY != null && (
+          <g>
+            <line x1={pad.l} x2={W - pad.r} y1={putY} y2={putY} stroke="#4ade80" strokeWidth="2" />
+            <rect x={W - pad.r + 3} y={putY - 10} width={71} height={20} rx="5" fill="#4ade80" />
+            <text x={W - pad.r + 38.5} y={putY + 3.5} textAnchor="middle" fontSize={10} fontFamily={MONO} fontWeight={800} fill="#090e1a">
+              ${putStrike}P
+            </text>
+            <text x={todayX + 6} y={putY + 13} fontSize={9.5} fontFamily={MONO} fontWeight={800} fill="#4ade80">
+              SHORT PUT ${putStrike} (-{(((spot - putStrike) / spot) * 100).toFixed(1)}%)
+            </text>
+          </g>
+        )}
+
+        {/* Profit Zone Probability Center Callout */}
+        {putY != null && callY != null && bandH >= 48 && (
+          <g>
+            <rect
+              x={todayX + (expX - todayX) * 0.5 - 66}
+              y={bandTopY + bandH * 0.5 - 12}
+              width={132}
+              height={24}
+              rx="12"
+              fill="rgba(9,14,26,0.82)"
+              stroke="rgba(74,222,128,0.45)"
+            />
+            <text
+              x={todayX + (expX - todayX) * 0.5}
+              y={bandTopY + bandH * 0.5 + 3.5}
+              textAnchor="middle"
+              fontSize={9.5}
+              fontFamily={MONO}
+              fontWeight={800}
+              fill="#4ade80"
+            >
+              SWEET SPOT · {probProfitZonePct}% ODDS
+            </text>
+          </g>
+        )}
+      </svg>
+    </div>
+  );
+}
+
+/**
+ * Interactive Expiration Payoff Curve SVG (Covered Strangle vs Plain Shares)
+ * with live mouse crosshair showing exact P&L at any expiration price.
+ */
+function PayoffCurveSVG({ campaign, A }) {
+  const [hoverIdx, setHoverIdx] = useState(null);
+  const pts = campaign?.payoffPoints || [];
+  if (!pts.length) return null;
+
+  const W = 520;
+  const H = 195;
+  const pad = { l: 54, r: 16, t: 18, b: 24 };
+  const plotW = W - pad.l - pad.r;
+  const plotH = H - pad.t - pad.b;
+
+  const minPx = pts[0].px;
+  const maxPx = pts[pts.length - 1].px;
+  const spanPx = Math.max(0.01, maxPx - minPx);
+
+  let minY = 0;
+  let maxY = 0;
+  for (const p of pts) {
+    minY = Math.min(minY, p.stranglePnl, p.stockPnl);
+    maxY = Math.max(maxY, p.stranglePnl, p.stockPnl);
+  }
+  const padY = Math.max(500, (maxY - minY) * 0.1);
+  minY -= padY;
+  maxY += padY;
+  const spanY = Math.max(1, maxY - minY);
+
+  const sx = (px) => pad.l + ((px - minPx) / spanPx) * plotW;
+  const sy = (v) => pad.t + (1 - (v - minY) / spanY) * plotH;
+  const zeroY = sy(0);
+
+  const stranglePath = pts
+    .map((p, i) => `${i === 0 ? "M" : "L"}${sx(p.px).toFixed(1)},${sy(p.stranglePnl).toFixed(1)}`)
+    .join(" ");
+  const stockPath = pts
+    .map((p, i) => `${i === 0 ? "M" : "L"}${sx(p.px).toFixed(1)},${sy(p.stockPnl).toFixed(1)}`)
+    .join(" ");
+
+  const activePt = hoverIdx != null && pts[hoverIdx] ? pts[hoverIdx] : null;
+  const border = A.border || "rgba(148,163,184,0.2)";
+  const textMuted = A.textMuted || "#94a3b8";
+
+  const onMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width) return;
+    const relX = ((e.clientX - rect.left) / rect.width) * W;
+    const frac = Math.max(0, Math.min(1, (relX - pad.l) / plotW));
+    setHoverIdx(Math.round(frac * (pts.length - 1)));
+  };
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 6 }}>
+        <span style={{ fontFamily: MONO, fontSize: 10, fontWeight: 800, color: textMuted, textTransform: "uppercase" }}>
+          Expiration P&amp;L Curve · Strangle vs. Stock Only
+        </span>
+        {activePt ? (
+          <span style={{ fontFamily: MONO, fontSize: 10, fontWeight: 700, color: A.text }}>
+            At {fmtPx(activePt.px)}: <span style={{ color: activePt.stranglePnl >= 0 ? "#4ade80" : "#f87171" }}>Strangle {fmtUsd(activePt.stranglePnl, true)}</span>
+            <span style={{ color: textMuted }}> vs Stock {fmtUsd(activePt.stockPnl, true)}</span>
+          </span>
+        ) : (
+          <span style={{ fontFamily: MONO, fontSize: 9.5, color: textMuted }}>
+            Hover curve to inspect P&amp;L at any price
+          </span>
+        )}
+      </div>
+
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        onMouseMove={onMove}
+        onMouseLeave={() => setHoverIdx(null)}
+        style={{
+          width: "100%",
+          height: "auto",
+          display: "block",
+          borderRadius: 8,
+          background: A.bg || "#090e1a",
+          border: `1px solid ${border}`,
+          cursor: "crosshair",
+        }}
+      >
+        {/* Zero line */}
+        <line x1={pad.l} x2={W - pad.r} y1={zeroY} y2={zeroY} stroke="rgba(148,163,184,0.4)" strokeDasharray="3,3" />
+        <text x={pad.l - 6} y={zeroY + 3} textAnchor="end" fontSize={9} fontFamily={MONO} fill={textMuted}>
+          $0
+        </text>
+        <text x={pad.l - 6} y={pad.t + 6} textAnchor="end" fontSize={9} fontFamily={MONO} fill="#4ade80">
+          {fmtUsd(maxY, true)}
+        </text>
+        <text x={pad.l - 6} y={H - pad.b} textAnchor="end" fontSize={9} fontFamily={MONO} fill="#f87171">
+          {fmtUsd(minY, true)}
+        </text>
+
+        {/* Strike Vertical Reference Ticks */}
+        {campaign.putStrike != null && (
+          <g>
+            <line
+              x1={sx(campaign.putStrike)}
+              x2={sx(campaign.putStrike)}
+              y1={pad.t}
+              y2={H - pad.b}
+              stroke="#4ade80"
+              strokeOpacity="0.45"
+              strokeDasharray="3,3"
+            />
+            <text x={sx(campaign.putStrike)} y={H - 7} textAnchor="middle" fontSize={9} fontFamily={MONO} fontWeight={700} fill="#4ade80">
+              ${campaign.putStrike}P
+            </text>
+          </g>
+        )}
+        {campaign.callStrike != null && (
+          <g>
+            <line
+              x1={sx(campaign.callStrike)}
+              x2={sx(campaign.callStrike)}
+              y1={pad.t}
+              y2={H - pad.b}
+              stroke="#fb923c"
+              strokeOpacity="0.45"
+              strokeDasharray="3,3"
+            />
+            <text x={sx(campaign.callStrike)} y={H - 7} textAnchor="middle" fontSize={9} fontFamily={MONO} fontWeight={700} fill="#fb923c">
+              ${campaign.callStrike}C
+            </text>
+          </g>
+        )}
+        <line
+          x1={sx(campaign.spot)}
+          x2={sx(campaign.spot)}
+          y1={pad.t}
+          y2={H - pad.b}
+          stroke="#38bdf8"
+          strokeOpacity="0.35"
+          strokeDasharray="2,3"
+        />
+        <text x={sx(campaign.spot)} y={H - 7} textAnchor="middle" fontSize={8.5} fontFamily={MONO} fill="#38bdf8">
+          Spot
+        </text>
+
+        {/* Plain Stock dashed line vs Covered Strangle solid glowing line */}
+        <path d={stockPath} fill="none" stroke="#64748b" strokeWidth="1.4" strokeDasharray="4,3" />
+        <path d={stranglePath} fill="none" stroke="#38bdf8" strokeWidth="2.4" />
+
+        {/* Hover Crosshair */}
+        {activePt && (
+          <g>
+            <line
+              x1={sx(activePt.px)}
+              x2={sx(activePt.px)}
+              y1={pad.t}
+              y2={H - pad.b}
+              stroke="rgba(248,250,252,0.4)"
+            />
+            <circle cx={sx(activePt.px)} cy={sy(activePt.stranglePnl)} r="4" fill="#38bdf8" stroke="#090e1a" strokeWidth="1.5" />
+            <circle cx={sx(activePt.px)} cy={sy(activePt.stockPnl)} r="3" fill="#94a3b8" />
+          </g>
+        )}
+      </svg>
+    </div>
+  );
+}
+
+export function CoveredStranglePanel({
+  A = {},
+  stockMap = {},
+  watchlist = [],
+  chartTicker = null,
+  onTicker = null,
+  chartOpen = false,
+  onToggleChart = null,
+}) {
+  const initialTicker = useMemo(() => {
+    if (chartTicker && stockMap?.[chartTicker]) return chartTicker;
+    if (Array.isArray(watchlist) && watchlist.length && stockMap?.[watchlist[0]]) return watchlist[0];
+    return stockMap?.CRWD ? "CRWD" : "QQQ";
+  }, [chartTicker, watchlist, stockMap]);
+
+  const [ticker, setTicker] = useState(initialTicker);
+  const [searchInput, setSearchInput] = useState("");
+  const [bundle, setBundle] = useState(null);
+  const [selectedExpUnix, setSelectedExpUnix] = useState(null);
+  const [chainLoading, setChainLoading] = useState(false);
+  const [chainError, setChainError] = useState(null);
+  const [bars, setBars] = useState(() => ohlcStore.getCached(initialTicker, "1d") || []);
+  const [barsLoading, setBarsLoading] = useState(false);
+
+  // Campaign sizing state
+  const [budgetK, setBudgetK] = useState(40);
+  const [shares, setShares] = useState(150);
+  const [customEntry, setCustomEntry] = useState("");
+  const [putQty, setPutQty] = useState(1);
+  const [callQty, setCallQty] = useState(1);
+  const [selectedPutStrike, setSelectedPutStrike] = useState(null);
+  const [selectedCallStrike, setSelectedCallStrike] = useState(null);
+  const [hoverInfo, setHoverInfo] = useState({ strike: null, side: null });
+  const [copiedPlan, setCopiedPlan] = useState(false);
+  const autoSizedTickerRef = useRef(null);
+
+  const stock = stockMap?.[ticker] || null;
+
+  // Quick-select high-conviction rails: Watchlist + Top $10B+ RS Leaders
+  const quickWatchlist = useMemo(() => {
+    const wl = Array.isArray(watchlist) ? watchlist.filter((t) => stockMap?.[t]) : [];
+    return wl.slice(0, 12);
+  }, [watchlist, stockMap]);
+
+  const topLeaders = useMemo(() => {
+    const wlSet = new Set(quickWatchlist);
+    return Object.values(stockMap || {})
+      .filter(
+        (s) =>
+          s?.ticker &&
+          !wlSet.has(s.ticker) &&
+          (s.market_cap_raw || 0) >= 15e9 &&
+          (s.rs_rank || 0) >= 88 &&
+          (s.adr20 ?? s.adr_pct ?? 0) >= 3.2 &&
+          (s.sma50_pct ?? -1) > 0
+      )
+      .sort((a, b) => (b.rs_rank || 0) - (a.rs_rank || 0) || (b.market_cap_raw || 0) - (a.market_cap_raw || 0))
+      .slice(0, 8)
+      .map((s) => s.ticker);
+  }, [stockMap, quickWatchlist]);
+
+  const selectTicker = useCallback(
+    (raw) => {
+      const clean = String(raw || "").trim().toUpperCase();
+      if (!clean || !/^[A-Z0-9.-]{1,10}$/.test(clean)) return;
+      setTicker(clean);
+      setSelectedExpUnix(null);
+      setSelectedPutStrike(null);
+      setSelectedCallStrike(null);
+      setCustomEntry("");
+      setHoverInfo({ strike: null, side: null });
+      autoSizedTickerRef.current = null;
+      onTicker?.(clean);
+    },
+    [onTicker]
+  );
+
+  // Fetch 1d OHLC bars for Hero Candlestick Chart + exact MAs/support
+  useEffect(() => {
+    if (!ticker) return undefined;
+    const cached = ohlcStore.getCached(ticker, "1d");
+    if (Array.isArray(cached) && cached.length >= 20) {
+      setBars(cached);
+      setBarsLoading(false);
+      return undefined;
+    }
+    let alive = true;
+    const ac = new AbortController();
+    setBarsLoading(true);
+    ohlcStore
+      .fetchBatch([ticker], "1d", { chunkSize: 1, concurrency: 1, signal: ac.signal })
+      .then((res) => {
+        if (!alive) return;
+        const got = res?.[ticker] || ohlcStore.getCached(ticker, "1d") || [];
+        setBars(Array.isArray(got) ? got : []);
+        setBarsLoading(false);
+      })
+      .catch(() => {
+        if (alive) setBarsLoading(false);
+      });
+    return () => {
+      alive = false;
+      ac.abort();
+    };
+  }, [ticker]);
+
+  // Fetch live Cboe/Yahoo option chain for ticker + selected expiration
+  useEffect(() => {
+    if (!ticker) return undefined;
+    const cacheKey = `${ticker}:${selectedExpUnix || "default"}`;
+    const hit = _chainCache.get(cacheKey);
+    if (hit && Date.now() - hit.ts < CHAIN_TTL_MS) {
+      setBundle(hit.data);
+      setChainLoading(false);
+      setChainError(null);
+      return undefined;
+    }
+    const ac = new AbortController();
+    setChainLoading(true);
+    setChainError(null);
+    const qs = new URLSearchParams({ ticker, swing: selectedExpUnix ? "0" : "1" });
+    if (selectedExpUnix) qs.set("date", String(selectedExpUnix));
+    else {
+      qs.set("shortPut", "1");
+      qs.set("putDteMin", "22");
+      qs.set("putDteMax", "35");
+    }
+    authFetch(`/api/options?${qs.toString()}`, { signal: ac.signal })
+      .then((r) => {
+        if (!r.ok) throw new Error(`Options HTTP ${r.status}`);
+        return r.json();
+      })
+      .then((json) => {
+        if (ac.signal.aborted) return;
+        _chainCache.set(cacheKey, { data: json, ts: Date.now() });
+        setBundle(json);
+        setChainLoading(false);
+      })
+      .catch((e) => {
+        if (ac.signal.aborted) return;
+        setChainError(e?.message || `No options chain available for ${ticker}`);
+        setBundle(null);
+        setChainLoading(false);
+      });
+    return () => ac.abort();
+  }, [ticker, selectedExpUnix]);
+
+  const erDays = stock?.earnings_days ?? null;
+
+  const annotatedExps = useMemo(
+    () => listStrangleExpirations(bundle?.expirations || [], { erDays }),
+    [bundle?.expirations, erDays]
+  );
+
+  // Pick optimal default expiration once expirations arrive for a new ticker
+  useEffect(() => {
+    if (!bundle || bundle.ticker !== ticker || selectedExpUnix != null) return;
+    const best = pickDefaultStrangleExpiration(annotatedExps);
+    if (best && best.unix !== bundle.selected?.unix && best.unix !== bundle.shortPutChain?.unix) {
+      setSelectedExpUnix(best.unix);
+    }
+  }, [bundle, ticker, selectedExpUnix, annotatedExps]);
+
+  // Active chain object for the chosen expiration
+  const activeChain = useMemo(() => {
+    if (!bundle || bundle.ticker !== ticker) return null;
+    if (selectedExpUnix) {
+      if (bundle.selected?.unix === selectedExpUnix) return bundle.selected;
+      if (bundle.swingChain?.unix === selectedExpUnix) return bundle.swingChain;
+      if (bundle.shortPutChain?.unix === selectedExpUnix) return bundle.shortPutChain;
+    }
+    // Prefer 21-45 DTE chain if already present
+    const pool = [bundle.shortPutChain, bundle.swingChain, bundle.selected].filter(Boolean);
+    const inSweet = pool.find((c) => c.dte >= 21 && c.dte <= 45);
+    return inSweet || bundle.selected || bundle.swingChain || bundle.shortPutChain || null;
+  }, [bundle, ticker, selectedExpUnix]);
+
+  const activeExpUnix = activeChain?.unix ?? selectedExpUnix;
+
+  const spot = bundle?.ticker === ticker && bundle?.spot > 0 ? bundle.spot : (stock?.px_live ?? stock?.close ?? null);
+
+  const techZones = useMemo(() => extractTechnicalZones(bars, stock, spot), [bars, stock, spot]);
+
+  // Auto-size shares cleanly from $budgetK when switching tickers (round to nearest 10, min 100 for covered call)
+  useEffect(() => {
+    if (!spot || !ticker || autoSizedTickerRef.current === ticker) return;
+    autoSizedTickerRef.current = ticker;
+    const rawSh = Math.round((budgetK * 1000) / spot / 10) * 10;
+    setShares(Math.max(100, rawSh));
+  }, [ticker, spot, budgetK]);
+
+  const applyBudgetPreset = (k) => {
+    setBudgetK(k);
+    if (spot > 0) {
+      const rawSh = Math.round((k * 1000) / spot / 10) * 10;
+      setShares(Math.max(100, rawSh));
+    }
+  };
+
+  const ladders = useMemo(
+    () =>
+      buildStrangleStrikeLadders(activeChain, {
+        spot,
+        fallbackIv: bundle?.iv30,
+        techZones,
+        targetPutDelta: 0.20,
+        targetCallDelta: 0.18,
+      }),
+    [activeChain, spot, bundle?.iv30, techZones]
+  );
+
+  const activePut = useMemo(() => {
+    if (!ladders.puts.length) return null;
+    if (selectedPutStrike != null) {
+      const hit = ladders.puts.find((p) => p.strike === selectedPutStrike);
+      if (hit) return hit;
+    }
+    return ladders.defaultPut;
+  }, [ladders.puts, ladders.defaultPut, selectedPutStrike]);
+
+  const activeCall = useMemo(() => {
+    if (!ladders.calls.length) return null;
+    if (selectedCallStrike != null) {
+      const hit = ladders.calls.find((c) => c.strike === selectedCallStrike);
+      if (hit) return hit;
+    }
+    return ladders.defaultCall;
+  }, [ladders.calls, ladders.defaultCall, selectedCallStrike]);
+
+  const parsedEntry = Number(customEntry);
+  const effEntryPx = Number.isFinite(parsedEntry) && parsedEntry > 0 ? parsedEntry : spot;
+
+  const campaign = useMemo(
+    () =>
+      evaluateCoveredStrangleCampaign({
+        ticker,
+        spot,
+        entryPx: effEntryPx,
+        shares,
+        putContract: activePut,
+        callContract: activeCall,
+        putQty,
+        callQty,
+        dte: activeChain?.dte ?? 28,
+        erDays,
+        maxCapUsd: 100000,
+        techZones,
+      }),
+    [ticker, spot, effEntryPx, shares, activePut, activeCall, putQty, callQty, activeChain?.dte, erDays, techZones]
+  );
+
+  const orderPlanText = useMemo(() => {
+    if (!campaign) return "";
+    const expLbl = fmtExpShort(activeChain?.date);
+    const parts = [`Buy ${campaign.shares} ${ticker} @ ${fmtPx(campaign.entryPx)}`];
+    if (putQty > 0 && activePut) {
+      parts.push(`STO ${putQty}x ${expLbl} $${activePut.strike}P @ ${fmtPx(activePut.mid)} (GTC 50% BTC @ ${fmtPx(campaign.putBtcTarget)})`);
+    }
+    if (callQty > 0 && activeCall) {
+      parts.push(`STO ${callQty}x ${expLbl} $${activeCall.strike}C @ ${fmtPx(activeCall.mid)} (GTC 50% BTC @ ${fmtPx(campaign.callBtcTarget)})`);
+    }
+    parts.push(`Net Credit ${fmtUsd(campaign.totalCredit, true)} | Net Basis ${fmtPx(campaign.netBasis)} | Max Cap ${fmtUsd(campaign.totalMaxCapital)}`);
+    return parts.join(" · ");
+  }, [campaign, activeChain?.date, ticker, putQty, activePut, callQty, activeCall]);
+
+  const copyPlan = () => {
+    if (!orderPlanText) return;
+    try {
+      navigator.clipboard?.writeText(orderPlanText);
+      setCopiedPlan(true);
+      setTimeout(() => setCopiedPlan(false), 1800);
+    } catch { /* ignore */ }
+  };
+
+  const bgCard = A.bgCard || "#0f172a";
+  const bgHover = A.bgHover || "rgba(148,163,184,0.08)";
+  const border = A.border || "rgba(148,163,184,0.2)";
+  const text = A.text || "#f8fafc";
+  const textDim = A.textDim || "#cbd5e1";
+  const textMuted = A.textMuted || "#94a3b8";
+  const green = A.green || "#4ade80";
+  const red = A.red || "#f87171";
+  const cyan = A.cyan || "#38bdf8";
+  const orange = "#fb923c";
+  const gold = "#fbbf24";
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      {/* 1. Studio Header + Watchlist / Top Leader Quick Rail */}
+      <div
+        style={{
+          background: `linear-gradient(135deg, ${bgCard} 0%, rgba(15,23,42,0.92) 100%)`,
+          border: `1px solid ${border}`,
+          borderRadius: 12,
+          padding: "12px 14px",
+          display: "flex",
+          flexDirection: "column",
+          gap: 10,
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+            <span style={{ fontSize: 15, fontWeight: 800, color: text, letterSpacing: "-0.02em" }}>
+              🎯 Covered Strangle Studio
+            </span>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (searchInput.trim()) {
+                  selectTicker(searchInput);
+                  setSearchInput("");
+                }
+              }}
+              style={{ display: "inline-flex", alignItems: "center", gap: 4 }}
+            >
+              <input
+                type="text"
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value.toUpperCase())}
+                placeholder={`Ticker (${ticker})…`}
+                style={{
+                  width: 118,
+                  padding: "4px 9px",
+                  borderRadius: 6,
+                  border: `1px solid ${border}`,
+                  background: A.bg || "#090e1a",
+                  color: text,
+                  fontFamily: MONO,
+                  fontSize: 11.5,
+                  fontWeight: 700,
+                  outline: "none",
+                }}
+              />
+              <button
+                type="submit"
+                style={{
+                  background: `${cyan}20`,
+                  border: `1px solid ${cyan}66`,
+                  color: cyan,
+                  borderRadius: 6,
+                  padding: "4px 9px",
+                  fontFamily: MONO,
+                  fontSize: 11,
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                Load
+              </button>
+            </form>
+
+            {/* Live Stock Pill */}
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 8, fontFamily: MONO, fontSize: 11.5 }}>
+              <span style={{ fontWeight: 900, fontSize: 14, color: text }}>{ticker}</span>
+              <span style={{ fontWeight: 800, color: cyan }}>{fmtPx(spot)}</span>
+              {ladders.atmIv != null && (
+                <span style={{ fontSize: 10.5, color: "#c4b5fd" }}>IV {ladders.atmIv}%</span>
+              )}
+              {ladders.expectedMove != null && (
+                <span style={{ fontSize: 10.5, color: textDim }}>
+                  ±1σ {fmtPx(ladders.expectedMove)} (±{ladders.expectedMovePct}%)
+                </span>
+              )}
+              {techZones.atrPct != null && (
+                <span style={{ fontSize: 10.5, color: textMuted }}>ADR {techZones.atrPct}%</span>
+              )}
+              {stock?.rs_rank != null && (
+                <span style={{ fontSize: 10.5, color: stock.rs_rank >= 90 ? green : textDim, fontWeight: 700 }}>
+                  RS {stock.rs_rank}
+                </span>
+              )}
+              {erDays != null && (
+                <span
+                  style={{
+                    fontSize: 10,
+                    fontWeight: 800,
+                    padding: "1px 6px",
+                    borderRadius: 4,
+                    color: erDays <= (activeChain?.dte ?? 28) ? red : green,
+                    background: erDays <= (activeChain?.dte ?? 28) ? `${red}1a` : `${green}1a`,
+                    border: `1px solid ${erDays <= (activeChain?.dte ?? 28) ? `${red}55` : `${green}55`}`,
+                  }}
+                >
+                  ER {erDays}d ({stock?.earnings_display || "—"})
+                </span>
+              )}
+            </div>
+          </div>
+
+          {onToggleChart && (
+            <button
+              type="button"
+              onClick={() => onToggleChart(!chartOpen)}
+              style={{
+                background: chartOpen ? `${green}18` : "transparent",
+                border: `1px solid ${chartOpen ? green : border}`,
+                color: chartOpen ? green : textDim,
+                borderRadius: 6,
+                padding: "4px 9px",
+                fontFamily: MONO,
+                fontSize: 10.5,
+                fontWeight: 700,
+                cursor: "pointer",
+              }}
+            >
+              {chartOpen ? "📈 Hide Side Dossier" : "📈 Side Dossier"}
+            </button>
+          )}
+        </div>
+
+        {/* Watchlist + High-Conviction Leader Quick-Switch Chips */}
+        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 5 }}>
+          {quickWatchlist.length > 0 && (
+            <>
+              <span style={{ fontFamily: MONO, fontSize: 9.5, fontWeight: 800, color: gold, marginRight: 2 }}>
+                ★ WATCHLIST
+              </span>
+              {quickWatchlist.map((tk) => {
+                const active = tk === ticker;
+                return (
+                  <button
+                    key={tk}
+                    type="button"
+                    onClick={() => selectTicker(tk)}
+                    style={{
+                      background: active ? "rgba(251,191,36,0.20)" : bgHover,
+                      border: `1px solid ${active ? gold : border}`,
+                      color: active ? gold : text,
+                      borderRadius: 5,
+                      padding: "2px 7px",
+                      fontFamily: MONO,
+                      fontSize: 10.5,
+                      fontWeight: active ? 800 : 600,
+                      cursor: "pointer",
+                    }}
+                  >
+                    {tk}
+                  </button>
+                );
+              })}
+            </>
+          )}
+          {topLeaders.length > 0 && (
+            <>
+              <span style={{ fontFamily: MONO, fontSize: 9.5, fontWeight: 800, color: cyan, marginLeft: quickWatchlist.length ? 8 : 0, marginRight: 2 }}>
+                $15B+ LEADERS
+              </span>
+              {topLeaders.map((tk) => {
+                const active = tk === ticker;
+                return (
+                  <button
+                    key={tk}
+                    type="button"
+                    onClick={() => selectTicker(tk)}
+                    style={{
+                      background: active ? `${cyan}20` : "transparent",
+                      border: `1px solid ${active ? cyan : border}`,
+                      color: active ? cyan : textDim,
+                      borderRadius: 5,
+                      padding: "2px 7px",
+                      fontFamily: MONO,
+                      fontSize: 10.5,
+                      fontWeight: active ? 800 : 600,
+                      cursor: "pointer",
+                    }}
+                  >
+                    {tk}
+                  </button>
+                );
+              })}
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* 2. Expiration Ribbon + Share/Contract Sizing Bar */}
+      <div
+        style={{
+          background: bgCard,
+          border: `1px solid ${border}`,
+          borderRadius: 10,
+          padding: "8px 12px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: "8px 14px",
+        }}
+      >
+        {/* Expiration Selector Pills */}
+        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 5 }}>
+          <span style={{ fontFamily: MONO, fontSize: 9.5, fontWeight: 800, color: textMuted, textTransform: "uppercase" }}>
+            Expiry
+          </span>
+          {annotatedExps.length === 0 ? (
+            <span style={{ fontFamily: MONO, fontSize: 10.5, color: textMuted }}>
+              {chainLoading ? "Loading expirations…" : "No 14–65 DTE chains"}
+            </span>
+          ) : (
+            annotatedExps.slice(0, 7).map((ex) => {
+              const active = activeExpUnix === ex.unix;
+              const accent = ex.erBeforeExpiry ? red : ex.inSweetSpot ? green : cyan;
+              return (
+                <button
+                  key={ex.unix}
+                  type="button"
+                  onClick={() => {
+                    setSelectedExpUnix(ex.unix);
+                    setSelectedPutStrike(null);
+                    setSelectedCallStrike(null);
+                  }}
+                  title={
+                    ex.erBeforeExpiry
+                      ? `⚠ Crosses earnings (${ex.erBufferDays}d past ER)`
+                      : ex.erBufferDays != null
+                        ? `✓ ER Safe (+${ex.erBufferDays}d before ER)`
+                        : `${ex.date} (${ex.dte} DTE)`
+                  }
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 4,
+                    background: active ? `${accent}20` : "transparent",
+                    border: `1px solid ${active ? accent : border}`,
+                    color: active ? accent : textDim,
+                    borderRadius: 6,
+                    padding: "3px 8px",
+                    fontFamily: MONO,
+                    fontSize: 10.5,
+                    fontWeight: active ? 800 : 600,
+                    cursor: "pointer",
+                  }}
+                >
+                  <span>{fmtExpShort(ex.date)}</span>
+                  <span style={{ opacity: 0.8 }}>{ex.dte}d</span>
+                  {ex.isMonthly && <span style={{ fontSize: 8.5, opacity: 0.75 }}>OPEX</span>}
+                  <span style={{ fontSize: 9 }}>{ex.erBeforeExpiry ? "⚠" : "✓"}</span>
+                </button>
+              );
+            })
+          )}
+        </div>
+
+        {/* Campaign Sizing Controls */}
+        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8, fontFamily: MONO, fontSize: 10.5 }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 3 }}>
+            <span style={{ color: textMuted, fontSize: 9.5 }}>STOCK</span>
+            {SHARE_BUDGET_PRESETS.map((k) => (
+              <button
+                key={k}
+                type="button"
+                onClick={() => applyBudgetPreset(k)}
+                style={{
+                  background: budgetK === k ? `${cyan}20` : "transparent",
+                  border: `1px solid ${budgetK === k ? cyan : border}`,
+                  color: budgetK === k ? cyan : textMuted,
+                  borderRadius: 5,
+                  padding: "2px 6px",
+                  fontFamily: MONO,
+                  fontSize: 10,
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                ${k}K
+              </button>
+            ))}
+          </div>
+
+          <label style={{ display: "inline-flex", alignItems: "center", gap: 4, color: textMuted }}>
+            <span>Sh</span>
+            <input
+              type="number"
+              min={0}
+              step={10}
+              value={shares}
+              onChange={(e) => setShares(Math.max(0, Number(e.target.value) || 0))}
+              style={{
+                width: 60,
+                padding: "2px 6px",
+                borderRadius: 5,
+                border: `1px solid ${border}`,
+                background: A.bg || "#090e1a",
+                color: text,
+                fontFamily: MONO,
+                fontSize: 11,
+                fontWeight: 700,
+              }}
+            />
+          </label>
+
+          <label style={{ display: "inline-flex", alignItems: "center", gap: 4, color: textMuted }}>
+            <span>Entry</span>
+            <input
+              type="number"
+              step="0.01"
+              value={customEntry}
+              placeholder={spot ? spot.toFixed(2) : ""}
+              onChange={(e) => setCustomEntry(e.target.value)}
+              style={{
+                width: 72,
+                padding: "2px 6px",
+                borderRadius: 5,
+                border: `1px solid ${border}`,
+                background: A.bg || "#090e1a",
+                color: text,
+                fontFamily: MONO,
+                fontSize: 11,
+                fontWeight: 700,
+              }}
+            />
+          </label>
+
+          <label style={{ display: "inline-flex", alignItems: "center", gap: 4, color: green }}>
+            <span>Put×</span>
+            <select
+              value={putQty}
+              onChange={(e) => setPutQty(Number(e.target.value))}
+              style={{
+                padding: "2px 5px",
+                borderRadius: 5,
+                border: `1px solid ${green}55`,
+                background: A.bg || "#090e1a",
+                color: green,
+                fontFamily: MONO,
+                fontSize: 11,
+                fontWeight: 800,
+              }}
+            >
+              {[0, 1, 2, 3].map((n) => (
+                <option key={n} value={n}>{n}</option>
+              ))}
+            </select>
+          </label>
+
+          <label style={{ display: "inline-flex", alignItems: "center", gap: 4, color: orange }}>
+            <span>Call×</span>
+            <select
+              value={callQty}
+              onChange={(e) => setCallQty(Number(e.target.value))}
+              style={{
+                padding: "2px 5px",
+                borderRadius: 5,
+                border: `1px solid ${orange}55`,
+                background: A.bg || "#090e1a",
+                color: orange,
+                fontFamily: MONO,
+                fontSize: 11,
+                fontWeight: 800,
+              }}
+            >
+              {[0, 1, 2, 3].map((n) => (
+                <option key={n} value={n}>{n}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+      </div>
+
+      {/* 3. Hero Technical Candlestick + Expected Move Cone + Interactive Profit Zone */}
+      {barsLoading && !bars.length ? (
+        <div
+          style={{
+            height: 360,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            borderRadius: 12,
+            border: `1px dashed ${border}`,
+            fontFamily: MONO,
+            fontSize: 12,
+            color: textMuted,
+          }}
+        >
+          Loading 110-day OHLC technical map for {ticker}…
+        </div>
+      ) : (
+        <StrangleTechnicalChartSVG
+          ticker={ticker}
+          techZones={techZones}
+          putStrike={putQty > 0 ? activePut?.strike ?? null : null}
+          callStrike={callQty > 0 ? activeCall?.strike ?? null : null}
+          hoverStrike={hoverInfo.strike}
+          hoverSide={hoverInfo.side}
+          expectedMove={ladders.expectedMove}
+          dte={activeChain?.dte ?? 28}
+          expDate={activeChain?.date}
+          netBasis={campaign?.netBasis ?? null}
+          assignedAvgBasis={putQty > 0 ? campaign?.assignedAvgBasis ?? null : null}
+          probProfitZonePct={campaign?.probProfitZonePct ?? 60}
+          A={A}
+        />
+      )}
+
+      {chainError && (
+        <div
+          style={{
+            padding: "12px 14px",
+            borderRadius: 8,
+            border: `1px solid ${red}55`,
+            background: `${red}14`,
+            color: red,
+            fontFamily: MONO,
+            fontSize: 11.5,
+          }}
+        >
+          {chainError}
+        </div>
+      )}
+
+      {/* 4. Interactive Strike Ladders (Left) + Campaign Payoff Studio (Right) */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(460px, 1fr))",
+          gap: 12,
+          alignItems: "start",
+        }}
+      >
+        {/* Left Column: Side-by-Side Interactive Put & Call Strike Ladders */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+            gap: 10,
+          }}
+        >
+          {[
+            {
+              side: "put",
+              title: "🟢 Short Put Strikes (Support)",
+              accent: green,
+              rows: ladders.puts.slice(0, 10),
+              activeStrike: activePut?.strike,
+              onSelect: (k) => setSelectedPutStrike(k),
+            },
+            {
+              side: "call",
+              title: "🟠 Short Call Strikes (Resistance)",
+              accent: orange,
+              rows: ladders.calls.slice(0, 10),
+              activeStrike: activeCall?.strike,
+              onSelect: (k) => setSelectedCallStrike(k),
+            },
+          ].map((col) => (
+            <div
+              key={col.side}
+              style={{
+                background: bgCard,
+                border: `1px solid ${border}`,
+                borderRadius: 10,
+                overflow: "hidden",
+              }}
+            >
+              <div
+                style={{
+                  padding: "8px 10px",
+                  borderBottom: `1px solid ${border}`,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  fontFamily: MONO,
+                  fontSize: 10.5,
+                  fontWeight: 800,
+                  color: col.accent,
+                }}
+              >
+                <span>{col.title}</span>
+                <span style={{ fontSize: 9.5, color: textMuted }}>Click to snap</span>
+              </div>
+              {chainLoading && !col.rows.length ? (
+                <div style={{ padding: 18, textAlign: "center", fontFamily: MONO, fontSize: 11, color: textMuted }}>
+                  Fetching live chain…
+                </div>
+              ) : col.rows.length === 0 ? (
+                <div style={{ padding: 18, textAlign: "center", fontFamily: MONO, fontSize: 11, color: textMuted }}>
+                  No OTM {col.side}s in 0.06–0.42Δ band
+                </div>
+              ) : (
+                <div style={{ display: "flex", flexDirection: "column" }}>
+                  {col.rows.map((r) => {
+                    const isSel = col.activeStrike === r.strike;
+                    const tagCol = TAG_TONES[r.techTone] || textMuted;
+                    return (
+                      <button
+                        key={r.strike}
+                        type="button"
+                        onClick={() => col.onSelect(r.strike)}
+                        onMouseEnter={() => setHoverInfo({ strike: r.strike, side: col.side })}
+                        onMouseLeave={() => setHoverInfo({ strike: null, side: null })}
+                        style={{
+                          display: "grid",
+                          gridTemplateColumns: "56px 46px 1fr auto",
+                          alignItems: "center",
+                          gap: 6,
+                          padding: "7px 9px",
+                          border: "none",
+                          borderBottom: `1px solid ${border}`,
+                          background: isSel ? `${col.accent}18` : "transparent",
+                          boxShadow: isSel ? `inset 3px 0 0 ${col.accent}` : "none",
+                          cursor: "pointer",
+                          textAlign: "left",
+                          fontFamily: MONO,
+                        }}
+                      >
+                        <div>
+                          <div style={{ fontSize: 12, fontWeight: 800, color: isSel ? col.accent : text }}>
+                            ${r.strike}{col.side === "put" ? "P" : "C"}
+                          </div>
+                          <div style={{ fontSize: 9, color: textMuted }}>
+                            {col.side === "put" ? `-${r.otmPct}%` : `+${r.otmPct}%`}
+                          </div>
+                        </div>
+
+                        <div style={{ fontSize: 10.5, fontWeight: 700, color: "#c4b5fd" }}>
+                          {r.delta.toFixed(2)}Δ
+                        </div>
+
+                        <div>
+                          <div style={{ fontSize: 11, fontWeight: 800, color: gold }}>
+                            ${r.mid.toFixed(2)}{" "}
+                            <span style={{ fontSize: 9.5, color: textMuted, fontWeight: 500 }}>
+                              ({r.annYieldPct.toFixed(0)}%)
+                            </span>
+                          </div>
+                          <div style={{ fontSize: 9, color: textMuted }}>
+                            OI {r.oi >= 1000 ? `${(r.oi / 1000).toFixed(1)}k` : r.oi}
+                            {r.spreadPct != null ? ` · ${r.spreadPct.toFixed(0)}% spr` : ""}
+                          </div>
+                        </div>
+
+                        {r.techTag && (
+                          <span
+                            style={{
+                              fontSize: 9,
+                              fontWeight: 700,
+                              color: tagCol,
+                              background: `${tagCol}18`,
+                              border: `1px solid ${tagCol}48`,
+                              borderRadius: 4,
+                              padding: "1px 5px",
+                              whiteSpace: "nowrap",
+                            }}
+                          >
+                            {r.techTag}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+
+        {/* Right Column: Hero KPIs, 3 Scenarios, Payoff Curve, Order Plan & Guardrails */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          {campaign ? (
+            <>
+              {/* 4 Hero KPI Tiles */}
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 8 }}>
+                {[
+                  {
+                    label: "Net Credit",
+                    value: fmtUsd(campaign.totalCredit, true),
+                    sub: `$${campaign.creditPerShare.toFixed(2)}/sh · Basis ${fmtPx(campaign.netBasis)}`,
+                    col: green,
+                  },
+                  {
+                    label: "Ann. Yield",
+                    value: `${campaign.annYieldStockPct.toFixed(1)}%`,
+                    sub: `${campaign.annYieldMaxCapPct.toFixed(1)}% on max cap`,
+                    col: cyan,
+                  },
+                  {
+                    label: "Profit Zone",
+                    value: `${campaign.probProfitZonePct}%`,
+                    sub: `${campaign.putStrike ? `$${campaign.putStrike}` : "—"} to ${campaign.callStrike ? `$${campaign.callStrike}` : "—"}`,
+                    col: gold,
+                  },
+                  {
+                    label: "Max Capital",
+                    value: `$${(campaign.totalMaxCapital / 1000).toFixed(1)}K`,
+                    sub: `${campaign.uncappedShares} sh uncapped · ${campaign.withinCap ? "≤$100K ✓" : ">$100K ⚠"}`,
+                    col: campaign.withinCap ? text : red,
+                  },
+                ].map((k) => (
+                  <div
+                    key={k.label}
+                    style={{
+                      background: bgCard,
+                      border: `1px solid ${border}`,
+                      borderRadius: 10,
+                      padding: "9px 10px",
+                      fontFamily: MONO,
+                    }}
+                  >
+                    <div style={{ fontSize: 9.5, color: textMuted, textTransform: "uppercase", fontWeight: 700 }}>
+                      {k.label}
+                    </div>
+                    <div style={{ fontSize: 16, fontWeight: 900, color: k.col, marginTop: 2 }}>{k.value}</div>
+                    <div style={{ fontSize: 9.5, color: textDim, marginTop: 2, lineHeight: 1.3 }}>{k.sub}</div>
+                  </div>
+                ))}
+              </div>
+
+              {/* 3 Scenario Outcome Cards */}
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 }}>
+                <div
+                  style={{
+                    background: "rgba(74,222,128,0.06)",
+                    border: "1px solid rgba(74,222,128,0.35)",
+                    borderRadius: 10,
+                    padding: "9px 10px",
+                    fontFamily: MONO,
+                  }}
+                >
+                  <div style={{ fontSize: 9.5, fontWeight: 800, color: green }}>🟢 SIDEWAYS SWEET SPOT</div>
+                  <div style={{ fontSize: 14, fontWeight: 900, color: text, marginTop: 3 }}>
+                    {fmtUsd(campaign.sidewaysCredit, true)}
+                  </div>
+                  <div style={{ fontSize: 9.5, color: textDim, marginTop: 3, lineHeight: 1.35 }}>
+                    Both expire worthless. Keep all <strong>{campaign.shares} sh</strong> @{" "}
+                    <strong>{fmtPx(campaign.netBasis)}</strong> net basis.
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    background: "rgba(56,189,248,0.06)",
+                    border: "1px solid rgba(56,189,248,0.35)",
+                    borderRadius: 10,
+                    padding: "9px 10px",
+                    fontFamily: MONO,
+                  }}
+                >
+                  <div style={{ fontSize: 9.5, fontWeight: 800, color: cyan }}>🚀 UPSIDE RIP (&gt; ${campaign.callStrike || "—"})</div>
+                  <div style={{ fontSize: 14, fontWeight: 900, color: text, marginTop: 3 }}>
+                    {fmtUsd(campaign.upsideLockedPnl, true)} locked
+                  </div>
+                  <div style={{ fontSize: 9.5, color: textDim, marginTop: 3, lineHeight: 1.35 }}>
+                    {campaign.coveredShares} sh called away +{" "}
+                    <strong style={{ color: green }}>{campaign.uncappedShares} sh uncapped</strong> riding above!
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    background: "rgba(251,191,36,0.06)",
+                    border: "1px solid rgba(251,191,36,0.35)",
+                    borderRadius: 10,
+                    padding: "9px 10px",
+                    fontFamily: MONO,
+                  }}
+                >
+                  <div style={{ fontSize: 9.5, fontWeight: 800, color: gold }}>🛡️ DIP / 50D EJECT</div>
+                  <div style={{ fontSize: 13, fontWeight: 900, color: text, marginTop: 3 }}>
+                    {campaign.eject50d
+                      ? `50d (${fmtPx(campaign.eject50d.level)}): ${fmtUsd(campaign.eject50d.netPnl, true)}`
+                      : `Assign ${campaign.assignedShares} sh`}
+                  </div>
+                  <div style={{ fontSize: 9.5, color: textDim, marginTop: 3, lineHeight: 1.35 }}>
+                    {campaign.eject50d && (
+                      <>
+                        Call cushion <strong style={{ color: green }}>{fmtUsd(campaign.eject50d.callPnl, true)}</strong> ·{" "}
+                      </>
+                    )}
+                    Assign: <strong>{campaign.assignedShares} sh</strong> @{" "}
+                    <strong>{fmtPx(campaign.assignedAvgBasis)}</strong>
+                  </div>
+                </div>
+              </div>
+
+              {/* Expiration Payoff Curve */}
+              <div
+                style={{
+                  background: bgCard,
+                  border: `1px solid ${border}`,
+                  borderRadius: 10,
+                  padding: "10px 12px",
+                }}
+              >
+                <PayoffCurveSVG campaign={campaign} A={A} />
+              </div>
+
+              {/* Order Ticket & AGENTS.md 6-Point Guardrail Strip */}
+              <div
+                style={{
+                  background: bgCard,
+                  border: `1px solid ${border}`,
+                  borderRadius: 10,
+                  padding: "10px 12px",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 8,
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+                  <span style={{ fontFamily: MONO, fontSize: 10, fontWeight: 800, color: textMuted, textTransform: "uppercase" }}>
+                    Order Plan &amp; 50% GTC Profit Targets
+                  </span>
+                  <button
+                    type="button"
+                    onClick={copyPlan}
+                    style={{
+                      background: copiedPlan ? `${green}22` : `${cyan}18`,
+                      border: `1px solid ${copiedPlan ? green : `${cyan}66`}`,
+                      color: copiedPlan ? green : cyan,
+                      borderRadius: 5,
+                      padding: "2px 8px",
+                      fontFamily: MONO,
+                      fontSize: 10,
+                      fontWeight: 700,
+                      cursor: "pointer",
+                    }}
+                  >
+                    {copiedPlan ? "✓ Copied Plan" : "Copy Order Plan"}
+                  </button>
+                </div>
+                <div
+                  style={{
+                    fontFamily: MONO,
+                    fontSize: 10.5,
+                    color: text,
+                    background: A.bg || "#090e1a",
+                    border: `1px solid ${border}`,
+                    borderRadius: 6,
+                    padding: "7px 9px",
+                    lineHeight: 1.45,
+                  }}
+                >
+                  {orderPlanText}
+                </div>
+
+                {/* Guardrail Chips */}
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
+                  {campaign.checks.map((chk) => {
+                    const col = chk.status === "pass" ? green : chk.status === "fail" ? red : gold;
+                    const icon = chk.status === "pass" ? "✓" : chk.status === "fail" ? "✕" : "⚠";
+                    return (
+                      <span
+                        key={chk.id}
+                        style={{
+                          fontFamily: MONO,
+                          fontSize: 9.5,
+                          fontWeight: 700,
+                          color: col,
+                          background: `${col}16`,
+                          border: `1px solid ${col}48`,
+                          borderRadius: 5,
+                          padding: "2px 7px",
+                        }}
+                      >
+                        {icon} {chk.label}
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
+            </>
+          ) : (
+            <div
+              style={{
+                padding: 28,
+                textAlign: "center",
+                borderRadius: 10,
+                border: `1px dashed ${border}`,
+                fontFamily: MONO,
+                fontSize: 12,
+                color: textMuted,
+              }}
+            >
+              {chainLoading ? `Loading live ${ticker} option chain…` : `Select a ticker to build a Covered Strangle campaign.`}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default CoveredStranglePanel;

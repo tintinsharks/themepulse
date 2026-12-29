@@ -921,6 +921,7 @@ function BriefPanel(props) {
         chartTicker={props.chartTicker}
         onTicker={props.onTicker}
         focusTarget={subtab === "split" ? splitFocusTarget : null}
+        stickyTop={subtab === "split" ? 0 : 96}
       />
       <div style={{ marginTop: 10 }}>
         <button

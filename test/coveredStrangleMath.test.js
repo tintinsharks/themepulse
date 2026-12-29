@@ -1,0 +1,114 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  buildStrangleStrikeLadders,
+  evaluateCoveredStrangleCampaign,
+  extractTechnicalZones,
+  listStrangleExpirations,
+  pickDefaultStrangleExpiration,
+} from "../src/lead/coveredStrangleMath.js";
+
+function makeSyntheticBars(count = 120, startPx = 220, step = 0.35) {
+  const bars = [];
+  for (let i = 0; i < count; i++) {
+    const close = +(startPx + i * step + Math.sin(i / 5) * 4).toFixed(2);
+    bars.push({
+      date: `2026-08-${String((i % 28) + 1).padStart(2, "0")}`,
+      open: +(close - 1.2).toFixed(2),
+      high: +(close + 3.5).toFixed(2),
+      low: +(close - 3.8).toFixed(2),
+      close,
+      volume: 2_500_000,
+    });
+  }
+  return bars;
+}
+
+test("extractTechnicalZones computes real 10/20 EMA, 50 SMA, 60d support, 52w high, and ATR14", () => {
+  const bars = makeSyntheticBars(120, 220, 0.35);
+  const zones = extractTechnicalZones(bars, { ticker: "CRWD" }, 263.5);
+  assert.equal(zones.spot, 263.5);
+  assert.ok(zones.ema10 > zones.ema20 && zones.ema20 > zones.sma50, "Uptrend MAs should stack 10 > 20 > 50");
+  assert.ok(zones.high52w >= zones.high60d && zones.high60d >= zones.high20d);
+  assert.ok(zones.low60d <= zones.low20d);
+  assert.ok(zones.atr14 > 5 && zones.atr14 < 12);
+});
+
+test("listStrangleExpirations and pickDefaultStrangleExpiration prefer ER-safe 21-45 DTE expirations", () => {
+  const exps = [
+    { unix: 1, date: "2027-01-08", dte: 10 },
+    { unix: 2, date: "2027-01-22", dte: 24 },
+    { unix: 3, date: "2027-02-19", dte: 52 },
+  ];
+  const annotated = listStrangleExpirations(exps, { erDays: 45 });
+  assert.equal(annotated.length, 2); // 10d filtered out
+  assert.equal(annotated[0].erBeforeExpiry, false);
+  assert.equal(annotated[0].erBufferDays, 21);
+  assert.equal(annotated[1].erBeforeExpiry, true); // 52d > 45d ER
+  const best = pickDefaultStrangleExpiration(annotated);
+  assert.equal(best.date, "2027-01-22");
+});
+
+test("buildStrangleStrikeLadders picks ~0.20Δ Below-50d Put and ~0.18Δ Call with expected move", () => {
+  const chain = {
+    date: "2027-01-22",
+    dte: 24,
+    puts: [
+      { sym: "P225", strike: 225, bid: 1.8, ask: 2.2, oi: 200, vol: 30, iv: 0.54, delta: -0.12 },
+      { sym: "P235", strike: 235, bid: 3.7, ask: 4.1, oi: 520, vol: 90, iv: 0.52, delta: -0.19 },
+      { sym: "P245", strike: 245, bid: 6.4, ask: 6.9, oi: 300, vol: 50, iv: 0.50, delta: -0.29 },
+    ],
+    calls: [
+      { sym: "C285", strike: 285, bid: 5.5, ask: 6.2, oi: 180, vol: 40, iv: 0.51, delta: 0.30 },
+      { sym: "C295", strike: 295, bid: 3.5, ask: 4.1, oi: 240, vol: 60, iv: 0.51, delta: 0.21 },
+      { sym: "C305", strike: 305, bid: 2.2, ask: 2.6, oi: 310, vol: 70, iv: 0.50, delta: 0.16 },
+    ],
+  };
+
+  const ladders = buildStrangleStrikeLadders(chain, {
+    spot: 263,
+    techZones: { spot: 263, sma50: 239, ema20: 254, low60d: 226, high20d: 268, high52w: 300 },
+  });
+
+  assert.equal(ladders.defaultPut.strike, 235);
+  assert.equal(ladders.defaultPut.below50d, true);
+  assert.equal(ladders.defaultPut.techTag, "Below 50d ✓");
+  // C305 is >= 52wH (300) and within 0.03Δ of 0.18Δ -> snapped cleanly above 52wH
+  assert.equal(ladders.defaultCall.strike, 305);
+  assert.equal(ladders.defaultCall.techTag, "≥ 52wH ✓");
+  assert.ok(ladders.expectedMove > 25 && ladders.expectedMove < 45);
+});
+
+test("evaluateCoveredStrangleCampaign reproduces exact CRWD 150sh + 235P + 305C campaign math", () => {
+  const res = evaluateCoveredStrangleCampaign({
+    ticker: "CRWD",
+    spot: 263,
+    entryPx: 264.82,
+    shares: 150,
+    putContract: { strike: 235, mid: 3.89, absDelta: 0.19, iv: 0.52, liquid: true, below50d: true },
+    callContract: { strike: 305, mid: 2.36, absDelta: 0.16, iv: 0.51, liquid: true },
+    putQty: 1,
+    callQty: 1,
+    dte: 24,
+    erDays: 55,
+    maxCapUsd: 100000,
+    techZones: { sma50: 239 },
+  });
+
+  assert.equal(res.stockCost, 39723);
+  assert.equal(res.putCollateral, 23500);
+  assert.equal(res.totalMaxCapital, 63223);
+  assert.equal(res.withinCap, true);
+  assert.equal(res.uncappedShares, 50);
+  assert.equal(res.totalCredit, 625);
+  assert.equal(res.netBasis, 260.65);
+  assert.equal(res.upsideLockedPnl, 4643);
+  assert.equal(res.assignedShares, 250);
+  assert.equal(res.assignedAvgBasis, 250.39);
+  assert.equal(res.probProfitZonePct, 65);
+  assert.equal(res.putBtcTarget, 1.95);
+  assert.equal(res.callBtcTarget, 1.18);
+  assert.ok(res.eject50d.callPnl > 100, "Short call should produce a positive dip cushion at 50d SMA");
+  assert.equal(res.payoffPoints.length, 57);
+  assert.ok(res.checks.every((c) => c.status === "pass"), "All 6 guardrails should pass on CRWD");
+});

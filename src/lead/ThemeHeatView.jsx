@@ -31,8 +31,9 @@ function fmtPx(v) {
 }
 
 // Scroll a card smoothly inside its nearest scrollable column (e.g. Split View's
-// sticky middle pane) without jerking the outer page / left Intraday Movers column.
-function scrollCardIntoNearestContainer(el) {
+// sticky middle pane) without jerking the outer page / left Intraday Movers column,
+// clearing any frozen toolbar pinned at the top of that column.
+function scrollCardIntoNearestContainer(el, topClearance = 0) {
   if (!el) return;
   let parent = el.parentElement;
   while (parent && parent !== document.body && parent !== document.documentElement) {
@@ -41,7 +42,7 @@ function scrollCardIntoNearestContainer(el) {
     if ((overflowY === "auto" || overflowY === "scroll") && parent.scrollHeight > parent.clientHeight + 4) {
       const elRect = el.getBoundingClientRect();
       const pRect = parent.getBoundingClientRect();
-      const topOffset = elRect.top - pRect.top + parent.scrollTop - 16;
+      const topOffset = elRect.top - pRect.top + parent.scrollTop - topClearance - 10;
       parent.scrollTo({ top: Math.max(0, topOffset), behavior: "smooth" });
       return;
     }
@@ -269,6 +270,7 @@ export function ThemeHeatView({
   chartTicker = null,
   onTicker,
   focusTarget = null,
+  stickyTop = 0,
 }) {
   const [search, setSearch] = useState("");
   const [granularity, setGranularity] = useState("layers"); // "layers" | "themes"
@@ -285,6 +287,7 @@ export function ThemeHeatView({
   const [focusedCardId, setFocusedCardId] = useState(null);
   const [pendingScroll, setPendingScroll] = useState(null);
   const cardRefs = useRef(new Map());
+  const toolbarRef = useRef(null);
 
   const profiles = useRvolProfiles();
   const wlSet = useMemo(() => new Set(Array.isArray(watchlist) ? watchlist : []), [watchlist]);
@@ -468,7 +471,8 @@ export function ThemeHeatView({
     const raf = window.requestAnimationFrame(() => {
       const el = cardRefs.current.get(pendingScroll.id);
       if (el) {
-        scrollCardIntoNearestContainer(el);
+        const clearance = toolbarRef.current?.offsetHeight || 0;
+        scrollCardIntoNearestContainer(el, clearance);
         setPendingScroll(null);
       }
     });
@@ -750,9 +754,17 @@ export function ThemeHeatView({
   // ── Main 3-Column Theme Heat Card Grid ───────────────────────────────────
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-      {/* Top Toolbar */}
+      {/* Sticky Top Toolbar (stays frozen when scrolling or auto-scrolling to a theme) */}
       <div
+        ref={toolbarRef}
         style={{
+          position: "sticky",
+          top: stickyTop,
+          zIndex: 6,
+          background: A.bg || "#0b1120",
+          padding: "4px 0 8px",
+          marginBottom: -2,
+          borderBottom: `1px solid ${border}`,
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",

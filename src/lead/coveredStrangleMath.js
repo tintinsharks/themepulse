@@ -1,0 +1,593 @@
+// Pure Covered Strangle Studio math engine (DOM-free for direct Node testing).
+// Combines real daily OHLC technical levels (10/20 EMA, 50/200 SMA, 20d/60d/52w
+// support & resistance, ATR14, ±1σ expected move) with live Cboe/Yahoo option
+// chains to target optimal short put & short call strikes on top of equity shares.
+
+import {
+  RISK_FREE_RATE,
+  bsGreeks,
+  bsPrice,
+  contractMid,
+  contractSpreadPct,
+} from "./optionsMath.js";
+
+const TWO_STRIKE_COOLDOWN = new Set(["AXTI", "LITE", "CRSR", "MU", "HIMS"]);
+
+function toNum(v) {
+  return typeof v === "number" && Number.isFinite(v) ? v : null;
+}
+
+function toPos(v) {
+  return typeof v === "number" && Number.isFinite(v) && v > 0 ? v : null;
+}
+
+function round1(v) {
+  return Math.round(v * 10) / 10;
+}
+
+function round2(v) {
+  return Math.round(v * 100) / 100;
+}
+
+function isMonthlyOpex(iso) {
+  if (!iso || iso.length < 10) return false;
+  const dt = new Date(`${iso}T12:00:00Z`);
+  return dt.getUTCDay() === 5 && dt.getUTCDate() >= 15 && dt.getUTCDate() <= 21;
+}
+
+/**
+ * Compute SMA array (null before period-1).
+ */
+export function computeSmaSeries(values, period) {
+  const n = values.length;
+  const out = new Array(n).fill(null);
+  if (n < period || period < 1) return out;
+  let sum = 0;
+  for (let i = 0; i < n; i++) {
+    sum += values[i];
+    if (i >= period) sum -= values[i - period];
+    if (i >= period - 1) out[i] = sum / period;
+  }
+  return out;
+}
+
+/**
+ * Compute standard SMA-seeded EMA array (null before period-1).
+ */
+export function computeEmaSeries(values, period) {
+  const n = values.length;
+  const out = new Array(n).fill(null);
+  if (n < period || period < 1) return out;
+  let sum = 0;
+  for (let i = 0; i < period; i++) sum += values[i];
+  let ema = sum / period;
+  out[period - 1] = ema;
+  const k = 2 / (period + 1);
+  for (let i = period; i < n; i++) {
+    ema = values[i] * k + ema * (1 - k);
+    out[i] = ema;
+  }
+  return out;
+}
+
+/**
+ * Extract daily technical levels & moving average series from OHLC bars + pipeline stock fallback.
+ */
+export function extractTechnicalZones(bars, stock = null, livePx = null) {
+  const clean = Array.isArray(bars)
+    ? bars
+        .map((b) => ({
+          date: b.date || b.t || "",
+          open: toPos(b.open ?? b.o),
+          high: toPos(b.high ?? b.h),
+          low: toPos(b.low ?? b.l),
+          close: toPos(b.close ?? b.c),
+          volume: toNum(b.volume ?? b.v) ?? 0,
+        }))
+        .filter((b) => b.close != null && b.high != null && b.low != null)
+    : [];
+
+  const closes = clean.map((b) => b.close);
+  const lastClose = closes.length ? closes[closes.length - 1] : null;
+  const spot = toPos(livePx) ?? lastClose ?? toPos(stock?.px_live) ?? toPos(stock?.close) ?? null;
+
+  const ema10Series = computeEmaSeries(closes, 10);
+  const ema20Series = computeEmaSeries(closes, 20);
+  const sma50Series = computeSmaSeries(closes, 50);
+  const sma200Series = computeSmaSeries(closes, 200);
+
+  const lastIdx = clean.length - 1;
+  const fromPct = (pct) => {
+    const p = toNum(pct);
+    return spot != null && p != null && 1 + p / 100 > 0 ? spot / (1 + p / 100) : null;
+  };
+
+  const ema10 = (lastIdx >= 0 ? ema10Series[lastIdx] : null) ?? toPos(stock?.ema10_lvl) ?? fromPct(stock?.ema10_pct);
+  const ema20 = (lastIdx >= 0 ? ema20Series[lastIdx] : null) ?? toPos(stock?.ema20_lvl) ?? fromPct(stock?.sma20_pct);
+  const sma50 = (lastIdx >= 0 ? sma50Series[lastIdx] : null) ?? toPos(stock?.sma50_lvl) ?? fromPct(stock?.sma50_pct);
+  const sma200 = (lastIdx >= 0 ? sma200Series[lastIdx] : null) ?? toPos(stock?.sma200_lvl) ?? fromPct(stock?.sma200_pct);
+
+  const slice20 = clean.slice(-20);
+  const slice60 = clean.slice(-60);
+  const slice252 = clean.slice(-252);
+
+  const high20d = slice20.length ? Math.max(...slice20.map((b) => b.high)) : null;
+  const low20d = slice20.length ? Math.min(...slice20.map((b) => b.low)) : null;
+  const high60d = slice60.length ? Math.max(...slice60.map((b) => b.high)) : null;
+  const low60d = slice60.length ? Math.min(...slice60.map((b) => b.low)) : null;
+  const high52w =
+    (slice252.length ? Math.max(...slice252.map((b) => b.high)) : null) ??
+    toPos(stock?.high_52w) ??
+    (spot != null && toNum(stock?.off_52w_high) != null && 1 + stock.off_52w_high / 100 > 0
+      ? spot / (1 + stock.off_52w_high / 100)
+      : null);
+
+  // ATR14 from OHLC (or fallback from ADR20)
+  let atr14 = null;
+  if (clean.length >= 15) {
+    let sumTr = 0;
+    const recent = clean.slice(-15);
+    for (let i = 1; i < recent.length; i++) {
+      const cur = recent[i];
+      const prevC = recent[i - 1].close;
+      const tr = Math.max(cur.high - cur.low, Math.abs(cur.high - prevC), Math.abs(cur.low - prevC));
+      sumTr += tr;
+    }
+    atr14 = round2(sumTr / (recent.length - 1));
+  } else if (spot != null && toPos(stock?.adr20 ?? stock?.adr_pct)) {
+    atr14 = round2((spot * (stock.adr20 ?? stock.adr_pct)) / 100);
+  }
+  const atrPct = atr14 != null && spot ? round1((atr14 / spot) * 100) : toNum(stock?.adr20 ?? stock?.adr_pct);
+
+  return {
+    spot: spot != null ? round2(spot) : null,
+    bars: clean,
+    ema10Series,
+    ema20Series,
+    sma50Series,
+    sma200Series,
+    ema10: ema10 != null ? round2(ema10) : null,
+    ema20: ema20 != null ? round2(ema20) : null,
+    sma50: sma50 != null ? round2(sma50) : null,
+    sma200: sma200 != null ? round2(sma200) : null,
+    high20d: high20d != null ? round2(high20d) : null,
+    low20d: low20d != null ? round2(low20d) : null,
+    high60d: high60d != null ? round2(high60d) : null,
+    low60d: low60d != null ? round2(low60d) : null,
+    high52w: high52w != null ? round2(high52w) : null,
+    atr14,
+    atrPct,
+  };
+}
+
+/**
+ * Filter & annotate expirations in the 14–65 DTE income window with ER-safety flags.
+ */
+export function listStrangleExpirations(expirations, { erDays = null, minDte = 14, maxDte = 65 } = {}) {
+  if (!Array.isArray(expirations)) return [];
+  const effEr = toNum(erDays);
+  const inRange = expirations.filter((e) => e && toNum(e.dte) != null && e.dte >= minDte && e.dte <= maxDte);
+  const pool = inRange.length ? inRange : expirations.filter((e) => e && toNum(e.dte) >= 7 && e.dte <= 95);
+  return pool.map((e) => {
+    const erBeforeExpiry = effEr != null && effEr >= 0 && effEr <= e.dte;
+    const erBufferDays = effEr != null ? Math.round(effEr - e.dte) : null;
+    return {
+      ...e,
+      isMonthly: isMonthlyOpex(e.date),
+      inSweetSpot: e.dte >= 21 && e.dte <= 45,
+      erBeforeExpiry,
+      erBufferDays,
+    };
+  });
+}
+
+/**
+ * Pick best default expiration (prefers ER-safe 22–38 DTE, then monthly OPEX).
+ */
+export function pickDefaultStrangleExpiration(annotatedExps, { targetDte = 28 } = {}) {
+  if (!Array.isArray(annotatedExps) || !annotatedExps.length) return null;
+  const erSafe = annotatedExps.filter((e) => !e.erBeforeExpiry);
+  const safeSweet = erSafe.filter((e) => e.inSweetSpot);
+  const sweet = annotatedExps.filter((e) => e.inSweetSpot);
+  const pool = safeSweet.length ? safeSweet : erSafe.length ? erSafe : sweet.length ? sweet : annotatedExps;
+  return [...pool].sort((a, b) => Math.abs(a.dte - targetDte) - Math.abs(b.dte - targetDte))[0];
+}
+
+function resolveDelta(contract, type, { spot, dte, fallbackIv }) {
+  const raw = toNum(contract?.delta);
+  if (type === "put" && raw != null && raw < 0 && raw > -1) return Math.round(raw * 1000) / 1000;
+  if (type === "call" && raw != null && raw > 0 && raw < 1) return Math.round(raw * 1000) / 1000;
+  const iv = toPos(contract?.iv) ?? toPos(fallbackIv) ?? 0.42;
+  if (!(spot > 0 && contract?.strike > 0)) return null;
+  const T = Math.max(dte || 1, 1) / 365;
+  return bsGreeks(spot, contract.strike, T, RISK_FREE_RATE, iv, type).delta;
+}
+
+/**
+ * Build interactive OTM Put & Call strike ladders annotated with technical alignment badges
+ * and pick smart defaults aligned to ~0.20Δ Put (preferring Below 50d) and ~0.18Δ Call.
+ */
+export function buildStrangleStrikeLadders(
+  chain,
+  {
+    spot,
+    fallbackIv = null,
+    techZones = null,
+    targetPutDelta = 0.20,
+    targetCallDelta = 0.18,
+  } = {}
+) {
+  const effSpot = toPos(spot) ?? toPos(techZones?.spot);
+  if (!chain || !effSpot) {
+    return {
+      puts: [],
+      calls: [],
+      defaultPut: null,
+      defaultCall: null,
+      expectedMove: null,
+      expectedMovePct: null,
+      atmIv: null,
+    };
+  }
+  const dte = Math.max(1, toNum(chain.dte) ?? 28);
+  const sma50 = toPos(techZones?.sma50);
+  const ema20 = toPos(techZones?.ema20);
+  const low60d = toPos(techZones?.low60d);
+  const high20d = toPos(techZones?.high20d);
+  const high52w = toPos(techZones?.high52w);
+
+  // Estimate ATM IV for ±1σ expected move cone
+  const allWithIv = [...(chain.puts || []), ...(chain.calls || [])]
+    .filter((c) => toPos(c?.strike) && toPos(c?.iv))
+    .sort((a, b) => Math.abs(a.strike - effSpot) - Math.abs(b.strike - effSpot));
+  const atmIv = toPos(allWithIv[0]?.iv) ?? toPos(fallbackIv) ?? 0.42;
+  const expectedMove = round2(effSpot * atmIv * Math.sqrt(dte / 365));
+  const expectedMovePct = round1((expectedMove / effSpot) * 100);
+  const lower1Sigma = effSpot - expectedMove;
+  const upper1Sigma = effSpot + expectedMove;
+
+  const enrich = (arr, type) => {
+    const out = [];
+    for (const c of arr || []) {
+      const k = toPos(c?.strike);
+      if (!k) continue;
+      if (type === "put" && k >= effSpot) continue;
+      if (type === "call" && k <= effSpot) continue;
+      const delta = resolveDelta(c, type, { spot: effSpot, dte, fallbackIv: atmIv });
+      if (delta == null) continue;
+      const absDelta = round2(Math.abs(delta));
+      if (absDelta < 0.06 || absDelta > 0.42) continue;
+
+      const bid = toNum(c.bid) != null && c.bid >= 0 ? round2(c.bid) : 0;
+      const ask = toNum(c.ask) != null && c.ask >= 0 ? round2(c.ask) : 0;
+      const mid = contractMid(c);
+      const spreadPct = contractSpreadPct(c);
+      const oi = toNum(c.oi) ?? 0;
+      const vol = toNum(c.vol) ?? 0;
+      const iv = toPos(c.iv) ?? atmIv;
+      const otmPct = round1((Math.abs(k - effSpot) / effSpot) * 100);
+      const rocPct = mid > 0 ? round2((mid / (type === "put" ? k : effSpot)) * 100) : 0;
+      const annYieldPct = dte > 0 && rocPct > 0 ? round1(rocPct * (365 / dte)) : 0;
+      const liquid = bid > 0 && (spreadPct == null || spreadPct <= 14) && (oi >= 20 || vol >= 10);
+
+      let techTag = null;
+      let techTone = "muted";
+      if (type === "put") {
+        if (low60d != null && k <= low60d * 1.015) {
+          techTag = "≤ 60d Sup ✓";
+          techTone = "green";
+        } else if (sma50 != null && k <= sma50) {
+          techTag = "Below 50d ✓";
+          techTone = "green";
+        } else if (k <= lower1Sigma) {
+          techTag = "< -1σ EM";
+          techTone = "cyan";
+        } else if (ema20 != null && k <= ema20) {
+          techTag = "Below 20d";
+          techTone = "cyan";
+        } else {
+          techTag = "Above 20d";
+          techTone = "amber";
+        }
+      } else {
+        if (high52w != null && k >= high52w * 0.995) {
+          techTag = "≥ 52wH ✓";
+          techTone = "green";
+        } else if (k >= upper1Sigma) {
+          techTag = "> +1σ EM ✓";
+          techTone = "green";
+        } else if (high20d != null && k >= high20d * 1.02) {
+          techTag = "> 20d High";
+          techTone = "cyan";
+        } else {
+          techTag = "Tight Cap";
+          techTone = "amber";
+        }
+      }
+
+      out.push({
+        type,
+        sym: c.sym || "",
+        strike: k,
+        delta,
+        absDelta,
+        bid,
+        ask,
+        mid,
+        spreadPct,
+        oi,
+        vol,
+        iv,
+        ivPct: round1(iv * 100),
+        otmPct,
+        rocPct,
+        annYieldPct,
+        liquid,
+        below50d: sma50 != null ? k <= sma50 : null,
+        above52wH: high52w != null ? k >= high52w * 0.995 : null,
+        techTag,
+        techTone,
+      });
+    }
+    // Puts descending (closest to spot first), Calls ascending (closest to spot first)
+    return out.sort((a, b) => (type === "put" ? b.strike - a.strike : a.strike - b.strike));
+  };
+
+  const puts = enrich(chain.puts, "put");
+  const calls = enrich(chain.calls, "call");
+
+  const pickBest = (list, targetDelta, preferFn) => {
+    if (!list.length) return null;
+    const priced = list.filter((x) => x.mid > 0);
+    const pool = priced.length ? priced : list;
+    return [...pool].sort((a, b) => {
+      const da = Math.abs(a.absDelta - targetDelta);
+      const db = Math.abs(b.absDelta - targetDelta);
+      // Allow a 0.03Δ tolerance to snap onto a technically superior strike (e.g., Below 50d / Above 52wH)
+      if (Math.abs(da - db) <= 0.03) {
+        const pa = preferFn(a) ? 1 : 0;
+        const pb = preferFn(b) ? 1 : 0;
+        if (pa !== pb) return pb - pa;
+        if (a.liquid !== b.liquid) return a.liquid ? -1 : 1;
+        return b.oi - a.oi;
+      }
+      return da - db;
+    })[0];
+  };
+
+  const defaultPut = pickBest(puts, targetPutDelta, (p) => p.below50d === true);
+  const defaultCall = pickBest(calls, targetCallDelta, (c) => c.above52wH === true || c.strike >= upper1Sigma);
+
+  return {
+    puts,
+    calls,
+    defaultPut,
+    defaultCall,
+    expectedMove,
+    expectedMovePct,
+    lower1Sigma: round2(lower1Sigma),
+    upper1Sigma: round2(upper1Sigma),
+    atmIv: round1(atmIv * 100),
+  };
+}
+
+/**
+ * Evaluate a complete Covered Strangle Campaign:
+ *   Long `shares` @ `entryPx` + Short `putQty`x Put + Short `callQty`x Call
+ */
+export function evaluateCoveredStrangleCampaign({
+  ticker = "",
+  spot,
+  entryPx = null,
+  shares = 150,
+  putContract = null,
+  callContract = null,
+  putQty = 1,
+  callQty = 1,
+  dte = 28,
+  erDays = null,
+  maxCapUsd = 100000,
+  techZones = null,
+} = {}) {
+  const effSpot = toPos(spot);
+  const effEntry = toPos(entryPx) ?? effSpot;
+  const effShares = Math.max(0, Math.round(Number(shares) || 0));
+  const pQty = Math.max(0, Math.round(Number(putQty) || 0));
+  const cQty = Math.max(0, Math.round(Number(callQty) || 0));
+  const effDte = Math.max(1, toNum(dte) ?? 28);
+
+  if (!effSpot || !effEntry) return null;
+
+  const pMid = putContract ? toNum(putContract.mid) ?? 0 : 0;
+  const cMid = callContract ? toNum(callContract.mid) ?? 0 : 0;
+  const pStrike = putContract ? toPos(putContract.strike) : null;
+  const cStrike = callContract ? toPos(callContract.strike) : null;
+
+  const stockCost = round2(effShares * effEntry);
+  const putCollateral = pStrike != null && pQty > 0 ? round2(pStrike * 100 * pQty) : 0;
+  const totalMaxCapital = round2(stockCost + putCollateral);
+  const withinCap = totalMaxCapital <= maxCapUsd;
+
+  const coveredShares = Math.min(effShares, cQty * 100);
+  const uncappedShares = Math.max(0, effShares - cQty * 100);
+  const nakedCallContracts = Math.max(0, cQty - Math.floor(effShares / 100));
+
+  const putCredit = round2(pMid * 100 * pQty);
+  const callCredit = round2(cMid * 100 * cQty);
+  const totalCredit = round2(putCredit + callCredit);
+  const creditPerShare = effShares > 0 ? round2(totalCredit / effShares) : 0;
+  const netBasis = effShares > 0 ? round2(effEntry - creditPerShare) : effEntry;
+
+  const rocOnStockPct = stockCost > 0 ? round2((totalCredit / stockCost) * 100) : 0;
+  const annYieldStockPct = stockCost > 0 ? round1(rocOnStockPct * (365 / effDte)) : 0;
+  const rocOnMaxCapPct = totalMaxCapital > 0 ? round2((totalCredit / totalMaxCapital) * 100) : 0;
+  const annYieldMaxCapPct = totalMaxCapital > 0 ? round1(rocOnMaxCapPct * (365 / effDte)) : 0;
+
+  // Probability of staying between putStrike and callStrike (approximated via |putDelta| & callDelta)
+  const pAbsDelta = putContract && pQty > 0 ? toNum(putContract.absDelta) ?? 0 : 0;
+  const cAbsDelta = callContract && cQty > 0 ? toNum(callContract.absDelta) ?? 0 : 0;
+  const probProfitZonePct = Math.max(5, Math.min(95, Math.round((1 - pAbsDelta - cAbsDelta) * 100)));
+
+  // Scenario 1: Sideways (putStrike <= S_T <= callStrike)
+  const sidewaysCredit = totalCredit;
+
+  // Scenario 2: Upside Rip (S_T >= callStrike)
+  const upsideCalledStockPnl =
+    cStrike != null && coveredShares > 0 ? round2((cStrike - effEntry) * coveredShares) : 0;
+  const upsideLockedPnl = round2(upsideCalledStockPnl + totalCredit);
+  const upsideUncappedAtStrikePnl =
+    cStrike != null && uncappedShares > 0 ? round2((cStrike - effEntry) * uncappedShares) : 0;
+  const upsideTotalAtCallStrikePnl = round2(upsideLockedPnl + upsideUncappedAtStrikePnl);
+
+  // Scenario 3: Downside Assignment (S_T < putStrike)
+  const assignedShares = effShares + pQty * 100;
+  const assignedAvgBasis =
+    assignedShares > 0 ? round2((stockCost + putCollateral - totalCredit) / assignedShares) : null;
+  const downsideCushionPct =
+    assignedAvgBasis != null ? round1(((effSpot - assignedAvgBasis) / effSpot) * 100) : null;
+
+  // Mid-campaign 50d SMA Eject Estimate (Black-Scholes mark at dte/2 if spot hits SMA 50)
+  const sma50 = toPos(techZones?.sma50);
+  let eject50d = null;
+  if (sma50 != null) {
+    const remT = Math.max(effDte * 0.5, 2) / 365;
+    const stockPnlAt50d = round2((sma50 - effEntry) * effShares);
+    const estCallMark =
+      cStrike != null && cQty > 0
+        ? bsPrice(sma50, cStrike, remT, RISK_FREE_RATE, toPos(callContract?.iv) ?? 0.45, "call")
+        : 0;
+    const estPutMark =
+      pStrike != null && pQty > 0
+        ? bsPrice(sma50, pStrike, remT, RISK_FREE_RATE, toPos(putContract?.iv) ?? 0.48, "put")
+        : 0;
+    const callPnlAt50d = cQty > 0 ? round2((cMid - estCallMark) * 100 * cQty) : 0;
+    const putPnlAt50d = pQty > 0 ? round2((pMid - estPutMark) * 100 * pQty) : 0;
+    eject50d = {
+      level: sma50,
+      distPct: round1(((sma50 - effSpot) / effSpot) * 100),
+      stockPnl: stockPnlAt50d,
+      callPnl: callPnlAt50d,
+      putPnl: putPnlAt50d,
+      netPnl: round2(stockPnlAt50d + callPnlAt50d + putPnlAt50d),
+    };
+  }
+
+  // Expiration Payoff Curve (Covered Strangle vs Plain Stock) from -32% to +38% of spot
+  const minPx = round2(effSpot * 0.68);
+  const maxPx = round2(effSpot * 1.38);
+  const steps = 56;
+  const payoffPoints = [];
+  for (let i = 0; i <= steps; i++) {
+    const px = round2(minPx + ((maxPx - minPx) * i) / steps);
+    const stockPnl = (px - effEntry) * effShares;
+    const putPayoff = pStrike != null && pQty > 0 ? (pMid - Math.max(0, pStrike - px)) * 100 * pQty : 0;
+    const callPayoff = cStrike != null && cQty > 0 ? (cMid - Math.max(0, px - cStrike)) * 100 * cQty : 0;
+    payoffPoints.push({
+      px,
+      stockPnl: round2(stockPnl),
+      stranglePnl: round2(stockPnl + putPayoff + callPayoff),
+    });
+  }
+
+  // Guardrail checks aligned to AGENTS.md
+  const effEr = toNum(erDays);
+  const erBeforeExpiry = effEr != null && effEr >= 0 && effEr <= effDte;
+  const onCooldown = TWO_STRIKE_COOLDOWN.has(String(ticker || "").toUpperCase());
+  const putBelow50d = putContract?.below50d ?? null;
+  const spreadsOk =
+    (!putContract || pQty === 0 || putContract.liquid) &&
+    (!callContract || cQty === 0 || callContract.liquid);
+
+  const checks = [
+    {
+      id: "er",
+      label: erBeforeExpiry
+        ? `ER in ${Math.round(effEr)}d (crosses ${effDte}d exp)`
+        : effEr != null
+          ? `ER Safe (+${Math.round(effEr - effDte)}d buffer)`
+          : "ER date unverified",
+      status: erBeforeExpiry ? "fail" : effEr != null ? "pass" : "warn",
+    },
+    {
+      id: "cap",
+      label: withinCap
+        ? `Max Capital $${(totalMaxCapital / 1000).toFixed(1)}K ≤ $${Math.round(maxCapUsd / 1000)}K`
+        : `Max Capital $${(totalMaxCapital / 1000).toFixed(1)}K > $${Math.round(maxCapUsd / 1000)}K cap`,
+      status: withinCap ? "pass" : "fail",
+    },
+    {
+      id: "support",
+      label:
+        pQty === 0
+          ? "No short put active"
+          : putBelow50d === true
+            ? `Put $${pStrike} seated Below 50d SMA`
+            : putBelow50d === false
+              ? `Put $${pStrike} is Above 50d SMA`
+              : "50d SMA unavailable",
+      status: pQty === 0 ? "pass" : putBelow50d === true ? "pass" : "warn",
+    },
+    {
+      id: "runner",
+      label:
+        nakedCallContracts > 0
+          ? `${nakedCallContracts}× UNCOVERED call (add shares)`
+          : uncappedShares > 0
+            ? `${uncappedShares} uncapped runner shares`
+            : "0 uncapped shares (100% capped)",
+      status: nakedCallContracts > 0 ? "fail" : uncappedShares > 0 ? "pass" : "warn",
+    },
+    {
+      id: "liq",
+      label: spreadsOk ? "Liquid option spreads" : "Wide bid-ask / thin OI on a leg",
+      status: spreadsOk ? "pass" : "warn",
+    },
+    {
+      id: "cooldown",
+      label: onCooldown ? `${ticker} on 30d 2-Strike Cooldown` : "Clear of 2-Strike Cooldown",
+      status: onCooldown ? "fail" : "pass",
+    },
+  ];
+
+  return {
+    ticker,
+    spot: effSpot,
+    entryPx: effEntry,
+    shares: effShares,
+    putQty: pQty,
+    callQty: cQty,
+    dte: effDte,
+    stockCost,
+    putCollateral,
+    totalMaxCapital,
+    withinCap,
+    coveredShares,
+    uncappedShares,
+    nakedCallContracts,
+    putStrike: pStrike,
+    callStrike: cStrike,
+    putCredit,
+    callCredit,
+    totalCredit,
+    creditPerShare,
+    netBasis,
+    rocOnStockPct,
+    annYieldStockPct,
+    rocOnMaxCapPct,
+    annYieldMaxCapPct,
+    probProfitZonePct,
+    sidewaysCredit,
+    upsideCalledStockPnl,
+    upsideLockedPnl,
+    upsideUncappedAtStrikePnl,
+    upsideTotalAtCallStrikePnl,
+    assignedShares,
+    assignedAvgBasis,
+    downsideCushionPct,
+    eject50d,
+    putBtcTarget: pMid > 0 ? round2(pMid * 0.5) : null,
+    callBtcTarget: cMid > 0 ? round2(cMid * 0.5) : null,
+    payoffPoints,
+    checks,
+  };
+}

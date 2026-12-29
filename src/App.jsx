@@ -179,13 +179,22 @@ function AppMain() {
     return localStorage.getItem("themepulse-chart-ticker") || "QQQ";
   });
   const [mainView, setMainView] = useState(() => {
-    const valid = (x) => x === "brief" || x === "ibd" || x === "scanner" || x === "qqq" || x === "expectancy" || x === "earnings";
+    const valid = (x) =>
+      x === "brief" ||
+      x === "ibd" ||
+      x === "scanner" ||
+      x === "qqq" ||
+      x === "expectancy" ||
+      x === "earnings" ||
+      x === "strangle";
     const normalize = (x) =>
       x === "zanger" || x === "lead" || x === "today" || x === "atlas" || x === "confluence" || x === "rotation" || x === "options"
         ? "brief"
         : x === "er" || x === "calendar"
           ? "earnings"
-          : x;
+          : x === "strangles" || x === "covered-strangle"
+            ? "strangle"
+            : x;
     try {
       const qv = normalize((new URLSearchParams(window.location.search).get("view") || "").trim().toLowerCase());
       if (valid(qv)) return qv;
@@ -375,6 +384,15 @@ function AppMain() {
       run: () => switchView("scanner"),
     },
     {
+      id: "view:strangle",
+      kind: "view",
+      label: "STRANGLE",
+      subtitle: "Covered Strangle Studio — Technical Strike Map, ±1σ Cone, Payoff Curve & ER Guardrails",
+      keywords: ["strangle", "covered", "puts", "calls", "options", "income", "delta", "wheel"],
+      active: mainView === "strangle",
+      run: () => switchView("strangle"),
+    },
+    {
       id: "view:expectancy",
       kind: "view",
       label: "EXPECTANCY",
@@ -553,7 +571,7 @@ function AppMain() {
         </div>
         {/* Lean top-level view switcher + More ▾ menu */}
         <div style={{ display: "flex", gap: 5, marginLeft: 18, alignItems: "center" }}>
-          {[["brief", "TODAY"], ["scanner", "SCANNER"], ["ibd", "IBD SHEET"], ["expectancy", "EXPECTANCY"]].map(([v, label]) => (
+          {[["brief", "TODAY"], ["scanner", "SCANNER"], ["strangle", "STRANGLE"], ["ibd", "IBD SHEET"], ["expectancy", "EXPECTANCY"]].map(([v, label]) => (
             <button key={v} onClick={() => switchView(v)}
               style={{
                 background: mainView === v ? (ARIA.glowGreen || "rgba(13,145,99,0.14)") : "transparent",
