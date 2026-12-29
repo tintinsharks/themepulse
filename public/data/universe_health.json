@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-29T09:36",
- "universe": 2932,
- "in_layer": 2421,
+ "generated": "2026-12-29T20:42",
+ "universe": 2928,
+ "in_layer": 2418,
  "layers": 161,
  "checks": [
   {
@@ -71,8 +71,9 @@
   {
    "id": "young_unranked",
    "label": "Listings 2\u201312 months old with no RS rank",
-   "count": 1,
+   "count": 2,
    "items": [
+    "EMAT(2026-01-06)",
     "AACI(2026-03-27)"
    ],
    "status": "warn",
@@ -90,10 +91,12 @@
   },
   {
    "id": "stale_prices",
-   "label": "Liquid names whose price history is behind 2026-12-28",
-   "count": 2,
+   "label": "Liquid names whose price history is behind 2026-12-29",
+   "count": 4,
    "items": [
     "BEPC",
+    "CDNL",
+    "CSIQ",
     "VRNS"
    ],
    "status": "ok",
