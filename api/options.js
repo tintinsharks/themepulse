@@ -13,12 +13,14 @@
 import { requireAuth } from "./auth.js";
 import { applyCors } from "./_lib/cors.js";
 import { createLruCache, fetchYahooWithCrumb, YAHOO_USER_AGENT } from "./_lib/yahoo.js";
+import { RISK_FREE_RATE, bsGreeks, bsPrice } from "../src/lead/optionsMath.js";
 
 export const config = { maxDuration: 25 };
 
 const UA = YAHOO_USER_AGENT;
 
 // ── Warm bounded LRU caches (module-level across warm Vercel invocations) ────
+const _nasdaqFullCache = createLruCache(250);
 const _cboeFullCache = createLruCache(250);
 const _yahooCache = createLruCache(250);
 const CHAIN_TTL_MS = 45 * 1000;
@@ -143,7 +145,188 @@ function compactShortPutChain(chain, spot, { includeCalls = false } = {}) {
   };
 }
 
-// ── Primary Source: Cboe Delayed/Live Options CDN ────────────────────────────
+// ── Primary Source #1: Nasdaq OPRA Live Options API (real-time NBBO, all exps) ──
+function parseNasdaqNum(raw) {
+  if (raw == null) return null;
+  const s = String(raw).replace(/[$,%\s,]/g, "").trim();
+  if (!s || s === "--" || s === "N/A") return null;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : null;
+}
+
+function parseNasdaqExpiryDate(label) {
+  if (!label) return null;
+  const ms = Date.parse(`${String(label).trim()} 00:00:00 UTC`);
+  if (!Number.isFinite(ms)) return null;
+  const iso = new Date(ms).toISOString().slice(0, 10);
+  return { iso, unix: Math.floor(ms / 1000) };
+}
+
+function solveImpliedVol(price, S, K, T, type) {
+  if (!(price > 0 && S > 0 && K > 0 && T > 0)) return null;
+  const intr = type === "call" ? Math.max(0, S - K) : Math.max(0, K - S);
+  if (price <= intr + 0.005) return null;
+  let lo = 0.04;
+  let hi = 3.5;
+  if (bsPrice(S, K, T, RISK_FREE_RATE, hi, type) < price) return null;
+  for (let i = 0; i < 22; i++) {
+    const mid = (lo + hi) / 2;
+    const val = bsPrice(S, K, T, RISK_FREE_RATE, mid, type);
+    if (val < price) lo = mid;
+    else hi = mid;
+  }
+  const iv = (lo + hi) / 2;
+  return iv >= 0.04 && iv <= 3.4 ? Math.round(iv * 10000) / 10000 : null;
+}
+
+async function fetchNasdaqRaw(ticker, assetClass) {
+  const url = `https://api.nasdaq.com/api/quote/${encodeURIComponent(ticker)}/option-chain?assetclass=${assetClass}&limit=2500&fromdate=all&todate=undefined&excode=oprac&callput=callput&money=all&type=all`;
+  const resp = await fetch(url, {
+    headers: {
+      "User-Agent": UA,
+      Accept: "application/json, text/plain, */*",
+      Referer: "https://www.nasdaq.com/",
+      Origin: "https://www.nasdaq.com",
+    },
+    signal: AbortSignal.timeout(9000),
+  });
+  if (!resp.ok) return null;
+  const json = await resp.json();
+  const rows = json?.data?.table?.rows;
+  if (!Array.isArray(rows) || !rows.length) return null;
+  return json.data;
+}
+
+async function fetchNasdaqFull(ticker, ttlMs = CHAIN_TTL_MS, { bypassCache = false } = {}) {
+  if (!bypassCache) {
+    const cached = cacheGet(_nasdaqFullCache, ticker);
+    if (cached) return cached;
+  }
+
+  let data = await fetchNasdaqRaw(ticker, "stocks");
+  if (!data) data = await fetchNasdaqRaw(ticker, "etf");
+  if (!data) return null;
+
+  const lastTradeStr = String(data.lastTrade || "");
+  const spotMatch = lastTradeStr.match(/\$([0-9,]+(?:\.[0-9]+)?)/);
+  const spot = spotMatch ? parseNasdaqNum(spotMatch[1]) : null;
+  if (!(spot > 0)) return null;
+
+  const nowMs = Date.now();
+  const byExp = new Map();
+  let curExp = null;
+
+  for (const r of data.table?.rows || []) {
+    if (r.expirygroup) {
+      curExp = parseNasdaqExpiryDate(r.expirygroup);
+      continue;
+    }
+    if (!curExp || !curExp.unix) continue;
+    const expCloseMs = curExp.unix * 1000 + 21 * 3600 * 1000;
+    if (expCloseMs < nowMs) continue;
+
+    const strike = parseNasdaqNum(r.strike);
+    if (!(strike > 0)) continue;
+
+    let bucket = byExp.get(curExp.unix);
+    if (!bucket) {
+      bucket = {
+        unix: curExp.unix,
+        date: curExp.iso,
+        dte: calcDte(curExp.unix, nowMs),
+        calls: [],
+        puts: [],
+      };
+      byExp.set(curExp.unix, bucket);
+    }
+
+    const T = Math.max(0.5, bucket.dte) / 365;
+    const inIvBand = strike / spot >= 0.55 && strike / spot <= 1.55;
+
+    const buildLeg = (type) => {
+      const pfx = type === "call" ? "c" : "p";
+      const bid = parseNasdaqNum(r[`${pfx}_Bid`]) ?? 0;
+      const ask = parseNasdaqNum(r[`${pfx}_Ask`]) ?? 0;
+      const last = parseNasdaqNum(r[`${pfx}_Last`]) ?? 0;
+      const vol = parseNasdaqNum(r[`${pfx}_Volume`]) ?? 0;
+      const oi = parseNasdaqNum(r[`${pfx}_Openinterest`]) ?? 0;
+      const chg = parseNasdaqNum(r[`${pfx}_Change`]);
+      if (bid === 0 && ask === 0 && last === 0 && oi === 0) return null;
+
+      const mid = bid > 0 && ask > 0 ? (bid + ask) / 2 : last > 0 ? last : ask || bid;
+      const iv = inIvBand && mid > 0 ? solveImpliedVol(mid, spot, strike, T, type) : null;
+      const g = iv != null ? bsGreeks(spot, strike, T, RISK_FREE_RATE, iv, type) : null;
+
+      return {
+        sym: `${ticker.toUpperCase()}${curExp.iso.replace(/-/g, "").slice(2)}${type === "call" ? "C" : "P"}${String(Math.round(strike * 1000)).padStart(8, "0")}`,
+        strike,
+        bid,
+        ask,
+        last,
+        chg,
+        chgPct: null,
+        vol,
+        oi,
+        iv,
+        delta: g ? g.delta : null,
+        gamma: g ? g.gamma : null,
+        theta: g ? g.theta : null,
+        vega: g ? g.vega : null,
+        itm: type === "call" ? strike < spot : strike > spot,
+        exp: curExp.unix,
+      };
+    };
+
+    const cLeg = buildLeg("call");
+    const pLeg = buildLeg("put");
+    if (cLeg) bucket.calls.push(cLeg);
+    if (pLeg) bucket.puts.push(pLeg);
+  }
+
+  const expirations = [...byExp.values()]
+    .filter((b) => b.calls.length || b.puts.length)
+    .sort((a, b) => a.unix - b.unix)
+    .map((b) => {
+      b.calls.sort((x, y) => x.strike - y.strike);
+      b.puts.sort((x, y) => x.strike - y.strike);
+      return { unix: b.unix, date: b.date, dte: b.dte };
+    });
+
+  if (!expirations.length) return null;
+
+  // Estimate iv30 from ATM options of expiration closest to 30 DTE
+  const exp30 = [...expirations].sort((a, b) => Math.abs(a.dte - 30) - Math.abs(b.dte - 30))[0];
+  const ch30 = exp30 ? byExp.get(exp30.unix) : null;
+  const atmIvs = ch30
+    ? [...ch30.calls, ...ch30.puts]
+        .filter((x) => x.iv != null && x.iv > 0.04)
+        .sort((a, b) => Math.abs(a.strike - spot) - Math.abs(b.strike - spot))
+        .slice(0, 4)
+        .map((x) => x.iv)
+    : [];
+  const iv30 = atmIvs.length
+    ? Math.round((atmIvs.reduce((s, v) => s + v, 0) / atmIvs.length) * 10000) / 10000
+    : null;
+
+  const full = {
+    source: "nasdaq",
+    ticker: ticker.toUpperCase(),
+    name: "",
+    spot,
+    changePct: null,
+    prevClose: null,
+    iv30,
+    stale: false,
+    staleAsOf: null,
+    expirations,
+    byExp,
+    asOf: new Date().toISOString(),
+  };
+  cacheSet(_nasdaqFullCache, ticker, full, ttlMs);
+  return full;
+}
+
+// ── Secondary Source #2: Cboe Delayed/Live Options CDN ───────────────────────
 async function fetchCboeFull(ticker, ttlMs = CHAIN_TTL_MS, { bypassCache = false } = {}) {
   if (!bypassCache) {
     const cached = cacheGet(_cboeFullCache, ticker);
@@ -456,7 +639,7 @@ function sliceCboeBundle(
   }
 
   return {
-    source: "cboe",
+    source: full.source || "cboe",
     ticker: full.ticker,
     name: full.name,
     spot: full.spot,
@@ -623,17 +806,25 @@ async function fetchYahooBundle(
   return payload;
 }
 
-// ── Unified Fetch: Cboe first, automatic Yahoo fallback on error OR frozen/stale Cboe ──
+// ── Unified Fetch: Nasdaq OPRA live first, Cboe CDN #2 (if fresh), Yahoo v7 #3 ──
 async function fetchTickerBundle(ticker, opts = {}) {
+  const ttl = opts.compact ? SCAN_TTL_MS : CHAIN_TTL_MS;
+  const bypassCache = Boolean(opts.bypassCache);
+
+  // 1. Live Nasdaq OPRA (real-time NBBO bid/ask/last + exact BS IV/Greeks, never frozen)
+  try {
+    const nqFull = await fetchNasdaqFull(ticker, ttl, { bypassCache });
+    if (nqFull) return sliceCboeBundle(nqFull, opts);
+  } catch { /* fall through to Cboe */ }
+
+  // 2. Cboe CDN (skip if frozen/stale)
   let cboeFull = null;
   try {
-    cboeFull = await fetchCboeFull(ticker, opts.compact ? SCAN_TTL_MS : CHAIN_TTL_MS, {
-      bypassCache: Boolean(opts.bypassCache),
-    });
+    cboeFull = await fetchCboeFull(ticker, ttl, { bypassCache });
     if (cboeFull && !cboeFull.stale) return sliceCboeBundle(cboeFull, opts);
   } catch { /* fall through to Yahoo */ }
 
-  // Either Cboe failed OR Cboe CDN returned a frozen/stale file (expired dates still present) -> try live Yahoo first
+  // 3. Yahoo Finance v7
   try {
     const yBundle = await fetchYahooBundle(ticker, opts);
     if (yBundle) return yBundle;

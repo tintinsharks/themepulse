@@ -1344,9 +1344,19 @@ export function CoveredStranglePanel({
 
   // Subscribe to real-time 30s live stock quote so spot never lags 15m/days behind delayed option feeds
   const { quotes: liveQuotes } = useLiveQuotes(ticker ? [ticker] : []);
-  const liveQuote = liveQuotes?.[ticker] || null;
-  const livePx = typeof liveQuote?.px === "number" && liveQuote.px > 0 ? liveQuote.px : null;
-  const liveChgPct = typeof liveQuote?.chg === "number" && Number.isFinite(liveQuote.chg) ? liveQuote.chg : null;
+  const liveQuote = liveQuotes?.get?.(ticker) || null;
+  const livePx =
+    typeof liveQuote?.price === "number" && liveQuote.price > 0
+      ? liveQuote.price
+      : typeof liveQuote?.px === "number" && liveQuote.px > 0
+        ? liveQuote.px
+        : null;
+  const liveChgPct =
+    typeof liveQuote?.change === "number" && Number.isFinite(liveQuote.change)
+      ? liveQuote.change
+      : typeof liveQuote?.chg === "number" && Number.isFinite(liveQuote.chg)
+        ? liveQuote.chg
+        : null;
 
   const erDays = stock?.earnings_days ?? null;
 

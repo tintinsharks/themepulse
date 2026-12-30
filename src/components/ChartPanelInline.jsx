@@ -833,6 +833,7 @@ export function ChartPanelInline({
     if (!shortPutBundle || shortPutBundle.ticker !== ticker) return null;
     const chain = shortPutBundle.shortPutChain || shortPutBundle.selected || null;
     const spot =
+      (typeof liveQuote?.price === "number" && liveQuote.price > 0 ? liveQuote.price : null) ??
       (typeof liveQuote?.px === "number" && liveQuote.px > 0 ? liveQuote.px : null) ??
       (typeof shortPutBundle.spot === "number" && shortPutBundle.spot > 0 ? shortPutBundle.spot : null) ??
       (typeof stockInfo?.px_live === "number" && stockInfo.px_live > 0 ? stockInfo.px_live : null) ??
@@ -917,6 +918,7 @@ export function ChartPanelInline({
     ticker,
     putWindow,
     putBudgetK,
+    liveQuote?.price,
     liveQuote?.px,
     stockInfo?.px_live,
     stockInfo?.close,
