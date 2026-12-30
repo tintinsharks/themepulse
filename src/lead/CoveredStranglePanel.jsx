@@ -15,6 +15,7 @@ import {
   computeCampaignEjectEstimate,
   computeRiskBasedStrangleSize,
   evaluateCoveredStrangleCampaign,
+  evaluateLayerAndPeerGuardrails,
   extractTechnicalZones,
   listProtectionWings,
   listStrangleExpirations,
@@ -938,6 +939,7 @@ function PayoffCurveSVG({ campaign, ejectPx = null, A }) {
 export function CoveredStranglePanel({
   A = {},
   stockMap = {},
+  tickerLayer = {},
   watchlist = [],
   chartTicker = null,
   stranglePreset = null,
@@ -1453,6 +1455,18 @@ export function CoveredStranglePanel({
     activePosition && activeChain && activeChain.date === activePosition.expDate
   );
 
+  const peerGuard = useMemo(
+    () =>
+      evaluateLayerAndPeerGuardrails({
+        ticker,
+        dte: activeChain?.dte ?? 28,
+        stockMap,
+        tickerLayer,
+        activeTickers: activeStrangles.map((p) => p.ticker),
+      }),
+    [ticker, activeChain?.dte, stockMap, tickerLayer, activeStrangles]
+  );
+
   const liveActivePnl = useMemo(() => {
     if (!activePosition) return null;
     return computeActiveCampaignLivePnl(activePosition, {
@@ -1768,6 +1782,58 @@ export function CoveredStranglePanel({
           )}
         </div>
       </div>
+
+      {/* 1A. Automatic Same-Layer Correlation & Peer-Bellwether Earnings Radar Banner */}
+      {(peerGuard.isCorrelated || peerGuard.sameThemeConflicts.length > 0 || peerGuard.hasPeerErRisk) && (
+        <div
+          style={{
+            background: peerGuard.isCorrelated || peerGuard.hasPeerErRisk
+              ? "rgba(248,113,113,0.09)"
+              : "rgba(251,191,36,0.08)",
+            border: `1px solid ${
+              peerGuard.isCorrelated || peerGuard.hasPeerErRisk
+                ? "rgba(248,113,113,0.48)"
+                : "rgba(251,191,36,0.45)"
+            }`,
+            borderRadius: 10,
+            padding: "8px 12px",
+            display: "flex",
+            flexDirection: "column",
+            gap: 4,
+            fontFamily: MONO,
+            fontSize: 10.5,
+          }}
+        >
+          {peerGuard.isCorrelated && (
+            <div style={{ color: red, fontWeight: 800 }}>
+              ⚠ SAME-LAYER CORRELATION: {ticker} shares{" "}
+              <span style={{ color: text }}>
+                {peerGuard.themeName ? `${peerGuard.themeName} · ` : ""}
+                {peerGuard.layerName}
+              </span>{" "}
+              with active{" "}
+              <strong>{peerGuard.sameLayerConflicts.map((c) => c.ticker).join(", ")}</strong> — avoid stacking correlated strangles (AGENTS.md Rule #1).
+            </div>
+          )}
+          {!peerGuard.isCorrelated && peerGuard.sameThemeConflicts.length > 0 && (
+            <div style={{ color: gold, fontWeight: 700 }}>
+              ⚠ SAME THEME EXPOSURE: {ticker} shares parent theme{" "}
+              <span style={{ color: text }}>{peerGuard.themeName}</span> with active{" "}
+              <strong>{peerGuard.sameThemeConflicts.map((c) => c.ticker).join(", ")}</strong> — watch sector gap correlation.
+            </div>
+          )}
+          {peerGuard.hasPeerErRisk && (
+            <div style={{ color: red, fontWeight: 800 }}>
+              ⚠ PEER BELLWETHER EARNINGS BEFORE {fmtExpShort(activeChain?.date)} EXP:{" "}
+              {peerGuard.peerErBeforeExpiry
+                .slice(0, 3)
+                .map((p) => `${p.ticker}${p.mcapB ? ` ($${p.mcapB}B)` : ""} in ${p.erDays}d`)
+                .join(" · ")}{" "}
+              — pick an earlier expiry or pass.
+            </div>
+          )}
+        </div>
+      )}
 
       {/* 1B. Live Active Campaign Card (when viewing a broker-tracked campaign like CRWD) */}
       {activePosition && liveActivePnl && (
@@ -2837,7 +2903,31 @@ export function CoveredStranglePanel({
 
                 {/* Guardrail Chips */}
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
-                  {campaign.checks.map((chk) => {
+                  {[
+                    ...campaign.checks,
+                    {
+                      id: "corr",
+                      label: peerGuard.isCorrelated
+                        ? `Correlated w/ ${peerGuard.sameLayerConflicts.map((c) => c.ticker).join(", ")} (${peerGuard.layerName})`
+                        : peerGuard.sameThemeConflicts.length > 0
+                          ? `Same Theme as ${peerGuard.sameThemeConflicts.map((c) => c.ticker).join(", ")} (${peerGuard.themeName})`
+                          : "Uncorrelated Layer ✓",
+                      status: peerGuard.isCorrelated
+                        ? "fail"
+                        : peerGuard.sameThemeConflicts.length > 0
+                          ? "warn"
+                          : "pass",
+                    },
+                    {
+                      id: "peerEr",
+                      label: peerGuard.hasPeerErRisk
+                        ? `Peer ER: ${peerGuard.peerErBeforeExpiry[0].ticker} in ${peerGuard.peerErBeforeExpiry[0].erDays}d`
+                        : peerGuard.nextPeerEr
+                          ? `Peers ER-Safe (next: ${peerGuard.nextPeerEr.ticker} ${peerGuard.nextPeerEr.erDays}d)`
+                          : "Peers ER-Safe",
+                      status: peerGuard.hasPeerErRisk ? "fail" : "pass",
+                    },
+                  ].map((chk) => {
                     const col = chk.status === "pass" ? green : chk.status === "fail" ? red : gold;
                     const icon = chk.status === "pass" ? "✓" : chk.status === "fail" ? "✕" : "⚠";
                     return (

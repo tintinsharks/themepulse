@@ -1173,3 +1173,245 @@ export function computeMaxLossEjectPlan({
     tightWarning: Math.abs(distPct) < 2.8,
   };
 }
+
+/**
+ * Evaluate AGENTS.md Guardrail #1 (Same-Layer Correlation & Peer-Bellwether Earnings Radar):
+ *   - Flags if `ticker` sits in the same sub-layer (hard conflict) or same parent theme (soft conflict)
+ *     as any already-active Put-Protected Strangle ticker (e.g., OKTA/S while holding CRWD).
+ *   - Scans top institutional ($10B+ or largest 5) peers in the same ThemePulse layer and flags
+ *     any peer reporting earnings before expiration (`peer.earnings_days <= dte`).
+ */
+export function evaluateLayerAndPeerGuardrails({
+  ticker = "",
+  dte = 28,
+  stockMap = {},
+  tickerLayer = {},
+  activeTickers = [],
+} = {}) {
+  const tk = String(ticker || "").trim().toUpperCase();
+  const effDte = Math.max(1, Math.round(toNum(dte) ?? 28));
+  const layer = tickerLayer?.[tk] || null;
+  const layerKey = layer?.key || (layer?.name ? `${layer.theme || ""}::${layer.name}` : null);
+  const layerName = layer?.name || null;
+  const themeName = layer?.theme || stockMap?.[tk]?.sector || null;
+
+  const sameLayerConflicts = [];
+  const sameThemeConflicts = [];
+  for (const rawAct of activeTickers || []) {
+    const act = String(rawAct || "").trim().toUpperCase();
+    if (!act || act === tk) continue;
+    const actLayer = tickerLayer?.[act] || null;
+    const actKey = actLayer?.key || (actLayer?.name ? `${actLayer.theme || ""}::${actLayer.name}` : null);
+    if (layerKey && actKey && layerKey === actKey) {
+      sameLayerConflicts.push({ ticker: act, layerName: actLayer?.name || layerName });
+    } else if (
+      layer?.theme &&
+      actLayer?.theme &&
+      layer.theme === actLayer.theme
+    ) {
+      sameThemeConflicts.push({ ticker: act, theme: actLayer.theme, layerName: actLayer?.name || "" });
+    }
+  }
+
+  // Gather peers in the exact same ThemePulse sub-layer
+  const peerSet = new Set();
+  if (Array.isArray(layer?.holds)) {
+    for (const h of layer.holds) {
+      if (h?.t && h.t !== tk) peerSet.add(h.t);
+    }
+  }
+  if (layerKey && tickerLayer) {
+    for (const [sym, lObj] of Object.entries(tickerLayer)) {
+      if (sym === tk || !lObj) continue;
+      const k = lObj.key || (lObj.name ? `${lObj.theme || ""}::${lObj.name}` : null);
+      if (k === layerKey) peerSet.add(sym);
+    }
+  }
+
+  const allPeers = [...peerSet]
+    .map((sym) => {
+      const s = stockMap?.[sym];
+      if (!s) return null;
+      const mcap = toNum(s.market_cap_raw) ?? 0;
+      const erD = toNum(s.earnings_days);
+      return {
+        ticker: sym,
+        mcap,
+        mcapB: mcap > 0 ? round1(mcap / 1e9) : null,
+        erDays: erD != null ? Math.round(erD) : null,
+        erDisplay: s.earnings_display || null,
+      };
+    })
+    .filter((p) => p && p.erDays != null && p.erDays >= 0);
+
+  // Focus on institutional bellwethers ($10B+ or top 4 largest peers in the layer)
+  const bigPeers = allPeers.filter((p) => p.mcap >= 10e9);
+  const bellwethers = (bigPeers.length ? bigPeers : allPeers)
+    .sort((a, b) => b.mcap - a.mcap)
+    .slice(0, 6);
+
+  const peerErBeforeExpiry = bellwethers
+    .filter((p) => p.erDays <= effDte)
+    .sort((a, b) => a.erDays - b.erDays || b.mcap - a.mcap);
+
+  const nextPeerEr = bellwethers
+    .filter((p) => p.erDays > effDte)
+    .sort((a, b) => a.erDays - b.erDays)[0] || null;
+
+  return {
+    layerName,
+    themeName,
+    sameLayerConflicts,
+    sameThemeConflicts,
+    isCorrelated: sameLayerConflicts.length > 0,
+    peerErBeforeExpiry,
+    nextPeerEr,
+    hasPeerErRisk: peerErBeforeExpiry.length > 0,
+  };
+}
+
+/**
+ * Build ranked "Best Put-Protected Covered Strangles" screener board from batched
+ * `/api/options?mode=scan&shortPut=1&strangle=1` results.
+ */
+export function buildStrangleScreenerBoard(
+  bundles,
+  {
+    stockMap = {},
+    tickerLayer = {},
+    rowByTicker = null,
+    activeTickers = [],
+    minDte = 25,
+    maxDte = 30,
+    budgetUsd = 40000,
+  } = {}
+) {
+  const rows = [];
+  for (const b of bundles || []) {
+    if (!b?.ticker) continue;
+    const tk = b.ticker;
+    const chain = b.shortPutChain || b.selected || null;
+    const s = stockMap?.[tk] || null;
+    const topRow = rowByTicker?.get?.(tk) || null;
+    const spot = toPos(b.spot) ?? toPos(s?.px_live) ?? toPos(s?.close);
+    if (!chain || !spot) continue;
+
+    const ema20 = toPos(s?.ema20_lvl) ?? (toNum(s?.sma20_pct) != null ? spot / (1 + s.sma20_pct / 100) : null);
+    const sma50 = toPos(s?.sma50_lvl) ?? (toNum(s?.sma50_pct) != null ? spot / (1 + s.sma50_pct / 100) : null);
+    const techZones = { spot, ema20, sma50, high52w: toPos(s?.high_52w) };
+
+    const ladders = buildStrangleStrikeLadders(chain, {
+      spot,
+      fallbackIv: b.iv30 ?? null,
+      techZones,
+    });
+    const putContract = ladders.defaultPut || null;
+    const callContract = ladders.defaultCall || null;
+    if (!putContract || !callContract) continue;
+
+    const putWing = listProtectionWings(chain, {
+      side: "put",
+      shortStrike: putContract.strike,
+      spot,
+      fallbackIv: b.iv30 ?? null,
+    }).defaultWing;
+
+    const shares = Math.max(100, Math.round((budgetUsd / spot) / 10) * 10);
+    const lotsByRunner = Math.max(1, Math.floor((shares * 0.7) / 100));
+    const spreadW = putWing && putContract.strike > putWing.strike ? putContract.strike - putWing.strike : null;
+    const maxByPutRisk = spreadW ? Math.max(1, Math.floor(2500 / (spreadW * 100))) : lotsByRunner;
+    const lots = Math.min(lotsByRunner, maxByPutRisk);
+
+    const erDaysRaw = toNum(s?.earnings_days);
+    const evalRes = evaluateCoveredStrangleCampaign({
+      ticker: tk,
+      spot,
+      shares,
+      putContract,
+      callContract,
+      putWingContract: putWing,
+      putQty: lots,
+      callQty: lots,
+      dte: chain.dte,
+      erDays: erDaysRaw,
+      techZones,
+    });
+    if (!evalRes) continue;
+
+    const guard = evaluateLayerAndPeerGuardrails({
+      ticker: tk,
+      dte: chain.dte,
+      stockMap,
+      tickerLayer,
+      activeTickers,
+    });
+
+    const erDays = erDaysRaw != null ? Math.round(erDaysRaw) : null;
+    const erBeforeExpiry = erDays != null && erDays >= 0 && erDays <= chain.dte;
+    const erBufferDays = erDays != null ? Math.round(erDays - chain.dte) : null;
+    const putBelow50d = putContract.below50d === true;
+    const liquid = Boolean(putContract.liquid && callContract.liquid);
+    const ejectRoomOk = Boolean(evalRes.eject2k && !evalRes.eject2k.tightWarning);
+    const isActive = activeTickers.includes(tk);
+
+    // Composite score: prioritize ER-safe, peer-ER-safe, uncorrelated, within cap, clean -$2K eject room, then annualized yield
+    let rankScore = evalRes.annYieldMaxCapPct;
+    if (erBeforeExpiry) rankScore -= 60;
+    if (guard.hasPeerErRisk) rankScore -= 25;
+    if (guard.isCorrelated) rankScore -= 18;
+    if (!evalRes.withinCap) rankScore -= 40;
+    if (!ejectRoomOk) rankScore -= 12;
+    if (putBelow50d) rankScore += 6;
+    if (!liquid) rankScore -= 10;
+
+    rows.push({
+      ticker: tk,
+      company: s?.company || s?.name || b.name || "",
+      theme: guard.layerName ? `${guard.themeName ? `${guard.themeName} · ` : ""}${guard.layerName}` : (topRow?.theme || s?.sector || "—"),
+      spot,
+      expDate: chain.date || "",
+      dte: chain.dte,
+      inTargetDte: chain.dte >= minDte && chain.dte <= maxDte,
+      shares: evalRes.shares,
+      uncappedShares: evalRes.uncappedShares,
+      lots,
+      putContract,
+      putWing,
+      callContract,
+      hasPutWing: evalRes.hasPutWing,
+      putCredit: evalRes.putCredit,
+      callCredit: evalRes.callCredit,
+      totalCredit: evalRes.totalCredit,
+      rocOnMaxCapPct: evalRes.rocOnMaxCapPct,
+      annYieldMaxCapPct: evalRes.annYieldMaxCapPct,
+      stockCost: evalRes.stockCost,
+      putCollateral: evalRes.putCollateral,
+      collateralFreed: evalRes.collateralFreed,
+      totalMaxCapital: evalRes.totalMaxCapital,
+      withinCap: evalRes.withinCap,
+      probProfitZonePct: evalRes.probProfitZonePct,
+      netBasis: evalRes.netBasis,
+      eject2k: evalRes.eject2k,
+      ejectRoomOk,
+      putBelow50d,
+      liquid,
+      erDays,
+      erBeforeExpiry,
+      erBufferDays,
+      guard,
+      isActive,
+      rankScore: round1(rankScore),
+    });
+  }
+
+  rows.sort((a, b) => b.rankScore - a.rankScore || b.annYieldMaxCapPct - a.annYieldMaxCapPct);
+
+  const counts = {
+    total: rows.length,
+    erSafe: rows.filter((r) => !r.erBeforeExpiry && !r.guard.hasPeerErRisk).length,
+    uncorrelated: rows.filter((r) => !r.guard.isCorrelated).length,
+    below50d: rows.filter((r) => r.putBelow50d).length,
+  };
+
+  return { rows, counts };
+}

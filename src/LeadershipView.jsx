@@ -941,6 +941,7 @@ export default function LeadershipView({
               <CoveredStranglePanel
                 A={A}
                 stockMap={stockMapX}
+                tickerLayer={tickerLayer}
                 watchlist={watchlist}
                 chartTicker={chartTicker}
                 stranglePreset={stranglePreset}

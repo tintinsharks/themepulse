@@ -4046,6 +4046,7 @@ function ScannerPanel({
           onTicker={onTicker}
           onLayer={onLayer}
           stockMap={stockMap}
+          tickerLayer={tickerLayer}
           wlSet={wlSet}
           onToggleWatch={toggleWatchlist}
         />
@@ -4067,6 +4068,7 @@ function ScannerPanel({
           onTicker={onTicker}
           onLayer={onLayer}
           stockMap={stockMap}
+          tickerLayer={tickerLayer}
           wlSet={wlSet}
           onToggleWatch={toggleWatchlist}
         />
@@ -4105,6 +4107,7 @@ function ScannerPanel({
           onTicker={onTicker}
           onLayer={onLayer}
           stockMap={stockMap}
+          tickerLayer={tickerLayer}
           wlSet={wlSet}
           onToggleWatch={toggleWatchlist}
         />
@@ -4146,6 +4149,7 @@ function ScannerPanel({
           onRowClick={onTmlRowClick}
           onLayer={onLayer}
           stockMap={stockMap}
+          tickerLayer={tickerLayer}
           wlSet={wlSet}
           onToggleWatch={toggleWatchlist}
         />

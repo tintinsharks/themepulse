@@ -14,7 +14,24 @@ import {
 } from "./core.jsx";
 import { EmaStackPill, FactorScoreBar } from "./LeaderDossierCard.jsx";
 import { applyPinnedRowOrder, computeFactorScorePercentile } from "./liquidLeaderMath.js";
-import { buildShortPutBoard } from "./shortPutMath.js";
+import {
+  SEEDED_ACTIVE_STRANGLES,
+  buildStrangleScreenerBoard,
+} from "./coveredStrangleMath.js";
+
+const ACTIVE_STRANGLES_KEY = "tp-active-strangles-v2";
+function readActiveStrangleTickers() {
+  try {
+    const raw = localStorage.getItem(ACTIVE_STRANGLES_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length) {
+        return parsed.map((p) => p?.ticker).filter(Boolean);
+      }
+    }
+  } catch { /* ignore */ }
+  return SEEDED_ACTIVE_STRANGLES.map((p) => p.ticker);
+}
 
 const SHORT_PUT_WINDOWS = {
   "25-30": { min: 25, max: 30, label: "25–30 DTE" },
@@ -118,6 +135,7 @@ export function TopSetupsView({
   onRowClick,
   onLayer,
   stockMap = null,
+  tickerLayer = null,
   wlSet = null,
   onToggleWatch,
 }) {
@@ -131,11 +149,12 @@ export function TopSetupsView({
   const [showAll, setShowAll] = useState(false);
   const [pinnedOrder, setPinnedOrder] = useState(null);
 
-  // ── 0.20Δ Short Put Screener state ──
+  // ── Put-Protected Covered Strangle Screener state ──
   const [putPool, setPutPool] = useState("watchlist"); // "watchlist" | "dna15"
   const [putWindow, setPutWindow] = useState("25-30"); // "25-30" | "30-45"
-  const [putBudgetK, setPutBudgetK] = useState(40); // collateral budget in $K (default $40K)
+  const [putBudgetK, setPutBudgetK] = useState(40); // stock core budget in $K (default $40K)
   const [putErSafeOnly, setPutErSafeOnly] = useState(false);
+  const [putUncorrOnly, setPutUncorrOnly] = useState(false);
   const [putBelow50Only, setPutBelow50Only] = useState(false);
   const [putNonce, setPutNonce] = useState(0);
   const [putBundles, setPutBundles] = useState([]);
@@ -169,7 +188,7 @@ export function TopSetupsView({
       return;
     }
     const win = SHORT_PUT_WINDOWS[putWindow] || SHORT_PUT_WINDOWS["25-30"];
-    const cacheKey = `${putTickersKey}|${win.min}-${win.max}`;
+    const cacheKey = `strangle:${putTickersKey}|${win.min}-${win.max}`;
     const cached = putNonce === 0 ? putCacheRef.current.get(cacheKey) : null;
     if (cached && Date.now() - cached.ts < SHORT_PUT_CACHE_TTL_MS) {
       setPutBundles(cached.items);
@@ -181,7 +200,7 @@ export function TopSetupsView({
     setPutLoading(true);
     setPutError(null);
     authFetch(
-      `/api/options?mode=scan&tickers=${encodeURIComponent(putTickersKey)}&swing=0&shortPut=1&putDteMin=${win.min}&putDteMax=${win.max}`,
+      `/api/options?mode=scan&tickers=${encodeURIComponent(putTickersKey)}&swing=0&shortPut=1&strangle=1&putDteMin=${win.min}&putDteMax=${win.max}`,
       { signal: ac.signal }
     )
       .then((r) => {
@@ -197,31 +216,38 @@ export function TopSetupsView({
       })
       .catch((e) => {
         if (ac.signal.aborted) return;
-        setPutError(e?.message || "Failed to load 0.20Δ put chains");
+        setPutError(e?.message || "Failed to load Put-Protected Strangle chains");
         setPutLoading(false);
       });
     return () => ac.abort();
   }, [scope, putTickersKey, putWindow, putNonce, putTargetTickers.length]);
 
-  const shortPutBoard = useMemo(() => {
+  const activeStrangleTickers = useMemo(
+    () => (scope === "short_puts" ? readActiveStrangleTickers() : []),
+    [scope]
+  );
+
+  const strangleBoard = useMemo(() => {
     const win = SHORT_PUT_WINDOWS[putWindow] || SHORT_PUT_WINDOWS["25-30"];
-    return buildShortPutBoard(putBundles, {
+    return buildStrangleScreenerBoard(putBundles, {
       stockMap: stockMap || {},
+      tickerLayer: tickerLayer || {},
       rowByTicker,
-      targetDelta: 0.20,
+      activeTickers: activeStrangleTickers,
       minDte: win.min,
       maxDte: win.max,
       budgetUsd: putBudgetK * 1000,
     });
-  }, [putBundles, stockMap, rowByTicker, putWindow, putBudgetK]);
+  }, [putBundles, stockMap, tickerLayer, rowByTicker, activeStrangleTickers, putWindow, putBudgetK]);
 
-  const filteredShortPutRows = useMemo(() => {
-    return shortPutBoard.rows.filter((r) => {
-      if (putErSafeOnly && r.erBeforeExpiry) return false;
-      if (putBelow50Only && r.below50d !== true) return false;
+  const filteredStrangleRows = useMemo(() => {
+    return strangleBoard.rows.filter((r) => {
+      if (putErSafeOnly && (r.erBeforeExpiry || r.guard.hasPeerErRisk)) return false;
+      if (putUncorrOnly && r.guard.isCorrelated) return false;
+      if (putBelow50Only && !r.putBelow50d) return false;
       return true;
     });
-  }, [shortPutBoard.rows, putErSafeOnly, putBelow50Only]);
+  }, [strangleBoard.rows, putErSafeOnly, putUncorrOnly, putBelow50Only]);
   const counts = data?.counts || {
     total: allRows.length,
     dna: dnaRows.length,
@@ -308,9 +334,9 @@ export function TopSetupsView({
   const visibleTickers = useMemo(
     () =>
       scope === "short_puts"
-        ? filteredShortPutRows.map((r) => r.ticker)
+        ? filteredStrangleRows.map((r) => r.ticker)
         : visibleRows.map((r) => r.t),
-    [scope, filteredShortPutRows, visibleRows],
+    [scope, filteredStrangleRows, visibleRows],
   );
 
   const border = A.border || "rgba(148,163,184,0.2)";
@@ -445,11 +471,11 @@ export function TopSetupsView({
               role="tab"
               aria-selected={scope === "short_puts"}
               onClick={() => setScope("short_puts")}
-              title="Live 0.20Δ cash-secured short put screener (25–30 DTE or 30–45 DTE) across Watchlist or Top $10B+ DNA Leaders"
+              title="Live Put-Protected Covered Strangle screener (25–30 or 30–45 DTE) ranked by annualized yield, ER & peer-ER safety, -$2K eject room & correlation"
               style={{
-                background: scope === "short_puts" ? "rgba(167,139,250,0.20)" : "transparent",
-                border: `1px solid ${scope === "short_puts" ? "rgba(167,139,250,0.65)" : "transparent"}`,
-                color: scope === "short_puts" ? "#c4b5fd" : textDim,
+                background: scope === "short_puts" ? "rgba(56,189,248,0.20)" : "transparent",
+                border: `1px solid ${scope === "short_puts" ? "rgba(56,189,248,0.65)" : "transparent"}`,
+                color: scope === "short_puts" ? "#38bdf8" : textDim,
                 borderRadius: 5,
                 padding: "3px 9px",
                 fontSize: 11,
@@ -459,7 +485,7 @@ export function TopSetupsView({
                 whiteSpace: "nowrap",
               }}
             >
-              💰 0.20Δ Puts
+              🛡️ Best Strangles
             </button>
           </div>
 
@@ -568,10 +594,10 @@ export function TopSetupsView({
               </div>
 
               <select
-                aria-label="Short put collateral budget"
+                aria-label="Equity core budget"
                 value={putBudgetK}
                 onChange={(e) => setPutBudgetK(Number(e.target.value))}
-                title="Cash collateral budget for sizing how many puts to sell and max $ gain"
+                title="Target equity core size ($40K sweet spot; ≤$100K total max cap)"
                 style={{
                   background: bgCard,
                   color: green,
@@ -584,9 +610,9 @@ export function TopSetupsView({
                   cursor: "pointer",
                 }}
               >
-                {[20, 40, 60, 80, 100].map((k) => (
+                {[25, 40, 60, 80].map((k) => (
                   <option key={k} value={k}>
-                    Risk ${k}K
+                    Core ${k}K
                   </option>
                 ))}
               </select>
@@ -594,16 +620,24 @@ export function TopSetupsView({
               <TogglePill
                 active={putErSafeOnly}
                 onClick={() => setPutErSafeOnly((v) => !v)}
-                label={putErSafeOnly ? `✓ ER Safe (${shortPutBoard.counts.erSafe})` : `ER Safe (${shortPutBoard.counts.erSafe})`}
-                title="Hide contracts whose expiration crosses an upcoming earnings report"
+                label={putErSafeOnly ? `✓ ER+Peer Safe (${strangleBoard.counts.erSafe})` : `ER+Peer Safe (${strangleBoard.counts.erSafe})`}
+                title="Hide campaigns where own OR peer bellwether earnings fall before expiration"
                 accent={green}
+                A={A}
+              />
+              <TogglePill
+                active={putUncorrOnly}
+                onClick={() => setPutUncorrOnly((v) => !v)}
+                label={putUncorrOnly ? `✓ Uncorrelated (${strangleBoard.counts.uncorrelated})` : `Uncorrelated (${strangleBoard.counts.uncorrelated})`}
+                title={`Hide tickers in the same sub-layer as your active strangles (${activeStrangleTickers.join(", ") || "none"})`}
+                accent="#2dd4bf"
                 A={A}
               />
               <TogglePill
                 active={putBelow50Only}
                 onClick={() => setPutBelow50Only((v) => !v)}
-                label={putBelow50Only ? `✓ Below 50d (${shortPutBoard.counts.below50d})` : `Below 50d (${shortPutBoard.counts.below50d})`}
-                title="Only show 0.20Δ strikes seated at or below the 50-day moving average"
+                label={putBelow50Only ? `✓ Below 50d (${strangleBoard.counts.below50d})` : `Below 50d (${strangleBoard.counts.below50d})`}
+                title="Only show short puts seated at or below the 50-day moving average"
                 accent={cyan}
                 A={A}
               />
@@ -801,7 +835,7 @@ export function TopSetupsView({
             >
               {putLoading
                 ? `Fetching ${putTargetTickers.length} chains…`
-                : `${filteredShortPutRows.length}/${shortPutBoard.counts.total} puts`}
+                : `${filteredStrangleRows.length}/${strangleBoard.counts.total} strangles`}
             </span>
           ) : loading ? (
             <span
@@ -825,9 +859,9 @@ export function TopSetupsView({
         </div>
       </div>
 
-      {/* Scope Body: 0.20Δ Short Put Screener OR Clean 10-Column Equity Table */}
+      {/* Scope Body: Best Put-Protected Strangles Screener OR Clean 10-Column Equity Table */}
       {scope === "short_puts" ? (
-        putLoading && filteredShortPutRows.length === 0 ? (
+        putLoading && filteredStrangleRows.length === 0 ? (
           <div
             style={{
               padding: "28px 16px",
@@ -839,7 +873,7 @@ export function TopSetupsView({
               border: `1px dashed ${border}`,
             }}
           >
-            Scanning live Cboe/Yahoo {SHORT_PUT_WINDOWS[putWindow]?.label} chains for {putTargetTickers.length} names…
+            Scanning live Cboe/Yahoo {SHORT_PUT_WINDOWS[putWindow]?.label} Put-Protected Strangles for {putTargetTickers.length} names…
           </div>
         ) : putError ? (
           <div
@@ -854,7 +888,7 @@ export function TopSetupsView({
           >
             {putError}
           </div>
-        ) : filteredShortPutRows.length === 0 ? (
+        ) : filteredStrangleRows.length === 0 ? (
           <div
             style={{
               padding: "28px 16px",
@@ -865,8 +899,8 @@ export function TopSetupsView({
               border: `1px dashed ${border}`,
             }}
           >
-            {shortPutBoard.counts.total > 0
-              ? "No 0.20Δ puts match the active ER Safe / Below 50d filters."
+            {strangleBoard.counts.total > 0
+              ? "No Put-Protected Strangles match the active ER / Uncorrelated / Below 50d filters."
               : "No liquid option chains returned for the selected pool."}
           </div>
         ) : (
@@ -874,70 +908,54 @@ export function TopSetupsView({
             <table style={{ width: "100%", borderCollapse: "collapse" }}>
               <thead>
                 <tr>
-                  <th style={headStyle("right", { width: 32 })}>#</th>
-                  <th style={headStyle("left", { minWidth: 132 })}>Ticker</th>
-                  <th style={headStyle("left", { minWidth: 94 })} title="Expiration date & DTE (* = nearest available outside exact band)">
-                    Exp · DTE
+                  <th style={headStyle("right", { width: 30 })}>#</th>
+                  <th style={headStyle("left", { minWidth: 148 })}>Ticker · Layer</th>
+                  <th style={headStyle("left", { minWidth: 88 })}>Exp · DTE</th>
+                  <th style={headStyle("right", { minWidth: 108 })} title="Core shares sized to budget + uncapped runner shares">
+                    Shares (${putBudgetK}K)
                   </th>
-                  <th style={headStyle("right", { minWidth: 102 })} title="0.20Δ OTM Put Strike & exchange/BS Delta (hover row for adjacent strikes)">
-                    Strike (Δ)
+                  <th style={headStyle("left", { minWidth: 146 })} title="Put Credit Spread (+long wing / -short put) · net credit · spread risk">
+                    Put Spread
                   </th>
-                  <th style={headStyle("right", { minWidth: 112 })} title="Bid / Mid price per share · Credit per contract">
-                    Bid / Mid
+                  <th style={headStyle("left", { minWidth: 118 })} title="Covered Call strike (% OTM) · credit collected">
+                    Covered Call
                   </th>
-                  <th style={headStyle("right", { minWidth: 108 })} title="Return on Cash Collateral (Mid / Strike) · Annualized Yield">
-                    ROC% · Ann%
+                  <th style={headStyle("right", { minWidth: 116 })} title="Total Net Credit · Annualized Yield on Max Cap · Max Capital">
+                    Net · Ann%
                   </th>
-                  <th style={headStyle("right", { minWidth: 114 })} title="Breakeven (Strike − Mid) · Downside Cushion % from Spot">
-                    BE · Cushion
+                  <th style={headStyle("left", { minWidth: 158 })} title="Exact -$2,000 hard Full Eject price · Own & Peer-Bellwether ER safety">
+                    🚨 -$2K Eject · ER
                   </th>
-                  <th style={headStyle("left", { minWidth: 136 })} title="Technical support alignment vs 50d/20d MA · Earnings runway vs expiration">
-                    Support · ER
-                  </th>
-                  <th style={headStyle("right", { minWidth: 138 })} title={`Contracts to sell and total max $ gain on a $${putBudgetK}K collateral budget (plus bid-ask spread % & OI)`}>
-                    Sell (${putBudgetK}K) · Gain
-                  </th>
+                  <th style={headStyle("right", { width: 86 })}>Studio</th>
                 </tr>
               </thead>
               <tbody>
-                {filteredShortPutRows.map((r, idx) => {
+                {filteredStrangleRows.map((r, idx) => {
                   const isSelected = chartTicker === r.ticker;
                   const isWatched = Boolean(wlSet?.has?.(r.ticker));
-                  const yieldCol = r.annYieldPct >= 15 ? green : r.annYieldPct >= 10 ? cyan : textDim;
-                  const supCol = r.below50d === true ? green : r.below20d === true ? cyan : textMuted;
+                  const yieldCol = r.annYieldMaxCapPct >= 15 ? green : r.annYieldMaxCapPct >= 10 ? cyan : textDim;
                   const erCol = r.erBeforeExpiry ? red : r.erDays != null ? green : textMuted;
-                  const sprCol = r.spreadPct == null ? textMuted : r.spreadPct <= 6 ? green : r.spreadPct <= 12 ? "#fbbf24" : red;
-                  const neighborTip = [
-                    `Spot $${r.spot.toFixed(2)} · IV ${r.ivPct != null ? `${r.ivPct.toFixed(0)}%` : "—"} · Collateral $${Math.round(r.collateral).toLocaleString()} (max ${r.maxContracts}× ≤ $100K)`,
-                    r.neighbors?.lower
-                      ? `Lower strike: $${r.neighbors.lower.strike}P (${r.neighbors.lower.delta.toFixed(2)}Δ · Mid $${r.neighbors.lower.mid.toFixed(2)} · ${r.neighbors.lower.annYieldPct.toFixed(1)}% ann)`
-                      : null,
-                    r.neighbors?.higher
-                      ? `Higher strike: $${r.neighbors.higher.strike}P (${r.neighbors.higher.delta.toFixed(2)}Δ · Mid $${r.neighbors.higher.mid.toFixed(2)} · ${r.neighbors.higher.annYieldPct.toFixed(1)}% ann)`
-                      : null,
-                  ]
-                    .filter(Boolean)
-                    .join("\n");
+                  const peerWarn = r.guard.hasPeerErRisk ? r.guard.peerErBeforeExpiry[0] : null;
+                  const corrTicker = r.guard.isCorrelated ? r.guard.sameLayerConflicts[0]?.ticker : null;
 
                   return (
                     <tr
                       key={r.ticker}
                       data-nav={r.ticker}
-                      title={neighborTip}
                       className={isSelected ? "tp-click-row tp-row-active" : "tp-click-row"}
                       onClick={() => onRowClick?.(r.ticker)}
                       style={{
                         cursor: onRowClick ? "pointer" : "default",
                         background: isSelected ? bgHover : "transparent",
-                        boxShadow: isSelected ? `inset 2px 0 0 ${green}` : "none",
-                        opacity: r.erBeforeExpiry ? 0.72 : 1,
+                        boxShadow: isSelected ? `inset 2px 0 0 ${cyan}` : "none",
+                        opacity: r.erBeforeExpiry || peerWarn ? 0.72 : 1,
                       }}
                     >
                       <td style={cellStyle("right", { fontFamily: MONO, fontSize: 11, fontWeight: 700, color: textMuted })}>
                         {idx + 1}
                       </td>
                       <td style={cellStyle("left")}>
-                        <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 4, flexWrap: "wrap" }}>
                           <FlagButton t={r.ticker} A={A} />
                           <span style={{ fontFamily: MONO, fontSize: 12.5, fontWeight: 800, color: text }}>
                             {r.ticker}
@@ -946,12 +964,25 @@ export function TopSetupsView({
                           <span style={{ fontFamily: MONO, fontSize: 10, color: textMuted }}>
                             {fmtPx(r.spot)}
                           </span>
+                          {r.isActive && (
+                            <span style={{ fontFamily: MONO, fontSize: 8.5, fontWeight: 800, color: green, background: `${green}18`, border: `1px solid ${green}50`, borderRadius: 3, padding: "0 4px" }}>
+                              ACTIVE
+                            </span>
+                          )}
+                          {corrTicker && (
+                            <span
+                              title={`Same sub-layer as your active ${corrTicker} strangle (AGENTS.md Rule #1)`}
+                              style={{ fontFamily: MONO, fontSize: 8.5, fontWeight: 800, color: "#fbbf24", background: "rgba(251,191,36,0.14)", border: "1px solid rgba(251,191,36,0.5)", borderRadius: 3, padding: "0 4px" }}
+                            >
+                              ⚠ ={corrTicker}
+                            </span>
+                          )}
                         </div>
                         <div
                           style={{
                             fontSize: 10,
                             color: textMuted,
-                            maxWidth: 148,
+                            maxWidth: 170,
                             overflow: "hidden",
                             textOverflow: "ellipsis",
                             whiteSpace: "nowrap",
@@ -962,63 +993,73 @@ export function TopSetupsView({
                         </div>
                       </td>
                       <td style={cellStyle("left", { fontFamily: MONO, whiteSpace: "nowrap" })}>
-                        <span style={{ color: text, fontWeight: 700 }}>{fmtExpShort(r.expDate)}</span>
-                        <span style={{ color: r.inTargetDte ? textDim : "#fbbf24", marginLeft: 5, fontSize: 10.5 }}>
-                          {r.dte}d{!r.inTargetDte ? "*" : ""}
-                        </span>
-                      </td>
-                      <td style={cellStyle("right", { fontFamily: MONO, whiteSpace: "nowrap" })}>
-                        <span style={{ color: text, fontWeight: 800 }}>${r.strike}P</span>
-                        <span style={{ color: "#c4b5fd", marginLeft: 5, fontSize: 10.5, fontWeight: 700 }}>
-                          {r.delta.toFixed(2)}Δ
-                        </span>
+                        <div style={{ color: text, fontWeight: 700 }}>{fmtExpShort(r.expDate)}</div>
+                        <div style={{ color: r.inTargetDte ? textDim : "#fbbf24", fontSize: 9.5 }}>
+                          {r.dte}d{!r.inTargetDte ? "*" : ""} · {r.probProfitZonePct}% zone
+                        </div>
                       </td>
                       <td style={cellStyle("right", { fontFamily: MONO, whiteSpace: "nowrap", lineHeight: "13px" })}>
-                        <div style={{ color: "#fbbf24", fontWeight: 700 }}>
-                          ${r.bid.toFixed(2)} / ${r.mid.toFixed(2)}
+                        <div style={{ color: text, fontWeight: 800 }}>
+                          {r.shares} sh <span style={{ color: textMuted, fontWeight: 500 }}>({(r.stockCost / 1000).toFixed(1)}K)</span>
+                        </div>
+                        <div style={{ fontSize: 9.5, color: r.uncappedShares > 0 ? green : "#fbbf24", fontWeight: 700 }}>
+                          {r.uncappedShares} uncapped
+                        </div>
+                      </td>
+                      <td style={cellStyle("left", { fontFamily: MONO, whiteSpace: "nowrap", lineHeight: "13px" })}>
+                        <div style={{ color: "#2dd4bf", fontWeight: 800 }}>
+                          {r.lots}× {r.hasPutWing ? `+$${r.putWing.strike}/-$${r.putContract.strike}P` : `-$${r.putContract.strike}P`}
+                          <span style={{ color: green, marginLeft: 5 }}>+${Math.round(r.putCredit)}</span>
                         </div>
                         <div style={{ fontSize: 9.5, color: textMuted }}>
-                          ${Math.round(r.creditPerContract)}/ct
+                          ${(r.putCollateral / 1000).toFixed(1)}K risk{r.putBelow50d ? " · " : ""}
+                          {r.putBelow50d && <span style={{ color: green, fontWeight: 700 }}>Below 50d ✓</span>}
+                        </div>
+                      </td>
+                      <td style={cellStyle("left", { fontFamily: MONO, whiteSpace: "nowrap", lineHeight: "13px" })}>
+                        <div style={{ color: "#fbbf24", fontWeight: 800 }}>
+                          {r.lots}× -${r.callContract.strike}C
+                          <span style={{ marginLeft: 5 }}>+${Math.round(r.callCredit)}</span>
+                        </div>
+                        <div style={{ fontSize: 9.5, color: textMuted }}>
+                          +{r.callContract.otmPct.toFixed(1)}% OTM · +{r.callContract.absDelta.toFixed(2)}Δ
                         </div>
                       </td>
                       <td style={cellStyle("right", { fontFamily: MONO, whiteSpace: "nowrap", lineHeight: "13px" })}>
                         <div style={{ color: yieldCol, fontWeight: 800 }}>
-                          {r.annYieldPct.toFixed(1)}% ann
+                          +${Math.round(r.totalCredit).toLocaleString()} · {r.annYieldMaxCapPct.toFixed(1)}%
                         </div>
-                        <div style={{ fontSize: 9.5, color: textDim }}>
-                          {r.rocPct.toFixed(2)}% ROC
+                        <div style={{ fontSize: 9.5, color: r.withinCap ? textMuted : red }}>
+                          Cap ${(r.totalMaxCapital / 1000).toFixed(1)}K · Basis {fmtPx(r.netBasis)}
                         </div>
                       </td>
-                      <td style={cellStyle("right", { fontFamily: MONO, whiteSpace: "nowrap", lineHeight: "13px" })}>
-                        <div style={{ color: text, fontWeight: 600 }}>{fmtPx(r.breakeven)}</div>
-                        <div style={{ fontSize: 9.5, color: green }}>-{r.cushionPct.toFixed(1)}% cush</div>
-                      </td>
-                      <td style={cellStyle("left", { fontFamily: MONO, whiteSpace: "nowrap" })}>
+                      <td style={cellStyle("left", { fontFamily: MONO, whiteSpace: "nowrap", lineHeight: "14px" })}>
                         <div style={{ display: "flex", alignItems: "center", gap: 4, flexWrap: "wrap" }}>
-                          {r.supportLabel !== "—" && (
+                          {r.eject2k && (
                             <span
+                              title={`Exact -$2,000 hard Full Eject (${r.eject2k.distPct.toFixed(1)}% below entry)`}
                               style={{
                                 fontSize: 9.5,
-                                fontWeight: 700,
-                                color: supCol,
-                                background: `${supCol}18`,
-                                border: `1px solid ${supCol}4c`,
+                                fontWeight: 800,
+                                color: r.eject2k.tightWarning ? "#fbbf24" : red,
+                                background: "rgba(248,113,113,0.12)",
+                                border: "1px solid rgba(248,113,113,0.42)",
                                 borderRadius: 4,
-                                padding: "1px 5px",
+                                padding: "0.5px 5px",
                               }}
                             >
-                              {r.supportLabel}
+                              {fmtPx(r.eject2k.ejectPx)} ({r.eject2k.distPct.toFixed(1)}%)
                             </span>
                           )}
                           <span
                             style={{
-                              fontSize: 9.5,
+                              fontSize: 9,
                               fontWeight: 700,
                               color: erCol,
                               background: `${erCol}18`,
                               border: `1px solid ${erCol}4c`,
                               borderRadius: 4,
-                              padding: "1px 5px",
+                              padding: "0.5px 4px",
                             }}
                           >
                             {r.erBeforeExpiry
@@ -1027,24 +1068,60 @@ export function TopSetupsView({
                                 ? `✓ ER +${r.erBufferDays}d`
                                 : "ER —"}
                           </span>
+                          {peerWarn && (
+                            <span
+                              title={`Peer bellwether ${peerWarn.ticker} reports in ${peerWarn.erDays}d (before ${r.expDate} exp)`}
+                              style={{
+                                fontSize: 9,
+                                fontWeight: 800,
+                                color: red,
+                                background: `${red}18`,
+                                border: `1px solid ${red}4c`,
+                                borderRadius: 4,
+                                padding: "0.5px 4px",
+                              }}
+                            >
+                              ⚠ {peerWarn.ticker} {peerWarn.erDays}d
+                            </span>
+                          )}
                         </div>
                       </td>
-                      <td style={cellStyle("right", { fontFamily: MONO, whiteSpace: "nowrap", lineHeight: "14px" })}>
-                        <div style={{ fontSize: 11, fontWeight: 800, color: r.exceedsBudget ? "#fbbf24" : green }}>
-                          {r.exceedsBudget
-                            ? `1× ($${(r.capitalUsed / 1000).toFixed(1)}K) · +$${Math.round(r.totalCreditUsd).toLocaleString()}`
-                            : `Sell ${r.sellContracts}× · +$${Math.round(r.totalCreditUsd).toLocaleString()}`}
-                        </div>
-                        <div style={{ fontSize: 9.5, color: textMuted }}>
-                          {!r.exceedsBudget ? `$${(r.capitalUsed / 1000).toFixed(1)}K col · ` : `>$${putBudgetK}K cap · `}
-                          <span style={{ color: sprCol, fontWeight: 700 }}>
-                            {r.spreadPct != null ? `${r.spreadPct.toFixed(1)}%` : "—"}
-                          </span>
-                          <span> · OI </span>
-                          <span style={{ color: r.oi >= 50 ? textDim : "#fbbf24" }}>
-                            {r.oi >= 1000 ? `${(r.oi / 1000).toFixed(1)}k` : r.oi}
-                          </span>
-                        </div>
+                      <td style={cellStyle("right", { whiteSpace: "nowrap" })}>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            window.dispatchEvent(
+                              new CustomEvent("tp-open-strangle", {
+                                detail: {
+                                  ticker: r.ticker,
+                                  expDate: r.expDate || null,
+                                  budgetK: putBudgetK,
+                                  shares: r.shares,
+                                  putQty: r.lots,
+                                  callQty: r.lots,
+                                  shortPutStrike: r.putContract?.strike ?? null,
+                                  longPutStrike: r.putWing?.strike ?? null,
+                                  shortCallStrike: r.callContract?.strike ?? null,
+                                  ts: Date.now(),
+                                },
+                              })
+                            );
+                          }}
+                          style={{
+                            background: "rgba(56,189,248,0.16)",
+                            color: "#38bdf8",
+                            border: "1px solid rgba(56,189,248,0.5)",
+                            borderRadius: 5,
+                            padding: "3px 8px",
+                            fontFamily: MONO,
+                            fontSize: 10,
+                            fontWeight: 800,
+                            cursor: "pointer",
+                          }}
+                        >
+                          Load →
+                        </button>
                       </td>
                     </tr>
                   );

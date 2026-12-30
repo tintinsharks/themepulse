@@ -121,17 +121,24 @@ function compactChainForScan(chain, spot) {
   };
 }
 
-// Short-put compact slice: drops calls and retains OTM puts up to 42% below spot
-// so high-IV growth leaders never lose their 0.20Δ strike.
-function compactShortPutChain(chain, spot) {
+// Short-put / Strangle compact slice: retains OTM puts up to 42% below spot (covering
+// both 0.20Δ short put and 0.06Δ long put wing) and optionally OTM calls up to +42%
+// above spot when `includeCalls` is true for batch Put-Protected Strangle scanning.
+function compactShortPutChain(chain, spot, { includeCalls = false } = {}) {
   if (!chain || !spot) return chain;
   const puts = (chain.puts || []).filter((c) => {
     const ratio = c.strike / spot;
     return ratio >= 0.58 && ratio <= 1.05;
   });
+  const calls = includeCalls
+    ? (chain.calls || []).filter((c) => {
+        const ratio = c.strike / spot;
+        return ratio >= 0.98 && ratio <= 1.42;
+      })
+    : [];
   return {
     ...chain,
-    calls: [],
+    calls,
     puts,
   };
 }
@@ -387,6 +394,7 @@ function sliceCboeBundle(
     dateUnix = null,
     wantSwing = true,
     wantShortPut = false,
+    wantStrangle = false,
     wantSurface = false,
     putDteMin = 25,
     putDteMax = 30,
@@ -433,7 +441,7 @@ function sliceCboeBundle(
     selected: compact ? compactChainForScan(targetExp, full.spot) : targetExp,
     swingChain: swingExp ? (compact ? compactChainForScan(swingExp, full.spot) : swingExp) : null,
     shortPutChain: shortPutExp
-      ? (compact ? compactShortPutChain(shortPutExp, full.spot) : shortPutExp)
+      ? (compact ? compactShortPutChain(shortPutExp, full.spot, { includeCalls: wantStrangle }) : shortPutExp)
       : null,
     surface,
     asOf: full.asOf,
@@ -508,13 +516,14 @@ async function fetchYahooBundle(
     dateUnix = null,
     wantSwing = true,
     wantShortPut = false,
+    wantStrangle = false,
     wantSurface = false,
     putDteMin = 25,
     putDteMax = 30,
     compact = false,
   } = {}
 ) {
-  const key = `${ticker}|${dateUnix || "near"}|${wantSwing ? 1 : 0}|${wantShortPut ? `${putDteMin}-${putDteMax}` : 0}|${wantSurface ? 1 : 0}|${compact ? 1 : 0}`;
+  const key = `${ticker}|${dateUnix || "near"}|${wantSwing ? 1 : 0}|${wantShortPut ? `${putDteMin}-${putDteMax}` : 0}|${wantStrangle ? 1 : 0}|${wantSurface ? 1 : 0}|${compact ? 1 : 0}`;
   const cached = cacheGet(_yahooCache, key);
   if (cached) return cached;
 
@@ -577,7 +586,7 @@ async function fetchYahooBundle(
     selected: compact ? compactChainForScan(base.chain, base.spot) : base.chain,
     swingChain: swingChain ? (compact ? compactChainForScan(swingChain, base.spot) : swingChain) : null,
     shortPutChain: shortPutChain
-      ? (compact ? compactShortPutChain(shortPutChain, base.spot) : shortPutChain)
+      ? (compact ? compactShortPutChain(shortPutChain, base.spot, { includeCalls: wantStrangle }) : shortPutChain)
       : null,
     surface,
     asOf: new Date().toISOString(),
@@ -624,12 +633,14 @@ export default async function handler(req, res) {
     tickers: tickersRaw,
     swing,
     shortPut,
+    strangle: strangleRaw,
     surface: surfaceRaw,
     putDteMin: putDteMinRaw,
     putDteMax: putDteMaxRaw,
   } = req.query || {};
 
   const wantShortPut = shortPut === "1" || shortPut === "true";
+  const wantStrangle = strangleRaw === "1" || strangleRaw === "true";
   const wantSurface = surfaceRaw === "1" || surfaceRaw === "true";
   const parsedMin = Number(putDteMinRaw);
   const parsedMax = Number(putDteMaxRaw);
@@ -653,7 +664,8 @@ export default async function handler(req, res) {
       const results = await runPool(unique, 6, (t) =>
         fetchTickerBundle(t, {
           wantSwing: swing !== "0",
-          wantShortPut,
+          wantShortPut: wantShortPut || wantStrangle,
+          wantStrangle,
           putDteMin,
           putDteMax,
           compact: true,

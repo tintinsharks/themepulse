@@ -2,12 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   SEEDED_ACTIVE_STRANGLES,
+  buildStrangleScreenerBoard,
   buildStrangleStrikeLadders,
   computeActiveCampaignLivePnl,
   computeCampaignEjectEstimate,
   computeMaxLossEjectPlan,
   computeRiskBasedStrangleSize,
   evaluateCoveredStrangleCampaign,
+  evaluateLayerAndPeerGuardrails,
   extractTechnicalZones,
   listProtectionWings,
   listStrangleExpirations,
@@ -278,4 +280,99 @@ test("computeMaxLossEjectPlan solves exact Full Eject price capping total net lo
   assert.ok(Math.abs(plan.totalNet - -2000) <= 5, `Expected totalNet ≈ -$2000, got ${plan.totalNet}`);
   assert.ok(plan.callPnl > 0, "Short call should provide positive cushion on drop");
   assert.ok(plan.putPnl < 0, "Put spread should widen early on drop");
+});
+
+test("evaluateLayerAndPeerGuardrails flags same-layer correlation & peer bellwether ER before expiry", () => {
+  const cyberLayer = {
+    key: "Cyber::Platform + Endpoint",
+    theme: "Cyber",
+    name: "Platform + Endpoint",
+    holds: [{ t: "CRWD" }, { t: "OKTA" }, { t: "FTNT" }, { t: "PANW" }],
+  };
+  const consumerLayer = {
+    key: "Consumer::Home + Furnishings",
+    theme: "Consumer",
+    name: "Home + Furnishings",
+    holds: [{ t: "SN" }],
+  };
+  const tickerLayer = {
+    CRWD: cyberLayer,
+    OKTA: cyberLayer,
+    FTNT: cyberLayer,
+    PANW: cyberLayer,
+    SN: consumerLayer,
+  };
+  const stockMap = {
+    CRWD: { ticker: "CRWD", market_cap_raw: 267e9, earnings_days: 54 },
+    OKTA: { ticker: "OKTA", market_cap_raw: 38e9, earnings_days: 54 },
+    FTNT: { ticker: "FTNT", market_cap_raw: 149e9, earnings_days: 27 },
+    PANW: { ticker: "PANW", market_cap_raw: 410e9, earnings_days: 69 },
+    SN: { ticker: "SN", market_cap_raw: 35e9, earnings_days: 33 },
+  };
+
+  // OKTA while holding CRWD on 35 DTE: BOTH same-layer correlated AND FTNT peer ER (27d <= 35d)!
+  const okta35 = evaluateLayerAndPeerGuardrails({
+    ticker: "OKTA",
+    dte: 35,
+    stockMap,
+    tickerLayer,
+    activeTickers: ["CRWD"],
+  });
+  assert.equal(okta35.isCorrelated, true);
+  assert.equal(okta35.sameLayerConflicts[0].ticker, "CRWD");
+  assert.equal(okta35.hasPeerErRisk, true);
+  assert.equal(okta35.peerErBeforeExpiry[0].ticker, "FTNT");
+
+  // CRWD on 24 DTE: not correlated with itself, and FTNT (27d > 24d) is safely after expiry!
+  const crwd24 = evaluateLayerAndPeerGuardrails({
+    ticker: "CRWD",
+    dte: 24,
+    stockMap,
+    tickerLayer,
+    activeTickers: ["CRWD"],
+  });
+  assert.equal(crwd24.isCorrelated, false);
+  assert.equal(crwd24.hasPeerErRisk, false);
+  assert.equal(crwd24.nextPeerEr.ticker, "FTNT");
+
+  // SN while holding CRWD: completely uncorrelated!
+  const sn24 = evaluateLayerAndPeerGuardrails({
+    ticker: "SN",
+    dte: 24,
+    stockMap,
+    tickerLayer,
+    activeTickers: ["CRWD"],
+  });
+  assert.equal(sn24.isCorrelated, false);
+});
+
+test("buildStrangleScreenerBoard ranks clean uncorrelated Put-Protected Strangles ahead of ER-risk names", () => {
+  const mkChain = (date, dte) => ({
+    date,
+    dte,
+    puts: [
+      { strike: 215, bid: 1.10, ask: 1.22, iv: 0.58, delta: -0.06, oi: 400 },
+      { strike: 235, bid: 3.80, ask: 4.00, iv: 0.52, delta: -0.19, oi: 1200 },
+    ],
+    calls: [
+      { strike: 305, bid: 2.30, ask: 2.42, iv: 0.51, delta: 0.17, oi: 900 },
+    ],
+  });
+  const stockMap = {
+    SN: { ticker: "SN", company: "SharkNinja", market_cap_raw: 35e9, earnings_days: 45, sma50_lvl: 240 },
+    OKTA: { ticker: "OKTA", company: "Okta", market_cap_raw: 38e9, earnings_days: 15, sma50_lvl: 240 },
+  };
+  const board = buildStrangleScreenerBoard(
+    [
+      { ticker: "OKTA", spot: 264, iv30: 0.50, shortPutChain: mkChain("2027-01-22", 24) },
+      { ticker: "SN", spot: 264, iv30: 0.50, shortPutChain: mkChain("2027-01-22", 24) },
+    ],
+    { stockMap, tickerLayer: {}, activeTickers: [], minDte: 25, maxDte: 30, budgetUsd: 40000 }
+  );
+  assert.equal(board.rows.length, 2);
+  // SN (ER safe +21d) must outrank OKTA (ER in 15d before 24d exp)
+  assert.equal(board.rows[0].ticker, "SN");
+  assert.equal(board.rows[0].hasPutWing, true);
+  assert.ok(board.rows[0].eject2k && board.rows[0].eject2k.ejectPx > 240);
+  assert.equal(board.counts.erSafe, 1);
 });
