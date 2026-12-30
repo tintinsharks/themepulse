@@ -64,7 +64,8 @@ export function CalmOptionsSurface({
   loading = false,
   A = {},
 }) {
-  const [mode, setMode] = useState("today"); // "today" | "rich" | "skew"
+  const [mode, setMode] = useState("rich"); // "today" | "rich" | "skew" — default "rich" so Sell (amber) vs Buy (blue) is instant
+  const [showGuide, setShowGuide] = useState(false);
   const [payoffView, setPayoffView] = useState("auto"); // "auto" | "campaign"
   const [hoverCell, setHoverCell] = useState(null); // { rowIdx, colIdx }
   const [dragState, setDragState] = useState(null); // { rowIdx, startCol, endCol }
@@ -358,6 +359,25 @@ export function CalmOptionsSurface({
         </div>
 
         <div style={{ display: "inline-flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+          <button
+            type="button"
+            onClick={() => setShowGuide((v) => !v)}
+            title="Toggle 30-second plain-English reading guide"
+            style={{
+              background: showGuide ? "rgba(59,130,246,0.18)" : "transparent",
+              border: `1px solid ${showGuide ? "rgba(59,130,246,0.5)" : border}`,
+              color: showGuide ? "#93c5fd" : textMuted,
+              borderRadius: 999,
+              padding: "3.5px 9px",
+              fontSize: 10.5,
+              fontFamily: MONO,
+              fontWeight: 700,
+              cursor: "pointer",
+            }}
+          >
+            {showGuide ? "✕ Hide Guide" : "? How to read"}
+          </button>
+
           {/* Payoff Equalizer Lock Toggle */}
           <button
             type="button"
@@ -421,7 +441,130 @@ export function CalmOptionsSurface({
         </div>
       </div>
 
-      {/* 2. Volatility Surface Matrix (Expirations × Strikes) + Right Term Structure Bars */}
+      {/* 1B. Plain-English Dynamic Color & Marker Legend */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: "4px 12px",
+          padding: "5px 10px",
+          borderRadius: 8,
+          background: "rgba(15, 23, 42, 0.65)",
+          border: `1px solid ${border}`,
+          fontFamily: MONO,
+          fontSize: 10,
+          color: textDim,
+        }}
+      >
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+          {mode === "rich" ? (
+            <>
+              <span>
+                <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: 2, background: amber, marginRight: 5, verticalAlign: "middle" }} />
+                <strong style={{ color: amber }}>Amber = Rich</strong> (IV &gt; stock&apos;s real move → best to <strong>SELL</strong>)
+              </span>
+              <span>
+                <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: 2, background: blue, marginRight: 5, verticalAlign: "middle" }} />
+                <strong style={{ color: "#60a5fa" }}>Blue = Cheap</strong> (best to <strong>BUY</strong> put wing)
+              </span>
+            </>
+          ) : mode === "skew" ? (
+            <>
+              <span>
+                <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: 2, background: amber, marginRight: 5, verticalAlign: "middle" }} />
+                <strong style={{ color: amber }}>Amber = Extra Skew</strong> (pays extra fear premium vs ATM)
+              </span>
+              <span>
+                <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: 2, background: blue, marginRight: 5, verticalAlign: "middle" }} />
+                <strong style={{ color: "#60a5fa" }}>Blue = Flat / Discount</strong> vs ATM
+              </span>
+            </>
+          ) : (
+            <span>
+              <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: 2, background: "#1e3a5f", marginRight: 4, verticalAlign: "middle" }} />
+              Dim = Low IV ·{" "}
+              <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: 2, background: "#60a5fa", marginRight: 4, verticalAlign: "middle" }} />
+              <strong style={{ color: "#93c5fd" }}>Bright = High IV</strong> (bigger option premium)
+            </span>
+          )}
+        </div>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 10, flexWrap: "wrap", fontSize: 9.5, color: textMuted }}>
+          <span>
+            <strong style={{ color: teal }}>+ / −</strong> Active Put Spread
+          </span>
+          <span>
+            <strong style={{ color: amber }}>−</strong> Short Call
+          </span>
+          <span>
+            <strong style={{ color: amber }}>ER</strong> Post-Earnings Row
+          </span>
+        </div>
+      </div>
+
+      {showGuide && (
+        <div
+          style={{
+            padding: "9px 12px",
+            borderRadius: 8,
+            background: "rgba(30, 58, 138, 0.16)",
+            border: "1px solid rgba(96, 165, 250, 0.30)",
+            fontSize: 11,
+            color: textDim,
+            lineHeight: 1.5,
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+            gap: 10,
+          }}
+        >
+          <div>
+            <strong style={{ color: text }}>1. Rows = Dates · Columns = Strikes</strong>
+            <div style={{ color: textMuted, fontSize: 10.5 }}>
+              Left side is <strong>Puts</strong> (below stock price), right side is <strong>Calls</strong> (above stock). Click any date on the left to switch expiration.
+            </div>
+          </div>
+          <div>
+            <strong style={{ color: text }}>2. Find Amber to Sell, Blue to Buy</strong>
+            <div style={{ color: textMuted, fontSize: 10.5 }}>
+              In <strong>Rich or cheap</strong> mode, sell your short put/call in <strong style={{ color: amber }}>amber</strong> squares and buy your protective wing further left. Right bars show avg IV per expiry (watch for the <strong style={{ color: amber }}>ER</strong> jump).
+            </div>
+          </div>
+          <div>
+            <strong style={{ color: text }}>3. Click or Drag to Set Strikes</strong>
+            <div style={{ color: textMuted, fontSize: 10.5 }}>
+              <strong>Click</strong> a square to snap your short put or short call. <strong>Drag</strong> across 2 put squares to snap both your <strong style={{ color: teal }}>+ Wing</strong> and <strong style={{ color: teal }}>− Short Put</strong> at once!
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 2. Column Zone Header (Expiry | ◀ PUTS · SPOT · CALLS ▶ | Avg IV) */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "62px 1fr 82px",
+          gap: "0 12px",
+          alignItems: "center",
+          fontFamily: MONO,
+          fontSize: 9,
+          fontWeight: 700,
+          color: textMuted,
+          textTransform: "uppercase",
+          letterSpacing: "0.04em",
+          marginBottom: -6,
+        }}
+      >
+        <div style={{ textAlign: "right", paddingRight: 4 }}>Expiry</div>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 2px" }}>
+          <span style={{ color: teal }}>◀ Puts (below ${spot != null ? spot.toFixed(0) : "—"})</span>
+          <span style={{ color: textDim }}>Spot ${spot != null ? spot.toFixed(2) : "—"}</span>
+          <span style={{ color: amber }}>Calls (above ${spot != null ? spot.toFixed(0) : "—"}) ▶</span>
+        </div>
+        <div style={{ textAlign: "right" }}>Avg IV</div>
+      </div>
+
+      {/* 2B. Volatility Surface Matrix (Expirations × Strikes) + Right Term Structure Bars */}
       <div
         onMouseLeave={() => {
           setHoverCell(null);
@@ -602,32 +745,48 @@ export function CalmOptionsSurface({
                 })}
               </div>
 
-              {/* Right Strip: Term Structure Horizontal Bar */}
+              {/* Right Strip: Term Structure Horizontal Bar + Focus % */}
               <div
-                title={`${fmtExpLabel(row.date)} ATM IV: ${row.atmIvPct.toFixed(1)}%`}
+                title={`${fmtExpLabel(row.date)} ATM IV: ${row.atmIvPct.toFixed(1)}%${row.erCrossed ? " (includes Earnings)" : " (ER-Safe)"}`}
                 style={{
                   display: "flex",
                   alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: 4,
                   height: 17,
                   paddingLeft: 2,
                 }}
               >
-                <div
+                <div style={{ flex: 1, display: "flex", alignItems: "center", height: 13 }}>
+                  <div
+                    style={{
+                      width: `${row.termWidthPct}%`,
+                      height: 12,
+                      borderRadius: "3px 2px 2px 3px",
+                      background: isFocusRow
+                        ? "rgba(59, 130, 246, 0.72)"
+                        : row.erCrossed
+                          ? "rgba(245, 158, 11, 0.30)"
+                          : "rgba(96, 165, 250, 0.24)",
+                      borderRight: `2px solid ${
+                        isFocusRow ? "#93c5fd" : row.erCrossed ? amber : "rgba(147,197,253,0.45)"
+                      }`,
+                      transition: "all 120ms ease",
+                    }}
+                  />
+                </div>
+                <span
                   style={{
-                    width: `${row.termWidthPct}%`,
-                    height: 13,
-                    borderRadius: "3px 2px 2px 3px",
-                    background: isFocusRow
-                      ? "rgba(59, 130, 246, 0.72)"
-                      : row.erCrossed
-                        ? "rgba(245, 158, 11, 0.28)"
-                        : "rgba(96, 165, 250, 0.24)",
-                    borderRight: `2px solid ${
-                      isFocusRow ? "#93c5fd" : row.erCrossed ? amber : "rgba(147,197,253,0.45)"
-                    }`,
-                    transition: "all 120ms ease",
+                    fontFamily: MONO,
+                    fontSize: 8.5,
+                    fontWeight: isFocusRow || row.isFirstPostEr ? 800 : 500,
+                    color: row.isFirstPostEr ? amber : isFocusRow ? "#93c5fd" : textMuted,
+                    minWidth: 26,
+                    textAlign: "right",
                   }}
-                />
+                >
+                  {row.isFirstPostEr ? "ER" : `${Math.round(row.atmIvPct)}%`}
+                </span>
               </div>
             </div>
           );
@@ -935,7 +1094,16 @@ export function CalmOptionsSurface({
           </div>
 
           <div>
-            <div style={{ fontSize: 10.5, color: textMuted }}>Delta</div>
+            <div style={{ fontSize: 10.5, color: textMuted }}>
+              Delta{" "}
+              <span style={{ fontSize: 9, opacity: 0.75 }}>
+                {activeSelection.kind === "single"
+                  ? `(~${Math.round(Math.abs(activeSelection.delta) * 100)}% ITM)`
+                  : activeSelection.kind === "campaign"
+                    ? "(share eq.)"
+                    : ""}
+              </span>
+            </div>
             <div style={{ fontFamily: MONO, fontSize: 13, fontWeight: 800, color: text, marginTop: 2 }}>
               {fmtSigned(activeSelection.delta, 2)}
             </div>
@@ -943,7 +1111,7 @@ export function CalmOptionsSurface({
 
           <div>
             <div style={{ fontSize: 10.5, color: textMuted }}>
-              {activeSelection.kind === "campaign" ? "Theta / d" : "Theta"}
+              {activeSelection.kind === "campaign" ? "Theta / day" : "Theta (decay/d)"}
             </div>
             <div
               style={{
@@ -967,7 +1135,7 @@ export function CalmOptionsSurface({
 
           <div>
             <div style={{ fontSize: 10.5, color: textMuted }}>
-              {activeSelection.kind === "campaign" ? "Vega / 1%" : "Vega"}
+              {activeSelection.kind === "campaign" ? "Vega / 1% IV" : "Vega (1% IV)"}
             </div>
             <div style={{ fontFamily: MONO, fontSize: 13, fontWeight: 800, color: text, marginTop: 2 }}>
               {activeSelection.kind === "campaign"
