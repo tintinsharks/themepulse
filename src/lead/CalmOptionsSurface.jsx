@@ -832,7 +832,8 @@ export function CalmOptionsSurface({
                   <strong style={{ color: green }}>{fmtUsd(eject2k.callPnl, true)}</strong>
                 </span>
                 <br />
-                Exit at <strong style={{ color: text }}>${eject2k.ejectPx.toFixed(2)}</strong>: BTC Call → Sell all sh → Close Put Spread.
+                <strong style={{ color: amber }}>Alert @ ${(eject2k.ejectPx * 1.015).toFixed(2)}</strong>: cancel GTCs &amp; stage tickets. At{" "}
+                <strong style={{ color: text }}>${eject2k.ejectPx.toFixed(2)}</strong>: ① BTC Call → ② Sell sh → ③ Close Put Spread together.
                 {lpK != null && maxPutRisk != null ? ` (+$${lpK}P caps put risk @ ${fmtUsd(maxPutRisk)})` : ""}
               </>
             ) : (

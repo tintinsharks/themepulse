@@ -829,22 +829,76 @@ function PayoffCurveSVG({ campaign, ejectPx = null, A }) {
             </text>
           </g>
         )}
-        {ejectPx != null && ejectPx >= minPx && ejectPx <= maxPx && (
-          <g>
-            <line
-              x1={sx(ejectPx)}
-              x2={sx(ejectPx)}
-              y1={pad.t}
-              y2={H - pad.b}
-              stroke="#f87171"
-              strokeWidth="1.5"
-              strokeDasharray="4,3"
-            />
-            <text x={sx(ejectPx)} y={pad.t + 9} textAnchor="middle" fontSize={8.5} fontFamily={MONO} fontWeight={800} fill="#f87171">
-              EJECT ${ejectPx}
-            </text>
-          </g>
-        )}
+        {ejectPx != null && ejectPx >= minPx && ejectPx <= maxPx && (() => {
+          const ex = sx(ejectPx);
+          const y2k = sy(-2000);
+          const showY2k = -2000 > minY && -2000 < maxY && Math.abs(y2k - zeroY) > 12 && Math.abs(y2k - (H - pad.b)) > 12;
+          const ejectLabel = `🚨 -$2K EJECT $${ejectPx.toFixed(2)}`;
+          const pillW = Math.max(106, ejectLabel.length * 5.8 + 10);
+          const pillX = Math.max(pad.l + 2, Math.min(W - pad.r - pillW - 2, ex - pillW / 2));
+          return (
+            <g>
+              {/* Soft red "Out / Do Not Hold" zone left of eject */}
+              <rect
+                x={pad.l}
+                y={pad.t}
+                width={Math.max(0, ex - pad.l)}
+                height={H - pad.t - pad.b}
+                fill="rgba(248,113,113,0.08)"
+              />
+              {/* Horizontal -$2,000 hard max-loss cap reference line */}
+              {showY2k && (
+                <>
+                  <line
+                    x1={pad.l}
+                    x2={ex}
+                    y1={y2k}
+                    y2={y2k}
+                    stroke="#f87171"
+                    strokeWidth="1.2"
+                    strokeOpacity="0.65"
+                    strokeDasharray="3,3"
+                  />
+                  <text x={pad.l - 6} y={y2k + 3} textAnchor="end" fontSize={8.5} fontFamily={MONO} fontWeight={800} fill="#f87171">
+                    -$2K
+                  </text>
+                </>
+              )}
+              {/* Vertical crimson Full Eject line */}
+              <line
+                x1={ex}
+                x2={ex}
+                y1={pad.t + 16}
+                y2={H - pad.b}
+                stroke="#f87171"
+                strokeWidth="2"
+                strokeDasharray="5,3"
+              />
+              <circle cx={ex} cy={showY2k ? y2k : zeroY} r="3.5" fill="#f87171" stroke="#090e1a" strokeWidth="1.4" />
+              <rect
+                x={pillX}
+                y={pad.t}
+                width={pillW}
+                height={15}
+                rx="4"
+                fill="rgba(248,113,113,0.22)"
+                stroke="#f87171"
+                strokeWidth="1"
+              />
+              <text
+                x={pillX + pillW / 2}
+                y={pad.t + 10.5}
+                textAnchor="middle"
+                fontSize={8.5}
+                fontFamily={MONO}
+                fontWeight={800}
+                fill="#fecaca"
+              >
+                {ejectLabel}
+              </text>
+            </g>
+          );
+        })()}
         <line
           x1={sx(campaign.spot)}
           x2={sx(campaign.spot)}
@@ -2620,8 +2674,94 @@ export function CoveredStranglePanel({
                   padding: "10px 12px",
                 }}
               >
-                <PayoffCurveSVG campaign={campaign} ejectPx={activePosition ? activePosition.defensePx : null} A={A} />
+                <PayoffCurveSVG
+                  campaign={campaign}
+                  ejectPx={campaign?.eject2k?.ejectPx ?? activePosition?.defensePx ?? null}
+                  A={A}
+                />
               </div>
+
+              {/* Near-Eject Action Plan (Strict Fidelity Step-by-Step Unwind Checklist) */}
+              {campaign.eject2k && (() => {
+                const ej = campaign.eject2k;
+                const alertPx = ej.ejectPx * 1.015;
+                const expLbl = fmtExpShort(activeChain?.date);
+                const stopSh = activePosition?.stopShares ?? campaign.uncappedShares;
+                const stopPx = activePosition?.stopPx ?? ej.uncappedStopPx;
+                const remSh = Math.max(0, campaign.shares - (stopSh || 0));
+                return (
+                  <div
+                    style={{
+                      background: "rgba(248,113,113,0.06)",
+                      border: "1px solid rgba(248,113,113,0.40)",
+                      borderRadius: 10,
+                      padding: "10px 12px",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: 7,
+                      fontFamily: MONO,
+                    }}
+                  >
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 6 }}>
+                      <span style={{ fontSize: 10.5, fontWeight: 900, color: red }}>
+                        🚨 NEAR-EJECT UNWIND PLAYBOOK (CAPS LOSS AT −$2,000 MAX)
+                      </span>
+                      <span style={{ fontSize: 10, fontWeight: 800, color: gold }}>
+                        Warning Alert {fmtPx(alertPx)} (+1.5%) → Full Eject {fmtPx(ej.ejectPx)} ({ej.distPct.toFixed(1)}%)
+                      </span>
+                    </div>
+
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 8, fontSize: 10, lineHeight: 1.45, color: textDim }}>
+                      {/* Phase 1: Nearing Eject */}
+                      <div style={{ background: "rgba(251,191,36,0.07)", border: "1px solid rgba(251,191,36,0.32)", borderRadius: 7, padding: "7px 9px" }}>
+                        <div style={{ color: gold, fontWeight: 800, marginBottom: 3 }}>
+                          🟡 PHASE 1: NEARING EJECT ({fmtPx(alertPx)})
+                        </div>
+                        <div>1. Fidelity price alert fires ~1.5% above eject.</div>
+                        {stopSh > 0 && (
+                          <div>
+                            2. Confirm auto hard stop on{" "}
+                            <strong style={{ color: text }}>{stopSh} uncapped sh</strong> @{" "}
+                            <strong style={{ color: gold }}>{fmtPx(stopPx)}</strong>.
+                          </div>
+                        )}
+                        <div>
+                          {stopSh > 0 ? "3." : "2."} <strong style={{ color: text }}>Cancel working 50% GTC orders</strong> so Fidelity won&apos;t reject closing tickets.
+                        </div>
+                        <div>
+                          {stopSh > 0 ? "4." : "3."} Stage mid-price limit tickets — never market-order multi-leg options.
+                        </div>
+                      </div>
+
+                      {/* Phase 2: At Eject (Strict Fidelity Order) */}
+                      <div style={{ background: "rgba(248,113,113,0.08)", border: "1px solid rgba(248,113,113,0.35)", borderRadius: 7, padding: "7px 9px" }}>
+                        <div style={{ color: red, fontWeight: 800, marginBottom: 3 }}>
+                          🔴 PHASE 2: AT {fmtPx(ej.ejectPx)} (EXACT FIDELITY ORDER)
+                        </div>
+                        {callQty > 0 && activeCall && (
+                          <div>
+                            <strong style={{ color: green }}>① BTC {callQty}× {expLbl} ${activeCall.strike}C FIRST</strong> — unlocks covered shares &amp; banks {fmtUsd(ej.callPnl, true)} cushion.
+                          </div>
+                        )}
+                        <div>
+                          <strong style={{ color: text }}>② Sell remaining {remSh > 0 ? remSh : campaign.shares} sh {ticker}</strong> — stops equity bleed immediately.
+                        </div>
+                        {putQty > 0 && activePut && (
+                          <div>
+                            <strong style={{ color: "#2dd4bf" }}>
+                              ③ Close Put Spread as ONE vertical
+                            </strong>{" "}
+                            ({activePutWing ? `BTC $${activePut.strike}P / STC $${activePutWing.strike}P` : `BTC $${activePut.strike}P`}) — never sell long wing first!
+                          </div>
+                        )}
+                        <div style={{ color: textMuted, marginTop: 2 }}>
+                          ④ Verify 0 open legs → start 10-day post-loss cooldown.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
 
               {/* Order Ticket & AGENTS.md 6-Point Guardrail Strip */}
               <div
