@@ -179,7 +179,7 @@ function solveImpliedVol(price, S, K, T, type) {
   return iv >= 0.04 && iv <= 3.4 ? Math.round(iv * 10000) / 10000 : null;
 }
 
-async function fetchNasdaqRaw(ticker, assetClass) {
+async function fetchNasdaqRaw(ticker, assetClass, timeoutMs = 5500) {
   const url = `https://api.nasdaq.com/api/quote/${encodeURIComponent(ticker)}/option-chain?assetclass=${assetClass}&limit=2500&fromdate=all&todate=undefined&excode=oprac&callput=callput&money=all&type=all`;
   const resp = await fetch(url, {
     headers: {
@@ -188,7 +188,7 @@ async function fetchNasdaqRaw(ticker, assetClass) {
       Referer: "https://www.nasdaq.com/",
       Origin: "https://www.nasdaq.com",
     },
-    signal: AbortSignal.timeout(9000),
+    signal: AbortSignal.timeout(timeoutMs),
   });
   if (!resp.ok) return null;
   const json = await resp.json();
@@ -197,14 +197,14 @@ async function fetchNasdaqRaw(ticker, assetClass) {
   return json.data;
 }
 
-async function fetchNasdaqFull(ticker, ttlMs = CHAIN_TTL_MS, { bypassCache = false } = {}) {
+async function fetchNasdaqFull(ticker, ttlMs = CHAIN_TTL_MS, { bypassCache = false, timeoutMs = 5500 } = {}) {
   if (!bypassCache) {
     const cached = cacheGet(_nasdaqFullCache, ticker);
     if (cached) return cached;
   }
 
-  let data = await fetchNasdaqRaw(ticker, "stocks");
-  if (!data) data = await fetchNasdaqRaw(ticker, "etf");
+  let data = await fetchNasdaqRaw(ticker, "stocks", timeoutMs);
+  if (!data) data = await fetchNasdaqRaw(ticker, "etf", timeoutMs);
   if (!data) return null;
 
   const lastTradeStr = String(data.lastTrade || "");
@@ -806,25 +806,47 @@ async function fetchYahooBundle(
   return payload;
 }
 
-// ── Unified Fetch: Nasdaq OPRA live first, Cboe CDN #2 (if fresh), Yahoo v7 #3 ──
+// ── Unified Fetch:
+//   - Single-ticker Studio (`compact: false`): Nasdaq OPRA live first → fresh Cboe → Yahoo v7
+//   - Batch Screener (`compact: true`): Fresh Cboe CDN first (zero rate limit) → Nasdaq only when Cboe is stale/missing → Yahoo v7
 async function fetchTickerBundle(ticker, opts = {}) {
-  const ttl = opts.compact ? SCAN_TTL_MS : CHAIN_TTL_MS;
+  const isBatch = Boolean(opts.compact);
+  const ttl = isBatch ? SCAN_TTL_MS : CHAIN_TTL_MS;
   const bypassCache = Boolean(opts.bypassCache);
 
-  // 1. Live Nasdaq OPRA (real-time NBBO bid/ask/last + exact BS IV/Greeks, never frozen)
+  if (isBatch) {
+    let cboeFull = null;
+    try {
+      cboeFull = await fetchCboeFull(ticker, ttl, { bypassCache });
+      if (cboeFull && !cboeFull.stale) return sliceCboeBundle(cboeFull, opts);
+    } catch { /* fall through to Nasdaq */ }
+
+    try {
+      const nqFull = await fetchNasdaqFull(ticker, ttl, { bypassCache, timeoutMs: 4500 });
+      if (nqFull) return sliceCboeBundle(nqFull, opts);
+    } catch { /* fall through to Yahoo */ }
+
+    try {
+      const yBundle = await fetchYahooBundle(ticker, opts);
+      if (yBundle) return yBundle;
+    } catch { /* fall back to stale-tagged Cboe */ }
+
+    if (cboeFull) return sliceCboeBundle(cboeFull, opts);
+    return null;
+  }
+
+  // Single-ticker view: Nasdaq OPRA live first (5.5s fast failover)
   try {
-    const nqFull = await fetchNasdaqFull(ticker, ttl, { bypassCache });
+    const nqFull = await fetchNasdaqFull(ticker, ttl, { bypassCache, timeoutMs: 5500 });
     if (nqFull) return sliceCboeBundle(nqFull, opts);
   } catch { /* fall through to Cboe */ }
 
-  // 2. Cboe CDN (skip if frozen/stale)
   let cboeFull = null;
   try {
     cboeFull = await fetchCboeFull(ticker, ttl, { bypassCache });
     if (cboeFull && !cboeFull.stale) return sliceCboeBundle(cboeFull, opts);
   } catch { /* fall through to Yahoo */ }
 
-  // 3. Yahoo Finance v7
   try {
     const yBundle = await fetchYahooBundle(ticker, opts);
     if (yBundle) return yBundle;
