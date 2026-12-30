@@ -144,9 +144,11 @@ function compactShortPutChain(chain, spot, { includeCalls = false } = {}) {
 }
 
 // ── Primary Source: Cboe Delayed/Live Options CDN ────────────────────────────
-async function fetchCboeFull(ticker, ttlMs = CHAIN_TTL_MS) {
-  const cached = cacheGet(_cboeFullCache, ticker);
-  if (cached) return cached;
+async function fetchCboeFull(ticker, ttlMs = CHAIN_TTL_MS, { bypassCache = false } = {}) {
+  if (!bypassCache) {
+    const cached = cacheGet(_cboeFullCache, ticker);
+    if (cached) return cached;
+  }
 
   // Cboe uses _SPX / _VIX for indexes, plain ticker for stocks/ETFs
   const clean = ticker.replace(/^\^/, "_");
@@ -179,10 +181,32 @@ async function fetchCboeFull(ticker, ttlMs = CHAIN_TTL_MS) {
 
   const nowMs = Date.now();
   const byExp = new Map(); // expUnix -> { unix, date, dte, calls, puts }
+  let stale = false;
+  let staleAsOf = null;
+
+  // Detect frozen Cboe CDN timestamps (> 4 days old)
+  const rawTs = d.timestamp || d.last_trade_time || null;
+  if (rawTs) {
+    const parsedTs = Date.parse(String(rawTs).replace(" ", "T") + (String(rawTs).includes("Z") ? "" : "Z"));
+    if (Number.isFinite(parsedTs) && nowMs - parsedTs > 4 * 24 * 3600 * 1000) {
+      stale = true;
+      staleAsOf = String(rawTs).slice(0, 10);
+    }
+  }
 
   for (const o of d.options) {
     const parsed = parseOcc(o.option);
     if (!parsed || !parsed.expUnix) continue;
+    // Purge already-expired option dates (past market close on expiration day)
+    const expCloseMs = parsed.expUnix * 1000 + 21 * 3600 * 1000;
+    if (expCloseMs < nowMs) {
+      // If an expiration > 18h in the past is still in Cboe's file, the whole Cboe CDN file is frozen/stale
+      if (nowMs - expCloseMs > 18 * 3600 * 1000) {
+        stale = true;
+        if (!staleAsOf || parsed.expIso > staleAsOf) staleAsOf = parsed.expIso;
+      }
+      continue;
+    }
     let bucket = byExp.get(parsed.expUnix);
     if (!bucket) {
       bucket = {
@@ -235,6 +259,8 @@ async function fetchCboeFull(ticker, ttlMs = CHAIN_TTL_MS) {
     changePct,
     prevClose,
     iv30: Number.isFinite(d.iv30) ? d.iv30 : null,
+    stale,
+    staleAsOf,
     expirations,
     byExp,
     asOf: new Date().toISOString(),
@@ -437,6 +463,8 @@ function sliceCboeBundle(
     changePct: full.changePct,
     prevClose: full.prevClose,
     iv30: full.iv30,
+    stale: Boolean(full.stale),
+    staleAsOf: full.staleAsOf || null,
     expirations: full.expirations,
     selected: compact ? compactChainForScan(targetExp, full.spot) : targetExp,
     swingChain: swingExp ? (compact ? compactChainForScan(swingExp, full.spot) : swingExp) : null,
@@ -488,7 +516,7 @@ function normalizeYahooResult(raw, nowMs = Date.now()) {
     (Number.isFinite(q.postMarketPrice) && q.postMarketPrice > 0 ? q.postMarketPrice : null) ??
     (Number.isFinite(q.preMarketPrice) && q.preMarketPrice > 0 ? q.preMarketPrice : null);
   const expirations = (raw.expirationDates || [])
-    .filter((u) => Number.isFinite(u))
+    .filter((u) => Number.isFinite(u) && u * 1000 + 21 * 3600 * 1000 >= nowMs)
     .map((u) => ({ unix: u, date: unixToIso(u), dte: calcDte(u, nowMs) }));
   const opt = raw.options?.[0] || {};
   const selUnix = opt.expirationDate || expirations[0]?.unix || null;
@@ -595,13 +623,24 @@ async function fetchYahooBundle(
   return payload;
 }
 
-// ── Unified Fetch: Cboe first, Yahoo fallback ────────────────────────────────
+// ── Unified Fetch: Cboe first, automatic Yahoo fallback on error OR frozen/stale Cboe ──
 async function fetchTickerBundle(ticker, opts = {}) {
+  let cboeFull = null;
   try {
-    const full = await fetchCboeFull(ticker, opts.compact ? SCAN_TTL_MS : CHAIN_TTL_MS);
-    if (full) return sliceCboeBundle(full, opts);
+    cboeFull = await fetchCboeFull(ticker, opts.compact ? SCAN_TTL_MS : CHAIN_TTL_MS, {
+      bypassCache: Boolean(opts.bypassCache),
+    });
+    if (cboeFull && !cboeFull.stale) return sliceCboeBundle(cboeFull, opts);
   } catch { /* fall through to Yahoo */ }
-  return fetchYahooBundle(ticker, opts);
+
+  // Either Cboe failed OR Cboe CDN returned a frozen/stale file (expired dates still present) -> try live Yahoo first
+  try {
+    const yBundle = await fetchYahooBundle(ticker, opts);
+    if (yBundle) return yBundle;
+  } catch { /* fall back to stale-tagged Cboe if Yahoo rate-limited */ }
+
+  if (cboeFull) return sliceCboeBundle(cboeFull, opts);
+  return null;
 }
 
 async function runPool(items, concurrency, fn) {
@@ -635,6 +674,7 @@ export default async function handler(req, res) {
     shortPut,
     strangle: strangleRaw,
     surface: surfaceRaw,
+    nocache: nocacheRaw,
     putDteMin: putDteMinRaw,
     putDteMax: putDteMaxRaw,
   } = req.query || {};
@@ -642,6 +682,7 @@ export default async function handler(req, res) {
   const wantShortPut = shortPut === "1" || shortPut === "true";
   const wantStrangle = strangleRaw === "1" || strangleRaw === "true";
   const wantSurface = surfaceRaw === "1" || surfaceRaw === "true";
+  const bypassCache = nocacheRaw === "1" || nocacheRaw === "true";
   const parsedMin = Number(putDteMinRaw);
   const parsedMax = Number(putDteMaxRaw);
   const putDteMin = Number.isFinite(parsedMin) && parsedMin >= 7 && parsedMin <= 90 ? Math.round(parsedMin) : 25;
@@ -696,6 +737,7 @@ export default async function handler(req, res) {
       wantSwing,
       wantShortPut,
       wantSurface,
+      bypassCache,
       putDteMin,
       putDteMax,
       compact: false,
@@ -703,7 +745,7 @@ export default async function handler(req, res) {
     if (!bundle) {
       return res.status(404).json({ error: `No options chain available for ${ticker}` });
     }
-    res.setHeader("Cache-Control", "private, max-age=30");
+    res.setHeader("Cache-Control", bypassCache ? "private, no-store" : "private, max-age=30");
     return res.status(200).json(bundle);
   } catch (e) {
     return res.status(502).json({ error: e.message || `Options lookup failed for ${ticker}` });

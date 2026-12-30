@@ -833,8 +833,8 @@ export function ChartPanelInline({
     if (!shortPutBundle || shortPutBundle.ticker !== ticker) return null;
     const chain = shortPutBundle.shortPutChain || shortPutBundle.selected || null;
     const spot =
-      (typeof shortPutBundle.spot === "number" && shortPutBundle.spot > 0 ? shortPutBundle.spot : null) ??
       (typeof liveQuote?.px === "number" && liveQuote.px > 0 ? liveQuote.px : null) ??
+      (typeof shortPutBundle.spot === "number" && shortPutBundle.spot > 0 ? shortPutBundle.spot : null) ??
       (typeof stockInfo?.px_live === "number" && stockInfo.px_live > 0 ? stockInfo.px_live : null) ??
       (typeof stockInfo?.close === "number" && stockInfo.close > 0 ? stockInfo.close : null);
     if (!chain || !spot) return null;

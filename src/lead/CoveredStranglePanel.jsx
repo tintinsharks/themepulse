@@ -7,6 +7,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { authFetch } from "../utils.js";
 import { createLruCache, ohlcStore } from "../ohlcStore.js";
+import { useLiveQuotes } from "../hooks/useLiveQuotes.js";
 import { MONO } from "./core.jsx";
 import {
   SEEDED_ACTIVE_STRANGLES,
@@ -977,6 +978,7 @@ export function CoveredStranglePanel({
   );
   const [chainLoading, setChainLoading] = useState(false);
   const [chainError, setChainError] = useState(null);
+  const [chainRefreshNonce, setChainRefreshNonce] = useState(0);
   const [bars, setBars] = useState(() => ohlcStore.getCached(initialTicker, "1d") || []);
   const [barsLoading, setBarsLoading] = useState(false);
 
@@ -1301,7 +1303,8 @@ export function CoveredStranglePanel({
   useEffect(() => {
     if (!ticker) return undefined;
     const cacheKey = `surf:${ticker}:${selectedExpUnix || "default"}`;
-    const hit = _chainCache.get(cacheKey);
+    const forceFresh = chainRefreshNonce > 0;
+    const hit = !forceFresh ? _chainCache.get(cacheKey) : null;
     if (hit && Date.now() - hit.ts < CHAIN_TTL_MS) {
       setBundle(hit.data);
       setChainLoading(false);
@@ -1312,6 +1315,7 @@ export function CoveredStranglePanel({
     setChainLoading(true);
     setChainError(null);
     const qs = new URLSearchParams({ ticker, swing: selectedExpUnix ? "0" : "1", surface: "1" });
+    if (forceFresh) qs.set("nocache", "1");
     if (selectedExpUnix) qs.set("date", String(selectedExpUnix));
     else {
       qs.set("shortPut", "1");
@@ -1336,7 +1340,13 @@ export function CoveredStranglePanel({
         setChainLoading(false);
       });
     return () => ac.abort();
-  }, [ticker, selectedExpUnix]);
+  }, [ticker, selectedExpUnix, chainRefreshNonce]);
+
+  // Subscribe to real-time 30s live stock quote so spot never lags 15m/days behind delayed option feeds
+  const { quotes: liveQuotes } = useLiveQuotes(ticker ? [ticker] : []);
+  const liveQuote = liveQuotes?.[ticker] || null;
+  const livePx = typeof liveQuote?.px === "number" && liveQuote.px > 0 ? liveQuote.px : null;
+  const liveChgPct = typeof liveQuote?.chg === "number" && Number.isFinite(liveQuote.chg) ? liveQuote.chg : null;
 
   const erDays = stock?.earnings_days ?? null;
 
@@ -1377,16 +1387,32 @@ export function CoveredStranglePanel({
 
   const activeExpUnix = activeChain?.unix ?? selectedExpUnix;
 
-  const spot = bundle?.ticker === ticker && bundle?.spot > 0 ? bundle.spot : (stock?.px_live ?? stock?.close ?? null);
+  const spot =
+    livePx ??
+    (bundle?.ticker === ticker && bundle?.spot > 0 ? bundle.spot : null) ??
+    (stock?.px_live ?? stock?.close ?? null);
+
+  const chainSpot = bundle?.ticker === ticker && bundle?.spot > 0 ? bundle.spot : null;
+  const chainDriftPct =
+    livePx != null && chainSpot != null
+      ? Math.round(((livePx - chainSpot) / chainSpot) * 1000) / 10
+      : null;
+  const isStaleChain = Boolean(
+    (bundle?.ticker === ticker && bundle?.stale) ||
+      (chainDriftPct != null && Math.abs(chainDriftPct) >= 2.5)
+  );
 
   const techZones = useMemo(() => extractTechnicalZones(bars, stock, spot), [bars, stock, spot]);
 
-  // Auto-size shares cleanly from $budgetK when switching tickers (round to nearest 10, min 100 for covered call)
+  // Auto-size shares + option lots cleanly from $budgetK when switching tickers
   useEffect(() => {
     if (!spot || !ticker || autoSizedTickerRef.current === ticker) return;
     autoSizedTickerRef.current = ticker;
-    const rawSh = Math.round((budgetK * 1000) / spot / 10) * 10;
-    setShares(Math.max(100, rawSh));
+    const rawSh = Math.max(100, Math.round((budgetK * 1000) / spot / 10) * 10);
+    setShares(rawSh);
+    const lots = Math.max(1, Math.min(6, Math.floor((rawSh * 0.7) / 100)));
+    setPutQty(lots);
+    setCallQty(lots);
   }, [ticker, spot, budgetK]);
 
   const applyBudgetPreset = (k) => {
@@ -1777,6 +1803,25 @@ export function CoveredStranglePanel({
           <div style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
             <button
               type="button"
+              onClick={() => setChainRefreshNonce((n) => n + 1)}
+              disabled={chainLoading}
+              title="Force-refresh live option chain from Cboe/Yahoo (bypasses cache)"
+              style={{
+                background: "transparent",
+                border: `1px solid ${border}`,
+                color: textDim,
+                borderRadius: 6,
+                padding: "4px 8px",
+                fontFamily: MONO,
+                fontSize: 10.5,
+                fontWeight: 700,
+                cursor: chainLoading ? "wait" : "pointer",
+              }}
+            >
+              {chainLoading ? "…" : "↻ Refresh"}
+            </button>
+            <button
+              type="button"
               onClick={() => setShowScreener((v) => !v)}
               title="Scan Watchlist or Top $15B+ Leaders for the highest-yield, ER-safe, uncorrelated Put-Protected Strangles"
               style={{
@@ -1916,6 +1961,56 @@ export function CoveredStranglePanel({
           )}
         </div>
       </div>
+
+      {/* 1A-0. Stale / Delayed Option Feed Warning Banner */}
+      {isStaleChain && (
+        <div
+          style={{
+            background: "rgba(251,191,36,0.10)",
+            border: "1px solid rgba(251,191,36,0.52)",
+            borderRadius: 10,
+            padding: "8px 12px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: 8,
+            fontFamily: MONO,
+            fontSize: 10.5,
+            color: gold,
+          }}
+        >
+          <div>
+            <strong>⚠ STALE / DELAYED OPTION CHAIN ({String(bundle?.source || "cboe").toUpperCase()}):</strong>{" "}
+            {bundle?.stale && bundle?.staleAsOf
+              ? `Upstream options file frozen since ${bundle.staleAsOf} `
+              : "Options feed spot is "}
+            {chainSpot != null ? `at ${fmtPx(chainSpot)}` : ""}
+            {livePx != null && chainDriftPct != null
+              ? ` while live ${ticker} is ${fmtPx(livePx)} (${chainDriftPct >= 0 ? "+" : ""}${chainDriftPct.toFixed(1)}%). `
+              : ". "}
+            Option bid/ask credits shown may be outdated — verify live option quotes in Fidelity before placing orders.
+          </div>
+          <button
+            type="button"
+            onClick={() => setChainRefreshNonce((n) => n + 1)}
+            disabled={chainLoading}
+            style={{
+              background: "rgba(251,191,36,0.18)",
+              border: "1px solid rgba(251,191,36,0.6)",
+              color: gold,
+              borderRadius: 5,
+              padding: "2px 8px",
+              fontFamily: MONO,
+              fontSize: 10,
+              fontWeight: 800,
+              cursor: chainLoading ? "wait" : "pointer",
+            }}
+          >
+            ↻ Retry Live Chain
+          </button>
+        </div>
+      )}
 
       {/* 1A. Inline Best Put-Protected Strangles Screener (toggled via 🔍 Best Strangles) */}
       {showScreener && (
@@ -2782,7 +2877,7 @@ export function CoveredStranglePanel({
       <CalmOptionsSurface
         ticker={ticker}
         spot={spot}
-        changePct={bundle?.ticker === ticker ? bundle.changePct : (stock?.chg_1d ?? null)}
+        changePct={liveChgPct ?? (bundle?.ticker === ticker ? bundle.changePct : (stock?.chg_1d ?? null))}
         expirations={annotatedExps}
         activeChain={activeChain}
         sma50={techZones?.sma50 ?? null}
