@@ -1050,7 +1050,7 @@ export default function LeadershipView({
                     indexQuotes={indexQuotes}
                     portfolio={portfolio}
                     watchlist={watchlist}
-                    forcedScan="top_setups"
+                    forcedScan="topsetups"
                   />
                 ) : (
                   <BriefPanel

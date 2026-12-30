@@ -10,6 +10,7 @@ import { createLruCache, ohlcStore } from "../ohlcStore.js";
 import { MONO } from "./core.jsx";
 import {
   SEEDED_ACTIVE_STRANGLES,
+  buildStrangleScreenerBoard,
   buildStrangleStrikeLadders,
   computeActiveCampaignLivePnl,
   computeCampaignEjectEstimate,
@@ -1012,6 +1013,17 @@ export function CoveredStranglePanel({
   const [hoverInfo, setHoverInfo] = useState({ strike: null, side: null });
   const [copiedPlan, setCopiedPlan] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
+  // Built-in "Best Strangles" screener drawer right inside the STRANGLE tab
+  const [showScreener, setShowScreener] = useState(false);
+  const [scrPool, setScrPool] = useState("watchlist"); // "watchlist" | "leaders"
+  const [scrWin, setScrWin] = useState("25-30"); // "25-30" | "30-45"
+  const [scrErSafeOnly, setScrErSafeOnly] = useState(false);
+  const [scrUncorrOnly, setScrUncorrOnly] = useState(false);
+  const [scrLoading, setScrLoading] = useState(false);
+  const [scrError, setScrError] = useState(null);
+  const [scrBundles, setScrBundles] = useState([]);
+  const [scrNonce, setScrNonce] = useState(0);
+  const scrCacheRef = useRef(new Map());
   const autoSizedTickerRef = useRef(
     initialPreset?.shares != null
       ? initialPreset.ticker
@@ -1079,6 +1091,108 @@ export function CoveredStranglePanel({
       .slice(0, 8)
       .map((s) => s.ticker);
   }, [stockMap, quickWatchlist]);
+
+  const scrLeadersPool = useMemo(() => {
+    return Object.values(stockMap || {})
+      .filter(
+        (s) =>
+          s?.ticker &&
+          (s.market_cap_raw || 0) >= 15e9 &&
+          (s.rs_rank || 0) >= 88 &&
+          (s.adr20 ?? s.adr_pct ?? 0) >= 3.2 &&
+          (s.sma50_pct ?? -1) > 0
+      )
+      .sort((a, b) => (b.rs_rank || 0) - (a.rs_rank || 0) || (b.market_cap_raw || 0) - (a.market_cap_raw || 0))
+      .slice(0, 15)
+      .map((s) => s.ticker);
+  }, [stockMap]);
+
+  const effScrPool = scrPool === "watchlist" && quickWatchlist.length === 0 ? "leaders" : scrPool;
+  const scrTickers = effScrPool === "watchlist" ? quickWatchlist : scrLeadersPool;
+  const scrTickersKey = scrTickers.join(",");
+
+  useEffect(() => {
+    if (!showScreener || !scrTickers.length) return undefined;
+    const minDte = scrWin === "30-45" ? 30 : 25;
+    const maxDte = scrWin === "30-45" ? 45 : 30;
+    const key = `${scrTickersKey}|${minDte}-${maxDte}`;
+    const hit = scrNonce === 0 ? scrCacheRef.current.get(key) : null;
+    if (hit && Date.now() - hit.ts < CHAIN_TTL_MS) {
+      setScrBundles(hit.items);
+      setScrLoading(false);
+      setScrError(null);
+      return undefined;
+    }
+    const ac = new AbortController();
+    setScrLoading(true);
+    setScrError(null);
+    authFetch(
+      `/api/options?mode=scan&tickers=${encodeURIComponent(scrTickersKey)}&swing=0&shortPut=1&strangle=1&putDteMin=${minDte}&putDteMax=${maxDte}`,
+      { signal: ac.signal }
+    )
+      .then((r) => {
+        if (!r.ok) throw new Error(`Options scan HTTP ${r.status}`);
+        return r.json();
+      })
+      .then((json) => {
+        if (ac.signal.aborted) return;
+        const items = Array.isArray(json?.items) ? json.items : [];
+        scrCacheRef.current.set(key, { items, ts: Date.now() });
+        setScrBundles(items);
+        setScrLoading(false);
+      })
+      .catch((e) => {
+        if (ac.signal.aborted) return;
+        setScrError(e?.message || "Failed to scan strangles");
+        setScrLoading(false);
+      });
+    return () => ac.abort();
+  }, [showScreener, scrTickersKey, scrTickers.length, scrWin, scrNonce]);
+
+  const scrBoard = useMemo(() => {
+    const minDte = scrWin === "30-45" ? 30 : 25;
+    const maxDte = scrWin === "30-45" ? 45 : 30;
+    return buildStrangleScreenerBoard(scrBundles, {
+      stockMap,
+      tickerLayer,
+      activeTickers: activeStrangles.map((p) => p.ticker),
+      minDte,
+      maxDte,
+      budgetUsd: (budgetK || 40) * 1000,
+    });
+  }, [scrBundles, stockMap, tickerLayer, activeStrangles, scrWin, budgetK]);
+
+  const filteredScrRows = useMemo(
+    () =>
+      scrBoard.rows.filter((r) => {
+        if (scrErSafeOnly && (r.erBeforeExpiry || r.guard.hasPeerErRisk)) return false;
+        if (scrUncorrOnly && r.guard.isCorrelated) return false;
+        return true;
+      }),
+    [scrBoard.rows, scrErSafeOnly, scrUncorrOnly]
+  );
+
+  const loadScreenerRow = (r) => {
+    if (!r?.ticker) return;
+    setTicker(r.ticker);
+    setSelectedExpUnix(null);
+    setPendingExpDate(r.expDate || null);
+    setShares(r.shares);
+    setPutQty(r.lots);
+    setCallQty(r.lots);
+    setSelectedPutStrike(r.putContract?.strike ?? null);
+    setSelectedPutWingStrike(r.putWing?.strike ?? null);
+    setUsePutWing(Boolean(r.putWing));
+    setSelectedCallStrike(r.callContract?.strike ?? null);
+    setUseCallWing(false);
+    setSelectedCallWingStrike(null);
+    setCustomEntry("");
+    setRiskSizeMode(null);
+    setSizingNote(null);
+    autoSizedTickerRef.current = r.ticker;
+    setShowScreener(false);
+    onTicker?.(r.ticker);
+  };
 
   const selectTicker = useCallback(
     (raw) => {
@@ -1660,25 +1774,45 @@ export function CoveredStranglePanel({
             </div>
           </div>
 
-          {onToggleChart && (
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
             <button
               type="button"
-              onClick={() => onToggleChart(!chartOpen)}
+              onClick={() => setShowScreener((v) => !v)}
+              title="Scan Watchlist or Top $15B+ Leaders for the highest-yield, ER-safe, uncorrelated Put-Protected Strangles"
               style={{
-                background: chartOpen ? `${green}18` : "transparent",
-                border: `1px solid ${chartOpen ? green : border}`,
-                color: chartOpen ? green : textDim,
+                background: showScreener ? "rgba(56,189,248,0.22)" : "rgba(56,189,248,0.10)",
+                border: `1px solid ${showScreener ? cyan : "rgba(56,189,248,0.45)"}`,
+                color: cyan,
                 borderRadius: 6,
-                padding: "4px 9px",
+                padding: "4px 10px",
                 fontFamily: MONO,
                 fontSize: 10.5,
-                fontWeight: 700,
+                fontWeight: 800,
                 cursor: "pointer",
               }}
             >
-              {chartOpen ? "📈 Hide Side Dossier" : "📈 Side Dossier"}
+              {showScreener ? "✕ Close Screener" : "🔍 Best Strangles"}
             </button>
-          )}
+            {onToggleChart && (
+              <button
+                type="button"
+                onClick={() => onToggleChart(!chartOpen)}
+                style={{
+                  background: chartOpen ? `${green}18` : "transparent",
+                  border: `1px solid ${chartOpen ? green : border}`,
+                  color: chartOpen ? green : textDim,
+                  borderRadius: 6,
+                  padding: "4px 9px",
+                  fontFamily: MONO,
+                  fontSize: 10.5,
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                {chartOpen ? "📈 Hide Side Dossier" : "📈 Side Dossier"}
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Active Positions + Watchlist + High-Conviction Leader Quick-Switch Chips */}
@@ -1782,6 +1916,236 @@ export function CoveredStranglePanel({
           )}
         </div>
       </div>
+
+      {/* 1A. Inline Best Put-Protected Strangles Screener (toggled via 🔍 Best Strangles) */}
+      {showScreener && (
+        <div
+          style={{
+            background: bgCard,
+            border: `1px solid rgba(56,189,248,0.42)`,
+            borderRadius: 12,
+            padding: "12px 14px",
+            display: "flex",
+            flexDirection: "column",
+            gap: 10,
+            fontFamily: MONO,
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+              <span style={{ fontSize: 11.5, fontWeight: 900, color: cyan }}>
+                🛡️ BEST PUT-PROTECTED STRANGLES
+              </span>
+              {[
+                { id: "watchlist", label: `★ Watchlist (${quickWatchlist.length})`, disabled: quickWatchlist.length === 0 },
+                { id: "leaders", label: `🎯 Top $15B+ (${scrLeadersPool.length})`, disabled: false },
+              ].map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  disabled={p.disabled}
+                  onClick={() => setScrPool(p.id)}
+                  style={{
+                    background: effScrPool === p.id ? `${gold}20` : "transparent",
+                    border: `1px solid ${effScrPool === p.id ? gold : border}`,
+                    color: effScrPool === p.id ? gold : textDim,
+                    borderRadius: 5,
+                    padding: "2px 7px",
+                    fontFamily: MONO,
+                    fontSize: 10,
+                    fontWeight: 700,
+                    cursor: p.disabled ? "not-allowed" : "pointer",
+                    opacity: p.disabled ? 0.45 : 1,
+                  }}
+                >
+                  {p.label}
+                </button>
+              ))}
+              {["25-30", "30-45"].map((w) => (
+                <button
+                  key={w}
+                  type="button"
+                  onClick={() => setScrWin(w)}
+                  style={{
+                    background: scrWin === w ? `${cyan}20` : "transparent",
+                    border: `1px solid ${scrWin === w ? cyan : border}`,
+                    color: scrWin === w ? cyan : textDim,
+                    borderRadius: 5,
+                    padding: "2px 7px",
+                    fontFamily: MONO,
+                    fontSize: 10,
+                    fontWeight: 700,
+                    cursor: "pointer",
+                  }}
+                >
+                  {w}d
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => setScrErSafeOnly((v) => !v)}
+                style={{
+                  background: scrErSafeOnly ? `${green}20` : "transparent",
+                  border: `1px solid ${scrErSafeOnly ? green : border}`,
+                  color: scrErSafeOnly ? green : textDim,
+                  borderRadius: 5,
+                  padding: "2px 7px",
+                  fontFamily: MONO,
+                  fontSize: 10,
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                {scrErSafeOnly ? "✓ " : ""}ER+Peer Safe ({scrBoard.counts.erSafe})
+              </button>
+              <button
+                type="button"
+                onClick={() => setScrUncorrOnly((v) => !v)}
+                style={{
+                  background: scrUncorrOnly ? "rgba(45,212,191,0.20)" : "transparent",
+                  border: `1px solid ${scrUncorrOnly ? "#2dd4bf" : border}`,
+                  color: scrUncorrOnly ? "#2dd4bf" : textDim,
+                  borderRadius: 5,
+                  padding: "2px 7px",
+                  fontFamily: MONO,
+                  fontSize: 10,
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                {scrUncorrOnly ? "✓ " : ""}Uncorrelated ({scrBoard.counts.uncorrelated})
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={() => setScrNonce((n) => n + 1)}
+              disabled={scrLoading}
+              style={{
+                background: "transparent",
+                border: `1px solid ${border}`,
+                color: textDim,
+                borderRadius: 5,
+                padding: "2px 8px",
+                fontFamily: MONO,
+                fontSize: 10,
+                fontWeight: 700,
+                cursor: scrLoading ? "wait" : "pointer",
+              }}
+            >
+              {scrLoading ? "Scanning…" : "↻ Refresh"}
+            </button>
+          </div>
+
+          {scrLoading && filteredScrRows.length === 0 ? (
+            <div style={{ padding: "18px 10px", textAlign: "center", fontSize: 11, color: textMuted }}>
+              Scanning live {scrWin}d Put-Protected Strangles across {scrTickers.length} leaders…
+            </div>
+          ) : scrError ? (
+            <div style={{ padding: "14px 10px", textAlign: "center", fontSize: 11, color: red }}>{scrError}</div>
+          ) : filteredScrRows.length === 0 ? (
+            <div style={{ padding: "16px 10px", textAlign: "center", fontSize: 11, color: textMuted }}>
+              No strangles match the current filters.
+            </div>
+          ) : (
+            <div style={{ overflowX: "auto" }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 10.5 }}>
+                <thead>
+                  <tr style={{ color: textMuted, borderBottom: `1px solid ${border}`, textAlign: "left" }}>
+                    <th style={{ padding: "5px 6px" }}>Ticker · Layer</th>
+                    <th style={{ padding: "5px 6px" }}>Exp</th>
+                    <th style={{ padding: "5px 6px" }}>Shares</th>
+                    <th style={{ padding: "5px 6px" }}>Put Spread</th>
+                    <th style={{ padding: "5px 6px" }}>Short Call</th>
+                    <th style={{ padding: "5px 6px" }}>Net · Ann%</th>
+                    <th style={{ padding: "5px 6px" }}>🚨 -$2K Eject · ER</th>
+                    <th style={{ padding: "5px 6px", textAlign: "right" }}>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredScrRows.map((r) => {
+                    const peerWarn = r.guard.hasPeerErRisk ? r.guard.peerErBeforeExpiry[0] : null;
+                    const corrTk = r.guard.isCorrelated ? r.guard.sameLayerConflicts[0]?.ticker : null;
+                    return (
+                      <tr key={r.ticker} style={{ borderBottom: `1px solid ${border}` }}>
+                        <td style={{ padding: "6px" }}>
+                          <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
+                            <strong style={{ color: text, fontSize: 11.5 }}>{r.ticker}</strong>
+                            <span style={{ color: textMuted, fontSize: 10 }}>{fmtPx(r.spot)}</span>
+                            {corrTk && (
+                              <span style={{ fontSize: 8.5, fontWeight: 800, color: gold, background: `${gold}1a`, border: `1px solid ${gold}55`, borderRadius: 3, padding: "0 4px" }}>
+                                ⚠ ={corrTk}
+                              </span>
+                            )}
+                          </div>
+                          <div style={{ fontSize: 9.5, color: textMuted }}>{r.theme}</div>
+                        </td>
+                        <td style={{ padding: "6px", whiteSpace: "nowrap" }}>
+                          <strong style={{ color: text }}>{fmtExpShort(r.expDate)}</strong>{" "}
+                          <span style={{ color: textDim }}>{r.dte}d</span>
+                        </td>
+                        <td style={{ padding: "6px", whiteSpace: "nowrap" }}>
+                          <strong style={{ color: text }}>{r.shares}</strong>{" "}
+                          <span style={{ color: r.uncappedShares > 0 ? green : gold }}>({r.uncappedShares} unc)</span>
+                        </td>
+                        <td style={{ padding: "6px", whiteSpace: "nowrap" }}>
+                          <span style={{ color: "#2dd4bf", fontWeight: 800 }}>
+                            {r.lots}× {r.hasPutWing ? `+$${r.putWing.strike}/-$${r.putContract.strike}P` : `-$${r.putContract.strike}P`}
+                          </span>{" "}
+                          <span style={{ color: green }}>+${Math.round(r.putCredit)}</span>
+                        </td>
+                        <td style={{ padding: "6px", whiteSpace: "nowrap" }}>
+                          <span style={{ color: gold, fontWeight: 800 }}>
+                            {r.lots}× -${r.callContract.strike}C
+                          </span>{" "}
+                          <span style={{ color: gold }}>+${Math.round(r.callCredit)}</span>
+                        </td>
+                        <td style={{ padding: "6px", whiteSpace: "nowrap" }}>
+                          <strong style={{ color: green }}>+${Math.round(r.totalCredit).toLocaleString()}</strong>{" "}
+                          <span style={{ color: cyan, fontWeight: 800 }}>({r.annYieldMaxCapPct.toFixed(1)}%)</span>
+                        </td>
+                        <td style={{ padding: "6px", whiteSpace: "nowrap" }}>
+                          {r.eject2k && (
+                            <span style={{ color: r.eject2k.tightWarning ? gold : red, fontWeight: 800 }}>
+                              {fmtPx(r.eject2k.ejectPx)} ({r.eject2k.distPct.toFixed(1)}%)
+                            </span>
+                          )}{" "}
+                          <span style={{ color: r.erBeforeExpiry ? red : green, fontSize: 9.5 }}>
+                            {r.erBeforeExpiry ? `⚠ER ${r.erDays}d` : r.erDays != null ? `✓+${r.erBufferDays}d` : ""}
+                          </span>
+                          {peerWarn && (
+                            <span style={{ color: red, fontSize: 9.5, marginLeft: 4 }}>
+                              ⚠{peerWarn.ticker} {peerWarn.erDays}d
+                            </span>
+                          )}
+                        </td>
+                        <td style={{ padding: "6px", textAlign: "right" }}>
+                          <button
+                            type="button"
+                            onClick={() => loadScreenerRow(r)}
+                            style={{
+                              background: "rgba(56,189,248,0.18)",
+                              border: "1px solid rgba(56,189,248,0.55)",
+                              color: cyan,
+                              borderRadius: 5,
+                              padding: "3px 8px",
+                              fontFamily: MONO,
+                              fontSize: 10,
+                              fontWeight: 800,
+                              cursor: "pointer",
+                            }}
+                          >
+                            Load →
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* 1A. Automatic Same-Layer Correlation & Peer-Bellwether Earnings Radar Banner */}
       {(peerGuard.isCorrelated || peerGuard.sameThemeConflicts.length > 0 || peerGuard.hasPeerErRisk) && (

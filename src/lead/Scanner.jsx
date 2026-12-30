@@ -401,16 +401,17 @@ function ScannerPanel({
 }) {
   const ctxTiers = useContext(TierCtx);
   const effectiveTiers = tiers || ctxTiers;
+  const normForcedScan = forcedScan === "top_setups" ? TOP_SETUPS_SCAN : forcedScan;
   const [whyEval, setWhyEval] = useState(null);
   const [scanState, setScan] = useState(() => {
-    if (forcedScan) return forcedScan;
+    if (normForcedScan) return normForcedScan;
     try {
       return resolveInitialScan(localStorage.getItem("tp-scan-tab"));
     } catch { /* ignore */ }
     return "mydna";
   });
-  const scan = forcedScan || scanState;
-  const isEmbeddedTopSetups = forcedScan === TOP_SETUPS_SCAN;
+  const scan = normForcedScan || scanState;
+  const isEmbeddedTopSetups = normForcedScan === TOP_SETUPS_SCAN;
   const [sort, setSort] = useState(() => {
     try {
       return defaultSortFor(resolveInitialScan(localStorage.getItem("tp-scan-tab")));
