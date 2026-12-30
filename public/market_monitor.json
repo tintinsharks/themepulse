@@ -1,20 +1,20 @@
 {
-  "date": "2026-12-28",
-  "generated": "2026-12-29 20:40",
+  "date": "2026-12-29",
+  "generated": "2026-12-30 09:18",
   "total_stocks": 4370,
   "current": {
-    "date": "2026-12-28",
-    "up_4pct": 82,
-    "down_4pct": 146,
-    "up_25q": 346,
-    "down_25q": 671,
-    "up_25m": 184,
-    "down_25m": 75,
-    "up_50m": 46,
-    "down_50m": 10,
-    "up_13_34d": 396,
-    "down_13_34d": 1044,
-    "t2108": 45.6,
+    "date": "2026-12-29",
+    "up_4pct": 87,
+    "down_4pct": 98,
+    "up_25q": 364,
+    "down_25q": 658,
+    "up_25m": 141,
+    "down_25m": 72,
+    "up_50m": 29,
+    "down_50m": 8,
+    "up_13_34d": 408,
+    "down_13_34d": 982,
+    "t2108": 43.9,
     "total_stocks": 4370,
     "ratio_5d": 0,
     "ratio_10d": 0
@@ -252,323 +252,311 @@
   },
   "history": [
     {
-      "date": "2026-12-28",
-      "up_4pct": 82,
-      "down_4pct": 146,
-      "up_25q": 346,
-      "down_25q": 671,
-      "up_25m": 184,
-      "down_25m": 75,
-      "up_50m": 46,
-      "down_50m": 10,
-      "up_13_34d": 396,
-      "down_13_34d": 1044,
-      "t2108": 45.6,
+      "date": "2026-12-29",
+      "up_4pct": 87,
+      "down_4pct": 98,
+      "up_25q": 364,
+      "down_25q": 658,
+      "up_25m": 141,
+      "down_25m": 72,
+      "up_50m": 29,
+      "down_50m": 8,
+      "up_13_34d": 408,
+      "down_13_34d": 982,
+      "t2108": 43.9,
       "total_stocks": 4370,
-      "ratio_5d": 0.56,
-      "ratio_10d": 0.56
+      "ratio_5d": 0.89,
+      "ratio_10d": 0.89
     }
   ],
   "theme_breadth": [
     {
-      "theme": "COMMODITIES",
-      "up_4pct": 6,
-      "down_4pct": 2,
-      "net": 4
-    },
-    {
-      "theme": "CONSUMER",
-      "up_4pct": 2,
-      "down_4pct": 0,
-      "net": 2
-    },
-    {
-      "theme": "DIGITAL ENTERTAINMENT",
-      "up_4pct": 4,
-      "down_4pct": 2,
-      "net": 2
-    },
-    {
-      "theme": "ENERGY",
-      "up_4pct": 3,
-      "down_4pct": 3,
-      "net": 0
-    },
-    {
-      "theme": "SEMICONDUCTORS",
-      "up_4pct": 2,
-      "down_4pct": 2,
-      "net": 0
-    },
-    {
       "theme": "TRANSPORT & LOGISTICS",
-      "up_4pct": 1,
-      "down_4pct": 1,
-      "net": 0
+      "up_4pct": 13,
+      "down_4pct": 0,
+      "net": 13
     },
     {
-      "theme": "CLOUD",
-      "up_4pct": 0,
-      "down_4pct": 1,
-      "net": -1
-    },
-    {
-      "theme": "POWER GRID",
-      "up_4pct": 0,
-      "down_4pct": 1,
-      "net": -1
-    },
-    {
-      "theme": "AUTONOMOUS SYSTEMS",
-      "up_4pct": 0,
-      "down_4pct": 2,
-      "net": -2
-    },
-    {
-      "theme": "INDUSTRIAL",
-      "up_4pct": 1,
-      "down_4pct": 3,
-      "net": -2
-    },
-    {
-      "theme": "AI INFRASTRUCTURE",
-      "up_4pct": 1,
-      "down_4pct": 4,
-      "net": -3
+      "theme": "CYBER",
+      "up_4pct": 6,
+      "down_4pct": 0,
+      "net": 6
     },
     {
       "theme": "TELECOM",
-      "up_4pct": 0,
-      "down_4pct": 3,
-      "net": -3
+      "up_4pct": 3,
+      "down_4pct": 0,
+      "net": 3
     },
     {
       "theme": "SOFTWARE",
+      "up_4pct": 7,
+      "down_4pct": 5,
+      "net": 2
+    },
+    {
+      "theme": "CLOUD",
+      "up_4pct": 1,
+      "down_4pct": 0,
+      "net": 1
+    },
+    {
+      "theme": "QUANTUM",
+      "up_4pct": 2,
+      "down_4pct": 1,
+      "net": 1
+    },
+    {
+      "theme": "CONSUMER",
+      "up_4pct": 1,
+      "down_4pct": 1,
+      "net": 0
+    },
+    {
+      "theme": "DIGITAL ENTERTAINMENT",
+      "up_4pct": 1,
+      "down_4pct": 1,
+      "net": 0
+    },
+    {
+      "theme": "ENERGY",
+      "up_4pct": 4,
+      "down_4pct": 4,
+      "net": 0
+    },
+    {
+      "theme": "INDUSTRIAL",
       "up_4pct": 3,
-      "down_4pct": 7,
-      "net": -4
+      "down_4pct": 3,
+      "net": 0
     },
     {
       "theme": "E-COMMERCE",
-      "up_4pct": 2,
+      "up_4pct": 0,
+      "down_4pct": 1,
+      "net": -1
+    },
+    {
+      "theme": "HEALTHCARE",
+      "up_4pct": 6,
       "down_4pct": 7,
-      "net": -5
+      "net": -1
+    },
+    {
+      "theme": "PHOTONICS",
+      "up_4pct": 0,
+      "down_4pct": 1,
+      "net": -1
     },
     {
       "theme": "EV",
       "up_4pct": 0,
-      "down_4pct": 5,
-      "net": -5
-    },
-    {
-      "theme": "QUANTUM",
-      "up_4pct": 0,
-      "down_4pct": 5,
-      "net": -5
-    },
-    {
-      "theme": "SPACE",
-      "up_4pct": 0,
-      "down_4pct": 5,
-      "net": -5
+      "down_4pct": 2,
+      "net": -2
     },
     {
       "theme": "FINTECH",
-      "up_4pct": 2,
-      "down_4pct": 8,
+      "up_4pct": 1,
+      "down_4pct": 7,
       "net": -6
     },
     {
-      "theme": "DEFENSE",
+      "theme": "COMMODITIES",
+      "up_4pct": 1,
+      "down_4pct": 8,
+      "net": -7
+    },
+    {
+      "theme": "SEMICONDUCTORS",
       "up_4pct": 0,
       "down_4pct": 7,
       "net": -7
     },
     {
-      "theme": "HEALTHCARE",
-      "up_4pct": 4,
-      "down_4pct": 22,
-      "net": -18
+      "theme": "AI INFRASTRUCTURE",
+      "up_4pct": 3,
+      "down_4pct": 12,
+      "net": -9
     }
   ],
   "theme_breadth_history": {
     "CYBER": [
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "breadth": 96.0
       }
     ],
     "CLOUD": [
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "breadth": 67.0
       }
     ],
     "REITS": [
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "breadth": 50.0
       }
     ],
     "POWER GRID": [
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "breadth": 76.0
       }
     ],
     "TRANSPORT & LOGISTICS": [
       {
-        "date": "2026-12-28",
-        "breadth": 54.0
+        "date": "2026-12-29",
+        "breadth": 55.0
       }
     ],
     "SOCIAL MEDIA": [
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "breadth": 75.0
       }
     ],
     "TELECOM": [
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "breadth": 67.0
       }
     ],
     "DIGITAL ENTERTAINMENT": [
       {
-        "date": "2026-12-28",
-        "breadth": 56.0
-      }
-    ],
-    "FIBER OPTICS": [
-      {
-        "date": "2026-12-28",
-        "breadth": 100.0
+        "date": "2026-12-29",
+        "breadth": 58.0
       }
     ],
     "RESHORING": [
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "breadth": 61.0
       }
     ],
     "DEFENSE": [
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "breadth": 61.0
       }
     ],
     "ENERGY": [
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "breadth": 43.0
+      }
+    ],
+    "FIBER OPTICS": [
+      {
+        "date": "2026-12-29",
+        "breadth": 50.0
       }
     ],
     "CONSUMER": [
       {
-        "date": "2026-12-28",
-        "breadth": 38.0
-      }
-    ],
-    "HEALTHCARE": [
-      {
-        "date": "2026-12-28",
-        "breadth": 46.0
+        "date": "2026-12-29",
+        "breadth": 37.0
       }
     ],
     "SOFTWARE": [
       {
-        "date": "2026-12-28",
-        "breadth": 41.0
+        "date": "2026-12-29",
+        "breadth": 43.0
+      }
+    ],
+    "HEALTHCARE": [
+      {
+        "date": "2026-12-29",
+        "breadth": 45.0
       }
     ],
     "INDUSTRIAL": [
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "breadth": 42.0
       }
     ],
     "AI INFRASTRUCTURE": [
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "breadth": 44.0
       }
     ],
     "GLP-1 / OBESITY": [
       {
-        "date": "2026-12-28",
-        "breadth": 28.0
+        "date": "2026-12-29",
+        "breadth": 24.0
       }
     ],
     "QUANTUM": [
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "breadth": 58.0
       }
     ],
     "ROBOTICS": [
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "breadth": 45.0
       }
     ],
     "E-COMMERCE": [
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "breadth": 36.0
       }
     ],
     "VR/AR": [
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "breadth": 40.0
       }
     ],
     "FINTECH": [
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "breadth": 20.0
       }
     ],
     "SPACE": [
       {
-        "date": "2026-12-28",
-        "breadth": 33.0
+        "date": "2026-12-29",
+        "breadth": 40.0
       }
     ],
     "SEMICONDUCTORS": [
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "breadth": 25.0
       }
     ],
     "PHOTONICS": [
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "breadth": 38.0
       }
     ],
     "AUTONOMOUS SYSTEMS": [
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "breadth": 43.0
       }
     ],
     "OTHER": [
       {
-        "date": "2026-12-28",
-        "breadth": 49.0
+        "date": "2026-12-29",
+        "breadth": 48.0
       }
     ],
     "EV": [
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "breadth": 35.0
       }
     ],
     "COMMODITIES": [
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "breadth": 20.0
       }
     ]
@@ -576,11 +564,11 @@
   "indices": {
     "SPY": {
       "name": "S&P 500",
-      "price": 736.12,
-      "ema10": 728.54,
-      "ema21": 725.63,
+      "price": 736.27,
+      "ema10": 728.56,
+      "ema21": 725.65,
       "sma50": 735.34,
-      "sma200": 733.65,
+      "sma200": 733.66,
       "above_ema10": true,
       "above_ema21": true,
       "above_sma50": true,
@@ -588,10 +576,10 @@
     },
     "QQQ": {
       "name": "NASDAQ 100",
-      "price": 674.59,
-      "ema10": 668.91,
-      "ema21": 663.54,
-      "sma50": 670.12,
+      "price": 674.72,
+      "ema10": 668.93,
+      "ema21": 663.55,
+      "sma50": 670.13,
       "sma200": 687.47,
       "above_ema10": true,
       "above_ema21": true,
@@ -600,9 +588,9 @@
     },
     "IWM": {
       "name": "Russell 2000",
-      "price": 266.37,
-      "ema10": 266.23,
-      "ema21": 267.06,
+      "price": 266.58,
+      "ema10": 266.27,
+      "ema21": 267.08,
       "sma50": 271.23,
       "sma200": 278.83,
       "above_ema10": true,
@@ -612,10 +600,10 @@
     },
     "DIA": {
       "name": "Dow Jones",
-      "price": 503.93,
-      "ema10": 498.92,
-      "ema21": 499.05,
-      "sma50": 507.27,
+      "price": 503.8,
+      "ema10": 498.89,
+      "ema21": 499.03,
+      "sma50": 507.26,
       "sma200": 505.69,
       "above_ema10": true,
       "above_ema21": true,
