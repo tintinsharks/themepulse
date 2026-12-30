@@ -49,6 +49,9 @@
     "api/options.js": {
       "maxDuration": 25
     },
+    "api/schwab-callback.js": {
+      "maxDuration": 15
+    },
     "api/brief-why.js": {
       "maxDuration": 60
     }

@@ -13,6 +13,7 @@
 import { requireAuth } from "./auth.js";
 import { applyCors } from "./_lib/cors.js";
 import { createLruCache, fetchYahooWithCrumb, YAHOO_USER_AGENT } from "./_lib/yahoo.js";
+import { fetchSchwabOptionsFull } from "./_lib/schwab.js";
 import { RISK_FREE_RATE, bsGreeks, bsPrice } from "../src/lead/optionsMath.js";
 
 export const config = { maxDuration: 25 };
@@ -20,6 +21,7 @@ export const config = { maxDuration: 25 };
 const UA = YAHOO_USER_AGENT;
 
 // ── Warm bounded LRU caches (module-level across warm Vercel invocations) ────
+const _schwabFullCache = createLruCache(250);
 const _nasdaqFullCache = createLruCache(250);
 const _cboeFullCache = createLruCache(250);
 const _yahooCache = createLruCache(250);
@@ -806,13 +808,34 @@ async function fetchYahooBundle(
   return payload;
 }
 
+// ── Tier-0 Primary Source: Charles Schwab Market Data Production (real-time OPRA + Greeks) ──
+async function fetchSchwabCached(ticker, ttlMs = CHAIN_TTL_MS, { bypassCache = false, timeoutMs = 8000 } = {}) {
+  if (!bypassCache) {
+    const cached = cacheGet(_schwabFullCache, ticker);
+    if (cached) return cached;
+  }
+  const full = await fetchSchwabOptionsFull(ticker, { timeoutMs });
+  if (full) cacheSet(_schwabFullCache, ticker, full, ttlMs);
+  return full;
+}
+
 // ── Unified Fetch:
-//   - Single-ticker Studio (`compact: false`): Nasdaq OPRA live first → fresh Cboe → Yahoo v7
-//   - Batch Screener (`compact: true`): Fresh Cboe CDN first (zero rate limit) → Nasdaq only when Cboe is stale/missing → Yahoo v7
+//   - Tier 0 (always first when connected): Charles Schwab real-time OPRA + Greeks (120 req/min)
+//   - Single-ticker fallback: Nasdaq OPRA live → fresh Cboe → Yahoo v7
+//   - Batch Screener fallback: Fresh Cboe CDN → Nasdaq only on stale/missing → Yahoo v7
 async function fetchTickerBundle(ticker, opts = {}) {
   const isBatch = Boolean(opts.compact);
   const ttl = isBatch ? SCAN_TTL_MS : CHAIN_TTL_MS;
   const bypassCache = Boolean(opts.bypassCache);
+
+  // 0. Charles Schwab Market Data Production (official live OPRA NBBO + thinkorswim Greeks)
+  try {
+    const schFull = await fetchSchwabCached(ticker, ttl, {
+      bypassCache,
+      timeoutMs: isBatch ? 6500 : 8000,
+    });
+    if (schFull) return sliceCboeBundle(schFull, opts);
+  } catch { /* fall through to public fallbacks */ }
 
   if (isBatch) {
     let cboeFull = null;

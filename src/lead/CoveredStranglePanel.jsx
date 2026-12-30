@@ -979,6 +979,8 @@ export function CoveredStranglePanel({
   const [chainLoading, setChainLoading] = useState(false);
   const [chainError, setChainError] = useState(null);
   const [chainRefreshNonce, setChainRefreshNonce] = useState(0);
+  const [schwabStatus, setSchwabStatus] = useState(null); // { configured, connected, expiresInHours, needsReconnect }
+  const [schwabBusy, setSchwabBusy] = useState(false);
   const [bars, setBars] = useState(() => ohlcStore.getCached(initialTicker, "1d") || []);
   const [barsLoading, setBarsLoading] = useState(false);
 
@@ -1341,6 +1343,46 @@ export function CoveredStranglePanel({
       });
     return () => ac.abort();
   }, [ticker, selectedExpUnix, chainRefreshNonce]);
+
+  // Check Charles Schwab Market Data API connection status once on mount
+  useEffect(() => {
+    let alive = true;
+    authFetch("/api/schwab-callback?action=status")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        if (alive && json?.ok) setSchwabStatus(json);
+      })
+      .catch(() => {});
+    // If just returned from Schwab OAuth redirect, force-refresh chain & clean URL param
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get("schwab") === "connected") {
+        url.searchParams.delete("schwab");
+        window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+        setChainRefreshNonce((n) => n + 1);
+      }
+    } catch { /* ignore */ }
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const handleConnectSchwab = async () => {
+    setSchwabBusy(true);
+    try {
+      const r = await authFetch("/api/schwab-callback?action=login");
+      const json = await r.json().catch(() => ({}));
+      if (r.ok && json?.authUrl) {
+        window.location.href = json.authUrl;
+        return;
+      }
+      setChainError(json?.error || "Unable to start Schwab login — verify SCHWAB_CLIENT_ID / SECRET in Vercel.");
+    } catch (e) {
+      setChainError(e?.message || "Schwab login failed");
+    } finally {
+      setSchwabBusy(false);
+    }
+  };
 
   // Subscribe to real-time 30s live stock quote so spot never lags 15m/days behind delayed option feeds
   const { quotes: liveQuotes } = useLiveQuotes(ticker ? [ticker] : []);
@@ -1807,10 +1849,78 @@ export function CoveredStranglePanel({
                   ER {erDays}d ({stock?.earnings_display || "—"})
                 </span>
               )}
+              {bundle?.ticker === ticker && bundle?.source && (
+                <span
+                  title={`Live option chain source: ${String(bundle.source).toUpperCase()}`}
+                  style={{
+                    fontSize: 9,
+                    fontWeight: 800,
+                    padding: "1px 5px",
+                    borderRadius: 4,
+                    color: bundle.source === "schwab" ? green : bundle.source === "nasdaq" ? cyan : textMuted,
+                    background:
+                      bundle.source === "schwab"
+                        ? `${green}1a`
+                        : bundle.source === "nasdaq"
+                          ? `${cyan}18`
+                          : "transparent",
+                    border: `1px solid ${
+                      bundle.source === "schwab"
+                        ? `${green}55`
+                        : bundle.source === "nasdaq"
+                          ? `${cyan}44`
+                          : border
+                    }`,
+                  }}
+                >
+                  {String(bundle.source).toUpperCase()}
+                </span>
+              )}
             </div>
           </div>
 
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+            {schwabStatus?.configured && (
+              <button
+                type="button"
+                onClick={handleConnectSchwab}
+                disabled={schwabBusy}
+                title={
+                  schwabStatus.connected
+                    ? `Schwab Market Data API connected (${Math.round(schwabStatus.expiresInHours || 0)}h remaining on 7-day token — click to renew)`
+                    : "Connect Charles Schwab Market Data Production for real-time OPRA options & thinkorswim Greeks"
+                }
+                style={{
+                  background:
+                    schwabStatus.connected && !schwabStatus.needsReconnect
+                      ? "rgba(74,222,128,0.12)"
+                      : "rgba(251,191,36,0.14)",
+                  border: `1px solid ${
+                    schwabStatus.connected && !schwabStatus.needsReconnect
+                      ? "rgba(74,222,128,0.48)"
+                      : "rgba(251,191,36,0.55)"
+                  }`,
+                  color:
+                    schwabStatus.connected && !schwabStatus.needsReconnect
+                      ? green
+                      : gold,
+                  borderRadius: 6,
+                  padding: "4px 9px",
+                  fontFamily: MONO,
+                  fontSize: 10.5,
+                  fontWeight: 800,
+                  cursor: schwabBusy ? "wait" : "pointer",
+                }}
+              >
+                {schwabBusy
+                  ? "Connecting…"
+                  : schwabStatus.connected && !schwabStatus.needsReconnect
+                    ? `● Schwab Live (${Math.max(1, Math.round((schwabStatus.expiresInHours || 24) / 24))}d)`
+                    : schwabStatus.connected
+                      ? `↻ Renew Schwab (${Math.max(1, Math.round(schwabStatus.expiresInHours || 0))}h)`
+                      : "⚡ Connect Schwab"}
+              </button>
+            )}
             <button
               type="button"
               onClick={() => setChainRefreshNonce((n) => n + 1)}
