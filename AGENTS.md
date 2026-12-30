@@ -55,9 +55,9 @@ Whenever guiding the user through **any trade idea, entry, add/pyramid, stop adj
 - **Defined-Risk Income Overlay (`21–35 DTE`, Always `ER-Safe`):**
   - **Put Credit Spread (`~0.18–0.20Δ` short put seated below `50d SMA` + `~0.06Δ` long put wing below it):** Collects high-probability credit, caps put-leg risk at **`$1.5K–$2.5K`**, eliminates forced 100-share assignment, and frees `~$20K+` of buying power vs. a naked cash-secured put.
   - **Covered Call (`~0.15–0.20Δ`, `+12–18%` OTM on `100` shares):** Adds credit + downside dip cushion without choking normal swings. Skip long call wings (`+$330C`) — the uncapped shares already handle extreme upside for `$0`.
-- **Two-Tier Downside Defense:**
-  1. **Hard Stop on Uncapped Shares** (`~ -4%` to `-5%`, e.g., `50 sh` stop @ `$251.11` on `CRWD`) — trims `1/3` of equity automatically without colliding with Fidelity's covered-call shares.
-  2. **Full Campaign Eject Level** (just below key structure / pivot, e.g., `$247` on `CRWD`, capping total net loss near `~$2.2K–$2.5K` after call cushion + put wing): **① BTC short call first → ② Sell remaining covered shares → ③ Close put credit spread**.
+- **Two-Tier Downside Defense (Hard `-$2,000` Max-Loss Eject Rule):**
+  1. **Hard Stop on Uncapped Shares** (`~ -4%` to `-4.5%`, e.g., `50 sh` stop @ `$251.11` on `CRWD`) — trims `1/3` of equity automatically without colliding with Fidelity's covered-call shares.
+  2. **Mandatory `-$2,000` Full Campaign Eject Level (ALL Scenarios):** Every Put-Protected Covered Strangle MUST have an exact pre-calculated Full Eject price that caps **total combined net loss (Stock + Put Spread Mark + Short Call Cushion) at `-$2,000` MAX** (evaluated early before theta helps). If touched: **① BTC short call first → ② Sell remaining covered shares → ③ Close put credit spread**. Never size or set an eject that risks `> $2,000`.
 - **Profit-Taking Discipline:** Place **GTC limit orders at `50%` max profit** on both the put credit spread and short call to lock gains early and reset on the next base.
 - **Regime Fit:** Default flagship structure in **CAUTION / RED LIGHT / Chop** markets (and anytime a leader is basing); in explosive **GREEN LIGHT (`Hold Rate >= 65%`, `ZVR >= 2.0×`)** breakouts, optionally leave shares uncapped for Days 1–10 before layering the strangle.
 - **5 Non-Negotiable Risk Guardrails (Downside & Execution Discipline):**

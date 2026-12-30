@@ -530,10 +530,10 @@ function StrangleTechnicalChartSVG({
             />
             <rect x={W - pad.r + 3} y={sy(ejectPx) - 9} width={71} height={18} rx="4" fill="rgba(248,113,113,0.22)" stroke="#f87171" />
             <text x={W - pad.r + 38.5} y={sy(ejectPx) + 3.5} textAnchor="middle" fontSize={9} fontFamily={MONO} fontWeight={800} fill="#f87171">
-              EJT ${ejectPx}
+              EJT ${Math.round(ejectPx)}
             </text>
             <text x={pad.l + 6} y={sy(ejectPx) + 12} fontSize={9.5} fontFamily={MONO} fontWeight={800} fill="#f87171">
-              FULL EJECT {fmtPx(ejectPx)} (CLOSE CALL + ALL SH + PUT SPREAD)
+              🚨 -$2K FULL EJECT {fmtPx(ejectPx)} (CLOSE CALL + ALL SH + PUT SPREAD)
             </text>
           </g>
         )}
@@ -1388,7 +1388,9 @@ export function CoveredStranglePanel({
       );
     }
     parts.push(
-      `Net Credit ${fmtUsd(campaign.totalCredit, true)} | Net Basis ${fmtPx(campaign.netBasis)} | Max Cap ${fmtUsd(campaign.totalMaxCapital)}`
+      `Net Credit ${fmtUsd(campaign.totalCredit, true)} | Net Basis ${fmtPx(campaign.netBasis)} | Max Cap ${fmtUsd(campaign.totalMaxCapital)}${
+        campaign.eject2k ? ` | -$2K Eject ${fmtPx(campaign.eject2k.ejectPx)} (${campaign.eject2k.distPct.toFixed(1)}%)` : ""
+      }`
     );
     return parts.join(" · ");
   }, [campaign, activeChain?.date, ticker, putQty, activePut, activePutWing, callQty, activeCall, activeCallWing]);
@@ -2261,9 +2263,9 @@ export function CoveredStranglePanel({
           putWingStrike={campaign?.putWingStrike ?? null}
           callWingStrike={campaign?.callWingStrike ?? null}
           entryPx={activePosition ? activePosition.entryPx : null}
-          stopPx={activePosition ? activePosition.stopPx : null}
-          stopShares={activePosition ? activePosition.stopShares : null}
-          ejectPx={activePosition ? activePosition.defensePx : null}
+          stopPx={activePosition ? activePosition.stopPx : campaign?.eject2k?.uncappedStopPx ?? null}
+          stopShares={activePosition ? activePosition.stopShares : (campaign?.uncappedShares || null)}
+          ejectPx={campaign?.eject2k?.ejectPx ?? activePosition?.defensePx ?? null}
           hoverStrike={hoverInfo.strike}
           hoverSide={hoverInfo.side}
           expectedMove={ladders.expectedMove}
@@ -2300,7 +2302,8 @@ export function CoveredStranglePanel({
         expirations={annotatedExps}
         activeChain={activeChain}
         sma50={techZones?.sma50 ?? null}
-        ejectPx={activePosition ? activePosition.defensePx : null}
+        ejectPx={campaign?.eject2k?.ejectPx ?? activePosition?.defensePx ?? null}
+        eject2k={campaign?.eject2k ?? null}
         selectedExpUnix={activeExpUnix}
         onSelectExp={(unix) => {
           setSelectedExpUnix(unix);

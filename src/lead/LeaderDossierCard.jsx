@@ -1263,6 +1263,22 @@ export function LeaderDossierCard({
                         <span style={{ color: capColor, fontWeight: 700, fontSize: 9.5 }}>
                           Max Cap ${(st.totalMaxCapital / 1000).toFixed(1)}K {st.withinCap ? "✓" : "> $100K"}
                         </span>
+                        {st.eject2k && (
+                          <span
+                            title={`Hard -$2,000 Full Campaign Eject (Stock ${Math.round(st.eject2k.stockPnl)} · Put ${Math.round(st.eject2k.putPnl)} · Call +${Math.round(st.eject2k.callPnl)} = -$2,000 max)`}
+                            style={{
+                              color: st.eject2k.tightWarning ? "#fbbf24" : "#f87171",
+                              background: "rgba(248,113,113,0.12)",
+                              border: "1px solid rgba(248,113,113,0.42)",
+                              borderRadius: 4,
+                              padding: "0.5px 5px",
+                              fontWeight: 800,
+                              fontSize: 9.5,
+                            }}
+                          >
+                            🚨 -$2K Eject {fmtPx(st.eject2k.ejectPx)} ({st.eject2k.distPct.toFixed(1)}%)
+                          </span>
+                        )}
                         {st.putSpreadBtc != null && (
                           <span style={{ color: textMuted, fontSize: 9.5 }}>
                             Put 50% GTC ${st.putSpreadBtc.toFixed(2)}

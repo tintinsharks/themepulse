@@ -798,6 +798,21 @@ export function evaluateCoveredStrangleCampaign({
     };
   }
 
+  // Exact -$2,000 Max-Loss Full Campaign Eject Price (evaluated conservatively early at dte-4
+  // before theta helps, accounting for stock + put spread mark + short call profit cushion)
+  const eject2k = computeMaxLossEjectPlan({
+    entryPx: effEntry,
+    shares: effShares,
+    putContract,
+    callContract,
+    putWingContract: hasPutWing ? putWingContract : null,
+    callWingContract: hasCallWing ? callWingContract : null,
+    putQty: pQty,
+    callQty: cQty,
+    dte: effDte,
+    maxLossUsd: 2000,
+  });
+
   // Expiration Payoff Curve (Covered Strangle / Wings vs Plain Stock) from -32% to +38% of spot
   const minPx = round2(effSpot * 0.68);
   const maxPx = round2(effSpot * 1.38);
@@ -877,6 +892,15 @@ export function evaluateCoveredStrangleCampaign({
       status: spreadsOk ? "pass" : "warn",
     },
     {
+      id: "eject2k",
+      label: eject2k
+        ? eject2k.tightWarning
+          ? `-$2K Eject $${eject2k.ejectPx.toFixed(2)} (${eject2k.distPct.toFixed(1)}%) — tight room, reduce shares`
+          : `-$2K Hard Eject $${eject2k.ejectPx.toFixed(2)} (${eject2k.distPct.toFixed(1)}%) caps max loss`
+        : "Unable to solve -$2K eject",
+      status: !eject2k ? "warn" : eject2k.tightWarning ? "warn" : "pass",
+    },
+    {
       id: "cooldown",
       label: onCooldown ? `${ticker} on 30d 2-Strike Cooldown` : "Clear of 2-Strike Cooldown",
       status: onCooldown ? "fail" : "pass",
@@ -929,6 +953,7 @@ export function evaluateCoveredStrangleCampaign({
     assignedAvgBasis,
     downsideCushionPct,
     eject50d,
+    eject2k,
     putBtcTarget: pMid > 0 ? round2(pMid * 0.5) : null,
     callBtcTarget: cMid > 0 ? round2(cMid * 0.5) : null,
     payoffPoints,
@@ -1039,5 +1064,112 @@ export function computeRiskBasedStrangleSize({
     stopPct: round1((riskPerShare / px) * 100),
     estRiskUsd: round2(roundedShares * riskPerShare),
     note: `${roundedShares} sh ($${(stockCost / 1000).toFixed(1)}K) · ${lots}× lots · ${uncappedShares} uncapped · $${Math.round(roundedShares * riskPerShare).toLocaleString()} @ -${round1((riskPerShare / px) * 100)}%`,
+  };
+}
+
+/**
+ * Solve for the exact underlying Full Campaign Eject price that strictly caps total net
+ * campaign loss (Stock + Put Spread Mark + Short Call Cushion) at `-maxLossUsd` (default -$2,000),
+ * evaluated conservatively early in the campaign (`remDte = max(1, dte - 4)` before theta helps).
+ */
+export function computeMaxLossEjectPlan({
+  entryPx,
+  shares = 150,
+  putContract = null,
+  callContract = null,
+  putWingContract = null,
+  callWingContract = null,
+  putQty = 1,
+  callQty = 1,
+  dte = 28,
+  maxLossUsd = 2000,
+} = {}) {
+  const effEntry = toPos(entryPx);
+  const effShares = Math.max(0, Number(shares) || 0);
+  const pQty = Math.max(0, Number(putQty) || 0);
+  const cQty = Math.max(0, Number(callQty) || 0);
+  const targetLoss = -Math.abs(toPos(maxLossUsd) ?? 2000);
+  if (!effEntry || (effShares === 0 && pQty === 0)) return null;
+
+  const effDte = Math.max(2, Math.round(toNum(dte) ?? 28));
+  // Conservative early-drop DTE (4 days after entry — minimal theta decay)
+  const remDte = Math.max(1, effDte - 4);
+  const remT = remDte / 365;
+
+  const pStrike = putContract ? toPos(putContract.strike) : null;
+  const pMid = putContract ? toNum(putContract.mid) ?? 0 : 0;
+  const pIv = toPos(putContract?.iv) ?? 0.50;
+  const hasPutWing = Boolean(putWingContract && pQty > 0 && pStrike && toPos(putWingContract.strike) < pStrike);
+  const pwStrike = hasPutWing ? toPos(putWingContract.strike) : null;
+  const pwMid = hasPutWing ? toNum(putWingContract.mid) ?? 0 : 0;
+  const pwIv = hasPutWing ? toPos(putWingContract?.iv) ?? pIv + 0.02 : pIv + 0.02;
+
+  const cStrike = callContract ? toPos(callContract.strike) : null;
+  const cMid = callContract ? toNum(callContract.mid) ?? 0 : 0;
+  const cIv = toPos(callContract?.iv) ?? 0.48;
+  const hasCallWing = Boolean(callWingContract && cQty > 0 && cStrike && toPos(callWingContract.strike) > cStrike);
+  const cwStrike = hasCallWing ? toPos(callWingContract.strike) : null;
+  const cwMid = hasCallWing ? toNum(callWingContract.mid) ?? 0 : 0;
+  const cwIv = hasCallWing ? toPos(callWingContract?.iv) ?? cIv + 0.02 : cIv + 0.02;
+
+  const evalAt = (px) => {
+    const stockPnl = (px - effEntry) * effShares;
+    let putPnl = 0;
+    if (pStrike && pQty > 0) {
+      const pMark = bsPrice(px, pStrike, remT, RISK_FREE_RATE, pIv, "put");
+      const pwMark = hasPutWing ? bsPrice(px, pwStrike, remT, RISK_FREE_RATE, pwIv, "put") : 0;
+      putPnl = ((pMid - pMark) + (hasPutWing ? pwMark - pwMid : 0)) * 100 * pQty;
+    }
+    let callPnl = 0;
+    if (cStrike && cQty > 0) {
+      const cMark = bsPrice(px, cStrike, remT, RISK_FREE_RATE, cIv, "call");
+      const cwMark = hasCallWing ? bsPrice(px, cwStrike, remT, RISK_FREE_RATE, cwIv, "call") : 0;
+      callPnl = ((cMid - cMark) + (hasCallWing ? cwMark - cwMid : 0)) * 100 * cQty;
+    }
+    return {
+      stockPnl: round2(stockPnl),
+      putPnl: round2(putPnl),
+      callPnl: round2(callPnl),
+      totalNet: round2(stockPnl + putPnl + callPnl),
+    };
+  };
+
+  // Binary search for exact px in [0.15 * entry, entry] where evalAt(px).totalNet === targetLoss
+  let lo = effEntry * 0.15;
+  let hi = effEntry;
+  if (evalAt(lo).totalNet > targetLoss) {
+    // Even an -85% crash loses less than $2,000 (very small position)
+    const floor = evalAt(lo);
+    return {
+      maxLossUsd: Math.abs(targetLoss),
+      ejectPx: round2(lo),
+      distPct: round1(((lo - effEntry) / effEntry) * 100),
+      remDte,
+      ...floor,
+      uncappedStopPx: round2(effEntry * 0.95),
+      tightWarning: false,
+    };
+  }
+
+  for (let i = 0; i < 34; i++) {
+    const mid = (lo + hi) / 2;
+    if (evalAt(mid).totalNet < targetLoss) lo = mid;
+    else hi = mid;
+  }
+
+  const ejectPx = round2((lo + hi) / 2);
+  const distPct = round1(((ejectPx - effEntry) / effEntry) * 100);
+  const snap = evalAt(ejectPx);
+  // Suggested broker stop on uncapped shares sits ~1% above ejectPx (or -4% max)
+  const uncappedStopPx = round2(Math.min(effEntry * 0.985, ejectPx * 1.012));
+
+  return {
+    maxLossUsd: Math.abs(targetLoss),
+    ejectPx,
+    distPct,
+    remDte,
+    ...snap,
+    uncappedStopPx,
+    tightWarning: Math.abs(distPct) < 2.8,
   };
 }

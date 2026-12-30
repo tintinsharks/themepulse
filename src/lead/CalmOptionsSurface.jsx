@@ -82,6 +82,7 @@ export function CalmOptionsSurface({
   activeChain = null,
   sma50 = null,
   ejectPx = null,
+  eject2k = null,
   selectedExpUnix = null,
   onSelectExp = null,
   shares = 150,
@@ -187,6 +188,15 @@ export function CalmOptionsSurface({
     return Math.abs(strikes[idx] - sma50) / sma50 <= 0.04 ? idx : -1;
   }, [strikes, sma50]);
 
+  const effEjectPx = eject2k?.ejectPx ?? ejectPx ?? null;
+  const ejectIdx = useMemo(() => {
+    if (!strikes.length || !(effEjectPx > 0)) return -1;
+    return strikes.reduce(
+      (best, k, i) => (Math.abs(k - effEjectPx) < Math.abs(strikes[best] - effEjectPx) ? i : best),
+      0
+    );
+  }, [strikes, effEjectPx]);
+
   const lpIdx = lpK != null ? strikes.indexOf(lpK) : -1;
   const spIdx = spK != null ? strikes.indexOf(spK) : -1;
   const scIdx = scK != null ? strikes.indexOf(scK) : -1;
@@ -245,6 +255,7 @@ export function CalmOptionsSurface({
   const uncappedSh = campaign?.uncappedShares ?? Math.max(0, shares - callQty * 100);
   const upsideLocked = campaign?.upsideTotalAtCallStrikePnl ?? null;
   const maxPutRisk = campaign?.maxPutSpreadLoss ?? null;
+  const showDropAtPut = dropAtShortPutPnl;
 
   return (
     <div
@@ -559,6 +570,7 @@ export function CalmOptionsSurface({
             const isCall = idx === scIdx;
             const isSpot = idx === atmIdx;
             const isSma50 = idx === sma50Idx;
+            const isEjectCol = idx === ejectIdx;
             const isHover = idx === hoverIdx;
             const inSpreadBridge = lpIdx >= 0 && spIdx >= 0 && idx > lpIdx && idx < spIdx;
             const inSweetSpot = spIdx >= 0 && scIdx >= 0 && idx > spIdx && idx < scIdx;
@@ -623,19 +635,23 @@ export function CalmOptionsSurface({
                 }}
               >
                 <span>{Number.isInteger(px) ? px : px.toFixed(1)}</span>
-                {isSma50 && (
+                {(isEjectCol || isSma50) && (
                   <span
-                    title={`50-day moving average ($${sma50.toFixed(2)})`}
+                    title={
+                      isEjectCol
+                        ? `🚨 -$2,000 Hard Full Eject at $${effEjectPx.toFixed(2)}`
+                        : `50-day moving average ($${sma50.toFixed(2)})`
+                    }
                     style={{
                       position: "absolute",
                       bottom: -11,
                       fontSize: 7.5,
                       fontWeight: 800,
-                      color: cyan,
+                      color: isEjectCol ? red : cyan,
                       lineHeight: 1,
                     }}
                   >
-                    50d
+                    {isEjectCol ? "EJT" : "50d"}
                   </span>
                 )}
               </button>
@@ -778,11 +794,11 @@ export function CalmOptionsSurface({
           gap: 10,
         }}
       >
-        {/* Outcome 1: If Stock Drops */}
+        {/* Outcome 1: Mandatory -$2,000 Hard Full Eject */}
         <div
           style={{
             background: bgTile,
-            border: `1px solid rgba(244, 63, 94, 0.28)`,
+            border: `1px solid rgba(244, 63, 94, 0.42)`,
             borderRadius: 10,
             padding: "10px 12px",
             display: "flex",
@@ -790,21 +806,34 @@ export function CalmOptionsSurface({
             gap: 4,
           }}
         >
-          <div style={{ fontSize: 11, fontWeight: 700, color: red }}>
-            1. If {ticker} drops {spK ? `to ${fmtStrike(spK)}` : ""}
+          <div style={{ fontSize: 11, fontWeight: 800, color: red }}>
+            1. 🚨 -$2K Max-Loss Eject {effEjectPx ? `@ $${effEjectPx.toFixed(2)}` : ""}
           </div>
-          <div style={{ fontFamily: MONO, fontSize: 15, fontWeight: 800, color: text }}>
-            {dropAtShortPutPnl != null ? fmtUsd(dropAtShortPutPnl, true) : "—"}
-            <span style={{ fontSize: 10.5, fontWeight: 500, color: textMuted, marginLeft: 6 }}>
-              at {fmtStrike(spK)}
-            </span>
+          <div style={{ fontFamily: MONO, fontSize: 15, fontWeight: 800, color: red }}>
+            {eject2k ? `${fmtUsd(eject2k.totalNet, true)} MAX` : showDropAtPut != null ? fmtUsd(showDropAtPut, true) : "−$2,000 MAX"}
+            {eject2k && (
+              <span
+                style={{
+                  fontSize: 10.5,
+                  fontWeight: 700,
+                  color: eject2k.tightWarning ? amber : textDim,
+                  marginLeft: 6,
+                }}
+              >
+                ({eject2k.distPct.toFixed(1)}%{eject2k.tightWarning ? " ⚠ tight" : ""})
+              </span>
+            )}
           </div>
-          <div style={{ fontSize: 11, color: textDim, lineHeight: 1.4 }}>
-            {lpK != null && maxPutRisk != null ? (
+          <div style={{ fontSize: 10.5, color: textDim, lineHeight: 1.4 }}>
+            {eject2k ? (
               <>
-                Your <strong style={{ color: teal }}>+{fmtStrike(lpK)}P floor</strong> caps put-spread risk at{" "}
-                <strong style={{ color: text }}>{fmtUsd(maxPutRisk)}</strong> max
-                {ejectPx ? ` · Full eject rule @ $${ejectPx.toFixed(0)}.` : "."}
+                <span style={{ fontFamily: MONO, fontSize: 10 }}>
+                  Sh {fmtUsd(eject2k.stockPnl, true)} · Put {fmtUsd(eject2k.putPnl, true)} · Call{" "}
+                  <strong style={{ color: green }}>{fmtUsd(eject2k.callPnl, true)}</strong>
+                </span>
+                <br />
+                Exit at <strong style={{ color: text }}>${eject2k.ejectPx.toFixed(2)}</strong>: BTC Call → Sell all sh → Close Put Spread.
+                {lpK != null && maxPutRisk != null ? ` (+$${lpK}P caps put risk @ ${fmtUsd(maxPutRisk)})` : ""}
               </>
             ) : (
               <>Options credit cushions your stock by ${(campaign?.creditPerShare ?? 0).toFixed(2)}/sh.</>

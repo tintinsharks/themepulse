@@ -5,6 +5,7 @@ import {
   buildStrangleStrikeLadders,
   computeActiveCampaignLivePnl,
   computeCampaignEjectEstimate,
+  computeMaxLossEjectPlan,
   computeRiskBasedStrangleSize,
   evaluateCoveredStrangleCampaign,
   extractTechnicalZones,
@@ -257,4 +258,24 @@ test("computeRiskBasedStrangleSize enforces $2K risk, 130-sh minimum, 70% runner
   assert.equal(pricey.eligible, false);
   assert.equal(pricey.lots, 0);
   assert.equal(pricey.shares, 60);
+});
+
+test("computeMaxLossEjectPlan solves exact Full Eject price capping total net loss at -$2,000", () => {
+  const plan = computeMaxLossEjectPlan({
+    entryPx: 264.82,
+    shares: 150,
+    putContract: { strike: 235, mid: 3.89, iv: 0.56 },
+    putWingContract: { strike: 215, mid: 1.16, iv: 0.58 },
+    callContract: { strike: 305, mid: 2.36, iv: 0.54 },
+    putQty: 1,
+    callQty: 1,
+    dte: 24,
+    maxLossUsd: 2000,
+  });
+  assert.ok(plan);
+  assert.equal(plan.maxLossUsd, 2000);
+  assert.ok(plan.ejectPx > 248 && plan.ejectPx < 256, `Expected CRWD -$2K eject near $250-$254, got ${plan.ejectPx}`);
+  assert.ok(Math.abs(plan.totalNet - -2000) <= 5, `Expected totalNet ≈ -$2000, got ${plan.totalNet}`);
+  assert.ok(plan.callPnl > 0, "Short call should provide positive cushion on drop");
+  assert.ok(plan.putPnl < 0, "Put spread should widen early on drop");
 });
