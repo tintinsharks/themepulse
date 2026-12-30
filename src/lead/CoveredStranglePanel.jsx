@@ -19,6 +19,7 @@ import {
   listStrangleExpirations,
   pickDefaultStrangleExpiration,
 } from "./coveredStrangleMath.js";
+import CalmOptionsSurface from "./CalmOptionsSurface.jsx";
 
 const ACTIVE_STRANGLES_KEY = "tp-active-strangles-v2";
 
@@ -891,15 +892,15 @@ export function CoveredStranglePanel({
   const [activeStrangles, setActiveStrangles] = useState(loadActiveStrangles);
 
   const initialCampaign = useMemo(() => {
-    const byChart = chartTicker
-      ? activeStrangles.find((c) => c.ticker === chartTicker)
-      : null;
-    return byChart || activeStrangles[0] || null;
+    if (chartTicker) {
+      return activeStrangles.find((c) => c.ticker === chartTicker) || null;
+    }
+    return activeStrangles[0] || null;
   }, [activeStrangles, chartTicker]);
 
   const initialTicker = useMemo(() => {
     if (initialCampaign?.ticker) return initialCampaign.ticker;
-    if (chartTicker && stockMap?.[chartTicker]) return chartTicker;
+    if (chartTicker && /^[A-Z0-9.-]{1,10}$/.test(chartTicker)) return chartTicker;
     if (Array.isArray(watchlist) && watchlist.length && stockMap?.[watchlist[0]]) return watchlist[0];
     return stockMap?.CRWD ? "CRWD" : "QQQ";
   }, [initialCampaign, chartTicker, watchlist, stockMap]);
@@ -1020,6 +1021,15 @@ export function CoveredStranglePanel({
     [activeStrangles, loadPositionIntoStudio, onTicker]
   );
 
+  // Sync external chartTicker deep-links (e.g., "Open Studio →" from below-chart card)
+  const prevChartTickerRef = useRef(chartTicker);
+  useEffect(() => {
+    if (chartTicker && chartTicker !== prevChartTickerRef.current) {
+      prevChartTickerRef.current = chartTicker;
+      if (chartTicker !== ticker) selectTicker(chartTicker);
+    }
+  }, [chartTicker, ticker, selectTicker]);
+
   // Fetch 1d OHLC bars for Hero Candlestick Chart + exact MAs/support
   useEffect(() => {
     if (!ticker) return undefined;
@@ -1049,10 +1059,10 @@ export function CoveredStranglePanel({
     };
   }, [ticker]);
 
-  // Fetch live Cboe/Yahoo option chain for ticker + selected expiration
+  // Fetch live Cboe/Yahoo option chain + multi-expiry volatility surface
   useEffect(() => {
     if (!ticker) return undefined;
-    const cacheKey = `${ticker}:${selectedExpUnix || "default"}`;
+    const cacheKey = `surf:${ticker}:${selectedExpUnix || "default"}`;
     const hit = _chainCache.get(cacheKey);
     if (hit && Date.now() - hit.ts < CHAIN_TTL_MS) {
       setBundle(hit.data);
@@ -1063,7 +1073,7 @@ export function CoveredStranglePanel({
     const ac = new AbortController();
     setChainLoading(true);
     setChainError(null);
-    const qs = new URLSearchParams({ ticker, swing: selectedExpUnix ? "0" : "1" });
+    const qs = new URLSearchParams({ ticker, swing: selectedExpUnix ? "0" : "1", surface: "1" });
     if (selectedExpUnix) qs.set("date", String(selectedExpUnix));
     else {
       qs.set("shortPut", "1");
@@ -2129,6 +2139,58 @@ export function CoveredStranglePanel({
           {chainError}
         </div>
       )}
+
+      {/* 3B. Calm Volatility Surface Matrix, Term Structure & Equalizer Payoff Visualizer */}
+      <CalmOptionsSurface
+        ticker={ticker}
+        spot={spot}
+        changePct={bundle?.ticker === ticker ? bundle.changePct : (stock?.chg_1d ?? null)}
+        surface={bundle?.ticker === ticker ? bundle.surface : null}
+        bars={bars}
+        adr20={stock?.adr20 ?? stock?.adr_pct ?? null}
+        erDays={erDays}
+        sma50={techZones?.sma50 ?? null}
+        selectedExpUnix={activeExpUnix}
+        onSelectExp={(unix) => {
+          setSelectedExpUnix(unix);
+          setPendingExpDate(null);
+          setSelectedPutStrike(null);
+          setSelectedCallStrike(null);
+          setSelectedPutWingStrike(null);
+          setSelectedCallWingStrike(null);
+        }}
+        shares={shares}
+        entryPx={effEntryPx}
+        putQty={putQty}
+        callQty={callQty}
+        shortPutStrike={putQty > 0 ? activePut?.strike ?? null : null}
+        longPutStrike={campaign?.putWingStrike ?? null}
+        shortCallStrike={callQty > 0 ? activeCall?.strike ?? null : null}
+        longCallStrike={campaign?.callWingStrike ?? null}
+        onPickPutStrike={(k) => {
+          setSelectedPutStrike(k);
+          if (putQty === 0) setPutQty(1);
+        }}
+        onPickPutSpread={(lo, hi) => {
+          setSelectedPutWingStrike(lo);
+          setSelectedPutStrike(hi);
+          setUsePutWing(true);
+          if (putQty === 0) setPutQty(1);
+        }}
+        onPickCallStrike={(k) => {
+          setSelectedCallStrike(k);
+          if (callQty === 0) setCallQty(1);
+        }}
+        onPickCallSpread={(lo, hi) => {
+          setSelectedCallStrike(lo);
+          setSelectedCallWingStrike(hi);
+          setUseCallWing(true);
+          if (callQty === 0) setCallQty(1);
+        }}
+        onHoverStrike={setHoverInfo}
+        loading={chainLoading}
+        A={A}
+      />
 
       {/* 4. Interactive Strike Ladders (Left) + Campaign Payoff Studio (Right) */}
       <div

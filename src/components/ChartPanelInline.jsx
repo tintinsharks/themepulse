@@ -49,7 +49,11 @@ import {
   rankLiquidLeaders,
 } from "../lead/liquidLeaderMath.js";
 import LeaderDossierCard from "../lead/LeaderDossierCard.jsx";
-import { pickShortPutCandidate } from "../lead/shortPutMath.js";
+import {
+  buildStrangleStrikeLadders,
+  evaluateCoveredStrangleCampaign,
+  listProtectionWings,
+} from "../lead/coveredStrangleMath.js";
 
 const MONO = "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace";
 
@@ -825,20 +829,102 @@ export function ChartPanelInline({
     };
   }, [ticker, putWindow, detailTab]);
 
-  const shortPutCandidate = useMemo(() => {
+  const stranglePreview = useMemo(() => {
     if (!shortPutBundle || shortPutBundle.ticker !== ticker) return null;
+    const chain = shortPutBundle.shortPutChain || shortPutBundle.selected || null;
+    const spot =
+      (typeof shortPutBundle.spot === "number" && shortPutBundle.spot > 0 ? shortPutBundle.spot : null) ??
+      (typeof liveQuote?.px === "number" && liveQuote.px > 0 ? liveQuote.px : null) ??
+      (typeof stockInfo?.px_live === "number" && stockInfo.px_live > 0 ? stockInfo.px_live : null) ??
+      (typeof stockInfo?.close === "number" && stockInfo.close > 0 ? stockInfo.close : null);
+    if (!chain || !spot) return null;
+
     const win = SHORT_PUT_WINDOWS[putWindow] || SHORT_PUT_WINDOWS["25-30"];
-    return pickShortPutCandidate(shortPutBundle, {
-      targetDelta: 0.20,
-      minDte: win.min,
-      maxDte: win.max,
-      stock: stockInfo,
+    const budgetUsd = putBudgetK * 1000;
+    const shares = Math.max(100, Math.round((budgetUsd / spot) / 10) * 10);
+    const lots = Math.max(1, Math.floor((shares * 0.7) / 100));
+    const techZones = {
+      spot,
       ema20: leaderDossier?.emaStack?.ema20 ?? null,
-      sma50: leaderDossier?.emaStack?.ema50 ?? null,
-      earningsDays: erDaysRaw,
-      budgetUsd: putBudgetK * 1000,
+      sma50: leaderDossier?.emaStack?.sma50 ?? null,
+      high52w: stockInfo?.high_52w ?? null,
+    };
+
+    const ladders = buildStrangleStrikeLadders(chain, {
+      spot,
+      fallbackIv: shortPutBundle.iv30 ?? null,
+      techZones,
     });
-  }, [shortPutBundle, ticker, putWindow, putBudgetK, stockInfo, leaderDossier?.emaStack?.ema20, leaderDossier?.emaStack?.ema50, erDaysRaw]);
+    const putContract = ladders.defaultPut || null;
+    const callContract = ladders.defaultCall || null;
+    if (!putContract && !callContract) return null;
+
+    const putWing = putContract
+      ? listProtectionWings(chain, {
+          side: "put",
+          shortStrike: putContract.strike,
+          spot,
+          fallbackIv: shortPutBundle.iv30 ?? null,
+        }).defaultWing
+      : null;
+
+    const evalRes = evaluateCoveredStrangleCampaign({
+      ticker,
+      spot,
+      shares,
+      putContract,
+      callContract,
+      putWingContract: putWing,
+      putQty: putContract ? lots : 0,
+      callQty: callContract ? lots : 0,
+      dte: chain.dte,
+      erDays: erDaysRaw,
+      techZones,
+    });
+    if (!evalRes) return null;
+
+    const putSpreadNetMid = putContract
+      ? Math.max(0, (putContract.mid || 0) - (putWing?.mid || 0))
+      : 0;
+    const putSpreadBtc = putSpreadNetMid > 0 ? Math.round(putSpreadNetMid * 50) / 100 : null;
+    const callBtc = callContract?.mid > 0 ? Math.round(callContract.mid * 50) / 100 : null;
+    const erDays = erDaysRaw != null ? Math.round(erDaysRaw) : null;
+    const erBeforeExpiry = erDays != null && erDays >= 0 && erDays <= chain.dte;
+    const erBufferDays = erDays != null ? Math.round(erDays - chain.dte) : null;
+    const liquid =
+      (!putContract || putContract.liquid) &&
+      (!callContract || callContract.liquid);
+
+    return {
+      ...evalRes,
+      expDate: chain.date || "",
+      source: shortPutBundle.source || "cboe",
+      inTargetDte: chain.dte >= win.min && chain.dte <= win.max,
+      putContract,
+      callContract,
+      putWing,
+      putSpreadNetMid,
+      putSpreadBtc,
+      callBtc,
+      erDays,
+      erBeforeExpiry,
+      erBufferDays,
+      liquid,
+      putBelow50d: putContract?.below50d ?? null,
+    };
+  }, [
+    shortPutBundle,
+    ticker,
+    putWindow,
+    putBudgetK,
+    liveQuote?.px,
+    stockInfo?.px_live,
+    stockInfo?.close,
+    stockInfo?.high_52w,
+    leaderDossier?.emaStack?.ema20,
+    leaderDossier?.emaStack?.sma50,
+    erDaysRaw,
+  ]);
   const erCountdown = erDaysRaw != null
     ? (erDaysRaw === 0 ? "TODAY" : erDaysRaw > 0 ? `${erDaysRaw}d` : `${-erDaysRaw}d ago`)
     : "";
@@ -2446,12 +2532,17 @@ export function ChartPanelInline({
                         A={ARIA}
                         defaultExpanded={true}
                         factorPct={factorScorePct}
-                        shortPut={shortPutCandidate}
-                        shortPutLoading={shortPutLoading}
+                        stranglePreview={stranglePreview}
+                        strangleLoading={shortPutLoading}
                         putWindow={putWindow}
                         onPutWindowChange={setPutWindow}
                         putBudgetK={putBudgetK}
                         onPutBudgetChange={setPutBudgetK}
+                        onOpenStrangle={() =>
+                          window.dispatchEvent(
+                            new CustomEvent("tp-open-strangle", { detail: { ticker } })
+                          )
+                        }
                         headerLeft={(() => {
                           const oneilIx = getCachedOneilIndex(stockMap);
                           const opTop = extractOneilProfile(stockInfo, oneilIx, liveQuote);

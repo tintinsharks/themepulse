@@ -652,12 +652,13 @@ export function LeaderDossierCard({
   defaultExpanded = true,
   headerLeft = null,
   factorPct = null,
-  shortPut = null,
-  shortPutLoading = false,
+  stranglePreview = null,
+  strangleLoading = false,
   putWindow = "25-30",
   onPutWindowChange = null,
   putBudgetK = 40,
   onPutBudgetChange = null,
+  onOpenStrangle = null,
 }) {
   const [expanded, setExpanded] = useState(Boolean(defaultExpanded));
 
@@ -963,44 +964,34 @@ export function LeaderDossierCard({
               )}
             </div>
 
-            {/* Compact 0.20Δ Short Put Readout (25–30d | 30–45d) */}
-            {(shortPut || shortPutLoading || onPutWindowChange) && (() => {
-              const sp = shortPut;
-              const erColor = sp?.erBeforeExpiry ? "#f87171" : sp?.erDays != null ? "#4ade80" : textMuted;
-              const yieldColor = sp?.annYieldPct >= 15 ? "#4ade80" : sp?.annYieldPct >= 10 ? "#38bdf8" : textDim;
-              const supColor = sp?.below50d === true ? "#4ade80" : sp?.below20d === true ? "#38bdf8" : textMuted;
-              const expShort = sp?.expDate
-                ? fmtHeadlineDate(sp.expDate)
-                : "";
-              const neighborTip = sp?.neighbors
-                ? [
-                    sp.neighbors.lower
-                      ? `Lower: $${sp.neighbors.lower.strike}P (${sp.neighbors.lower.delta.toFixed(2)}Δ, Mid $${sp.neighbors.lower.mid.toFixed(2)}, ${sp.neighbors.lower.annYieldPct.toFixed(1)}% ann)`
-                      : null,
-                    sp.neighbors.higher
-                      ? `Higher: $${sp.neighbors.higher.strike}P (${sp.neighbors.higher.delta.toFixed(2)}Δ, Mid $${sp.neighbors.higher.mid.toFixed(2)}, ${sp.neighbors.higher.annYieldPct.toFixed(1)}% ann)`
-                      : null,
-                  ]
-                    .filter(Boolean)
-                    .join(" · ")
-                : "";
+            {/* Compact Put-Protected Covered Strangle Card (25–30d | 30–45d + Deep-Link to STRANGLE Studio) */}
+            {(stranglePreview || strangleLoading || onPutWindowChange || onOpenStrangle) && (() => {
+              const st = stranglePreview;
+              const erColor = st?.erBeforeExpiry ? "#f87171" : st?.erDays != null ? "#4ade80" : textMuted;
+              const yieldColor = st?.annYieldMaxCapPct >= 15 ? "#4ade80" : st?.annYieldMaxCapPct >= 10 ? "#38bdf8" : textDim;
+              const capColor = st?.withinCap ? "#4ade80" : "#f87171";
+              const expShort = st?.expDate ? fmtHeadlineDate(st.expDate) : "";
+              const putLeg = st?.putContract;
+              const callLeg = st?.callContract;
+              const wing = st?.putWing;
               return (
                 <div
                   title={
-                    sp
-                      ? `0.20Δ Cash-Secured Put (${sp.source.toUpperCase()}) · Bid $${sp.bid.toFixed(2)} / Ask $${sp.ask.toFixed(2)} · Spread ${sp.spreadPct != null ? `${sp.spreadPct.toFixed(1)}%` : "—"} · OI ${sp.oi.toLocaleString()} · ${sp.exceedsBudget ? `1× needs $${Math.round(sp.capitalUsed).toLocaleString()} (> $${putBudgetK}K budget)` : `Sell ${sp.sellContracts}× uses $${Math.round(sp.capitalUsed).toLocaleString()} of $${putBudgetK}K for +$${Math.round(sp.totalCreditUsd).toLocaleString()} max credit`}${neighborTip ? `\n${neighborTip}` : ""}`
-                      : "0.20Δ OTM Short Put finder (25–30 or 30–45 DTE)"
+                    st
+                      ? `${st.structureLabel} (${String(st.source || "cboe").toUpperCase()}) · ${st.shares} sh (${st.uncappedShares} uncapped) · Net Credit +$${Math.round(st.totalCredit).toLocaleString()} · Net Basis ${fmtPx(st.netBasis)} · Max Cap $${(st.totalMaxCapital / 1000).toFixed(1)}K`
+                      : "Put-Protected Covered Strangle preview (Stock + Put Credit Spread + Covered Call)"
                   }
                   style={{
                     display: "flex",
                     flexDirection: "column",
-                    gap: 4,
-                    padding: "5px 7px",
+                    gap: 5,
+                    padding: "6px 8px",
                     borderRadius: 6,
-                    background: bgHover,
-                    border: `1px solid ${sp?.erBeforeExpiry ? "#f8717155" : border}`,
+                    background: "linear-gradient(135deg, rgba(16,185,129,0.06), rgba(56,189,248,0.05))",
+                    border: `1px solid ${st?.erBeforeExpiry ? "#f8717155" : "rgba(56,189,248,0.28)"}`,
                   }}
                 >
+                  {/* Header row: title + DTE toggle + stock budget + Open Studio button */}
                   <div
                     style={{
                       display: "flex",
@@ -1010,17 +1001,18 @@ export function LeaderDossierCard({
                       gap: 5,
                     }}
                   >
-                    <div style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                    <div style={{ display: "inline-flex", alignItems: "center", gap: 5, flexWrap: "wrap" }}>
                       <span
                         style={{
                           fontSize: 10,
                           fontFamily: MONO,
-                          color: "#fbbf24",
+                          color: "#38bdf8",
                           fontWeight: 800,
                           textTransform: "uppercase",
+                          letterSpacing: "0.02em",
                         }}
                       >
-                        💰 0.20Δ Put
+                        🛡️ Put-Protected Strangle
                       </span>
                       {onPutWindowChange && (
                         <span
@@ -1042,8 +1034,8 @@ export function LeaderDossierCard({
                                   onPutWindowChange(w);
                                 }}
                                 style={{
-                                  background: active ? "rgba(251,191,36,0.18)" : "transparent",
-                                  color: active ? "#fbbf24" : textMuted,
+                                  background: active ? "rgba(56,189,248,0.18)" : "transparent",
+                                  color: active ? "#38bdf8" : textMuted,
                                   border: "none",
                                   padding: "1px 5px",
                                   fontSize: 9,
@@ -1061,11 +1053,11 @@ export function LeaderDossierCard({
                       )}
                       {onPutBudgetChange && (
                         <select
-                          aria-label="Short put collateral budget"
+                          aria-label="Equity core budget"
                           value={putBudgetK}
                           onClick={(e) => e.stopPropagation()}
                           onChange={(e) => onPutBudgetChange(Number(e.target.value))}
-                          title="Cash collateral budget for short put contract sizing & $ gain"
+                          title="Target stock core size ($40K sweet spot; ≤$100K total max cap)"
                           style={{
                             background: bgCard,
                             color: "#4ade80",
@@ -1079,7 +1071,7 @@ export function LeaderDossierCard({
                             lineHeight: "13px",
                           }}
                         >
-                          {[20, 40, 60, 80, 100].map((k) => (
+                          {[25, 40, 60, 80].map((k) => (
                             <option key={k} value={k}>
                               ${k}K
                             </option>
@@ -1088,100 +1080,195 @@ export function LeaderDossierCard({
                       )}
                     </div>
 
-                    {sp ? (
-                      <span
+                    {onOpenStrangle && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onOpenStrangle();
+                        }}
+                        title="Open full interactive Put-Protected Covered Strangle Studio for this ticker"
                         style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 3,
+                          background: "rgba(56,189,248,0.16)",
+                          color: "#38bdf8",
+                          border: "1px solid rgba(56,189,248,0.5)",
+                          borderRadius: 4,
+                          padding: "1.5px 7px",
                           fontSize: 9.5,
                           fontFamily: MONO,
-                          fontWeight: 700,
-                          color: erColor,
-                          background: `${erColor}18`,
-                          border: `1px solid ${erColor}50`,
-                          borderRadius: 4,
-                          padding: "0.5px 5px",
+                          fontWeight: 800,
+                          cursor: "pointer",
+                          lineHeight: "14px",
+                          whiteSpace: "nowrap",
                         }}
                       >
-                        {sp.erBeforeExpiry
-                          ? `⚠ ER in ${sp.erDays}d (before exp)`
-                          : sp.erDays != null
-                            ? `✓ ER Safe (+${sp.erBufferDays}d)`
-                            : "ER —"}
-                      </span>
-                    ) : null}
+                        Open Studio →
+                      </button>
+                    )}
                   </div>
 
-                  {shortPutLoading && !sp ? (
+                  {strangleLoading && !st ? (
                     <span style={{ fontSize: 10, fontFamily: MONO, color: textMuted }}>
-                      Loading {putWindow}d put chain…
+                      Loading {putWindow}d strangle chain…
                     </span>
-                  ) : !sp ? (
+                  ) : !st ? (
                     <span style={{ fontSize: 10, fontFamily: MONO, color: textMuted }}>
-                      No liquid {putWindow}d put chain available.
+                      No liquid {putWindow}d option chain available.
                     </span>
                   ) : (
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        flexWrap: "wrap",
-                        gap: "3px 8px",
-                        fontSize: 10,
-                        fontFamily: MONO,
-                        lineHeight: 1.35,
-                      }}
-                    >
-                      <span style={{ color: text, fontWeight: 800 }}>
-                        {expShort} ({sp.dte}d){!sp.inTargetDte ? "*" : ""} · ${sp.strike}P
-                      </span>
-                      <span style={{ color: textDim }}>
-                        {sp.delta.toFixed(2)}Δ
-                      </span>
-                      <span style={{ color: "#fbbf24", fontWeight: 700 }}>
-                        ${sp.mid.toFixed(2)} (${Math.round(sp.creditPerContract)}/ct)
-                      </span>
-                      <span
-                        style={{
-                          color: sp.exceedsBudget ? "#fbbf24" : "#4ade80",
-                          background: sp.exceedsBudget ? "rgba(251,191,36,0.14)" : "rgba(74,222,128,0.14)",
-                          border: `1px solid ${sp.exceedsBudget ? "rgba(251,191,36,0.45)" : "rgba(74,222,128,0.45)"}`,
-                          borderRadius: 4,
-                          padding: "0.5px 5px",
-                          fontWeight: 800,
-                        }}
-                      >
-                        {sp.exceedsBudget
-                          ? `1× ($${(sp.capitalUsed / 1000).toFixed(1)}K > $${putBudgetK}K) → +$${Math.round(sp.totalCreditUsd).toLocaleString()}`
-                          : `Sell ${sp.sellContracts}× ($${(sp.capitalUsed / 1000).toFixed(1)}K) → +$${Math.round(sp.totalCreditUsd).toLocaleString()}`}
-                      </span>
-                      <span style={{ color: yieldColor, fontWeight: 800 }}>
-                        {sp.rocPct.toFixed(2)}% ROC · {sp.annYieldPct.toFixed(1)}% ann
-                      </span>
-                      <span style={{ color: textDim }}>
-                        BE {fmtPx(sp.breakeven)} (-{sp.cushionPct.toFixed(1)}%)
-                      </span>
-                      {sp.supportLabel !== "—" && (
+                    <div style={{ display: "flex", flexDirection: "column", gap: 4, fontFamily: MONO, fontSize: 10, lineHeight: 1.35 }}>
+                      {/* Status & Expiry badges */}
+                      <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "3px 6px" }}>
                         <span
                           style={{
                             fontSize: 9,
-                            fontWeight: 700,
-                            color: supColor,
-                            background: `${supColor}16`,
-                            border: `1px solid ${supColor}48`,
-                            borderRadius: 3,
-                            padding: "0.5px 4px",
+                            fontWeight: 800,
+                            color: erColor,
+                            background: `${erColor}18`,
+                            border: `1px solid ${erColor}50`,
+                            borderRadius: 4,
+                            padding: "0.5px 5px",
                           }}
                         >
-                          {sp.supportLabel}
+                          {st.erBeforeExpiry
+                            ? `⚠ ER in ${st.erDays}d (before exp)`
+                            : st.erDays != null
+                              ? `✓ ER Safe (+${st.erBufferDays}d)`
+                              : "ER —"}
                         </span>
-                      )}
-                      {!sp.liquid && (
+                        <span style={{ color: text, fontWeight: 800 }}>
+                          {expShort} ({st.dte}d){!st.inTargetDte ? "*" : ""}
+                        </span>
+                        {st.putBelow50d === true && (
+                          <span
+                            style={{
+                              fontSize: 9,
+                              fontWeight: 700,
+                              color: "#4ade80",
+                              background: "rgba(74,222,128,0.14)",
+                              border: "1px solid rgba(74,222,128,0.45)",
+                              borderRadius: 3,
+                              padding: "0.5px 4px",
+                            }}
+                          >
+                            Below 50d ✓
+                          </span>
+                        )}
+                        <span style={{ color: "#38bdf8", fontWeight: 700, fontSize: 9.5 }}>
+                          {st.probProfitZonePct}% Sweet Spot
+                        </span>
+                        {!st.liquid && (
+                          <span
+                            title="Wide bid-ask spread or thin open interest on one or more option legs"
+                            style={{ fontSize: 9, color: "#fbbf24", fontWeight: 700 }}
+                          >
+                            ⚠ Thin
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Leg 1: Equity Core + Uncapped Runners */}
+                      <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "2px 7px", color: textDim }}>
+                        <span style={{ color: textMuted, fontWeight: 700, minWidth: 46 }}>SHARES</span>
+                        <span style={{ color: text, fontWeight: 800 }}>
+                          {st.shares} sh (${(st.stockCost / 1000).toFixed(1)}K)
+                        </span>
                         <span
-                          title={`Wide spread (${sp.spreadPct ?? "—"}%) or thin OI (${sp.oi})`}
-                          style={{ fontSize: 9, color: "#fbbf24", fontWeight: 700 }}
+                          style={{
+                            color: st.uncappedShares > 0 ? "#4ade80" : "#fbbf24",
+                            fontWeight: 700,
+                          }}
                         >
-                          ⚠ Thin
+                          {st.uncappedShares} uncapped
                         </span>
+                        <span>
+                          Basis <strong style={{ color: text }}>{fmtPx(st.netBasis)}</strong>
+                        </span>
+                      </div>
+
+                      {/* Leg 2: Put Credit Spread (or Short Put fallback) */}
+                      {putLeg && st.putQty > 0 && (
+                        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "2px 7px", color: textDim }}>
+                          <span style={{ color: "#38bdf8", fontWeight: 700, minWidth: 46 }}>
+                            {st.hasPutWing ? "PUT SPD" : "PUT"}
+                          </span>
+                          <span style={{ color: text, fontWeight: 800 }}>
+                            {st.putQty}× {st.hasPutWing ? `+$${wing.strike}P / -$${putLeg.strike}P` : `-$${putLeg.strike}P`}
+                          </span>
+                          <span>{putLeg.delta.toFixed(2)}Δ</span>
+                          <span style={{ color: "#4ade80", fontWeight: 800 }}>
+                            +${Math.round(st.putCredit).toLocaleString()}
+                          </span>
+                          {st.hasPutWing ? (
+                            <span style={{ color: textMuted, fontSize: 9.5 }}>
+                              ${(st.putCollateral / 1000).toFixed(1)}K risk · frees ${(st.collateralFreed / 1000).toFixed(1)}K
+                            </span>
+                          ) : (
+                            <span style={{ color: textMuted, fontSize: 9.5 }}>
+                              ${(st.putCollateral / 1000).toFixed(1)}K CSP
+                            </span>
+                          )}
+                        </div>
                       )}
+
+                      {/* Leg 3: Covered Call */}
+                      {callLeg && st.callQty > 0 && (
+                        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "2px 7px", color: textDim }}>
+                          <span style={{ color: "#fbbf24", fontWeight: 700, minWidth: 46 }}>CALL</span>
+                          <span style={{ color: text, fontWeight: 800 }}>
+                            {st.callQty}× -${callLeg.strike}C
+                          </span>
+                          <span>
+                            +{callLeg.absDelta.toFixed(2)}Δ (+{callLeg.otmPct.toFixed(1)}%)
+                          </span>
+                          <span style={{ color: "#fbbf24", fontWeight: 800 }}>
+                            +${Math.round(st.callCredit).toLocaleString()}
+                          </span>
+                          {st.callBtc != null && (
+                            <span style={{ color: textMuted, fontSize: 9.5 }}>
+                              50% GTC ${st.callBtc.toFixed(2)}
+                            </span>
+                          )}
+                        </div>
+                      )}
+
+                      {/* Bottom Summary Pill */}
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          flexWrap: "wrap",
+                          gap: "3px 8px",
+                          paddingTop: 2,
+                        }}
+                      >
+                        <span
+                          style={{
+                            color: "#4ade80",
+                            background: "rgba(74,222,128,0.14)",
+                            border: "1px solid rgba(74,222,128,0.45)",
+                            borderRadius: 4,
+                            padding: "1px 6px",
+                            fontWeight: 800,
+                          }}
+                        >
+                          Net +${Math.round(st.totalCredit).toLocaleString()} ({st.rocOnMaxCapPct.toFixed(2)}%)
+                        </span>
+                        <span style={{ color: yieldColor, fontWeight: 800 }}>
+                          {st.annYieldMaxCapPct.toFixed(1)}% ann
+                        </span>
+                        <span style={{ color: capColor, fontWeight: 700, fontSize: 9.5 }}>
+                          Max Cap ${(st.totalMaxCapital / 1000).toFixed(1)}K {st.withinCap ? "✓" : "> $100K"}
+                        </span>
+                        {st.putSpreadBtc != null && (
+                          <span style={{ color: textMuted, fontSize: 9.5 }}>
+                            Put 50% GTC ${st.putSpreadBtc.toFixed(2)}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   )}
                 </div>

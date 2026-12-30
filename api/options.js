@@ -236,9 +236,162 @@ async function fetchCboeFull(ticker, ttlMs = CHAIN_TTL_MS) {
   return full;
 }
 
+function contractMidPrice(c) {
+  if (!c) return 0;
+  const bid = Number.isFinite(c.bid) && c.bid > 0 ? c.bid : 0;
+  const ask = Number.isFinite(c.ask) && c.ask > 0 ? c.ask : 0;
+  if (bid > 0 && ask > 0) return Math.round(((bid + ask) / 2) * 100) / 100;
+  if (Number.isFinite(c.last) && c.last > 0) return Math.round(c.last * 100) / 100;
+  return Math.round((ask || bid || 0) * 100) / 100;
+}
+
+// Pick up to `maxExps` well-spaced expirations across the volatility term structure
+// (all near-term weeklies/monthlies up to ~95 DTE + quarterly/LEAP anchors).
+function pickSurfaceExpirations(expirations, maxExps = 10) {
+  if (!Array.isArray(expirations) || !expirations.length) return [];
+  const valid = expirations.filter((e) => e && Number.isFinite(e.unix) && e.dte >= 1);
+  if (valid.length <= maxExps) return valid;
+
+  const picked = [];
+  const seen = new Set();
+  const add = (e) => {
+    if (!e || seen.has(e.unix)) return;
+    seen.add(e.unix);
+    picked.push(e);
+  };
+
+  // Up to 5 nearest expirations (weeklies + near monthlies)
+  for (const e of valid.slice(0, 5)) add(e);
+  // Monthly OPEX anchors up to ~120 DTE
+  for (const e of valid) {
+    if (picked.length >= maxExps - 2) break;
+    if (e.dte <= 125 && isMonthlyOpex(e.date)) add(e);
+  }
+  // Spread remaining slots across far-dated expirations
+  const far = valid.filter((e) => !seen.has(e.unix));
+  const rem = maxExps - picked.length;
+  if (rem > 0 && far.length) {
+    for (let i = 0; i < rem; i++) {
+      const idx = rem === 1
+        ? Math.floor(far.length / 2)
+        : Math.min(far.length - 1, Math.round((i / (rem - 1)) * (far.length - 1)));
+      add(far[idx]);
+    }
+  }
+  return picked.sort((a, b) => a.unix - b.unix).slice(0, maxExps);
+}
+
+// Build a compact multi-expiration volatility surface (expirations × ~21 common strikes)
+// from an already-fetched Cboe full chain (zero extra network calls).
+function buildSurfaceFromChains(chains, spot, { maxCols = 22 } = {}) {
+  if (!Array.isArray(chains) || !chains.length || !(spot > 0)) return null;
+
+  // Gather candidate strikes within [-30%, +34%] of spot across chains, ranked by frequency
+  const freq = new Map();
+  for (const ch of chains) {
+    const seenInRow = new Set();
+    for (const c of [...(ch.puts || []), ...(ch.calls || [])]) {
+      if (!Number.isFinite(c?.strike) || c.strike <= 0) continue;
+      const ratio = c.strike / spot;
+      if (ratio < 0.68 || ratio > 1.36) continue;
+      if (seenInRow.has(c.strike)) continue;
+      seenInRow.add(c.strike);
+      freq.set(c.strike, (freq.get(c.strike) || 0) + 1);
+    }
+  }
+  if (!freq.size) return null;
+
+  // Prefer strikes appearing in multiple expirations (or all strikes if only 1–2 expirations)
+  const minCount = chains.length >= 4 ? Math.max(2, Math.floor(chains.length * 0.45)) : 1;
+  let candidates = [...freq.entries()]
+    .filter(([, cnt]) => cnt >= minCount)
+    .map(([k]) => k)
+    .sort((a, b) => a - b);
+  if (candidates.length < 10) {
+    candidates = [...freq.keys()].sort((a, b) => a - b);
+  }
+
+  // Downsample evenly around spot to at most `maxCols` columns while keeping ATM strike
+  let strikes = candidates;
+  if (candidates.length > maxCols) {
+    const atmIdx = candidates.reduce(
+      (best, k, i) => (Math.abs(k - spot) < Math.abs(candidates[best] - spot) ? i : best),
+      0
+    );
+    const chosenIdx = new Set([atmIdx, 0, candidates.length - 1]);
+    const step = (candidates.length - 1) / (maxCols - 1);
+    for (let i = 0; i < maxCols; i++) {
+      chosenIdx.add(Math.min(candidates.length - 1, Math.round(i * step)));
+    }
+    strikes = [...chosenIdx]
+      .sort((a, b) => a - b)
+      .slice(0, maxCols)
+      .map((i) => candidates[i]);
+  }
+
+  const slimSide = (c) => {
+    if (!c) return null;
+    const mid = contractMidPrice(c);
+    return {
+      mid,
+      bid: c.bid || 0,
+      ask: c.ask || 0,
+      iv: Number.isFinite(c.iv) && c.iv > 0 ? Math.round(c.iv * 10000) / 10000 : null,
+      d: Number.isFinite(c.delta) ? c.delta : null,
+      t: Number.isFinite(c.theta) ? c.theta : null,
+      v: Number.isFinite(c.vega) ? c.vega : null,
+      chg: Number.isFinite(c.chg) ? Math.round(c.chg * 100) / 100 : null,
+      oi: c.oi || 0,
+      vol: c.vol || 0,
+    };
+  };
+
+  const rows = chains.map((ch) => {
+    const putMap = new Map((ch.puts || []).map((c) => [c.strike, c]));
+    const callMap = new Map((ch.calls || []).map((c) => [c.strike, c]));
+
+    // Estimate ATM IV from the two strikes closest to spot
+    const atmCandidates = [...(ch.calls || []), ...(ch.puts || [])]
+      .filter((c) => Number.isFinite(c.iv) && c.iv > 0.02 && c.iv < 4)
+      .sort((a, b) => Math.abs(a.strike - spot) - Math.abs(b.strike - spot))
+      .slice(0, 4);
+    const atmIv = atmCandidates.length
+      ? Math.round(
+          (atmCandidates.reduce((s, c) => s + c.iv, 0) / atmCandidates.length) * 10000
+        ) / 10000
+      : null;
+
+    const cells = strikes.map((k) => {
+      const p = slimSide(putMap.get(k));
+      const c = slimSide(callMap.get(k));
+      if (!p && !c) return null;
+      return { k, p, c };
+    });
+
+    return {
+      unix: ch.unix,
+      date: ch.date,
+      dte: ch.dte,
+      isMonthly: isMonthlyOpex(ch.date),
+      atmIv,
+      cells,
+    };
+  });
+
+  return { strikes, rows };
+}
+
 function sliceCboeBundle(
   full,
-  { dateUnix = null, wantSwing = true, wantShortPut = false, putDteMin = 25, putDteMax = 30, compact = false } = {}
+  {
+    dateUnix = null,
+    wantSwing = true,
+    wantShortPut = false,
+    wantSurface = false,
+    putDteMin = 25,
+    putDteMax = 30,
+    compact = false,
+  } = {}
 ) {
   const targetExp = (dateUnix && full.byExp.has(dateUnix) ? full.byExp.get(dateUnix) : null)
     || full.byExp.get(full.expirations[0].unix);
@@ -256,6 +409,18 @@ function sliceCboeBundle(
     if (sp) shortPutExp = full.byExp.get(sp.unix) || null;
   }
 
+  let surface = null;
+  if (wantSurface) {
+    const surfExps = pickSurfaceExpirations(full.expirations, 10);
+    // Ensure currently selected expiry is always included in the surface matrix
+    if (targetExp && !surfExps.some((e) => e.unix === targetExp.unix)) {
+      surfExps.push({ unix: targetExp.unix, date: targetExp.date, dte: targetExp.dte });
+      surfExps.sort((a, b) => a.unix - b.unix);
+    }
+    const surfChains = surfExps.map((e) => full.byExp.get(e.unix)).filter(Boolean);
+    surface = buildSurfaceFromChains(surfChains, full.spot, { maxCols: 22 });
+  }
+
   return {
     source: "cboe",
     ticker: full.ticker,
@@ -270,6 +435,7 @@ function sliceCboeBundle(
     shortPutChain: shortPutExp
       ? (compact ? compactShortPutChain(shortPutExp, full.spot) : shortPutExp)
       : null,
+    surface,
     asOf: full.asOf,
   };
 }
@@ -338,9 +504,17 @@ function normalizeYahooResult(raw, nowMs = Date.now()) {
 
 async function fetchYahooBundle(
   ticker,
-  { dateUnix = null, wantSwing = true, wantShortPut = false, putDteMin = 25, putDteMax = 30, compact = false } = {}
+  {
+    dateUnix = null,
+    wantSwing = true,
+    wantShortPut = false,
+    wantSurface = false,
+    putDteMin = 25,
+    putDteMax = 30,
+    compact = false,
+  } = {}
 ) {
-  const key = `${ticker}|${dateUnix || "near"}|${wantSwing ? 1 : 0}|${wantShortPut ? `${putDteMin}-${putDteMax}` : 0}|${compact ? 1 : 0}`;
+  const key = `${ticker}|${dateUnix || "near"}|${wantSwing ? 1 : 0}|${wantShortPut ? `${putDteMin}-${putDteMax}` : 0}|${wantSurface ? 1 : 0}|${compact ? 1 : 0}`;
   const cached = cacheGet(_yahooCache, key);
   if (cached) return cached;
 
@@ -378,6 +552,20 @@ async function fetchYahooBundle(
     }
   }
 
+  let surface = null;
+  if (wantSurface) {
+    const uniq = [];
+    const seen = new Set();
+    for (const ch of [base.chain, shortPutChain, swingChain]) {
+      if (ch && ch.unix && !seen.has(ch.unix)) {
+        seen.add(ch.unix);
+        uniq.push(ch);
+      }
+    }
+    uniq.sort((a, b) => a.unix - b.unix);
+    surface = buildSurfaceFromChains(uniq, base.spot, { maxCols: 22 });
+  }
+
   const payload = {
     source: "yahoo",
     ticker: base.ticker,
@@ -391,6 +579,7 @@ async function fetchYahooBundle(
     shortPutChain: shortPutChain
       ? (compact ? compactShortPutChain(shortPutChain, base.spot) : shortPutChain)
       : null,
+    surface,
     asOf: new Date().toISOString(),
   };
   cacheSet(_yahooCache, key, payload, compact ? SCAN_TTL_MS : CHAIN_TTL_MS);
@@ -435,11 +624,13 @@ export default async function handler(req, res) {
     tickers: tickersRaw,
     swing,
     shortPut,
+    surface: surfaceRaw,
     putDteMin: putDteMinRaw,
     putDteMax: putDteMaxRaw,
   } = req.query || {};
 
   const wantShortPut = shortPut === "1" || shortPut === "true";
+  const wantSurface = surfaceRaw === "1" || surfaceRaw === "true";
   const parsedMin = Number(putDteMinRaw);
   const parsedMax = Number(putDteMaxRaw);
   const putDteMin = Number.isFinite(parsedMin) && parsedMin >= 7 && parsedMin <= 90 ? Math.round(parsedMin) : 25;
@@ -492,6 +683,7 @@ export default async function handler(req, res) {
       dateUnix,
       wantSwing,
       wantShortPut,
+      wantSurface,
       putDteMin,
       putDteMax,
       compact: false,

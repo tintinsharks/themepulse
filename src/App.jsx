@@ -247,18 +247,26 @@ function AppMain() {
       const t = (e && e.detail && String(e.detail).toUpperCase()) || "";
       if (t) handleTickerClick(t);
     };
+    const onOpenStrangle = (e) => {
+      const raw = typeof e?.detail === "string" ? e.detail : e?.detail?.ticker;
+      const t = (raw && String(raw).trim().toUpperCase()) || "";
+      if (t) handleTickerClick(t);
+      switchView("strangle");
+    };
     const onMsg = (e) => {
       if (e?.data?.type === "tp-open-chart" && e.data.ticker) {
         handleTickerClick(String(e.data.ticker).toUpperCase());
       }
     };
     window.addEventListener("tp-open-chart", onOpen);
+    window.addEventListener("tp-open-strangle", onOpenStrangle);
     window.addEventListener("message", onMsg);
     return () => {
       window.removeEventListener("tp-open-chart", onOpen);
+      window.removeEventListener("tp-open-strangle", onOpenStrangle);
       window.removeEventListener("message", onMsg);
     };
-  }, [handleTickerClick]);
+  }, [handleTickerClick, switchView]);
 
   // Framework scores (Execution & Integrity Framework) — loaded from static JSON.
   const [frameworkScoresRaw, setFrameworkScoresRaw] = useState({});
