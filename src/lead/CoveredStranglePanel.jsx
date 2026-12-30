@@ -13,6 +13,7 @@ import {
   buildStrangleStrikeLadders,
   computeActiveCampaignLivePnl,
   computeCampaignEjectEstimate,
+  computeRiskBasedStrangleSize,
   evaluateCoveredStrangleCampaign,
   extractTechnicalZones,
   listProtectionWings,
@@ -917,6 +918,8 @@ export function CoveredStranglePanel({
 
   // Campaign sizing state (auto-hydrated from matching active position if present)
   const [budgetK, setBudgetK] = useState(40);
+  const [riskSizeMode, setRiskSizeMode] = useState(null); // null | 1500 | 2000
+  const [sizingNote, setSizingNote] = useState(null);
   const [shares, setShares] = useState(initialCampaign?.shares ?? 150);
   const [customEntry, setCustomEntry] = useState(
     initialCampaign?.entryPx != null ? String(initialCampaign.entryPx) : ""
@@ -964,6 +967,8 @@ export function CoveredStranglePanel({
       setSelectedPutWingStrike(pos.longPutStrike ?? null);
       setSelectedCallWingStrike(pos.longCallStrike ?? null);
       setHoverInfo({ strike: null, side: null });
+      setRiskSizeMode(null);
+      setSizingNote(null);
       autoSizedTickerRef.current = pos.ticker;
       onTicker?.(pos.ticker);
     },
@@ -1015,6 +1020,9 @@ export function CoveredStranglePanel({
       setPutQty(1);
       setCallQty(1);
       setHoverInfo({ strike: null, side: null });
+      setRiskSizeMode(null);
+      setSizingNote(null);
+      setBudgetK(40);
       autoSizedTickerRef.current = null;
       onTicker?.(clean);
     },
@@ -1155,10 +1163,44 @@ export function CoveredStranglePanel({
 
   const applyBudgetPreset = (k) => {
     setBudgetK(k);
+    setRiskSizeMode(null);
+    setSizingNote(null);
     if (spot > 0) {
-      const rawSh = Math.round((k * 1000) / spot / 10) * 10;
-      setShares(Math.max(100, rawSh));
+      const rawSh = Math.max(100, Math.round((k * 1000) / spot / 10) * 10);
+      setShares(rawSh);
+      const lotsByRunner = Math.max(1, Math.floor((rawSh * 0.7) / 100));
+      const spreadW =
+        activePut?.strike && activePutWing?.strike && activePut.strike > activePutWing.strike
+          ? activePut.strike - activePutWing.strike
+          : null;
+      const maxByPutRisk = spreadW ? Math.max(1, Math.floor(2500 / (spreadW * 100))) : lotsByRunner;
+      const nextLots = Math.min(lotsByRunner, maxByPutRisk);
+      setPutQty(nextLots);
+      setCallQty(nextLots);
     }
+  };
+
+  const applyRiskSizer = (targetRiskUsd) => {
+    const px = effEntryPx ?? spot;
+    if (!(px > 0)) return;
+    const spreadW =
+      activePut?.strike && activePutWing?.strike && activePut.strike > activePutWing.strike
+        ? activePut.strike - activePutWing.strike
+        : null;
+    const res = computeRiskBasedStrangleSize({
+      entryPx: px,
+      stopPct: 5.0,
+      riskUsd: targetRiskUsd,
+      putSpreadWidth: spreadW,
+    });
+    if (!res) return;
+    setRiskSizeMode(targetRiskUsd);
+    setBudgetK(null);
+    setShares(res.shares);
+    setPutQty(res.lots);
+    setCallQty(res.lots);
+    if (res.lots > 0) setUsePutWing(true);
+    setSizingNote({ eligible: res.eligible, tight: res.tightStopRequired, text: res.note });
   };
 
   const ladders = useMemo(
@@ -1878,8 +1920,33 @@ export function CoveredStranglePanel({
 
         {/* Campaign Sizing Controls */}
         <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8, fontFamily: MONO, fontSize: 10.5 }}>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 3 }}>
-            <span style={{ color: textMuted, fontSize: 9.5 }}>STOCK</span>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 3, flexWrap: "wrap" }}>
+            <span style={{ color: textMuted, fontSize: 9.5 }}>SIZE</span>
+            {[1500, 2000].map((rUsd) => {
+              const active = riskSizeMode === rUsd;
+              return (
+                <button
+                  key={rUsd}
+                  type="button"
+                  onClick={() => applyRiskSizer(rUsd)}
+                  title={`Auto-size shares & option lots to $${rUsd.toLocaleString()} max risk at -5.0% eject (keeps ~30%+ uncapped runners & ≤$2.5K put-spread risk)`}
+                  style={{
+                    background: active ? "rgba(74,222,128,0.20)" : "rgba(74,222,128,0.07)",
+                    border: `1px solid ${active ? green : "rgba(74,222,128,0.38)"}`,
+                    color: green,
+                    borderRadius: 5,
+                    padding: "2px 7px",
+                    fontFamily: MONO,
+                    fontSize: 10,
+                    fontWeight: 800,
+                    cursor: "pointer",
+                  }}
+                >
+                  🎯 ${rUsd === 1500 ? "1.5K" : "2K"} Risk
+                </button>
+              );
+            })}
+            <span style={{ color: border, margin: "0 2px" }}>|</span>
             {SHARE_BUDGET_PRESETS.map((k) => (
               <button
                 key={k}
@@ -1962,7 +2029,7 @@ export function CoveredStranglePanel({
                 fontWeight: 800,
               }}
             >
-              {[0, 1, 2, 3].map((n) => (
+              {[...new Set([0, 1, 2, 3, 4, 5, 6, putQty])].sort((a, b) => a - b).map((n) => (
                 <option key={n} value={n}>{n}</option>
               ))}
             </select>
@@ -1984,7 +2051,7 @@ export function CoveredStranglePanel({
                 fontWeight: 800,
               }}
             >
-              {[0, 1, 2, 3].map((n) => (
+              {[...new Set([0, 1, 2, 3, 4, 5, 6, callQty])].sort((a, b) => a - b).map((n) => (
                 <option key={n} value={n}>{n}</option>
               ))}
             </select>
@@ -2080,6 +2147,33 @@ export function CoveredStranglePanel({
               </select>
             )}
           </div>
+          {sizingNote && (
+            <div
+              style={{
+                width: "100%",
+                padding: "4px 8px",
+                borderRadius: 6,
+                background: !sizingNote.eligible
+                  ? "rgba(248,113,113,0.12)"
+                  : sizingNote.tight
+                    ? "rgba(251,191,36,0.12)"
+                    : "rgba(74,222,128,0.10)",
+                border: `1px solid ${
+                  !sizingNote.eligible
+                    ? "rgba(248,113,113,0.45)"
+                    : sizingNote.tight
+                      ? "rgba(251,191,36,0.45)"
+                      : "rgba(74,222,128,0.38)"
+                }`,
+                color: !sizingNote.eligible ? red : sizingNote.tight ? gold : green,
+                fontSize: 10,
+                fontWeight: 700,
+              }}
+            >
+              {!sizingNote.eligible ? "⚠ " : sizingNote.tight ? "⚠ " : "✓ "}
+              {sizingNote.text}
+            </div>
+          )}
         </div>
       </div>
 

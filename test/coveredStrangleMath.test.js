@@ -5,6 +5,7 @@ import {
   buildStrangleStrikeLadders,
   computeActiveCampaignLivePnl,
   computeCampaignEjectEstimate,
+  computeRiskBasedStrangleSize,
   evaluateCoveredStrangleCampaign,
   extractTechnicalZones,
   listProtectionWings,
@@ -234,4 +235,26 @@ test("computeActiveCampaignLivePnl tracks live CRWD Put-Protected Strangle P&L &
   assert.equal(eject.checkpoints.length, 3);
   assert.ok(eject.checkpoints[0].callPnl > 140, "Short call should cushion $247 eject");
   assert.ok(eject.checkpoints[0].totalNet > -2700 && eject.checkpoints[0].totalNet < -2200);
+});
+
+test("computeRiskBasedStrangleSize enforces $2K risk, 130-sh minimum, 70% runner rule & put-spread risk cap", () => {
+  // Sweet spot ($264.82 CRWD): $2K @ -5% -> 150 sh, 1 lot, 50 uncapped
+  const crwd = computeRiskBasedStrangleSize({ entryPx: 264.82, stopPct: 5.0, riskUsd: 2000, putSpreadWidth: 20 });
+  assert.equal(crwd.eligible, true);
+  assert.equal(crwd.shares, 150);
+  assert.equal(crwd.lots, 1);
+  assert.equal(crwd.uncappedShares, 50);
+
+  // Lower-priced stock ($36.37 S): $2K @ -5% -> 1090 sh, put spread cap limits $5-wide lots to 5x ($2.5K max)
+  const s = computeRiskBasedStrangleSize({ entryPx: 36.37, stopPct: 5.0, riskUsd: 2000, putSpreadWidth: 5 });
+  assert.equal(s.eligible, true);
+  assert.equal(s.shares, 1090);
+  assert.equal(s.lots, 5);
+  assert.equal(s.uncappedShares, 590);
+
+  // Very high-priced stock ($650): ineligible for 130-sh Covered Strangle -> plain shares sized to $2K risk
+  const pricey = computeRiskBasedStrangleSize({ entryPx: 650, stopPct: 5.0, riskUsd: 2000 });
+  assert.equal(pricey.eligible, false);
+  assert.equal(pricey.lots, 0);
+  assert.equal(pricey.shares, 60);
 });

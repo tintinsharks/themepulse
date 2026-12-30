@@ -935,3 +935,109 @@ export function evaluateCoveredStrangleCampaign({
     checks,
   };
 }
+
+/**
+ * Risk-first Put-Protected Covered Strangle position sizer (AGENTS.md Z30-271367):
+ *   1. Sizes shares from `riskUsd / (entryPx - ejectPx)` (default -5.0% hard stop ceiling),
+ *      capped at `maxStockUsd` ($70K default, ≤$100K total max capital).
+ *   2. Enforces 130-share minimum for Covered Strangle eligibility (100 covered + 30 uncapped).
+ *      Flags high-priced stocks (>$540) as plain-shares / standalone put-spread candidates.
+ *   3. Sets Put/Call contract lots via the 70% runner rule: `max(1, floor(shares * 0.70 / 100))`,
+ *      capped so total put-spread width stays ≤ `maxPutRiskUsd` ($2,500 default) when known.
+ */
+export function computeRiskBasedStrangleSize({
+  entryPx,
+  ejectPx = null,
+  stopPct = 5.0,
+  riskUsd = 2000,
+  maxStockUsd = 70000,
+  maxCapUsd = 100000,
+  putSpreadWidth = null,
+  maxPutRiskUsd = 2500,
+} = {}) {
+  const px = toPos(entryPx);
+  if (!px) return null;
+
+  const effRisk = Math.max(250, toPos(riskUsd) ?? 2000);
+  const effStopPct = Math.max(1.5, Math.min(8.0, toPos(stopPct) ?? 5.0));
+  const rawEject = toPos(ejectPx);
+  const effEject = rawEject && rawEject < px ? rawEject : round2(px * (1 - effStopPct / 100));
+  const riskPerShare = px - effEject;
+  if (!(riskPerShare > 0)) return null;
+
+  const riskShares = Math.floor(effRisk / riskPerShare);
+  const capShares = Math.floor(maxStockUsd / px);
+  const rawShares = Math.min(riskShares, capShares);
+  const roundedShares = Math.floor(rawShares / 10) * 10;
+
+  // Ineligible if stock price is too high to hold >= 130 shares inside risk & capital guardrails
+  if (roundedShares < 130) {
+    const minShCost = round2(130 * px);
+    const minShRisk = round2(130 * riskPerShare);
+    const neededStopPct = round1(((effRisk / 130) / px) * 100);
+    // Allow 130-share stretch if cost <= maxStockUsd and risk is within 1.35x (e.g. $300-$420 leaders with tighter eject)
+    if (minShCost <= maxStockUsd && minShRisk <= effRisk * 1.35) {
+      const lots = 1;
+      const spreadCap = putSpreadWidth > 0 ? round2(putSpreadWidth * 100 * lots) : 0;
+      return {
+        eligible: true,
+        tightStopRequired: true,
+        shares: 130,
+        lots,
+        coveredShares: 100,
+        uncappedShares: 30,
+        stockCost: minShCost,
+        totalMaxCapital: round2(minShCost + spreadCap),
+        ejectPx: round2(px * (1 - Math.max(2.0, neededStopPct) / 100)),
+        stopPct: Math.max(2.0, neededStopPct),
+        estRiskUsd: effRisk,
+        note: `130 sh min · tighten eject to -${Math.max(2.0, neededStopPct).toFixed(1)}% for $${effRisk.toLocaleString()} risk`,
+      };
+    }
+    const plainShares = Math.max(10, roundedShares || Math.floor(effRisk / riskPerShare));
+    return {
+      eligible: false,
+      tightStopRequired: false,
+      shares: plainShares,
+      lots: 0,
+      coveredShares: 0,
+      uncappedShares: plainShares,
+      stockCost: round2(plainShares * px),
+      totalMaxCapital: round2(plainShares * px),
+      ejectPx: round2(effEject),
+      stopPct: round1((riskPerShare / px) * 100),
+      estRiskUsd: round2(plainShares * riskPerShare),
+      note: `$${px.toFixed(0)} too high for 130-sh strangle (needs $${(minShCost / 1000).toFixed(0)}K) — use ${plainShares} plain shares or put spread only`,
+    };
+  }
+
+  const lotsByRunner = Math.max(1, Math.floor((roundedShares * 0.7) / 100));
+  const width = toPos(putSpreadWidth);
+  const lotsByPutRisk = width ? Math.max(1, Math.floor(maxPutRiskUsd / (width * 100))) : lotsByRunner;
+  let lots = Math.min(lotsByRunner, lotsByPutRisk);
+  if (width) {
+    while (lots > 1 && roundedShares * px + width * 100 * lots > maxCapUsd) {
+      lots -= 1;
+    }
+  }
+
+  const coveredShares = lots * 100;
+  const uncappedShares = Math.max(0, roundedShares - coveredShares);
+  const stockCost = round2(roundedShares * px);
+  const putCollateral = width ? round2(width * 100 * lots) : 0;
+
+  return {
+    eligible: true,
+    tightStopRequired: false,
+    shares: roundedShares,
+    lots,
+    coveredShares,
+    uncappedShares,
+    stockCost,
+    totalMaxCapital: round2(stockCost + putCollateral),
+    ejectPx: round2(effEject),
+    stopPct: round1((riskPerShare / px) * 100),
+    estRiskUsd: round2(roundedShares * riskPerShare),
+    note: `${roundedShares} sh ($${(stockCost / 1000).toFixed(1)}K) · ${lots}× lots · ${uncappedShares} uncapped · $${Math.round(roundedShares * riskPerShare).toLocaleString()} @ -${round1((riskPerShare / px) * 100)}%`,
+  };
+}
