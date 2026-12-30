@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-30-1526.json",
+  "latest": "zanger-2026-12-30-1541.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-30-1541",
+      "file": "zanger-2026-12-30-1541.json",
+      "date": "2026-12-30",
+      "et": "2026-12-30 15:41 ET",
+      "phase": "midday",
+      "label": "2026-12-30 15:41 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: BH, BAH, VERX · 10 BO · ⚠️ 8 DMG | SPY -0.9% QQQ -0.8% — 15:41 ET",
+      "breakoutCount": 10,
+      "moverCount": 10,
+      "decision": "NO",
+      "score": 35
+    },
     {
       "id": "zanger-2026-12-30-1526",
       "file": "zanger-2026-12-30-1526.json",
@@ -193,19 +206,6 @@
       "subject": "🏁 EOD Best Setups: TENB, U, BJRI · 3 BO | SPY +0.8% QQQ +0.5% — 15:50 ET",
       "breakoutCount": 3,
       "moverCount": 3,
-      "decision": "YES",
-      "score": 85
-    },
-    {
-      "id": "zanger-2026-12-24-1456",
-      "file": "zanger-2026-12-24-1456.json",
-      "date": "2026-12-24",
-      "et": "2026-12-24 14:56 ET",
-      "phase": "midday",
-      "label": "2026-12-24 14:56 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: TENB, U, BJRI · 7 BO | SPY +0.8% QQQ +0.5% — 14:56 ET",
-      "breakoutCount": 7,
-      "moverCount": 8,
       "decision": "YES",
       "score": 85
     }
