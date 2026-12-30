@@ -13,7 +13,7 @@
   "entered": "2026-11-24",
   "px": 45.81,
   "layer": "Threat Operations",
-  "peak": 59.95,
+  "peak": 62.11,
   "last_seen": "2026-12-30",
   "ondeck": false
  },
@@ -171,7 +171,7 @@
   "entered": "2026-12-09",
   "px": 43.21,
   "layer": "Cloud + Network Sec",
-  "peak": 49.73,
+  "peak": 52.1,
   "last_seen": "2026-12-30",
   "ondeck": true
  },
@@ -197,7 +197,7 @@
   "entered": "2026-12-02",
   "px": 17.19,
   "layer": "Threat Operations",
-  "peak": 22.76,
+  "peak": 23.72,
   "last_seen": "2026-12-30",
   "ondeck": true
  },
@@ -233,7 +233,7 @@
   "entered": "2026-12-08",
   "px": 32.22,
   "layer": "Platform + Endpoint",
-  "peak": 36.58,
+  "peak": 39.26,
   "last_seen": "2026-12-30",
   "ondeck": true
  },
@@ -367,7 +367,7 @@
   "entered": "2026-12-23",
   "px": 7.5,
   "layer": "Tankers",
-  "peak": 8.18,
+  "peak": 8.24,
   "last_seen": "2026-12-30",
   "ondeck": true
  },
@@ -375,7 +375,7 @@
   "entered": "2026-12-24",
   "px": 142.93,
   "layer": "Cloud + Network Sec",
-  "peak": 149.42,
+  "peak": 162.21,
   "last_seen": "2026-12-30",
   "ondeck": true
  },
@@ -415,7 +415,7 @@
   "entered": "2026-12-30",
   "px": 208.01,
   "layer": "Platform + Endpoint",
-  "peak": 208.01,
+  "peak": 213.18,
   "last_seen": "2026-12-30",
   "ondeck": true
  }
