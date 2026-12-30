@@ -2140,16 +2140,15 @@ export function CoveredStranglePanel({
         </div>
       )}
 
-      {/* 3B. Calm Volatility Surface Matrix, Term Structure & Equalizer Payoff Visualizer */}
+      {/* 3B. Calm 1-Row Strike & Profit Equalizer Visualizer */}
       <CalmOptionsSurface
         ticker={ticker}
         spot={spot}
         changePct={bundle?.ticker === ticker ? bundle.changePct : (stock?.chg_1d ?? null)}
-        surface={bundle?.ticker === ticker ? bundle.surface : null}
-        bars={bars}
-        adr20={stock?.adr20 ?? stock?.adr_pct ?? null}
-        erDays={erDays}
+        expirations={annotatedExps}
+        activeChain={activeChain}
         sma50={techZones?.sma50 ?? null}
+        ejectPx={activePosition ? activePosition.defensePx : null}
         selectedExpUnix={activeExpUnix}
         onSelectExp={(unix) => {
           setSelectedExpUnix(unix);
@@ -2163,28 +2162,22 @@ export function CoveredStranglePanel({
         entryPx={effEntryPx}
         putQty={putQty}
         callQty={callQty}
-        shortPutStrike={putQty > 0 ? activePut?.strike ?? null : null}
-        longPutStrike={campaign?.putWingStrike ?? null}
-        shortCallStrike={callQty > 0 ? activeCall?.strike ?? null : null}
-        longCallStrike={campaign?.callWingStrike ?? null}
+        activePut={putQty > 0 ? activePut : null}
+        activePutWing={putQty > 0 ? activePutWing : null}
+        activeCall={callQty > 0 ? activeCall : null}
+        activeCallWing={callQty > 0 ? activeCallWing : null}
+        campaign={campaign}
         onPickPutStrike={(k) => {
           setSelectedPutStrike(k);
           if (putQty === 0) setPutQty(1);
         }}
-        onPickPutSpread={(lo, hi) => {
-          setSelectedPutWingStrike(lo);
-          setSelectedPutStrike(hi);
+        onPickPutWingStrike={(k) => {
+          setSelectedPutWingStrike(k);
           setUsePutWing(true);
           if (putQty === 0) setPutQty(1);
         }}
         onPickCallStrike={(k) => {
           setSelectedCallStrike(k);
-          if (callQty === 0) setCallQty(1);
-        }}
-        onPickCallSpread={(lo, hi) => {
-          setSelectedCallStrike(lo);
-          setSelectedCallWingStrike(hi);
-          setUseCallWing(true);
           if (callQty === 0) setCallQty(1);
         }}
         onHoverStrike={setHoverInfo}
