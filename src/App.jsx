@@ -213,6 +213,7 @@ function AppMain() {
   const switchView = useCallback((v) => {
     setMainView(v);
     setMoreMenuOpen(false);
+    if (v !== "strangle") setStranglePreset(null);
     try { localStorage.setItem("themepulse-view", v); } catch {}
     if (v === "qqq") {
       setChartTicker("QQQ");
@@ -239,6 +240,8 @@ function AppMain() {
     try { localStorage.setItem("themepulse-chart-ticker", ticker); } catch {}
   }, []);
 
+  const [stranglePreset, setStranglePreset] = useState(null);
+
   // Listen for ETF pill clicks from the Themes view (or anywhere else
   // that wants to load a chart without prop-drilling).
   // Also catches postMessage from chain/leaderboard iframes.
@@ -248,9 +251,17 @@ function AppMain() {
       if (t) handleTickerClick(t);
     };
     const onOpenStrangle = (e) => {
-      const raw = typeof e?.detail === "string" ? e.detail : e?.detail?.ticker;
+      const detail = e?.detail;
+      const raw = typeof detail === "string" ? detail : detail?.ticker;
       const t = (raw && String(raw).trim().toUpperCase()) || "";
-      if (t) handleTickerClick(t);
+      if (t) {
+        handleTickerClick(t);
+        setStranglePreset(
+          typeof detail === "object" && detail
+            ? { ...detail, ticker: t, ts: detail.ts || Date.now() }
+            : { ticker: t, ts: Date.now() }
+        );
+      }
       switchView("strangle");
     };
     const onMsg = (e) => {
@@ -860,6 +871,7 @@ function AppMain() {
             pipeline={data.pipeline}
             stockMap={stockMap}
             chartTicker={chartTicker}
+            stranglePreset={stranglePreset}
             onTickerClick={handleTickerClick}
             portfolio={portfolio}
             setPortfolio={setPortfolio}

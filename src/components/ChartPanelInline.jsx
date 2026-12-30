@@ -2540,7 +2540,20 @@ export function ChartPanelInline({
                         onPutBudgetChange={setPutBudgetK}
                         onOpenStrangle={() =>
                           window.dispatchEvent(
-                            new CustomEvent("tp-open-strangle", { detail: { ticker } })
+                            new CustomEvent("tp-open-strangle", {
+                              detail: {
+                                ticker,
+                                expDate: stranglePreview?.expDate || null,
+                                budgetK: putBudgetK,
+                                shares: stranglePreview?.shares ?? null,
+                                putQty: stranglePreview?.putQty ?? null,
+                                callQty: stranglePreview?.callQty ?? null,
+                                shortPutStrike: stranglePreview?.putContract?.strike ?? null,
+                                longPutStrike: stranglePreview?.putWing?.strike ?? null,
+                                shortCallStrike: stranglePreview?.callContract?.strike ?? null,
+                                ts: Date.now(),
+                              },
+                            })
                           )
                         }
                         headerLeft={(() => {

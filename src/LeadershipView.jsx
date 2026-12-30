@@ -104,6 +104,7 @@ export default function LeadershipView({
   cockpitOpen = false,
   cockpitTab = "focus",
   onCloseCockpit,
+  stranglePreset = null,
 }) {
   const rot = useJson("/data/rs_rotation.json");
   const hist = useJson("/data/rank_history.json");
@@ -942,6 +943,7 @@ export default function LeadershipView({
                 stockMap={stockMapX}
                 watchlist={watchlist}
                 chartTicker={chartTicker}
+                stranglePreset={stranglePreset}
                 onTicker={handleSelectTicker}
                 chartOpen={strangleChartOpen}
                 onToggleChart={setStrangleChartOpen}

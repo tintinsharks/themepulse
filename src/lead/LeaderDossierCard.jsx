@@ -1087,7 +1087,7 @@ export function LeaderDossierCard({
                           e.stopPropagation();
                           onOpenStrangle();
                         }}
-                        title="Open full interactive Put-Protected Covered Strangle Studio for this ticker"
+                        title="Load this exact Put-Protected Covered Strangle into the STRANGLE Studio"
                         style={{
                           display: "inline-flex",
                           alignItems: "center",
@@ -1105,7 +1105,7 @@ export function LeaderDossierCard({
                           whiteSpace: "nowrap",
                         }}
                       >
-                        Open Studio →
+                        Load in Studio →
                       </button>
                     )}
                   </div>

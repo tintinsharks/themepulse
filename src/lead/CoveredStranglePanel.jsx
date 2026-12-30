@@ -886,58 +886,84 @@ export function CoveredStranglePanel({
   stockMap = {},
   watchlist = [],
   chartTicker = null,
+  stranglePreset = null,
   onTicker = null,
   chartOpen = false,
   onToggleChart = null,
 }) {
   const [activeStrangles, setActiveStrangles] = useState(loadActiveStrangles);
 
+  const initialPreset = stranglePreset?.ticker ? stranglePreset : null;
+
   const initialCampaign = useMemo(() => {
+    if (initialPreset) return null;
     if (chartTicker) {
       return activeStrangles.find((c) => c.ticker === chartTicker) || null;
     }
     return activeStrangles[0] || null;
-  }, [activeStrangles, chartTicker]);
+  }, [activeStrangles, chartTicker, initialPreset]);
 
   const initialTicker = useMemo(() => {
+    if (initialPreset?.ticker) return initialPreset.ticker;
     if (initialCampaign?.ticker) return initialCampaign.ticker;
     if (chartTicker && /^[A-Z0-9.-]{1,10}$/.test(chartTicker)) return chartTicker;
     if (Array.isArray(watchlist) && watchlist.length && stockMap?.[watchlist[0]]) return watchlist[0];
     return stockMap?.CRWD ? "CRWD" : "QQQ";
-  }, [initialCampaign, chartTicker, watchlist, stockMap]);
+  }, [initialPreset, initialCampaign, chartTicker, watchlist, stockMap]);
 
   const [ticker, setTicker] = useState(initialTicker);
   const [searchInput, setSearchInput] = useState("");
   const [bundle, setBundle] = useState(null);
   const [selectedExpUnix, setSelectedExpUnix] = useState(null);
-  const [pendingExpDate, setPendingExpDate] = useState(initialCampaign?.expDate || null);
+  const [pendingExpDate, setPendingExpDate] = useState(
+    initialPreset?.expDate || initialCampaign?.expDate || null
+  );
   const [chainLoading, setChainLoading] = useState(false);
   const [chainError, setChainError] = useState(null);
   const [bars, setBars] = useState(() => ohlcStore.getCached(initialTicker, "1d") || []);
   const [barsLoading, setBarsLoading] = useState(false);
 
-  // Campaign sizing state (auto-hydrated from matching active position if present)
-  const [budgetK, setBudgetK] = useState(40);
+  // Campaign sizing state (auto-hydrated from chart preset or matching active position)
+  const [budgetK, setBudgetK] = useState(initialPreset?.budgetK ?? 40);
   const [riskSizeMode, setRiskSizeMode] = useState(null); // null | 1500 | 2000
   const [sizingNote, setSizingNote] = useState(null);
-  const [shares, setShares] = useState(initialCampaign?.shares ?? 150);
+  const [shares, setShares] = useState(initialPreset?.shares ?? initialCampaign?.shares ?? 150);
   const [customEntry, setCustomEntry] = useState(
     initialCampaign?.entryPx != null ? String(initialCampaign.entryPx) : ""
   );
-  const [putQty, setPutQty] = useState(initialCampaign?.putQty ?? 1);
-  const [callQty, setCallQty] = useState(initialCampaign?.callQty ?? 1);
-  const [selectedPutStrike, setSelectedPutStrike] = useState(initialCampaign?.shortPutStrike ?? null);
-  const [selectedCallStrike, setSelectedCallStrike] = useState(initialCampaign?.shortCallStrike ?? null);
+  const [putQty, setPutQty] = useState(initialPreset?.putQty ?? initialCampaign?.putQty ?? 1);
+  const [callQty, setCallQty] = useState(initialPreset?.callQty ?? initialCampaign?.callQty ?? 1);
+  const [selectedPutStrike, setSelectedPutStrike] = useState(
+    initialPreset?.shortPutStrike ?? initialCampaign?.shortPutStrike ?? null
+  );
+  const [selectedCallStrike, setSelectedCallStrike] = useState(
+    initialPreset?.shortCallStrike ?? initialCampaign?.shortCallStrike ?? null
+  );
   const [usePutWing, setUsePutWing] = useState(
-    initialCampaign ? Boolean(initialCampaign.longPutStrike) : true
+    initialPreset
+      ? initialPreset.longPutStrike != null || initialPreset.shortPutStrike == null
+      : initialCampaign
+        ? Boolean(initialCampaign.longPutStrike)
+        : true
   );
   const [useCallWing, setUseCallWing] = useState(Boolean(initialCampaign?.longCallStrike));
-  const [selectedPutWingStrike, setSelectedPutWingStrike] = useState(initialCampaign?.longPutStrike ?? null);
-  const [selectedCallWingStrike, setSelectedCallWingStrike] = useState(initialCampaign?.longCallStrike ?? null);
+  const [selectedPutWingStrike, setSelectedPutWingStrike] = useState(
+    initialPreset?.longPutStrike ?? initialCampaign?.longPutStrike ?? null
+  );
+  const [selectedCallWingStrike, setSelectedCallWingStrike] = useState(
+    initialCampaign?.longCallStrike ?? null
+  );
   const [hoverInfo, setHoverInfo] = useState({ strike: null, side: null });
   const [copiedPlan, setCopiedPlan] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
-  const autoSizedTickerRef = useRef(initialCampaign ? initialCampaign.ticker : null);
+  const autoSizedTickerRef = useRef(
+    initialPreset?.shares != null
+      ? initialPreset.ticker
+      : initialCampaign
+        ? initialCampaign.ticker
+        : null
+  );
+  const lastPresetTsRef = useRef(initialPreset?.ts ?? null);
 
   const stock = stockMap?.[ticker] || null;
   const activePosition = useMemo(
@@ -1029,14 +1055,48 @@ export function CoveredStranglePanel({
     [activeStrangles, loadPositionIntoStudio, onTicker]
   );
 
-  // Sync external chartTicker deep-links (e.g., "Open Studio →" from below-chart card)
+  // Sync exact chart strangle presets ("Load in Studio →" below any chart)
+  useEffect(() => {
+    if (!stranglePreset?.ticker) return;
+    if (stranglePreset.ts != null && stranglePreset.ts === lastPresetTsRef.current) return;
+    lastPresetTsRef.current = stranglePreset.ts ?? Date.now();
+    const tk = String(stranglePreset.ticker).trim().toUpperCase();
+    if (!tk) return;
+    setTicker(tk);
+    setSelectedExpUnix(null);
+    setPendingExpDate(stranglePreset.expDate || null);
+    setBudgetK(stranglePreset.budgetK ?? 40);
+    setRiskSizeMode(null);
+    setSizingNote(null);
+    if (stranglePreset.shares != null) {
+      setShares(stranglePreset.shares);
+      autoSizedTickerRef.current = tk;
+    } else {
+      autoSizedTickerRef.current = null;
+    }
+    setCustomEntry("");
+    setPutQty(stranglePreset.putQty ?? 1);
+    setCallQty(stranglePreset.callQty ?? 1);
+    setSelectedPutStrike(stranglePreset.shortPutStrike ?? null);
+    setSelectedPutWingStrike(stranglePreset.longPutStrike ?? null);
+    setUsePutWing(stranglePreset.longPutStrike != null || stranglePreset.shortPutStrike == null);
+    setSelectedCallStrike(stranglePreset.shortCallStrike ?? null);
+    setUseCallWing(false);
+    setSelectedCallWingStrike(null);
+    setHoverInfo({ strike: null, side: null });
+  }, [stranglePreset]);
+
+  // Sync external chartTicker changes when no newer strangle preset was dispatched
   const prevChartTickerRef = useRef(chartTicker);
   useEffect(() => {
     if (chartTicker && chartTicker !== prevChartTickerRef.current) {
       prevChartTickerRef.current = chartTicker;
+      if (stranglePreset?.ticker === chartTicker && stranglePreset?.ts === lastPresetTsRef.current) {
+        return;
+      }
       if (chartTicker !== ticker) selectTicker(chartTicker);
     }
-  }, [chartTicker, ticker, selectTicker]);
+  }, [chartTicker, ticker, selectTicker, stranglePreset]);
 
   // Fetch 1d OHLC bars for Hero Candlestick Chart + exact MAs/support
   useEffect(() => {
@@ -1115,15 +1175,13 @@ export function CoveredStranglePanel({
     [bundle?.expirations, erDays]
   );
 
-  // Pick exact active position expiration (or optimal default) once expirations arrive
+  // Pick exact preset/active-position expiration (or optimal default) once expirations arrive
   useEffect(() => {
     if (!bundle || bundle.ticker !== ticker || selectedExpUnix != null) return;
     if (pendingExpDate) {
       const exact = (bundle.expirations || []).find((e) => e.date === pendingExpDate);
       if (exact) {
-        if (exact.unix !== bundle.selected?.unix && exact.unix !== bundle.shortPutChain?.unix) {
-          setSelectedExpUnix(exact.unix);
-        }
+        setSelectedExpUnix(exact.unix);
         return;
       }
     }
