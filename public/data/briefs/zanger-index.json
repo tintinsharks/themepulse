@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-30-1541.json",
+  "latest": "zanger-2026-12-30-1637.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-30-1637",
+      "file": "zanger-2026-12-30-1637.json",
+      "date": "2026-12-30",
+      "et": "2026-12-30 16:37 ET",
+      "phase": "close",
+      "label": "2026-12-30 16:37 ET · CLOSING BELL WRAP",
+      "subject": "🏁 EOD Best Setups: BH, VERX, BAH · 12 BO (3 NEW) | SPY -0.9% QQQ -0.8% — 16:37 ET",
+      "breakoutCount": 12,
+      "moverCount": 12,
+      "decision": "NO",
+      "score": 35
+    },
     {
       "id": "zanger-2026-12-30-1541",
       "file": "zanger-2026-12-30-1541.json",
@@ -193,19 +206,6 @@
       "subject": "🎯 Best Setups: TENB, U, BJRI · 1 BO | SPY +0.8% QQQ +0.5% — 03:52 ET",
       "breakoutCount": 1,
       "moverCount": 1,
-      "decision": "YES",
-      "score": 85
-    },
-    {
-      "id": "zanger-2026-12-24-1550",
-      "file": "zanger-2026-12-24-1550.json",
-      "date": "2026-12-24",
-      "et": "2026-12-24 15:50 ET",
-      "phase": "close",
-      "label": "2026-12-24 15:50 ET · CLOSING BELL WRAP",
-      "subject": "🏁 EOD Best Setups: TENB, U, BJRI · 3 BO | SPY +0.8% QQQ +0.5% — 15:50 ET",
-      "breakoutCount": 3,
-      "moverCount": 3,
       "decision": "YES",
       "score": 85
     }
