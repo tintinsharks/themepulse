@@ -179,8 +179,8 @@ const SCAN_GROUPS = [
     id: "setups",
     label: "🎯 Entry Setups",
     accent: "#fb923c",
-    tip: "Actionable breakout, pullback & gap triggers: ADXcellence (ADXpress/ADXtender), 30m Pivot, EP/BGU & Stockbee 20% Study",
-    scans: [ADX_SCAN, PIVOT30_SCAN, EP_SCAN, "s20"],
+    tip: "Actionable breakout, pullback & gap triggers: Power Flags (Next-BB), ADXcellence (ADXpress/ADXtender), 30m Pivot, EP/BGU & Stockbee 20% Study",
+    scans: ["powerflag", ADX_SCAN, PIVOT30_SCAN, EP_SCAN, "s20"],
   },
   {
     id: "momentum",
@@ -224,7 +224,7 @@ function normTicker(x) {
 
 function defaultSortFor(k) {
   if (k === TOP_SETUPS_SCAN) return { k: "rankScore", d: -1 };
-  if (k === "mydna") return { k: "dnaScore", d: -1 };
+  if (k === "mydna" || k === "powerflag") return { k: "dnaScore", d: -1 };
   if (k === TML_SCAN) return { k: "finalScore", d: -1 };
   if (k === VCS_SCAN) return { k: "vcsScore", d: -1 };
   if (k === PIVOT30_SCAN || k === EP_SCAN || k === ONEIL_SCAN || k === CONFLUENCE_SCAN || k === ADX_SCAN) return { k: "score", d: -1 };
@@ -1428,6 +1428,14 @@ function ScannerPanel({
         dnaTags: h.mydnaTags ?? [],
         dnaTagCount: Array.isArray(h.mydnaTags) ? h.mydnaTags.length : 0,
         dnaTip: h.mydnaTip ?? "",
+        pfStatus: h.pfStatus ?? null,
+        pfStatusLabel: h.pfStatusLabel ?? "",
+        pfFlags: h.pfFlags ?? [],
+        pfIsMidCap: Boolean(h.pfIsMidCap),
+        pfSizeBadge: h.pfSizeBadge ?? "",
+        pfPivotPx: h.pfPivotPx ?? null,
+        pfGapPct: h.pfGapPct ?? null,
+        pfTip: h.pfTip ?? "",
         layer: rowLayer,
         layerSt: L?.st,
       });
@@ -2708,7 +2716,74 @@ function ScannerPanel({
   const pct = (v, dg = 1) => (v == null ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(dg)}%`);
   const pc = (v) => (v == null ? A.textMuted : v >= 0 ? A.green : A.red);
 
-  const extra = scan === "mydna"
+  const extra = scan === "powerflag"
+    ? [
+        [
+          "dnaScore",
+          "Power Flag",
+          "Next-BB Power Flag status (🚀 BO / ⚡ WAKE / 🚩 COIL), DNA score & $5–10B half-size guardrail",
+          (r) => {
+            const stCol = r.pfStatus === "BREAKING_OUT" ? A.green : r.pfStatus === "WAKING_UP" ? "#fbbf24" : "#fb923c";
+            return (
+              <span
+                title={r.pfTip || r.dnaTip}
+                style={{ display: "inline-flex", alignItems: "center", gap: 4, whiteSpace: "nowrap" }}
+              >
+                <span
+                  style={{
+                    padding: "1px 5px",
+                    borderRadius: 4,
+                    fontFamily: MONO,
+                    fontSize: 10,
+                    fontWeight: 800,
+                    color: stCol,
+                    background: `${stCol}1f`,
+                    border: `1px solid ${stCol}66`,
+                  }}
+                >
+                  {r.pfStatusLabel || "🚩 COIL"} {r.dnaScore ?? ""}
+                </span>
+                {r.pfIsMidCap && (
+                  <span
+                    title="$5B–$10B mid-cap Power Flag — cap at half-size pilot per AGENTS.md"
+                    style={{
+                      padding: "1px 4px",
+                      borderRadius: 4,
+                      fontFamily: MONO,
+                      fontSize: 9.5,
+                      fontWeight: 700,
+                      color: "#fbbf24",
+                      background: "rgba(251,191,36,0.14)",
+                      border: "1px solid rgba(251,191,36,0.45)",
+                    }}
+                  >
+                    ½ Size
+                  </span>
+                )}
+              </span>
+            );
+          },
+        ],
+        [
+          "pfGapPct",
+          "Flag · Pivot",
+          "Tight flag signals (2DT, ANTIC, RS-DOT, consol days) and distance to breakout resistance pivot",
+          (r) => (
+            <span
+              title={r.pfTip || r.dnaTip}
+              style={{ fontFamily: MONO, fontSize: 10.5, color: A.textDim, whiteSpace: "nowrap" }}
+            >
+              {(r.pfFlags || []).join("+") || "FLAG"}
+              {r.pfPivotPx != null && (
+                <span style={{ color: A.cyan, marginLeft: 5 }}>
+                  ${r.pfPivotPx.toFixed(2)}{r.pfGapPct != null ? ` (${r.pfGapPct >= 0 ? "+" : ""}${r.pfGapPct.toFixed(1)}%)` : ""}
+                </span>
+              )}
+            </span>
+          ),
+        ],
+      ]
+    : scan === "mydna"
     ? [
         [
           "dnaScore",
@@ -2854,6 +2929,7 @@ function ScannerPanel({
       tip: TOP_SETUPS_NOTE,
     },
     mydna: { label: "🧬 My 2026 DNA", accent: "#f59e0b", count: counts.mydna, tip: SCAN_NOTES.mydna },
+    powerflag: { label: "🚩 Power Flags", accent: "#f97316", count: counts.powerflag, tip: SCAN_NOTES.powerflag },
     [TML_SCAN]: { label: "👑 TML", accent: TML_ACCENT, count: tmlPillCount, tip: TML_NOTE },
     [CONFLUENCE_SCAN]: {
       label: "⚡ Confluence",

@@ -258,6 +258,42 @@ export const TODAYS_BEST_PRESET = {
   defaultSort: { k: "aplus", d: -1 },
 };
 
+// Single-click "Power Flags" preset ("Next-BB" high-velocity in-motion flags):
+// My 2026 DNA >= 75 (A/A+), $5B+ cap & $75M+ ADV ($10B+ full size, $5-10B half-size badge),
+// <= +15% prior 20d SMA, within 8% of 52wH, ER > 10d, 2DT / Anticipation / tight flag or live BO.
+export const POWER_FLAGS_PRESET = {
+  catTab: "all",
+  baseFilter: "all",
+  boFilter: null,
+  only9M: false,
+  onlyOrh: false,
+  only30m: false,
+  onlyRvolBull: false,
+  onlyRvolBear: false,
+  onlyLockIn: false,
+  onlyNear52w: false,
+  onlyFresh: false,
+  onlyEmaStack: false,
+  onlyEarly: false,
+  onlyPullback: false,
+  only2dt: false,
+  only8w: false,
+  onlyVsSpy: false,
+  onlyPp: false,
+  onlyConfluence: false,
+  onlyPowerFlag: true,
+  minDollarVol: 0,
+  noHealth: true,
+  themeFilter: null,
+  excludedThemes: [],
+  minAdr: null,
+  minZvr: 1.0,
+  minRs: 0,
+  epsOnly: false,
+  cleanOnly: false,
+  defaultSort: { k: "chg", d: -1 },
+};
+
 // 5-rule mechanical Lock-In breakout filter:
 // CR >= 75% (no squats), ZVR 1.3x–8.0x (no weak drifts or opening climax blowoffs),
 // Chg >= +3.0% (real expansion), and multi-tag breakout confirmation (2+ tags or ZANGER/QMAG).

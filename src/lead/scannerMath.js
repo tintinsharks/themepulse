@@ -4,9 +4,11 @@
 import { isEliteRs, pinReason, rsLeads } from "./math.js";
 import { scoreNextLeader } from "./nextLeadersMath.js";
 import { scoreWinnerDna } from "./winnerDnaMath.js";
+import { evaluatePowerFlag } from "./powerFlagMath.js";
 
 export const ELITE_RS_SCANS = [
   ["mydna", "🧬 My 2026 DNA", "#f59e0b"],
+  ["powerflag", "🚩 Power Flags", "#f97316"],
   ["nextlead", "🌱 Next Leaders", "#34d399"],
   ["rs95", "RS 95+ Elite", "#fbbf24"],
   ["bluedot", "RS Blue Dot", "#38bdf8"],
@@ -32,6 +34,7 @@ export const ALL_SCANS = [...ELITE_RS_SCANS, ...CLASSIC_SCANS];
 
 export const SCAN_NOTES = {
   mydna: "Your 2026 Winning DNA (4.38 PF · 48.2% WR · +$127.9K backtest): Stage 2 · within 8% (ideal ≤5%) of 52wH · In-Motion above 21E (1–2.8× ADR) · TML RS ≥ 80 / Blue Dot · +4% Burst or PP/Vol · ADR 3–9.5% · no sub-themes or repeat tickers excluded",
+  powerflag: "Next-BB Power Flags: My 2026 DNA ≥ 75 (A/A+) · $5B+ cap & $75M+ ADV ($10B+ full size, $5–10B half-size pilot badge) · ≤+15% prior 20d SMA · within 8% of 52wH · ER > 10d · 2DT / Anticipation / 3–15d tight flag or live breakout",
   nextlead: "O'Neil + Minervini + David Ryan Next Leaders (score ≥ 46/100): Stage 2 8/8 Trend Template · RS ≥ 75 / Blue Dot · VCP Tightness & VDU · Code 33 / EPS Accel · Pocket Pivots / HVE · within 20% of 52wH & not extended",
   rs95: "Elite RS ≥ 95 (top 5% of market) · above 50d SMA · price ≥ $5 · avg $vol ≥ $20M · excludes buyout-pinned",
   bluedot: "RS Blue Dot (NH Before Price): RS ≥ 90 · RS line at new 52w high (≤5d ago) while price bases 2–15% off 52w high · above 50d SMA · avg $vol ≥ $20M",
@@ -91,6 +94,20 @@ export function evalScanHits(s, q = null, zvr = null) {
     out.mydnaTier = dna.tier;
     out.mydnaTags = dna.tags;
     out.mydnaTip = dna.tip;
+  }
+
+  // Next-BB Power Flags (DNA A/A+ tight high-velocity flags & live breakouts)
+  const pf = evaluatePowerFlag(s, q, effVolRatio, { dna });
+  if (pf.qualifies) {
+    out.powerflag = true;
+    out.pfStatus = pf.status;
+    out.pfStatusLabel = pf.statusLabel;
+    out.pfFlags = pf.flagTags;
+    out.pfIsMidCap = pf.isMidCap;
+    out.pfSizeBadge = pf.sizeBadge;
+    out.pfPivotPx = pf.pivotPx;
+    out.pfGapPct = pf.gapToPivotPct;
+    out.pfTip = pf.tip;
   }
 
   // 0. Next Leaders (O'Neil + Minervini + David Ryan composite)

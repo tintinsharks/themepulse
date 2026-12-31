@@ -54,6 +54,7 @@ import {
   DEFAULT_GOTO_PRESET,
   EARLY_PRESET,
   GOTO_STORAGE_KEY,
+  POWER_FLAGS_PRESET,
   PULLBACK_PRESET,
   TIGHT_BASES_PRESET,
   TODAYS_BEST_PRESET,
@@ -67,6 +68,7 @@ import {
   isRowPullback50,
 } from "./gotoAnalysis.js";
 import { buildConfluenceScan } from "./confluenceMath.js";
+import { buildPowerFlagsList } from "./powerFlagMath.js";
 import { buildAtrAlphaUniverse, getBlueDotInfo } from "./atrStrengthMath.js";
 import BreakoutFollowThroughCard from "./BreakoutFollowThroughCard.jsx";
 import SignalAttributionCard from "./SignalAttributionCard.jsx";
@@ -143,6 +145,7 @@ function sanitizePresetConfig(raw, fallback = DEFAULT_GOTO_PRESET) {
     onlyVsSpy: Boolean(raw.onlyVsSpy),
     onlyPp: Boolean(raw.onlyPp),
     onlyConfluence: Boolean(raw.onlyConfluence),
+    onlyPowerFlag: Boolean(raw.onlyPowerFlag),
     minDollarVol: typeof raw.minDollarVol === "number" && Number.isFinite(raw.minDollarVol) && raw.minDollarVol >= 0 ? raw.minDollarVol : fallback.minDollarVol,
     noHealth: raw.noHealth == null ? fallback.noHealth : Boolean(raw.noHealth),
     themeFilter: typeof raw.themeFilter === "string" && raw.themeFilter ? raw.themeFilter : null,
@@ -212,6 +215,7 @@ function matchesPreset(cur, target) {
     cur.onlyVsSpy === Boolean(target.onlyVsSpy) &&
     cur.onlyPp === Boolean(target.onlyPp) &&
     cur.onlyConfluence === Boolean(target.onlyConfluence) &&
+    cur.onlyPowerFlag === Boolean(target.onlyPowerFlag) &&
     cur.minDollarVol === (target.minDollarVol ?? 0) &&
     cur.noHealth === Boolean(target.noHealth) &&
     cur.themeFilter === (target.themeFilter ?? null) &&
@@ -358,6 +362,7 @@ export default function ZangerBriefSection({
   const [onlyVsSpy, setOnlyVsSpy] = useState(() => Boolean(loadGotoPreset().onlyVsSpy)); // Red-tape / intraday outperformance vs SPY
   const [onlyPp, setOnlyPp] = useState(() => loadGotoPreset().onlyPp); // >= 2 pocket pivots in last 30 sessions
   const [onlyConfluence, setOnlyConfluence] = useState(() => Boolean(loadGotoPreset().onlyConfluence)); // dual-engine Theme Tail-Wind x Breakout/Setup confluence
+  const [onlyPowerFlag, setOnlyPowerFlag] = useState(() => Boolean(loadGotoPreset().onlyPowerFlag)); // Next-BB Power Flags (DNA A/A+ + 2DT/Antic/tight flag or live BO)
   const [onlyWatchlist, setOnlyWatchlist] = useState(false); // top-level filter to user's Watchlist stalking list
   const [minDollarVol, setMinDollarVol] = useState(() => loadGotoPreset().minDollarVol); // 0 | 20e6 | 50e6 | 100e6
   const [bars30Map, setBars30Map] = useState({});
@@ -525,6 +530,7 @@ export default function ZangerBriefSection({
     setOnlyVsSpy(Boolean(preset.onlyVsSpy));
     setOnlyPp(Boolean(preset.onlyPp));
     setOnlyConfluence(Boolean(preset.onlyConfluence));
+    setOnlyPowerFlag(Boolean(preset.onlyPowerFlag));
     setOnlyWatchlist(false);
     setMinDollarVol(preset.minDollarVol ?? 0);
     setNoHealth(preset.noHealth);
@@ -567,6 +573,7 @@ export default function ZangerBriefSection({
     onlyVsSpy,
     onlyPp,
     onlyConfluence,
+    onlyPowerFlag,
     minDollarVol,
     noHealth,
     themeFilter,
@@ -633,6 +640,7 @@ export default function ZangerBriefSection({
     onlyVsSpy,
     onlyPp,
     onlyConfluence,
+    onlyPowerFlag,
     minDollarVol,
     noHealth,
     themeFilter,
@@ -644,7 +652,7 @@ export default function ZangerBriefSection({
     cleanOnly,
   }), [
     catTab, baseFilter, boFilter, only9M, onlyOrh, only30m, onlyRvolBull, onlyRvolBear, onlyLockIn, onlyNear52w,
-    onlyFresh, onlyEmaStack, onlyEarly, onlyPullback, only2dt, only8w, onlyVsSpy, onlyPp, onlyConfluence, minDollarVol,
+    onlyFresh, onlyEmaStack, onlyEarly, onlyPullback, only2dt, only8w, onlyVsSpy, onlyPp, onlyConfluence, onlyPowerFlag, minDollarVol,
     noHealth, themeFilter, excludedThemes, minAdr, minZvr, minRs, epsOnly, cleanOnly,
   ]);
 
@@ -676,6 +684,10 @@ export default function ZangerBriefSection({
     () => matchesPreset(currentFilterState, CONFLUENCE_PRESET),
     [currentFilterState]
   );
+  const isPowerFlagsPresetActive = useMemo(
+    () => matchesPreset(currentFilterState, POWER_FLAGS_PRESET),
+    [currentFilterState]
+  );
   const isTodaysBestActive = useMemo(
     () => matchesPreset(currentFilterState, TODAYS_BEST_PRESET),
     [currentFilterState]
@@ -704,7 +716,9 @@ export default function ZangerBriefSection({
                 ? BREAKOUTS_PRESET
                 : pKey === "confluence" || pKey === "conf"
                   ? CONFLUENCE_PRESET
-                  : pKey === "all"
+                  : pKey === "power-flags" || pKey === "powerflags" || pKey === "pf"
+                    ? POWER_FLAGS_PRESET
+                    : pKey === "all"
                     ? ALL_PRESET
                     : null;
       if (targetPreset) {
@@ -766,7 +780,7 @@ export default function ZangerBriefSection({
     } catch { /* ignore */ }
   }, [blendCols]);
   const [pinnedOrder, setPinnedOrder] = useState(null);
-  const sortFilterSig = `${moverSort.k}|${moverSort.d}|${(moverSort.chain || []).map((c) => `${c.k}:${c.d}`).join(",")}|${blendCols.join(",")}|${catTab}|${baseFilter}|${boFilter || ""}|${instOnly ? 1 : 0}|${noHealth ? 1 : 0}|${themeFilter || ""}|${layerFilter || ""}|${onlyNear52w ? 1 : 0}|${onlyFresh ? 1 : 0}|${onlyEmaStack ? 1 : 0}|${onlyEarly ? 1 : 0}|${onlyPullback ? 1 : 0}|${only2dt ? 1 : 0}|${only8w ? 1 : 0}|${onlyLockIn ? 1 : 0}|${onlyOrh ? 1 : 0}|${only30m ? 1 : 0}|${onlyConfluence ? 1 : 0}|${onlyWatchlist ? 1 : 0}|${minZvr}|${minRs}|${minAdr ?? ""}|${minDollarVol}`;
+  const sortFilterSig = `${moverSort.k}|${moverSort.d}|${(moverSort.chain || []).map((c) => `${c.k}:${c.d}`).join(",")}|${blendCols.join(",")}|${catTab}|${baseFilter}|${boFilter || ""}|${instOnly ? 1 : 0}|${noHealth ? 1 : 0}|${themeFilter || ""}|${layerFilter || ""}|${onlyNear52w ? 1 : 0}|${onlyFresh ? 1 : 0}|${onlyEmaStack ? 1 : 0}|${onlyEarly ? 1 : 0}|${onlyPullback ? 1 : 0}|${only2dt ? 1 : 0}|${only8w ? 1 : 0}|${onlyLockIn ? 1 : 0}|${onlyOrh ? 1 : 0}|${only30m ? 1 : 0}|${onlyConfluence ? 1 : 0}|${onlyPowerFlag ? 1 : 0}|${onlyWatchlist ? 1 : 0}|${minZvr}|${minRs}|${minAdr ?? ""}|${minDollarVol}`;
   useEffect(() => {
     setPinnedOrder(null);
   }, [sortFilterSig]);
@@ -1045,6 +1059,34 @@ export default function ZangerBriefSection({
     return m;
   }, [confluenceScan.rows]);
 
+  // Power Flags ("Next-BB" high-velocity DNA A/A+ tight flags & live breakouts)
+  const powerFlagsList = useMemo(() => {
+    if (!stockMap || !Object.keys(stockMap).length) return [];
+    const zvrMap = new Map();
+    for (const r of liveComputed?.allScored || []) {
+      if (r?.ticker && typeof r.zvr === "number" && Number.isFinite(r.zvr)) {
+        zvrMap.set(r.ticker, r.zvr);
+      }
+    }
+    const spyLive = liveOn && quotes?.get("SPY")?.change != null ? quotes.get("SPY").change : null;
+    return buildPowerFlagsList(stockMap, {
+      quotes: liveOn && quotes?.size ? quotes : null,
+      zvrByTicker: zvrMap,
+      spyChg: spyLive,
+    });
+  }, [stockMap, liveOn, quotes, liveComputed?.allScored]);
+
+  const powerFlagByTicker = useMemo(() => {
+    const m = new Map();
+    for (const p of powerFlagsList) m.set(p.ticker, p);
+    return m;
+  }, [powerFlagsList]);
+
+  const powerFlagsBoCount = useMemo(
+    () => powerFlagsList.filter((p) => p.status === "BREAKING_OUT").length,
+    [powerFlagsList]
+  );
+
   // Focused RS 🔵 × Group Leaders set (same Tier-1 engine as ATR Alpha Studio):
   // RS 🔵 Group Alphas (#1–#3, RS ≥90, ≤2 ATR↓Hi) inside strong groups with ≥60% >50d & ≥2 🔵 peers.
   const atrBlueDotSet = useMemo(() => {
@@ -1128,6 +1170,7 @@ export default function ZangerBriefSection({
       if (onlyVsSpy && !isRowVsSpy(r, spyChg)) return false;
       if (onlyPp && (r.ppCount ?? stockMap?.[r.ticker]?.pp_count_30d ?? 0) < 2) return false;
       if (onlyConfluence && !confluenceByTicker.get(r.ticker)?.isDualConfluence) return false;
+      if (onlyPowerFlag && !powerFlagByTicker.has(r.ticker)) return false;
       if (minDollarVol > 0 && (r.avgDollarVol ?? stockMap?.[r.ticker]?.avg_dollar_vol_raw ?? 0) < minDollarVol) return false;
       if ((catTab === "zanger" || catTab === "bo" || catTab === "all") && minZvr > 1.0 && (r.zvr ?? 0) < minZvr) return false;
       if (minRs > 0 && (r.rs ?? 0) < minRs) return false;
@@ -1220,6 +1263,8 @@ export default function ZangerBriefSection({
     onlyPp,
     onlyConfluence,
     confluenceByTicker,
+    onlyPowerFlag,
+    powerFlagByTicker,
     minDollarVol,
     onlyOrh,
     only30m,
@@ -1939,6 +1984,7 @@ export default function ZangerBriefSection({
     if (onlyVsSpy && !isRowVsSpy(r, spyChg)) return false;
     if (onlyPp && getRowPpCount(r) < 2) return false;
     if (onlyConfluence && !isRowConfluence(r)) return false;
+    if (onlyPowerFlag && !powerFlagByTicker.has(r?.ticker)) return false;
     if (minDollarVol > 0 && getRowAvgDollarVol(r) < minDollarVol) return false;
     if ((catTab === "zanger" || catTab === "bo" || catTab === "all") && minZvr > 1.0 && (r.zvr ?? 0) < minZvr) return false;
     if (minRs > 0 && (r.rs ?? 0) < minRs) return false;
@@ -1976,6 +2022,7 @@ export default function ZangerBriefSection({
   const count8w = tabBaseRows.filter((r) => isRow8w(r, stockMap)).length;
   const countVsSpy = tabBaseRows.filter((r) => isRowVsSpy(r, spyChg)).length;
   const countConfluence = tabBaseRows.filter(isRowConfluence).length;
+  const countPowerFlag = tabBaseRows.filter((r) => powerFlagByTicker.has(r?.ticker)).length;
   const todaysBestCount = universePool.filter((r) => (
     isRowMechanicalLockIn(r) &&
     getRowAvgDollarVol(r) >= TODAYS_BEST_PRESET.minDollarVol &&
@@ -2288,6 +2335,7 @@ export default function ZangerBriefSection({
     (onlyPullback ? 1 : 0) +
     (only2dt ? 1 : 0) +
     (onlyConfluence ? 1 : 0) +
+    (onlyPowerFlag ? 1 : 0) +
     (only8w ? 1 : 0) +
     (onlyVsSpy ? 1 : 0) +
     (onlyPp ? 1 : 0) +
@@ -2305,6 +2353,7 @@ export default function ZangerBriefSection({
     setOnlyPullback(false);
     setOnly2dt(false);
     setOnlyConfluence(false);
+    setOnlyPowerFlag(false);
     setOnly8w(false);
     setOnlyVsSpy(false);
     setOnlyPp(false);
@@ -2919,6 +2968,32 @@ export default function ZangerBriefSection({
               }}
             >
               Breakouts
+            </button>
+            <button
+              type="button"
+              onClick={() => applyGotoPreset(POWER_FLAGS_PRESET)}
+              title={`[Next-BB Power Flags] My 2026 DNA ≥ 75 (A/A+) · $5B+ cap & $75M+ ADV ($10B+ full size, $5–10B ½ size) · ≤+15% prior 20d SMA · ≤8% off 52wH · ER > 10d · 2DT / Anticipation / tight flag or live breakout (${powerFlagsList.length} total${powerFlagsBoCount ? ` · ${powerFlagsBoCount} breaking out live` : ""}) · bookmark ?preset=power-flags`}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 4,
+                background: isPowerFlagsPresetActive ? "rgba(249,115,22,0.22)" : "transparent",
+                border: `1px solid ${isPowerFlagsPresetActive ? "#f97316" : A.border}`,
+                color: isPowerFlagsPresetActive ? "#fb923c" : A.textDim,
+                borderRadius: 6,
+                padding: "3px 7px",
+                fontSize: 10.5,
+                fontWeight: isPowerFlagsPresetActive ? 800 : 600,
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+              }}
+            >
+              <span>🚩 Power Flags</span>
+              {powerFlagsList.length > 0 && (
+                <span style={{ fontFamily: MONO, fontSize: 9.5, color: powerFlagsBoCount > 0 ? A.green : undefined, opacity: 0.9 }}>
+                  {powerFlagsBoCount > 0 ? `${powerFlagsBoCount}🚀·${powerFlagsList.length}` : powerFlagsList.length}
+                </span>
+              )}
             </button>
             {moreControlsOpen && (
             <button
@@ -3893,6 +3968,13 @@ export default function ZangerBriefSection({
                 >
                   ⚡ Conf <span style={{ opacity: 0.75 }}>{countConfluence}</span>
                 </button>
+                <button
+                  onClick={() => setOnlyPowerFlag((v) => !v)}
+                  title="Power Flags (Next-BB Radar): My 2026 DNA ≥ 75 (A/A+) · $5B+ cap & $75M+ ADV · ≤+15% prior 20d · 2DT / Anticipation / tight flag or live breakout"
+                  style={{ ...chipStyle(onlyPowerFlag, "#f97316"), fontFamily: MONO, fontSize: 10.5 }}
+                >
+                  🚩 PF <span style={{ opacity: 0.75 }}>{countPowerFlag}</span>
+                </button>
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
                 {showZvrFilter && (
@@ -4478,6 +4560,7 @@ export default function ZangerBriefSection({
                           ].filter(Boolean).join(" · ")
                         : null;
                       const conf = confluenceByTicker.get(m.ticker);
+                      const pf = powerFlagByTicker.get(m.ticker);
                       const t1 = tier1ByTicker.get(m.ticker);
                       const t1Score = t1?.confluenceScore ?? 0;
                       const showT1Badge = Boolean(t1 && ((onlyConfluence && t1Score >= 3) || t1Score >= 4));
@@ -4490,7 +4573,8 @@ export default function ZangerBriefSection({
                       const confTip = conf
                         ? `Confluence ${conf.conviction} ${conf.score}/100 (${conf.tailwindPts} TW + ${conf.setupPts} SU) · TW: ${conf.signals.filter((s) => s.group === "tailwind").map((s) => s.label).join(" · ") || "—"} | SU: ${conf.signals.filter((s) => s.group === "setup").map((s) => s.label).join(" · ") || "—"}`
                         : "";
-                      const combinedTip = [fsTip, t1Tip || null, confTip || null].filter(Boolean).join("\n");
+                      const pfTip = pf ? pf.tip : "";
+                      const combinedTip = [fsTip, t1Tip || null, confTip || null, pfTip || null].filter(Boolean).join("\n");
                       const fo = typeof m.fromOpen === "number" && Number.isFinite(m.fromOpen) ? m.fromOpen : null;
                       const chgV = typeof m.chg === "number" && Number.isFinite(m.chg) ? m.chg : null;
                       const primaryMove = fo != null && Math.abs(fo) >= 0.25 ? fo : chgV;
@@ -4555,6 +4639,27 @@ export default function ZangerBriefSection({
                                   }}
                                 >
                                   ⚡{conf.score}{conf.conviction === "APEX" ? "★" : ""}
+                                </span>
+                              )}
+                              {pf && (
+                                <span
+                                  title={pfTip}
+                                  style={{
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    gap: 2,
+                                    fontFamily: MONO,
+                                    fontSize: 9.5,
+                                    fontWeight: 800,
+                                    padding: "1px 4px",
+                                    borderRadius: 4,
+                                    color: pf.status === "BREAKING_OUT" ? A.green : pf.status === "WAKING_UP" ? "#fbbf24" : "#fb923c",
+                                    background: pf.status === "BREAKING_OUT" ? "rgba(74,222,128,0.16)" : "rgba(249,115,22,0.16)",
+                                    border: `1px solid ${pf.status === "BREAKING_OUT" ? "rgba(74,222,128,0.45)" : "rgba(249,115,22,0.45)"}`,
+                                  }}
+                                >
+                                  {pf.status === "BREAKING_OUT" ? "🚀PF" : "🚩PF"}{pf.dnaScore}
+                                  {pf.isMidCap && <span style={{ color: "#fbbf24", fontSize: 8.5 }}>½</span>}
                                 </span>
                               )}
                               <button

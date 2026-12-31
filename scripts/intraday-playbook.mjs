@@ -26,6 +26,7 @@ import { analyze30mPivot, score30mSetup } from "../src/lead/pivot30mMath.js";
 import { evaluateExecutionFlags, partitionSurgingLayers } from "../src/lead/executionGuardrails.js";
 import { analyzeVcsLatest } from "../src/lead/vcsMath.js";
 import { buildConfluenceScan } from "../src/lead/confluenceMath.js";
+import { buildPowerFlagsList } from "../src/lead/powerFlagMath.js";
 import {
   buildCrossScannerLeaders,
   buildEarningsGuardrails,
@@ -928,6 +929,35 @@ export function buildMarkdown({
         );
       }
       lines.push(`- **Quick Copy (VCS)**: \`${topVcsCoiled.map((v) => v.ticker).join(",")}\``);
+    }
+
+    // 🚩 Power Flags On Deck (Next-BB DNA A/A+ High-Tight Coils & Live Breakouts)
+    const zvrMapForPf = new Map();
+    for (const r of res.allScored || []) {
+      if (r?.ticker && typeof r.zvr === "number" && Number.isFinite(r.zvr)) {
+        zvrMapForPf.set(r.ticker, r.zvr);
+      }
+    }
+    const powerFlags = buildPowerFlagsList(stockMap, {
+      quotes: liveQuotes instanceof Map && liveQuotes.size ? liveQuotes : null,
+      zvrByTicker: zvrMapForPf,
+      spyChg,
+    }).filter((p) => !quarantinedPins.has(p.ticker)).slice(0, 10);
+    if (powerFlags.length) {
+      lines.push("");
+      lines.push("### 🚩 Power Flags On Deck (DNA A/A+ High-Tight Coils · Next-BB Radar)");
+      lines.push("| Status | Ticker | DNA | Flag | Px | Chg% | ZVR | CR | vs 20d | Pivot (Dist) | Cap · Size | RS | ER |");
+      lines.push("|:------:|--------|:---:|------|---:|-----:|----:|---:|-------:|--------------|------------|---:|---:|");
+      for (const p of powerFlags) {
+        const pivStr = p.pivotPx != null
+          ? `$${p.pivotPx.toFixed(2)}${p.gapToPivotPct != null ? ` (${fmtPct(p.gapToPivotPct)})` : ""}`
+          : "—";
+        const capStr = p.isMidCap ? `${p.mcapLabel} · **½ Sz**` : `${p.mcapLabel}`;
+        lines.push(
+          `| ${p.statusLabel} | **${p.ticker}** | ${p.dnaScore} ${p.dnaTier} | ${p.flagTags.join("+")} | $${p.px.toFixed(2)} | ${fmtPct(p.chg)} | ${fmtNum(p.zvr, 1, "×")} | ${p.cr != null ? `${Math.round(p.cr)}%` : "—"} | ${fmtPct(p.priorSma20Pct)} | ${pivStr} | ${capStr} | ${p.rs} | ${p.erDays != null ? `${p.erDays}d` : "—"} |`
+        );
+      }
+      lines.push(`- **Quick Copy (Power Flags)**: \`${powerFlags.map((p) => p.ticker).join(",")}\``);
     }
     lines.push("");
   }
