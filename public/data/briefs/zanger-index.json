@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-31-1553.json",
+  "latest": "zanger-2026-12-31-1630.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-31-1630",
+      "file": "zanger-2026-12-31-1630.json",
+      "date": "2026-12-31",
+      "et": "2026-12-31 16:30 ET",
+      "phase": "close",
+      "label": "2026-12-31 16:30 ET · CLOSING BELL WRAP",
+      "subject": "🏁 EOD Best Setups: RELY, DOCU, GTLB · 1 BO | SPY -0.9% QQQ -1.1% — 16:30 ET",
+      "breakoutCount": 1,
+      "moverCount": 3,
+      "decision": "NO",
+      "score": 28
+    },
     {
       "id": "zanger-2026-12-31-1553",
       "file": "zanger-2026-12-31-1553.json",
@@ -195,19 +208,6 @@
       "moverCount": 4,
       "decision": "CAUTION",
       "score": 67
-    },
-    {
-      "id": "zanger-2026-12-28-1917",
-      "file": "zanger-2026-12-28-1917.json",
-      "date": "2026-12-28",
-      "et": "2026-12-28 19:17 ET",
-      "phase": "midday",
-      "label": "2026-12-28 19:17 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: OKTA, TENB, QLYS · 4 BO · ⚠️ 8 DMG | SPY -0.2% QQQ -0.3% — 19:17 ET",
-      "breakoutCount": 4,
-      "moverCount": 4,
-      "decision": "CAUTION",
-      "score": 68
     }
   ]
 }
