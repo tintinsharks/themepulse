@@ -1,13 +1,11 @@
 {
  "OSPN": {
-  "entered": "2026-12-24",
-  "px": 26.27,
+  "entered": "2026-12-31",
+  "px": 29.04,
   "layer": "Threat Operations",
-  "peak": 26.27,
-  "last_seen": "2026-12-24",
-  "ondeck": true,
-  "exited": "2026-12-30",
-  "exit_px": 27.05
+  "peak": 29.04,
+  "last_seen": "2026-12-31",
+  "ondeck": true
  },
  "TENB": {
   "entered": "2026-11-24",
@@ -171,8 +169,8 @@
   "entered": "2026-12-09",
   "px": 43.21,
   "layer": "Cloud + Network Sec",
-  "peak": 52.1,
-  "last_seen": "2026-12-30",
+  "peak": 52.54,
+  "last_seen": "2026-12-31",
   "ondeck": true
  },
  "ZS": {
@@ -197,8 +195,8 @@
   "entered": "2026-12-02",
   "px": 17.19,
   "layer": "Threat Operations",
-  "peak": 23.72,
-  "last_seen": "2026-12-30",
+  "peak": 23.9,
+  "last_seen": "2026-12-31",
   "ondeck": true
  },
  "LAES": {
@@ -233,8 +231,8 @@
   "entered": "2026-12-08",
   "px": 32.22,
   "layer": "Platform + Endpoint",
-  "peak": 39.26,
-  "last_seen": "2026-12-30",
+  "peak": 39.41,
+  "last_seen": "2026-12-31",
   "ondeck": true
  },
  "DHT": {
@@ -252,7 +250,7 @@
   "px": 50.43,
   "layer": "Tankers",
   "peak": 54.4,
-  "last_seen": "2026-12-30",
+  "last_seen": "2026-12-31",
   "ondeck": false
  },
  "INSW": {
@@ -368,15 +366,15 @@
   "px": 7.5,
   "layer": "Tankers",
   "peak": 8.24,
-  "last_seen": "2026-12-30",
+  "last_seen": "2026-12-31",
   "ondeck": true
  },
  "RBRK": {
   "entered": "2026-12-24",
   "px": 142.93,
   "layer": "Cloud + Network Sec",
-  "peak": 162.21,
-  "last_seen": "2026-12-30",
+  "peak": 164.62,
+  "last_seen": "2026-12-31",
   "ondeck": true
  },
  "CRCT": {
@@ -400,7 +398,7 @@
   "px": 23.4,
   "layer": "Dry Bulk",
   "peak": 24.41,
-  "last_seen": "2026-12-30",
+  "last_seen": "2026-12-31",
   "ondeck": true
  },
  "NMM": {
@@ -408,15 +406,15 @@
   "px": 94.9,
   "layer": "Dry Bulk",
   "peak": 100.04,
-  "last_seen": "2026-12-30",
+  "last_seen": "2026-12-31",
   "ondeck": false
  },
  "FTNT": {
   "entered": "2026-12-30",
   "px": 208.01,
   "layer": "Platform + Endpoint",
-  "peak": 213.18,
-  "last_seen": "2026-12-30",
+  "peak": 214.82,
+  "last_seen": "2026-12-31",
   "ondeck": true
  }
 }

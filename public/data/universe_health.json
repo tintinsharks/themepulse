@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-30T20:08",
- "universe": 2929,
- "in_layer": 2408,
+ "generated": "2026-12-31T09:19",
+ "universe": 2932,
+ "in_layer": 2413,
  "layers": 161,
  "checks": [
   {
@@ -33,10 +33,11 @@
   {
    "id": "unplaced_liquid",
    "label": "Liquid (\u2265$10M/day) names in no layer",
-   "count": 3,
+   "count": 4,
    "items": [
     "METAM",
     "JMUB",
+    "GLPI",
     "LAC"
    ],
    "status": "warn",
@@ -51,8 +52,8 @@
     "CBRS",
     "HONA",
     "METAM",
-    "VYLR",
     "SUNB",
+    "VYLR",
     "QNT",
     "JCPB",
     "JMUB",
