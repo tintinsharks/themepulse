@@ -1,12 +1,12 @@
 {
-  "id": "zanger-2026-12-30-1637",
-  "generatedAt": "2026-12-30T21:37:49.104Z",
+  "id": "zanger-2026-12-30-2017",
+  "generatedAt": "2026-12-31T01:18:03.012Z",
   "stamp": {
     "date": "2026-12-30",
-    "hhmm": "1637",
-    "pretty": "2026-12-30 16:37 ET",
-    "hours": 16,
-    "minutes": 37,
+    "hhmm": "2017",
+    "pretty": "2026-12-30 20:17 ET",
+    "hours": 20,
+    "minutes": 17,
     "day": 3
   },
   "clock": {
@@ -14,15 +14,15 @@
     "today": "2026-12-30",
     "session": "2026-12-30"
   },
-  "mode": "Live Intraday (758 quotes from https://themepulse.vercel.app)",
+  "mode": "Live Intraday (744 quotes from https://themepulse.vercel.app)",
   "phase": {
-    "id": "close",
-    "label": "CLOSING BELL WRAP",
-    "subtitle": "End-of-day breakout hold check & tomorrow's focus list",
-    "accent": "#a78bfa"
+    "id": "midday",
+    "label": "INTRADAY UPDATE",
+    "subtitle": "Fresh breakouts, volume flow & tape health check",
+    "accent": "#4ade80"
   },
-  "pipelineDate": "2026-12-30",
-  "subject": "🏁 EOD Best Setups: BH, VERX, BAH · 12 BO (3 NEW) | SPY -0.9% QQQ -0.8% — 16:37 ET",
+  "pipelineDate": "2026-12-31",
+  "subject": "🎯 Best Setups: BH, VERX, BAH · 12 BO | SPY -0.9% QQQ -0.8% — 20:17 ET",
   "breakoutCount": 12,
   "moverCount": 12,
   "market": {
@@ -34,32 +34,32 @@
       {
         "ticker": "SPY",
         "name": "S&P 500",
-        "price": 729.72,
-        "change": -0.88962,
-        "cr": 28,
+        "price": 729.61,
+        "change": -0.90456,
+        "cr": 27,
         "maStatus": "Below 50 & 200"
       },
       {
         "ticker": "QQQ",
         "name": "Nasdaq 100",
-        "price": 669.59,
-        "change": -0.76032,
-        "cr": 33,
+        "price": 669.63,
+        "change": -0.75439,
+        "cr": 34,
         "maStatus": ">21/>50"
       },
       {
         "ticker": "IWM",
         "name": "Russell 2000",
-        "price": 262.44,
-        "change": -1.553,
-        "cr": 16,
+        "price": 262.45,
+        "change": -1.54925,
+        "cr": 17,
         "maStatus": "Below 50 & 200"
       },
       {
         "ticker": "DIA",
         "name": "Dow 30",
-        "price": 498.78,
-        "change": -0.99643,
+        "price": 498.8,
+        "change": -0.99246,
         "cr": 15,
         "maStatus": "Below 50 & 200"
       }
@@ -67,45 +67,45 @@
     "futures": [
       {
         "name": "S&P 500",
-        "price": 729.8429,
-        "change": 0.12,
-        "changePct": 0.02
+        "price": 729.5142,
+        "change": -0.1,
+        "changePct": -0.01
       },
       {
         "name": "Nasdaq 100",
-        "price": 669.6862,
-        "change": 0.1,
-        "changePct": 0.01
+        "price": 669.4272,
+        "change": -0.2,
+        "changePct": -0.03
       },
       {
         "name": "Russell 2000",
-        "price": 262.5633,
-        "change": 0.12,
-        "changePct": 0.05
+        "price": 262.3933,
+        "change": -0.06,
+        "changePct": -0.02
       },
       {
         "name": "Dow",
-        "price": 498.9681,
-        "change": 0.19,
-        "changePct": 0.04
+        "price": 498.4902,
+        "change": -0.31,
+        "changePct": -0.06
       },
       {
         "name": "Crude Oil",
-        "price": 77.44,
-        "change": -1.31,
-        "changePct": -1.66349
+        "price": 78.42,
+        "change": 0.99,
+        "changePct": 1.27857
       },
       {
         "name": "Gold",
-        "price": 3532.4,
-        "change": -31.8,
-        "changePct": -0.89221
+        "price": 3521.6,
+        "change": -15.4,
+        "changePct": -0.4354
       },
       {
         "name": "BTC/USD",
-        "price": 48952.31,
-        "change": 918.587,
-        "changePct": 1.91238
+        "price": 51428.74,
+        "change": 1487.58,
+        "changePct": 2.97867
       }
     ],
     "vix": {
@@ -163,23 +163,23 @@
       "t2108": 43.9,
       "ratio5d": 0,
       "liveAdv": 200,
-      "liveDec": 551,
+      "liveDec": 537,
       "livePctAdv": 27
     },
     "fomc": {
-      "value": "27d away",
+      "value": "26d away",
       "label": "Clear"
     },
     "commentary": [
       "Market Quality 35/100 (NO · NONE size · Chop). Defensive tape — capital preservation mode; avoid forcing breakouts.",
-      "Index action: SPY -0.89% (CR 28%) · QQQ -0.76% (CR 33%) · IWM -1.55% (CR 16%) · DIA -1.00% (CR 15%). QQQ leading vs IWM lagging. Indices are fading near session lows — watch for failed breakouts.",
-      "Breadth & rotation: 27% of liquid leaders green intraday (200↑ / 551↓); 0/11 sectors positive (leaders: XLV -0.6%, XLY -0.6%; laggards: XLB -1.7%, XLU -1.4%); 48% of stocks >50MA; Stockbee 4% movers 80↑ vs 87↓ (T2108 43.9%).",
+      "Index action: SPY -0.90% (CR 27%) · QQQ -0.75% (CR 34%) · IWM -1.55% (CR 17%) · DIA -0.99% (CR 15%). QQQ leading vs IWM lagging. Indices are fading near session lows — watch for failed breakouts.",
+      "Breadth & rotation: 27% of liquid leaders green intraday (200↑ / 537↓); 0/11 sectors positive (leaders: XLV -0.6%, XLY -0.6%; laggards: XLB -1.7%, XLU -1.4%); 48% of stocks >50MA; Stockbee 4% movers 80↑ vs 87↓ (T2108 43.9%).",
       "Tape & risk: VIX 16.82 (+8.2%) — normal volatility · 10Y yield 5.06% (-0.1%) · Breakout hold rate 10/26 (38%) · ⚠️ 7 RS 90+ leaders hit hard on volume · 12 breakouts firing against a weak tape — demand top RS/CR and tight risk."
     ]
   },
   "delta": {
     "hasPriorState": true,
-    "newBreakoutCount": 3,
+    "newBreakoutCount": 0,
     "fadedCount": 12,
     "fadedBreakouts": [
       {
@@ -211,7 +211,7 @@
         "theme": "Consumer",
         "prevChg": 6.62963,
         "chg": -3.57763,
-        "cr": 17,
+        "cr": 19,
         "reason": "dropped from breakout"
       },
       {
@@ -343,7 +343,7 @@
         "list": "WATCH",
         "theme": "Cyber",
         "chg": 4.76289,
-        "zvr": 2.29,
+        "zvr": 2.31,
         "cr": 38,
         "rs": 98,
         "tags": [
@@ -360,11 +360,11 @@
         "theme": "Consumer",
         "chg": -2.69186,
         "zvr": 0.65,
-        "cr": 18,
+        "cr": 16,
         "rs": 95,
         "tags": [
           {
-            "label": "⚠️ Weak Close (CR 18%)",
+            "label": "⚠️ Weak Close (CR 16%)",
             "tone": "warn"
           }
         ],
@@ -390,13 +390,13 @@
         "ticker": "OLLI",
         "list": "WATCH",
         "theme": "Consumer",
-        "chg": -1.88661,
+        "chg": -1.95539,
         "zvr": 0.59,
-        "cr": 10,
+        "cr": 8,
         "rs": 80,
         "tags": [
           {
-            "label": "⚠️ Weak Close (CR 10%)",
+            "label": "⚠️ Weak Close (CR 8%)",
             "tone": "warn"
           }
         ],
@@ -439,6 +439,22 @@
       "headline": "Julong Holding Limited Class A Ordinary Shares (JLHL) Stock Price and Data - Business Insider [12/30/2026 4:56 AM]"
     },
     {
+      "ticker": "VEEA",
+      "company": "Veea Inc. Common Stock",
+      "chg": 45.81,
+      "volume": 6581384,
+      "category": "DOG",
+      "headline": "VEEA: Veea Inc. filed SEC Form 8-K: Entry into a Material... - Quantisnow [12/30/2026 10:30 PM]"
+    },
+    {
+      "ticker": "POAS",
+      "company": "Phaos Technology Holdings (Cayman) Limited",
+      "chg": 35.92,
+      "volume": 1287050,
+      "category": "UNCLASSIFIED",
+      "headline": ""
+    },
+    {
       "ticker": "SGLY",
       "company": "Compower Ltd. Common Stock",
       "chg": 31.24,
@@ -453,29 +469,13 @@
       "volume": 12882410,
       "category": "UNCLASSIFIED",
       "headline": ""
-    },
-    {
-      "ticker": "APWC",
-      "company": "Asia Pacific Wire & Cable Corp",
-      "chg": 22.08,
-      "volume": 4479396,
-      "category": "DOG",
-      "headline": "Asia Pacific Wire & Cable Corp Ltd SEC Filing (Dec 3, 2025) - StockTitan [12/29/2026 7:12 AM]"
-    },
-    {
-      "ticker": "TRNR",
-      "company": "Interactive Strength Inc. Common Stock",
-      "chg": 15.12,
-      "volume": 441113,
-      "category": "DOG",
-      "headline": "Interactive Strength Closes $6.4M Base Deal for STEPR - StockTitan [12/30/2026 1:30 PM]"
     }
   ],
   "themeFlow": {
     "hottest": [
       {
         "theme": "Cyber",
-        "avgChg": 3.72,
+        "avgChg": 3.73,
         "pctGreen": 90,
         "count": 21,
         "breakouts": 4,
@@ -486,9 +486,9 @@
       },
       {
         "theme": "Software",
-        "avgChg": 0.11,
-        "pctGreen": 41,
-        "count": 142,
+        "avgChg": 0.28,
+        "pctGreen": 47,
+        "count": 141,
         "breakouts": 5,
         "topMover": {
           "ticker": "ARQQ",
@@ -498,12 +498,23 @@
       {
         "theme": "Transport",
         "avgChg": -0.21,
-        "pctGreen": 34,
+        "pctGreen": 32,
         "count": 38,
         "breakouts": 1,
         "topMover": {
           "ticker": "ULCC",
           "chg": 6.65845
+        }
+      },
+      {
+        "theme": "Defense",
+        "avgChg": -0.49,
+        "pctGreen": 38,
+        "count": 48,
+        "breakouts": 0,
+        "topMover": {
+          "ticker": "BAH",
+          "chg": 2.38402
         }
       },
       {
@@ -516,51 +527,40 @@
           "ticker": "CMBT",
           "chg": 0.50668
         }
-      },
-      {
-        "theme": "Defense",
-        "avgChg": -0.66,
-        "pctGreen": 38,
-        "count": 48,
-        "breakouts": 0,
-        "topMover": {
-          "ticker": "BAH",
-          "chg": 2.38402
-        }
       }
     ],
     "coldest": [
       {
+        "theme": "Materials",
+        "avgChg": -2.33,
+        "pctGreen": 3,
+        "count": 115,
+        "breakouts": 0,
+        "topMover": {
+          "ticker": "SXT",
+          "chg": 0.81
+        }
+      },
+      {
         "theme": "Fintech",
-        "avgChg": -2.19,
+        "avgChg": -1.99,
         "pctGreen": 5,
         "count": 57,
         "breakouts": 0,
         "topMover": {
-          "ticker": "FLYW",
-          "chg": 0.45872
+          "ticker": "FCFS",
+          "chg": 0.75
         }
       },
       {
-        "theme": "Materials",
-        "avgChg": -2.19,
-        "pctGreen": 2,
-        "count": 115,
+        "theme": "Utilities",
+        "avgChg": -1.64,
+        "pctGreen": 0,
+        "count": 54,
         "breakouts": 0,
         "topMover": {
-          "ticker": "SUZ",
-          "chg": 0.18
-        }
-      },
-      {
-        "theme": "Space",
-        "avgChg": -1.93,
-        "pctGreen": 10,
-        "count": 10,
-        "breakouts": 0,
-        "topMover": {
-          "ticker": "VVX",
-          "chg": 0.15
+          "ticker": "BIP",
+          "chg": -0.13731
         }
       }
     ]
@@ -584,17 +584,17 @@
         "tier": "lead",
         "price": 62.43,
         "chg": -6.59785,
-        "volume": 528893,
+        "volume": 529494,
         "is9M": false,
         "dollarMove": -4.41,
         "fromOpen": -6.120300751879704,
-        "zvr": 1.01,
+        "zvr": 1.02,
         "cr": 14,
         "rs": 98,
         "eps": 89,
         "epsTip": "EPS Rating 89 — last qtr +200% · prior qtr +200% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
         "epsAccel": false,
-        "earningsDays": 40,
+        "earningsDays": 39,
         "earningsDisplay": "~2/9/2027",
         "adr": 6.3,
         "off52": -17.2,
@@ -665,7 +665,7 @@
         "eps": 6,
         "epsTip": "EPS Rating 6 — last qtr -100% · prior qtr -100% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
         "epsAccel": false,
-        "earningsDays": 41,
+        "earningsDays": 40,
         "earningsDisplay": "~2/10/2027",
         "adr": 5.4,
         "off52": -16.1,
@@ -721,7 +721,7 @@
         "tier": "lead",
         "price": 32.4,
         "chg": -4.48113,
-        "volume": 1423928,
+        "volume": 1423978,
         "is9M": false,
         "dollarMove": -1.52,
         "fromOpen": -4.184533491054266,
@@ -731,7 +731,7 @@
         "eps": 71,
         "epsTip": "EPS Rating 71 — last qtr +71% · prior qtr +107% · 3-yr median -58%/yr (incl. −20 for 2 down yr)",
         "epsAccel": false,
-        "earningsDays": 33,
+        "earningsDays": 32,
         "earningsDisplay": "~2/2/2027",
         "adr": 3.6,
         "off52": -7.9,
@@ -791,17 +791,17 @@
         "tier": "lead",
         "price": 64.59,
         "chg": -4.041,
-        "volume": 904565,
+        "volume": 907281,
         "is9M": false,
         "dollarMove": -2.72,
         "fromOpen": -4.225978647686823,
-        "zvr": 0.87,
+        "zvr": 0.88,
         "cr": 25,
         "rs": 94,
         "eps": 2,
         "epsTip": "EPS Rating 2 — last qtr -100% · prior qtr -100% · 3-yr median -130%/yr (incl. −30 for 3 down yr)",
         "epsAccel": false,
-        "earningsDays": 33,
+        "earningsDays": 32,
         "earningsDisplay": "~2/2/2027",
         "adr": 8.2,
         "off52": -24.8,
@@ -867,7 +867,7 @@
         "eps": 12,
         "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
         "epsAccel": false,
-        "earningsDays": 31,
+        "earningsDays": 30,
         "earningsDisplay": "~1/31/2027",
         "adr": 5.3,
         "off52": -9.7,
@@ -922,17 +922,17 @@
         "tier": null,
         "price": 27.76,
         "chg": -3.57763,
-        "volume": 1307668,
+        "volume": 1307779,
         "is9M": false,
         "dollarMove": -1.03,
         "fromOpen": -4.193270060396892,
         "zvr": 0.84,
-        "cr": 17,
+        "cr": 19,
         "rs": 90,
         "eps": 26,
         "epsTip": "EPS Rating 26 — last qtr -80% · prior qtr -95% · 3-yr median +41%/yr (incl. −10 for 1 down yr)",
         "epsAccel": false,
-        "earningsDays": 33,
+        "earningsDays": 32,
         "earningsDisplay": "~2/2/2027",
         "adr": 5.8,
         "off52": -45.9,
@@ -950,7 +950,7 @@
         "inCoreBase": true,
         "reclaim50": false,
         "below50": false,
-        "score": 36.2,
+        "score": 36.4,
         "alphaPts": 2,
         "guiraoResistance": 29.26,
         "pivotGapPct": -5.13,
@@ -993,7 +993,7 @@
         "tier": "lead",
         "price": 108.78,
         "chg": -3.32385,
-        "volume": 766897,
+        "volume": 766938,
         "is9M": false,
         "dollarMove": -3.74,
         "fromOpen": -2.8749999999999942,
@@ -1003,7 +1003,7 @@
         "eps": 12,
         "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
         "epsAccel": false,
-        "earningsDays": 40,
+        "earningsDays": 39,
         "earningsDisplay": "~2/9/2027",
         "adr": 6.3,
         "off52": -25.7,
@@ -1102,7 +1102,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 34,
+        "earningsDays": 33,
         "earningsDisplay": "~2/3/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1143,7 +1143,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 25,
+        "earningsDays": 24,
         "earningsDisplay": "~1/25/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1181,7 +1181,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 31,
+        "earningsDays": 30,
         "earningsDisplay": "~1/31/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1203,7 +1203,7 @@
         "chg": 1.90241,
         "fromOpen": 1.5261538461538438,
         "thrust": 0.3,
-        "zvr": 0.61,
+        "zvr": 0.62,
         "cr": 72,
         "rs": 92,
         "eps": 81,
@@ -1219,7 +1219,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 62,
+        "earningsDays": 61,
         "earningsDisplay": "~3/3/2027",
         "topHeadline": "AI Workflows, International Sales Have DocuSign Shares Climbing",
         "topHeadlineSource": null,
@@ -1248,7 +1248,7 @@
         "chg": 3.87682,
         "fromOpen": 1.8166673277537626,
         "thrust": 1,
-        "zvr": 1.57,
+        "zvr": 1.58,
         "cr": 42,
         "rs": 97,
         "eps": 60,
@@ -1264,7 +1264,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": 31,
+        "earningsDays": 30,
         "earningsDisplay": "~1/31/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1302,7 +1302,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 20,
+        "earningsDays": 19,
         "earningsDisplay": "~1/20/2027",
         "topHeadline": "Booz Allen to Host Conference Call to Discuss Third Quarter Fiscal 2027 Results on Friday, January 29, 2027",
         "topHeadlineSource": null,
@@ -1353,7 +1353,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 66,
+        "earningsDays": 65,
         "earningsDisplay": "~3/7/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1375,7 +1375,7 @@
         "chg": 2.14366,
         "fromOpen": 1.0980830076307457,
         "thrust": 0.3,
-        "zvr": 0.75,
+        "zvr": 0.76,
         "cr": 46,
         "rs": 94,
         "eps": 6,
@@ -1391,7 +1391,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": 59,
+        "earningsDays": 58,
         "earningsDisplay": "~2/28/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1429,7 +1429,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 54,
+        "earningsDays": 53,
         "earningsDisplay": "~2/23/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1467,7 +1467,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 26,
+        "earningsDays": 25,
         "earningsDisplay": "~1/26/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1505,7 +1505,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 33,
+        "earningsDays": 32,
         "earningsDisplay": "~2/2/2027",
         "topHeadline": "Sweetgreen CEO on 2026 rebound: We've focused on investing in people, menu innovation",
         "topHeadlineSource": null,
@@ -1556,7 +1556,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": 34,
+        "earningsDays": 33,
         "earningsDisplay": "~2/3/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1594,7 +1594,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 26,
+        "earningsDays": 25,
         "earningsDisplay": "~1/26/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1632,7 +1632,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 33,
+        "earningsDays": 32,
         "earningsDisplay": "~2/2/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1670,7 +1670,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 34,
+        "earningsDays": 33,
         "earningsDisplay": "~2/3/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1708,7 +1708,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 32,
+        "earningsDays": 31,
         "earningsDisplay": "~2/1/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1746,7 +1746,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 68,
+        "earningsDays": 67,
         "earningsDisplay": "~3/9/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1784,7 +1784,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 40,
+        "earningsDays": 39,
         "earningsDisplay": "~2/9/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1822,7 +1822,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 31,
+        "earningsDays": 30,
         "earningsDisplay": "~1/31/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -1844,7 +1844,7 @@
         "chg": 3.40896,
         "fromOpen": 0.03676470588236391,
         "thrust": 0.8,
-        "zvr": 1.19,
+        "zvr": 1.2,
         "cr": 21,
         "rs": 96,
         "eps": 67,
@@ -1860,23 +1860,23 @@
         "qualifiesZanger": false,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": 53,
+        "earningsDays": 52,
         "earningsDisplay": "~2/22/2027",
-        "topHeadline": "Anthropic Faces a Trust Crisis of Its Own Making",
+        "topHeadline": "Gemini Code Theft Triggers Cybersecurity Stock Rally: CRWD, OKTA, FTNT, PANW Longs Up Nearly $1B, Says S3 Partners",
         "topHeadlineSource": null,
-        "topHeadlineUrl": "https://www.barrons.com/articles/anthropic-trust-crisis-de-claude-4c01fa88?mod=bar_FV",
+        "topHeadlineUrl": "https://finance.yahoo.com/markets/stocks/articles/gemini-code-theft-triggers-cybersecurity-232250783.html",
         "headlines": [
           {
-            "title": "Anthropic Faces a Trust Crisis of Its Own Making",
+            "title": "Gemini Code Theft Triggers Cybersecurity Stock Rally: CRWD, OKTA, FTNT, PANW Longs Up Nearly $1B, Says S3 Partners",
             "source": "",
-            "date": "Today 02:58PM",
-            "url": "https://www.barrons.com/articles/anthropic-trust-crisis-de-claude-4c01fa88?mod=bar_FV"
+            "date": "Today 06:22PM",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/gemini-code-theft-triggers-cybersecurity-232250783.html"
           },
           {
-            "title": "CrowdStrike and Datadog surge as SaaSpocalypse 2.0 leaves Salesforce and ServiceNow in the dust: Chart of the Day",
+            "title": "Cybersecurity stocks look poised to soar again in 2027 as recent AI-linked breaches could be the 'tip of the iceberg'",
             "source": "",
-            "date": "02:28PM",
-            "url": "https://finance.yahoo.com/markets/article/crowdstrike-and-datadog-surge-as-saaspocalypse-20-leaves-salesforce-and-servicenow-in-the-dust-chart-of-the-day-160133356.html"
+            "date": "05:42PM",
+            "url": "https://www.marketwatch.com/story/cybersecurity-stocks-look-poised-to-soar-again-in-2027-as-recent-ai-linked-breaches-could-be-the-tip-of-the-iceberg-77e1454c?mod=mw_FV"
           }
         ]
       }
@@ -1891,7 +1891,7 @@
         "aPlusACount": 3,
         "pctGreen": 71,
         "avgChg": 0.79,
-        "avgZvr": 0.89,
+        "avgZvr": 0.95,
         "avgRs": 92,
         "avgScore": 43,
         "breakoutCount": 0,
@@ -1943,7 +1943,7 @@
             "grade": "A",
             "aPlusScore": 68,
             "chg": 1.90241,
-            "zvr": 0.61,
+            "zvr": 0.62,
             "rs": 92,
             "isBreakout": false
           },
@@ -1961,7 +1961,7 @@
             "grade": "B",
             "aPlusScore": 61,
             "chg": 2.14366,
-            "zvr": 0.75,
+            "zvr": 0.76,
             "rs": 94,
             "isBreakout": false
           },
@@ -2081,8 +2081,8 @@
         "aCount": 1,
         "aPlusACount": 1,
         "pctGreen": 100,
-        "avgChg": 3.84,
-        "avgZvr": 1.36,
+        "avgChg": 3.85,
+        "avgZvr": 1.37,
         "avgRs": 96,
         "avgScore": 47,
         "breakoutCount": 0,
@@ -2101,24 +2101,26 @@
             "count": 1
           }
         ],
-        "driverTags": [],
+        "driverTags": [
+          "AI / cloud / security demand"
+        ],
         "catalysts": [
           {
             "ticker": "CRWD",
-            "title": "Anthropic Faces a Trust Crisis of Its Own Making",
+            "title": "Gemini Code Theft Triggers Cybersecurity Stock Rally: CRWD, OKTA, FTNT, PANW Longs Up Nearly $1B, Says S3 Partners",
             "source": "",
-            "date": "Today 02:58PM",
-            "url": "https://www.barrons.com/articles/anthropic-trust-crisis-de-claude-4c01fa88?mod=bar_FV"
+            "date": "Today 06:22PM",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/gemini-code-theft-triggers-cybersecurity-232250783.html"
           },
           {
             "ticker": "CRWD",
-            "title": "CrowdStrike and Datadog surge as SaaSpocalypse 2.0 leaves Salesforce and ServiceNow in the dust: Chart of the Day",
+            "title": "Cybersecurity stocks look poised to soar again in 2027 as recent AI-linked breaches could be the 'tip of the iceberg'",
             "source": "",
-            "date": "02:28PM",
-            "url": "https://finance.yahoo.com/markets/article/crowdstrike-and-datadog-surge-as-saaspocalypse-20-leaves-salesforce-and-servicenow-in-the-dust-chart-of-the-day-160133356.html"
+            "date": "05:42PM",
+            "url": "https://www.marketwatch.com/story/cybersecurity-stocks-look-poised-to-soar-again-in-2027-as-recent-ai-linked-breaches-could-be-the-tip-of-the-iceberg-77e1454c?mod=mw_FV"
           }
         ],
-        "why": "Concentrated in Platform + Endpoint (3) & Threat Operations (1) · Leading rotation (rank 100) · avg +3.8%, 1.4× vol, 4/4 EMA-stacked.",
+        "why": "Concentrated in Platform + Endpoint (3) & Threat Operations (1) · Leading rotation (rank 100) · avg +3.9%, 1.4× vol, 4/4 EMA-stacked · News drivers: AI / cloud / security demand.",
         "aiWhy": null,
         "topTickers": [
           {
@@ -2126,7 +2128,7 @@
             "grade": "A",
             "aPlusScore": 65,
             "chg": 3.87682,
-            "zvr": 1.57,
+            "zvr": 1.58,
             "rs": 97,
             "isBreakout": false
           },
@@ -2135,7 +2137,7 @@
             "grade": "C",
             "aPlusScore": 42,
             "chg": 3.40896,
-            "zvr": 1.19,
+            "zvr": 1.2,
             "rs": 96,
             "isBreakout": false
           },
@@ -2143,7 +2145,7 @@
             "ticker": "SAIL",
             "grade": "C",
             "aPlusScore": 41,
-            "chg": 4.42948,
+            "chg": 4.46492,
             "zvr": 1.34,
             "rs": 96,
             "isBreakout": false
@@ -2306,7 +2308,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 38,
+          "earningsDays": 37,
           "is2dt": false,
           "is8w": false,
           "tags": [],
@@ -2336,7 +2338,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 38,
+          "earningsDays": 37,
           "is2dt": false,
           "is8w": false,
           "tags": [
@@ -2357,7 +2359,7 @@
           "chg": -1.10499,
           "fromOpen": -0.7353538636548196,
           "zvr": 0.53,
-          "cr": 31,
+          "cr": 33,
           "rs": 96,
           "eps": 63,
           "epsAccel": false,
@@ -2368,7 +2370,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 32,
+          "earningsDays": 31,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2400,7 +2402,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 33,
+          "earningsDays": 32,
           "is2dt": true,
           "is8w": false,
           "tags": [
@@ -2433,7 +2435,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": true,
-          "earningsDays": 32,
+          "earningsDays": 31,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2453,7 +2455,7 @@
           "price": 82.49,
           "chg": 1.90241,
           "fromOpen": 1.5261538461538438,
-          "zvr": 0.61,
+          "zvr": 0.62,
           "cr": 72,
           "rs": 92,
           "eps": 81,
@@ -2465,7 +2467,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 62,
+          "earningsDays": 61,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2497,7 +2499,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 58,
+          "earningsDays": 57,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2530,7 +2532,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 33,
+          "earningsDays": 32,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2575,7 +2577,7 @@
           "isBreakout": true,
           "qualifiesZanger": true,
           "inAdr5Liq": false,
-          "earningsDays": 34,
+          "earningsDays": 33,
           "is2dt": false,
           "is8w": false,
           "tags": [
@@ -2611,7 +2613,7 @@
           "isBreakout": true,
           "qualifiesZanger": true,
           "inAdr5Liq": false,
-          "earningsDays": 25,
+          "earningsDays": 24,
           "is2dt": false,
           "is8w": false,
           "tags": [
@@ -2643,7 +2645,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 31,
+          "earningsDays": 30,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2676,7 +2678,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 20,
+          "earningsDays": 19,
           "is2dt": false,
           "is8w": false,
           "tags": [
@@ -2696,7 +2698,7 @@
           "price": 82.49,
           "chg": 1.90241,
           "fromOpen": 1.5261538461538438,
-          "zvr": 0.61,
+          "zvr": 0.62,
           "cr": 72,
           "rs": 92,
           "eps": 81,
@@ -2708,7 +2710,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 62,
+          "earningsDays": 61,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2728,7 +2730,7 @@
           "price": 256.69,
           "chg": 3.87682,
           "fromOpen": 1.8166673277537626,
-          "zvr": 1.57,
+          "zvr": 1.58,
           "cr": 42,
           "rs": 97,
           "eps": 60,
@@ -2740,7 +2742,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": true,
-          "earningsDays": 31,
+          "earningsDays": 30,
           "is2dt": false,
           "is8w": false,
           "tags": [],
@@ -2770,7 +2772,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 66,
+          "earningsDays": 65,
           "is2dt": false,
           "is8w": true,
           "tags": [
@@ -2803,7 +2805,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 54,
+          "earningsDays": 53,
           "is2dt": true,
           "is8w": false,
           "tags": [
@@ -2846,7 +2848,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 33,
+          "earningsDays": 32,
           "is2dt": true,
           "is8w": true,
           "tags": [
@@ -2880,7 +2882,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 33,
+          "earningsDays": 32,
           "is2dt": true,
           "is8w": false,
           "tags": [
@@ -2913,7 +2915,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 54,
+          "earningsDays": 53,
           "is2dt": true,
           "is8w": false,
           "tags": [
@@ -2945,7 +2947,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 46,
+          "earningsDays": 45,
           "is2dt": true,
           "is8w": true,
           "tags": [
@@ -2978,7 +2980,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 31,
+          "earningsDays": 30,
           "is2dt": true,
           "is8w": true,
           "tags": [
@@ -3012,7 +3014,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 34,
+          "earningsDays": 33,
           "is2dt": true,
           "is8w": false,
           "tags": [
@@ -3027,12 +3029,12 @@
           "layer": "Application Software",
           "tier": null,
           "grade": "C",
-          "aPlusScore": 25,
-          "thrust": 0.1,
+          "aPlusScore": 27,
+          "thrust": 0.3,
           "price": 171.07,
           "chg": 0.57617,
           "fromOpen": 0.40497710998943504,
-          "zvr": 1.23,
+          "zvr": 2.32,
           "cr": 23,
           "rs": 86,
           "eps": 90,
@@ -3044,7 +3046,7 @@
           "isBreakout": false,
           "qualifiesZanger": false,
           "inAdr5Liq": false,
-          "earningsDays": 32,
+          "earningsDays": 31,
           "is2dt": true,
           "is8w": true,
           "tags": [
@@ -3104,7 +3106,7 @@
         "qualifiesZanger": true,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 34,
+        "earningsDays": 33,
         "earningsDisplay": "~2/3/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -3171,7 +3173,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 31,
+        "earningsDays": 30,
         "earningsDisplay": "~1/31/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -3229,7 +3231,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 20,
+        "earningsDays": 19,
         "earningsDisplay": "~1/20/2027",
         "topHeadline": "Booz Allen to Host Conference Call to Discuss Third Quarter Fiscal 2027 Results on Friday, January 29, 2027",
         "topHeadlineSource": null,
@@ -3290,7 +3292,7 @@
         "chg": 1.90241,
         "fromOpen": 1.5261538461538438,
         "thrust": 0.3,
-        "zvr": 0.61,
+        "zvr": 0.62,
         "cr": 72,
         "rs": 92,
         "eps": 81,
@@ -3306,7 +3308,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 62,
+        "earningsDays": 61,
         "earningsDisplay": "~3/3/2027",
         "topHeadline": "AI Workflows, International Sales Have DocuSign Shares Climbing",
         "topHeadlineSource": null,
@@ -3356,7 +3358,7 @@
         "chg": 3.87682,
         "fromOpen": 1.8166673277537626,
         "thrust": 1,
-        "zvr": 1.57,
+        "zvr": 1.58,
         "cr": 42,
         "rs": 97,
         "eps": 60,
@@ -3372,7 +3374,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": true,
         "rsl": false,
-        "earningsDays": 31,
+        "earningsDays": 30,
         "earningsDisplay": "~1/31/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
@@ -3436,14 +3438,14 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 54,
+        "earningsDays": 53,
         "earningsDisplay": "~2/23/2027",
         "topHeadline": null,
         "topHeadlineSource": null,
         "topHeadlineUrl": null,
         "headlines": [],
         "stopPx": 16.26,
-        "vsSpy": 2.3,
+        "vsSpy": 2.4,
         "layerRs": 94,
         "roc2": -3,
         "roc2Mark": "·",
@@ -3495,7 +3497,7 @@
         "qualifiesZanger": false,
         "inAdr5Liq": false,
         "rsl": false,
-        "earningsDays": 33,
+        "earningsDays": 32,
         "earningsDisplay": "~2/2/2027",
         "topHeadline": "Sweetgreen CEO on 2026 rebound: We've focused on investing in people, menu innovation",
         "topHeadlineSource": null,
@@ -3567,7 +3569,7 @@
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": false,
-        "earningsDays": 46,
+        "earningsDays": 45,
         "is2dt": true,
         "is8w": true,
         "tags": [
@@ -3618,7 +3620,7 @@
         "isBreakout": false,
         "qualifiesZanger": false,
         "inAdr5Liq": true,
-        "earningsDays": 32,
+        "earningsDays": 31,
         "is2dt": false,
         "is8w": true,
         "tags": [
@@ -3626,7 +3628,7 @@
         ],
         "topHeadline": null,
         "stopPx": 33.86,
-        "vsSpy": -0.1,
+        "vsSpy": 0,
         "layerRs": 74,
         "roc2": 23,
         "roc2Mark": "↗",
@@ -3651,6 +3653,34 @@
     "fourOfFiveCount": 4
   },
   "headlines": {
+    "NTSK": [
+      {
+        "title": "Cybersecurity is turning into the next big AI trade after an 'unprecedented' wave of attacks",
+        "source": "",
+        "date": "Dec-22-26 11:40AM",
+        "url": "https://www.marketwatch.com/story/cybersecurity-is-turning-into-the-next-big-ai-trade-after-an-unprecedented-wave-of-attacks-529e807c?mod=mw_FV"
+      }
+    ],
+    "SG": [
+      {
+        "title": "Sweetgreen CEO on 2026 rebound: We've focused on investing in people, menu innovation",
+        "source": "",
+        "date": "Dec-29-26 03:09PM",
+        "url": "https://www.youtube.com/watch?v=JDysY9lqb2g"
+      },
+      {
+        "title": "Cracker Barrel stock survived a logo fight, then ran circles around Nvidia in 2026",
+        "source": "",
+        "date": "12:58PM",
+        "url": "https://finance.yahoo.com/markets/article/cracker-barrel-stock-survived-a-logo-fight-then-ran-circles-around-nvidia-in-2026-175855992.html"
+      },
+      {
+        "title": "Sweetgreen Celebrates Over 4.85 Quadrillion Possible Create Your Own Menu Combinations by Introducing New Sharing Features",
+        "source": "",
+        "date": "09:00AM",
+        "url": "https://www.businesswire.com/news/home/20261229483511/en/To"
+      }
+    ],
     "CVLT": [
       {
         "title": "European Central Bank Endorses Cash for Emergencies; Integrated Quantum Technologies (CSE:VEIL) Files SIFER Patent for Data Security",
@@ -3679,38 +3709,12 @@
         "url": "https://finance.yahoo.com/economy/policy/articles/european-central-bank-endorses-cash-183005511.html"
       }
     ],
-    "MGNI": [
+    "DOCU": [
       {
-        "title": "Trade Desk and Criteo: fundamentals, valuation, and pairs trade ideas",
+        "title": "AI Workflows, International Sales Have DocuSign Shares Climbing",
         "source": "",
-        "date": "Dec-28-26 01:16PM",
-        "url": "https://finance.yahoo.com/media-advertising/articles/trade-desk-criteo-fundamentals-valuation-181652803.html"
-      },
-      {
-        "title": "There's Advertising Gold in Time It Takes Deciding What to Watch: Magnite's Leon Siotis",
-        "source": "",
-        "date": "Dec-23-26 08:16AM",
-        "url": "https://finance.yahoo.com/media-advertising/articles/advertising-gold-time-takes-deciding-131653652.html"
-      }
-    ],
-    "CHKP": [
-      {
-        "title": "The Q-day threat became real this year. It might get even more real in 2027.",
-        "source": "",
-        "date": "Today 06:00AM",
-        "url": "https://finance.yahoo.com/technology/article/the-q-day-threat-became-real-this-year-it-might-get-even-more-real-in-2027-110000565.html"
-      },
-      {
-        "title": "Cybersecurity is turning into the next big AI trade after an 'unprecedented' wave of attacks",
-        "source": "",
-        "date": "Dec-22-26 11:40AM",
-        "url": "https://www.marketwatch.com/story/cybersecurity-is-turning-into-the-next-big-ai-trade-after-an-unprecedented-wave-of-attacks-529e807c?mod=mw_FV"
-      },
-      {
-        "title": "As AI creates a cybersecurity nightmare for companies, these stocks could make a fortune: BofA",
-        "source": "",
-        "date": "Dec-21-26 02:20PM",
-        "url": "https://finance.yahoo.com/markets/stocks/article/as-ai-creates-a-cybersecurity-nightmare-for-companies-these-stocks-could-make-a-fortune-bofa-192003447.html"
+        "date": "Dec-18-26 11:18AM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/ai-workflows-international-sales-docusign-161837978.html"
       }
     ],
     "BAH": [
@@ -3725,14 +3729,6 @@
         "source": "",
         "date": "Dec-22-26 09:15AM",
         "url": "https://finance.yahoo.com/technology/ai/articles/integrated-quantum-technologies-inc-cse-141506690.html"
-      }
-    ],
-    "PLAY": [
-      {
-        "title": "Dave & Buster's Announces Inducement Grants Under Nasdaq Listing Rule 5635(c)(4)",
-        "source": "",
-        "date": "Dec-18-26 04:05PM",
-        "url": "/news/435332/dave-busters-announces-inducement-grants-under-nasdaq-listing-rule-5635c4"
       }
     ],
     "BB": [
@@ -3755,52 +3751,38 @@
         "url": "https://finance.yahoo.com/markets/stocks/articles/tsx-futures-advance-amid-metals-143610435.html"
       }
     ],
-    "RBRK": [
+    "CRWD": [
       {
-        "title": "Wyoming's cyberattack emergency puts cybersecurity stocks in the spotlight",
+        "title": "Gemini Code Theft Triggers Cybersecurity Stock Rally: CRWD, OKTA, FTNT, PANW Longs Up Nearly $1B, Says S3 Partners",
         "source": "",
-        "date": "Today 11:53AM",
-        "url": "https://finance.yahoo.com/markets/article/wyomings-cyberattack-emergency-puts-cybersecurity-stocks-in-the-spotlight-122933664.html"
+        "date": "Today 06:22PM",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/gemini-code-theft-triggers-cybersecurity-232250783.html"
       },
       {
-        "title": "Rubrik CEO warns companies could perish as AI cyberattacks trigger a 2027 reckoning",
+        "title": "Cybersecurity stocks look poised to soar again in 2027 as recent AI-linked breaches could be the 'tip of the iceberg'",
         "source": "",
-        "date": "11:03AM",
-        "url": "https://finance.yahoo.com/markets/article/rubrik-ceo-warns-companies-could-perish-as-ai-cyberattacks-trigger-a-2027-reckoning-160326588.html"
+        "date": "05:42PM",
+        "url": "https://www.marketwatch.com/story/cybersecurity-stocks-look-poised-to-soar-again-in-2027-as-recent-ai-linked-breaches-could-be-the-tip-of-the-iceberg-77e1454c?mod=mw_FV"
       },
       {
-        "title": "CRWD, PANW, RBRK Stocks Could Ride This AI-Driven Cybersecurity Wave In 2027 - What Wedbush Sees Coming",
+        "title": "6th Palm Beach CorpGov Forum: Complete 15 Panel Coverage",
         "source": "",
-        "date": "Dec-29-26 09:05PM",
-        "url": "https://finance.yahoo.com/technology/ai/articles/crwd-panw-rbrk-stocks-could-020521496.html"
+        "date": "04:42PM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/6th-palm-beach-corpgov-forum-214209238.html"
       }
     ],
-    "SG": [
+    "MGNI": [
       {
-        "title": "Sweetgreen CEO on 2026 rebound: We've focused on investing in people, menu innovation",
+        "title": "Trade Desk and Criteo: fundamentals, valuation, and pairs trade ideas",
         "source": "",
-        "date": "Dec-29-26 03:09PM",
-        "url": "https://www.youtube.com/watch?v=JDysY9lqb2g"
+        "date": "Dec-28-26 01:16PM",
+        "url": "https://finance.yahoo.com/media-advertising/articles/trade-desk-criteo-fundamentals-valuation-181652803.html"
       },
       {
-        "title": "Cracker Barrel stock survived a logo fight, then ran circles around Nvidia in 2026",
+        "title": "There's Advertising Gold in Time It Takes Deciding What to Watch: Magnite's Leon Siotis",
         "source": "",
-        "date": "12:58PM",
-        "url": "https://finance.yahoo.com/markets/article/cracker-barrel-stock-survived-a-logo-fight-then-ran-circles-around-nvidia-in-2026-175855992.html"
-      },
-      {
-        "title": "Sweetgreen Celebrates Over 4.85 Quadrillion Possible Create Your Own Menu Combinations by Introducing New Sharing Features",
-        "source": "",
-        "date": "09:00AM",
-        "url": "https://www.businesswire.com/news/home/20261229483511/en/To"
-      }
-    ],
-    "DOCU": [
-      {
-        "title": "AI Workflows, International Sales Have DocuSign Shares Climbing",
-        "source": "",
-        "date": "Dec-18-26 11:18AM",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/ai-workflows-international-sales-docusign-161837978.html"
+        "date": "Dec-23-26 08:16AM",
+        "url": "https://finance.yahoo.com/media-advertising/articles/advertising-gold-time-takes-deciding-131653652.html"
       }
     ],
     "AMC": [
@@ -3823,24 +3805,24 @@
         "url": "/news/436493/amc-theatres-celebrates-a-record-breaking-christmas-setting-all-time-revenue-records-for-christmas-eve-christmas-day-and-the-day-after-christmas"
       }
     ],
-    "CRWD": [
+    "RBRK": [
       {
-        "title": "Anthropic Faces a Trust Crisis of Its Own Making",
+        "title": "Wyoming's cyberattack emergency puts cybersecurity stocks in the spotlight",
         "source": "",
-        "date": "Today 02:58PM",
-        "url": "https://www.barrons.com/articles/anthropic-trust-crisis-de-claude-4c01fa88?mod=bar_FV"
+        "date": "Today 11:53AM",
+        "url": "https://finance.yahoo.com/markets/article/wyomings-cyberattack-emergency-puts-cybersecurity-stocks-in-the-spotlight-122933664.html"
       },
       {
-        "title": "CrowdStrike and Datadog surge as SaaSpocalypse 2.0 leaves Salesforce and ServiceNow in the dust: Chart of the Day",
+        "title": "Rubrik CEO warns companies could perish as AI cyberattacks trigger a 2027 reckoning",
         "source": "",
-        "date": "02:28PM",
-        "url": "https://finance.yahoo.com/markets/article/crowdstrike-and-datadog-surge-as-saaspocalypse-20-leaves-salesforce-and-servicenow-in-the-dust-chart-of-the-day-160133356.html"
+        "date": "11:03AM",
+        "url": "https://finance.yahoo.com/markets/article/rubrik-ceo-warns-companies-could-perish-as-ai-cyberattacks-trigger-a-2027-reckoning-160326588.html"
       },
       {
-        "title": "AI threats send CrowdStrike, Okta, and other cybersecurity stocks higher",
+        "title": "CRWD, PANW, RBRK Stocks Could Ride This AI-Driven Cybersecurity Wave In 2027 - What Wedbush Sees Coming",
         "source": "",
-        "date": "02:11PM",
-        "url": "https://finance.yahoo.com/markets/article/ai-threats-send-crowdstrike-okta-and-other-cybersecurity-stocks-higher-191155957.html"
+        "date": "Dec-29-26 09:05PM",
+        "url": "https://finance.yahoo.com/technology/ai/articles/crwd-panw-rbrk-stocks-could-020521496.html"
       }
     ]
   },
@@ -4053,213 +4035,6 @@
   ],
   "zangerMovers": [
     {
-      "ticker": "GEN",
-      "company": "Gen Digital Inc.",
-      "theme": "Cyber",
-      "themeId": "cyber",
-      "layer": "Platform + Endpoint",
-      "layerStatus": "lead",
-      "layerRank": 100,
-      "layerFlags": [],
-      "tier": "lead",
-      "price": 34.86,
-      "chg": 4.59046,
-      "volume": 10208428,
-      "is9M": true,
-      "dollarMove": 1.53,
-      "fromOpen": 2.831858407079646,
-      "zvr": 1.49,
-      "cr": 76,
-      "rs": 93,
-      "eps": 89,
-      "epsTip": "EPS Rating 89 — last qtr +64% · prior qtr +200% · 3-yr median -1%/yr (incl. −10 for 1 down yr)",
-      "epsAccel": false,
-      "earningsDays": 34,
-      "earningsDisplay": "~2/3/2027",
-      "adr": 3,
-      "off52": -1,
-      "sma20Pct": 8.9,
-      "ext20Adr": 2.92,
-      "isFresh": false,
-      "emaStack": true,
-      "ppCount": 2,
-      "avgDollarVol": 274638423,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%",
-        "SB$",
-        "QMAG"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 80.6,
-      "alphaPts": 2,
-      "guiraoResistance": 35.2,
-      "pivotGapPct": -0.97,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": true,
-      "peadDoubleBeat": true,
-      "lastEpsSurprisePct": 2.92,
-      "lastRevenueSurprisePct": 2.17,
-      "positiveSurpriseStreak": 11,
-      "instNetChangePct": null,
-      "udv20": 1.23,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "strikeTier": "strike",
-      "coachFlags": [
-        "⚠️SlowADR"
-      ],
-      "isAPlusDna": false,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "CHKP",
-      "company": "Check Point Software Technologies Ltd.",
-      "theme": "Cyber",
-      "themeId": "cyber",
-      "layer": "Cloud + Network Sec",
-      "layerStatus": "lead",
-      "layerRank": 99,
-      "layerFlags": [],
-      "tier": "lead",
-      "price": 195.93,
-      "chg": 3.27869,
-      "volume": 1414805,
-      "is9M": false,
-      "dollarMove": 6.22,
-      "fromOpen": 1.125161290322585,
-      "zvr": 1.26,
-      "cr": 66,
-      "rs": 92,
-      "eps": 51,
-      "epsTip": "EPS Rating 51 — last qtr 0% · prior qtr +3% · 3-yr median +13%/yr",
-      "epsAccel": false,
-      "earningsDays": 26,
-      "earningsDisplay": "~1/26/2027",
-      "adr": 3.5,
-      "off52": -0.8,
-      "sma20Pct": 10.6,
-      "ext20Adr": 3.06,
-      "isFresh": false,
-      "emaStack": true,
-      "ppCount": 4,
-      "avgDollarVol": 286358494,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB$"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 63.6,
-      "alphaPts": -2,
-      "guiraoResistance": 197.43,
-      "pivotGapPct": -0.76,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": true,
-      "peadDoubleBeat": false,
-      "lastEpsSurprisePct": 0.4,
-      "lastRevenueSurprisePct": -0.34,
-      "positiveSurpriseStreak": 8,
-      "instNetChangePct": null,
-      "udv20": 1.61,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "strikeTier": "strike",
-      "coachFlags": [],
-      "isAPlusDna": true,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
-      "ticker": "PLAY",
-      "company": "Dave & Buster's Entertainment, Inc.",
-      "theme": "Internet",
-      "themeId": "internet",
-      "layer": "Streaming / Media",
-      "layerStatus": "lead",
-      "layerRank": 93,
-      "layerFlags": [],
-      "tier": null,
-      "price": 10.69,
-      "chg": 7.43719,
-      "volume": 3645620,
-      "is9M": false,
-      "dollarMove": 0.74,
-      "fromOpen": 5.216535433070857,
-      "zvr": 1,
-      "cr": 78,
-      "rs": 93,
-      "eps": 6,
-      "epsTip": "EPS Rating 6 — last qtr -100% · prior qtr -100% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
-      "epsAccel": false,
-      "earningsDays": 73,
-      "earningsDisplay": "~3/14/2027",
-      "adr": 11.3,
-      "off52": -51.6,
-      "sma20Pct": 48.2,
-      "ext20Adr": 4.28,
-      "isFresh": false,
-      "emaStack": true,
-      "ppCount": 0,
-      "avgDollarVol": 22596844,
-      "rsl": false,
-      "rslTip": null,
-      "breakoutTypes": [
-        "SB4%"
-      ],
-      "isBreakout": true,
-      "qualifiesZanger": true,
-      "inCoreBase": true,
-      "reclaim50": false,
-      "below50": false,
-      "score": 57.4,
-      "alphaPts": 2,
-      "guiraoResistance": 10.73,
-      "pivotGapPct": -0.37,
-      "guiraoSetup": false,
-      "consolValid": false,
-      "pivotCleared": false,
-      "overheadResistance": false,
-      "peadDoubleBeat": false,
-      "lastEpsSurprisePct": -9.33,
-      "lastRevenueSurprisePct": 0.17,
-      "positiveSurpriseStreak": 0,
-      "instNetChangePct": null,
-      "udv20": 2.05,
-      "insiderClusterBuy": false,
-      "shortFloat": null,
-      "frameworkScore": null,
-      "pipelineNews": [],
-      "inAdr5Liq": false,
-      "strikeTier": "strike",
-      "coachFlags": [
-        "⚠️<$10B"
-      ],
-      "isAPlusDna": false,
-      "isNew": true,
-      "isNewMover": true
-    },
-    {
       "ticker": "AVPT",
       "company": "AvePoint, Inc.",
       "theme": "Software",
@@ -4276,7 +4051,7 @@
       "tier": "lead",
       "price": 22.04,
       "chg": 13.49125,
-      "volume": 7441730,
+      "volume": 7447076,
       "is9M": false,
       "dollarMove": 2.62,
       "fromOpen": 9.76095617529882,
@@ -4286,7 +4061,7 @@
       "eps": 90,
       "epsTip": "EPS Rating 90 — last qtr +200% · prior qtr +200% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 33,
+      "earningsDays": 32,
       "earningsDisplay": "~2/2/2027",
       "adr": 3.9,
       "off52": -3.1,
@@ -4348,7 +4123,7 @@
       "tier": "lead",
       "price": 29.04,
       "chg": 7.35675,
-      "volume": 1241204,
+      "volume": 1241416,
       "is9M": false,
       "dollarMove": 1.99,
       "fromOpen": 5.946734768332718,
@@ -4358,7 +4133,7 @@
       "eps": 41,
       "epsTip": "EPS Rating 41 — last qtr -18% · prior qtr -18% · 3-yr median +18%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 31,
+      "earningsDays": 30,
       "earningsDisplay": "~1/31/2027",
       "adr": 4.4,
       "off52": -2.6,
@@ -4408,6 +4183,77 @@
       "isNewMover": false
     },
     {
+      "ticker": "GEN",
+      "company": "Gen Digital Inc.",
+      "theme": "Cyber",
+      "themeId": "cyber",
+      "layer": "Platform + Endpoint",
+      "layerStatus": "lead",
+      "layerRank": 100,
+      "layerFlags": [],
+      "tier": "lead",
+      "price": 34.86,
+      "chg": 4.59046,
+      "volume": 10214917,
+      "is9M": true,
+      "dollarMove": 1.53,
+      "fromOpen": 2.831858407079646,
+      "zvr": 1.49,
+      "cr": 76,
+      "rs": 93,
+      "eps": 89,
+      "epsTip": "EPS Rating 89 — last qtr +64% · prior qtr +200% · 3-yr median -1%/yr (incl. −10 for 1 down yr)",
+      "epsAccel": false,
+      "earningsDays": 33,
+      "earningsDisplay": "~2/3/2027",
+      "adr": 3,
+      "off52": -1,
+      "sma20Pct": 8.9,
+      "ext20Adr": 2.92,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 2,
+      "avgDollarVol": 274638423,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB4%",
+        "SB$",
+        "QMAG"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 80.6,
+      "alphaPts": 2,
+      "guiraoResistance": 35.2,
+      "pivotGapPct": -0.97,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": true,
+      "peadDoubleBeat": true,
+      "lastEpsSurprisePct": 2.92,
+      "lastRevenueSurprisePct": 2.17,
+      "positiveSurpriseStreak": 11,
+      "instNetChangePct": null,
+      "udv20": 1.23,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "strikeTier": "strike",
+      "coachFlags": [
+        "⚠️SlowADR"
+      ],
+      "isAPlusDna": false,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
       "ticker": "RBRK",
       "company": "Rubrik, Inc.",
       "theme": "Cyber",
@@ -4419,7 +4265,7 @@
       "tier": "lead",
       "price": 164.62,
       "chg": 10.17267,
-      "volume": 7311011,
+      "volume": 7325960,
       "is9M": false,
       "dollarMove": 15.2,
       "fromOpen": 7.594771241830078,
@@ -4429,7 +4275,7 @@
       "eps": 6,
       "epsTip": "EPS Rating 6 — last qtr -100% · prior qtr -100% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
       "epsAccel": false,
-      "earningsDays": 58,
+      "earningsDays": 57,
       "earningsDisplay": "~2/27/2027",
       "adr": 7,
       "off52": -1.5,
@@ -4488,7 +4334,7 @@
       "tier": "lead",
       "price": 198.36,
       "chg": 5.27545,
-      "volume": 1071111,
+      "volume": 1071194,
       "is9M": false,
       "dollarMove": 9.94,
       "fromOpen": 3.609297466701511,
@@ -4498,7 +4344,7 @@
       "eps": 30,
       "epsTip": "EPS Rating 30 — last qtr -4% · prior qtr -51% · 3-yr median -27%/yr (incl. −20 for 2 down yr)",
       "epsAccel": false,
-      "earningsDays": 25,
+      "earningsDays": 24,
       "earningsDisplay": "~1/25/2027",
       "adr": 4.1,
       "off52": -1.4,
@@ -4564,7 +4410,7 @@
       "tier": "lead",
       "price": 14.46,
       "chg": 11.66023,
-      "volume": 43820792,
+      "volume": 43888495,
       "is9M": true,
       "dollarMove": 1.51,
       "fromOpen": 5.779078273591809,
@@ -4574,7 +4420,7 @@
       "eps": 70,
       "epsTip": "EPS Rating 70 — last qtr +50% · prior qtr +200% · 3-yr median -100%/yr",
       "epsAccel": false,
-      "earningsDays": 77,
+      "earningsDays": 76,
       "earningsDisplay": "~3/18/2027",
       "adr": 6.2,
       "off52": -1.4,
@@ -4634,7 +4480,7 @@
       "tier": "lead",
       "price": 8.65,
       "chg": 6.65845,
-      "volume": 2792554,
+      "volume": 2792764,
       "is9M": false,
       "dollarMove": 0.54,
       "fromOpen": 5.487804878048785,
@@ -4644,7 +4490,7 @@
       "eps": 12,
       "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 25,
+      "earningsDays": 24,
       "earningsDisplay": "~1/25/2027",
       "adr": 5.9,
       "off52": -9.9,
@@ -4704,7 +4550,7 @@
       "tier": "lead",
       "price": 44.88,
       "chg": 8.17064,
-      "volume": 12991110,
+      "volume": 13037348,
       "is9M": true,
       "dollarMove": 3.39,
       "fromOpen": 5.600000000000005,
@@ -4714,7 +4560,7 @@
       "eps": 6,
       "epsTip": "EPS Rating 6 — last qtr -100% · prior qtr -100% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
       "epsAccel": false,
-      "earningsDays": 60,
+      "earningsDays": 59,
       "earningsDisplay": "~3/1/2027",
       "adr": 7.1,
       "off52": -1.1,
@@ -4735,7 +4581,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 56.1,
+      "score": 56.2,
       "alphaPts": 4,
       "guiraoResistance": 45.36,
       "pivotGapPct": -1.06,
@@ -4777,17 +4623,17 @@
       "tier": null,
       "price": 22.73,
       "chg": 17.89419,
-      "volume": 1860793,
+      "volume": 1878941,
       "is9M": false,
       "dollarMove": 3.45,
       "fromOpen": 15.08860759493671,
-      "zvr": 1.35,
+      "zvr": 1.36,
       "cr": 84,
       "rs": 76,
       "eps": 12,
       "epsTip": "EPS Rating 12 — last qtr -100% · prior qtr -100% · 3-yr median -110%/yr (incl. −10 for 1 down yr)",
       "epsAccel": false,
-      "earningsDays": 46,
+      "earningsDays": 45,
       "earningsDisplay": "~2/15/2027",
       "adr": 17.9,
       "off52": -26.6,
@@ -4808,7 +4654,7 @@
       "inCoreBase": true,
       "reclaim50": false,
       "below50": false,
-      "score": 43.4,
+      "score": 43.5,
       "alphaPts": 0,
       "guiraoResistance": 30.01,
       "pivotGapPct": -24.26,
@@ -4859,7 +4705,7 @@
       "eps": 18,
       "epsTip": "EPS Rating 18 — last qtr -22% · prior qtr -100% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
       "epsAccel": false,
-      "earningsDays": 34,
+      "earningsDays": 33,
       "earningsDisplay": "~2/3/2027",
       "adr": 4,
       "off52": -11.1,
@@ -4893,6 +4739,142 @@
       "positiveSurpriseStreak": 3,
       "instNetChangePct": null,
       "udv20": 1.6,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "strikeTier": "strike",
+      "coachFlags": [
+        "⚠️<$10B"
+      ],
+      "isAPlusDna": false,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "CHKP",
+      "company": "Check Point Software Technologies Ltd.",
+      "theme": "Cyber",
+      "themeId": "cyber",
+      "layer": "Cloud + Network Sec",
+      "layerStatus": "lead",
+      "layerRank": 99,
+      "layerFlags": [],
+      "tier": "lead",
+      "price": 195.93,
+      "chg": 3.27869,
+      "volume": 1415099,
+      "is9M": false,
+      "dollarMove": 6.22,
+      "fromOpen": 1.125161290322585,
+      "zvr": 1.26,
+      "cr": 66,
+      "rs": 92,
+      "eps": 51,
+      "epsTip": "EPS Rating 51 — last qtr 0% · prior qtr +3% · 3-yr median +13%/yr",
+      "epsAccel": false,
+      "earningsDays": 25,
+      "earningsDisplay": "~1/26/2027",
+      "adr": 3.5,
+      "off52": -0.8,
+      "sma20Pct": 10.6,
+      "ext20Adr": 3.06,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 4,
+      "avgDollarVol": 286358494,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB$"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 63.6,
+      "alphaPts": -2,
+      "guiraoResistance": 197.43,
+      "pivotGapPct": -0.76,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": true,
+      "peadDoubleBeat": false,
+      "lastEpsSurprisePct": 0.4,
+      "lastRevenueSurprisePct": -0.34,
+      "positiveSurpriseStreak": 8,
+      "instNetChangePct": null,
+      "udv20": 1.61,
+      "insiderClusterBuy": false,
+      "shortFloat": null,
+      "frameworkScore": null,
+      "pipelineNews": [],
+      "inAdr5Liq": false,
+      "strikeTier": "strike",
+      "coachFlags": [],
+      "isAPlusDna": true,
+      "isNew": false,
+      "isNewMover": false
+    },
+    {
+      "ticker": "PLAY",
+      "company": "Dave & Buster's Entertainment, Inc.",
+      "theme": "Internet",
+      "themeId": "internet",
+      "layer": "Streaming / Media",
+      "layerStatus": "lead",
+      "layerRank": 93,
+      "layerFlags": [],
+      "tier": null,
+      "price": 10.69,
+      "chg": 7.43719,
+      "volume": 3646945,
+      "is9M": false,
+      "dollarMove": 0.74,
+      "fromOpen": 5.216535433070857,
+      "zvr": 1,
+      "cr": 78,
+      "rs": 93,
+      "eps": 6,
+      "epsTip": "EPS Rating 6 — last qtr -100% · prior qtr -100% · 3-yr median -120%/yr (incl. −20 for 2 down yr)",
+      "epsAccel": false,
+      "earningsDays": 72,
+      "earningsDisplay": "~3/14/2027",
+      "adr": 11.3,
+      "off52": -51.6,
+      "sma20Pct": 48.2,
+      "ext20Adr": 4.28,
+      "isFresh": false,
+      "emaStack": true,
+      "ppCount": 0,
+      "avgDollarVol": 22596844,
+      "rsl": false,
+      "rslTip": null,
+      "breakoutTypes": [
+        "SB4%"
+      ],
+      "isBreakout": true,
+      "qualifiesZanger": true,
+      "inCoreBase": true,
+      "reclaim50": false,
+      "below50": false,
+      "score": 57.4,
+      "alphaPts": 2,
+      "guiraoResistance": 10.73,
+      "pivotGapPct": -0.37,
+      "guiraoSetup": false,
+      "consolValid": false,
+      "pivotCleared": false,
+      "overheadResistance": false,
+      "peadDoubleBeat": false,
+      "lastEpsSurprisePct": -9.33,
+      "lastRevenueSurprisePct": 0.17,
+      "positiveSurpriseStreak": 0,
+      "instNetChangePct": null,
+      "udv20": 2.05,
       "insiderClusterBuy": false,
       "shortFloat": null,
       "frameworkScore": null,
