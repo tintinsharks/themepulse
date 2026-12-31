@@ -12,6 +12,7 @@ import path from "node:path";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { encodeDashboardSplit } from "../src/dashboardCodec.js";
+import { updatePowerFlagHistoryFile } from "./update-power-flag-history.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -38,6 +39,12 @@ export function optimizeDashboardData({
   const fundPath = path.join(outDir, "fundamentals.json");
   fs.writeFileSync(corePath, coreJson);
   fs.writeFileSync(fundPath, fundJson);
+
+  updatePowerFlagHistoryFile({
+    srcDashPath: srcPath,
+    outPath: path.join(outDir, "power_flag_history.json"),
+    quiet,
+  });
 
   const rawGz = zlib.gzipSync(rawBuf).length;
   const coreGz = zlib.gzipSync(coreJson).length;

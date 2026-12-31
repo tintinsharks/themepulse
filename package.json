@@ -19,7 +19,8 @@
     "scan:atr": "node scripts/atr-alpha-scan.mjs",
     "audit:taxonomy": "node scripts/audit-taxonomy.mjs",
     "prune:taxonomy": "node scripts/audit-taxonomy.mjs --prune-dead",
-    "optimize:data": "node scripts/optimize-dashboard-data.mjs"
+    "optimize:data": "node scripts/optimize-dashboard-data.mjs",
+    "update:power-flags": "node scripts/update-power-flag-history.mjs"
   },
   "dependencies": {
     "react": "^18.2.0",

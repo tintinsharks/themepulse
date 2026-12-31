@@ -33,6 +33,7 @@ import {
   zvrFor,
 } from "./core.jsx";
 import WhyScoredPopover from "./WhyScoredPopover.jsx";
+import PowerFlagSwimlane from "./PowerFlagSwimlane.jsx";
 import { evaluateExecutionFlags } from "./executionGuardrails.js";
 import {
   ConfirmedOnlyBtn,
@@ -4265,14 +4266,31 @@ function ScannerPanel({
           wlSet={wlSet}
           onToggleWatch={toggleWatchlist}
         />
-      ) : !rows.length ? (
+      ) : !rows.length && scan !== "powerflag" ? (
         <div style={{ fontSize: 11, color: A.textMuted, padding: "6px 2px" }}>
           {confirmedOnly && rawRows.length > 0
             ? `No names pass Confirmed Only (ZVR ≥ 1.3×, CR ≥ 75%, no squat/gap-fade flags) out of ${rawRows.length} scan hits.`
             : "No names pass right now."}
         </div>
       ) : (
-        <div style={{ overflowX: "auto", maxHeight: "calc(100vh - 260px)", overflowY: "auto" }}>
+        <>
+          {scan === "powerflag" && (
+            <PowerFlagSwimlane
+              A={A}
+              stockMap={stockMap}
+              quotes={quotes}
+              isLive={Boolean(quotes && quotes.size > 0)}
+              onSelectTicker={onTicker}
+            />
+          )}
+          {!rows.length ? (
+            <div style={{ fontSize: 11, color: A.textMuted, padding: "6px 2px" }}>
+              {confirmedOnly && rawRows.length > 0
+                ? `No names pass Confirmed Only (ZVR ≥ 1.3×, CR ≥ 75%, no squat/gap-fade flags) out of ${rawRows.length} scan hits.`
+                : "No active Power Flags pass the current filters right now — inspect recent rotations in the Swimlane above."}
+            </div>
+          ) : (
+            <div style={{ overflowX: "auto", maxHeight: "calc(100vh - 260px)", overflowY: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse" }}>
             <thead style={{ position: "sticky", top: 0, background: A.bgCard, zIndex: 1 }}>
               <tr>
@@ -4355,6 +4373,8 @@ function ScannerPanel({
             </tbody>
           </table>
         </div>
+          )}
+        </>
       )}
       {whyEval?.scored && (
         <WhyScoredPopover

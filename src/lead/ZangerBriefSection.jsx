@@ -73,6 +73,7 @@ import { buildAtrAlphaUniverse, getBlueDotInfo } from "./atrStrengthMath.js";
 import BreakoutFollowThroughCard from "./BreakoutFollowThroughCard.jsx";
 import SignalAttributionCard from "./SignalAttributionCard.jsx";
 import WhyScoredPopover from "./WhyScoredPopover.jsx";
+import PowerFlagSwimlane from "./PowerFlagSwimlane.jsx";
 
 const BRIEF_DIR = "/data/briefs/";
 const MONO = "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace";
@@ -1060,21 +1061,25 @@ export default function ZangerBriefSection({
   }, [confluenceScan.rows]);
 
   // Power Flags ("Next-BB" high-velocity DNA A/A+ tight flags & live breakouts)
-  const powerFlagsList = useMemo(() => {
-    if (!stockMap || !Object.keys(stockMap).length) return [];
-    const zvrMap = new Map();
+  const powerFlagZvrMap = useMemo(() => {
+    const m = new Map();
     for (const r of liveComputed?.allScored || []) {
       if (r?.ticker && typeof r.zvr === "number" && Number.isFinite(r.zvr)) {
-        zvrMap.set(r.ticker, r.zvr);
+        m.set(r.ticker, r.zvr);
       }
     }
+    return m;
+  }, [liveComputed?.allScored]);
+
+  const powerFlagsList = useMemo(() => {
+    if (!stockMap || !Object.keys(stockMap).length) return [];
     const spyLive = liveOn && quotes?.get("SPY")?.change != null ? quotes.get("SPY").change : null;
     return buildPowerFlagsList(stockMap, {
       quotes: liveOn && quotes?.size ? quotes : null,
-      zvrByTicker: zvrMap,
+      zvrByTicker: powerFlagZvrMap,
       spyChg: spyLive,
     });
-  }, [stockMap, liveOn, quotes, liveComputed?.allScored]);
+  }, [stockMap, liveOn, quotes, powerFlagZvrMap]);
 
   const powerFlagByTicker = useMemo(() => {
     const m = new Map();
@@ -4009,6 +4014,18 @@ export default function ZangerBriefSection({
             </div>
           )}
         </div>
+
+        {onlyPowerFlag && (
+          <PowerFlagSwimlane
+            A={A}
+            stockMap={stockMap}
+            quotes={liveOn && quotes?.size ? quotes : null}
+            zvrByTicker={powerFlagZvrMap}
+            isLive={Boolean(liveOn && quotes?.size)}
+            onSelectTicker={onTicker}
+            compact
+          />
+        )}
 
         {sortedMovers.length === 0 ? (
           <div style={{ fontSize: 11, color: A.textMuted, padding: "8px 0" }}>

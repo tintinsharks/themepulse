@@ -1,0 +1,676 @@
+// Interactive Power Flag Rotation Swimlane & Winner Matrix (ThemePulse UI).
+// Displays rolling 20-day +IN / -OUT / COIL / WAKE / BO / Graduated Winner
+// transitions, Peak Gain % bars, forensic 4-point Winner Edge badges
+// (RS 95+ · Theme Cluster >= 2 · ADR >= 4.5% · >15% 50d), and a click-to-inspect
+// SVG price lifecycle chart with 1-click chart opening.
+
+import { useEffect, useMemo, useState } from "react";
+import { buildPowerFlagSwimlaneModel } from "./powerFlagHistoryMath.js";
+
+const MONO = "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace";
+
+let _cachedHistory = null;
+let _historyPromise = null;
+
+function fetchPowerFlagHistory() {
+  if (_cachedHistory) return Promise.resolve(_cachedHistory);
+  if (!_historyPromise) {
+    _historyPromise = fetch("/data/power_flag_history.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && Array.isArray(d.days)) _cachedHistory = d;
+        return _cachedHistory;
+      })
+      .catch(() => null);
+  }
+  return _historyPromise;
+}
+
+const fmtPct = (v, d = 1) =>
+  typeof v === "number" && Number.isFinite(v) ? `${v >= 0 ? "+" : ""}${v.toFixed(d)}%` : "—";
+
+const FILTERS = [
+  { id: "all", label: "All" },
+  { id: "elite", label: "★ Elite (80% WR)" },
+  { id: "winners", label: "🏆 Winners ≥+5%" },
+  { id: "active", label: "🚩 Active" },
+  { id: "breakouts", label: "🚀 Breakouts" },
+];
+
+export default function PowerFlagSwimlane({
+  A,
+  stockMap,
+  quotes = null,
+  zvrByTicker = null,
+  isLive = false,
+  onSelectTicker = null,
+  compact = false,
+}) {
+  const [history, setHistory] = useState(_cachedHistory);
+  const [loading, setLoading] = useState(!_cachedHistory);
+  const [expanded, setExpanded] = useState(true);
+  const [filterId, setFilterId] = useState("all");
+  const [sortBy, setSortBy] = useState("peak"); // "peak" | "elite" | "active" | "newest"
+  const [selectedTicker, setSelectedTicker] = useState(null);
+  const [hoverTip, setHoverTip] = useState(null);
+
+  useEffect(() => {
+    let alive = true;
+    if (_cachedHistory) {
+      setHistory(_cachedHistory);
+      setLoading(false);
+      return undefined;
+    }
+    fetchPowerFlagHistory().then((data) => {
+      if (!alive) return;
+      setHistory(data);
+      setLoading(false);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const model = useMemo(
+    () =>
+      buildPowerFlagSwimlaneModel({
+        history,
+        stockMap,
+        liveQuotes: quotes,
+        zvrByTicker,
+        isLive,
+      }),
+    [history, stockMap, quotes, zvrByTicker, isLive]
+  );
+
+  // Pick a clean default inspected ticker (first Elite winner or BB if present)
+  const effectiveSelected = useMemo(() => {
+    if (selectedTicker && model.rows.some((r) => r.ticker === selectedTicker)) {
+      return selectedTicker;
+    }
+    return model.rows[0]?.ticker || null;
+  }, [selectedTicker, model.rows]);
+
+  const selectedRow = useMemo(
+    () => model.rows.find((r) => r.ticker === effectiveSelected) || null,
+    [model.rows, effectiveSelected]
+  );
+
+  const visibleRows = useMemo(() => {
+    let out = [...model.rows];
+    if (filterId === "elite") out = out.filter((r) => r.isElite);
+    else if (filterId === "winners") out = out.filter((r) => r.peakGainPct >= 5);
+    else if (filterId === "active") out = out.filter((r) => r.activeToday);
+    else if (filterId === "breakouts") out = out.filter((r) => r.brokeOut);
+
+    if (sortBy === "peak") {
+      out.sort((a, b) => (b.peakGainPct - a.peakGainPct) || (b.closeGainPct - a.closeGainPct));
+    } else if (sortBy === "elite") {
+      out.sort((a, b) => (Number(b.isElite) - Number(a.isElite)) || (b.winnerEdge - a.winnerEdge) || (b.peakGainPct - a.peakGainPct));
+    } else if (sortBy === "active") {
+      out.sort((a, b) => (Number(b.activeToday) - Number(a.activeToday)) || (Number(b.isElite) - Number(a.isElite)) || (b.peakGainPct - a.peakGainPct));
+    } else if (sortBy === "newest") {
+      out.sort((a, b) => (b.firstInIdx - a.firstInIdx) || (b.peakGainPct - a.peakGainPct));
+    }
+    return out;
+  }, [model.rows, filterId, sortBy]);
+
+  const maxAbsPeak = useMemo(
+    () => Math.max(20, ...model.rows.map((r) => Math.abs(r.peakGainPct || 0))),
+    [model.rows]
+  );
+
+  const filterCounts = useMemo(
+    () => ({
+      all: model.rows.length,
+      elite: model.summary.eliteCount,
+      winners: model.summary.winnersCount,
+      active: model.summary.activeCount,
+      breakouts: model.summary.breakoutsCount,
+    }),
+    [model]
+  );
+
+  if (loading && !model.rows.length) {
+    return (
+      <div style={{ padding: "8px 10px", fontSize: 11, color: A.textMuted, fontFamily: MONO }}>
+        Loading Power Flags rotation history...
+      </div>
+    );
+  }
+  if (!model.rows.length) return null;
+
+  const renderSparkline = (r) => {
+    const valid = r.cells.map((c, i) => ({ c, i })).filter(({ c }) => c.px != null);
+    if (valid.length < 2) return null;
+    const prices = valid.map(({ c }) => c.px);
+    const minP = Math.min(...prices);
+    const maxP = Math.max(...prices);
+    const pad = Math.max(0.01, (maxP - minP) * 0.16);
+    const lo = minP - pad;
+    const hi = maxP + pad;
+    const W = 720;
+    const H = 108;
+    const PL = 46;
+    const PR = 18;
+    const PT = 14;
+    const PB = 22;
+    const nDays = Math.max(1, model.days.length - 1);
+    const xOf = (idx) => PL + (idx / nDays) * (W - PL - PR);
+    const yOf = (p) => PT + (1 - (p - lo) / (hi - lo)) * (H - PT - PB);
+    const pts = valid.map(({ c, i }) => `${xOf(i).toFixed(1)},${yOf(c.px).toFixed(1)}`).join(" ");
+
+    return (
+      <div style={{ width: "100%", overflowX: "auto" }}>
+        <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", minWidth: 500, height: "auto", display: "block" }}>
+          {r.firstInPx != null && (
+            <>
+              <line
+                x1={PL}
+                y1={yOf(r.firstInPx)}
+                x2={W - PR}
+                y2={yOf(r.firstInPx)}
+                stroke="#f59e0b"
+                strokeDasharray="4 4"
+                opacity="0.55"
+              />
+              <text x="4" y={yOf(r.firstInPx) + 3.5} fontSize="10" fill="#f59e0b" fontFamily={MONO}>
+                ${r.firstInPx.toFixed(r.firstInPx >= 100 ? 0 : 2)}
+              </text>
+            </>
+          )}
+          <polyline
+            fill="none"
+            stroke={A.cyan || "#38bdf8"}
+            strokeWidth="2.2"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+            points={pts}
+          />
+          {r.cells.map((c, i) => {
+            if (c.px == null) return null;
+            const cx = xOf(i);
+            const cy = yOf(c.px);
+            let fill = A.textMuted;
+            let rad = 3;
+            let stroke = "none";
+            if (c.state === "COIL") {
+              fill = "#f59e0b";
+              rad = 4.8;
+              stroke = A.bgCard;
+            } else if (c.state === "WAKE") {
+              fill = "#38bdf8";
+              rad = 5;
+              stroke = A.bgCard;
+            } else if (c.state === "BO") {
+              fill = A.green;
+              rad = 6.2;
+              stroke = A.bgCard;
+            } else if (c.state === "EXT_WIN") {
+              fill = A.green;
+              rad = 5.2;
+              stroke = "#fbbf24";
+            }
+            const showDayLbl = model.days.length <= 14 || i % 2 === 0 || i === model.days.length - 1;
+            return (
+              <g key={c.date}>
+                <circle cx={cx} cy={cy} r={rad} fill={fill} stroke={stroke} strokeWidth="1.5" />
+                {i === r.firstInIdx && (
+                  <text x={cx} y={Math.max(10, cy - 8)} textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#f59e0b" fontFamily={MONO}>
+                    +IN
+                  </text>
+                )}
+                {c.state === "BO" && (
+                  <text x={cx} y={Math.max(10, cy - 9)} textAnchor="middle" fontSize="10" fontWeight="800" fill={A.green} fontFamily={MONO}>
+                    🚀
+                  </text>
+                )}
+                {showDayLbl && (
+                  <text x={cx} y={H - 5} textAnchor="middle" fontSize="9.5" fill={A.textMuted} fontFamily={MONO}>
+                    {c.label}
+                  </text>
+                )}
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  };
+
+  const renderTile = (r, c) => {
+    const baseStyle = {
+      width: 28,
+      height: 20,
+      margin: "0 auto",
+      borderRadius: 4,
+      fontFamily: MONO,
+      fontSize: 9.5,
+      fontWeight: 800,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      cursor: "pointer",
+    };
+
+    if (c.state === "PRE") {
+      return (
+        <div style={{ ...baseStyle, width: 22, cursor: "default" }}>
+          <span style={{ width: 4, height: 4, borderRadius: 99, background: A.textMuted, opacity: 0.22 }} />
+        </div>
+      );
+    }
+    if (c.state === "OUT") {
+      return (
+        <div
+          style={{ ...baseStyle, width: 22, background: "rgba(239,68,68,0.11)" }}
+          onMouseEnter={() => setHoverTip({ r, c })}
+          onMouseLeave={() => setHoverTip(null)}
+        >
+          <span style={{ width: 5, height: 5, borderRadius: 99, background: A.red, opacity: 0.55 }} />
+        </div>
+      );
+    }
+    if (c.state === "COIL") {
+      const bg = c.dna >= 90 ? "rgba(245,158,11,0.88)" : c.dna >= 85 ? "rgba(245,158,11,0.68)" : "rgba(245,158,11,0.46)";
+      return (
+        <div
+          style={{ ...baseStyle, background: bg, color: "#111827" }}
+          onMouseEnter={() => setHoverTip({ r, c })}
+          onMouseLeave={() => setHoverTip(null)}
+        >
+          {c.dna}
+        </div>
+      );
+    }
+    if (c.state === "WAKE") {
+      return (
+        <div
+          style={{ ...baseStyle, background: "#38bdf8", color: "#082f49" }}
+          onMouseEnter={() => setHoverTip({ r, c })}
+          onMouseLeave={() => setHoverTip(null)}
+        >
+          ⚡
+        </div>
+      );
+    }
+    if (c.state === "BO") {
+      return (
+        <div
+          style={{ ...baseStyle, background: A.green, color: "#052e16", boxShadow: "0 0 8px rgba(74,222,128,0.35)" }}
+          onMouseEnter={() => setHoverTip({ r, c })}
+          onMouseLeave={() => setHoverTip(null)}
+        >
+          🚀
+        </div>
+      );
+    }
+    if (c.state === "EXT_WIN") {
+      return (
+        <div
+          style={{
+            ...baseStyle,
+            background: "rgba(74,222,128,0.20)",
+            border: `1px solid ${A.green}`,
+            color: A.green,
+          }}
+          onMouseEnter={() => setHoverTip({ r, c })}
+          onMouseLeave={() => setHoverTip(null)}
+        >
+          🏆
+        </div>
+      );
+    }
+    return null;
+  };
+
+  return (
+    <div
+      style={{
+        marginBottom: 10,
+        borderRadius: 10,
+        border: `1px solid ${A.border}`,
+        background: A.bgCard,
+        overflow: "hidden",
+      }}
+    >
+      {/* Header Strip */}
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 8,
+          padding: "8px 10px",
+          borderBottom: expanded ? `1px solid ${A.border}` : "none",
+          background: "rgba(249,115,22,0.06)",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+          <button
+            type="button"
+            onClick={() => setExpanded((v) => !v)}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 5,
+              background: "none",
+              border: "none",
+              padding: 0,
+              color: A.text,
+              fontWeight: 800,
+              fontSize: 12,
+              cursor: "pointer",
+            }}
+          >
+            <span>{expanded ? "▾" : "▸"}</span>
+            <span>🚩 Power Flags Rotation Swimlane</span>
+          </button>
+          <span style={{ fontFamily: MONO, fontSize: 10, color: A.textMuted }}>
+            {model.days.length}d window · <strong style={{ color: A.green }}>{model.summary.winnersCount}</strong> winners ≥+5% (avg {fmtPct(model.summary.avgWinnerPeak)}) · <strong style={{ color: "#fbbf24" }}>{model.summary.activeEliteCount}★</strong> active Elite
+          </span>
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", fontSize: 10 }}>
+          <span
+            title="Forensic Winner-Edge Rule (Dec 2026 audit): RS ≥ 95 + Theme Cluster ≥ 2 peers + ≥ +15% above 50d SMA went 80% WR / +9.5% avg peak vs 11% WR / +1.9% for lone/slower setups"
+            style={{
+              fontFamily: MONO,
+              fontSize: 10,
+              padding: "2px 6px",
+              borderRadius: 5,
+              background: "rgba(251,191,36,0.14)",
+              border: "1px solid rgba(251,191,36,0.4)",
+              color: "#fbbf24",
+              fontWeight: 700,
+            }}
+          >
+            ★ Elite Edge: RS95+ · Cluster ≥2 · &gt;15% 50d · ADR ≥4.5%
+          </span>
+          <span style={{ color: A.textMuted, fontFamily: MONO }}>
+            🟧Coil · ⚡Wake · 🚀BO · 🏆ExtWin
+          </span>
+        </div>
+      </div>
+
+      {expanded && (
+        <div style={{ padding: compact ? "8px" : "10px", display: "flex", flexDirection: "column", gap: 8 }}>
+          {/* Selected Ticker Lifecycle Inspector */}
+          {selectedRow && (
+            <div
+              style={{
+                borderRadius: 8,
+                border: `1px solid ${A.border}`,
+                background: A.bg,
+                padding: "8px 10px",
+                display: "flex",
+                flexDirection: "column",
+                gap: 6,
+              }}
+            >
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+                  <span style={{ fontFamily: MONO, fontWeight: 800, fontSize: 13, color: A.text }}>
+                    {selectedRow.ticker}
+                  </span>
+                  {selectedRow.isElite && (
+                    <span
+                      title="Passes 3-factor Elite Winner Edge (RS ≥ 95 · Theme Cluster ≥ 2 · ≥ +15% above 50d SMA) — 80% WR / +9.5% avg peak"
+                      style={{
+                        fontFamily: MONO,
+                        fontSize: 10,
+                        fontWeight: 800,
+                        padding: "1px 5px",
+                        borderRadius: 4,
+                        background: "rgba(74,222,128,0.18)",
+                        border: `1px solid ${A.green}`,
+                        color: A.green,
+                      }}
+                    >
+                      ★ ELITE {selectedRow.winnerEdge}/4
+                    </span>
+                  )}
+                  {!selectedRow.isElite && (
+                    <span style={{ fontFamily: MONO, fontSize: 10, color: A.textMuted }}>
+                      Edge {selectedRow.winnerEdge}/4
+                    </span>
+                  )}
+                  <span style={{ fontSize: 10.5, color: A.textDim }}>
+                    {selectedRow.theme} · {selectedRow.cap}{selectedRow.isMidCap ? " · ½ Size" : ""}
+                  </span>
+                  {selectedRow.maxStreak >= 2 && (
+                    <span style={{ fontFamily: MONO, fontSize: 10, color: A.cyan }}>
+                      {selectedRow.maxStreak}d streak
+                    </span>
+                  )}
+                </div>
+
+                <div style={{ display: "flex", alignItems: "center", gap: 10, fontFamily: MONO, fontSize: 10.5, flexWrap: "wrap" }}>
+                  <span style={{ color: A.textDim }}>
+                    +IN <strong style={{ color: "#fbbf24" }}>{selectedRow.firstInDay} @ ${selectedRow.firstInPx?.toFixed(2)}</strong>
+                  </span>
+                  <span style={{ color: A.textDim }}>
+                    Peak{" "}
+                    <strong style={{ color: selectedRow.peakGainPct >= 5 ? A.green : selectedRow.peakGainPct < 0 ? A.red : A.text }}>
+                      {fmtPct(selectedRow.peakGainPct)}
+                    </strong>
+                    {selectedRow.peakDayAfter ? ` (${selectedRow.peakDayAfter})` : ""}
+                  </span>
+                  {selectedRow.activePivot != null && (
+                    <span style={{ color: A.cyan }}>
+                      Pivot ${selectedRow.activePivot.toFixed(2)} ({fmtPct(selectedRow.activeGap)})
+                    </span>
+                  )}
+                  {onSelectTicker && (
+                    <button
+                      type="button"
+                      onClick={() => onSelectTicker(selectedRow.ticker)}
+                      style={{
+                        background: "rgba(56,189,248,0.16)",
+                        border: "1px solid rgba(56,189,248,0.45)",
+                        color: "#38bdf8",
+                        borderRadius: 5,
+                        padding: "2px 7px",
+                        fontSize: 10,
+                        fontWeight: 700,
+                        cursor: "pointer",
+                      }}
+                    >
+                      Open Chart →
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {renderSparkline(selectedRow)}
+
+              {hoverTip && (
+                <div style={{ fontFamily: MONO, fontSize: 10, color: A.textDim, borderTop: `1px solid ${A.border}`, paddingTop: 4 }}>
+                  <strong style={{ color: A.text }}>{hoverTip.r.ticker} · {hoverTip.c.label}</strong>
+                  {" · "}{hoverTip.c.state}
+                  {hoverTip.c.px != null ? ` · $${hoverTip.c.px.toFixed(2)} (${fmtPct(hoverTip.c.chg)})` : ""}
+                  {hoverTip.c.dna != null ? ` · DNA ${hoverTip.c.dna}` : ""}
+                  {hoverTip.c.flags?.length ? ` · ${hoverTip.c.flags.join("+")}` : ""}
+                  {hoverTip.c.pivot != null ? ` · Pivot $${hoverTip.c.pivot.toFixed(2)}` : ""}
+                  {hoverTip.c.reason ? ` · ${hoverTip.c.reason}` : ""}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Filter + Sort Strip */}
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 4, flexWrap: "wrap" }}>
+              {FILTERS.map((f) => {
+                const on = filterId === f.id;
+                return (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => setFilterId(f.id)}
+                    style={{
+                      padding: "2px 7px",
+                      borderRadius: 5,
+                      fontSize: 10.5,
+                      fontWeight: on ? 800 : 600,
+                      cursor: "pointer",
+                      background: on ? "rgba(249,115,22,0.20)" : "transparent",
+                      border: `1px solid ${on ? "#f97316" : A.border}`,
+                      color: on ? "#fb923c" : A.textDim,
+                    }}
+                  >
+                    {f.label} <span style={{ fontFamily: MONO, opacity: 0.8 }}>{filterCounts[f.id]}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 10.5, color: A.textMuted }}>
+              <span>Sort:</span>
+              {[
+                ["peak", "Peak %"],
+                ["elite", "★ Elite"],
+                ["active", "Active"],
+                ["newest", "Newest"],
+              ].map(([k, lbl]) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => setSortBy(k)}
+                  style={{
+                    padding: "2px 6px",
+                    borderRadius: 4,
+                    fontSize: 10,
+                    fontWeight: sortBy === k ? 800 : 600,
+                    cursor: "pointer",
+                    background: sortBy === k ? "rgba(56,189,248,0.16)" : "transparent",
+                    border: `1px solid ${sortBy === k ? "#38bdf8" : A.border}`,
+                    color: sortBy === k ? "#38bdf8" : A.textMuted,
+                  }}
+                >
+                  {lbl}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Scrollable Swimlane Matrix */}
+          <div style={{ overflowX: "auto", maxHeight: compact ? 310 : 380, overflowY: "auto", border: `1px solid ${A.border}`, borderRadius: 8 }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 10.5 }}>
+              <thead style={{ position: "sticky", top: 0, background: A.bgCard, zIndex: 2 }}>
+                <tr style={{ borderBottom: `1px solid ${A.border}` }}>
+                  <th style={{ textAlign: "left", padding: "5px 8px", position: "sticky", left: 0, background: A.bgCard, zIndex: 3, minWidth: 124, color: A.textMuted }}>
+                    Ticker · Edge
+                  </th>
+                  {model.days.map((d) => (
+                    <th
+                      key={d.date}
+                      style={{
+                        textAlign: "center",
+                        padding: "5px 2px",
+                        fontFamily: MONO,
+                        fontSize: 9.5,
+                        minWidth: 32,
+                        color: d.isLive ? A.green : A.textMuted,
+                      }}
+                    >
+                      {d.isLive ? "LIVE" : d.label}
+                    </th>
+                  ))}
+                  <th style={{ textAlign: "right", padding: "5px 8px", minWidth: 106, color: A.textMuted }}>
+                    Peak Since +IN
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {visibleRows.map((r) => {
+                  const isSel = r.ticker === effectiveSelected;
+                  const barW = Math.min(100, Math.round((Math.abs(r.peakGainPct) / maxAbsPeak) * 100));
+                  const barCol = r.peakGainPct >= 5 ? A.green : r.peakGainPct > 0 ? "#38bdf8" : A.red;
+                  return (
+                    <tr
+                      key={r.ticker}
+                      onClick={() => setSelectedTicker(r.ticker)}
+                      style={{
+                        borderBottom: `1px solid ${A.border}`,
+                        cursor: "pointer",
+                        background: isSel ? "rgba(56,189,248,0.10)" : "transparent",
+                      }}
+                    >
+                      <td
+                        style={{
+                          padding: "4px 8px",
+                          position: "sticky",
+                          left: 0,
+                          background: isSel ? A.bgCard : A.bgCard,
+                          borderRight: `1px solid ${A.border}`,
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 4 }}>
+                          <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}>
+                            <strong
+                              onClick={(e) => {
+                                if (onSelectTicker) {
+                                  e.stopPropagation();
+                                  setSelectedTicker(r.ticker);
+                                  onSelectTicker(r.ticker);
+                                }
+                              }}
+                              style={{
+                                fontFamily: MONO,
+                                color: r.peakGainPct >= 5 ? A.green : A.text,
+                                textDecoration: onSelectTicker ? "underline" : "none",
+                                textDecorationColor: "rgba(148,163,184,0.35)",
+                              }}
+                            >
+                              {r.ticker}
+                            </strong>
+                            {r.isElite && <span title="★ Elite 80%-WR setup (RS95+ · Cluster≥2 · >15% 50d)" style={{ color: "#fbbf24" }}>★</span>}
+                            {r.isMidCap && (
+                              <span
+                                title="$5B–$10B mid-cap — ½ Size Max"
+                                style={{
+                                  fontFamily: MONO,
+                                  fontSize: 8.5,
+                                  padding: "0 3px",
+                                  borderRadius: 3,
+                                  color: "#fbbf24",
+                                  border: "1px solid rgba(251,191,36,0.45)",
+                                }}
+                              >
+                                ½
+                              </span>
+                            )}
+                          </span>
+                          <span style={{ fontFamily: MONO, fontSize: 9.5, color: A.textMuted }}>
+                            {r.cap}
+                          </span>
+                        </div>
+                      </td>
+                      {r.cells.map((c) => (
+                        <td key={c.date} style={{ padding: "3px 1px", textAlign: "center" }}>
+                          {renderTile(r, c)}
+                        </td>
+                      ))}
+                      <td style={{ padding: "4px 8px" }}>
+                        <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 6 }}>
+                          <div style={{ width: 44, height: 6, borderRadius: 99, background: "rgba(148,163,184,0.16)", overflow: "hidden" }}>
+                            <div style={{ width: `${barW}%`, height: "100%", borderRadius: 99, background: barCol }} />
+                          </div>
+                          <span style={{ fontFamily: MONO, fontWeight: 800, color: barCol, minWidth: 44, textAlign: "right" }}>
+                            {fmtPct(r.peakGainPct)}
+                          </span>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
