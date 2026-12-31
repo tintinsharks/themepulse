@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-30-2017.json",
+  "latest": "zanger-2026-12-31-0422.json",
   "briefs": [
+    {
+      "id": "zanger-2026-12-31-0422",
+      "file": "zanger-2026-12-31-0422.json",
+      "date": "2026-12-31",
+      "et": "2026-12-31 04:22 ET",
+      "phase": "midday",
+      "label": "2026-12-31 04:22 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: BH, VERX, BAH · 13 BO | SPY -0.9% QQQ -0.8% — 04:22 ET",
+      "breakoutCount": 13,
+      "moverCount": 13,
+      "decision": "NO",
+      "score": 38
+    },
     {
       "id": "zanger-2026-12-30-2017",
       "file": "zanger-2026-12-30-2017.json",
@@ -195,19 +208,6 @@
       "moverCount": 4,
       "decision": "CAUTION",
       "score": 68
-    },
-    {
-      "id": "zanger-2026-12-27-2007",
-      "file": "zanger-2026-12-27-2007.json",
-      "date": "2026-12-27",
-      "et": "2026-12-27 20:07 ET",
-      "phase": "midday",
-      "label": "2026-12-27 20:07 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: TENB, U, BJRI · 1 BO | SPY +0.8% QQQ +0.5% — 20:07 ET",
-      "breakoutCount": 1,
-      "moverCount": 1,
-      "decision": "YES",
-      "score": 85
     }
   ]
 }
