@@ -1,15 +1,17 @@
 {
- "generated": "2026-12-31T09:19",
- "universe": 2932,
- "in_layer": 2413,
+ "generated": "2026-12-31T20:26",
+ "universe": 2929,
+ "in_layer": 2410,
  "layers": 161,
  "checks": [
   {
    "id": "dead_curated",
    "label": "Curated layer tickers missing from the universe",
-   "count": 0,
-   "items": [],
-   "status": "ok",
+   "count": 1,
+   "items": [
+    "Wind / Hydrogen:BEPC"
+   ],
+   "status": "warn",
    "note": "acquired / renamed / delisted, or a new listing not yet ingested"
   },
   {
@@ -33,11 +35,10 @@
   {
    "id": "unplaced_liquid",
    "label": "Liquid (\u2265$10M/day) names in no layer",
-   "count": 4,
+   "count": 3,
    "items": [
     "METAM",
     "JMUB",
-    "GLPI",
     "LAC"
    ],
    "status": "warn",
@@ -46,23 +47,24 @@
   {
    "id": "untagged",
    "label": "Liquid (\u2265$25M/day) non-REITs with no theme tag",
-   "count": 16,
+   "count": 17,
    "items": [
     "SKHY",
     "CBRS",
     "HONA",
     "METAM",
-    "SUNB",
     "VYLR",
+    "SUNB",
     "QNT",
-    "JCPB",
     "JMUB",
+    "JCPB",
     "FDXF",
     "FRVO",
     "BSP",
     "MMED",
     "DFAC",
     "MBGL",
+    "JMST",
     "HTHT"
    ],
    "status": "warn",
@@ -91,16 +93,16 @@
   },
   {
    "id": "stale_prices",
-   "label": "Liquid names whose price history is behind 2026-12-30",
+   "label": "Liquid names whose price history is behind 2026-12-31",
    "count": 7,
    "items": [
-    "BEPC",
     "CDNL",
     "CSIQ",
     "HTZ",
     "KDK",
     "LAES",
-    "VRNS"
+    "VRNS",
+    "WYFI"
    ],
    "status": "ok",
    "note": ""

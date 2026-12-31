@@ -3,7 +3,7 @@
   "entered": "2026-12-31",
   "px": 29.04,
   "layer": "Threat Operations",
-  "peak": 29.04,
+  "peak": 29.31,
   "last_seen": "2026-12-31",
   "ondeck": true
  },
@@ -249,7 +249,7 @@
   "entered": "2026-12-08",
   "px": 50.43,
   "layer": "Tankers",
-  "peak": 54.4,
+  "peak": 55.02,
   "last_seen": "2026-12-31",
   "ondeck": false
  },
@@ -373,7 +373,7 @@
   "entered": "2026-12-24",
   "px": 142.93,
   "layer": "Cloud + Network Sec",
-  "peak": 164.62,
+  "peak": 167.88,
   "last_seen": "2026-12-31",
   "ondeck": true
  },
@@ -397,7 +397,7 @@
   "entered": "2026-12-28",
   "px": 23.4,
   "layer": "Dry Bulk",
-  "peak": 24.41,
+  "peak": 24.43,
   "last_seen": "2026-12-31",
   "ondeck": true
  },
