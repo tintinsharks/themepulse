@@ -4158,13 +4158,26 @@ export default function ZangerBriefSection({
                           boxShadow: chartTicker === m.ticker ? `inset 2px 0 0 ${A.green}` : "none",
                         }}
                       >
-                        {/* 1. Ticker (clean — symbol + company + at most 👑/🔥) */}
+                        {/* 1. Ticker (clean — symbol + company + at most 👑/🚩/🔥) */}
                         <td style={mtd("left", { whiteSpace: "nowrap" })}>
                           <div style={{ display: "inline-flex", alignItems: "center", gap: 3 }}>
                             <Tk t={m.ticker} onSelect={lockMoverOrder} />
                             {tmlInstSet.has(m.ticker) && (
                               <span title="Institutional True Market Leader ($10B+ · $100M+ ADV · RS 90+ · >50d)" style={{ fontSize: 10, lineHeight: 1 }}>👑</span>
                             )}
+                            {(() => {
+                              const pf = powerFlagByTicker.get(m.ticker);
+                              if (!pf) return null;
+                              return (
+                                <span
+                                  title={pf.tip}
+                                  aria-label={`Power Flag ${pf.statusLabel}`}
+                                  style={{ fontSize: 10, lineHeight: 1 }}
+                                >
+                                  {pf.status === "BREAKING_OUT" ? "🚀🚩" : "🚩"}
+                                </span>
+                              );
+                            })()}
                             {m.isBreakout && (
                               <span title={`Breakout (${(m.breakoutTypes || []).join(", ")})`} style={{ fontSize: 10, lineHeight: 1 }}>🔥</span>
                             )}
@@ -4394,6 +4407,19 @@ export default function ZangerBriefSection({
                             👑
                           </span>
                         )}
+                        {(() => {
+                          const pf = powerFlagByTicker.get(m.ticker);
+                          if (!pf) return null;
+                          return (
+                            <span
+                              title={pf.tip}
+                              aria-label={`Power Flag ${pf.statusLabel}`}
+                              style={{ fontSize: 10, lineHeight: 1, marginLeft: 1 }}
+                            >
+                              {pf.status === "BREAKING_OUT" ? "🚀🚩" : "🚩"}
+                            </span>
+                          );
+                        })()}
                         {m.isBreakout ? (
                           <span
                             title={`🔥 Breakout (${(m.breakoutTypes || []).join(", ")})`}
