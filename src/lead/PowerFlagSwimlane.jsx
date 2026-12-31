@@ -485,17 +485,34 @@ export default function PowerFlagSwimlane({
 
               {renderSparkline(selectedRow)}
 
-              {hoverTip && (
-                <div style={{ fontFamily: MONO, fontSize: 10, color: A.textDim, borderTop: `1px solid ${A.border}`, paddingTop: 4 }}>
-                  <strong style={{ color: A.text }}>{hoverTip.r.ticker} · {hoverTip.c.label}</strong>
-                  {" · "}{hoverTip.c.state}
-                  {hoverTip.c.px != null ? ` · $${hoverTip.c.px.toFixed(2)} (${fmtPct(hoverTip.c.chg)})` : ""}
-                  {hoverTip.c.dna != null ? ` · DNA ${hoverTip.c.dna}` : ""}
-                  {hoverTip.c.flags?.length ? ` · ${hoverTip.c.flags.join("+")}` : ""}
-                  {hoverTip.c.pivot != null ? ` · Pivot $${hoverTip.c.pivot.toFixed(2)}` : ""}
-                  {hoverTip.c.reason ? ` · ${hoverTip.c.reason}` : ""}
-                </div>
-              )}
+              <div
+                style={{
+                  fontFamily: MONO,
+                  fontSize: 10,
+                  lineHeight: "18px",
+                  minHeight: 22,
+                  color: hoverTip ? A.textDim : A.textMuted,
+                  borderTop: `1px solid ${A.border}`,
+                  paddingTop: 4,
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+              >
+                {hoverTip ? (
+                  <>
+                    <strong style={{ color: A.text }}>{hoverTip.r.ticker} · {hoverTip.c.label}</strong>
+                    {" · "}{hoverTip.c.state}
+                    {hoverTip.c.px != null ? ` · $${hoverTip.c.px.toFixed(2)} (${fmtPct(hoverTip.c.chg)})` : ""}
+                    {hoverTip.c.dna != null ? ` · DNA ${hoverTip.c.dna}` : ""}
+                    {hoverTip.c.flags?.length ? ` · ${hoverTip.c.flags.join("+")}` : ""}
+                    {hoverTip.c.pivot != null ? ` · Pivot $${hoverTip.c.pivot.toFixed(2)}` : ""}
+                    {hoverTip.c.reason ? ` · ${hoverTip.c.reason}` : ""}
+                  </>
+                ) : (
+                  "Hover any day tile to inspect price, DNA, flags, or drop-out reason · click a row to inspect sparkline"
+                )}
+              </div>
             </div>
           )}
 
@@ -602,7 +619,8 @@ export default function PowerFlagSwimlane({
                           padding: "4px 8px",
                           position: "sticky",
                           left: 0,
-                          background: isSel ? A.bgCard : A.bgCard,
+                          background: A.bgCard,
+                          boxShadow: isSel ? "inset 3px 0 0 #38bdf8" : "none",
                           borderRight: `1px solid ${A.border}`,
                           whiteSpace: "nowrap",
                         }}
