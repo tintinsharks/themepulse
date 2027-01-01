@@ -29,14 +29,10 @@ function fetchPowerFlagHistory() {
 const fmtPct = (v, d = 1) =>
   typeof v === "number" && Number.isFinite(v) ? `${v >= 0 ? "+" : ""}${v.toFixed(d)}%` : "—";
 
-const FILTERS = [
-  { id: "all", label: "All" },
-  { id: "elite", label: "★ Elite (80% WR)" },
-  { id: "fresh", label: "🆕 Fresh Today" },
-  { id: "epvdu", label: "⚡ EP / VDU" },
-  { id: "winners", label: "🏆 Winners ≥+5%" },
-  { id: "active", label: "🚩 Active" },
-  { id: "breakouts", label: "🚀 Breakouts" },
+const VIEW_TABS = [
+  { id: "watch", label: "🎯 Watch Now", title: "Active Power Flags right now (ready to enter or breaking out)" },
+  { id: "winners", label: "🏆 Past Winners", title: "20-day Power Flags that gained ≥ +5% or broke out" },
+  { id: "all", label: "All 20d", title: "Every Power Flag seen over the rolling 20 trading days" },
 ];
 
 export default function PowerFlagSwimlane({
@@ -51,9 +47,12 @@ export default function PowerFlagSwimlane({
   const [history, setHistory] = useState(_cachedHistory);
   const [loading, setLoading] = useState(!_cachedHistory);
   const [expanded, setExpanded] = useState(true);
-  const [filterId, setFilterId] = useState("all");
+  const [viewTab, setViewTab] = useState("watch"); // "watch" | "winners" | "all"
+  const [onlyElite, setOnlyElite] = useState(false);
+  const [onlyEpVdu, setOnlyEpVdu] = useState(false);
+  const [onlyFresh, setOnlyFresh] = useState(false);
   const [themeClusterFilter, setThemeClusterFilter] = useState(null);
-  const [sortBy, setSortBy] = useState("peak"); // "peak" | "elite" | "active" | "newest"
+  const [sortBy, setSortBy] = useState("elite"); // "elite" | "peak" | "active" | "newest"
   const [selectedTicker, setSelectedTicker] = useState(null);
   const [hoverTip, setHoverTip] = useState(null);
   const [copiedMsg, setCopiedMsg] = useState(null);
@@ -87,40 +86,73 @@ export default function PowerFlagSwimlane({
     [history, stockMap, quotes, zvrByTicker, isLive]
   );
 
-  // Pick a clean default inspected ticker (first Elite winner or BB if present)
-  const effectiveSelected = useMemo(() => {
-    if (selectedTicker && model.rows.some((r) => r.ticker === selectedTicker)) {
-      return selectedTicker;
-    }
-    return model.rows[0]?.ticker || null;
-  }, [selectedTicker, model.rows]);
+  // Base rows for the chosen primary tab (before theme/refiner filters)
+  const tabBaseRows = useMemo(() => {
+    if (viewTab === "watch") return model.rows.filter((r) => r.activeToday);
+    if (viewTab === "winners") return model.rows.filter((r) => r.peakGainPct >= 5 || r.brokeOut);
+    return model.rows;
+  }, [model.rows, viewTab]);
 
-  const selectedRow = useMemo(
-    () => model.rows.find((r) => r.ticker === effectiveSelected) || null,
-    [model.rows, effectiveSelected]
+  // Context-aware theme chips: only show themes that actually have rows in the current tab
+  const visibleThemes = useMemo(() => {
+    const byTheme = new Map();
+    for (const r of tabBaseRows) {
+      const th = r.theme || "";
+      if (!th) continue;
+      const cur = byTheme.get(th) || { theme: th, count: 0, elite: 0, active: 0, tickers: [] };
+      cur.count += 1;
+      if (r.isElite) cur.elite += 1;
+      if (r.activeToday) cur.active += 1;
+      cur.tickers.push(r.ticker);
+      byTheme.set(th, cur);
+    }
+    return [...byTheme.values()]
+      .sort((a, b) => (b.count - a.count) || (b.elite - a.elite) || a.theme.localeCompare(b.theme));
+  }, [tabBaseRows]);
+
+  // Auto-clear selected theme if switching tabs leaves it empty
+  const effectiveThemeFilter = useMemo(
+    () => (themeClusterFilter && visibleThemes.some((t) => t.theme === themeClusterFilter) ? themeClusterFilter : null),
+    [themeClusterFilter, visibleThemes]
   );
 
   const visibleRows = useMemo(() => {
-    let out = [...model.rows];
-    if (themeClusterFilter) out = out.filter((r) => r.theme === themeClusterFilter);
-    if (filterId === "elite") out = out.filter((r) => r.isElite);
-    else if (filterId === "fresh") out = out.filter((r) => r.isFreshToday);
-    else if (filterId === "epvdu") out = out.filter((r) => r.hasEpFlag || r.hasVduFlag);
-    else if (filterId === "winners") out = out.filter((r) => r.peakGainPct >= 5);
-    else if (filterId === "active") out = out.filter((r) => r.activeToday);
-    else if (filterId === "breakouts") out = out.filter((r) => r.brokeOut);
+    let out = [...tabBaseRows];
+    if (effectiveThemeFilter) out = out.filter((r) => r.theme === effectiveThemeFilter);
+    if (onlyElite) out = out.filter((r) => r.isElite);
+    if (onlyEpVdu) out = out.filter((r) => r.hasEpFlag || r.hasVduFlag);
+    if (onlyFresh) out = out.filter((r) => r.isFreshToday);
 
     if (sortBy === "peak") {
       out.sort((a, b) => (b.peakGainPct - a.peakGainPct) || (b.closeGainPct - a.closeGainPct));
     } else if (sortBy === "elite") {
-      out.sort((a, b) => (Number(b.isElite) - Number(a.isElite)) || (b.winnerEdge - a.winnerEdge) || (b.peakGainPct - a.peakGainPct));
+      out.sort((a, b) =>
+        (Number(b.isElite) - Number(a.isElite)) ||
+        (Number(b.activeStatus === "BO") - Number(a.activeStatus === "BO")) ||
+        (b.winnerEdge - a.winnerEdge) ||
+        ((b.activeDna ?? 0) - (a.activeDna ?? 0)) ||
+        (b.peakGainPct - a.peakGainPct)
+      );
     } else if (sortBy === "active") {
       out.sort((a, b) => (Number(b.activeToday) - Number(a.activeToday)) || (Number(b.isElite) - Number(a.isElite)) || (b.peakGainPct - a.peakGainPct));
     } else if (sortBy === "newest") {
       out.sort((a, b) => (b.firstInIdx - a.firstInIdx) || (b.peakGainPct - a.peakGainPct));
     }
     return out;
-  }, [model.rows, filterId, themeClusterFilter, sortBy]);
+  }, [tabBaseRows, effectiveThemeFilter, onlyElite, onlyEpVdu, onlyFresh, sortBy]);
+
+  // Pick a clean default inspected ticker from visible rows first
+  const effectiveSelected = useMemo(() => {
+    if (selectedTicker && model.rows.some((r) => r.ticker === selectedTicker)) {
+      return selectedTicker;
+    }
+    return visibleRows[0]?.ticker || model.rows[0]?.ticker || null;
+  }, [selectedTicker, visibleRows, model.rows]);
+
+  const selectedRow = useMemo(
+    () => model.rows.find((r) => r.ticker === effectiveSelected) || null,
+    [model.rows, effectiveSelected]
+  );
 
   const copyTickers = useMemo(() => sortPowerFlagCopyTickers(visibleRows), [visibleRows]);
 
@@ -141,18 +173,21 @@ export default function PowerFlagSwimlane({
     [model.rows]
   );
 
-  const filterCounts = useMemo(
+  const tabCounts = useMemo(
     () => ({
+      watch: model.summary.activeCount,
+      winners: model.rows.filter((r) => r.peakGainPct >= 5 || r.brokeOut).length,
       all: model.rows.length,
-      elite: model.summary.eliteCount,
-      fresh: model.summary.freshTodayCount || 0,
-      epvdu: model.summary.epVduCount || 0,
-      winners: model.summary.winnersCount,
-      active: model.summary.activeCount,
-      breakouts: model.summary.breakoutsCount,
     }),
     [model]
   );
+
+  const switchViewTab = (nextTab) => {
+    setViewTab(nextTab);
+    setOnlyFresh(false);
+    if (nextTab === "winners") setSortBy("peak");
+    else if (nextTab === "watch") setSortBy("elite");
+  };
 
   if (loading && !model.rows.length) {
     return (
@@ -573,132 +608,141 @@ export default function PowerFlagSwimlane({
             </div>
           )}
 
-          {/* Theme Cluster Heat Strip (2+ Power Flags in same theme = 80% WR tailwind) */}
-          {model.themeClusters?.length > 0 && (
-            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 5 }}>
-              <span style={{ fontFamily: MONO, fontSize: 10, fontWeight: 700, color: A.textMuted }}>
-                🔥 Clusters (≥2):
-              </span>
-              {model.themeClusters.slice(0, 8).map((c) => {
-                const on = themeClusterFilter === c.theme;
-                return (
-                  <button
-                    key={c.theme}
-                    type="button"
-                    onClick={() => setThemeClusterFilter((prev) => (prev === c.theme ? null : c.theme))}
-                    title={`${c.theme}: ${c.total} Power Flags in window (${c.active} active · ${c.elite} ★ Elite${c.fresh ? ` · ${c.fresh} fresh today` : ""}) — ${c.tickers.join(", ")}. Click to filter.`}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 4,
-                      padding: "2px 7px",
-                      borderRadius: 5,
-                      fontSize: 10,
-                      fontFamily: MONO,
-                      fontWeight: on ? 800 : 700,
-                      cursor: "pointer",
-                      background: on
-                        ? "rgba(251,191,36,0.22)"
-                        : c.active >= 2
-                          ? "rgba(249,115,22,0.12)"
-                          : "transparent",
-                      border: `1px solid ${on ? "#fbbf24" : c.active >= 2 ? "rgba(249,115,22,0.45)" : A.border}`,
-                      color: on ? "#fbbf24" : c.active >= 2 ? "#fb923c" : A.textDim,
-                    }}
-                  >
-                    <span>{c.theme}</span>
-                    <span>· {c.total}🚩</span>
-                    {c.active > 0 && (
-                      <span style={{ color: A.green, fontWeight: 800 }}>({c.active} live)</span>
-                    )}
-                    {c.elite > 0 && (
-                      <span style={{ color: "#fbbf24" }}>{c.elite}★</span>
-                    )}
-                  </button>
-                );
-              })}
-              {themeClusterFilter && (
+          {/* Row 1: Primary 3-Tab View + Stackable Refiners + Compact Sort & Copy */}
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+              {/* Primary Segmented Control */}
+              <div
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  padding: 2,
+                  borderRadius: 7,
+                  background: A.bg,
+                  border: `1px solid ${A.border}`,
+                  gap: 2,
+                }}
+              >
+                {VIEW_TABS.map((t) => {
+                  const on = viewTab === t.id;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      title={t.title}
+                      onClick={() => switchViewTab(t.id)}
+                      style={{
+                        padding: "3px 9px",
+                        borderRadius: 5,
+                        fontSize: 10.5,
+                        fontWeight: on ? 800 : 600,
+                        cursor: "pointer",
+                        border: "none",
+                        background: on ? "rgba(249,115,22,0.22)" : "transparent",
+                        color: on ? "#fb923c" : A.textDim,
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {t.label} <span style={{ fontFamily: MONO, opacity: 0.85 }}>{tabCounts[t.id]}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <span aria-hidden="true" style={{ width: 1, height: 14, background: A.border }} />
+
+              {/* Stackable Quality Refiners */}
+              <button
+                type="button"
+                onClick={() => setOnlyElite((v) => !v)}
+                title="Only show ★ Elite setups (RS ≥ 95 + Theme Cluster ≥ 2 + >15% above 50d — 80% WR / +9.5% avg peak)"
+                style={{
+                  padding: "3px 8px",
+                  borderRadius: 5,
+                  fontSize: 10.5,
+                  fontWeight: onlyElite ? 800 : 600,
+                  cursor: "pointer",
+                  background: onlyElite ? "rgba(251,191,36,0.20)" : "transparent",
+                  border: `1px solid ${onlyElite ? "#fbbf24" : A.border}`,
+                  color: onlyElite ? "#fbbf24" : A.textDim,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                ★ Elite Only
+              </button>
+              <button
+                type="button"
+                onClick={() => setOnlyEpVdu((v) => !v)}
+                title="Only show post-surge EP-FLAG or tight dry-up VDU-FLAG setups"
+                style={{
+                  padding: "3px 8px",
+                  borderRadius: 5,
+                  fontSize: 10.5,
+                  fontWeight: onlyEpVdu ? 800 : 600,
+                  cursor: "pointer",
+                  background: onlyEpVdu ? "rgba(168,85,247,0.20)" : "transparent",
+                  border: `1px solid ${onlyEpVdu ? "#c084fc" : A.border}`,
+                  color: onlyEpVdu ? "#c084fc" : A.textDim,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                ⚡ EP / VDU
+              </button>
+              {model.summary.freshTodayCount > 0 && (
                 <button
                   type="button"
-                  onClick={() => setThemeClusterFilter(null)}
+                  onClick={() => setOnlyFresh((v) => !v)}
+                  title="Only show brand-new Day-1 +IN Power Flags added today"
                   style={{
-                    background: "none",
-                    border: "none",
-                    color: A.cyan,
-                    fontSize: 10,
-                    fontWeight: 700,
+                    padding: "3px 8px",
+                    borderRadius: 5,
+                    fontSize: 10.5,
+                    fontWeight: onlyFresh ? 800 : 600,
                     cursor: "pointer",
-                    textDecoration: "underline",
+                    background: onlyFresh ? "rgba(34,197,94,0.18)" : "transparent",
+                    border: `1px solid ${onlyFresh ? A.green : A.border}`,
+                    color: onlyFresh ? A.green : A.textDim,
+                    whiteSpace: "nowrap",
                   }}
                 >
-                  Clear theme
+                  🆕 New Today <span style={{ fontFamily: MONO }}>{model.summary.freshTodayCount}</span>
                 </button>
               )}
             </div>
-          )}
 
-          {/* Filter + Sort + Copy Strip */}
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 4, flexWrap: "wrap" }}>
-              {FILTERS.map((f) => {
-                const on = filterId === f.id;
-                return (
-                  <button
-                    key={f.id}
-                    type="button"
-                    onClick={() => setFilterId(f.id)}
-                    style={{
-                      padding: "2px 7px",
-                      borderRadius: 5,
-                      fontSize: 10.5,
-                      fontWeight: on ? 800 : 600,
-                      cursor: "pointer",
-                      background: on ? "rgba(249,115,22,0.20)" : "transparent",
-                      border: `1px solid ${on ? "#f97316" : A.border}`,
-                      color: on ? "#fb923c" : A.textDim,
-                    }}
-                  >
-                    {f.label} <span style={{ fontFamily: MONO, opacity: 0.8 }}>{filterCounts[f.id]}</span>
-                  </button>
-                );
-              })}
-            </div>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 10.5, color: A.textMuted, flexWrap: "wrap" }}>
-              <span>Sort:</span>
-              {[
-                ["peak", "Peak %"],
-                ["elite", "★ Elite"],
-                ["active", "Active"],
-                ["newest", "Newest"],
-              ].map(([k, lbl]) => (
-                <button
-                  key={k}
-                  type="button"
-                  onClick={() => setSortBy(k)}
+            {/* Right Controls: Compact Sort Select + 1-Click TV Copy */}
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
+              <label style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 10, color: A.textMuted }}>
+                <span>Sort</span>
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value)}
                   style={{
+                    background: A.bg,
+                    border: `1px solid ${A.border}`,
+                    color: A.text,
+                    borderRadius: 5,
                     padding: "2px 6px",
-                    borderRadius: 4,
-                    fontSize: 10,
-                    fontWeight: sortBy === k ? 800 : 600,
+                    fontSize: 10.5,
+                    fontFamily: MONO,
                     cursor: "pointer",
-                    background: sortBy === k ? "rgba(56,189,248,0.16)" : "transparent",
-                    border: `1px solid ${sortBy === k ? "#38bdf8" : A.border}`,
-                    color: sortBy === k ? "#38bdf8" : A.textMuted,
                   }}
                 >
-                  {lbl}
-                </button>
-              ))}
+                  <option value="elite">★ Elite first</option>
+                  <option value="peak">Peak Gain %</option>
+                  <option value="active">Active first</option>
+                  <option value="newest">Newest +IN</option>
+                </select>
+              </label>
               <button
                 type="button"
                 onClick={handleCopyTickers}
                 disabled={!copyTickers.length}
-                title={`Copy ${copyTickers.length} Power Flag tickers for TradingView (sorted 🚀 BO → ★ ELITE → EP/VDU → DNA): ${copyTickers.join(",")}`}
+                title={`Copy ${copyTickers.length} tickers for TradingView: ${copyTickers.join(",")}`}
                 style={{
-                  marginLeft: 4,
-                  padding: "2px 7px",
+                  padding: "3px 8px",
                   borderRadius: 5,
-                  fontSize: 10,
+                  fontSize: 10.5,
                   fontFamily: MONO,
                   fontWeight: 800,
                   cursor: copyTickers.length ? "pointer" : "default",
@@ -709,10 +753,69 @@ export default function PowerFlagSwimlane({
                   whiteSpace: "nowrap",
                 }}
               >
-                {copiedMsg || `📋 Copy 🚩 (${copyTickers.length})`}
+                {copiedMsg || `📋 Copy (${copyTickers.length})`}
               </button>
             </div>
           </div>
+
+          {/* Row 2: Clean Context-Aware Theme Filter Strip */}
+          {visibleThemes.length > 1 && (
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 4 }}>
+              <span style={{ fontFamily: MONO, fontSize: 10, color: A.textMuted, marginRight: 2 }}>
+                Theme:
+              </span>
+              <button
+                type="button"
+                onClick={() => setThemeClusterFilter(null)}
+                style={{
+                  padding: "2px 7px",
+                  borderRadius: 5,
+                  fontSize: 10,
+                  fontFamily: MONO,
+                  fontWeight: !effectiveThemeFilter ? 800 : 600,
+                  cursor: "pointer",
+                  background: !effectiveThemeFilter ? "rgba(56,189,248,0.16)" : "transparent",
+                  border: `1px solid ${!effectiveThemeFilter ? "#38bdf8" : A.border}`,
+                  color: !effectiveThemeFilter ? "#38bdf8" : A.textMuted,
+                }}
+              >
+                All
+              </button>
+              {visibleThemes.slice(0, 7).map((c) => {
+                const on = effectiveThemeFilter === c.theme;
+                const isCluster = c.count >= 2;
+                return (
+                  <button
+                    key={c.theme}
+                    type="button"
+                    onClick={() => setThemeClusterFilter((prev) => (prev === c.theme ? null : c.theme))}
+                    title={`${c.theme}: ${c.count} stocks (${c.elite} ★ Elite) — ${c.tickers.join(", ")}`}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 4,
+                      padding: "2px 7px",
+                      borderRadius: 5,
+                      fontSize: 10,
+                      fontFamily: MONO,
+                      fontWeight: on ? 800 : isCluster ? 700 : 600,
+                      cursor: "pointer",
+                      background: on
+                        ? "rgba(251,191,36,0.22)"
+                        : isCluster
+                          ? "rgba(249,115,22,0.10)"
+                          : "transparent",
+                      border: `1px solid ${on ? "#fbbf24" : isCluster ? "rgba(249,115,22,0.40)" : A.border}`,
+                      color: on ? "#fbbf24" : isCluster ? "#fb923c" : A.textDim,
+                    }}
+                  >
+                    <span>{isCluster ? "🔥 " : ""}{c.theme}</span>
+                    <span style={{ opacity: 0.85 }}>{c.count}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           {/* Scrollable Swimlane Matrix */}
           <div style={{ overflowX: "auto", maxHeight: compact ? 310 : 380, overflowY: "auto", border: `1px solid ${A.border}`, borderRadius: 8 }}>
