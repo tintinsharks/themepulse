@@ -52,6 +52,7 @@ import LeaderDossierCard from "../lead/LeaderDossierCard.jsx";
 import {
   buildStrangleStrikeLadders,
   evaluateCoveredStrangleCampaign,
+  evaluateStrangleEligibility,
   listProtectionWings,
 } from "../lead/coveredStrangleMath.js";
 import { evaluatePowerFlag, buildPowerFlagsList } from "../lead/powerFlagMath.js";
@@ -959,6 +960,21 @@ export function ChartPanelInline({
     };
   }, [stockInfo, liveQuote, zvr, powerFlagThemeCounts]);
 
+  const strangleEligibility = useMemo(() => {
+    if (!stockInfo?.ticker) return { eligible: false, shortReason: "No Data", reasons: [] };
+    const lastLossDaysAgo = daysSinceLastLoss(tickerTrades, etClock().today);
+    const spotPx =
+      (typeof liveQuote?.rthPrice === "number" && liveQuote.rthPrice > 0 ? liveQuote.rthPrice : null) ??
+      (typeof liveQuote?.price === "number" && liveQuote.price > 0 ? liveQuote.price : null) ??
+      (typeof stockInfo?.close === "number" && stockInfo.close > 0 ? stockInfo.close : null);
+    return evaluateStrangleEligibility(stockInfo, {
+      spot: spotPx,
+      stranglePreview,
+      erDays: erDaysRaw,
+      lastLossDaysAgo,
+    });
+  }, [stockInfo, liveQuote?.rthPrice, liveQuote?.price, stranglePreview, erDaysRaw, tickerTrades]);
+
   const erCountdown = erDaysRaw != null
     ? (erDaysRaw === 0 ? "TODAY" : erDaysRaw > 0 ? `${erDaysRaw}d` : `${-erDaysRaw}d ago`)
     : "";
@@ -1763,7 +1779,7 @@ export function ChartPanelInline({
               {tg}
             </span>
           ))}
-          {!powerFlagInfo.isMidCap && (
+          {strangleEligibility.eligible ? (
             <button
               type="button"
               onClick={() =>
@@ -1784,7 +1800,7 @@ export function ChartPanelInline({
                   })
                 )
               }
-              title={`Load ${ticker} ($10B+ liquid leader) directly into the Put-Protected Covered Strangle workbench`}
+              title={`Eligible for 2027 Put-Protected Covered Strangle (A+ Strike Zone · $10B+ · RS ≥ 90 · ADR ≥ 3.5% · ER-Safe · <= $100K cap) — load ${ticker} in Strangle workbench`}
               style={{
                 marginLeft: "auto",
                 padding: "2px 8px",
@@ -1800,6 +1816,22 @@ export function ChartPanelInline({
             >
               Load in Strangle →
             </button>
+          ) : (
+            <span
+              title={`Not eligible for Put-Protected Strangle:\n• ${strangleEligibility.reasons.join("\n• ")}`}
+              style={{
+                marginLeft: "auto",
+                padding: "1px 6px",
+                borderRadius: 4,
+                fontSize: 9.5,
+                fontWeight: 700,
+                color: ARIA.textMuted,
+                border: `1px solid ${ARIA.border}`,
+                whiteSpace: "nowrap",
+              }}
+            >
+              Shares Only · {strangleEligibility.shortReason}
+            </span>
           )}
         </div>
       )}

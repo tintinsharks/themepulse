@@ -12,6 +12,11 @@ import {
 } from "./optionsMath.js";
 
 const TWO_STRIKE_COOLDOWN = new Set(["AXTI", "LITE", "CRSR", "MU", "HIMS"]);
+const STRANGLE_STRIKE_SECTORS = new Set([
+  "Technology",
+  "Consumer Cyclical",
+  "Communication Services",
+]);
 
 function toNum(v) {
   return typeof v === "number" && Number.isFinite(v) ? v : null;
@@ -1414,4 +1419,101 @@ export function buildStrangleScreenerBoard(
   };
 
   return { rows, counts };
+}
+
+/**
+ * Evaluate whether a ticker qualifies for a 2027 Put-Protected Covered Strangle
+ * campaign under all 6 personal guardrails (AGENTS.md §4):
+ *   1. A+ Strike Zone sector (Technology, Consumer Cyclical, Communication Services)
+ *   2. $10B+ cap · RS >= 90 · ADR >= 3.5% · above 50d SMA
+ *   3. Uncapped runner affordability (130+ shares + spread <= $100K max cap; px <= $650)
+ *   4. ER-Safe for 21-35 DTE (ER >= 25d, or verified !erBeforeExpiry when chain loaded)
+ *   5. Liquid options chain (when stranglePreview loaded, require liquid === true)
+ *   6. Clear of 10-day post-loss washout & 2-strike 0-win cooldown
+ */
+export function evaluateStrangleEligibility(
+  stock,
+  {
+    spot = null,
+    stranglePreview = null,
+    erDays = null,
+    lastLossDaysAgo = null,
+    maxSharePx = 650,
+    minErDays = 25,
+    minMcapUsd = 10e9,
+    minRs = 90,
+    minAdr = 3.5,
+  } = {}
+) {
+  if (!stock || !stock.ticker) {
+    return { eligible: false, shortReason: "No Data", reasons: ["Missing stock data"] };
+  }
+  const sym = String(stock.ticker).toUpperCase();
+  const reasons = [];
+  let shortReason = null;
+  const fail = (shortLabel, detail) => {
+    if (!shortReason) shortReason = shortLabel;
+    reasons.push(detail);
+  };
+
+  if (TWO_STRIKE_COOLDOWN.has(sym)) {
+    fail("2-Strike Cooldown", `${sym} is on 30d 2-strike 0-win cooldown`);
+  }
+  if (lastLossDaysAgo != null && lastLossDaysAgo >= 0 && lastLossDaysAgo <= 10) {
+    fail(`10d Cooldown (${lastLossDaysAgo}d)`, `Stopped out ${lastLossDaysAgo}d ago — 10-day post-loss washout active`);
+  }
+
+  const mcap = toNum(stock.market_cap_raw) ?? 0;
+  if (mcap < minMcapUsd) {
+    fail("<$10B Cap", `Market cap ${stock.market_cap || "<$10B"} is below $10B institutional minimum`);
+  }
+
+  const sector = stock.sector || "";
+  if (!STRANGLE_STRIKE_SECTORS.has(sector)) {
+    fail(sector || "Non-Strike Sector", `Sector "${sector || "Unknown"}" is outside A+ Strike Zones (Tech / Cons Cyc / Comm Svcs)`);
+  }
+
+  const rs = toNum(stock.rs_rank) ?? 0;
+  if (rs < minRs) {
+    fail(`RS ${rs} < ${minRs}`, `RS ${rs} is below ${minRs} leader threshold`);
+  }
+
+  const adr = toNum(stock.adr20) ?? toNum(stock.adr_pct);
+  if (adr != null && adr < minAdr) {
+    fail(`ADR ${adr.toFixed(1)}%`, `ADR ${adr.toFixed(1)}% < ${minAdr}% (too slow for premium yield)`);
+  }
+
+  const above50 = stock.above_50ma === 1 || stock.above_50ma === true || (toNum(stock.sma50_pct) ?? -1) >= 0;
+  if (!above50) {
+    fail("< 50d SMA", "Trading below 50d SMA");
+  }
+
+  const px = toPos(spot) ?? toPos(stock.px_live) ?? toPos(stock.close) ?? toPos(stock.price);
+  if (px != null && px > maxSharePx) {
+    fail(`Px $${Math.round(px)} > $${maxSharePx}`, `130+ runner shares @ $${px.toFixed(0)} exceeds $100K max capital ceiling`);
+  }
+
+  const effEr = toNum(erDays) ?? toNum(stock.earnings_days);
+  if (stranglePreview) {
+    if (stranglePreview.erBeforeExpiry) {
+      fail(`ER ${stranglePreview.erDays ?? effEr ?? "?"}d`, "Earnings falls before target 21–35 DTE expiration");
+    }
+    if (stranglePreview.liquid === false) {
+      fail("Thin Opts", "Live option chain has wide bid-ask spreads or thin open interest");
+    }
+    if (stranglePreview.withinCap === false) {
+      fail(">$100K Cap", `Total campaign max capital ($${Math.round(stranglePreview.totalMaxCapital).toLocaleString()}) exceeds $100K cap`);
+    }
+    if ((stranglePreview.uncappedShares ?? 0) < 30) {
+      fail("<30 Runners", `Only ${stranglePreview.uncappedShares ?? 0} uncapped runner shares (need 30+)`);
+    }
+  } else if (effEr != null && effEr >= 0 && effEr < minErDays) {
+    fail(`ER ${Math.round(effEr)}d`, `Earnings in ${Math.round(effEr)}d — too close for a 21–35 DTE ER-safe strangle`);
+  }
+
+  return {
+    eligible: reasons.length === 0,
+    shortReason: shortReason || null,
+    reasons,
+  };
 }

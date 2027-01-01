@@ -10,6 +10,7 @@ import {
   computeRiskBasedStrangleSize,
   evaluateCoveredStrangleCampaign,
   evaluateLayerAndPeerGuardrails,
+  evaluateStrangleEligibility,
   extractTechnicalZones,
   listProtectionWings,
   listStrangleExpirations,
@@ -375,4 +376,47 @@ test("buildStrangleScreenerBoard ranks clean uncorrelated Put-Protected Strangle
   assert.equal(board.rows[0].hasPutWing, true);
   assert.ok(board.rows[0].eject2k && board.rows[0].eject2k.ejectPx > 240);
   assert.equal(board.counts.erSafe, 1);
+});
+
+test("evaluateStrangleEligibility enforces all 6 2027 Put-Protected Strangle gates", () => {
+  const base = {
+    ticker: "PLTR",
+    sector: "Technology",
+    market_cap: "180B",
+    market_cap_raw: 180e9,
+    rs_rank: 96,
+    adr20: 5.2,
+    above_50ma: 1,
+    close: 210,
+    earnings_days: 38,
+  };
+  assert.equal(evaluateStrangleEligibility(base).eligible, true);
+
+  // 1. Non-Strike Zone sector
+  const badSec = evaluateStrangleEligibility({ ...base, sector: "Industrials" });
+  assert.equal(badSec.eligible, false);
+  assert.equal(badSec.shortReason, "Industrials");
+
+  // 2. <$10B Cap, RS < 90, ADR < 3.5%, below 50d
+  assert.equal(evaluateStrangleEligibility({ ...base, market_cap_raw: 7.6e9 }).shortReason, "<$10B Cap");
+  assert.equal(evaluateStrangleEligibility({ ...base, rs_rank: 85 }).eligible, false);
+  assert.equal(evaluateStrangleEligibility({ ...base, adr20: 2.8 }).eligible, false);
+  assert.equal(evaluateStrangleEligibility({ ...base, above_50ma: 0, sma50_pct: -2 }).shortReason, "< 50d SMA");
+
+  // 3. Price > $650 (breaks 130sh runner affordability within $100K cap)
+  assert.equal(evaluateStrangleEligibility({ ...base, close: 720 }).eligible, false);
+
+  // 4. ER < 25d without ER-safe preview
+  assert.equal(evaluateStrangleEligibility({ ...base, earnings_days: 18 }).shortReason, "ER 18d");
+
+  // 5. Thin live option chain (e.g. IOT)
+  const thin = evaluateStrangleEligibility(base, {
+    stranglePreview: { erBeforeExpiry: false, liquid: false, withinCap: true, uncappedShares: 50 },
+  });
+  assert.equal(thin.eligible, false);
+  assert.equal(thin.shortReason, "Thin Opts");
+
+  // 6. 10-day post-loss washout & 2-strike 0-win cooldown
+  assert.equal(evaluateStrangleEligibility(base, { lastLossDaysAgo: 4 }).shortReason, "10d Cooldown (4d)");
+  assert.equal(evaluateStrangleEligibility({ ...base, ticker: "LITE" }).shortReason, "2-Strike Cooldown");
 });
