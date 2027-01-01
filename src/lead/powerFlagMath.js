@@ -17,6 +17,16 @@ export const POWER_FLAG_DEFAULTS = {
   fullSizeMcapUsd: 10e9,
   minAdvUsd: 75e6,
   maxPriorSma20Pct: 15,
+  maxTightDryUpSma20Pct: 18,
+  dryUpAdrRatio: 0.70,
+  dryUp2dtAdrRatio: 0.85,
+  dryUpMinRs: 95,
+  epMinBurstPct: 20,
+  epMinAgo: 3,
+  epMaxAgo: 15,
+  epMaxPullbackPct: -6.5,
+  epMinPp30d: 1,
+  epMinUdv20: 1.35,
   minSma20Pct: -2,
   minOff52wPct: -8,
   minErDays: 10,
@@ -63,10 +73,31 @@ export function evaluatePowerFlag(s, q = null, zvr = null, opts = {}) {
 
   // Gate extension on PRIOR close so a stock breaking out LIVE from a <=15% coil
   // stays visible during its breakout session, then rotates off the next day once extended.
+  // Tight Dry-Up Exception: allows +15%..+18% above 20d ONLY on RS >= 95 leaders
+  // showing extreme 5d volatility dry-up (ADR5/ADR20 <= 0.70) OR a contracting 2DT coil
+  // (2DT + ADR5/ADR20 <= 0.85) — catches early Cyber/Tech Power Flags (FTNT/NTSK/OKTA)
+  // without admitting loose vertical chases.
   const priorSma20Pct = toNum(s.sma20_pct);
   const liveSma20Pct = s.sma20_lvl > 0 ? ((px / s.sma20_lvl) - 1) * 100 : priorSma20Pct;
   const refSma20Pct = priorSma20Pct ?? liveSma20Pct;
-  if (refSma20Pct == null || refSma20Pct > cfg.maxPriorSma20Pct || (liveSma20Pct != null && liveSma20Pct < cfg.minSma20Pct)) {
+  const is2dt = s.two_day_tight === 1 || s.two_day_tight === true;
+  const adr5 = toNum(s.adr5);
+  const adr20 = toNum(s.adr20);
+  const adrRatio = adr5 != null && adr20 != null && adr20 > 0 ? adr5 / adr20 : null;
+  const rsVal = toNum(s.rs_rank) ?? 0;
+  const isTightDryUpException = Boolean(
+    refSma20Pct != null &&
+    refSma20Pct > cfg.maxPriorSma20Pct &&
+    refSma20Pct <= cfg.maxTightDryUpSma20Pct &&
+    rsVal >= cfg.dryUpMinRs &&
+    adrRatio != null &&
+    (adrRatio <= cfg.dryUpAdrRatio || (is2dt && adrRatio <= cfg.dryUp2dtAdrRatio))
+  );
+  if (
+    refSma20Pct == null ||
+    (refSma20Pct > cfg.maxPriorSma20Pct && !isTightDryUpException) ||
+    (liveSma20Pct != null && liveSma20Pct < cfg.minSma20Pct)
+  ) {
     return { qualifies: false, blockedReason: "Extended or below 20d SMA" };
   }
 
@@ -87,15 +118,12 @@ export function evaluatePowerFlag(s, q = null, zvr = null, opts = {}) {
   const pivotPx = toNum(s.guirao_resistance);
   const gapToPivotPct = pivotPx && px > 0 ? ((pivotPx / px) - 1) * 100 : toNum(s.gap_to_res_pct);
 
-  const is2dt = s.two_day_tight === 1 || s.two_day_tight === true;
   const isAntic = Boolean(
     opts.isAntic ||
     (toNum(s.change_pct) != null && s.change_pct >= -1.2 && s.change_pct <= 1.2 && (toNum(s.ti65) ?? 0) >= 1.05)
   );
   const isRsDot = Boolean(s.rs_line_new_high || (toNum(s.rsl_hi_ago) != null && s.rsl_hi_ago <= 5) || rsLeads(s));
-  const adr5 = toNum(s.adr5);
-  const adr20 = toNum(s.adr20);
-  const hasTight5d = Boolean(adr5 != null && adr20 != null && adr20 > 0 && adr5 / adr20 <= 0.85);
+  const hasTight5d = Boolean(adrRatio != null && adrRatio <= 0.85);
   const tightNearPivot = gapToPivotPct != null && gapToPivotPct >= -1 && gapToPivotPct <= 4.5 && (isRsDot || Math.abs(chg) <= 2.2);
 
   const clearedPivotLive = Boolean(pivotPx && px >= pivotPx && chg >= 1.0 && (effZvr == null || effZvr >= 1.2));
@@ -108,11 +136,33 @@ export function evaluatePowerFlag(s, q = null, zvr = null, opts = {}) {
     return { qualifies: false, blockedReason: "No tight flag / coil signal" };
   }
 
+  // EP-FLAG (Episodic / High-Velocity Burst -> First Tight Pause):
+  // Stock surged >= +20% within the last 3-15 trading days, is holding tightly
+  // within -6.5% of the burst high, and shows real institutional volume (PP30 >= 1 & UDV20 >= 1.35).
+  const burst20Pct = toNum(s.burst20_pct);
+  const burst20Ago = toNum(s.burst20_ago);
+  const burst20Pullback = toNum(s.burst20_pullback);
+  const pp30d = toNum(s.pp_count_30d) ?? 0;
+  const udv20 = toNum(s.udv20) ?? 0;
+  const isEpFlag = Boolean(
+    burst20Pct != null &&
+    burst20Pct >= cfg.epMinBurstPct &&
+    burst20Ago != null &&
+    burst20Ago >= cfg.epMinAgo &&
+    burst20Ago <= cfg.epMaxAgo &&
+    burst20Pullback != null &&
+    burst20Pullback >= cfg.epMaxPullbackPct &&
+    pp30d >= cfg.epMinPp30d &&
+    udv20 >= cfg.epMinUdv20
+  );
+
   const flagTags = [];
+  if (isEpFlag) flagTags.push("EP-FLAG");
   if (is2dt) flagTags.push("2DT");
   if (isAntic) flagTags.push("ANTIC");
   if (isRsDot) flagTags.push("RS-DOT");
-  if (hasTight5d) flagTags.push("TIGHT-5D");
+  if (isTightDryUpException) flagTags.push("VDU-FLAG");
+  else if (hasTight5d) flagTags.push("TIGHT-5D");
   if (!flagTags.length && tightNearPivot) flagTags.push("PIVOT");
 
   const isMidCap = mcap < cfg.fullSizeMcapUsd;
@@ -154,6 +204,11 @@ export function evaluatePowerFlag(s, q = null, zvr = null, opts = {}) {
     status,
     statusLabel,
     flagTags,
+    isEpFlag,
+    isVduFlag: isTightDryUpException,
+    burst20Pct,
+    burst20Ago,
+    burst20Pullback,
     pivotPx,
     gapToPivotPct: gapToPivotPct != null ? +gapToPivotPct.toFixed(1) : null,
     priorSma20Pct: +refSma20Pct.toFixed(1),

@@ -54,6 +54,8 @@ import {
   evaluateCoveredStrangleCampaign,
   listProtectionWings,
 } from "../lead/coveredStrangleMath.js";
+import { evaluatePowerFlag, buildPowerFlagsList } from "../lead/powerFlagMath.js";
+import { evaluateWinnerEdge } from "../lead/powerFlagHistoryMath.js";
 
 const MONO = "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace";
 
@@ -927,6 +929,36 @@ export function ChartPanelInline({
     leaderDossier?.emaStack?.sma50,
     erDaysRaw,
   ]);
+
+  // Power Flag ("Next-BB" Radar) + 4-point Winner Edge evaluation for current ticker
+  const powerFlagThemeCounts = useMemo(() => {
+    if (!stockMap) return {};
+    const counts = {};
+    const list = buildPowerFlagsList(stockMap);
+    for (const pf of list) {
+      const th = pf.theme || "";
+      counts[th] = (counts[th] || 0) + 1;
+    }
+    return counts;
+  }, [stockMap]);
+
+  const powerFlagInfo = useMemo(() => {
+    if (!stockInfo?.ticker) return null;
+    const pf = evaluatePowerFlag(stockInfo, liveQuote || null, zvr ?? null);
+    if (!pf?.qualifies) return null;
+    const counts = { ...powerFlagThemeCounts };
+    const th = pf.theme || "";
+    if (!counts[th]) counts[th] = 1;
+    const edge = evaluateWinnerEdge(pf, stockInfo, counts);
+    return {
+      ...pf,
+      isElite: edge.isElite,
+      winnerEdge: edge.score,
+      peers: edge.peers,
+      edgeTags: edge.tags,
+    };
+  }, [stockInfo, liveQuote, zvr, powerFlagThemeCounts]);
+
   const erCountdown = erDaysRaw != null
     ? (erDaysRaw === 0 ? "TODAY" : erDaysRaw > 0 ? `${erDaysRaw}d` : `${-erDaysRaw}d ago`)
     : "";
@@ -1632,6 +1664,146 @@ export function ChartPanelInline({
         );
       })()}
 
+      {/* 1-line Power Flag Banner (when stock qualifies as Next-BB Power Flag) */}
+      {powerFlagInfo?.qualifies && (
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
+            flexWrap: "wrap",
+            padding: "5px 12px",
+            borderBottom: `1px solid ${ARIA.border}`,
+            background: powerFlagInfo.status === "BREAKING_OUT"
+              ? "rgba(34,197,94,0.10)"
+              : "rgba(249,115,22,0.09)",
+            fontFamily: MONO,
+            fontSize: 10.5,
+            flexShrink: 0,
+          }}
+        >
+          <span
+            title={powerFlagInfo.tip}
+            style={{
+              padding: "1px 6px",
+              borderRadius: 4,
+              fontWeight: 800,
+              background: powerFlagInfo.status === "BREAKING_OUT" ? "rgba(34,197,94,0.22)" : "rgba(249,115,22,0.22)",
+              border: `1px solid ${powerFlagInfo.status === "BREAKING_OUT" ? "#22c55e" : "#f97316"}`,
+              color: powerFlagInfo.status === "BREAKING_OUT" ? (ARIA.green || "#22c55e") : "#fb923c",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {powerFlagInfo.statusLabel} POWER FLAG
+          </span>
+          {powerFlagInfo.isElite && (
+            <span
+              title="Passes 3-factor Elite Winner Edge (RS ≥ 95 · Theme Cluster ≥ 2 · ≥ +15% vs 50d SMA) — 80% WR / +9.5% avg peak"
+              style={{
+                padding: "1px 6px",
+                borderRadius: 4,
+                fontWeight: 800,
+                background: "rgba(251,191,36,0.18)",
+                border: "1px solid rgba(251,191,36,0.55)",
+                color: "#fbbf24",
+                whiteSpace: "nowrap",
+              }}
+            >
+              ★ ELITE {powerFlagInfo.winnerEdge}/4
+            </span>
+          )}
+          {powerFlagInfo.isMidCap && (
+            <span
+              title="$5B–$10B mid-cap Power Flag — enforce ½ Size Max"
+              style={{
+                padding: "1px 5px",
+                borderRadius: 4,
+                fontWeight: 700,
+                background: "rgba(245,158,11,0.15)",
+                border: "1px solid rgba(245,158,11,0.45)",
+                color: "#f59e0b",
+                whiteSpace: "nowrap",
+              }}
+            >
+              ⚠️ ½ Size
+            </span>
+          )}
+          {powerFlagInfo.pivotPx != null && (
+            <span style={{ color: ARIA.textDim, whiteSpace: "nowrap" }}>
+              Pivot <strong style={{ color: "#fb923c" }}>${powerFlagInfo.pivotPx.toFixed(2)}</strong>
+              {powerFlagInfo.gapToPivotPct != null && (
+                <span style={{ color: ARIA.textMuted }}>
+                  {" "}({powerFlagInfo.gapToPivotPct >= 0 ? "+" : ""}{powerFlagInfo.gapToPivotPct.toFixed(1)}%)
+                </span>
+              )}
+            </span>
+          )}
+          <span style={{ color: ARIA.textMuted, whiteSpace: "nowrap" }}>
+            DNA <strong style={{ color: ARIA.text }}>{powerFlagInfo.dnaScore}</strong> · RS <strong style={{ color: ARIA.text }}>{powerFlagInfo.rs}</strong>
+            {powerFlagInfo.peers >= 2 ? ` · ${powerFlagInfo.theme} ×${powerFlagInfo.peers}` : ""}
+          </span>
+          {(powerFlagInfo.flagTags || []).map((tg) => (
+            <span
+              key={tg}
+              style={{
+                padding: "0.5px 5px",
+                borderRadius: 3,
+                fontSize: 9.5,
+                fontWeight: 700,
+                background: tg === "EP-FLAG"
+                  ? "rgba(168,85,247,0.18)"
+                  : tg === "VDU-FLAG"
+                    ? "rgba(34,211,238,0.18)"
+                    : "rgba(148,163,184,0.14)",
+                border: `1px solid ${tg === "EP-FLAG" ? "rgba(192,132,252,0.5)" : tg === "VDU-FLAG" ? "rgba(34,211,238,0.5)" : ARIA.border}`,
+                color: tg === "EP-FLAG" ? "#c084fc" : tg === "VDU-FLAG" ? "#22d3ee" : ARIA.textDim,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {tg}
+            </span>
+          ))}
+          {!powerFlagInfo.isMidCap && (
+            <button
+              type="button"
+              onClick={() =>
+                window.dispatchEvent(
+                  new CustomEvent("tp-open-strangle", {
+                    detail: {
+                      ticker,
+                      expDate: stranglePreview?.expDate || null,
+                      budgetUsd: putBudgetK * 1000,
+                      shares: stranglePreview?.shares ?? null,
+                      putQty: stranglePreview?.putQty ?? null,
+                      callQty: stranglePreview?.callQty ?? null,
+                      shortPutStrike: stranglePreview?.putContract?.strike ?? null,
+                      longPutStrike: stranglePreview?.putWing?.strike ?? null,
+                      shortCallStrike: stranglePreview?.callContract?.strike ?? null,
+                      putWingOn: true,
+                    },
+                  })
+                )
+              }
+              title={`Load ${ticker} ($10B+ liquid leader) directly into the Put-Protected Covered Strangle workbench`}
+              style={{
+                marginLeft: "auto",
+                padding: "2px 8px",
+                borderRadius: 5,
+                fontSize: 10,
+                fontWeight: 800,
+                cursor: "pointer",
+                background: "rgba(56,189,248,0.16)",
+                border: "1px solid rgba(56,189,248,0.5)",
+                color: "#38bdf8",
+                whiteSpace: "nowrap",
+              }}
+            >
+              Load in Strangle →
+            </button>
+          )}
+        </div>
+      )}
+
       {/* SVG 30m/D/W Chart */}
       <div style={{ height: (tf === "30m" && pivot30?.ok ? 490 : 515) + (showDmi ? 54 : 0), overflow: "hidden", flexShrink: 0 }}>
         <ErrorBoundary>
@@ -1654,6 +1826,12 @@ export function ChartPanelInline({
             showDmi={showDmi}
             tradeMarkers={tf !== "30m" && showTradeMarkers && tickerTrades.length ? tickerTrades : null}
             stopLines={tf === "30m" ? [] : [
+              ...(powerFlagInfo?.qualifies && powerFlagInfo.pivotPx > 0 ? [{
+                price: powerFlagInfo.pivotPx,
+                color: powerFlagInfo.status === "BREAKING_OUT" ? "#22c55e" : "#f97316",
+                label: powerFlagInfo.status === "BREAKING_OUT" ? "🚩BO" : "🚩PIV",
+                dashed: true,
+              }] : []),
               ...(showTrade && riskScenarios ? [
                 { price: riskScenarios.tight?.stopPrice, color: "#ef4444", label: "0.5x", dashed: true },
                 { price: riskScenarios.base?.stopPrice,  color: "#f97316", label: "1x",   dashed: true },
@@ -2818,6 +2996,7 @@ export function ChartPanelInline({
                             <TierMark t={ticker} label />
                             {has9M && <span style={badgeStyle("#f59e0b")} title="Unusual institutional volume">9M</span>}
                             {!!stockInfo.two_day_tight && <span style={badgeStyle("#f472b6")} title="2-Days-Tight — last two closes within 1% + narrowing range, above the 50sma. Breakout candidate.">T2</span>}
+                            {powerFlagInfo?.qualifies && <span style={badgeStyle(powerFlagInfo.status === "BREAKING_OUT" ? "#22c55e" : "#f97316")} title={powerFlagInfo.tip}>{powerFlagInfo.status === "BREAKING_OUT" ? "🚀🚩" : "🚩"}{powerFlagInfo.isElite ? "★" : ""} PF</span>}
                             {!!stockInfo.de_ready && <span style={badgeStyle("#fb923c")} title={`Delayed Entry ready (2-7d post-gap, tight + narrowing, holding 4-EMA). Entry = break of ${stockInfo.de_trigger ?? "recent highs"}${stockInfo.de_hold ? ` · gap ${stockInfo.de_hold} (${stockInfo.de_hold_score}/5)` : ""}${stockInfo._epq ? ` · EP quality ${stockInfo._epq}` : ""}${stockInfo._newsPipe ? `\nCatalyst: ${stockInfo._newsPipe[0]}` : ""}`}>DE{stockInfo.de_trigger ? ` ${stockInfo.de_trigger}` : ""}{stockInfo.de_hold === "HELD" ? " ✓" : ""}</span>}
                           </div>
 

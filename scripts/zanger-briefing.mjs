@@ -4,6 +4,8 @@
 import { closingRange, scoreAPlusSetup, stockThrust } from "../src/lead/math.js";
 import { computeIntradayRsImpulse } from "../src/lead/patternMath.js";
 import { evaluateMarketGuardrail } from "../src/lead/executionGuardrails.js";
+import { buildPowerFlagsList } from "../src/lead/powerFlagMath.js";
+import { evaluateWinnerEdge } from "../src/lead/powerFlagHistoryMath.js";
 
 export const INDEX_META = [
   ["SPY", "S&P 500"],
@@ -629,15 +631,60 @@ export function buildMarketSummary({
   };
 }
 
-function buildTradingViewLists({ zangerMovers = [], onDeckRsl = [], presetScreens = null, isPremarket = false } = {}) {
+/**
+ * Build enriched Power Flags list for automated Gmail & Markdown briefings.
+ * Attaches the 4-point forensic Winner Edge (★ ELITE: RS>=95 + Cluster>=2 + >=15% 50d)
+ * and sorts 🚀 BO -> ★ ELITE -> EP-FLAG/VDU-FLAG -> DNA -> RS.
+ */
+export function buildPowerFlagsBriefing({ stockMap, liveQuotes = null, zvrByTicker = null, spyChg = null } = {}) {
+  const stocks = Array.isArray(stockMap) ? stockMap : Object.values(stockMap || {});
+  if (!stocks.length) return [];
+  const byTicker = new Map();
+  for (const s of stocks) if (s?.ticker) byTicker.set(s.ticker, s);
+  const raw = buildPowerFlagsList(stocks, { quotes: liveQuotes, zvrByTicker, spyChg });
+  const themeCounts = {};
+  for (const pf of raw) {
+    const th = pf.theme || "";
+    themeCounts[th] = (themeCounts[th] || 0) + 1;
+  }
+  const STATUS_PRI = { BREAKING_OUT: 3, WAKING_UP: 2, COILING: 1 };
+  return raw
+    .map((pf) => {
+      const edge = evaluateWinnerEdge(pf, byTicker.get(pf.ticker), themeCounts);
+      return {
+        ...pf,
+        isElite: edge.isElite,
+        winnerEdge: edge.score,
+        peers: edge.peers,
+        vs50d: edge.vs50d,
+      };
+    })
+    .sort((a, b) =>
+      (STATUS_PRI[b.status] - STATUS_PRI[a.status]) ||
+      (Number(b.isElite) - Number(a.isElite)) ||
+      (Number(Boolean(b.isEpFlag || b.isVduFlag)) - Number(Boolean(a.isEpFlag || a.isVduFlag))) ||
+      (b.dnaScore - a.dnaScore) ||
+      (b.rs - a.rs)
+    );
+}
+
+function buildTradingViewLists({ zangerMovers = [], onDeckRsl = [], presetScreens = null, powerFlags = [], isPremarket = false } = {}) {
   const movers = zangerMovers || [];
   const boTickers = [...new Set(movers.filter((m) => m.isBreakout).map((m) => m.ticker).filter(Boolean))];
   const allMoverTickers = [...new Set(movers.map((m) => m.ticker).filter(Boolean))];
   const onDeckTickers = [...new Set((onDeckRsl || []).map((r) => r.ticker).filter(Boolean))];
+  const pfAllTickers = [...new Set((powerFlags || []).map((p) => p.ticker).filter(Boolean))];
+  const pfEliteTickers = [...new Set((powerFlags || []).filter((p) => p.isElite || p.status === "BREAKING_OUT").map((p) => p.ticker).filter(Boolean))];
 
   const rows = [];
   if (boTickers.length) {
     rows.push({ label: "Breakouts", tickers: boTickers.join(",") });
+  }
+  if (pfEliteTickers.length) {
+    rows.push({ label: "🚩 Power Flags (★ Elite / BO)", tickers: pfEliteTickers.join(",") });
+  }
+  if (pfAllTickers.length && pfAllTickers.join(",") !== pfEliteTickers.join(",")) {
+    rows.push({ label: "🚩 Power Flags (All)", tickers: pfAllTickers.join(",") });
   }
   if (allMoverTickers.length && allMoverTickers.join(",") !== boTickers.join(",")) {
     rows.push({ label: "All Movers", tickers: allMoverTickers.join(",") });
@@ -659,7 +706,7 @@ function buildTradingViewLists({ zangerMovers = [], onDeckRsl = [], presetScreen
   return rows;
 }
 
-export function buildEmailSubject({ stamp, zangerMovers, market, phase, delta, leaderDamage, epMovers, onDeckRsl, bestSetups = null }) {
+export function buildEmailSubject({ stamp, zangerMovers, market, phase, delta, leaderDamage, epMovers, onDeckRsl, powerFlags = [], bestSetups = null }) {
   const bos = (zangerMovers || []).filter((m) => m.isBreakout);
   const timeShort = stamp?.pretty ? stamp.pretty.slice(11) : "";
   const spy = market?.indices?.find((i) => i.ticker === "SPY");
@@ -683,6 +730,9 @@ export function buildEmailSubject({ stamp, zangerMovers, market, phase, delta, l
     const mktTag = futBits.length ? ` | ${futBits.join(" ")}` : idxTag;
     const focusBits = [];
     if (epMovers?.length) focusBits.push(`${epMovers.length} Gapper${epMovers.length === 1 ? "" : "s"}`);
+    const pfEliteCnt = (powerFlags || []).filter((p) => p.isElite || p.status === "BREAKING_OUT").length;
+    if (pfEliteCnt > 0) focusBits.push(`${pfEliteCnt} 🚩★ PF`);
+    else if (powerFlags?.length) focusBits.push(`${powerFlags.length} 🚩 PF`);
     if (onDeckRsl?.length) focusBits.push(`${onDeckRsl.length} On Deck`);
     if (!focusBits.length && bos.length > 0) focusBits.push(`${bos.length} BO`);
     const focusText = focusBits.length ? focusBits.join(" · ") : "Morning Focus";
@@ -744,6 +794,7 @@ export function buildEmailHtml(
     themeFlow,
     leaderDamage,
     onDeckRsl,
+    powerFlags = [],
     goToAnalysis = null,
     presetScreens = null,
     liveLayerHeat = null,
@@ -1110,9 +1161,73 @@ export function buildEmailHtml(
     </div>`;
   })();
 
+  // 🚩 Power Flags (Next-BB High-Velocity Coils & Live Breakouts)
+  const powerFlagsHtml = (() => {
+    const list = Array.isArray(powerFlags) ? powerFlags : [];
+    if (!list.length) return "";
+    const top = list.slice(0, 8);
+    const eliteCnt = list.filter((p) => p.isElite).length;
+    const boCnt = list.filter((p) => p.status === "BREAKING_OUT").length;
+    const pfLink = `${url}/?view=brief&preset=power-flags`;
+    const rowsHtml = top.map((p) => {
+      const stStyle = p.status === "BREAKING_OUT"
+        ? "background:#dcfce7;color:#166534;border:1px solid #22c55e"
+        : p.status === "WAKING_UP"
+          ? "background:#e0f2fe;color:#075985;border:1px solid #38bdf8"
+          : "background:#ffedd5;color:#9a3412;border:1px solid #fb923c";
+      const eliteBadge = p.isElite
+        ? `<span style="display:inline-block;margin-left:4px;padding:1px 4px;border-radius:3px;font-size:9px;font-weight:800;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;">★ ELITE</span>`
+        : "";
+      const midBadge = p.isMidCap
+        ? `<span style="display:inline-block;margin-left:4px;padding:1px 4px;border-radius:3px;font-size:9px;font-weight:700;background:#fff7ed;color:#c2410c;border:1px solid #fdba74;">½ Size</span>`
+        : "";
+      const pivotTxt = p.pivotPx != null
+        ? `$${p.pivotPx.toFixed(2)}${p.gapToPivotPct != null ? ` (${fmtPct(p.gapToPivotPct, 1)})` : ""}`
+        : "—";
+      const tagPills = (p.flagTags || []).slice(0, 4).map((tg) => {
+        const bg = tg === "EP-FLAG" ? "#f3e8ff;color:#6b21a8;border:1px solid #c084fc"
+          : tg === "VDU-FLAG" ? "#cffafe;color:#155e75;border:1px solid #22d3ee"
+          : "#f1f5f9;color:#334155;border:1px solid #cbd5e1";
+        return `<span style="display:inline-block;margin-right:3px;padding:1px 4px;border-radius:3px;font-size:9px;font-weight:700;background:${bg};font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">${escHtml(tg)}</span>`;
+      }).join("");
+      const chgCol = (p.chg ?? 0) >= 0 ? "#15803d" : "#b91c1c";
+      return `<tr style="border-bottom:1px solid #fed7aa;">
+        <td style="padding:5px 6px;white-space:nowrap;"><span style="display:inline-block;padding:1px 5px;border-radius:4px;font-size:10px;font-weight:800;${stStyle};font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">${escHtml(p.statusLabel || p.status)}</span></td>
+        <td style="padding:5px 6px;white-space:nowrap;"><a href="${tLink(p.ticker)}" style="color:#c2410c;font-weight:800;text-decoration:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">${escHtml(p.ticker)}</a>${eliteBadge}${midBadge}</td>
+        <td style="padding:5px 6px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;">$${p.px.toFixed(2)} <span style="color:${chgCol};font-weight:700;">${fmtPct(p.chg, 1)}</span></td>
+        <td style="padding:5px 6px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#0369a1;font-weight:700;white-space:nowrap;">${escHtml(pivotTxt)}</td>
+        <td style="padding:5px 6px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;">${p.dnaScore} · RS ${p.rs}</td>
+        <td style="padding:5px 6px;font-size:11px;color:#475569;">${escHtml(p.theme || "")}${p.peers >= 2 ? ` <span style="color:#b45309;font-weight:700;">(×${p.peers})</span>` : ""}</td>
+        <td style="padding:5px 6px;white-space:nowrap;">${tagPills || "—"}</td>
+      </tr>`;
+    }).join("");
+    return `<div style="margin-bottom:16px;padding:12px 14px;background:#fff7ed;border:1px solid #fdba74;border-radius:8px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <div style="font-size:13px;font-weight:800;color:#9a3412;">🚩 Power Flags — Next-BB Radar <span style="font-weight:500;font-size:11px;color:#c2410c;">(${list.length} active${eliteCnt ? ` · ${eliteCnt} ★ Elite` : ""}${boCnt ? ` · ${boCnt} 🚀 BO` : ""})</span></div>
+        <a href="${pfLink}" style="font-size:11px;font-weight:700;color:#c2410c;text-decoration:none;">Open Power Flags →</a>
+      </div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:11.5px;">
+          <thead>
+            <tr style="background:#ffedd5;color:#9a3412;font-size:10px;text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
+              <th style="padding:5px 6px;text-align:left;">Status</th>
+              <th style="padding:5px 6px;text-align:left;">Ticker</th>
+              <th style="padding:5px 6px;text-align:right;">Px · Chg</th>
+              <th style="padding:5px 6px;text-align:right;">Pivot (Gap)</th>
+              <th style="padding:5px 6px;text-align:right;">DNA · RS</th>
+              <th style="padding:5px 6px;text-align:left;">Theme Cluster</th>
+              <th style="padding:5px 6px;text-align:left;">Tags</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+    </div>`;
+  })();
+
   // Quick Copy (TradingView) monospace strip
   const quickCopyHtml = (() => {
-    const tvLists = buildTradingViewLists({ zangerMovers: movers, onDeckRsl, presetScreens, isPremarket });
+    const tvLists = buildTradingViewLists({ zangerMovers: movers, onDeckRsl, presetScreens, powerFlags, isPremarket });
     if (!tvLists.length) return "";
     const rows = tvLists.map((item) => `
       <div style="margin-top:6px;">
@@ -1389,6 +1504,7 @@ export function buildEmailHtml(
     <div style="padding:18px 20px;">
       ${futuresHtml}
       ${bestSetupsHtml}
+      ${powerFlagsHtml}
       ${surgingRadarHtml}
       ${goToHtml}
       ${presetScreensHtml}
@@ -1460,6 +1576,7 @@ export function buildMarkdown({
   themeFlow,
   leaderDamage,
   onDeckRsl,
+  powerFlags = [],
   goToAnalysis = null,
   presetScreens = null,
   liveLayerHeat = null,
@@ -1501,6 +1618,21 @@ export function buildMarkdown({
     }
     if (bestSetups.quickCopy) {
       lines.push(`- **Quick Copy**: \`${bestSetups.quickCopy}\``);
+    }
+    lines.push("");
+  }
+
+  if (Array.isArray(powerFlags) && powerFlags.length > 0) {
+    lines.push(`## 🚩 Power Flags (Next-BB Radar)`);
+    lines.push("");
+    lines.push("| Status | Ticker | Px | Chg% | Pivot (Gap) | DNA / RS | Theme | Tags |");
+    lines.push("|--------|--------|---:|-----:|------------:|---------:|-------|------|");
+    for (const p of powerFlags.slice(0, 10)) {
+      const piv = p.pivotPx != null ? `$${p.pivotPx.toFixed(2)} (${fmtPct(p.gapToPivotPct, 1)})` : "—";
+      const badges = [p.isElite && "★ELITE", p.isMidCap && "½Size"].filter(Boolean).join(" ");
+      lines.push(
+        `| ${p.statusLabel || p.status} | **${p.ticker}**${badges ? ` ${badges}` : ""} | $${p.px.toFixed(2)} | ${fmtPct(p.chg, 1)} | ${piv} | ${p.dnaScore} / ${p.rs} | ${p.theme || "—"}${p.peers >= 2 ? ` (×${p.peers})` : ""} | ${(p.flagTags || []).join(", ") || "—"} |`
+      );
     }
     lines.push("");
   }
@@ -1741,7 +1873,7 @@ export function buildMarkdown({
     lines.push("");
   }
 
-  const tvLists = buildTradingViewLists({ zangerMovers, onDeckRsl, presetScreens, isPremarket });
+  const tvLists = buildTradingViewLists({ zangerMovers, onDeckRsl, presetScreens, powerFlags, isPremarket });
   if (tvLists.length) {
     lines.push("## Quick Copy (TradingView)");
     lines.push("");

@@ -59,6 +59,7 @@ import {
   buildThemeFlow,
   buildLeaderDamage,
   buildOnDeckRsl,
+  buildPowerFlagsBriefing,
   buildMarketSummary,
   buildEmailSubject,
   buildEmailHtml,
@@ -76,6 +77,7 @@ export {
   buildThemeFlow,
   buildLeaderDamage,
   buildOnDeckRsl,
+  buildPowerFlagsBriefing,
   buildMarketSummary,
   buildEmailSubject,
   buildEmailHtml,
@@ -608,6 +610,8 @@ export async function runZangerScan({ offline = false, write = true, now = new D
     spyChg,
   });
 
+  const powerFlags = buildPowerFlagsBriefing({ stockMap, liveQuotes, zvrByTicker, spyChg });
+
   const resolvedPipelineDate = dash.date || pipelineDate;
   const scanCtx = {
     stamp,
@@ -628,6 +632,7 @@ export async function runZangerScan({ offline = false, write = true, now = new D
     themeFlow,
     leaderDamage,
     onDeckRsl,
+    powerFlags,
     goToAnalysis,
     presetScreens,
     liveLayerHeat,
@@ -692,6 +697,7 @@ export async function runZangerScan({ offline = false, write = true, now = new D
     themeFlow,
     leaderDamage,
     onDeckRsl,
+    powerFlags,
     goToAnalysis,
     presetScreens,
     headlines: Object.fromEntries(headlines),
@@ -730,6 +736,7 @@ export function buildZangerBriefSnapshot(res) {
     themeFlow: res.themeFlow,
     leaderDamage: res.leaderDamage,
     onDeckRsl: res.onDeckRsl,
+    powerFlags: res.powerFlags || [],
     goToAnalysis: res.goToAnalysis || null,
     presetScreens: res.presetScreens || null,
     bestSetups: res.bestSetups || null,

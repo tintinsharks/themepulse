@@ -78,6 +78,60 @@ test("blocks small caps (<$5B) and Healthcare by default", () => {
   assert.equal(evaluatePowerFlag({ ...BB_DEC29, sector: "Healthcare" }).qualifies, false);
 });
 
+test("Tight Dry-Up Exception catches +15%..+18% coils ONLY on RS>=95 with extreme VDU (<=0.70) or 2DT+contracting (<=0.85)", () => {
+  const vduFlag = {
+    ...BB_DEC29,
+    close: 202.14,
+    sma20_pct: 16.5,
+    two_day_tight: 0,
+    adr20: 5.24,
+    adr5: 3.53, // ratio 0.67 <= 0.70 (FTNT Dec 24)
+    rs_rank: 97,
+  };
+  const passVdu = evaluatePowerFlag(vduFlag);
+  assert.equal(passVdu.qualifies, true);
+  assert.ok(passVdu.flagTags.includes("VDU-FLAG"));
+
+  // Also passes with 2DT + contracting ADR ratio (<= 0.85, e.g. FTNT/NTSK Dec 22)
+  const pass2dt = evaluatePowerFlag({ ...vduFlag, two_day_tight: 1, adr5: 4.15, adr20: 5.48 }); // ratio 0.76
+  assert.equal(pass2dt.qualifies, true);
+  assert.ok(pass2dt.flagTags.includes("VDU-FLAG"));
+
+  // Fails if neither extreme VDU (<=0.70) nor 2DT (ratio 0.78, no 2DT)
+  assert.equal(evaluatePowerFlag({ ...vduFlag, two_day_tight: 0, adr5: 4.1 }).qualifies, false);
+  // Fails if 2DT but NOT contracting (ratio 0.93 > 0.85, e.g. S Dec 31)
+  assert.equal(evaluatePowerFlag({ ...vduFlag, two_day_tight: 1, adr5: 4.9, adr20: 5.24 }).qualifies, false);
+  // Fails if RS < 95
+  assert.equal(evaluatePowerFlag({ ...vduFlag, rs_rank: 92 }).qualifies, false);
+  // Fails if > +18% extended
+  assert.equal(evaluatePowerFlag({ ...vduFlag, sma20_pct: 18.6 }).qualifies, false);
+});
+
+test("EP-FLAG tags high-velocity post-burst first tight pauses with institutional volume footprint", () => {
+  const bbEpCoil = {
+    ...BB_DEC29,
+    burst20_pct: 25.6,
+    burst20_ago: 5,
+    burst20_pullback: -4.9,
+    pp_count_30d: 2,
+    udv20: 2.13,
+  };
+  const pass = evaluatePowerFlag(bbEpCoil);
+  assert.equal(pass.qualifies, true);
+  assert.equal(pass.isEpFlag, true);
+  assert.ok(pass.flagTags.includes("EP-FLAG"));
+
+  // Rejects EP-FLAG tag if weak institutional volume (udv20 < 1.35, e.g. SAIL)
+  const weakUdv = evaluatePowerFlag({ ...bbEpCoil, udv20: 1.15 });
+  assert.equal(weakUdv.qualifies, true);
+  assert.equal(weakUdv.isEpFlag, false);
+  assert.ok(!weakUdv.flagTags.includes("EP-FLAG"));
+
+  // Rejects EP-FLAG tag if too fresh (ago < 3) or deep fade (pullback < -6.5%)
+  assert.equal(evaluatePowerFlag({ ...bbEpCoil, burst20_ago: 1 }).isEpFlag, false);
+  assert.equal(evaluatePowerFlag({ ...bbEpCoil, burst20_pullback: -8.2 }).isEpFlag, false);
+});
+
 test("buildPowerFlagsList ranks BREAKING_OUT above WAKING_UP above COILING", () => {
   const anet = {
     ...BB_DEC29,

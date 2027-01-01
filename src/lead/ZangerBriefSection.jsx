@@ -74,6 +74,7 @@ import BreakoutFollowThroughCard from "./BreakoutFollowThroughCard.jsx";
 import SignalAttributionCard from "./SignalAttributionCard.jsx";
 import WhyScoredPopover from "./WhyScoredPopover.jsx";
 import PowerFlagSwimlane from "./PowerFlagSwimlane.jsx";
+import { sortPowerFlagCopyTickers } from "./powerFlagHistoryMath.js";
 
 const BRIEF_DIR = "/data/briefs/";
 const MONO = "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace";
@@ -1089,6 +1090,11 @@ export default function ZangerBriefSection({
 
   const powerFlagsBoCount = useMemo(
     () => powerFlagsList.filter((p) => p.status === "BREAKING_OUT").length,
+    [powerFlagsList]
+  );
+
+  const powerFlagsTvTickers = useMemo(
+    () => sortPowerFlagCopyTickers(powerFlagsList),
     [powerFlagsList]
   );
 
@@ -3275,6 +3281,13 @@ export default function ZangerBriefSection({
               tickers={catTab === "ext" ? extMeta.tickers : sortedMovers.map((m) => m.ticker)}
               label="Copy"
             />
+            {powerFlagsTvTickers.length > 0 && (
+              <CopyTickersBtn
+                A={A}
+                tickers={powerFlagsTvTickers}
+                label="Copy 🚩"
+              />
+            )}
             <button
               type="button"
               onClick={toggleMoreControls}

@@ -340,6 +340,10 @@ export function buildPowerFlagSwimlaneModel({
     const latestEdgeScore = activeSnap?.we ?? firstInEdge?.score ?? 0;
     const isElite = Boolean(activeSnap?.el ?? firstInEdge?.isElite);
     const peers = activeSnap?.cl ?? firstInEdge?.peers ?? 1;
+    const isFreshToday = Boolean(activeToday && firstInIdx === days.length - 1);
+    const activeFlags = Array.isArray(activeSnap?.ft) ? activeSnap.ft : [];
+    const hasEpFlag = activeFlags.includes("EP-FLAG") || cells.some((c) => c.flags?.includes("EP-FLAG"));
+    const hasVduFlag = activeFlags.includes("VDU-FLAG") || cells.some((c) => c.flags?.includes("VDU-FLAG"));
 
     rows.push({
       ticker,
@@ -355,11 +359,15 @@ export function buildPowerFlagSwimlaneModel({
       peakDayAfter,
       closeGainPct,
       activeToday,
+      isFreshToday,
       activeStatus: activeSnap?.st || null,
       activeDna: activeSnap?.dna ?? null,
       activePivot: activeSnap?.piv ?? null,
       activeGap: activeSnap?.gap ?? null,
       activeEr: activeSnap?.er ?? null,
+      activeFlags,
+      hasEpFlag,
+      hasVduFlag,
       brokeOut,
       maxStreak,
       winnerEdge: latestEdgeScore,
@@ -376,9 +384,28 @@ export function buildPowerFlagSwimlaneModel({
       (b.closeGainPct - a.closeGainPct)
   );
 
+  // Theme Cluster Heat Strip: group themes with >= 2 Power Flags in the rolling window
+  const clusterMap = new Map();
+  for (const r of rows) {
+    const th = r.theme || "";
+    if (!th) continue;
+    const entry = clusterMap.get(th) || { theme: th, total: 0, active: 0, elite: 0, fresh: 0, tickers: [] };
+    entry.total += 1;
+    if (r.activeToday) entry.active += 1;
+    if (r.isElite) entry.elite += 1;
+    if (r.isFreshToday) entry.fresh += 1;
+    entry.tickers.push(r.ticker);
+    clusterMap.set(th, entry);
+  }
+  const themeClusters = [...clusterMap.values()]
+    .filter((c) => c.total >= 2)
+    .sort((a, b) => (b.active - a.active) || (b.elite - a.elite) || (b.total - a.total));
+
   const winners = rows.filter((r) => r.peakGainPct >= 5);
   const eliteRows = rows.filter((r) => r.isElite);
   const activeRows = rows.filter((r) => r.activeToday);
+  const freshRows = rows.filter((r) => r.isFreshToday);
+  const epVduRows = rows.filter((r) => r.hasEpFlag || r.hasVduFlag);
   const activeEliteRows = activeRows.filter((r) => r.isElite);
   const avgWinnerPeak = winners.length
     ? round1(winners.reduce((acc, r) => acc + r.peakGainPct, 0) / winners.length)
@@ -387,14 +414,48 @@ export function buildPowerFlagSwimlaneModel({
   return {
     days: days.map((d) => ({ date: d.date, label: d.label || formatShortDay(d.date), isLive: Boolean(d.isLive) })),
     rows,
+    themeClusters,
     summary: {
       total: rows.length,
       winnersCount: winners.length,
       avgWinnerPeak,
       eliteCount: eliteRows.length,
       activeCount: activeRows.length,
+      freshTodayCount: freshRows.length,
+      epVduCount: epVduRows.length,
       activeEliteCount: activeEliteRows.length,
       breakoutsCount: rows.filter((r) => r.brokeOut).length,
     },
   };
+}
+
+/**
+ * Sort Power Flag swimlane or live rows into TradingView clipboard priority:
+ * 🚀 BO -> Active ★ ELITE -> Active EP-FLAG/VDU-FLAG -> Active -> Historical ★ ELITE -> Peak %.
+ */
+export function sortPowerFlagCopyTickers(rows = []) {
+  const statusRank = (r) => {
+    const st = r.activeStatus || r.status;
+    if (st === "BO" || st === "BREAKING_OUT") return 3;
+    if (st === "WAKE" || st === "WAKING_UP") return 2;
+    if (st === "COIL" || st === "COILING" || r.activeToday) return 1;
+    return 0;
+  };
+  const hasSpecial = (r) =>
+    Boolean(
+      r.hasEpFlag ||
+      r.hasVduFlag ||
+      r.isEpFlag ||
+      r.isVduFlag ||
+      (r.activeFlags || r.flagTags || []).some((t) => t === "EP-FLAG" || t === "VDU-FLAG")
+    );
+  const sorted = [...(rows || [])].sort(
+    (a, b) =>
+      (statusRank(b) - statusRank(a)) ||
+      (Number(Boolean(b.isElite)) - Number(Boolean(a.isElite))) ||
+      (Number(hasSpecial(b)) - Number(hasSpecial(a))) ||
+      ((b.activeDna ?? b.dnaScore ?? 0) - (a.activeDna ?? a.dnaScore ?? 0)) ||
+      ((b.peakGainPct ?? 0) - (a.peakGainPct ?? 0))
+  );
+  return [...new Set(sorted.map((r) => r.ticker).filter(Boolean))];
 }

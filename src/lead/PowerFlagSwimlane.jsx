@@ -5,7 +5,7 @@
 // SVG price lifecycle chart with 1-click chart opening.
 
 import { useEffect, useMemo, useState } from "react";
-import { buildPowerFlagSwimlaneModel } from "./powerFlagHistoryMath.js";
+import { buildPowerFlagSwimlaneModel, sortPowerFlagCopyTickers } from "./powerFlagHistoryMath.js";
 
 const MONO = "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace";
 
@@ -32,6 +32,8 @@ const fmtPct = (v, d = 1) =>
 const FILTERS = [
   { id: "all", label: "All" },
   { id: "elite", label: "★ Elite (80% WR)" },
+  { id: "fresh", label: "🆕 Fresh Today" },
+  { id: "epvdu", label: "⚡ EP / VDU" },
   { id: "winners", label: "🏆 Winners ≥+5%" },
   { id: "active", label: "🚩 Active" },
   { id: "breakouts", label: "🚀 Breakouts" },
@@ -50,9 +52,11 @@ export default function PowerFlagSwimlane({
   const [loading, setLoading] = useState(!_cachedHistory);
   const [expanded, setExpanded] = useState(true);
   const [filterId, setFilterId] = useState("all");
+  const [themeClusterFilter, setThemeClusterFilter] = useState(null);
   const [sortBy, setSortBy] = useState("peak"); // "peak" | "elite" | "active" | "newest"
   const [selectedTicker, setSelectedTicker] = useState(null);
   const [hoverTip, setHoverTip] = useState(null);
+  const [copiedMsg, setCopiedMsg] = useState(null);
 
   useEffect(() => {
     let alive = true;
@@ -98,7 +102,10 @@ export default function PowerFlagSwimlane({
 
   const visibleRows = useMemo(() => {
     let out = [...model.rows];
+    if (themeClusterFilter) out = out.filter((r) => r.theme === themeClusterFilter);
     if (filterId === "elite") out = out.filter((r) => r.isElite);
+    else if (filterId === "fresh") out = out.filter((r) => r.isFreshToday);
+    else if (filterId === "epvdu") out = out.filter((r) => r.hasEpFlag || r.hasVduFlag);
     else if (filterId === "winners") out = out.filter((r) => r.peakGainPct >= 5);
     else if (filterId === "active") out = out.filter((r) => r.activeToday);
     else if (filterId === "breakouts") out = out.filter((r) => r.brokeOut);
@@ -113,7 +120,21 @@ export default function PowerFlagSwimlane({
       out.sort((a, b) => (b.firstInIdx - a.firstInIdx) || (b.peakGainPct - a.peakGainPct));
     }
     return out;
-  }, [model.rows, filterId, sortBy]);
+  }, [model.rows, filterId, themeClusterFilter, sortBy]);
+
+  const copyTickers = useMemo(() => sortPowerFlagCopyTickers(visibleRows), [visibleRows]);
+
+  const handleCopyTickers = () => {
+    if (!copyTickers.length) return;
+    const text = copyTickers.join(",");
+    try {
+      navigator.clipboard?.writeText(text);
+    } catch {
+      /* ignore clipboard error in restricted env */
+    }
+    setCopiedMsg(`✓ Copied ${copyTickers.length}`);
+    setTimeout(() => setCopiedMsg(null), 1800);
+  };
 
   const maxAbsPeak = useMemo(
     () => Math.max(20, ...model.rows.map((r) => Math.abs(r.peakGainPct || 0))),
@@ -124,6 +145,8 @@ export default function PowerFlagSwimlane({
     () => ({
       all: model.rows.length,
       elite: model.summary.eliteCount,
+      fresh: model.summary.freshTodayCount || 0,
+      epvdu: model.summary.epVduCount || 0,
       winners: model.summary.winnersCount,
       active: model.summary.activeCount,
       breakouts: model.summary.breakoutsCount,
@@ -444,6 +467,40 @@ export default function PowerFlagSwimlane({
                       {selectedRow.maxStreak}d streak
                     </span>
                   )}
+                  {selectedRow.hasEpFlag && (
+                    <span
+                      title="EP-FLAG: High-velocity >= +20% surge within 3–15d resting tightly with institutional volume"
+                      style={{
+                        fontFamily: MONO,
+                        fontSize: 9.5,
+                        fontWeight: 800,
+                        padding: "1px 5px",
+                        borderRadius: 4,
+                        background: "rgba(168,85,247,0.18)",
+                        border: "1px solid rgba(192,132,252,0.5)",
+                        color: "#c084fc",
+                      }}
+                    >
+                      EP-FLAG
+                    </span>
+                  )}
+                  {selectedRow.hasVduFlag && (
+                    <span
+                      title="VDU-FLAG: Tight dry-up coil (+15%..+18% vs 20d with RS >= 95 & contracting range)"
+                      style={{
+                        fontFamily: MONO,
+                        fontSize: 9.5,
+                        fontWeight: 800,
+                        padding: "1px 5px",
+                        borderRadius: 4,
+                        background: "rgba(34,211,238,0.18)",
+                        border: "1px solid rgba(34,211,238,0.5)",
+                        color: "#22d3ee",
+                      }}
+                    >
+                      VDU-FLAG
+                    </span>
+                  )}
                 </div>
 
                 <div style={{ display: "flex", alignItems: "center", gap: 10, fontFamily: MONO, fontSize: 10.5, flexWrap: "wrap" }}>
@@ -516,7 +573,71 @@ export default function PowerFlagSwimlane({
             </div>
           )}
 
-          {/* Filter + Sort Strip */}
+          {/* Theme Cluster Heat Strip (2+ Power Flags in same theme = 80% WR tailwind) */}
+          {model.themeClusters?.length > 0 && (
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 5 }}>
+              <span style={{ fontFamily: MONO, fontSize: 10, fontWeight: 700, color: A.textMuted }}>
+                🔥 Clusters (≥2):
+              </span>
+              {model.themeClusters.slice(0, 8).map((c) => {
+                const on = themeClusterFilter === c.theme;
+                return (
+                  <button
+                    key={c.theme}
+                    type="button"
+                    onClick={() => setThemeClusterFilter((prev) => (prev === c.theme ? null : c.theme))}
+                    title={`${c.theme}: ${c.total} Power Flags in window (${c.active} active · ${c.elite} ★ Elite${c.fresh ? ` · ${c.fresh} fresh today` : ""}) — ${c.tickers.join(", ")}. Click to filter.`}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 4,
+                      padding: "2px 7px",
+                      borderRadius: 5,
+                      fontSize: 10,
+                      fontFamily: MONO,
+                      fontWeight: on ? 800 : 700,
+                      cursor: "pointer",
+                      background: on
+                        ? "rgba(251,191,36,0.22)"
+                        : c.active >= 2
+                          ? "rgba(249,115,22,0.12)"
+                          : "transparent",
+                      border: `1px solid ${on ? "#fbbf24" : c.active >= 2 ? "rgba(249,115,22,0.45)" : A.border}`,
+                      color: on ? "#fbbf24" : c.active >= 2 ? "#fb923c" : A.textDim,
+                    }}
+                  >
+                    <span>{c.theme}</span>
+                    <span>· {c.total}🚩</span>
+                    {c.active > 0 && (
+                      <span style={{ color: A.green, fontWeight: 800 }}>({c.active} live)</span>
+                    )}
+                    {c.elite > 0 && (
+                      <span style={{ color: "#fbbf24" }}>{c.elite}★</span>
+                    )}
+                  </button>
+                );
+              })}
+              {themeClusterFilter && (
+                <button
+                  type="button"
+                  onClick={() => setThemeClusterFilter(null)}
+                  style={{
+                    background: "none",
+                    border: "none",
+                    color: A.cyan,
+                    fontSize: 10,
+                    fontWeight: 700,
+                    cursor: "pointer",
+                    textDecoration: "underline",
+                  }}
+                >
+                  Clear theme
+                </button>
+              )}
+            </div>
+          )}
+
+          {/* Filter + Sort + Copy Strip */}
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 4, flexWrap: "wrap" }}>
               {FILTERS.map((f) => {
@@ -542,7 +663,7 @@ export default function PowerFlagSwimlane({
                 );
               })}
             </div>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 10.5, color: A.textMuted }}>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 10.5, color: A.textMuted, flexWrap: "wrap" }}>
               <span>Sort:</span>
               {[
                 ["peak", "Peak %"],
@@ -568,6 +689,28 @@ export default function PowerFlagSwimlane({
                   {lbl}
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={handleCopyTickers}
+                disabled={!copyTickers.length}
+                title={`Copy ${copyTickers.length} Power Flag tickers for TradingView (sorted 🚀 BO → ★ ELITE → EP/VDU → DNA): ${copyTickers.join(",")}`}
+                style={{
+                  marginLeft: 4,
+                  padding: "2px 7px",
+                  borderRadius: 5,
+                  fontSize: 10,
+                  fontFamily: MONO,
+                  fontWeight: 800,
+                  cursor: copyTickers.length ? "pointer" : "default",
+                  opacity: copyTickers.length ? 1 : 0.45,
+                  background: copiedMsg ? "rgba(34,197,94,0.20)" : "rgba(249,115,22,0.16)",
+                  border: `1px solid ${copiedMsg ? A.green : "rgba(249,115,22,0.5)"}`,
+                  color: copiedMsg ? A.green : "#fb923c",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {copiedMsg || `📋 Copy 🚩 (${copyTickers.length})`}
+              </button>
             </div>
           </div>
 

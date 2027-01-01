@@ -5,7 +5,13 @@ import {
   buildDailyPowerFlagSnapshot,
   upsertPowerFlagHistory,
   buildPowerFlagSwimlaneModel,
+  sortPowerFlagCopyTickers,
 } from "../src/lead/powerFlagHistoryMath.js";
+import {
+  buildPowerFlagsBriefing,
+  buildEmailHtml,
+  buildMarkdown,
+} from "../scripts/zanger-briefing.mjs";
 
 const makeStock = (overrides = {}) => ({
   ticker: "BB",
@@ -123,4 +129,75 @@ test("upsertPowerFlagHistory enforces maxDays cap and prunes expired tracked tic
   assert.equal(hist.days.length, 3);
   assert.equal(hist.days[0].date, "2026-12-03");
   assert.equal(hist.days[0].tracked.OLD, undefined);
+});
+
+test("SwimlaneModel builds Theme Clusters (>=2), Fresh Today flag, and TradingView Copy priority", () => {
+  const sPeer = makeStock({ ticker: "S", market_cap: "13.4B", market_cap_raw: 13.4e9, close: 34.83, sma20_lvl: 31.5, sma20_pct: 10.5, hi52_lvl: 35.06, guirao_resistance: 35.06 });
+  const freshCyber = makeStock({ ticker: "FTNT", market_cap: "72B", market_cap_raw: 72e9, close: 202.14, sma20_lvl: 173.5, sma20_pct: 16.5, two_day_tight: 0, adr5: 3.5, adr20: 5.24, hi52_lvl: 202.5, guirao_resistance: 204.0, burst20_pct: 27.8, burst20_ago: 12, burst20_pullback: -1.2, pp_count_30d: 3, udv20: 4.1 });
+
+  const d1 = buildDailyPowerFlagSnapshot({ date: "2026-12-28", stocks: [makeStock(), sPeer] });
+  const d2 = buildDailyPowerFlagSnapshot({ date: "2026-12-29", stocks: [makeStock(), sPeer, freshCyber], trackedTickers: new Set(["BB", "S"]) });
+
+  let hist = upsertPowerFlagHistory(null, d1);
+  hist = upsertPowerFlagHistory(hist, d2);
+  const model = buildPowerFlagSwimlaneModel({ history: hist });
+
+  assert.equal(model.themeClusters.length, 1);
+  assert.equal(model.themeClusters[0].theme, "CYBER");
+  assert.equal(model.themeClusters[0].total, 3);
+  assert.equal(model.summary.freshTodayCount, 1);
+
+  const ftnt = model.rows.find((r) => r.ticker === "FTNT");
+  assert.equal(ftnt.isFreshToday, true);
+  assert.equal(ftnt.hasVduFlag, true);
+  assert.equal(ftnt.hasEpFlag, true);
+
+  const copy = sortPowerFlagCopyTickers([
+    { ticker: "OLD", activeToday: false, isElite: false, peakGainPct: 2 },
+    { ticker: "COIL1", activeStatus: "COIL", activeToday: true, isElite: true, hasEpFlag: true, activeDna: 88 },
+    { ticker: "BO1", activeStatus: "BO", activeToday: true, isElite: false, activeDna: 80 },
+  ]);
+  assert.deepEqual(copy, ["BO1", "COIL1", "OLD"]);
+});
+
+test("buildPowerFlagsBriefing renders Power Flags strip in Gmail HTML, Markdown, and Quick Copy", () => {
+  const s1 = makeStock({ ticker: "FTNT", market_cap: "72B", market_cap_raw: 72e9, close: 202.14, sma20_lvl: 173.5, sma20_pct: 16.5, two_day_tight: 0, adr5: 3.5, adr20: 5.24, hi52_lvl: 202.5, guirao_resistance: 204.0, burst20_pct: 27.8, burst20_ago: 12, burst20_pullback: -1.2, pp_count_30d: 3, udv20: 4.1 });
+  const s2 = makeStock({ ticker: "BB", burst20_pct: 25.6, burst20_ago: 5, burst20_pullback: -4.9, pp_count_30d: 2, udv20: 2.13 });
+  const pfs = buildPowerFlagsBriefing({ stockMap: { FTNT: s1, BB: s2 } });
+  assert.equal(pfs.length, 2);
+  assert.ok(pfs.every((p) => p.isElite));
+  assert.ok(pfs.some((p) => p.flagTags.includes("EP-FLAG")));
+  assert.ok(pfs.some((p) => p.flagTags.includes("VDU-FLAG")));
+
+  const ctx = {
+    stamp: { date: "2026-12-30", hhmm: "0910", pretty: "2026-12-30 09:10 ET" },
+    mode: "TEST",
+    clock: { session: "Pre-Market", rth: false },
+    pipelineDate: "2026-12-29",
+    leadingLayers: [],
+    emergingLayers: [],
+    zangerMovers: [],
+    themeLeaders: [],
+    headlines: new Map(),
+    market: { indices: [], futures: [] },
+    phase: { id: "premarket", label: "Pre-Market Focus" },
+    delta: null,
+    portfolioAlerts: [],
+    portfolioEarnings: [],
+    epMovers: [],
+    themeFlow: null,
+    leaderDamage: null,
+    onDeckRsl: [],
+    powerFlags: pfs,
+  };
+  const html = buildEmailHtml(ctx);
+  assert.match(html, /Power Flags — Next-BB Radar/);
+  assert.match(html, /FTNT/);
+  assert.match(html, /EP-FLAG/);
+  assert.match(html, /VDU-FLAG/);
+  assert.match(html, /Power Flags \(★ Elite \/ BO\)/);
+
+  const md = buildMarkdown(ctx);
+  assert.match(md, /## 🚩 Power Flags \(Next-BB Radar\)/);
+  assert.match(md, /\*\*FTNT\*\*/);
 });
