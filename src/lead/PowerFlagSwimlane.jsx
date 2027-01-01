@@ -446,9 +446,6 @@ export default function PowerFlagSwimlane({
           >
             ★ Elite Edge: RS95+ · Cluster ≥2 · &gt;15% 50d · ADR ≥4.5%
           </span>
-          <span style={{ color: A.textMuted, fontFamily: MONO }}>
-            🟧Coil · ⚡Wake · 🚀BO · 🏆ExtWin
-          </span>
         </div>
       </div>
 
@@ -816,6 +813,73 @@ export default function PowerFlagSwimlane({
               })}
             </div>
           )}
+
+          {/* Compact Hoverable Tile Key directly above the grid */}
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              gap: 10,
+              fontSize: 10,
+              color: A.textMuted,
+              fontFamily: MONO,
+              padding: "1px 2px",
+            }}
+          >
+            <span
+              title="COILING (Tight Flag) — Number inside is My 2026 DNA score (higher & brighter = stronger). 2–5 amber boxes in a row = tight base ready to fire."
+              style={{ display: "inline-flex", alignItems: "center", gap: 4, cursor: "help" }}
+            >
+              <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 20, height: 15, borderRadius: 3, background: "rgba(245,158,11,0.75)", color: "#111827", fontSize: 9, fontWeight: 800 }}>85</span>
+              <span>Coil (DNA)</span>
+            </span>
+            <span
+              title="WAKING UP — Green day starting to perk up on volume (watch closely for pivot break)."
+              style={{ display: "inline-flex", alignItems: "center", gap: 4, cursor: "help" }}
+            >
+              <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 17, height: 15, borderRadius: 3, background: "#38bdf8", color: "#082f49", fontSize: 9, fontWeight: 800 }}>⚡</span>
+              <span>Wake</span>
+            </span>
+            <span
+              title="BREAKING OUT — Cleared breakout pivot or surged +2.5%+ on volume with strong close."
+              style={{ display: "inline-flex", alignItems: "center", gap: 4, cursor: "help" }}
+            >
+              <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 17, height: 15, borderRadius: 3, background: A.green, color: "#052e16", fontSize: 9, fontWeight: 800 }}>🚀</span>
+              <span>Breakout</span>
+            </span>
+            <span
+              title="GRADUATED WINNER — Ran > +15% above 20d SMA after breaking out. Too extended to chase — proves the breakout worked."
+              style={{ display: "inline-flex", alignItems: "center", gap: 4, cursor: "help" }}
+            >
+              <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 17, height: 15, borderRadius: 3, background: "rgba(74,222,128,0.20)", border: `1px solid ${A.green}`, color: A.green, fontSize: 9, fontWeight: 800 }}>🏆</span>
+              <span>Ext Win</span>
+            </span>
+            <span
+              title="DROPPED OFF — Temporarily lost tightness or dipped out of criteria. Hover any red dot in the grid for the exact reason."
+              style={{ display: "inline-flex", alignItems: "center", gap: 4, cursor: "help" }}
+            >
+              <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 15, height: 15, borderRadius: 3, background: "rgba(239,68,68,0.14)" }}>
+                <span style={{ width: 5, height: 5, borderRadius: 99, background: A.red, opacity: 0.7 }} />
+              </span>
+              <span>Dropped</span>
+            </span>
+            <span aria-hidden="true" style={{ opacity: 0.35 }}>|</span>
+            <span
+              title="★ ELITE (80% WR edge) — RS ≥ 95 + Theme Cluster ≥ 2 peers + ≥ +15% above 50d SMA."
+              style={{ display: "inline-flex", alignItems: "center", gap: 3, cursor: "help" }}
+            >
+              <span style={{ color: "#fbbf24" }}>★</span>
+              <span>Elite</span>
+            </span>
+            <span
+              title="$5B–$10B mid-cap Power Flag — enforce Half-Size Max (plain shares only)."
+              style={{ display: "inline-flex", alignItems: "center", gap: 3, cursor: "help" }}
+            >
+              <span style={{ fontSize: 8.5, padding: "0 3px", borderRadius: 3, color: "#fbbf24", border: "1px solid rgba(251,191,36,0.45)" }}>½</span>
+              <span>Half-Size</span>
+            </span>
+          </div>
 
           {/* Scrollable Swimlane Matrix */}
           <div style={{ overflowX: "auto", maxHeight: compact ? 310 : 380, overflowY: "auto", border: `1px solid ${A.border}`, borderRadius: 8 }}>
