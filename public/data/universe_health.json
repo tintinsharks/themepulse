@@ -1,17 +1,15 @@
 {
- "generated": "2026-12-31T20:26",
- "universe": 2929,
- "in_layer": 2410,
+ "generated": "2027-01-02T09:26",
+ "universe": 2932,
+ "in_layer": 2411,
  "layers": 161,
  "checks": [
   {
    "id": "dead_curated",
    "label": "Curated layer tickers missing from the universe",
-   "count": 1,
-   "items": [
-    "Wind / Hydrogen:BEPC"
-   ],
-   "status": "warn",
+   "count": 0,
+   "items": [],
+   "status": "ok",
    "note": "acquired / renamed / delisted, or a new listing not yet ingested"
   },
   {
@@ -35,10 +33,11 @@
   {
    "id": "unplaced_liquid",
    "label": "Liquid (\u2265$10M/day) names in no layer",
-   "count": 3,
+   "count": 4,
    "items": [
     "METAM",
     "JMUB",
+    "GLPI",
     "LAC"
    ],
    "status": "warn",

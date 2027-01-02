@@ -4,7 +4,7 @@
   "px": 29.04,
   "layer": "Threat Operations",
   "peak": 29.31,
-  "last_seen": "2026-12-31",
+  "last_seen": "2027-01-02",
   "ondeck": true
  },
  "TENB": {
@@ -170,7 +170,7 @@
   "px": 43.21,
   "layer": "Cloud + Network Sec",
   "peak": 52.54,
-  "last_seen": "2026-12-31",
+  "last_seen": "2027-01-02",
   "ondeck": true
  },
  "ZS": {
@@ -196,7 +196,7 @@
   "px": 17.19,
   "layer": "Threat Operations",
   "peak": 23.9,
-  "last_seen": "2026-12-31",
+  "last_seen": "2027-01-02",
   "ondeck": true
  },
  "LAES": {
@@ -232,7 +232,7 @@
   "px": 32.22,
   "layer": "Platform + Endpoint",
   "peak": 39.41,
-  "last_seen": "2026-12-31",
+  "last_seen": "2027-01-02",
   "ondeck": true
  },
  "DHT": {
@@ -250,7 +250,7 @@
   "px": 50.43,
   "layer": "Tankers",
   "peak": 55.02,
-  "last_seen": "2026-12-31",
+  "last_seen": "2027-01-02",
   "ondeck": false
  },
  "INSW": {
@@ -366,15 +366,15 @@
   "px": 7.5,
   "layer": "Tankers",
   "peak": 8.24,
-  "last_seen": "2026-12-31",
+  "last_seen": "2027-01-02",
   "ondeck": true
  },
  "RBRK": {
   "entered": "2026-12-24",
   "px": 142.93,
   "layer": "Cloud + Network Sec",
-  "peak": 167.88,
-  "last_seen": "2026-12-31",
+  "peak": 167.97,
+  "last_seen": "2027-01-02",
   "ondeck": true
  },
  "CRCT": {
@@ -398,7 +398,7 @@
   "px": 23.4,
   "layer": "Dry Bulk",
   "peak": 24.43,
-  "last_seen": "2026-12-31",
+  "last_seen": "2027-01-02",
   "ondeck": true
  },
  "NMM": {
@@ -406,7 +406,7 @@
   "px": 94.9,
   "layer": "Dry Bulk",
   "peak": 100.04,
-  "last_seen": "2026-12-31",
+  "last_seen": "2027-01-02",
   "ondeck": false
  },
  "FTNT": {
@@ -414,7 +414,7 @@
   "px": 208.01,
   "layer": "Platform + Endpoint",
   "peak": 214.82,
-  "last_seen": "2026-12-31",
+  "last_seen": "2027-01-02",
   "ondeck": true
  }
 }
