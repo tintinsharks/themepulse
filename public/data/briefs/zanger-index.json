@@ -1,6 +1,19 @@
 {
-  "latest": "zanger-2026-12-31-1630.json",
+  "latest": "zanger-2027-01-02-0428.json",
   "briefs": [
+    {
+      "id": "zanger-2027-01-02-0428",
+      "file": "zanger-2027-01-02-0428.json",
+      "date": "2027-01-02",
+      "et": "2027-01-02 04:28 ET",
+      "phase": "midday",
+      "label": "2027-01-02 04:28 ET · INTRADAY UPDATE",
+      "subject": "🎯 Best Setups: RELY, DOCU, GTLB · 2 BO | SPY -0.8% QQQ -1.1% — 04:28 ET",
+      "breakoutCount": 2,
+      "moverCount": 4,
+      "decision": "NO",
+      "score": 28
+    },
     {
       "id": "zanger-2026-12-31-1630",
       "file": "zanger-2026-12-31-1630.json",
@@ -195,19 +208,6 @@
       "moverCount": 19,
       "decision": "CAUTION",
       "score": 66
-    },
-    {
-      "id": "zanger-2026-12-29-0438",
-      "file": "zanger-2026-12-29-0438.json",
-      "date": "2026-12-29",
-      "et": "2026-12-29 04:38 ET",
-      "phase": "midday",
-      "label": "2026-12-29 04:38 ET · INTRADAY UPDATE",
-      "subject": "🎯 Best Setups: OKTA, TENB, QLYS · 4 BO · ⚠️ 8 DMG | SPY -0.2% QQQ -0.3% — 04:38 ET",
-      "breakoutCount": 4,
-      "moverCount": 4,
-      "decision": "CAUTION",
-      "score": 67
     }
   ]
 }
